@@ -1,50 +1,57 @@
+---
+type: guide
+description: How the agent connects a project to Verstat, new or existing, and checks that it is connected; there is no install command. Read when the user asks to start a project on Verstat or to connect Verstat to a project.
+related: [node_modules/@verstat/method/docs/update.md, node_modules/@verstat/method/docs/rules/decisions-and-consent.md]
+---
+
 # Installing Verstat in a project
 
-The procedure an agent follows to connect a project to Verstat, whether the project is new or already exists. The same procedure checks an existing connection, for example in a fresh clone: every step can be repeated safely.
+You install Verstat yourself, by these steps; there is no command that does it. Ask the user where a step says so, and don't settle those points for them.
 
-Paths are given from the project root.
+## 1. The package
 
-## 1. Install the packages
+1. If the project has no `package.json`, create one with the package manager the user works with. If you don't know which one, ask.
+2. Add `@verstat/method` as a development dependency at an exact version, without `^` or `~`: `pnpm add --save-dev --save-exact @verstat/method`, or the same with the project's package manager.
 
-1. The project needs a `package.json`. If it has none, create one with the developer's package manager (`pnpm init`, `npm init -y`). If you do not know which package manager the developer uses, ask.
-2. Install `@verstat/method` as a development dependency, at an exact version:
+All `@verstat` packages of a project stay at one exact version, so that the rules change only through a deliberate update and not through a routine install. `verstat check` fails otherwise.
 
-   ```sh
-   pnpm add --save-dev --save-exact @verstat/method
-   # or: npm install --save-dev --save-exact @verstat/method
-   ```
+## 2. The entry: AGENTS.md and CLAUDE.md
 
-3. All `@verstat/*` packages are released together under one version number. Keep every installed Verstat package at the same version.
+`AGENTS.md` at the project root is the entry for the agent. Other agents read it directly; Claude Code reads it through `CLAUDE.md`, because on its own it reads `AGENTS.md` only when there is no `CLAUDE.md`. Start from the template: `node_modules/@verstat/method/templates/AGENTS.md`.
 
-Exact versions keep rule changes deliberate: new rules reach the project only through the update procedure (`node_modules/@verstat/method/docs/update.md`), in which the agent reads the changelog and explains the changes to the developer.
+1. If the project has no `AGENTS.md`, copy the template. If it has one, keep its content as the project's own part, below the template's opening lines and the two lists.
+2. Fill in what the project is, in a sentence or two. Keep the lines saying that the project is built on Verstat, what to do when `node_modules/@verstat/method/AGENTS.md` is missing, and that the project's rules win over the rules of Verstat.
+3. Keep one import line per installed `@verstat` package, such as `@node_modules/@verstat/method/AGENTS.md`, and the import of the root map, `@docs/MAP.md`. Each import starts its own line, outside code spans and code blocks: Claude Code ignores an import inside them.
+4. Set up the two lists of actions with the user: step 3.
+5. Make `CLAUDE.md` one line: `@AGENTS.md`. If the project has a `CLAUDE.md` with content, first move that content, unchanged, into the project's part of `AGENTS.md`, and tell the user you moved it.
 
-## 2. Connect the rules in `CLAUDE.md`
+## 3. The two lists of actions
 
-Claude Code reads `CLAUDE.md` at the start of every session. Put these lines at the top of the project's `CLAUDE.md`, creating the file if it does not exist:
+The template has two lists: actions you take only on the user's word, and actions you take without asking (`node_modules/@verstat/method/docs/rules/decisions-and-consent.md`). They hold typical items, not this project's lists.
 
-```markdown
-This project is built on Verstat (https://github.com/verstat-hq/verstat). If `node_modules/@verstat/method/AGENTS.md` does not exist, install the project's dependencies, then follow `node_modules/@verstat/method/docs/install.md`.
-Where a rule of this project contradicts a rule of Verstat, the project's rule wins.
-@node_modules/@verstat/method/AGENTS.md
-```
+1. Show both lists to the user. Ask what to remove, what to add and what to move from one list to the other: how the project deploys, which data must never be deleted, whether a small change may be pushed without asking.
+2. Write the lists as the user settled them. Don't put on the second list an action the user didn't confirm: silence is not consent.
+3. Write each item as an action ("push to a remote"), not as a quality ("be careful with the repository").
 
-- **The first line** says that the project is built on Verstat. It can be read before the dependencies are installed, when the import line has nothing to load yet.
-- **The second line** sets precedence: the project's own rules win over the framework's.
-- **One import line per installed Verstat package** that ships an `AGENTS.md`: `@node_modules/@verstat/<package>/AGENTS.md`. A package that is not installed has no line. Write import lines as plain text, outside code spans and code blocks: Claude Code does not follow imports there.
+## 4. The settings and the registry
 
-The rest of `CLAUDE.md` belongs to the project, and Verstat does not change it. Languages are not part of these lines either: the language of conversation is each developer's personal setting, and the project declares the language of its documentation in its own part of `CLAUDE.md`.
+1. Copy `node_modules/@verstat/method/templates/verstat.config.json` to the project root. Add to `map.exclude` every Markdown file that is not a document of the project, such as a changelog written by a tool.
+2. Copy `node_modules/@verstat/method/templates/ids.md` to `docs/ids.md`, and write the word for each relation in the language of the project's documentation. If the project doesn't say which language that is, ask the user, and write the answer into the project's part of `AGENTS.md`.
 
-## 3. Link the skills
+## 5. The headers and the map
 
-A Verstat package may ship skills in its `skills/` directory; no published Verstat package does yet. For each skill directory `node_modules/@verstat/<package>/skills/<skill>`, create a relative symbolic link `.claude/skills/<skill>` that points to `../../node_modules/@verstat/<package>/skills/<skill>`. The names of Verstat skills start with `verstat-`. Remove every `verstat-*` link in `.claude/skills/` whose target no longer exists.
+1. Give every document of the project a header: its type, a description, and the fields its type requires (`node_modules/@verstat/method/docs/rules/documentation.md`). If the project has many documents, first count them, tell the user how much work it is, and agree on the order.
+2. Build the map: `verstat map`. It writes `docs/MAP.md` and the maps of the sections.
 
-## 4. Check
+## 6. The gate
 
-- `node_modules/@verstat/method/AGENTS.md` exists.
-- The import lines in `CLAUDE.md` match the installed packages: one line for every installed `@verstat/*` package that has an `AGENTS.md`, and no line for any other package.
-- All `@verstat/*` packages in `package.json` have the same version.
-- The project's own checks pass, if it has any — for example, the `check`, `test`, and `build` scripts of its `package.json`.
+Make git run `verstat gate` before every push (`node_modules/@verstat/method/docs/rules/gate.md`).
 
-## 5. Tell the developer
+- If the project has no hooks of its own: create `.githooks/pre-push` that runs `verstat gate` through the project's package manager, make it executable, and add `"prepare": "git config core.hooksPath .githooks"` to the scripts of `package.json`, so that every install sets the hook up. Run that git command once now.
+- If the project already has hooks — its own `core.hooksPath` or a hook manager — add `verstat gate` to its pre-push hook instead, and tell the user.
 
-Report which packages were installed and at which version, and which lines were added to `CLAUDE.md`; summarize the rules in a few lines. The rules take effect in sessions started after the change: the current session keeps the instructions it loaded when it started.
+## 7. The check and the report
+
+1. Run `verstat check`, and fix what it reports until it passes.
+2. Run `verstat gate`.
+3. Tell the user what you set up: the package and its version, the two lists as written, how many documents got headers, the hook. Say that the rules of Verstat apply from the next session: the agent reads `AGENTS.md` when a session starts.

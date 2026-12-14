@@ -1,0 +1,16 @@
+{
+	"map": {
+		"exclude": [
+			".changeset/README.md",
+			"packages/*/CHANGELOG.md",
+			"packages/*/README.md",
+			"packages/*/templates/**"
+		]
+	},
+	"startup": {
+		"maxCharacters": 40000
+	},
+	"gate": {
+		"commands": ["pnpm lint"]
+	}
+}

@@ -1,39 +1,52 @@
-# Verstat: instructions for agents
+# Verstat
 
-You were given a link to this repository to start a project on Verstat, or to work on a project that uses it. This file tells you what Verstat is and how to install and update it in a project. If instead you are working on the framework itself, in a clone of this repository, its rules are in `CLAUDE.md`.
+Verstat is a framework for agentic development: code packages for building applications, and a method — the rules by which an agent works on a project and keeps its documentation, with the checks that hold them. It is published to npm under the `@verstat` scope, all packages under one version number.
 
-## What Verstat is
+## Start a project on Verstat, or connect Verstat to a project
 
-Verstat is a framework for agentic development: it consists of code and a method. The code is a set of packages for building applications. The method is the set of rules and procedures by which an agent works on a project. Both are published to npm under the `@verstat` scope, all packages under one version number.
+This section is for an agent that was given a link to this repository to set up a project. The rest of the file is for work on Verstat itself.
 
-A project connects Verstat by installing its packages and adding a line per package to its `CLAUDE.md`, which Claude Code reads at the start of every session. Each package ships an `AGENTS.md` with its rules in short; the full texts stay in the package and are read when needed.
+1. In the project, if there is no `package.json`, create one with the package manager the user works with; if you don't know which one, ask.
+2. Add the method at an exact version: `pnpm add --save-dev --save-exact @verstat/method`, or the same with the project's package manager.
+3. Follow `node_modules/@verstat/method/docs/install.md`.
 
-## Packages
+To update Verstat in a project, follow `node_modules/@verstat/method/docs/update.md` in that project.
 
-Published:
+Published: `@verstat/method` — the agent's rules, the rules of documentation, the gate before a push, templates, and the procedures to install and update Verstat. Planned, not published yet: `@verstat/kernel` (models and value types), `@verstat/i18n` (internationalization), `@verstat/ui` (the React design system).
 
-- `@verstat/method` — the rules of agent behavior, and the procedures to install and update Verstat in a project.
+## Working on Verstat
 
-Planned, not published yet:
+This repository is the framework, and also its first project: it follows the method like any project that installs it. The root `package.json` takes the method from `packages/method` through `workspace:*`, so a change to the method reaches the next session here as soon as it is saved, and other projects only with a release.
+If `node_modules/@verstat/method/AGENTS.md` does not exist, run `pnpm install` first.
+Where a rule of this repository contradicts a rule of Verstat, the rule of this repository wins.
 
-- `@verstat/kernel` — the language for describing models, and canonical value types; runs on both backend and frontend.
-- `@verstat/i18n` — internationalization: the framework's list of languages and the i18next setup for a product's set of them.
-- `@verstat/ui` — the React design system: components, design tokens, and the application shell, on Tailwind CSS.
+@node_modules/@verstat/method/AGENTS.md
+@docs/MAP.md
 
-## Start a new project
+### Only on the user's word
 
-Verstat has no project generator: set up the project itself as the developer asks, then connect Verstat.
+Take these actions only when the user tells you to in the conversation, naming the action. An approval covers the action it names, not the next one of the same kind.
 
-1. If the project has no `package.json`, create one with the developer's package manager. If you do not know which package manager the developer uses, ask.
-2. Install the method as a development dependency, at an exact version: `pnpm add --save-dev --save-exact @verstat/method` (or `npm install --save-dev --save-exact @verstat/method`).
-3. Follow `node_modules/@verstat/method/docs/install.md`. It covers the lines to add to `CLAUDE.md` and how to check the result.
+- Push to GitHub. The repository is public, so a push publishes the change.
+- Publish to npm, or merge the release pull request: merging it publishes a release.
+- Change the settings of the repository or of the organization on GitHub: branch protection, secrets, environments, permissions.
+- Create, switch or delete a branch or a worktree. Work in the current branch.
+- Delete files or history that you did not create in this task.
 
-The same steps connect Verstat to an existing project.
+### Without asking
 
-## Update a project
+Take these actions without asking for approval.
 
-Follow `node_modules/@verstat/method/docs/update.md` in the project.
+- Read the files of the repository, and run commands that only read.
+- Run `pnpm lint`, `pnpm check`, `pnpm test`, `pnpm build` and `pnpm verify`, and `pnpm pack` in a package directory.
+- Change files in the working tree as the task needs, and write the documentation and the changesets of your changes.
+- Install dependencies from the lock file: `pnpm install --frozen-lockfile`.
 
-## License
+### Rules of this repository
 
-MIT, see `LICENSE`. It covers everything in this repository and in its packages: code, documentation, rules, and skills.
+- Everything here is written in English: code, comments, documentation, rules, templates, commit messages.
+- `packages/<name>` is the source of the published package `@verstat/<name>`. `docs/` holds the documents of the framework itself, which are not published. `.changeset/` holds the release notes waiting for a release, and `.github/workflows/` holds CI and the release.
+- A pnpm workspace with Turborepo, Biome, Vitest and TypeScript; the pnpm version is pinned in `packageManager`. `pnpm format` formats and fixes, writing files; `pnpm lint` fails on any problem; `pnpm verify` runs the lint, the type check, the tests and the build. Run `pnpm verify` before every commit; CI runs the same.
+- A test that reads a file outside its package needs that file in `globalDependencies` of `turbo.json`; otherwise Turborepo doesn't see the change and replays the cached result.
+- Biome doesn't touch Markdown here: its formatter breaks the YAML header that every document has. The formatting of changesets is off (`"format": false`): it runs Biome as `pnpm exec @biomejs/biome`, a command pnpm can't find.
+- Writing a rule of the method: `docs/writing-rules.md`. What goes into a package: `docs/packaging.md`. Releasing: `docs/releasing.md`.

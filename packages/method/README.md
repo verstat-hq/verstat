@@ -1,21 +1,18 @@
 # @verstat/method
 
-The method of the [Verstat](https://github.com/verstat-hq/verstat) framework: the rules by which an agent works on a project, and the procedures by which an agent installs and updates Verstat in a project.
+The method of the [Verstat](https://github.com/verstat-hq/verstat) framework: the rules by which an agent works on a project, the rules by which it keeps the project's documentation, the gate every change passes before a push, and the procedures by which the agent installs and updates Verstat in a project.
+
+## How a project gets it
+
+Give your agent a link to the Verstat repository and ask it to start a project on Verstat, or to connect Verstat to your project. The agent installs this package at an exact version and follows `docs/install.md`. It will ask you some questions on the way, such as which actions it may take without asking you.
 
 ## Contents
 
-- `AGENTS.md` — the rules in short. A project imports this file into its `CLAUDE.md`.
-- `docs/rules/` — the full text of each rule, with its reasoning.
-- `docs/install.md` — how an agent connects a project to Verstat.
-- `docs/update.md` — how an agent updates Verstat in a project.
-
-## Usage
-
-Give your agent a link to the Verstat repository and ask it to start a project on Verstat, or install the package yourself and point the agent to `docs/install.md`:
-
-```sh
-pnpm add --save-dev --save-exact @verstat/method
-```
+- `AGENTS.md` — the rules in short. The project's `AGENTS.md` imports it, so the agent has the rules in every session.
+- `docs/rules/` — the full text of each rule, with its reasons: eight rules of how the agent works, the rules of documentation, and the gate.
+- `docs/install.md` and `docs/update.md` — how the agent installs and updates Verstat; `docs/migrations/` — what to change in a project at each breaking version.
+- `docs/MAP.md` — the map of the package's documents.
+- `templates/` — the project's `AGENTS.md` with its two lists of actions, `verstat.config.json`, the registry of item numbers, a template for each type of document, and a task directory.
 
 ## License
 

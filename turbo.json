@@ -1,6 +1,6 @@
 {
 	"$schema": "https://turborepo.com/schema.json",
-	"globalDependencies": ["package.json", "tsconfig.base.json", "LICENSE", "CLAUDE.md"],
+	"globalDependencies": ["package.json", "tsconfig.base.json", "LICENSE", "AGENTS.md", "CLAUDE.md"],
 	"tasks": {
 		"build": {
 			"dependsOn": ["^build"],

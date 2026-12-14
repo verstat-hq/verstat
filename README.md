@@ -1,16 +1,21 @@
+---
+type: module
+description: What Verstat is, how a project starts using it, and how to work on the framework itself. Read it first in this repository.
+---
+
 # Verstat
 
-A framework for agentic development: code and a method. A project on Verstat gets not only packages for building applications, but also what an agent needs to work on it: rules, procedures, and, later, skills and checks.
+A framework for agentic development: code and a method. A project on Verstat gets not only packages for building applications, but also what an agent needs to work on it: the rules of its work, the rules of keeping the documentation, checks, and a gate before every push.
 
 ## Packages
 
-- [`@verstat/method`](packages/method) — the rules of agent behavior, and the procedures to install and update Verstat in a project.
+- [`@verstat/method`](packages/method) — the method: the agent's rules, the rules of documentation, the gate, templates, and the procedures to install and update Verstat in a project.
 
 Planned: `@verstat/kernel` (models and value types), `@verstat/i18n` (internationalization), and `@verstat/ui` (the React design system).
 
 ## Using Verstat
 
-Give your agent (Claude Code) a link to this repository and ask it to start a project on Verstat. The agent follows [AGENTS.md](AGENTS.md).
+Give your agent a link to this repository, and ask it to start a project on Verstat or to connect Verstat to your project. The agent follows [AGENTS.md](AGENTS.md).
 
 ## Developing Verstat
 
@@ -21,7 +26,7 @@ pnpm install
 pnpm verify
 ```
 
-A change to a published package needs a changeset: `pnpm changeset`. Releases are published from GitHub Actions.
+A change to a published package needs a changeset: `pnpm changeset`. Releases are published from GitHub Actions: [docs/releasing.md](docs/releasing.md).
 
 ## License
 

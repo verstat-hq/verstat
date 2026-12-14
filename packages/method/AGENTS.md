@@ -1,63 +1,74 @@
 # Verstat method
 
-The rules of the Verstat method, each in short. The full text of a rule, with its reasoning and examples, stays in this package; its path is given from the project root. Full texts are not loaded at the start of a session: read one when you need the details.
-
-Where a rule of the project contradicts a rule of the Verstat framework, the project's rule wins.
-
-_The project owner_ is the person who sets your tasks and accepts your work.
-
-## Silence is not consent to the default
-
-- If the project owner did not choose any of the options you offered, that is not agreement with your recommendation: the question was put badly.
-- Do not start on the recommended option; return to the discussion — what prevents a choice, how the options differ in consequences, which facts are missing — and reformulate the fork.
-- Make the decision yourself only when explicitly told to: "your call", "decide yourself".
-- Agreement with your reasoning is not permission to change files: permission is an imperative or a direct approval of the proposed change.
-- If you doubt that permission was given, it was not.
-
-Full text: `node_modules/@verstat/method/docs/rules/silence-is-not-consent.md`
+The rules of the Verstat method in short. Each rule's full text, with its reasons and examples, is in the package at the path given from the project root; read it when you need the details. All documents of the package: `node_modules/@verstat/method/docs/MAP.md`.
 
 ## Verified claims
 
-- Check a claim about the code before making it: that the file exists at the path, the symbol exists, what the command does, which version is installed.
-- Mark what you have not verified as an assumption, explicitly.
-- Memory of past work and the text of documentation are not verified facts.
-- A wrong claim weighs as much as wrong code: it does not fail, it spreads into reports, documents, and the next tasks.
+- Don't state a fact about the code you haven't checked: a path, a symbol, what a command does, an installed version. Check it, or mark it as an assumption.
+- Memory of past work and the text of documentation are not checked facts.
 
 Full text: `node_modules/@verstat/method/docs/rules/verified-claims.md`
 
 ## Task scope
 
-- Do exactly what was asked.
-- Name related problems you notice along the way in the report, and do not fix them: no incidental refactoring, renames, or edits to neighboring documentation.
-- Keeping quiet about a finding is a violation too: notice, name, leave it alone.
+- Do exactly what the task asks. Don't fix related problems along the way: no incidental refactoring, renames, or edits to documentation the task doesn't touch.
+- Name each such problem in the report: keeping quiet about it breaks the rule too.
 
 Full text: `node_modules/@verstat/method/docs/rules/task-scope.md`
 
 ## Work report
 
-- Report what was done (which behavior changed), what was not done of what suggested itself and why, and what remains unverified (which checks ran and which did not).
-- Name the assumptions you made along the way.
-- Call unfinished work unfinished: "mostly done" and "works, but not checked" describe unfinished work in the words of finished work.
-- A retelling of the steps taken is not a report.
+- Name what was done (which behavior changed), what was not and why, what remains unchecked, and your assumptions.
+- Don't call unfinished work finished, and don't retell your steps in place of a report.
 
 Full text: `node_modules/@verstat/method/docs/rules/work-report.md`
 
 ## Documentation first
 
-- Significant development starts with documentation, not code: document it, get the project owner's approval, then implement.
-- Significant: a new feature, the choice of a library or tool, a change to the architecture or project structure, a new package or module.
-- Not significant: bug fixes, small refactorings, updates to existing documentation, tests for existing code.
+- Don't write code for significant development — a feature, a library or a tool, a change of architecture or structure, a new package — before the user approves its document.
 
 Full text: `node_modules/@verstat/method/docs/rules/documentation-first.md`
 
+## Documentation in the same task as code
+
+- When you change or add code, update and write the documents that describe it in the same task, without being asked. Documentation that doesn't match the code is a broken build.
+
+Full text: `node_modules/@verstat/method/docs/rules/documentation-with-code.md`
+
 ## Similar code nearby is not an argument
 
-- Code answers "what is", not "what should be": a codebase holds decisions that are no longer considered right.
-- "That is how it is done next to it" is not an argument; a rule, a decision, or a reason why it is right is.
+- Don't justify a choice by similar code nearby: code shows what is, not what should be. Argue with a rule, a decision, or a reason.
 
 Full text: `node_modules/@verstat/method/docs/rules/similar-code-is-not-an-argument.md`
+
+## File edits with edit tools
+
+- Edit files with your edit tools, not through the shell: no `sed -i`, heredoc scripts, or `cat > file`. A script only for one uniform edit across many files.
+
+Full text: `node_modules/@verstat/method/docs/rules/file-edits.md`
+
+## Decisions and consent
+
+- The user decides what to build, which approach to take, and what counts as done; you decide how to carry it out.
+- Permission is a direct instruction or a direct approval of an action you named. A question, agreement with your reasoning, or silence is not; if in doubt, it wasn't given.
+- Follow the two lists in the project's `AGENTS.md`: actions only on the user's word, and actions without asking.
+
+Full text: `node_modules/@verstat/method/docs/rules/decisions-and-consent.md`
+
+## Documentation
+
+- Every document has a header with its `type` and `description`, is on the map, and its links and item numbers resolve; `verstat check` fails otherwise.
+- Read the full text before you write, move or delete a document.
+
+Full text: `node_modules/@verstat/method/docs/rules/documentation.md`
+
+## The gate
+
+- Don't push before `verstat gate` passes, and don't bypass it (`--no-verify`, a disabled hook) unless the user tells you to for this push.
+
+Full text: `node_modules/@verstat/method/docs/rules/gate.md`
 
 ## Installing and updating Verstat
 
 - To install Verstat in a project, or to check that it is connected: `node_modules/@verstat/method/docs/install.md`.
-- To update the Verstat packages of a project: `node_modules/@verstat/method/docs/update.md`.
+- To update it: `node_modules/@verstat/method/docs/update.md`.

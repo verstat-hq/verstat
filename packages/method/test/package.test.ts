@@ -7,7 +7,8 @@ import { describe, expect, it } from "vitest";
 // agent-facing file mentions is written from the project root, with this prefix.
 const PROJECT_PREFIX = "node_modules/@verstat/method/";
 const REPOSITORY_URL = "git+https://github.com/verstat-hq/verstat.git";
-const MAX_SHORT_LINES = 6;
+const DIGEST_IMPORT = "@node_modules/@verstat/method/AGENTS.md";
+const MAX_SHORT_LINES = 3;
 
 const packageDir = fileURLToPath(new URL("..", import.meta.url));
 const repoRoot = join(packageDir, "..", "..");
@@ -58,12 +59,18 @@ function projectPaths(markdown: string): string[] {
 	);
 }
 
+// A link inside a code span or a code block is an example, not a link.
+function withoutCode(markdown: string): string {
+	return markdown.replace(/```[\s\S]*?```/g, "").replace(/`[^`\n]*`/g, "");
+}
+
 const manifest = readManifest(join(packageDir, "package.json"));
 const digest = read(join(packageDir, "AGENTS.md"));
 const agentFacingFiles = [
 	join(packageDir, "AGENTS.md"),
 	...markdownFiles(join(packageDir, "docs")),
 ];
+const templateFiles = markdownFiles(join(packageDir, "templates"));
 const FULL_TEXT = /^Full text: `([^`]+)`$/;
 const rules = sections(digest).filter((section) =>
 	section.lines.some((line) => FULL_TEXT.test(line)),
@@ -74,7 +81,7 @@ describe("AGENTS.md, the digest of the method", () => {
 		expect(rules.length).toBeGreaterThan(0);
 	});
 
-	it.each(rules)("gives the rule '$title' in at most six lines", ({ lines }) => {
+	it.each(rules)("gives the rule '$title' in one to three lines", ({ lines }) => {
 		const short = lines.slice(
 			0,
 			lines.findIndex((line) => FULL_TEXT.test(line)),
@@ -94,14 +101,10 @@ describe("AGENTS.md, the digest of the method", () => {
 			.sort();
 		expect(linked).toEqual(existing);
 	});
-
-	it("states that the project's rules win over the framework's", () => {
-		expect(digest).toMatch(/the project's rule wins/);
-	});
 });
 
 describe("agent-facing files", () => {
-	it.each(agentFacingFiles.map((path) => relative(packageDir, path)))(
+	it.each([...agentFacingFiles, ...templateFiles].map((path) => relative(packageDir, path)))(
 		"%s mentions only package files that exist and are published",
 		(file) => {
 			for (const path of projectPaths(read(join(packageDir, file)))) {
@@ -116,10 +119,16 @@ describe("agent-facing files", () => {
 	it.each(agentFacingFiles.map((path) => relative(packageDir, path)))(
 		"%s has no relative links: they break when read through node_modules",
 		(file) => {
-			const relativeLinks = read(join(packageDir, file)).match(/\]\((?!https?:\/\/)[^)]*\)/g);
+			const markdown = withoutCode(read(join(packageDir, file)));
+			const relativeLinks = markdown.match(/\]\((?!https?:\/\/)[^)]*\)/g);
 			expect(relativeLinks).toBeNull();
 		},
 	);
+
+	it("the template of a project's AGENTS.md imports the digest", () => {
+		const template = read(join(packageDir, "templates", "AGENTS.md")).split("\n");
+		expect(template).toContain(DIGEST_IMPORT);
+	});
 });
 
 describe("package.json", () => {
@@ -135,8 +144,15 @@ describe("package.json", () => {
 		});
 	});
 
-	it("publishes the digest, the docs, the readme, the license and the changelog", () => {
-		expect(manifest.files).toEqual(["AGENTS.md", "docs", "README.md", "LICENSE", "CHANGELOG.md"]);
+	it("publishes the digest, the docs, the templates, the readme, the license and the changelog", () => {
+		expect(manifest.files).toEqual([
+			"AGENTS.md",
+			"docs",
+			"templates",
+			"README.md",
+			"LICENSE",
+			"CHANGELOG.md",
+		]);
 	});
 
 	it("ships the same LICENSE as the repository", () => {
@@ -150,8 +166,12 @@ describe("this repository as the first consumer of the method", () => {
 		expect(rootManifest.devDependencies?.["@verstat/method"]).toBe("workspace:*");
 	});
 
-	it("imports the digest in CLAUDE.md, the way projects on Verstat do", () => {
-		const claude = read(join(repoRoot, "CLAUDE.md")).split("\n");
-		expect(claude).toContain("@node_modules/@verstat/method/AGENTS.md");
+	it("loads AGENTS.md from CLAUDE.md, and nothing else", () => {
+		expect(read(join(repoRoot, "CLAUDE.md"))).toBe("@AGENTS.md\n");
+	});
+
+	it("imports the digest in AGENTS.md, the way projects on Verstat do", () => {
+		const agents = read(join(repoRoot, "AGENTS.md")).split("\n");
+		expect(agents).toContain(DIGEST_IMPORT);
 	});
 });

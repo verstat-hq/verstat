@@ -1,0 +1,11 @@
+{
+	"map": {
+		"exclude": []
+	},
+	"startup": {
+		"maxCharacters": 40000
+	},
+	"gate": {
+		"commands": []
+	}
+}

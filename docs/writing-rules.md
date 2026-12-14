@@ -1,0 +1,44 @@
+---
+type: guide
+description: How to write a rule of the Verstat method and its short form in the digest. Read before adding or changing a rule in packages/method/docs/rules/.
+related: [docs/packaging.md, docs/releasing.md]
+---
+
+# Writing a rule of the method
+
+How the rules of the method are written in this repository. Projects don't get this document: it is about writing the method, not about following it.
+
+## What a rule is
+
+Everything the agent of a project has to follow is a rule: a file in `packages/method/docs/rules/` with the header `type: rule`, and its short form in `packages/method/AGENTS.md`. The rules of documentation and the gate are rules too, each one document. Procedures — installing, updating, migrating — are not rules: the digest only points to them.
+
+## Prohibitions that name the action
+
+- Write a rule as prohibitions that name the action: "Don't push before the gate passes", not "Be careful with pushing". An action can be compared with what the agent did; a quality can't.
+- Write "never" only where the prohibition is absolute. Where the user may allow the action, write "don't … unless the user tells you to", or "ask before …". Absolute words that are not meant as absolute make the agent ask for approvals nobody needs, and the caution piles up over the sessions.
+- Give the reason, and an example where there is one. A rule without a reason is followed to the letter and broken in the first case it didn't foresee.
+
+## The user, and no role
+
+- The human in a rule is "the user", as Anthropic's documentation calls them. The method doesn't set how the agent addresses the user — by name, formally or not, in which language: that is each person's own setting, in their agent's personal memory.
+- Don't give the agent a role or a persona: no "you are a senior developer", no "you own this codebase". The guides of the agent tools for instruction files don't use roles, and where it was measured, a phrase that made the agent the owner of a codebase made it change things nobody had asked for.
+- Write neutral examples: no names of people, of products, or paths of one particular project.
+
+## What a project gets
+
+A project gets only what it follows or uses. Don't put into a rule:
+
+- the language of conversation or of documentation — each project decides that;
+- how packages are built and released;
+- why the framework decided something — the decisions stay in this repository.
+
+## The short form
+
+- In `packages/method/AGENTS.md`, a rule takes one to three lines, followed by a line `Full text: ` with the path to its file.
+- The digest is loaded into every session of every project. Every line costs in all of them and counts toward the limit on what the agent reads at the start of a session, so keep it short and leave the details to the full text.
+- Write paths from the project root: `node_modules/@verstat/method/docs/rules/<file>.md`. Never a relative link: in a file read through a symlinked directory it resolves to the wrong place, and the agent's search skips `node_modules`, so a path that names the file is the only reliable way to it.
+
+## Changing a rule
+
+- A change after which the documentation of existing projects stops passing the checks, or which requires a project to change something, is breaking. It comes with a migration document: `docs/releasing.md`.
+- When you add, rename or remove a rule, or change its description, update the digest and the package map, `packages/method/docs/MAP.md`.
