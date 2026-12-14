@@ -1,6 +1,6 @@
 {
 	"name": "@verstat/method",
-	"version": "0.0.0",
+	"version": "0.1.0",
 	"description": "The Verstat method: rules for the agent, and procedures to install and update Verstat in a project.",
 	"license": "MIT",
 	"homepage": "https://github.com/verstat-hq/verstat/tree/main/packages/method#readme",
