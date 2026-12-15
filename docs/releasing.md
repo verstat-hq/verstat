@@ -60,7 +60,7 @@ A change is breaking when existing projects have to change something after it: t
 ## The release
 
 - With changesets pending on `main`, the release workflow, `.github/workflows/release.yml`, opens a release pull request, and updates it as changesets come. Its version job runs `pnpm run version-packages`, which is `tools/release-notes`:
-  1. `changeset version` raises the version of every package, writes the changelogs from the first lines of the changesets, through `tools/release-notes/src/changelog.ts` named in `.changeset/config.json`, and deletes the changesets;
+  1. `changeset version` raises the version of every package, writes the changelogs from the first lines of the changesets, through `tools/release-notes/src/changelog.ts` named in `.changeset/config.json`, and deletes the changesets. A package that no changeset named gets the entry of its version too, "No changes in this release.": the publish job makes the GitHub release of each package from the entry of its version, and fails without one;
   2. every published package whose version rose gets the upgrade note of its new version, `docs/upgrades/<version>.md`, made of the notes of the changesets that named it, the breaking changes first; a package that no changeset named gets a note that nothing changed in it;
   3. the maps are built again, as the notes are documents of the packages.
 - Before the release, the agent that prepares it reads the notes of the new version whole, package by package, and fixes them in the release pull request: steps that contradict each other or depend on each other's order, places a project can't find, checks that don't say with what. The user sees the notes in the pull request.
