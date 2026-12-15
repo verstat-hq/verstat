@@ -4,7 +4,7 @@ The method of the [Verstat](https://github.com/verstat-hq/verstat) framework: th
 
 ## How a project gets it
 
-Give your agent a link to the Verstat repository and ask it to start a project on Verstat, or to connect Verstat to your project. The agent installs this package at an exact version and follows `docs/install.md`. It will ask you some questions on the way, such as which actions it may take without asking you.
+Give your agent a link to the Verstat repository and ask it to start a project on Verstat, or to connect Verstat to your project. The agent installs this package at an exact version and follows `docs/install.md`. It will ask you some questions on the way, such as which actions it may take without asking you. The command `verstat` needs Node.js 24 or newer.
 
 ## Contents
 
