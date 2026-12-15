@@ -9,8 +9,10 @@ related: [node_modules/@verstat/method/docs/rules/documentation.md, node_modules
 Don't push a change that hasn't passed the gate. The gate is the command `verstat gate`, and git runs it before every push as the `pre-push` hook. It runs these in order and stops at the first failure:
 
 1. `verstat check` — the checks of the documentation (`node_modules/@verstat/method/docs/rules/documentation.md`) and of how Verstat is connected to the project;
-2. the project's `check`, `test` and `build` scripts from `package.json`, those that exist;
-3. the project's own commands, from `gate.commands` in `verstat.config.json`.
+2. the project's `check`, `test` and `build` scripts from `package.json`, those that exist, through the project's package manager;
+3. the project's own commands, from `gate.commands` in `verstat.config.json`, through the shell.
+
+`verstat gate` exits with 0 when everything passed, and with 1 at the first failure, which it names. The warnings and notices of `verstat check` don't stop it.
 
 - Don't bypass the gate — `git push --no-verify`, a disabled hook, a check switched off — unless the user tells you to for this push.
 - When the gate fails, fix the cause or report it. Don't push around it.

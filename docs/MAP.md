@@ -1,11 +1,11 @@
 ---
 type: map
-description: The root map of this repository — its documents, and the maps of the Verstat packages it uses. Read it to find a document.
+description: The root map of the repository — the documents outside sections, the maps of the sections, and the maps of the installed Verstat packages. Read it to find a document.
 ---
 
 # Map
 
-`verstat map` will build this file from the headers of the documents; until that command exists, it is written by hand.
+Built by `verstat map` from the headers of the documents. Don't edit it by hand: change a header and run `verstat map`.
 
 ## Documents
 

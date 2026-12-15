@@ -22,20 +22,31 @@ A project gets what it follows or uses. Into a package go:
 - `CHANGELOG.md` and `LICENSE`;
 - `docs/` — the rules, the procedures, the migration documents and the map;
 - `templates/`;
-- later, the built tools: `bin/` and `dist/`.
+- the built tools: `bin/`, the entry of a command, and `dist/`, which `build` compiles from `src/` and `prepack` builds again before every pack. `dist/` is not committed.
 
 These stay in the repository and are not published:
 
 - the decisions of the framework and their reasons;
 - this document, the release procedure, and how to write a rule;
-- the sources and tests of the tools.
+- the sources and tests of the tools, `src/` and `test/`.
+
+A package's runtime dependencies are installed into every project with it: add one only when the package can't do without it, and name what it is for in the report. `@verstat/method` depends on `yaml` alone, to read the headers of documents as the YAML they are.
 
 ## Files the agent reads through node_modules
 
 - Refer to a file of a package by its path from the project root, `node_modules/@verstat/<name>/...`, never by a relative link. In a file seen through a symlinked directory, a relative link resolves to the wrong place, and the agent's content search skips `node_modules` because git ignores it; the agent reliably reaches a file of a package only through a path that names it.
 - The package's `docs/MAP.md` lists every document of the package, and the root map of a project links to it.
-- Every document of a package has a header, like any document. The exceptions: `AGENTS.md`, the digest that is always loaded; `README.md`, which npmjs.com shows as GitHub Flavored Markdown, where a front matter is not part of the syntax; `CHANGELOG.md`, which changesets writes; and `templates/`.
+- Every document of a package has a header, like any document. The exceptions: `AGENTS.md`, the digest that is always loaded; `README.md`, which npmjs.com shows as GitHub Flavored Markdown, where a front matter is not part of the syntax; `CHANGELOG.md`, which changesets writes; and `templates/`. `verstat.config.json` of this repository lists the last three in `map.exclude`.
+
+## The packages in this repository's own checks
+
+This repository installs its packages from the workspace: `node_modules/@verstat/method` is a link to `packages/method`. `verstat check` and `verstat map` take a Verstat package whose source is in the repository for an installed one, and keep its documents apart from the repository's:
+
+- `verstat map` builds the package's map, `packages/<name>/docs/MAP.md`, from the headers of its documents, and lists them by the paths a project sees, `node_modules/@verstat/<name>/...`. The root map links to it as to the map of any installed package. Don't edit the map of a package by hand.
+- Its documents are checked like the repository's — the header, the links, the anchors — but in their headers and in its rules only the paths into Verstat packages are checked: the other paths name places in the project that installs the package, such as `docs/rules/`, and don't exist here.
+- `workspace:*` is the one version of a `@verstat` package that is not exact, and `verstat check` takes it; a project pins an exact version.
+- The notice of a newer version is not given here: this repository is the source of the versions.
 
 ## Before a release
 
-Check what a package will publish: run `pnpm pack` in its directory, and list the archive.
+Check what a package will publish: run `pnpm pack` in its directory, and list the archive. `prepack` builds `dist/` first.

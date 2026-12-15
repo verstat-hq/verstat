@@ -23,7 +23,7 @@ code: [<path/to/the/enumeration>]
 <a id="meanings"></a>
 ## Meanings
 
-<Only in a catalog: what each value means for the code, and where that is written.>
+<Only in a catalog, `kind: catalog`: what each value means for the code, and where that is written. In an enumeration, delete this section.>
 
 <a id="change-cost"></a>
 ## Cost of a change

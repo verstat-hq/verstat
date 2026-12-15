@@ -35,7 +35,7 @@ The template has two lists: actions you take only on the user's word, and action
 
 ## 4. The settings and the registry
 
-1. Copy `node_modules/@verstat/method/templates/verstat.config.json` to the project root. Add to `map.exclude` every Markdown file that is not a document of the project, such as a changelog written by a tool.
+1. Copy `node_modules/@verstat/method/templates/verstat.config.json` to the project root. Add to `map.exclude` every Markdown file that is not a document of the project: a changelog written by a tool, an issue template, the files of another agent's configuration.
 2. Copy `node_modules/@verstat/method/templates/ids.md` to `docs/ids.md`, and write the word for each relation in the language of the project's documentation. If the project doesn't say which language that is, ask the user, and write the answer into the project's part of `AGENTS.md`.
 
 ## 5. The headers and the map
@@ -43,11 +43,20 @@ The template has two lists: actions you take only on the user's word, and action
 1. Give every document of the project a header: its type, a description, and the fields its type requires (`node_modules/@verstat/method/docs/rules/documentation.md`). If the project has many documents, first count them, tell the user how much work it is, and agree on the order.
 2. Build the map: `verstat map`. It writes `docs/MAP.md` and the maps of the sections.
 
+Run the command `verstat` through the project's package manager: `pnpm exec verstat map`, `npx verstat map`, or the same with another one.
+
 ## 6. The gate
 
 Make git run `verstat gate` before every push (`node_modules/@verstat/method/docs/rules/gate.md`).
 
-- If the project has no hooks of its own: create `.githooks/pre-push` that runs `verstat gate` through the project's package manager, make it executable, and add `"prepare": "git config core.hooksPath .githooks"` to the scripts of `package.json`, so that every install sets the hook up. Run that git command once now.
+- If the project has no hooks of its own: create `.githooks/pre-push` that runs `verstat gate` through the project's package manager, make it executable, and add `"prepare": "git config core.hooksPath .githooks"` to the scripts of `package.json`, so that a fresh install sets the hook up. Run that git command once now: in a project that is already installed, the package manager may skip `prepare`. With pnpm, the hook is:
+
+  ```sh
+  #!/bin/sh
+  # The gate before a push: node_modules/@verstat/method/docs/rules/gate.md
+  exec pnpm exec verstat gate
+  ```
+
 - If the project already has hooks — its own `core.hooksPath` or a hook manager — add `verstat gate` to its pre-push hook instead, and tell the user.
 
 ## 7. The check and the report

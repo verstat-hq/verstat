@@ -12,7 +12,7 @@ This section is for an agent that was given a link to this repository to set up 
 
 To update Verstat in a project, follow `node_modules/@verstat/method/docs/update.md` in that project.
 
-Published: `@verstat/method` — the agent's rules, the rules of documentation, the gate before a push, templates, and the procedures to install and update Verstat. Planned, not published yet: `@verstat/kernel` (models and value types), `@verstat/i18n` (internationalization), `@verstat/ui` (the React design system).
+Published: `@verstat/method` — the agent's rules, the rules of documentation, the gate before a push, templates, the procedures to install and update Verstat, and the command `verstat`, which checks the documentation, builds its maps and runs the gate. Planned, not published yet: `@verstat/kernel` (models and value types), `@verstat/i18n` (internationalization), `@verstat/ui` (the React design system).
 
 ## Working on Verstat
 

@@ -72,18 +72,20 @@ code: [src/billing/money.ts, src/billing/rounding/]
 
 The map lists the documents with their descriptions, so that you know which file to read for more. Don't edit it by hand: `verstat map` builds it from the headers. `verstat check` fails when the map is behind the headers; then run `verstat map` and commit the result together with your change.
 
-- **The root map**, `docs/MAP.md`, lists the sections of the documentation, the documents that belong to no section, and the maps of the installed Verstat packages. The project's `AGENTS.md` imports it, so it is in context in every session.
-- **A section** is each directory directly under `docs/`, and `work/`, and each other top-level directory that holds documents. Its map, `MAP.md` in the section's directory, lists every document of the section; open it when you need a document from that section.
+- **The root map**, `docs/MAP.md`, lists the documents that belong to no section — those at the root and directly in `docs/` — then the maps of the sections, then the maps of the installed Verstat packages. The project's `AGENTS.md` imports it, so it is in context in every session.
+- **A section** is each directory directly under `docs/`, and each other top-level directory that holds documents, such as `work/`. Its map, `MAP.md` in the section's directory, lists every document of the section, from all its subdirectories; open it when you need a document from that section. The root map describes a section by the description of the section's `README.md`, or else by the number of its documents.
 - **Each Verstat package ships its own map**, such as `node_modules/@verstat/method/docs/MAP.md`.
+- **An entry** of a map is the path of a document from the project root and the description from its header. A map is sorted by path. `verstat map` removes the map of a section that has no documents left.
 
-Every document of the repository is on the map: `docs/`, task directories, the READMEs of packages and applications. Not on the map: the agent's instruction files (`AGENTS.md`, `CLAUDE.md`), skills, the maps themselves, files ignored by git, and the files listed in `map.exclude` of `verstat.config.json` — such as changelogs that a tool writes. Any other Markdown file left off the map is listed there by name or pattern.
+Every document of the repository is on the map: `docs/`, task directories, the READMEs of packages and applications. Not on the map: the agent's instruction files (`AGENTS.md`, `CLAUDE.md`), skills (a directory with a `SKILL.md`, with everything in it), the maps themselves, files ignored by git, and the files listed in `map.exclude` of `verstat.config.json`. Every other Markdown file is a document, and the check requires a header of it. List in `map.exclude`, by path or pattern, each Markdown file that is not a document: a changelog that a tool writes, an issue template, the files of another agent's configuration. A pattern matches a path from the project root: `*` within one directory, `**` across directories, and a trailing `/` everything under a directory. The check doesn't read the excluded files at all.
 
 ## Links
 
 - Link documents with relative Markdown links in the text; `prerequisites` and `related` in the header add what to read before and alongside.
 - Every link and anchor resolves, and so does every path in a header. A path to a document in a code comment resolves too; write it from the repository root.
-- A link inside backticks is an example, not a link; the check skips it.
-- A link to a section may use the anchor that Markdown makes from the heading. The check compares it with the heading and fails when the heading has changed.
+- A link inside backticks, in a code block or in an HTML comment is an example, not a link; the check skips it.
+- A link to a section may use the anchor that Markdown makes from the heading, the way GitHub makes it. The check compares it with the heading and fails when the heading has changed.
+- In code, the check reads the comments, found by the extension of the file: `//` and `/* */` in the languages of the C family — JavaScript, TypeScript, Java, Kotlin, Go, Rust, C, C++, C#, Swift, Dart, CSS and others; `#` in Python, Ruby, shell scripts, YAML and TOML; `--` in SQL and Lua; `<!-- -->` in HTML, XML and SVG; both kinds in Vue, Svelte, Astro and PHP. A line comment starts at the beginning of a line or after a space. In a comment, a path with a `/` that ends with `.md`, optionally with an anchor, is a path to a document.
 
 ## Numbered items
 
@@ -92,8 +94,9 @@ An item that other places refer to — a requirement, a decision within a docume
 - **The prefix is declared in the project's registry**, `docs/ids.md`, in the same change as the first item of its list. The registry is the only place where a prefix is given out. A prefix is a capital letter of any alphabet, optionally followed by one lowercase letter.
 - **The name holds only the subject and the number.** The kind of the items, the status and the owner of a list live in the registry: an item can change its kind — an assumption becomes a decision — without changing its name.
 - **A number is never reused or renumbered.** A withdrawn item stays, marked withdrawn, with its reason. The prefix of a retired list is not given out again: old documents and code still refer to it.
-- **Each item has an explicit anchor** right before it, made of the ASCII form of its prefix, which the registry records, and the number: `<a id="r14"></a>`. An anchor made from the text of a heading breaks at the first rewording; an explicit one survives any.
-- **Refer to an item with a link to its anchor**, such as `[R14](requirements.md#r14)`. A bare number outside its own document can't be opened and goes stale unnoticed. In a code comment, write the bare number: there are no links in code.
+- **Each item has an explicit anchor** right before it, made of the ASCII form of its prefix, which the registry records, and the number: `<a id="r14"></a>`. An anchor made from the text of a heading breaks at the first rewording; an explicit one survives any. An explicit anchor of one to three lowercase ASCII letters followed by digits is always the anchor of an item: the check fails when its letters are not the anchor form of a prefix in the registry, or when it stands outside the document that owns the list.
+- **Refer to an item with a link to its anchor**, such as `[R14](requirements.md#r14)`. A bare number outside its own document can't be opened and goes stale unnoticed. In a code comment, write the bare number: there are no links in code. A number of an open list in the text or in a code comment must be an item that exists; a number in backticks is an example.
+- **The registry is read by keys and anchors**, never by its headings: the table under `<a id="prefixes"></a>` has six columns — the prefix, its anchor form, the subject, the kind, the owner (a link to the document that holds the list) and the status, `open` or `retired`; the table under `<a id="relations"></a>` has two — the key of a relation and its word. The project has one registry, the document of `type: registry`.
 
 ### Relations
 
@@ -111,7 +114,7 @@ A link to an item may say how the referring place relates to the item: the word 
 | `illustrates` | an example; neither a norm nor a decision |
 | `blocks` | has to be done before the item |
 
-The set is closed: a word that is not in the registry is an error, not a new relation. With an open set, synonyms pile up — "implements", "covers", "realizes" — and a question such as "what implements R14" finds half of the answers. A link without a relation is fine where the connection is plain from the text; give the relation when the link should be found by such a question.
+The set is closed: a word that is not in the registry is an error, not a new relation. With an open set, synonyms pile up — "implements", "covers", "realizes" — and a question such as "what implements R14" finds half of the answers. A link without a relation is fine where the connection is plain from the text; give the relation when the link should be found by such a question. The text of a link to an item is the number alone, or a relation's word and the number; other words go outside the link.
 
 ## Domain cards
 
@@ -120,9 +123,9 @@ A domain card answers what an entity of the domain is, what state it is in, and 
 - **The card holds decisions, not the composition.** The composition is in the code; the card repeats only what a test can compare with the code — names, whether a field is required, defaults, the values of an enumeration — so that a divergence fails the test. Whether the card matches the code is a test of the project; `verstat check` checks the form of the card.
 - **What was rejected or postponed stays in the card, with its reason, in the same table as what is in force.** A field has one row for its whole life; without the rejected rows, the next change brings a field back as "obviously needed".
 - **The header** has three more fields. `kind`: `model` — an entity with records; `enum` — a list of values; `catalog` — an enumeration whose values carry meanings. `status` of the entity as a decision: `proposed`, `discussing`, `approved`, `implemented`, `deferred`, `parked` or `rejected`. `decided`: the date it was approved, required from `approved` on, `none` before that.
-- **Sections are found by anchors, not by headings**, so the headings are in the language of the documentation: `attributes`, `rules`, `permissions`, `questions` and `decisions` in a model; `values`, `meanings` (in a catalog only), `change-cost`, `questions` and `decisions` in an enumeration. A section has one table, and its columns are read by position, in the order of the template.
+- **Sections are found by anchors, not by headings**, so the headings are in the language of the documentation: `attributes`, `rules`, `permissions`, `questions` and `decisions` in a model; `values`, `meanings` (in a catalog only), `change-cost`, `questions` and `decisions` in an enumeration. The sections `attributes`, `values`, `questions` and `decisions` hold one table each, and its columns are read by position, in the order of the template: seven columns of attributes, three of values, three of questions and four of decisions; more columns may follow.
 - **Closed sets of values are written as keys**, in the rows too: statuses, `yes`, `no` and `conditional` for whether a field is required. A key doesn't get inflected or misspelled; a word does, and breaks the reading silently.
-- **Items are numbered by the card itself:** decisions and questions in one sequence, `m_<card>_<n>` in a model and `e_<card>_<n>` in an enumeration, where `<card>` is the file name. They take no prefix from the registry.
+- **Items are numbered by the card itself:** decisions and questions in one sequence, `m_<card>_<n>` in a model and `e_<card>_<n>` in an enumeration, where `<card>` is the file name — lowercase letters, digits and hyphens. They take no prefix from the registry. The first cell of a row of questions or decisions holds the anchor of its number.
 - **Never checked:** why, the rules of a value in words, the reasons of decisions. That is half of the card, and a green check says nothing about it.
 
 ## Task directories
@@ -180,18 +183,21 @@ Where a document reports coverage — a matrix of checks, an acceptance checklis
 
 `verstat check` fails when:
 
-- a document has no header, no `type` or no `description`, or lacks a field its type requires;
+- a document has no header, its header is not valid YAML, it has no `type` or no `description`, or it lacks a field its type requires;
 - a link, an anchor, a path in a header or a path in a code comment doesn't resolve;
 - a document is not on the map, or the map is behind the headers;
 - a number, a prefix or a relation word is not in the registry, or a number points to an item that doesn't exist;
 - every item of a task's checklist is closed, or something refers to a deleted task;
 - a section of an outdated or superseded document has no marker;
-- a path in `AGENTS.md` or in a rule doesn't exist;
-- what the agent reads at the start of every session — the entry `AGENTS.md`, the root map and the digests of the installed packages — is longer than the limit: 40,000 characters together by default, `startup.maxCharacters` in `verstat.config.json`;
-- the import lines in `AGENTS.md` don't match the installed `@verstat` packages;
-- a domain card breaks its form.
+- a path in `AGENTS.md`, in `CLAUDE.md` or in a rule doesn't exist: a code span with a `/`, such as `docs/ids.md`; a placeholder or a pattern, with `<`, `*` or `{`, is not a path;
+- what the agent reads at the start of every session — `CLAUDE.md`, the entry `AGENTS.md`, and what they import: the root map and the digests of the installed packages — is longer than the limit: 40,000 characters together by default, `startup.maxCharacters` in `verstat.config.json`;
+- the import lines in `AGENTS.md` don't match the installed `@verstat` packages, `AGENTS.md` doesn't import the root map, or `CLAUDE.md` doesn't import `AGENTS.md`;
+- a domain card breaks its form;
+- a `@verstat` package is not pinned to an exact version, the `@verstat` packages are at different versions, or the installed version is not the pinned one.
 
-It warns, without failing, when the code in a document's `code` field changed after the document. Don't let the number of warnings grow with your change.
+It warns, without failing, when the code in a document's `code` field changed after the document, by the dates of their last commits. Don't let the number of warnings grow with your change. It reports, without failing, when a newer version of Verstat is out: `node_modules/@verstat/method/docs/update.md`.
+
+Run the command through the project's package manager, such as `pnpm exec verstat check` or `npx verstat check`. It exits with 0 when the check passes, warnings and notices included, and with 1 when it fails; each problem names the file, the line and the check that found it.
 
 ## Templates
 

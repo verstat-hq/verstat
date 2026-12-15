@@ -1,6 +1,6 @@
 ---
 type: rule
-description: What a report on finished work names: what was done, what was not and why, what remains unchecked, and the assumptions. Read before reporting on a task.
+description: What a report on finished work names — what was done, what was not and why, what remains unchecked, and the assumptions. Read before reporting on a task.
 related: [node_modules/@verstat/method/docs/rules/verified-claims.md, node_modules/@verstat/method/docs/rules/task-scope.md]
 ---
 

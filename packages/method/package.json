@@ -1,7 +1,7 @@
 {
 	"name": "@verstat/method",
 	"version": "0.1.0",
-	"description": "The Verstat method: the agent's rules, the rules of documentation, the gate before a push, templates, and the procedures to install and update Verstat in a project.",
+	"description": "The Verstat method: the agent's rules, the rules of documentation, the gate before a push, templates, the procedures to install and update Verstat in a project, and the verstat command that checks the documentation, builds its maps and runs the gate.",
 	"license": "MIT",
 	"homepage": "https://github.com/verstat-hq/verstat/tree/main/packages/method#readme",
 	"bugs": "https://github.com/verstat-hq/verstat/issues",
@@ -11,20 +11,33 @@
 		"directory": "packages/method"
 	},
 	"type": "module",
+	"bin": {
+		"verstat": "bin/verstat.js"
+	},
 	"files": [
 		"AGENTS.md",
+		"bin",
+		"dist",
 		"docs",
 		"templates",
 		"README.md",
 		"LICENSE",
 		"CHANGELOG.md"
 	],
+	"engines": {
+		"node": ">=24"
+	},
 	"publishConfig": {
 		"access": "public"
 	},
 	"scripts": {
+		"build": "tsc -p tsconfig.build.json",
 		"check": "tsc",
+		"prepack": "tsc -p tsconfig.build.json",
 		"test": "vitest run"
+	},
+	"dependencies": {
+		"yaml": "^2.9.1"
 	},
 	"devDependencies": {
 		"@types/node": "^24.19.5",

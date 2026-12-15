@@ -41,4 +41,4 @@ A project gets only what it follows or uses. Don't put into a rule:
 ## Changing a rule
 
 - A change after which the documentation of existing projects stops passing the checks, or which requires a project to change something, is breaking. It comes with a migration document: `docs/releasing.md`.
-- When you add, rename or remove a rule, or change its description, update the digest and the package map, `packages/method/docs/MAP.md`.
+- When you add, rename or remove a rule, or change its description, update the digest, and run `verstat map`: it rebuilds the package map, `packages/method/docs/MAP.md`, from the headers.

@@ -17,6 +17,8 @@ interface Manifest {
 	name: string;
 	license?: string;
 	files?: string[];
+	bin?: Record<string, string>;
+	scripts?: Record<string, string>;
 	repository?: { type?: string; url?: string; directory?: string };
 	publishConfig?: { access?: string };
 	devDependencies?: Record<string, string>;
@@ -144,15 +146,25 @@ describe("package.json", () => {
 		});
 	});
 
-	it("publishes the digest, the docs, the templates, the readme, the license and the changelog", () => {
+	it("publishes the digest, the command, the docs, the templates, the readme, the license and the changelog", () => {
 		expect(manifest.files).toEqual([
 			"AGENTS.md",
+			"bin",
+			"dist",
 			"docs",
 			"templates",
 			"README.md",
 			"LICENSE",
 			"CHANGELOG.md",
 		]);
+	});
+
+	it("gives the command verstat, built into dist before it is packed", () => {
+		expect(manifest.bin).toEqual({ verstat: "bin/verstat.js" });
+		expect(read(join(packageDir, "bin", "verstat.js"))).toBe(
+			'#!/usr/bin/env node\nimport "../dist/cli.js";\n',
+		);
+		expect(manifest.scripts?.prepack).toBe(manifest.scripts?.build);
 	});
 
 	it("ships the same LICENSE as the repository", () => {

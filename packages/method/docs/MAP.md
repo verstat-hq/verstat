@@ -5,23 +5,18 @@ description: Every document of @verstat/method, with what it is about and when t
 
 # Map of @verstat/method
 
-`verstat map` will build this file from the headers of the documents; until that command exists, it is written by hand. The templates that the documents refer to are in `node_modules/@verstat/method/templates/`.
-
-## Rules
-
-- `node_modules/@verstat/method/docs/rules/verified-claims.md` — Don't state a fact about the code that you have not checked; mark what you have not checked as an assumption. Read when a report, a document or a plan of yours states facts about the code.
-- `node_modules/@verstat/method/docs/rules/task-scope.md` — Do exactly what the task asks; name related problems in the report instead of fixing them. Read when you notice a problem outside the task.
-- `node_modules/@verstat/method/docs/rules/work-report.md` — What a report on finished work names: what was done, what was not and why, what remains unchecked, and the assumptions. Read before reporting on a task.
-- `node_modules/@verstat/method/docs/rules/documentation-first.md` — Significant development starts with a document that the user approves, and only then code; what counts as significant. Read before starting a feature, choosing a library or a tool, or changing the architecture.
-- `node_modules/@verstat/method/docs/rules/documentation-with-code.md` — Update the documents that describe the code you change, and document what you add, in the same task and without being asked. Read when a change of code touches something a document describes.
-- `node_modules/@verstat/method/docs/rules/similar-code-is-not-an-argument.md` — Code nearby shows what is, not what should be; justify a choice by a rule, a decision or a reason. Read when you are about to follow a pattern because the code next to it does so.
-- `node_modules/@verstat/method/docs/rules/file-edits.md` — Edit files with the agent's edit tools, not through the shell; a script only for one uniform edit across many files. Read before changing files.
-- `node_modules/@verstat/method/docs/rules/decisions-and-consent.md` — Who decides what, what counts as permission, why silence is not consent, and the two lists of actions in the project's AGENTS.md. Read when you are not sure whether you may act.
-- `node_modules/@verstat/method/docs/rules/documentation.md` — How the project's documentation is kept — the types of documents, the header, the map, links and numbered items, domain cards, task directories, marks of outdated content — and what the check fails on. Read before you write, move or delete a document.
-- `node_modules/@verstat/method/docs/rules/gate.md` — Every change passes the gate before it is pushed — what the gate runs, how the project extends it, and why it is not bypassed. Read before a push, and when the gate fails.
-
-## Installing and updating
+Built by `verstat map` from the headers of the documents. Don't edit it by hand: change a header and run `verstat map`.
 
 - `node_modules/@verstat/method/docs/install.md` — How the agent connects a project to Verstat, new or existing, and checks that it is connected; there is no install command. Read when the user asks to start a project on Verstat or to connect Verstat to a project.
-- `node_modules/@verstat/method/docs/update.md` — How the agent updates the Verstat packages of a project — what to tell the user first, and how to step through breaking versions with their migration documents and the gate. Read when `verstat check` reports a newer version, or when the user asks to update Verstat.
 - `node_modules/@verstat/method/docs/migrations/README.md` — What a migration document of Verstat is and how it is named; there are none yet. Read when an update of Verstat crosses a breaking version.
+- `node_modules/@verstat/method/docs/rules/decisions-and-consent.md` — Who decides what, what counts as permission, why silence is not consent, and the two lists of actions in the project's AGENTS.md. Read when you are not sure whether you may act.
+- `node_modules/@verstat/method/docs/rules/documentation-first.md` — Significant development starts with a document that the user approves, and only then code; what counts as significant. Read before starting a feature, choosing a library or a tool, or changing the architecture.
+- `node_modules/@verstat/method/docs/rules/documentation-with-code.md` — Update the documents that describe the code you change, and document what you add, in the same task and without being asked. Read when a change of code touches something a document describes.
+- `node_modules/@verstat/method/docs/rules/documentation.md` — How the project's documentation is kept — the types of documents, the header, the map, links and numbered items, domain cards, task directories, marks of outdated content — and what the check fails on. Read before you write, move or delete a document.
+- `node_modules/@verstat/method/docs/rules/file-edits.md` — Edit files with the agent's edit tools, not through the shell; a script only for one uniform edit across many files. Read before changing files.
+- `node_modules/@verstat/method/docs/rules/gate.md` — Every change passes the gate before it is pushed — what the gate runs, how the project extends it, and why it is not bypassed. Read before a push, and when the gate fails.
+- `node_modules/@verstat/method/docs/rules/similar-code-is-not-an-argument.md` — Code nearby shows what is, not what should be; justify a choice by a rule, a decision or a reason. Read when you are about to follow a pattern because the code next to it does so.
+- `node_modules/@verstat/method/docs/rules/task-scope.md` — Do exactly what the task asks; name related problems in the report instead of fixing them. Read when you notice a problem outside the task.
+- `node_modules/@verstat/method/docs/rules/verified-claims.md` — Don't state a fact about the code that you have not checked; mark what you have not checked as an assumption. Read when a report, a document or a plan of yours states facts about the code.
+- `node_modules/@verstat/method/docs/rules/work-report.md` — What a report on finished work names — what was done, what was not and why, what remains unchecked, and the assumptions. Read before reporting on a task.
+- `node_modules/@verstat/method/docs/update.md` — How the agent updates the Verstat packages of a project — what to tell the user first, and how to step through breaking versions with their migration documents and the gate. Read when `verstat check` reports a newer version, or when the user asks to update Verstat.

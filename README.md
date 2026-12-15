@@ -9,7 +9,7 @@ A framework for agentic development: code and a method. A project on Verstat get
 
 ## Packages
 
-- [`@verstat/method`](packages/method) — the method: the agent's rules, the rules of documentation, the gate, templates, and the procedures to install and update Verstat in a project.
+- [`@verstat/method`](packages/method) — the method: the agent's rules, the rules of documentation, the gate, templates, the procedures to install and update Verstat in a project, and the command `verstat` that checks the documentation, builds its maps and runs the gate.
 
 Planned: `@verstat/kernel` (models and value types), `@verstat/i18n` (internationalization), and `@verstat/ui` (the React design system).
 
