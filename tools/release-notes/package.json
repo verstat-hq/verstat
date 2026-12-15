@@ -1,0 +1,17 @@
+{
+	"name": "release-notes",
+	"version": "0.0.0",
+	"private": true,
+	"description": "The tool of this repository for the notes of a release: it checks that every changeset carries an upgrade note, gives the changelog only the first line of a changeset, and at a release lays the notes out into the upgrade note of each package's new version.",
+	"type": "module",
+	"scripts": {
+		"check": "tsc",
+		"test": "vitest run"
+	},
+	"devDependencies": {
+		"@types/node": "^24.19.5",
+		"typescript": "^7.0.2",
+		"vite": "^8.4.2",
+		"vitest": "^5.1.2"
+	}
+}

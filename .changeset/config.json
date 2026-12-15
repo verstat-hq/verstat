@@ -3,7 +3,7 @@
 	"baseBranch": "main",
 	"access": "public",
 	"format": false,
-	"changelog": "@changesets/cli/changelog",
+	"changelog": "../tools/release-notes/src/changelog.ts",
 	"commit": false,
 	"ignore": [],
 	"fixed": [["@verstat/*"]],

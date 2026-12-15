@@ -66,8 +66,11 @@ jobs:
           node-version-file: .nvmrc
           package-manager-cache: false
       - run: pnpm install --frozen-lockfile
+      # version-packages runs `changeset version`, then writes the upgrade note of every new version
+      # from the notes of the changesets and builds the maps again: docs/releasing.md.
       - uses: changesets/action/version@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
+          script: pnpm run version-packages
           commit-message: "chore: release packages"
           pr-title: "chore: release packages"
 

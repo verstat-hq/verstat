@@ -13,7 +13,8 @@
 		"lint": "biome ci .",
 		"format": "biome check --write .",
 		"verify": "biome ci . && turbo run check test build",
-		"changeset": "changeset"
+		"changeset": "changeset",
+		"version-packages": "node tools/release-notes/src/cli.ts version"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.11",

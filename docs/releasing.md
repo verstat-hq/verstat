@@ -1,7 +1,7 @@
 ---
 type: guide
-description: How the @verstat packages are released — changesets, one version for all packages, breaking changes and their migration documents, trusted publishing — and who decides when. Read before writing a changeset or preparing a release.
-related: [docs/packaging.md, docs/writing-rules.md]
+description: How the @verstat packages are released — one version for all packages, a changeset with an upgrade note for every change, breaking changes, what the release does with the notes and who reads them before it, trusted publishing — and who decides when. Read before writing a changeset or preparing a release.
+related: [docs/packaging.md, docs/writing-rules.md, packages/method/docs/update.md]
 ---
 
 # Releasing
@@ -12,21 +12,59 @@ All `@verstat/*` packages share one version: they form one `fixed` group in `.ch
 
 ## A changeset with every published change
 
-- Write a changeset, `pnpm changeset`, with every change to what a package publishes.
-- Its text becomes the changelog that the agents of projects read when they update Verstat (`node_modules/@verstat/method/docs/update.md`). Say what changes in the agent's behavior or in the project, not which files changed.
+Write a changeset with every change to what a package publishes: `pnpm changeset` asks which packages the change touches and how big it is, and writes `.changeset/<name>.md`. Under its header, a changeset carries two texts:
+
+- **The first line** goes into the changelog of each package it names: what changes in the agent's behavior or in the project, in one line — not which files changed.
+- **The upgrade note**, right under the first line, is what the agent of a project follows to move to the version that releases the change: `packages/method/docs/update.md`. It has four parts, each starting a line with its label, in this order:
+  - `**What changes.**` — what changes for a project;
+  - `**Where to find it.**` — which projects it concerns, and how to find each place in a project: an import, a component, a setting;
+  - `**What to do.**` — the steps in order, with a script where the edit touches many files; or `Nothing.`;
+  - `**How to check.**` — what to check at each place, and with what: a test, a screen in the browser; or `Nothing.`.
+
+Write the note with the change, not at the release: by then nobody remembers where to look. When there is nothing to do or to check, write so: an empty part can't be told from a forgotten one. A change of a breaking release looks like this:
+
+```markdown
+---
+"@verstat/method": minor
+---
+
+Fail on a description longer than 300 characters.
+
+**What changes.** `verstat check` fails on a document whose description is longer than 300 characters.
+
+**Where to find it.** Every project: `verstat check` names each such document.
+
+**What to do.**
+
+1. Run `verstat check`.
+2. Shorten each description it names: what the document is about and when to read it.
+3. Run `verstat map`.
+
+**How to check.** `verstat check` passes, and the map shows the new descriptions.
+```
+
+- Write paths from the project root, in backticks, such as `node_modules/@verstat/method/docs/rules/gate.md`. A relative link breaks when the note is read through `node_modules`.
+- A change that touches two packages in different ways gets a changeset for each: a note goes to every package its changeset names.
+- The size: `patch` for a change that breaks nothing; `minor` for a breaking change while the version is 0.x; `major` only when the user decides that Verstat reaches 1.0.
+- The gate checks every changeset: `node tools/release-notes/src/cli.ts check`, from `gate.commands` of `verstat.config.json`, fails on a changeset whose note is missing, has a part missing or empty, or links relatively.
 - Changes accumulate, and are released in a batch.
 
 ## Breaking changes
 
 A change is breaking when existing projects have to change something after it: their documentation stops passing the checks, a field or a key of the header changes, a procedure or a template changes what a project holds. The rules of the method are versioned like an API.
 
-- A breaking change comes with a migration document, `packages/method/docs/migrations/<version>.md`, named by the version the release will get: in 0.x, the next middle number. If the document for that version already exists, add to it. It says what changed and what to do in a project, step by step. Add it to the package map.
-- When the change is mechanical and touches many files, write a script for it as well. The first such script brings the command `verstat migrate`.
+- The upgrade note of a breaking change says, step by step, what to do in a project and how to check each place. The agent of a project follows it at the step of the update that crosses the breaking version, together with the notes of the fixes the step covers.
+- When the edit is mechanical and touches many files, the note brings a script for it. The first such script brings the command `verstat migrate`.
 - A stricter check is better introduced as a warning first, but it doesn't have to be: a project that doesn't want a breaking version stays on its exact version.
 
 ## The release
 
-- With changesets pending on `main`, the release workflow, `.github/workflows/release.yml`, opens a release pull request: the new version, the changelogs, the migration documents. Keep it ready as changes accumulate.
+- With changesets pending on `main`, the release workflow, `.github/workflows/release.yml`, opens a release pull request, and updates it as changesets come. Its version job runs `pnpm run version-packages`, which is `tools/release-notes`:
+  1. `changeset version` raises the version of every package, writes the changelogs from the first lines of the changesets, through `tools/release-notes/src/changelog.ts` named in `.changeset/config.json`, and deletes the changesets;
+  2. every published package whose version rose gets the upgrade note of its new version, `docs/upgrades/<version>.md`, made of the notes of the changesets that named it, the breaking changes first; a package that no changeset named gets a note that nothing changed in it;
+  3. the maps are built again, as the notes are documents of the packages.
+- Before the release, the agent that prepares it reads the notes of the new version whole, package by package, and fixes them in the release pull request: steps that contradict each other or depend on each other's order, places a project can't find, checks that don't say with what. The user sees the notes in the pull request.
+- To see what a release will write, run `pnpm run version-packages` in a temporary clone: it raises the versions and deletes the changesets.
 - Merging the release pull request publishes the new versions. Push to `main`, merge the release pull request, and publish only on the user's word: publishing is public, and the user chooses the moment for a batch.
 - The workflow publishes through npm trusted publishing, without tokens. The trusted publisher on npmjs.com names `release.yml` and must allow "npm publish", while a new one allows only staged publishing. It expires unless a publish uses it within two days, so attach it when a release is ready.
 - The first publication of a new package can't go through the workflow: npm attaches a trusted publisher only to a package that already exists. The user signs in to npm and publishes it from their machine, and the trusted publisher is attached after that.

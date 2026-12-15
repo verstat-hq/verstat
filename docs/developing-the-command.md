@@ -7,7 +7,7 @@ code: [packages/method/src/, packages/method/bin/verstat.js, packages/method/tes
 
 # Developing the command verstat
 
-The command `verstat` is part of `@verstat/method`. What it does for a project is in [its reference](../packages/method/docs/command.md), and what its check requires is in [the rule of documentation](../packages/method/docs/rules/documentation.md). This document is about its code: how it is built and how to change it. Projects don't get it.
+The command `verstat` is part of `@verstat/method`. What it does for a project is in [its reference](../packages/method/docs/command.md), and what its check requires is in [the rule of documentation](../packages/method/docs/rules/documentation.md). This document is about its code: how it is built and how to change it. Projects don't get it. The other code of this repository is not the command: `tools/release-notes`, which checks the changesets and writes the upgrade notes at a release, is described in [releasing](releasing.md).
 
 ## How it is built
 

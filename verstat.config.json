@@ -11,6 +11,6 @@
 		"maxCharacters": 40000
 	},
 	"gate": {
-		"commands": ["pnpm lint"]
+		"commands": ["pnpm lint", "node tools/release-notes/src/cli.ts check"]
 	}
 }
