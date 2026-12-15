@@ -41,6 +41,23 @@ describe("reading Markdown", () => {
 		]);
 	});
 
+	it("takes `<!--` in a code span for code, not for the start of a comment", () => {
+		const markdown = parseMarkdown(
+			[
+				"# Title",
+				"",
+				"A comment starts with `<!--`, written ``as `<!--` here``.",
+				"",
+				"## After the code spans",
+				"",
+				"[a](a.md) <!-- a note with `code` and [b](b.md) --> [c](c.md)",
+				"Then <!-- `[d](d.md) --> [e](e.md) `",
+			].join("\n"),
+		);
+		expect([...anchorsOf(markdown)]).toEqual(["title", "after-the-code-spans"]);
+		expect(linksOf(markdown).map((link) => link.destination)).toEqual(["a.md", "c.md", "e.md"]);
+	});
+
 	it("resolves a link from the file that holds it", () => {
 		expect(resolveLink("docs/guides/a.md", "../b.md#part")).toEqual({
 			path: "docs/b.md",

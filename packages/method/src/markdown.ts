@@ -78,7 +78,11 @@ function readHeader(lines: string[]): Pick<Markdown, "header" | "headerEnd" | "h
 	}
 }
 
-/** Blanks the header, fenced code blocks and HTML comments, keeping the line numbers. */
+/**
+ * Blanks the header, fenced code blocks and HTML comments, keeping the line numbers. A line is read
+ * from left to right, as CommonMark reads it: a `<!--` inside a code span is code, not the start of
+ * a comment, and a backtick inside a comment is part of the comment.
+ */
 function mask(lines: string[], headerEnd: number): string[] {
 	const masked: string[] = [];
 	let fence: { char: string; length: number } | undefined;
@@ -111,7 +115,7 @@ function mask(lines: string[], headerEnd: number): string[] {
 				rest = rest.slice(end + 3);
 				comment = false;
 			} else {
-				const start = rest.indexOf("<!--");
+				const start = commentStart(rest);
 				if (start === -1) {
 					kept += rest;
 					break;
@@ -126,20 +130,38 @@ function mask(lines: string[], headerEnd: number): string[] {
 	return masked;
 }
 
-/** Splits a line into its prose, with each code span replaced by a space, and the spans' contents. */
-export function splitCodeSpans(line: string): { prose: string; spans: string[] } {
-	let prose = "";
-	const spans: string[] = [];
+/** Where an HTML comment starts in a piece of a line: the first `<!--` outside a code span, or -1. */
+function commentStart(text: string): number {
+	let at = text.indexOf("<!--");
+	for (const span of codeSpansOf(text)) {
+		if (at === -1 || at < span.start) break;
+		if (at < span.end) at = text.indexOf("<!--", span.end);
+	}
+	return at;
+}
+
+/** A code span of a line: from its opening backticks to the end of its closing ones. */
+interface CodeSpan {
+	start: number;
+	end: number;
+	content: string;
+}
+
+/**
+ * The code spans of a line, in order: a run of backticks opens one, and the next run of the same
+ * length closes it. A backslash escapes the character after it, and a run with no closing one is
+ * text.
+ */
+function codeSpansOf(line: string): CodeSpan[] {
+	const spans: CodeSpan[] = [];
 	let i = 0;
 	while (i < line.length) {
 		const char = line[i] ?? "";
 		if (char === "\\" && i + 1 < line.length) {
-			prose += line.slice(i, i + 2);
 			i += 2;
 			continue;
 		}
 		if (char !== "`") {
-			prose += char;
 			i += 1;
 			continue;
 		}
@@ -160,15 +182,25 @@ export function splitCodeSpans(line: string): { prose: string; spans: string[] }
 			from = at + run;
 		}
 		if (close === -1) {
-			prose += ticks;
 			i += length;
 			continue;
 		}
-		spans.push(line.slice(i + length, close).trim());
-		prose += " ";
+		spans.push({ start: i, end: close + length, content: line.slice(i + length, close).trim() });
 		i = close + length;
 	}
-	return { prose, spans };
+	return spans;
+}
+
+/** Splits a line into its prose, with each code span replaced by a space, and the spans' contents. */
+export function splitCodeSpans(line: string): { prose: string; spans: string[] } {
+	const spans = codeSpansOf(line);
+	let prose = "";
+	let from = 0;
+	for (const span of spans) {
+		prose += `${line.slice(from, span.start)} `;
+		from = span.end;
+	}
+	return { prose: prose + line.slice(from), spans: spans.map((span) => span.content) };
 }
 
 export interface Link {
