@@ -1,7 +1,7 @@
 {
 	"map": {
 		"exclude": [
-			".changeset/README.md",
+			".changeset/",
 			"packages/*/CHANGELOG.md",
 			"packages/*/README.md",
 			"packages/*/templates/**"
