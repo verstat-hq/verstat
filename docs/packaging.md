@@ -1,7 +1,7 @@
 ---
 type: guide
 description: What goes into a published @verstat package and what stays in this repository, what every package must have, and how a package is added. Read before adding a package or changing what a package publishes.
-related: [docs/releasing.md, docs/writing-rules.md, docs/decisions/0001-code-and-method.md, docs/decisions/0004-mit-license.md, docs/decisions/0005-npm-registry.md, docs/decisions/0011-checks-and-the-gate-in-the-method.md, docs/decisions/0012-skills-in-packages.md]
+related: [docs/releasing.md, docs/writing-rules.md, docs/git.md, docs/decisions/0024-git.md, docs/decisions/0001-code-and-method.md, docs/decisions/0004-mit-license.md, docs/decisions/0005-npm-registry.md, docs/decisions/0011-checks-and-the-gate-in-the-method.md, docs/decisions/0012-skills-in-packages.md]
 ---
 
 # Packaging
@@ -55,12 +55,12 @@ This repository installs its packages from the workspace: `node_modules/@verstat
 ## Adding a package
 
 1. Make its source, `packages/<name>`, with what every published package has: a `package.json` with the name, the license, `publishConfig`, `repository` and `files`; a copy of the root `LICENSE`; `README.md` for npmjs.com. Its version is the one all `@verstat` packages share now: the `fixed` group of `.changeset/config.json` takes every `@verstat/*` package in.
-2. Write its documents: `docs/install.md`; the upgrade note of the version it starts at, which says that this is the first version of the package and that it is installed by its `install.md`, as `packages/method/docs/upgrades/0.1.0.md` does; for a package of code, the description of its module. Give it a digest, `AGENTS.md`, only if it has rules; then its `install.md` tells the agent of a project to add the import line of the digest.
+2. Write its documents: `docs/install.md`; the upgrade note of the version it starts at, which says that the package is not published at that version, and that its first release is the next one, installed by its `install.md`; for a package of code, the description of its module. Give it a digest, `AGENTS.md`, only if it has rules; then its `install.md` tells the agent of a project to add the import line of the digest.
 3. Install it at the root from the workspace: add `"@verstat/<name>": "workspace:*"` to `devDependencies` of the root `package.json`, and run `pnpm install`. Until then `verstat check` fails: its source is here, and the root doesn't install it.
 4. Run `verstat map`: it builds the map of the package, and the root map links to it.
 5. Give it tests of what it publishes, as `packages/method/test/package.test.ts` does for the method: the manifest, the license, the files that its documents name.
 6. Write a changeset that names it, with the upgrade note of its first release: what the package gives a project, and that it is installed by its `install.md`.
-7. The first publication of a new package goes from the user's machine, and the trusted publisher is attached after it: `docs/releasing.md`.
+7. Its first release goes from the user's machine, from the branch of the release pull request before it is merged, with its tag and its GitHub release made by hand; the trusted publisher is attached after it: `docs/releasing.md`.
 
 ## Before a release
 

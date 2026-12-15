@@ -1,7 +1,7 @@
 ---
 type: guide
 description: How the @verstat packages are released — one version for all packages, a changeset with an upgrade note for every change, breaking changes, what the release does with the notes and who reads them before it, the workflows and trusted publishing — and who decides when. Read before writing a changeset or preparing a release.
-related: [docs/packaging.md, docs/writing-rules.md, packages/method/docs/update.md, docs/decisions/0005-npm-registry.md, docs/decisions/0006-versions-and-releases.md, docs/decisions/0008-upgrade-notes.md]
+related: [docs/packaging.md, docs/writing-rules.md, docs/git.md, packages/method/docs/update.md, docs/decisions/0005-npm-registry.md, docs/decisions/0006-versions-and-releases.md, docs/decisions/0008-upgrade-notes.md, docs/decisions/0024-git.md]
 ---
 
 # Releasing
@@ -67,7 +67,35 @@ A change is breaking when existing projects have to change something after it: t
 - To see what a release will write, run `pnpm run version-packages` in a temporary clone: it raises the versions and deletes the changesets.
 - Merging the release pull request publishes the new versions. Push to `main`, merge the release pull request, and publish only on the user's word: publishing is public, and the user chooses the moment for a batch.
 - The workflow publishes through npm trusted publishing, without tokens. The trusted publisher on npmjs.com names `release.yml` and must allow "npm publish", while a new one allows only staged publishing. It expires unless a publish uses it within two days, so attach it when a release is ready.
-- The first publication of a new package can't go through the workflow: npm attaches a trusted publisher only to a package that already exists. The user signs in to npm and publishes it from their machine, and the trusted publisher is attached after that.
+- The first publication of a new package can't go through the workflow: npm attaches a trusted publisher only to a package that already exists. It goes from the user's machine, with its tag and its GitHub release made by hand: the next section.
+
+## The first publication of a package
+
+The user signs in to npm and confirms the second factor; the agent prepares and runs the commands. Publishing and pushing are each on the user's word.
+
+1. Have the version ready: the commit whose `package.json` gives the package its first version, with the entry of that version in its `CHANGELOG.md` and its upgrade note, with the gate passed on it. For the first package of the repository, it is the release commit on `main`. For a package that comes later, it is the release pull request that gives the package its version: check its branch out before it is merged.
+2. Publish the package before that commit reaches `main` on GitHub. Otherwise the release workflow finds a version that npm doesn't have, tries to publish it without a trusted publisher, and fails. `prepack` builds the package first; `--no-git-checks` lets pnpm publish from a commit that is not on the remote `main` yet:
+
+   ```sh
+   pnpm --filter @verstat/<name> publish --access public --no-git-checks
+   ```
+
+3. Push the commit, or merge the release pull request. The workflow publishes the other packages, and skips a version that npm already has.
+4. Make the tag of the package on that commit, and push it. `changeset tag` makes only the tags of the current versions that don't exist yet, so fetch the tags first:
+
+   ```sh
+   git fetch --tags
+   pnpm changeset tag
+   git push origin "@verstat/<name>@<version>"
+   ```
+
+5. Make its GitHub release, named by the tag, with the entry of the version in `packages/<name>/CHANGELOG.md` as its text, saved to a file:
+
+   ```sh
+   gh release create "@verstat/<name>@<version>" --verify-tag --title "@verstat/<name>@<version>" --notes-file <the entry>
+   ```
+
+6. Attach the trusted publisher on npmjs.com when the next release is ready, as above. From then on the workflow publishes the package, and makes its tags and releases.
 
 ## The workflows
 

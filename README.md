@@ -26,7 +26,7 @@ pnpm install
 pnpm verify
 ```
 
-`pnpm install` also sets up the gate that git runs before every push, `.githooks/pre-push`; CI runs the same file. A change to a published package needs a changeset, `pnpm changeset`, with the upgrade note that a project follows to move to the version: [docs/releasing.md](docs/releasing.md). Releases are published from GitHub Actions. Why the framework is built as it is: [docs/decisions/](docs/decisions/README.md).
+`pnpm install` also sets up the gate that git runs before every push, `.githooks/pre-push`; CI runs the same file. A change to a published package needs a changeset, `pnpm changeset`, with the upgrade note that a project follows to move to the version: [docs/releasing.md](docs/releasing.md). Releases are published from GitHub Actions. How this repository uses git — the branch, the commits, the tags: [docs/git.md](docs/git.md). Why the framework is built as it is: [docs/decisions/](docs/decisions/README.md).
 
 ## License
 

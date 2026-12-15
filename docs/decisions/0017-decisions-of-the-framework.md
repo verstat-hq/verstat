@@ -37,5 +37,5 @@ The decisions stay out of the packages ([0011](0011-checks-and-the-gate-in-the-m
 ## Consequences
 
 - The reasons of the framework outlive the task directories in which they were found.
-- The guides to developing the framework: [developing the command](../developing-the-command.md), [packaging](../packaging.md), [releasing](../releasing.md) and [writing rules](../writing-rules.md). The rules of working with git are still to be written.
+- The guides to developing the framework: [developing the command](../developing-the-command.md), [packaging](../packaging.md), [releasing](../releasing.md), [writing rules](../writing-rules.md), and the rules of working with git, [git](../git.md), decided in [0024](0024-git.md).
 - A new part of the framework comes with a guide to developing it.
