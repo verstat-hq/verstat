@@ -81,11 +81,11 @@ The user signs in to npm and confirms the second factor; the agent prepares and 
    ```
 
 3. Push the commit, or merge the release pull request. The workflow publishes the other packages, and skips a version that npm already has.
-4. Make the tag of the package on that commit, and push it. `changeset tag` makes only the tags of the current versions that don't exist yet, so fetch the tags first:
+4. Make the tag of the package on that commit, and push it. `changeset git-tag` makes only the tags of the current versions that don't exist yet, so fetch the tags first; its old name, `changeset tag`, still works but is deprecated:
 
    ```sh
    git fetch --tags
-   pnpm changeset tag
+   pnpm changeset git-tag
    git push origin "@verstat/<name>@<version>"
    ```
 
