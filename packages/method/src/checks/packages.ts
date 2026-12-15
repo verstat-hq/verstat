@@ -5,11 +5,12 @@ import { readJsonObject, type VerstatPackage } from "../project.js";
 
 /**
  * A Verstat package whose source is in the repository — which only the repository of Verstat has —
- * ships documents with headers, on a map of their own, and the root installs it from its source,
- * so that its documents are checked and mapped as the package's. The map itself is held by the
- * check of the maps. A project gets its packages from the registry, and what they ship is not
- * checked there: a package without a map is a defect of Verstat, and a project's gate doesn't fail
- * on it.
+ * ships documents with headers, on a map of their own: among them install.md, how an agent installs
+ * it in a project, and the upgrade note of its current version, both in its own docs directory. The
+ * root installs it from its source, so that its documents are checked and mapped as the package's.
+ * The map itself is held by the check of the maps. A project gets its packages from the registry,
+ * and what they ship is not checked there: a package without a map is a defect of Verstat, and a
+ * project's gate doesn't fail on it.
  */
 
 const CHECK = "packages";
@@ -41,6 +42,24 @@ export function checkPackages(cx: Context): void {
 				"error",
 				CHECK,
 				`${name} has no documents: a Verstat package ships its documents, each with a header, and the map of them that \`verstat map\` builds`,
+				path,
+			);
+			continue;
+		}
+		const isDocument = (file: string) => cx.byPath.get(file)?.kind === "document";
+		if (!isDocument(`${pkg.source}/docs/install.md`)) {
+			cx.report(
+				"error",
+				CHECK,
+				`${name} has no docs/install.md: every Verstat package says how an agent installs it in a project`,
+				path,
+			);
+		}
+		if (!isDocument(`${pkg.source}/docs/upgrades/${pkg.version}.md`)) {
+			cx.report(
+				"error",
+				CHECK,
+				`${name} ${pkg.version} has no upgrade note, docs/upgrades/${pkg.version}.md: every version of a Verstat package has one, which the release writes from the changesets`,
 				path,
 			);
 		}

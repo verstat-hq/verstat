@@ -152,6 +152,10 @@ describe("a Verstat package whose source is in the repository", () => {
 			"# The gate\n\nA project keeps its rules in `docs/rules/` and runs `node_modules/@verstat/method/docs/install.md`.\n",
 		),
 		"packages/method/docs/install.md": doc({ type: "guide", description: "Installing." }),
+		"packages/method/docs/upgrades/0.3.0.md": doc({
+			type: "guide",
+			description: "Moving to 0.3.0.",
+		}),
 		"verstat.config.json": JSON.stringify({ map: { exclude: ["packages/*/README.md"] } }),
 	};
 
@@ -189,6 +193,7 @@ describe("a Verstat package whose source is in the repository", () => {
 				"packages/method/AGENTS.md": "# The method\n\nThe digest of the rules.\n",
 				"packages/method/docs/rules/gate.md": null,
 				"packages/method/docs/install.md": null,
+				"packages/method/docs/upgrades/0.3.0.md": null,
 			},
 			{ map: false },
 		);
@@ -196,6 +201,28 @@ describe("a Verstat package whose source is in the repository", () => {
 		buildMaps(root);
 		expect(all(await run(root))).toEqual([
 			"error [packages] packages/method/package.json: @verstat/method has no documents: a Verstat package ships its documents, each with a header, and the map of them that `verstat map` builds",
+		]);
+	});
+
+	it("fails when it has no install.md and no upgrade note of its version", async () => {
+		const root = project(
+			{
+				...METHOD,
+				"packages/method/AGENTS.md": "# The method\n\nThe digest of the rules.\n",
+				"packages/method/docs/install.md": null,
+				"packages/method/docs/upgrades/0.3.0.md": null,
+				"packages/method/docs/upgrades/0.2.0.md": doc({
+					type: "guide",
+					description: "Moving to 0.2.0.",
+				}),
+			},
+			{ map: false },
+		);
+		link(root, "@verstat/method", "packages/method");
+		buildMaps(root);
+		expect(found(await run(root), "packages")).toEqual([
+			"packages/method/package.json @verstat/method has no docs/install.md: every Verstat package says how an agent installs it in a project",
+			"packages/method/package.json @verstat/method 0.3.0 has no upgrade note, docs/upgrades/0.3.0.md: every version of a Verstat package has one, which the release writes from the changesets",
 		]);
 	});
 

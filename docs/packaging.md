@@ -13,6 +13,8 @@ related: [docs/releasing.md, docs/writing-rules.md]
 - A copy of the root `LICENSE`: npm packs the license from the package directory only. The package's tests compare the two.
 - The list of what it publishes, in `files`.
 - Its documents, in `docs/`, each with a header like any document, and their map, `docs/MAP.md`, which `verstat map` builds from the headers. The root map of a project links to the map of every installed package, and the agent of the project finds a document of the package through it. Without a header and not on the map: `AGENTS.md`, the digest that is always loaded; `README.md`, which npmjs.com shows as GitHub Flavored Markdown, where a front matter is not part of the syntax; `CHANGELOG.md`, which changesets writes; and `templates/`. `verstat.config.json` of this repository lists the last three in `map.exclude`.
+- `docs/install.md`: how an agent installs the package in a project. An installation goes from scratch, by the `install.md` of the version being installed, so it needs no history of versions.
+- The upgrade note of every version, `docs/upgrades/<version>.md`: for each change, what changes for a project, where to find it, what to do and how to check it; a version that changed nothing in the package says so. The release writes the notes from the changesets: `docs/releasing.md`. A package that a project updates follows them: `packages/method/docs/update.md`.
 - A package of code, such as `@verstat/kernel` or `@verstat/i18n`, describes its module in a document of `type: module`: what the package does and how it is used. The React design system, `@verstat/ui`, also describes each of its components, in a document of `type: component`.
 - The digest of its rules, `AGENTS.md`, only if the package has rules: a project imports the digest of every installed package into every session, and `verstat check` requires that import for every digest a package has.
 
@@ -23,7 +25,7 @@ A project gets what it follows or uses. Into a package go:
 - `AGENTS.md` — the digest of its rules;
 - `README.md` — for people on npmjs.com;
 - `CHANGELOG.md` and `LICENSE`;
-- `docs/` — the rules, the procedures, the reference of the command, the migration documents and the map;
+- `docs/` — the rules, the procedures, the reference of the command, the upgrade notes and the map;
 - `templates/`;
 - the built tools: `bin/`, the entry of a command, and `dist/`, which `build` compiles from `src/` and `prepack` builds again before every pack. `dist/` is not committed.
 
@@ -47,7 +49,7 @@ This repository installs its packages from the workspace: `node_modules/@verstat
 - Its documents are checked like the repository's — the header, the links, the anchors — but in their headers and in its rules only the paths into Verstat packages are checked: the other paths name places in the project that installs the package, such as `docs/rules/`, and don't exist here.
 - `workspace:*` is the one version of a `@verstat` package that is not exact, and `verstat check` takes it; a project pins an exact version.
 - The notice of a newer version is not given here: this repository is the source of the versions.
-- `verstat check` fails when such a package has no documents, and when the source of a `@verstat` package is in the repository but the root doesn't install it from there: its documents would be checked as the repository's own, and the package would get no map. That the map of the package exists and follows the headers is checked like any map.
+- `verstat check` fails when such a package has no documents, no `docs/install.md`, or no upgrade note of its current version, and when the source of a `@verstat` package is in the repository but the root doesn't install it from there: its documents would be checked as the repository's own, and the package would get no map. That the map of the package exists and follows the headers is checked like any map.
 - A project gets the packages from the registry, and `verstat check` doesn't check what they ship: a package without a map is a defect of Verstat, which the checks here hold, and the gate of a project doesn't fail on it; the root map of the project just doesn't list the package.
 
 ## Before a release
