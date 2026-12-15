@@ -23,7 +23,7 @@ A project gets what it follows or uses. Into a package go:
 - `AGENTS.md` — the digest of its rules;
 - `README.md` — for people on npmjs.com;
 - `CHANGELOG.md` and `LICENSE`;
-- `docs/` — the rules, the procedures, the migration documents and the map;
+- `docs/` — the rules, the procedures, the reference of the command, the migration documents and the map;
 - `templates/`;
 - the built tools: `bin/`, the entry of a command, and `dist/`, which `build` compiles from `src/` and `prepack` builds again before every pack. `dist/` is not committed.
 

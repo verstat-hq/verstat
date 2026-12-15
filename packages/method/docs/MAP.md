@@ -7,6 +7,7 @@ description: Every document of @verstat/method, with what it is about and when t
 
 Built by `verstat map` from the headers of the documents. Don't edit it by hand: change a header and run `verstat map`.
 
+- `node_modules/@verstat/method/docs/command.md` — The command verstat — check, map and gate — how to run it, its settings in verstat.config.json with their defaults, its output and its exit codes. Read before you run the command or change its settings, and when you read what it reports.
 - `node_modules/@verstat/method/docs/install.md` — How the agent connects a project to Verstat, new or existing, and checks that it is connected; there is no install command. Read when the user asks to start a project on Verstat or to connect Verstat to a project.
 - `node_modules/@verstat/method/docs/migrations/README.md` — What a migration document of Verstat is and how it is named; there are none yet. Read when an update of Verstat crosses a breaking version.
 - `node_modules/@verstat/method/docs/rules/decisions-and-consent.md` — Who decides what, what counts as permission, why silence is not consent, and the two lists of actions in the project's AGENTS.md. Read when you are not sure whether you may act.

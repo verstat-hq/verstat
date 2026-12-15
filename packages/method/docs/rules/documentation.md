@@ -1,7 +1,7 @@
 ---
 type: rule
 description: How the project's documentation is kept — the types of documents, the header, the map, links and numbered items, domain cards, task directories, marks of outdated content — and what the check fails on. Read before you write, move or delete a document.
-related: [node_modules/@verstat/method/docs/rules/documentation-first.md, node_modules/@verstat/method/docs/rules/documentation-with-code.md, node_modules/@verstat/method/docs/rules/gate.md]
+related: [node_modules/@verstat/method/docs/rules/documentation-first.md, node_modules/@verstat/method/docs/rules/documentation-with-code.md, node_modules/@verstat/method/docs/rules/gate.md, node_modules/@verstat/method/docs/command.md]
 ---
 
 # Documentation
@@ -77,7 +77,7 @@ The map lists the documents with their descriptions, so that you know which file
 - **Each Verstat package ships its own map**, such as `node_modules/@verstat/method/docs/MAP.md`.
 - **An entry** of a map is the path of a document from the project root and the description from its header. A map is sorted by path. `verstat map` removes the map of a section that has no documents left.
 
-Every document of the repository is on the map: `docs/`, task directories, the READMEs of packages and applications. Not on the map: the agent's instruction files (`AGENTS.md`, `CLAUDE.md`), skills (a directory with a `SKILL.md`, with everything in it), the maps themselves, files ignored by git, and the files listed in `map.exclude` of `verstat.config.json`. Every other Markdown file is a document, and the check requires a header of it. List in `map.exclude`, by path or pattern, each Markdown file that is not a document: a changelog that a tool writes, an issue template, the files of another agent's configuration. A pattern matches a path from the project root: `*` within one directory, `**` across directories, and a trailing `/` everything under a directory. The check doesn't read the excluded files at all.
+Every document of the repository is on the map: `docs/`, task directories, the READMEs of packages and applications. Not on the map: the agent's instruction files (`AGENTS.md`, `CLAUDE.md`), skills (a directory with a `SKILL.md`, with everything in it), the maps themselves, files ignored by git, and the files listed in `map.exclude` of `verstat.config.json`. Every other Markdown file is a document, and the check requires a header of it. List in `map.exclude`, by path or pattern, each Markdown file that is not a document: a changelog that a tool writes, an issue template, the files of another agent's configuration. How a pattern is written: `node_modules/@verstat/method/docs/command.md`. The check doesn't read the excluded files at all.
 
 ## Links
 
@@ -197,7 +197,7 @@ Where a document reports coverage — a matrix of checks, an acceptance checklis
 
 It warns, without failing, when the code in a document's `code` field changed after the document, by the dates of their last commits. Don't let the number of warnings grow with your change. It reports, without failing, when a newer version of Verstat is out: `node_modules/@verstat/method/docs/update.md`.
 
-Run the command through the project's package manager, such as `pnpm exec verstat check` or `npx verstat check`. It exits with 0 when the check passes, warnings and notices included, and with 1 when it fails; each problem names the file, the line and the check that found it.
+How to run the command, its settings, its output and its exit codes: `node_modules/@verstat/method/docs/command.md`.
 
 ## Templates
 

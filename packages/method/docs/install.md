@@ -1,7 +1,7 @@
 ---
 type: guide
 description: How the agent connects a project to Verstat, new or existing, and checks that it is connected; there is no install command. Read when the user asks to start a project on Verstat or to connect Verstat to a project.
-related: [node_modules/@verstat/method/docs/update.md, node_modules/@verstat/method/docs/rules/decisions-and-consent.md]
+related: [node_modules/@verstat/method/docs/update.md, node_modules/@verstat/method/docs/rules/decisions-and-consent.md, node_modules/@verstat/method/docs/command.md]
 ---
 
 # Installing Verstat in a project
@@ -35,7 +35,7 @@ The template has two lists: actions you take only on the user's word, and action
 
 ## 4. The settings and the registry
 
-1. Copy `node_modules/@verstat/method/templates/verstat.config.json` to the project root. Add to `map.exclude` every Markdown file that is not a document of the project: a changelog written by a tool, an issue template, the files of another agent's configuration.
+1. Copy `node_modules/@verstat/method/templates/verstat.config.json` to the project root. Add to `map.exclude` every Markdown file that is not a document of the project: a changelog written by a tool, an issue template, the files of another agent's configuration. Each setting and its default: `node_modules/@verstat/method/docs/command.md`.
 2. Copy `node_modules/@verstat/method/templates/ids.md` to `docs/ids.md`, and write the word for each relation in the language of the project's documentation. If the project doesn't say which language that is, ask the user, and write the answer into the project's part of `AGENTS.md`.
 
 ## 5. The headers and the map
@@ -43,7 +43,7 @@ The template has two lists: actions you take only on the user's word, and action
 1. Give every document of the project a header: its type, a description, and the fields its type requires (`node_modules/@verstat/method/docs/rules/documentation.md`). If the project has many documents, first count them, tell the user how much work it is, and agree on the order.
 2. Build the map: `verstat map`. It writes `docs/MAP.md` and the maps of the sections.
 
-Run the command `verstat` through the project's package manager: `pnpm exec verstat map`, `npx verstat map`, or the same with another one.
+Run the command `verstat` through the project's package manager, such as `pnpm exec verstat map`. How to run it, its settings and its output: `node_modules/@verstat/method/docs/command.md`.
 
 ## 6. The gate
 

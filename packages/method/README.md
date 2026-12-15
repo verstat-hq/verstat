@@ -13,7 +13,7 @@ Give your agent a link to the Verstat repository and ask it to start a project o
 - `docs/install.md` and `docs/update.md` — how the agent installs and updates Verstat; `docs/migrations/` — what to change in a project at each breaking version.
 - `docs/MAP.md` — the map of the package's documents.
 - `templates/` — the project's `AGENTS.md` with its two lists of actions, `verstat.config.json`, the registry of item numbers, a template for each type of document, and a task directory.
-- The command `verstat`: `verstat check` checks the documentation and how Verstat is connected to the project, `verstat map` builds the maps of the documents from their headers, and `verstat gate` is the gate that git runs before every push.
+- The command `verstat`: `verstat check` checks the documentation and how Verstat is connected to the project, `verstat map` builds the maps of the documents from their headers, and `verstat gate` is the gate that git runs before every push. `docs/command.md` is its reference: how to run it, its settings, its output and its exit codes.
 
 ## License
 

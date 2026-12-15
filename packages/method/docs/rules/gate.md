@@ -1,7 +1,7 @@
 ---
 type: rule
 description: Every change passes the gate before it is pushed — what the gate runs, how the project extends it, and why it is not bypassed. Read before a push, and when the gate fails.
-related: [node_modules/@verstat/method/docs/rules/documentation.md, node_modules/@verstat/method/docs/install.md]
+related: [node_modules/@verstat/method/docs/rules/documentation.md, node_modules/@verstat/method/docs/install.md, node_modules/@verstat/method/docs/command.md]
 ---
 
 # The gate
@@ -12,7 +12,7 @@ Don't push a change that hasn't passed the gate. The gate is the command `versta
 2. the project's `check`, `test` and `build` scripts from `package.json`, those that exist, through the project's package manager;
 3. the project's own commands, from `gate.commands` in `verstat.config.json`, through the shell.
 
-`verstat gate` exits with 0 when everything passed, and with 1 at the first failure, which it names. The warnings and notices of `verstat check` don't stop it.
+The warnings and notices of `verstat check` don't stop it. How to run the command, how it finds the package manager, what it prints and its exit codes: `node_modules/@verstat/method/docs/command.md`.
 
 - Don't bypass the gate — `git push --no-verify`, a disabled hook, a check switched off — unless the user tells you to for this push.
 - When the gate fails, fix the cause or report it. Don't push around it.
