@@ -1,7 +1,7 @@
 ---
 type: guide
 description: How the @verstat packages are released — one version for all packages, a changeset with an upgrade note for every change, breaking changes, what the release does with the notes and who reads them before it, the workflows and trusted publishing — and who decides when. Read before writing a changeset or preparing a release.
-related: [docs/packaging.md, docs/writing-rules.md, packages/method/docs/update.md]
+related: [docs/packaging.md, docs/writing-rules.md, packages/method/docs/update.md, docs/decisions/0005-npm-registry.md, docs/decisions/0006-versions-and-releases.md, docs/decisions/0008-upgrade-notes.md]
 ---
 
 # Releasing

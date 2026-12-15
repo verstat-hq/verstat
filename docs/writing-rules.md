@@ -1,7 +1,7 @@
 ---
 type: guide
 description: How to write a rule of the Verstat method and its short form in the digest. Read before adding or changing a rule in packages/method/docs/rules/.
-related: [docs/packaging.md, docs/releasing.md]
+related: [docs/packaging.md, docs/releasing.md, docs/decisions/0011-checks-and-the-gate-in-the-method.md, docs/decisions/0014-languages.md, docs/decisions/0016-decisions-and-consent.md]
 ---
 
 # Writing a rule of the method

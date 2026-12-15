@@ -1,7 +1,7 @@
 ---
 type: guide
 description: What goes into a published @verstat package and what stays in this repository, what every package must have, and how a package is added. Read before adding a package or changing what a package publishes.
-related: [docs/releasing.md, docs/writing-rules.md]
+related: [docs/releasing.md, docs/writing-rules.md, docs/decisions/0001-code-and-method.md, docs/decisions/0004-mit-license.md, docs/decisions/0005-npm-registry.md, docs/decisions/0011-checks-and-the-gate-in-the-method.md, docs/decisions/0012-skills-in-packages.md]
 ---
 
 # Packaging

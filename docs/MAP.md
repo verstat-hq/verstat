@@ -16,6 +16,10 @@ Built by `verstat map` from the headers of the documents. Don't edit it by hand:
 - `docs/releasing.md` — How the @verstat packages are released — one version for all packages, a changeset with an upgrade note for every change, breaking changes, what the release does with the notes and who reads them before it, the workflows and trusted publishing — and who decides when. Read before writing a changeset or preparing a release.
 - `docs/writing-rules.md` — How to write a rule of the Verstat method and its short form in the digest. Read before adding or changing a rule in packages/method/docs/rules/.
 
+## Sections
+
+- `docs/decisions/MAP.md` — The decisions of the framework — why its packages, its method, its repository and its releases are as they are, and what else was considered — a record for each decision or group of related ones, in one sequence of numbers. Read before changing something a decision settled, or to find out why the framework is as it is.
+
 ## Verstat packages
 
 - `node_modules/@verstat/method/docs/MAP.md` — Every document of @verstat/method, with what it is about and when to read it. Read it to find the document you need.
