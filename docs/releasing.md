@@ -105,4 +105,5 @@ The user signs in to npm and confirms the second factor; the agent prepares and 
   2. version runs `pnpm run version-packages`, and opens or updates the release pull request;
   3. pack builds the packages and packs them;
   4. publish publishes the archives that pack made, and pushes the tags of the versions and the GitHub releases. Only this job may ask for the OIDC token of trusted publishing, and it builds nothing.
+- The version job opens the release pull request with the workflow's own token, and GitHub lets that token open pull requests only when the repository allows it: Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests". It is not enabled yet: like every setting of the repository, it is enabled only on the user's word, before the first release pull request.
 - Each job declares the permissions it needs. The actions are pinned to commit SHAs, with the release in a comment. The release jobs use no cache of dependencies, so that a poisoned cache can't reach a release.
