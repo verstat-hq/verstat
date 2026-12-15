@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import { check } from "../src/check.js";
-import { buildMaps, cleanup, doc, found, link, project, run, write } from "./fixture.js";
+import { all, buildMaps, cleanup, doc, found, link, project, run, write } from "./fixture.js";
 
 afterAll(cleanup);
 
@@ -180,5 +180,40 @@ describe("a Verstat package whose source is in the repository", () => {
 		expect(found(await run(root), "rule-paths")).toEqual([
 			"packages/method/AGENTS.md:3 `node_modules/@verstat/method/docs/rules/gone.md` doesn't exist",
 		]);
+	});
+
+	it("fails when it has no documents, though it has a digest and a readme", async () => {
+		const root = project(
+			{
+				...METHOD,
+				"packages/method/AGENTS.md": "# The method\n\nThe digest of the rules.\n",
+				"packages/method/docs/rules/gate.md": null,
+				"packages/method/docs/install.md": null,
+			},
+			{ map: false },
+		);
+		link(root, "@verstat/method", "packages/method");
+		buildMaps(root);
+		expect(all(await run(root))).toEqual([
+			"error [packages] packages/method/package.json: @verstat/method has no documents: a Verstat package ships its documents, each with a header, and the map of them that `verstat map` builds",
+		]);
+	});
+
+	it("fails when the root doesn't install it from its source", async () => {
+		const root = project({
+			"packages/kernel/package.json": JSON.stringify({ name: "@verstat/kernel", version: "0.1.0" }),
+		});
+		expect(found(await run(root), "packages")).toEqual([
+			"packages/kernel/package.json the source of @verstat/kernel is here, and the root doesn't install it from here: add it to the dependencies of the root package.json from the workspace, such as \"workspace:*\", so that its documents are checked and mapped as the package's",
+		]);
+	});
+});
+
+describe("a Verstat package from the registry", () => {
+	it("is not checked for what it ships: without a map, it fails nothing in the project", async () => {
+		const root = project({ "node_modules/@verstat/method/docs/MAP.md": null });
+		const result = await run(root);
+		expect(all(result)).toEqual([]);
+		expect(readFileSync(join(root, "docs/MAP.md"), "utf8")).not.toContain("## Verstat packages");
 	});
 });
