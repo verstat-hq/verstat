@@ -1,6 +1,6 @@
 ---
 type: guide
-description: How the @verstat packages are released — one version for all packages, a changeset with an upgrade note for every change, breaking changes, what the release does with the notes and who reads them before it, trusted publishing — and who decides when. Read before writing a changeset or preparing a release.
+description: How the @verstat packages are released — one version for all packages, a changeset with an upgrade note for every change, breaking changes, what the release does with the notes and who reads them before it, the workflows and trusted publishing — and who decides when. Read before writing a changeset or preparing a release.
 related: [docs/packaging.md, docs/writing-rules.md, packages/method/docs/update.md]
 ---
 
@@ -68,3 +68,13 @@ A change is breaking when existing projects have to change something after it: t
 - Merging the release pull request publishes the new versions. Push to `main`, merge the release pull request, and publish only on the user's word: publishing is public, and the user chooses the moment for a batch.
 - The workflow publishes through npm trusted publishing, without tokens. The trusted publisher on npmjs.com names `release.yml` and must allow "npm publish", while a new one allows only staged publishing. It expires unless a publish uses it within two days, so attach it when a release is ready.
 - The first publication of a new package can't go through the workflow: npm attaches a trusted publisher only to a package that already exists. The user signs in to npm and publishes it from their machine, and the trusted publisher is attached after that.
+
+## The workflows
+
+- `.github/workflows/ci.yml` runs the gate, `.githooks/pre-push`, on every pull request and every push to `main`: CI checks exactly what the hook checks before a push.
+- `.github/workflows/release.yml` runs on every push to `main`, in four jobs:
+  1. select mode installs the dependencies, runs the gate, and chooses: with changesets pending, the release pull request is opened or updated; after the release pull request is merged, the packages are published;
+  2. version runs `pnpm run version-packages`, and opens or updates the release pull request;
+  3. pack builds the packages and packs them;
+  4. publish publishes the archives that pack made, and pushes the tags of the versions and the GitHub releases. Only this job may ask for the OIDC token of trusted publishing, and it builds nothing.
+- Each job declares the permissions it needs. The actions are pinned to commit SHAs, with the release in a comment. The release jobs use no cache of dependencies, so that a poisoned cache can't reach a release.

@@ -12,8 +12,8 @@ Built by `verstat map` from the headers of the documents. Don't edit it by hand:
 - `README.md` — What Verstat is, how a project starts using it, and how to work on the framework itself. Read it first in this repository.
 - `docs/developing-the-command.md` — How the command verstat is built — the entry, the commands, a file for each check, the context they share, the problems they report — and how to add or change a check, with its tests, its documents and the limits every check keeps. Read before changing packages/method/src/.
 - `docs/ids.md` — The registry of item numbers — which prefixes are given out, and to which lists — and the project's word for each relation between items. Read before starting a numbered list, or before writing a relation in a link.
-- `docs/packaging.md` — What goes into a published @verstat package and what stays in this repository, and what every package must have. Read before adding a package or changing what a package publishes.
-- `docs/releasing.md` — How the @verstat packages are released — one version for all packages, a changeset with an upgrade note for every change, breaking changes, what the release does with the notes and who reads them before it, trusted publishing — and who decides when. Read before writing a changeset or preparing a release.
+- `docs/packaging.md` — What goes into a published @verstat package and what stays in this repository, what every package must have, and how a package is added. Read before adding a package or changing what a package publishes.
+- `docs/releasing.md` — How the @verstat packages are released — one version for all packages, a changeset with an upgrade note for every change, breaking changes, what the release does with the notes and who reads them before it, the workflows and trusted publishing — and who decides when. Read before writing a changeset or preparing a release.
 - `docs/writing-rules.md` — How to write a rule of the Verstat method and its short form in the digest. Read before adding or changing a rule in packages/method/docs/rules/.
 
 ## Verstat packages
