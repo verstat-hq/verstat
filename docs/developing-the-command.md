@@ -1,7 +1,7 @@
 ---
 type: guide
 description: How the command verstat is built — the entry, the commands, a file for each check, the context they share, the problems they report — and how to add or change a check, with its tests, its documents and the limits every check keeps. Read before changing packages/method/src/.
-related: [docs/packaging.md, docs/writing-rules.md, docs/releasing.md, packages/method/docs/command.md, packages/method/docs/rules/documentation.md, docs/decisions/0011-checks-and-the-gate-in-the-method.md, docs/decisions/0015-indexing-and-cross-linking.md]
+related: [docs/packaging.md, docs/writing-rules.md, docs/releasing.md, packages/method/docs/command.md, packages/method/docs/rules/documentation.md, docs/decisions/0011-checks-and-the-gate-in-the-method.md, docs/decisions/0015-indexing-and-cross-linking.md, docs/decisions/0025-first-release-behavior.md]
 code: [packages/method/src/, packages/method/bin/verstat.js, packages/method/test/fixture.ts]
 ---
 

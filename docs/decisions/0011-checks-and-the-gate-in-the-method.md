@@ -3,7 +3,7 @@ type: decision
 description: The checks of the documentation and the gate before a push are part of the method and ship in @verstat/method; what the first release of the method holds, what a project gets from it, and what stays in this repository. Read before changing what the method checks, what the gate runs, or what the package of the method ships.
 status: accepted
 date: 2026-12-11
-related: [packages/method/docs/rules/gate.md, packages/method/docs/rules/documentation.md, packages/method/docs/command.md, docs/packaging.md, docs/writing-rules.md, docs/developing-the-command.md]
+related: [packages/method/docs/rules/gate.md, packages/method/docs/rules/documentation.md, packages/method/docs/command.md, docs/packaging.md, docs/writing-rules.md, docs/developing-the-command.md, docs/decisions/0025-first-release-behavior.md]
 ---
 
 # 0011. The checks and the gate are part of the method

@@ -3,7 +3,7 @@ type: decision
 description: Indexing and cross-linking of the documentation are part of the method — descriptions in the headers, maps built from them, links held by the check, AGENTS.md as the entry — and work in a project of any language. Read before changing the header, the maps, the links or what the check fails on.
 status: accepted
 date: 2026-12-14
-related: [packages/method/docs/rules/documentation.md, packages/method/docs/command.md, docs/ids.md, docs/decisions/0018-identifiers-and-cross-links.md, docs/developing-the-command.md, docs/research/indexing-and-cross-linking.md]
+related: [packages/method/docs/rules/documentation.md, packages/method/docs/command.md, docs/ids.md, docs/decisions/0018-identifiers-and-cross-links.md, docs/developing-the-command.md, docs/research/indexing-and-cross-linking.md, docs/decisions/0025-first-release-behavior.md]
 ---
 
 # 0015. Indexing and cross-linking of the documentation are part of the method, and work in any language
