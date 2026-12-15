@@ -10,7 +10,7 @@ You install Verstat yourself, by these steps; there is no command that does it. 
 
 ## 1. The package
 
-1. If the project has no `package.json`, create one with the package manager the user works with. If you don't know which one, ask.
+1. If the project has no `package.json`, create one with the package manager the user works with. If you don't know which one, ask. A new `package.json` may come with a placeholder `test` script that only fails, such as `echo "Error: no test specified" && exit 1`: remove it, since the gate runs the `test` script.
 2. Add `@verstat/method` as a development dependency at an exact version, without `^` or `~`: `pnpm add --save-dev --save-exact @verstat/method`, or the same with the project's package manager.
 
 All `@verstat` packages of a project stay at one exact version, so that the rules change only through a deliberate update and not through a routine install. `verstat check` fails otherwise.
