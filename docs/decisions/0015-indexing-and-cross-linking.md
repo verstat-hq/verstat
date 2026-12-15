@@ -3,7 +3,7 @@ type: decision
 description: Indexing and cross-linking of the documentation are part of the method — descriptions in the headers, maps built from them, links held by the check, AGENTS.md as the entry — and work in a project of any language. Read before changing the header, the maps, the links or what the check fails on.
 status: accepted
 date: 2026-12-14
-related: [packages/method/docs/rules/documentation.md, packages/method/docs/command.md, docs/ids.md, docs/decisions/0018-identifiers-and-cross-links.md, docs/developing-the-command.md]
+related: [packages/method/docs/rules/documentation.md, packages/method/docs/command.md, docs/ids.md, docs/decisions/0018-identifiers-and-cross-links.md, docs/developing-the-command.md, docs/research/indexing-and-cross-linking.md]
 ---
 
 # 0015. Indexing and cross-linking of the documentation are part of the method, and work in any language
@@ -12,7 +12,7 @@ related: [packages/method/docs/rules/documentation.md, packages/method/docs/comm
 
 The maintainer named two things the method certainly needs: the documentation of a project is checked and validated by scripts all the time, and the agent knows exactly which other file to read to learn more. The list of documents was kept by hand in the instruction file, and the maintainer wanted a script to build it instead. And the documentation of projects may be in any language, not known in advance: the method has to give rules of indexing that work in every project.
 
-The decision rests on research of 2026-12-14 into how documentation is indexed and linked for agents. The agent put the questions to the maintainer, and in each the maintainer chose the option the agent proposed. The numbering of items and the links to them come from an earlier decision, [0018](0018-identifiers-and-cross-links.md); this one makes them independent of the language of the documentation.
+The decision rests on [research of 2026-12-14](../research/indexing-and-cross-linking.md) into how documentation is indexed and linked for agents. The agent put the questions to the maintainer, and in each the maintainer chose the option the agent proposed. The numbering of items and the links to them come from an earlier decision, [0018](0018-identifiers-and-cross-links.md); this one makes them independent of the language of the documentation.
 
 ## Options
 

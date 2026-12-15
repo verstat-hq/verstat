@@ -3,14 +3,14 @@ type: decision
 description: The agent is given no role; the method instead has a rule of decisions and consent — who decides what, what counts as permission, silence is not consent — and two lists of actions in the project's AGENTS.md. Read before changing that rule, the lists in the template of AGENTS.md, or how the rules address the agent and the user.
 status: accepted
 date: 2026-12-14
-related: [packages/method/docs/rules/decisions-and-consent.md, docs/writing-rules.md, docs/decisions/0011-checks-and-the-gate-in-the-method.md]
+related: [packages/method/docs/rules/decisions-and-consent.md, docs/writing-rules.md, docs/decisions/0011-checks-and-the-gate-in-the-method.md, docs/research/agent-roles-and-consent.md]
 ---
 
 # 0016. The agent gets a rule of decisions and consent, and no role
 
 ## Context
 
-Whether the method should have rules of how the maintainer and the agent work together, and whether it should give the agent a role, was left open while the first release was planned. The maintainer doubted roles: many people have stopped giving agents roles. Research of 2026-12-14 looked at the roles of agents and at protocols of consent.
+Whether the method should have rules of how the maintainer and the agent work together, and whether it should give the agent a role, was left open while the first release was planned. The maintainer doubted roles: many people have stopped giving agents roles. [Research of 2026-12-14](../research/agent-roles-and-consent.md) looked at the roles of agents and at protocols of consent.
 
 ## Options
 

@@ -20,6 +20,7 @@ Built by `verstat map` from the headers of the documents. Don't edit it by hand:
 ## Sections
 
 - `docs/decisions/MAP.md` — The decisions of the framework — why its packages, its method, its repository and its releases are as they are, and what else was considered — a record for each decision or group of related ones, in one sequence of numbers. Read before changing something a decision settled, or to find out why the framework is as it is.
+- `docs/research/MAP.md` — 2 documents
 
 ## Verstat packages
 
