@@ -1,0 +1,7 @@
+#!/bin/sh
+# The gate before a push: node_modules/@verstat/method/docs/rules/gate.md
+# This repository is the source of the verstat command, so it builds the command first: the gate
+# then runs the command as it is in the working tree. CI runs this same file.
+set -e
+pnpm --filter @verstat/method build
+pnpm exec verstat gate

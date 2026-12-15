@@ -26,7 +26,7 @@ pnpm install
 pnpm verify
 ```
 
-A change to a published package needs a changeset: `pnpm changeset`. Releases are published from GitHub Actions: [docs/releasing.md](docs/releasing.md).
+`pnpm install` also sets up the gate that git runs before every push, `.githooks/pre-push`; CI runs the same file. A change to a published package needs a changeset: `pnpm changeset`. Releases are published from GitHub Actions: [docs/releasing.md](docs/releasing.md).
 
 ## License
 

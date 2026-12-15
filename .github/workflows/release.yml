@@ -41,8 +41,9 @@ jobs:
           node-version-file: .nvmrc
           package-manager-cache: false
       - run: pnpm install --frozen-lockfile
-      # Nothing is versioned or published from a state that fails the gate.
-      - run: pnpm verify
+      # Nothing is versioned or published from a state that fails the gate: the same file that git
+      # runs before every push.
+      - run: .githooks/pre-push
       - id: select-mode
         uses: changesets/action/select-mode@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
 

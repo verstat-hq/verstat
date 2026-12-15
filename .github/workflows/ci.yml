@@ -13,8 +13,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  verify:
-    name: Lint, type check, test, build
+  gate:
+    name: The gate
     runs-on: ubuntu-latest
     steps:
       # Actions are pinned to commit SHAs; the comment names the release.
@@ -32,4 +32,7 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - run: pnpm verify
+      # The same file that git runs before every push, so that CI and the hook check the same:
+      # it builds the verstat command and runs `verstat gate` — verstat check, the check, test and
+      # build scripts, and gate.commands of verstat.config.json.
+      - run: .githooks/pre-push
