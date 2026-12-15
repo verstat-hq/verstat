@@ -30,7 +30,7 @@ A project gets what it follows or uses. Into a package go:
 These stay in the repository and are not published:
 
 - the decisions of the framework and their reasons;
-- this document, the release procedure, and how to write a rule;
+- this document, the release procedure, how to write a rule, and how to develop the command;
 - the sources and tests of the tools, `src/` and `test/`.
 
 A package's runtime dependencies are installed into every project with it: add one only when the package can't do without it, and name what it is for in the report. `@verstat/method` depends on `yaml` alone, to read the headers of documents as the YAML they are.
