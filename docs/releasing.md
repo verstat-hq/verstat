@@ -48,6 +48,7 @@ Fail on a description longer than 300 characters.
 - The size: `patch` for a change that breaks nothing; `minor` for a breaking change while the version is 0.x; `major` only when the user decides that Verstat reaches 1.0.
 - The gate checks every changeset: `node tools/release-notes/src/cli.ts check`, from `gate.commands` of `verstat.config.json`, fails on a changeset whose note is missing, has a part missing or empty, or links relatively.
 - Changes accumulate, and are released in a batch.
+- A change to the first package of the repository before its first publication needs no changeset: [the first publication of a package](#the-first-publication-of-a-package).
 
 ## Breaking changes
 
@@ -74,6 +75,9 @@ A change is breaking when existing projects have to change something after it: t
 The user signs in to npm and confirms the second factor; the agent prepares and runs the commands. Publishing and pushing are each on the user's word.
 
 1. Have the version ready: the commit whose `package.json` gives the package its first version, with the entry of that version in its `CHANGELOG.md` and its upgrade note, with the gate passed on it. For the first package of the repository, it is the release commit on `main`. For a package that comes later, it is the release pull request that gives the package its version: check its branch out before it is merged.
+
+   A change to the first package of the repository after that commit and before the publication goes into this version without a changeset: a changeset would announce the change again in the next version. When a project sees the change, the entry of the version in `CHANGELOG.md` and its upgrade note are changed to say so, on the user's word. A later package needs no such exception: its release pull request takes in the changesets that come before it is merged.
+
 2. Publish the package before that commit reaches `main` on GitHub. Otherwise the release workflow finds a version that npm doesn't have, tries to publish it without a trusted publisher, and fails. `prepack` builds the package first; `--no-git-checks` lets pnpm publish from a commit that is not on the remote `main` yet:
 
    ```sh
