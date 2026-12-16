@@ -244,3 +244,49 @@ describe("a Verstat package from the registry", () => {
 		expect(readFileSync(join(root, "docs/MAP.md"), "utf8")).not.toContain("## Verstat packages");
 	});
 });
+
+describe("the settings in verstat.config.json", () => {
+	it("pass when every setting is known and of its type", async () => {
+		const root = project({
+			"verstat.config.json": JSON.stringify({
+				map: { exclude: ["notes/**"] },
+				startup: { maxCharacters: 30_000 },
+				gate: { commands: ["pnpm lint"] },
+			}),
+		});
+		expect(found(await run(root), "config")).toEqual([]);
+	});
+
+	it("fail on an unknown setting, and on a setting of the wrong type", async () => {
+		const root = project({
+			"verstat.config.json": JSON.stringify({
+				maps: {},
+				map: { exlude: [], exclude: "notes/**" },
+				startup: { maxCharacters: 0 },
+				gate: { commands: "pnpm lint" },
+			}),
+		});
+		expect(found(await run(root), "config")).toEqual([
+			"verstat.config.json unknown setting `maps`",
+			"verstat.config.json unknown setting `map.exlude`",
+			"verstat.config.json `map.exclude` must be a list of paths and patterns",
+			"verstat.config.json `startup.maxCharacters` must be a positive whole number",
+			"verstat.config.json `gate.commands` must be a list of commands",
+		]);
+	});
+
+	it("fail when the settings or a group of them is not an object, or the file is not JSON", async () => {
+		const list = project({ "verstat.config.json": "[]" });
+		expect(found(await run(list), "config")).toEqual([
+			"verstat.config.json the settings must be a JSON object",
+		]);
+		const group = project({ "verstat.config.json": JSON.stringify({ gate: ["pnpm lint"] }) });
+		expect(found(await run(group), "config")).toEqual([
+			"verstat.config.json `gate` must be an object",
+		]);
+		const broken = project({ "verstat.config.json": "{ map: }" });
+		expect(found(await run(broken), "config")).toEqual([
+			expect.stringMatching(/^verstat\.config\.json not valid JSON: /),
+		]);
+	});
+});
