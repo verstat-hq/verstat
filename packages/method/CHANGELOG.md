@@ -1,5 +1,14 @@
 # @verstat/method
 
+## 0.1.1
+
+### Patch Changes
+
+- 20f187b: The project's own rules in `AGENTS.md` ask only for what the agent can't learn from Verstat or from the project's files: the language of the documentation, the package manager, the project's own commands and rules.
+- c408bd0: In a new project, the installation first asks the user, in one message, everything that needs their decision, and changes nothing before the answers.
+- cd2f1d9: The installation creates a git repository when there is none, asks the user for the author of commits, the license and the confirmation of each list of actions, and writes the project's part of `AGENTS.md` in the language of its documentation.
+- 9bf49ac: `verstat check` warns about a placeholder of the template, such as `<Project name>`, left in the project's `AGENTS.md`.
+
 ## 0.1.0
 
 ### Minor Changes
