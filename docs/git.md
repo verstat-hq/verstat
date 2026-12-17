@@ -1,6 +1,6 @@
 ---
 type: guide
-description: How this repository uses git — one long branch with a linear history, commits in Conventional Commits, tags and GitHub releases that only the release makes, what never changes once released, and the GitHub settings that wait for the user's word. Read before you commit, branch, tag, or touch the history.
+description: How this repository uses git — one long branch with a linear history, commits in Conventional Commits, tags and GitHub releases that only the release makes, what never changes once released, and the settings of GitHub, which change only on the user's word. Read before you commit, branch, tag, or touch the history.
 related: [docs/releasing.md, docs/packaging.md, docs/decisions/0024-git.md]
 ---
 
@@ -46,11 +46,17 @@ The rules of git of the framework itself; projects on Verstat don't get them. Wh
 
 ## GitHub settings, on the user's word
 
-These are not enabled yet. Each is a change of the settings of the repository, which `AGENTS.md` leaves to the user's word:
+Each is a setting of the repository or of the organization `verstat-hq`, which `AGENTS.md` leaves to the user's word. The user had them enabled on 2026-12-17, and none of them changes without the user's word:
 
-- immutable releases: the tag of a release can't be moved or deleted, and its name can't be used again;
-- a rule for the tags `@verstat/*`: no deletion and no overwrite, while the release workflow still creates them;
-- no force push to `main`, and no deleting it;
-- pull requests are merged only by rebase.
+- pull requests are merged only by rebase: merge commits and squashing are off;
+- the ruleset `main`, on `refs/heads/main`: no deleting the branch, and no force push;
+- the ruleset `release tags`, on `refs/tags/@verstat/*`: no deleting a tag, and no moving it. Creating one is not restricted: the release workflow creates them;
+- immutable releases: once a release is published, its tag can't be moved or deleted, and its name can't be used again. This holds for the releases published after the setting was enabled;
+- GitHub Actions may create and approve pull requests, which the release pull request needs ([the workflows](releasing.md#the-workflows)): allowed in the organization and in the repository, while the default token of a workflow stays read-only;
+- every action of a workflow is pinned to a full commit SHA, and the repository requires it;
+- secret scanning, and push protection, which stops a push that holds a secret it recognizes;
+- Dependabot alerts. Its security updates are off, and there is no configuration of version updates, so it opens no pull requests;
+- private vulnerability reporting;
+- the organization requires two-factor authentication of its members. Allowing only the secure methods of it is not enabled.
 
 Not decided yet: which checks are required before a merge, and who merges.
