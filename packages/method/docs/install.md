@@ -17,7 +17,7 @@ In a new project, talk to the user before you change a file or run anything that
 3. the package manager, if the project doesn't show which one it uses;
 4. if the project is not in a git repository, the name of its first branch, such as `main`; and if git has no name and e-mail for the author of commits, which to use;
 5. for a new `package.json`, its license, or `"private": true` if the project is not published;
-6. the two lists of actions of the template, each to be confirmed whole, item by item: step 3. Before the package is installed, the template is in the repository of Verstat: `https://github.com/verstat-hq/verstat/blob/main/packages/method/templates/AGENTS.md`.
+6. the two lists of actions of the template, each to be confirmed whole, item by item: step 3. Before the package is installed, read the template of the version you will install, at its tag in the repository of Verstat: `https://github.com/verstat-hq/verstat/blob/@verstat/method@<version>/packages/method/templates/AGENTS.md`, where `<version>` is what `npm view @verstat/method version` prints, unless the user named another. Not `main`: it may hold changes that are not released yet.
 
 You may look at the repository of Verstat, at the project, and at the user's other projects on this machine, to base a recommendation on them, such as "the documentation of your other projects is in Russian". A recommendation is not the user's decision: take nothing from another project — an author of commits, a language, a license — without the user's word.
 
