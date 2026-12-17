@@ -7,6 +7,7 @@ import { checkMaps } from "./checks/maps.js";
 import { checkNumbers } from "./checks/numbers.js";
 import { checkOutdated } from "./checks/outdated.js";
 import { checkPackages } from "./checks/packages.js";
+import { checkPlaceholders } from "./checks/placeholders.js";
 import { checkRulePaths } from "./checks/rule-paths.js";
 import { checkStartup } from "./checks/startup.js";
 import { checkTasks } from "./checks/tasks.js";
@@ -58,6 +59,7 @@ export async function check(root: string, options: CheckOptions = {}): Promise<C
 	checkRulePaths(cx);
 	const startup = checkStartup(cx);
 	checkImports(cx);
+	checkPlaceholders(cx);
 	checkDomain(cx);
 	checkFreshness(cx);
 	checkPins(cx);

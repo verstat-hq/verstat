@@ -90,6 +90,62 @@ describe("the import lines", () => {
 	});
 });
 
+describe("placeholders of the template left in AGENTS.md", () => {
+	const WARNING =
+		"of the template is still here: write what it asks for in its place; an example of such text goes into a code span";
+
+	it("warn about each placeholder in the prose, of any alphabet, and the check still passes", async () => {
+		const long =
+			"<The language of the project's documentation, its tools and commands, its own rules.>";
+		const root = project({
+			"AGENTS.md": [
+				"# <Project name>",
+				"",
+				"<What the project is, in a sentence or two.> It is built on Verstat.",
+				"",
+				"@node_modules/@verstat/method/AGENTS.md",
+				"@docs/MAP.md",
+				"",
+				"## <The project's rules>",
+				"",
+				long,
+				"<Назва проєкту>",
+				"",
+			].join("\n"),
+		});
+		const result = await run(root);
+		expect(found(result, "placeholders", "warning")).toEqual([
+			`AGENTS.md:1 the placeholder <Project name> ${WARNING}`,
+			`AGENTS.md:3 the placeholder <What the project is, in a sentence or two.> ${WARNING}`,
+			`AGENTS.md:8 the placeholder <The project's rules> ${WARNING}`,
+			`AGENTS.md:10 the placeholder ${long.slice(0, 46)}…> ${WARNING}`,
+			`AGENTS.md:11 the placeholder <Назва проєкту> ${WARNING}`,
+		]);
+		expect(result.problems.filter((problem) => problem.level === "error")).toEqual([]);
+	});
+
+	it("pass over examples in code, HTML tags, autolinks, and brackets without a capital and a lowercase letter", async () => {
+		const root = project({
+			"AGENTS.md": [
+				"# The project",
+				"",
+				"@node_modules/@verstat/method/AGENTS.md",
+				"@docs/MAP.md",
+				"",
+				'A placeholder looks like `<Project name>`; <a id="rules"></a> is an anchor, <https://example.com> a link, and <TODO> has no lowercase letter.',
+				"",
+				"<!-- <Project name> -->",
+				"",
+				"```text",
+				"<What the project is.>",
+				"```",
+				"",
+			].join("\n"),
+		});
+		expect(found(await run(root), "placeholders", "warning")).toEqual([]);
+	});
+});
+
 describe("the version of Verstat", () => {
 	it("passes when every @verstat package is pinned to one exact version, the installed one", async () => {
 		const root = project({

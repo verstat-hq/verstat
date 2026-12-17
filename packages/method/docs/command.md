@@ -71,6 +71,7 @@ The checks, by the name in brackets:
 | `config` | the settings, `verstat.config.json` |
 | `packages` | what a Verstat package whose source is in the repository ships; only the repository of Verstat has such packages |
 | `freshness` | a warning only: the code in a document's `code` field changed after the document |
+| `placeholders` | a warning only: a placeholder of the template, such as `<Project name>`, left in the project's `AGENTS.md` outside code |
 | `version-update` | a notice only: a newer version of Verstat is out |
 
 A warning and a notice don't fail the check; every other problem is an error.

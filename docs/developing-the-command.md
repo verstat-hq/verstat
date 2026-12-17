@@ -27,7 +27,7 @@ A check holds a rule that is written down: a rule of the method, by [writing a r
 
 1. Write the check in a file of its own, `src/checks/<name>.ts`, with its name in a constant `CHECK` and the comment at the top, and call it from `check` in `src/check.ts`. A check that reads `references` runs after the checks that record them.
 2. Report each problem with `cx.report`: the file, the line where there is one, and a message that says what is wrong and what to do, such as "the map is behind the headers, or was edited by hand: run `verstat map`, and commit the result with your change".
-3. Choose the level. An error is for what the rule requires. A warning is for a sign that can be wrong, as the date of a commit can: a warning never stops the gate, so a requirement is never a warning. A notice is information.
+3. Choose the level. An error is for what the rule requires. A warning is for a sign that can be wrong, as the date of a commit can: a warning never stops the gate, so a requirement is never a warning. One exception: a new check that projects already installed could fail may start as a warning, so that its release stays a patch, as the check of the placeholders of the template did ([0030](decisions/0030-trial-installation-findings.md)). A notice is information.
 4. Write its tests, and describe it, in the same commit: the next two sections.
 
 A new command or option changes what projects use, like a new check: its document first, then the code, the usage text in `src/main.ts`, and the reference.
