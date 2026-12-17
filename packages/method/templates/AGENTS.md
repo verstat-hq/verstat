@@ -31,4 +31,4 @@ Take these actions without asking for approval.
 
 ## <The project's rules>
 
-<The language of the project's documentation, its tools and commands, its own rules.>
+<Only what the agent can't learn from the rules of Verstat or from the project's files: the language of the project's documentation, its package manager, its own commands to build, test and run it, if it has any, and its own rules.>
