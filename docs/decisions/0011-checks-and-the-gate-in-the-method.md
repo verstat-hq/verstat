@@ -42,13 +42,14 @@ The first release of the method holds the rules of the agent, the rules of docum
 - verified claims;
 - task scope;
 - the work report;
+- documents for the agent, the conversation for the user ([0029](0029-documentation-for-the-agent.md));
 - documentation first;
-- documentation in the same task as code;
+- documentation kept like code;
 - similar code nearby is not an argument;
 - file edits with the edit tools, not through the shell;
 - decisions and consent ([0016](0016-decisions-and-consent.md)).
 
-The agent writes the documentation itself, without being asked: as soon as it changes or adds something, it writes the documentation in the same task, together with the code.
+The agent keeps the documentation itself, without being asked: it records each decision when it is made, and writes the documentation of what it changes or adds in the same task, together with the code ([0029](0029-documentation-for-the-agent.md)).
 
 **The rules of documentation:**
 
@@ -103,3 +104,4 @@ Every package has documents with headers and their map, an `install.md`, and its
 - 2026-12-14: confirmed. The gate is a rule of the method, and a project may add checks to it; the composition of the first release was decided.
 - 2026-12-14: changed by [0016](0016-decisions-and-consent.md). The rules of the agent are eight: the eighth is decisions and consent.
 - 2026-12-15: changed. The upgrade notes of every version replaced the migration documents ([0008](0008-upgrade-notes.md)); the reference of the command joined the package; every package has documents with headers and their map, an `install.md`, and its upgrade notes.
+- 2026-12-17: changed by [0029](0029-documentation-for-the-agent.md). The rules of the agent are nine: the ninth is documents for the agent, the conversation for the user. Documentation first takes the decision in the conversation before it is recorded, and documentation in the same task as code became documentation kept like code, for all of the documentation.

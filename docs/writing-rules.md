@@ -1,7 +1,7 @@
 ---
 type: guide
 description: How to write a rule of the Verstat method and its short form in the digest. Read before adding or changing a rule in packages/method/docs/rules/.
-related: [docs/packaging.md, docs/releasing.md, docs/decisions/0011-checks-and-the-gate-in-the-method.md, docs/decisions/0014-languages.md, docs/decisions/0016-decisions-and-consent.md]
+related: [docs/packaging.md, docs/releasing.md, docs/decisions/0011-checks-and-the-gate-in-the-method.md, docs/decisions/0014-languages.md, docs/decisions/0016-decisions-and-consent.md, docs/decisions/0029-documentation-for-the-agent.md]
 ---
 
 # Writing a rule of the method
@@ -23,6 +23,7 @@ Everything the agent of a project has to follow is a rule: a file in `packages/m
 - The human in a rule is "the user", as Anthropic's documentation calls them. The method doesn't set how the agent addresses the user — by name, formally or not, in which language: that is each person's own setting, in their agent's personal memory.
 - Don't give the agent a role or a persona: no "you are a senior developer", no "you own this codebase". The guides of the agent tools for instruction files don't use roles, and where it was measured, a phrase that made the agent the owner of a codebase made it change things nobody had asked for.
 - Write neutral examples: no names of people, of products, or paths of one particular project.
+- Don't name a form of showing things to the user — a kind of artifact, a tool, a file format: they change faster than the method. A rule says what the user has to see, and leaves the form to the agent: `packages/method/docs/rules/documents-for-the-agent.md`.
 
 ## What a project gets
 

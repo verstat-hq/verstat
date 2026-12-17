@@ -44,5 +44,5 @@ How the rules are written is a rule of this repository, not given to projects ([
 
 ## Consequences
 
-- The method has eight rules of the agent; the rule: [decisions and consent](../../packages/method/docs/rules/decisions-and-consent.md).
+- Decisions and consent became the eighth rule of the agent: [decisions and consent](../../packages/method/docs/rules/decisions-and-consent.md). How many there are now: [0011](0011-checks-and-the-gate-in-the-method.md).
 - Installing Verstat includes setting up the two lists with the user ([install](../../packages/method/docs/install.md)), and the template carries the typical items.

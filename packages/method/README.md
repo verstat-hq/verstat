@@ -9,7 +9,7 @@ Give your agent a link to the Verstat repository and ask it to start a project o
 ## Contents
 
 - `AGENTS.md` — the rules in short. The project's `AGENTS.md` imports it, so the agent has the rules in every session.
-- `docs/rules/` — the full text of each rule, with its reasons: eight rules of how the agent works, the rules of documentation, and the gate.
+- `docs/rules/` — the full text of each rule, with its reasons: nine rules of how the agent works, the rules of documentation, and the gate.
 - `docs/install.md` and `docs/update.md` — how the agent installs and updates Verstat; `docs/upgrades/` — the upgrade note of every version: what changes in a project, what to do and how to check it.
 - `docs/MAP.md` — the map of the package's documents.
 - `templates/` — the project's `AGENTS.md` with its two lists of actions, `verstat.config.json`, the registry of item numbers, a template for each type of document, and a task directory.

@@ -1,7 +1,7 @@
 ---
 type: decision
 description: <What was decided, and before which change to read it.>
-status: proposed
+status: accepted
 date: <YYYY-MM-DD>
 ---
 

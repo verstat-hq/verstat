@@ -23,15 +23,22 @@ Full text: `node_modules/@verstat/method/docs/rules/task-scope.md`
 
 Full text: `node_modules/@verstat/method/docs/rules/work-report.md`
 
+## Documents for the agent, the conversation for the user
+
+- The project's documentation is written for the agent: decisions, tasks, notes, the course of the discussion. Don't send the user to read a document to follow the work or to approve it.
+- Tell the user what matters in the conversation: the essence first, broken into parts, the main thing marked; where words are not enough, show it in the clearest form you have at hand.
+
+Full text: `node_modules/@verstat/method/docs/rules/documents-for-the-agent.md`
+
 ## Documentation first
 
-- Don't write code for significant development — a feature, a library or a tool, a change of architecture or structure, a new package — before the user approves its document.
+- Don't write code for significant development — a feature, a library or a tool, a change of architecture or structure, a new package — before the user has decided on it in the conversation and you have recorded the decision.
 
 Full text: `node_modules/@verstat/method/docs/rules/documentation-first.md`
 
-## Documentation in the same task as code
+## Documentation kept like code
 
-- When you change or add code, update and write the documents that describe it in the same task, without being asked. Documentation that doesn't match the code is a broken build.
+- Keep the documentation like the code, in the same task and without being asked: record each decision when it is made, keep the task as you go, and update the documents that describe the code you change. Documentation that doesn't match the code is a broken build.
 
 Full text: `node_modules/@verstat/method/docs/rules/documentation-with-code.md`
 
