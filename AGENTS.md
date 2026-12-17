@@ -6,9 +6,11 @@ Verstat is a framework for agentic development: code packages for building appli
 
 This section is for an agent that was given a link to this repository to set up a project. The rest of the file is for work on Verstat itself.
 
-1. In the project, if it is not in a git repository, create one; if git has no name and e-mail for the author of commits, ask the user which to use, and don't take them from another project. If there is no `package.json`, create one with the package manager the user works with; if you don't know which one, ask.
-2. Add the method at an exact version: `pnpm add --save-dev --save-exact @verstat/method`, or the same with the project's package manager.
-3. Follow `node_modules/@verstat/method/docs/install.md`.
+1. In a new project, talk to the user before you change a file or run anything that has consequences. Ask, in one message, everything that needs their decision, with your recommendations: what the project is, which they may skip; the language of its documentation; the package manager, if the project doesn't show it; the name of the first branch and the author of commits, if there is no git repository or no author; the license of a new `package.json`, or `"private": true`; and the two lists of actions of `packages/method/templates/AGENTS.md`, each confirmed whole. Step 0 of `packages/method/docs/install.md` lists the questions. You may look at this repository, the project and other projects on the machine to recommend an answer; the user decides.
+2. With the answers, set up in one pass: the git repository, and `package.json` with the package manager the user chose, if there are none; then the method at an exact version: `pnpm add --save-dev --save-exact @verstat/method`, or the same with that package manager.
+3. Follow `node_modules/@verstat/method/docs/install.md`: it uses the answers, and doesn't ask them again.
+
+In a project that already exists, add the method at an exact version as in step 2, and follow `node_modules/@verstat/method/docs/install.md`.
 
 To update Verstat in a project, follow `node_modules/@verstat/method/docs/update.md` in that project.
 
