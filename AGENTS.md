@@ -6,7 +6,7 @@ Verstat is a framework for agentic development: code packages for building appli
 
 This section is for an agent that was given a link to this repository to set up a project. The rest of the file is for work on Verstat itself.
 
-1. In the project, if there is no `package.json`, create one with the package manager the user works with; if you don't know which one, ask.
+1. In the project, if it is not in a git repository, create one; if git has no name and e-mail for the author of commits, ask the user which to use, and don't take them from another project. If there is no `package.json`, create one with the package manager the user works with; if you don't know which one, ask.
 2. Add the method at an exact version: `pnpm add --save-dev --save-exact @verstat/method`, or the same with the project's package manager.
 3. Follow `node_modules/@verstat/method/docs/install.md`.
 
