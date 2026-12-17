@@ -8,7 +8,7 @@ related: [node_modules/@verstat/method/docs/rules/documentation-first.md, node_m
 
 Keep the documentation consistent at all times: every document has a header and is on the map, every link and every item number in it resolves, and what it says matches the code. `verstat check` enforces this rule, and the gate fails when it is broken.
 
-The checks read only keys and paths, never the words of the text, so the rule works the same in a project of any language. The keys are English and fixed by the method; descriptions, headings and prose are in the language of the project's documentation. The templates are written in English: keep their keys, and write their headings and text in the language of the documentation.
+The checks read only keys and paths, never the words of the text, so the rule works the same in a project of any language. The keys are English and fixed by the method; descriptions, headings and prose are in the language of the project's documentation. The text of the maps that `verstat map` builds — their titles, headings and the line on how they are built — is the command's own, and stays in English; the descriptions in the maps come from the headers of the documents, in the language of the documentation. The templates are written in English: keep their keys, and write their headings and text in the language of the documentation.
 
 ## Types of documents
 

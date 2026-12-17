@@ -1,12 +1,12 @@
 ---
 type: decision
-description: What a trial installation of 0.1.0 into a new project found missing, and how the method closes it — a conversation with the user before any change, the git repository and the author of commits, the defaults of a new package.json, the language of AGENTS.md, confirming each list of actions whole, what the project's own rules in AGENTS.md hold, and a warning of verstat check on placeholders of the template left in AGENTS.md. Read before changing the installation, the template of AGENTS.md, or the check of AGENTS.md.
+description: What two trial installations, of 0.1.0 and 0.1.1, into new projects found missing, and how the method closes it — a conversation with the user before any change, the git repository and the author of commits, .gitignore, the defaults of a new package.json, the name of the project, the language of AGENTS.md, confirming each list of actions whole, what the project's own rules in AGENTS.md hold, the commit of the installation, the language of the maps, and a warning of verstat check on placeholders of the template left in AGENTS.md. Read before changing the installation, the template of AGENTS.md, or the check of AGENTS.md.
 status: accepted
 date: 2026-12-17
 related: [packages/method/docs/install.md, packages/method/docs/command.md, docs/decisions/0007-connecting-a-project.md, docs/decisions/0014-languages.md, docs/decisions/0025-first-release-behavior.md, docs/developing-the-command.md, docs/releasing.md]
 ---
 
-# 0030. The installation closes what a trial installation found missing
+# 0030. The installation closes what trial installations found missing
 
 ## Context
 
@@ -21,6 +21,13 @@ After 0.1.0 was published, an agent in a new, empty project was given only the l
 7. The agent read the documentation of this repository and set to work before it asked the user anything: it created the git repository, took the author of commits from a neighboring repository, made `package.json` and installed the package, wrote the instruction files and the hook, copied the templates in English, built the map, and looked through other projects on the machine to guess the language of the documentation. Only then it asked, and rewrote half of what it had written into the language the user named. The maintainer: it is better that the agent first discusses with the developer everything that has to be done — what the project is, which is not required, the language of the documentation, and the other things that depend on the developer's decision in a given project — and only then starts writing.
 
 The maintainer asked to close all of them in the framework, and not to publish the fix yet: 0.1.1 may take more.
+
+A second trial installed 0.1.1, with these fixes, into another new project. Four more points showed:
+
+8. `install.md` says nothing of `.gitignore`: in a new project without one, the first commit takes in `node_modules/`.
+9. The template asks for the name of the project, `<Project name>`, and the conversation of step 0 doesn't: the agent took the name of the directory.
+10. Nothing says whether to commit the installation, in how many commits, or in which language the message is; and the lists of actions of the template leave a large change, which an installation is, to the user's word.
+11. The rule of documentation says that headings and descriptions are in the language of the documentation, and doesn't say that the text of the maps, which the command writes, stays in English, as [0025](0025-first-release-behavior.md) decided for the service text of the command. This one is not a gap of the procedure, but a statement the rule lacked.
 
 ## Options
 
@@ -56,6 +63,13 @@ The maintainer decided on 2026-12-17 to close them all. The level of the check o
 - **The lists of actions.** The agent asks the user to confirm each list whole, item by item, instead of asking what to remove or add.
 - **The placeholders of the template.** `install.md` asks the agent to check that none is left in `AGENTS.md`, and `verstat check` warns about each one it finds in the project's `AGENTS.md` outside code, as the check `placeholders`, by the form above.
 
+After the second trial, the maintainer decided, on 2026-12-17 too, to close its three gaps of the procedure and to state the rule on the language of the maps; the fix is not released at once, and waits for the next release with others:
+
+- **`.gitignore`.** Before anything is installed, git ignores `node_modules/`: in a project without a `.gitignore`, the agent creates one with that line; in a project with one, it checks that git ignores `node_modules/`, and adds the line if not. The root `AGENTS.md` says it too, as it comes before the package is installed.
+- **The name of the project.** Step 0 asks for it, and recommends the name of the project's directory; step 2 puts the answer in place of the placeholder.
+- **The commit of the installation.** Step 0 asks whether to commit the installation as one commit, and recommends yes, in the current branch and without a push; step 7 makes the commit if the user agreed. The method sets no language or form for the message of a commit: that is the project's choice.
+- **The language of the maps.** The rule of documentation says that the text of the maps that `verstat map` builds is the command's own and stays in English, and that the descriptions in the maps come from the headers of the documents, in the language of the documentation.
+
 ## Consequences
 
 - A new installation starts with one message of questions, and changes nothing before the user has answered; what the agent found in other projects comes to the user as a recommendation.
@@ -63,3 +77,4 @@ The maintainer decided on 2026-12-17 to close them all. The level of the check o
 - A project installed before sees a warning for each placeholder it kept, and its gate doesn't fail.
 - The changes to what the package publishes come with their changesets and upgrade notes, for the next release: for a project installed before, there is nothing to do but fill in a placeholder that the check names.
 - A new check that projects already installed could fail may start as a warning: [developing the command](../developing-the-command.md).
+- The first commit of a new project leaves `node_modules/` out, and holds the whole installation in one commit, if the user agreed to it. A project installed before may check that git ignores `node_modules/`.

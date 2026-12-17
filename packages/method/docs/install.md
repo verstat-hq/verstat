@@ -12,12 +12,13 @@ You install Verstat yourself, by these steps; there is no command that does it. 
 
 In a new project, talk to the user before you change a file or run anything that has consequences: no `git init`, no package manager, no copied template before the user has answered. Ask, in one message, everything that needs the user's decision, each with your recommendation where you have one:
 
-1. what the project is, in a sentence or two — the user may skip it;
+1. the name of the project, for which you may recommend the name of its directory; and what the project is, in a sentence or two, which the user may skip;
 2. the language of the project's documentation;
 3. the package manager, if the project doesn't show which one it uses;
 4. if the project is not in a git repository, the name of its first branch, such as `main`; and if git has no name and e-mail for the author of commits, which to use;
 5. for a new `package.json`, its license, or `"private": true` if the project is not published;
-6. the two lists of actions of the template, each to be confirmed whole, item by item: step 3. Before the package is installed, read the template of the version you will install, at its tag in the repository of Verstat: `https://github.com/verstat-hq/verstat/blob/@verstat/method@<version>/packages/method/templates/AGENTS.md`, where `<version>` is what `npm view @verstat/method version` prints, unless the user named another. Not `main`: it may hold changes that are not released yet.
+6. the two lists of actions of the template, each to be confirmed whole, item by item: step 3. Before the package is installed, read the template of the version you will install, at its tag in the repository of Verstat: `https://github.com/verstat-hq/verstat/blob/@verstat/method@<version>/packages/method/templates/AGENTS.md`, where `<version>` is what `npm view @verstat/method version` prints, unless the user named another. Not `main`: it may hold changes that are not released yet;
+7. whether to commit the installation, as one commit: recommend yes, in the current branch, without a push. The lists of actions of the template leave a large change to the user's word, and an installation is one.
 
 You may look at the repository of Verstat, at the project, and at the user's other projects on this machine, to base a recommendation on them, such as "the documentation of your other projects is in Russian". A recommendation is not the user's decision: take nothing from another project — an author of commits, a language, a license — without the user's word.
 
@@ -26,11 +27,12 @@ With the answers, set everything up in one pass, by the steps below: each names 
 ## 1. The repository and the package
 
 1. If the project is not in a git repository, create one, with the first branch the user named in step 0, such as `git init -b main`: git runs the gate before every push, and the command `verstat` takes the top of the repository for the project. If git has no name and e-mail for the author of commits (`git config user.name`, `git config user.email`), set the ones the user named in step 0. You may suggest one, such as the author of the user's other projects, but don't set it without the user's word.
-2. If the project has no `package.json`, create one with the package manager the user named in step 0. A `package.json` that a package manager has just created comes with defaults the user didn't choose:
+2. Make git ignore `node_modules/`, before anything is installed. If the project has no `.gitignore`, create one with the line `node_modules/`. If it has one, check that `git check-ignore -q node_modules/` succeeds, and add the line if it doesn't.
+3. If the project has no `package.json`, create one with the package manager the user named in step 0. A `package.json` that a package manager has just created comes with defaults the user didn't choose:
    - a placeholder `test` script that only fails, such as `echo "Error: no test specified" && exit 1`: remove it, since the gate runs the `test` script;
    - `"main"` naming a file that doesn't exist: remove it;
    - a license, such as `"license": "ISC"`: write the one the user chose in step 0. A project that is not published gets `"private": true` and no license.
-3. Add `@verstat/method` as a development dependency at an exact version, without `^` or `~`: `pnpm add --save-dev --save-exact @verstat/method`, or the same with the project's package manager.
+4. Add `@verstat/method` as a development dependency at an exact version, without `^` or `~`: `pnpm add --save-dev --save-exact @verstat/method`, or the same with the project's package manager.
 
 All `@verstat` packages of a project stay at one exact version, so that the rules change only through a deliberate update and not through a routine install. `verstat check` fails otherwise.
 
@@ -40,7 +42,7 @@ All `@verstat` packages of a project stay at one exact version, so that the rule
 
 1. If the project has no `AGENTS.md`, copy the template. If it has one, keep its content as the project's own part, below the template's opening lines and the two lists.
 2. Write the project's part of `AGENTS.md` in the language of the project's documentation that the user named in step 0, and name that language in it. The text that came from the template may be translated with it. Keep the import lines as they are: they are paths.
-3. Replace every placeholder of the template, `<…>`: what the project is, in a sentence or two, as the user put it in step 0, or from what the project shows if they skipped it; and the heading and the text of the project's own rules. The project's own rules hold only what the agent can't learn from the rules of Verstat or from the project's files: the language of the project's documentation, its package manager, its own commands to build, test and run it, if it has any, and its own rules. Don't write there a retelling of the rules of Verstat; what the project's files show, such as `package.json`, the lock file or the hooks; or a state or a plan, such as "not set up yet" or "to be decided later": it goes stale, and the lists of actions already say what you may do. Keep the lines saying that the project is built on Verstat, what to do when `node_modules/@verstat/method/AGENTS.md` is missing, and that the project's rules win over the rules of Verstat.
+3. Replace every placeholder of the template, `<…>`: the name of the project and what it is, in a sentence or two, as the user put them in step 0 — what it is from what the project shows, if they skipped it; and the heading and the text of the project's own rules. The project's own rules hold only what the agent can't learn from the rules of Verstat or from the project's files: the language of the project's documentation, its package manager, its own commands to build, test and run it, if it has any, and its own rules. Don't write there a retelling of the rules of Verstat; what the project's files show, such as `package.json`, the lock file or the hooks; or a state or a plan, such as "not set up yet" or "to be decided later": it goes stale, and the lists of actions already say what you may do. Keep the lines saying that the project is built on Verstat, what to do when `node_modules/@verstat/method/AGENTS.md` is missing, and that the project's rules win over the rules of Verstat.
 4. Keep one import line per installed `@verstat` package, such as `@node_modules/@verstat/method/AGENTS.md`, and the import of the root map, `@docs/MAP.md`. Each import starts its own line, outside code spans and code blocks: Claude Code ignores an import inside them.
 5. Set up the two lists of actions with the user: step 3.
 6. Make `CLAUDE.md` one line: `@AGENTS.md`. If the project has a `CLAUDE.md` with content, first move that content, unchanged, into the project's part of `AGENTS.md`, and tell the user you moved it.
@@ -83,4 +85,5 @@ Make git run `verstat gate` before every push (`node_modules/@verstat/method/doc
 
 1. Run `verstat check`, and fix what it reports until it passes. Check that no placeholder of the template, `<…>`, is left in `AGENTS.md`: the check warns about each one it finds, and a warning doesn't fail it.
 2. Run `verstat gate`.
-3. Tell the user what you set up: the git repository, if you created it; the package and its version; the two lists as written; how many documents got headers; the hook. Say that the rules of Verstat apply from the next session: the agent reads `AGENTS.md` when a session starts.
+3. If the user agreed to it in step 0, commit the installation as one commit, and don't push it. The method sets no language or form for the message of a commit: that is the project's choice.
+4. Tell the user what you set up: the git repository, if you created it; the package and its version; the two lists as written; how many documents got headers; the hook; the commit, if you made it. Say that the rules of Verstat apply from the next session: the agent reads `AGENTS.md` when a session starts.
