@@ -1,0 +1,22 @@
+// A plugin of Biome: no date is shown or counted in the time zone of the device.
+//
+// A moment is kept in UTC and shown in the time zone it belongs to, which the code passes
+// explicitly. The four methods below take the time zone of the device instead, so a person sees the
+// time of their own device, even when the data is right.
+//
+// Instead: for a date or a time on the screen, useDateFormatter of @verstat/ui; for today, the
+// bounds of a day and a time a person enters, todayInZone, dayRangeToUtc and zonedWallTimeToUtc of
+// @verstat/values, with the time zone given.
+//
+// Turn it on for the code of applications, in an override of the project's biome.json, not for a
+// package that implements a formatter. How: node_modules/@verstat/values/docs/device-time-zone.md
+language js
+
+or {
+	`$obj.toLocaleString($...)`,
+	`$obj.toLocaleDateString($...)`,
+	`$obj.toLocaleTimeString($...)`,
+	`$obj.getTimezoneOffset($...)`
+} where {
+	register_diagnostic(span=$obj, message="The time zone of the device: a person sees the time of their device, not of the time zone the data belongs to. Show a date with useDateFormatter of @verstat/ui; take today, the bounds of a day and an entered time from todayInZone, dayRangeToUtc and zonedWallTimeToUtc of @verstat/values, with the time zone given.")
+}

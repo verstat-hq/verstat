@@ -44,6 +44,7 @@ Keep the brand at the boundaries of your code: a field typed `string` where a `P
   - `utcToZonedParts(moment, timeZone)` — the date and the time of day of a moment in a time zone;
   - `startOfDayUtc(date, timeZone)`, `endOfDayUtc(date, timeZone)` — the first and the last millisecond of a day, and `dayRangeToUtc(from, to, timeZone)` — a range of days as the moments a query needs;
   - `todayInZone(timeZone)` — today in a time zone, not on the user's device.
+- A date is never shown in the time zone of the device: `toLocaleString`, `toLocaleDateString`, `toLocaleTimeString` and `getTimezoneOffset` take it. The package gives a plugin of Biome that makes them an error in the code of applications: `node_modules/@verstat/values/docs/device-time-zone.md`.
 - Days, weeks and months are counted on the calendar, not on moments: `addDaysToPlainDate`, `monthOfPlainDate`, `addMonthsToPlainMonth`, `plainMonthsBetween`, `isoWeekStart`, `isoWeekOfPlainDate`, `addIsoWeeks`, `diffIsoWeeks`, `isoWeeksBetween`, `isIsoWeek`. A week starts on Monday: `WEEK_STARTS_ON`.
 - `formatDateInZone(value, { timeZone, locale, preset })` writes a date, a moment or a time of day for a person, with `Intl`; the presets are `"shortDate"`, `"mediumDate"`, `"fullDate"`, `"shortTime"`, `"dateTime"` (the default), `"dayTime"` and `"relative"`. `formatTimeHHmm` cuts the seconds off a time of day.
 

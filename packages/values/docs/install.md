@@ -1,6 +1,6 @@
 ---
 type: guide
-description: How the agent adds @verstat/values to a project — the package at the exact version of the project's other Verstat packages, zod from the project, and how to check that it works. Read when the user asks to add the value types of Verstat to a project.
+description: How the agent adds @verstat/values to a project — the package at the exact version of the project's other Verstat packages, zod from the project, the check against the time zone of the device in a project that lints with Biome, and how to check that it works. Read when the user asks to add the value types of Verstat to a project.
 related: [node_modules/@verstat/values/docs/values.md]
 ---
 
@@ -16,9 +16,13 @@ related: [node_modules/@verstat/values/docs/values.md]
 
 The package has no digest of rules, so the project's `AGENTS.md` imports nothing for it.
 
-## 2. Check
+## 2. The check against the time zone of the device
+
+The package gives a plugin of Biome that makes a date shown in the time zone of the device an error. If the project lints with Biome, turn it on for the code of its applications, by `node_modules/@verstat/values/docs/device-time-zone.md`, and replace or keep with a reason every call it reports. If the project doesn't use Biome, the plugin doesn't run: name that in the report of the installation.
+
+## 3. Check
 
 1. Import a type and its schema where the project needs them, such as `import { type PlainDate, zPlainDate } from "@verstat/values"`.
-2. Run the project's type check and tests.
+2. Run the project's type check, its lint and its tests.
 
 What the package gives and how to use it: `node_modules/@verstat/values/docs/values.md`.

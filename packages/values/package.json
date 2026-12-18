@@ -21,6 +21,7 @@
 	},
 	"files": [
 		"dist",
+		"biome",
 		"docs",
 		"README.md",
 		"LICENSE",

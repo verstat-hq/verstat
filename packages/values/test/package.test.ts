@@ -66,8 +66,15 @@ describe("package.json", () => {
 		});
 	});
 
-	it("publishes the built code, the docs, the readme, the license and the changelog", () => {
-		expect(manifest.files).toEqual(["dist", "docs", "README.md", "LICENSE", "CHANGELOG.md"]);
+	it("publishes the built code, the plugin of Biome, the docs, the readme, the license and the changelog", () => {
+		expect(manifest.files).toEqual([
+			"dist",
+			"biome",
+			"docs",
+			"README.md",
+			"LICENSE",
+			"CHANGELOG.md",
+		]);
 	});
 
 	it("is an ES module with one entry and its types, built into dist before it is packed", () => {

@@ -17,7 +17,8 @@ Give your agent a link to the Verstat repository and ask it to add the value typ
 ## Contents
 
 - `dist/` — the code, an ES module with its types.
-- `docs/values.md` — what the package gives and how to use it; `docs/install.md` — how the agent installs it; `docs/upgrades/` — the upgrade note of every version.
+- `biome/no-device-timezone.grit` — a plugin of Biome that makes a date shown in the time zone of the device an error in the code of applications.
+- `docs/values.md` — what the package gives and how to use it; `docs/device-time-zone.md` — the plugin of Biome and how to turn it on; `docs/install.md` — how the agent installs it; `docs/upgrades/` — the upgrade note of every version.
 - `docs/MAP.md` — the map of the package's documents.
 
 ## License

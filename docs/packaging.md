@@ -27,7 +27,8 @@ A project gets what it follows or uses. Into a package go:
 - `CHANGELOG.md` and `LICENSE`;
 - `docs/` — the rules, the procedures, the reference of the command, the upgrade notes and the map;
 - `templates/`;
-- the built tools: `bin/`, the entry of a command, and `dist/`, which `build` compiles from `src/` and `prepack` builds again before every pack. `dist/` is not committed.
+- the built tools: `bin/`, the entry of a command, and `dist/`, which `build` compiles from `src/` and `prepack` builds again before every pack. `dist/` is not committed;
+- the parts of a check that a project turns on, as `docs/decisions/0033-checks-as-parts.md` decided, such as the plugin of Biome in `biome/` of `@verstat/values`.
 
 These stay in the repository and are not published:
 
@@ -46,7 +47,7 @@ A package of code, such as `@verstat/values` or `@verstat/i18n`, is built by `ts
 - `package.json`:
   - `"type": "module"`;
   - one entry, or a few named ones, in `exports`, each with its `types`;
-  - `files`: `dist`, `docs`, `README.md`, `LICENSE`, `CHANGELOG.md`;
+  - `files`: `dist`, `docs`, `README.md`, `LICENSE`, `CHANGELOG.md`, and the directory of a check the package gives, such as `biome`;
   - `"sideEffects": false` when importing a module changes nothing outside it.
 - A library that must be one copy in a project — one zod, one instance of i18next, one React — is a peer dependency, and a development dependency for the package's own tests. A copy of its own would split the project's schemas, contexts and registries in two.
 
