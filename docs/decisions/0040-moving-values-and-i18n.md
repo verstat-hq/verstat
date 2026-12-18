@@ -66,7 +66,7 @@ The maintainer required that the move lose no functionality. Every name, signatu
 - **No default time zone or language** in the functions of dates and money: the caller passes them ([0032](0032-open-markets-and-languages.md)).
 - **Open codes instead of the closed lists of markets:** `SupportedCountry`, `SupportedCurrency` and `SupportedTimezone` are types of the codes of ISO 3166-1, ISO 4217 and IANA, checked against `Intl` by the new schemas `zCountryCode`, `zCurrencyCode` and `zTimeZone`; a product declares its set ([0032](0032-open-markets-and-languages.md)).
 - **Money:** the digits of the fraction of a currency come from `Intl`, through an optional last `currency` of the functions of money; without it they keep two digits, and so does `zPrice` ([0037](0037-money.md)).
-- **Durations** are written by `Intl.DurationFormat`, as above.
+- **Durations** are written by `Intl.DurationFormat`, as above, and `formatDurationHuman` rounds a duration to whole seconds before it splits it into units (the maintainer, 2026-12-18): the old code rounded the seconds alone, so `PT1M59.6S` read as one minute and 60 seconds, where it now reads "2 min". A duration under half a second still reads as zero.
 - **Languages are open:** `AppLanguage` stays, as the languages whose dictionaries the packages ship, and `LanguageCode` becomes a string; `setupI18n` refuses a declared code with a region or a script, which the closed list could not hold ([0039](0039-languages.md)).
 - **The codes of errors:** `ValidationErrorCode` of `values` keeps the three codes its schemas stand on, `INVALID_DURATION`, `INVALID_WEEK` and `INVALID_MONEY`; the other codes go to `contract` ([0031](0031-code-in-layers.md)).
 

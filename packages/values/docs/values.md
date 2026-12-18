@@ -60,7 +60,7 @@ A period written by its meaning, such as "this week" or "the last 30 days", inst
 
 An `IsoDuration` is an ISO 8601 duration, such as `"PT1H30M"`: the unit is in the value. `zIsoDuration` accepts more forms, such as `"PT90M"` or `"P1D"`, and gives the canonical one, `"PT1H30M"`; a day counts as 24 hours. `isoDurationToMs` and `msToIsoDuration` convert it to milliseconds and back, for arithmetic.
 
-`formatDurationHuman(value, locale)` writes it for a person in any language, with `Intl.DurationFormat`: `"1 hr, 30 min"` in English, `"1 год і 30 хв"` in Ukrainian. `durationUnitLabels(locale)` gives the short names of the units in that language, for a control that writes the units itself. A malformed language code throws `RangeError`.
+`formatDurationHuman(value, locale)` writes it for a person in any language, with `Intl.DurationFormat`: `"1 hr, 30 min"` in English, `"1 год і 30 хв"` in Ukrainian. It rounds the whole duration to seconds before it splits it into units, so `"PT1M59.6S"` reads as `"2 min"`; under half a second reads as zero, `"0 min"`, as does an invalid or missing value. `durationUnitLabels(locale)` gives the short names of the units in that language, for a control that writes the units itself. A malformed language code throws `RangeError`.
 
 ### Money
 

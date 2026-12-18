@@ -559,8 +559,10 @@ function zeroDuration(locale: string): string {
  * "PT1H30M" is "1 hr, 30 min" in English and "1 год і 30 хв" in Ukrainian.
  *
  * Hours, minutes and seconds; a day counts as 24 hours. Seconds show only when there are any: most
- * durations are whole minutes. A zero, invalid or missing duration reads as zero, the same text as
- * `durationUnitLabels(locale).zero`, not as an empty string.
+ * durations are whole minutes. The duration is rounded to whole seconds before it is split into
+ * units, so a carry goes up: "PT1M59.6S" is "2 min", not "1 min, 60 sec". A zero, invalid or
+ * missing duration reads as zero, the same text as `durationUnitLabels(locale).zero`, not as an
+ * empty string, and so does one under half a second.
  *
  * A language the platform has no data for falls back the way `Intl` falls back: to a more general
  * code, or to the default language of the runtime. A malformed code throws the `RangeError` of
@@ -575,13 +577,15 @@ export function formatDurationHuman(
 		return zeroDuration(locale);
 	}
 
-	const hours = Math.floor(ms / MS_PER_HOUR);
-	const minutes = Math.floor((ms % MS_PER_HOUR) / MS_PER_MINUTE);
-	const seconds = Math.round((ms % MS_PER_MINUTE) / 1000);
-
+	// Rounded as a whole, not second by second: rounding the seconds alone gave "1 min, 60 sec".
+	const rounded = Math.round(ms / 1000) * 1000;
 	// Less than half a second rounds to nothing to show.
-	if (hours === 0 && minutes === 0 && seconds === 0) {
+	if (rounded === 0) {
 		return zeroDuration(locale);
 	}
+
+	const hours = Math.floor(rounded / MS_PER_HOUR);
+	const minutes = Math.floor((rounded % MS_PER_HOUR) / MS_PER_MINUTE);
+	const seconds = (rounded % MS_PER_MINUTE) / 1000;
 	return new Intl.DurationFormat(locale, { style: "short" }).format({ hours, minutes, seconds });
 }

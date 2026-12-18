@@ -297,10 +297,21 @@ describe("utils/date - Date Standard & Wall-Time Converters", () => {
 			expect(formatDurationHuman("PT1M30S", "uk")).toBe("1 хв і 30 с");
 		});
 
+		it("rounds the whole duration to seconds before splitting it, so a carry goes up", () => {
+			// Rounding the seconds alone gave "1 min, 60 sec" and "59 min, 60 sec".
+			expect(formatDurationHuman("PT1M59.6S", "en")).toBe("2 min");
+			expect(formatDurationHuman("PT59M59.6S", "en")).toBe("1 hr");
+			expect(formatDurationHuman("PT1H59M59.5S", "uk")).toBe("2 год");
+			expect(formatDurationHuman("PT29.5S", "en")).toBe("30 sec");
+		});
+
 		it("shows a zero or invalid duration as zero, not as an empty string", () => {
 			expect(formatDurationHuman("PT0S", "uk")).toBe("0 хв");
 			expect(formatDurationHuman(null, "uk")).toBe("0 хв");
 			expect(formatDurationHuman("invalid", "en")).toBe("0 min");
+			// Under half a second rounds to nothing to show; half a second is a second.
+			expect(formatDurationHuman("PT0.4S", "en")).toBe("0 min");
+			expect(formatDurationHuman("PT0.5S", "en")).toBe("1 sec");
 		});
 
 		it("writes a language beyond uk, en and ru: kk", () => {
