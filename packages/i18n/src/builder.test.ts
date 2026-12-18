@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { buildResources, getSupportedLanguages, setupI18n, toAppLanguage } from "./builder.js";
-import { AppLanguage, type NamespaceResource } from "./types.js";
+import { AppLanguage, type NamespaceResource, type SetupI18nOptions } from "./types.js";
 
 const ui: NamespaceResource = {
 	ns: "ui",
@@ -141,6 +141,65 @@ describe("setupI18n", () => {
 				defaultNS: "common",
 			}),
 		).toThrow('the default namespace "common" is not registered');
+	});
+
+	it("refuses a declared code with a region or a script: its dictionary would never be loaded", () => {
+		const setup = (options: Partial<SetupI18nOptions>) => () =>
+			setupI18n({
+				supportedLngs: UK_EN,
+				defaultLng: AppLanguage.Uk,
+				fallbackLng: AppLanguage.En,
+				useLanguageDetector: false,
+				namespaces: [ui],
+				defaultNS: "ui",
+				...options,
+			});
+
+		// The error names the code, the reason and the language to write instead.
+		expect(setup({ supportedLngs: [...UK_EN, "pt-BR"] })).toThrow(
+			'setupI18n: the code "pt-BR" in supportedLngs has a region or a script after the language. ' +
+				'i18next loads dictionaries by the language alone (load: "languageOnly"), ' +
+				'so a dictionary of "pt-BR" is never loaded. Write "pt" instead.',
+		);
+		// A region written as in POSIX, and a script.
+		expect(setup({ defaultLng: "en_US" })).toThrow(
+			/the code "en_US" of defaultLng has a region or a script .* Write "en" instead\.$/,
+		);
+		expect(setup({ fallbackLng: "sr-Latn" })).toThrow(
+			/the code "sr-Latn" of fallbackLng has a region or a script .* Write "sr" instead\.$/,
+		);
+		// The language of a dictionary too, even outside the set.
+		expect(
+			setup({
+				namespaces: [{ ns: "ui", resources: { ...ui.resources, "pt-BR": { save: "Salvar" } } }],
+			}),
+		).toThrow(/the code "pt-BR" of a dictionary of the namespace "ui" has a region or a script/);
+	});
+
+	it("still brings the language of the device and a code given to changeLanguage down to the language", async () => {
+		// Only declared codes are refused: these come at run time, and resolve to a language of the set.
+		localStorage.clear();
+		const device = vi.spyOn(navigator, "languages", "get").mockReturnValue(["uk-UA"]);
+		try {
+			const instance = setupI18n({
+				supportedLngs: UK_EN,
+				defaultLng: AppLanguage.En,
+				fallbackLng: AppLanguage.En,
+				namespaces: [ui],
+				defaultNS: "ui",
+			});
+			expect(instance.resolvedLanguage).toBe(AppLanguage.Uk);
+			expect(instance.t("save")).toBe("Зберегти");
+			expect(document.documentElement.lang).toBe("uk");
+
+			await instance.changeLanguage("en-US");
+			expect(instance.resolvedLanguage).toBe(AppLanguage.En);
+			expect(instance.t("save")).toBe("Save");
+			expect(document.documentElement.lang).toBe("en");
+		} finally {
+			device.mockRestore();
+			localStorage.clear();
+		}
 	});
 
 	it("works end to end in a language outside AppLanguage whose dictionaries the product brings", async () => {

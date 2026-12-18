@@ -16,9 +16,10 @@ export enum AppLanguage {
  * A language code as the product writes it, by BCP 47: `"uk"`, `"kk"`. Open: any language, not
  * only those of `AppLanguage`.
  *
- * Write a language without its region: `setupI18n` has i18next load languages only, so a regional
- * code such as `"pt-BR"` in the set never gets its dictionary, and the fallback language shows
- * instead.
+ * Write a language alone, with no region or script: `setupI18n` has i18next load dictionaries by
+ * the language alone, so it refuses a declared code such as `"pt-BR"`, `"en_US"` or `"sr-Latn"`,
+ * whose dictionary would never be loaded. The language of the device and a code given to
+ * `changeLanguage`, such as `"uk-UA"`, still come down to the language.
  */
 export type LanguageCode = string;
 

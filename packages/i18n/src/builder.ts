@@ -10,6 +10,11 @@ import type { LanguageCode, SetupI18nOptions } from "./types.js";
  * forgotten dictionary shows only to the eye, and only in a language none of the developers works
  * in. This function checks only that a dictionary exists, not the keys in it.
  *
+ * **A declared code is a language alone.** A code with a region or a script, such as `pt-BR`,
+ * `en_US` or `sr-Latn`, is refused in the set, as the default or the fallback language, and as the
+ * language of a dictionary: `setupI18n` has i18next load dictionaries by the language alone, so a
+ * dictionary under such a code would never be loaded, and the fallback language would show instead.
+ *
  * Languages outside the set are dropped: the dictionaries of a package come in every language it
  * ships, and only the declared ones go into the product's build.
  */
@@ -24,6 +29,14 @@ export function buildResources({
 >): Resource {
 	if (supportedLngs.length === 0) {
 		throw new Error("setupI18n: the set of languages is empty");
+	}
+	for (const lng of supportedLngs) refuseSubtags(lng, "in supportedLngs");
+	refuseSubtags(defaultLng, "of defaultLng");
+	refuseSubtags(fallbackLng, "of fallbackLng");
+	for (const { ns, resources: dictionaries } of namespaces) {
+		for (const lng of Object.keys(dictionaries)) {
+			refuseSubtags(lng, `of a dictionary of the namespace "${ns}"`);
+		}
 	}
 	for (const [option, lng] of Object.entries({ defaultLng, fallbackLng })) {
 		if (!supportedLngs.includes(lng)) {
@@ -45,6 +58,20 @@ export function buildResources({
 		}
 	}
 	return resources;
+}
+
+/**
+ * Refuses a declared code with a region or a script after its language. i18next reads a code up to
+ * its first `-` or `_`, and with `load: "languageOnly"` asks for that language alone.
+ */
+function refuseSubtags(code: LanguageCode, where: string): void {
+	const [language, ...subtags] = code.split(/[-_]/);
+	if (subtags.length === 0) return;
+	throw new Error(
+		`setupI18n: the code "${code}" ${where} has a region or a script after the language. ` +
+			`i18next loads dictionaries by the language alone (load: "languageOnly"), ` +
+			`so a dictionary of "${code}" is never loaded. Write "${language?.toLowerCase()}" instead.`,
+	);
 }
 
 /**
