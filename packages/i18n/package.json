@@ -1,0 +1,60 @@
+{
+	"name": "@verstat/i18n",
+	"version": "0.1.1",
+	"private": true,
+	"description": "Internationalization for Verstat on React: i18next set up with the languages a product declares, the dictionaries of each namespace, and the hooks of react-i18next.",
+	"license": "MIT",
+	"homepage": "https://github.com/verstat-hq/verstat/tree/main/packages/i18n#readme",
+	"bugs": "https://github.com/verstat-hq/verstat/issues",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/verstat-hq/verstat.git",
+		"directory": "packages/i18n"
+	},
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		}
+	},
+	"files": [
+		"dist",
+		"docs",
+		"README.md",
+		"LICENSE",
+		"CHANGELOG.md"
+	],
+	"engines": {
+		"node": ">=24"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "tsc -p tsconfig.build.json",
+		"check": "tsc",
+		"prepack": "tsc -p tsconfig.build.json",
+		"test": "vitest run"
+	},
+	"dependencies": {
+		"i18next-browser-languagedetector": "^8.2.1"
+	},
+	"peerDependencies": {
+		"i18next": "^26.3.6",
+		"react": "^19.0.0",
+		"react-i18next": "^17.0.10"
+	},
+	"devDependencies": {
+		"@types/node": "^24.19.5",
+		"@types/react": "^19.2.17",
+		"happy-dom": "^15.11.7",
+		"i18next": "^26.3.6",
+		"react": "^19.2.7",
+		"react-i18next": "^17.0.10",
+		"typescript": "^7.0.2",
+		"vite": "^8.4.2",
+		"vitest": "^5.1.2"
+	}
+}

@@ -3,7 +3,7 @@ type: decision
 description: Markets and languages are open — countries and currencies by their ISO codes, time zones by their IANA names, languages by their codes — and come from the built-in Intl, with no lists of the framework's own and no defaults of a zone or a language in its functions; a product declares its set, and brings the dictionaries of a language the packages lack. Read before adding a country, a currency, a time zone or a language, or a function that needs one.
 status: accepted
 date: 2026-12-18
-related: [docs/decisions/0031-code-in-layers.md, docs/decisions/0034-strings-of-the-kit.md, docs/decisions/0033-checks-as-parts.md, docs/decisions/0035-kit-before-its-first-release.md]
+related: [docs/decisions/0031-code-in-layers.md, docs/decisions/0034-strings-of-the-kit.md, docs/decisions/0033-checks-as-parts.md, docs/decisions/0035-kit-before-its-first-release.md, docs/decisions/0036-dates-and-times.md, docs/decisions/0037-money.md, docs/decisions/0039-languages.md, docs/decisions/0040-moving-values-and-i18n.md]
 ---
 
 # 0032. Markets and languages are open, and come from Intl

@@ -3,7 +3,7 @@ type: decision
 description: The framework has a repository of its own, apart from the products built on it; its packages move into it one by one, from the bottom of the graph of dependencies up, and without their git history. Read before moving a package into this repository.
 status: accepted
 date: 2026-12-11
-related: [docs/decisions/0003-github-organization-open-repository.md, docs/decisions/0005-npm-registry.md, docs/decisions/0006-versions-and-releases.md]
+related: [docs/decisions/0003-github-organization-open-repository.md, docs/decisions/0005-npm-registry.md, docs/decisions/0006-versions-and-releases.md, docs/decisions/0041-packages-built-by-tsc.md]
 ---
 
 # 0002. The framework has a repository of its own; its packages move in one by one, bottom up, without git history

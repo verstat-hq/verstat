@@ -1,0 +1,12 @@
+---
+type: map
+description: Every document of @verstat/values, with what it is about and when to read it. Read it to find the document you need.
+---
+
+# Map of @verstat/values
+
+Built by `verstat map` from the headers of the documents. Don't edit it by hand: change a header and run `verstat map`.
+
+- `node_modules/@verstat/values/docs/install.md` — How the agent adds @verstat/values to a project — the package at the exact version of the project's other Verstat packages, zod from the project, and how to check that it works. Read when the user asks to add the value types of Verstat to a project.
+- `node_modules/@verstat/values/docs/upgrades/0.1.1.md` — Why @verstat/values has the version 0.1.1 — the version it starts at, not published; its first release is the next version, installed by install.md. Read when you install or update @verstat/values.
+- `node_modules/@verstat/values/docs/values.md` — What @verstat/values gives and how a project uses it — dates, moments and times of day in a time zone, ISO weeks and months, semantic periods, durations, money, phone numbers, colors, weights and the codes of markets, each with its zod schema, and the functions that count and format them. Read before you write code that stores, checks, counts or shows such a value.

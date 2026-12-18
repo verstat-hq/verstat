@@ -26,5 +26,22 @@
 		"rules": {
 			"preset": "recommended"
 		}
-	}
+	},
+	"overrides": [
+		{
+			"includes": ["packages/**"],
+			"linter": {
+				"rules": {
+					"correctness": {
+						"useImportExtensions": {
+							"level": "error",
+							"options": {
+								"extensionMappings": { "ts": "js", "tsx": "js" }
+							}
+						}
+					}
+				}
+			}
+		}
+	]
 }

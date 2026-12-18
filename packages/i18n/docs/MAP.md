@@ -1,0 +1,12 @@
+---
+type: map
+description: Every document of @verstat/i18n, with what it is about and when to read it. Read it to find the document you need.
+---
+
+# Map of @verstat/i18n
+
+Built by `verstat map` from the headers of the documents. Don't edit it by hand: change a header and run `verstat map`.
+
+- `node_modules/@verstat/i18n/docs/i18n.md` — What @verstat/i18n gives and how a React application uses it — setupI18n with the product's languages, default and fallback, the dictionaries of each namespace, the refusal of a missing dictionary, and the hooks of react-i18next. Read before you set up the languages of an application, add a language or a namespace, or show text in the interface.
+- `node_modules/@verstat/i18n/docs/install.md` — How the agent adds @verstat/i18n to a React application — the package at the exact version of the project's other Verstat packages, i18next and react-i18next from the project, the call of setupI18n with the product's languages, and how to check it. Read when the user asks to add the internationalization of Verstat to an application.
+- `node_modules/@verstat/i18n/docs/upgrades/0.1.1.md` — Why @verstat/i18n has the version 0.1.1 — the version it starts at, not published; its first release is the next version, installed by install.md. Read when you install or update @verstat/i18n.

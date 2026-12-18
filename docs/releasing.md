@@ -48,7 +48,7 @@ Fail on a description longer than 300 characters.
 - The size: `patch` for a change that breaks nothing; `minor` for a breaking change while the version is 0.x; `major` only when the user decides that Verstat reaches 1.0.
 - The gate checks every changeset: `node tools/release-notes/src/cli.ts check`, from `gate.commands` of `verstat.config.json`, fails on a changeset whose note is missing, has a part missing or empty, or links relatively.
 - Changes accumulate, and are released in a batch.
-- A change to the first package of the repository before its first publication needs no changeset: [the first publication of a package](#the-first-publication-of-a-package).
+- A change to the first package of the repository before its first publication needs no changeset, and neither does a change to a package that waits for its first publication: [the first publication of a package](#the-first-publication-of-a-package).
 
 ## Breaking changes
 
@@ -72,6 +72,12 @@ A change is breaking when existing projects have to change something after it: t
 - The first publication of a new package can't go through the workflow: npm attaches a trusted publisher only to a package that already exists. It goes from the user's machine, with its tag and its GitHub release made by hand: the next section.
 
 ## The first publication of a package
+
+A new package waits for its first publication as private: `"private": true` in its `package.json`, at the version all packages shared when it was added, whose upgrade note says that it is not published. The user decides when it is first published, and the releases of the other packages must not publish it before that. `@verstat/values` and `@verstat/i18n` wait so, to go out together with `@verstat/ui`.
+
+- Changesets 3 neither raises the version of a private package, though the `fixed` group names it, nor publishes it, and `tools/release-notes` writes no upgrade notes for it.
+- No changeset names a waiting package: it would stop the releases of the others, as the steps of [adding a package](packaging.md#adding-a-package) say. The workflow's `select-mode` opens the release pull request whenever a pending changeset names a package, and `changeset version` never consumes a changeset that names only private ones.
+- When the user decides to publish it, one change makes it public: it removes `"private": true`, and adds the changeset of its first release, whose note says what the package gives a project and that it is installed by its `install.md`. The release pull request then gives it the next version of the group, and the steps below publish it.
 
 The user signs in to npm and confirms the second factor; the agent prepares and runs the commands. Publishing and pushing are each on the user's word.
 

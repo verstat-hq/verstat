@@ -3,7 +3,7 @@ type: decision
 description: A check that the framework gives a project — first of them the check of translations against text written straight into the code — comes as parts and documentation, from which the agent of a project assembles the project's own rule; there is no one rule fixed for a language. Read before adding a check to a package of code, or changing the check of translations.
 status: accepted
 date: 2026-12-18
-related: [docs/decisions/0011-checks-and-the-gate-in-the-method.md, docs/decisions/0013-tools-are-the-projects-choice.md, docs/decisions/0032-open-markets-and-languages.md]
+related: [docs/decisions/0011-checks-and-the-gate-in-the-method.md, docs/decisions/0013-tools-are-the-projects-choice.md, docs/decisions/0032-open-markets-and-languages.md, docs/decisions/0039-languages.md, docs/decisions/0040-moving-values-and-i18n.md]
 ---
 
 # 0033. A check of the framework is parts and documentation, and the agent of a project assembles its rule

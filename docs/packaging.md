@@ -1,7 +1,7 @@
 ---
 type: guide
 description: What goes into a published @verstat package and what stays in this repository, what every package must have, and how a package is added. Read before adding a package or changing what a package publishes.
-related: [docs/releasing.md, docs/writing-rules.md, docs/git.md, docs/decisions/0024-git.md, docs/decisions/0001-code-and-method.md, docs/decisions/0004-mit-license.md, docs/decisions/0005-npm-registry.md, docs/decisions/0011-checks-and-the-gate-in-the-method.md, docs/decisions/0012-skills-in-packages.md, docs/decisions/0026-commonmark-parser.md]
+related: [docs/releasing.md, docs/writing-rules.md, docs/git.md, docs/decisions/0024-git.md, docs/decisions/0001-code-and-method.md, docs/decisions/0004-mit-license.md, docs/decisions/0005-npm-registry.md, docs/decisions/0011-checks-and-the-gate-in-the-method.md, docs/decisions/0012-skills-in-packages.md, docs/decisions/0026-commonmark-parser.md, docs/decisions/0041-packages-built-by-tsc.md]
 ---
 
 # Packaging
@@ -37,6 +37,19 @@ These stay in the repository and are not published:
 
 A package's runtime dependencies are installed into every project with it: add one only when the package can't do without it, and name what it is for in the report. `@verstat/method` depends on `yaml` alone, to read the headers of documents as the YAML they are.
 
+## Packages of code
+
+A package of code, such as `@verstat/values` or `@verstat/i18n`, is built by `tsc`, as decided in `docs/decisions/0041-packages-built-by-tsc.md`:
+
+- `build` is `tsc -p tsconfig.build.json`, and `prepack` the same: ES modules only, file to file, from `src/` into `dist/`, with the `.d.ts` of each file. The tests lie next to the code, and `tsconfig.build.json` leaves them out of `dist/`.
+- A relative import names the file with `.js`, a folder `./x/index.js`, and a JSON file comes with `with { type: "json" }`. Biome's `useImportExtensions` holds this in `packages/**` and adds the extensions: `pnpm exec biome lint --write --unsafe --only=correctness/useImportExtensions <files>`. `tsc` fails on an import without one.
+- `package.json`:
+  - `"type": "module"`;
+  - one entry, or a few named ones, in `exports`, each with its `types`;
+  - `files`: `dist`, `docs`, `README.md`, `LICENSE`, `CHANGELOG.md`;
+  - `"sideEffects": false` when importing a module changes nothing outside it.
+- A library that must be one copy in a project — one zod, one instance of i18next, one React — is a peer dependency, and a development dependency for the package's own tests. A copy of its own would split the project's schemas, contexts and registries in two.
+
 ## Files the agent reads through node_modules
 
 - Refer to a file of a package by its path from the project root, `node_modules/@verstat/<name>/...`, never by a relative link. In a file seen through a symlinked directory, a relative link resolves to the wrong place, and the agent's content search skips `node_modules` because git ignores it; the agent reliably reaches a file of a package only through a path that names it.
@@ -54,12 +67,14 @@ This repository installs its packages from the workspace: `node_modules/@verstat
 
 ## Adding a package
 
-1. Make its source, `packages/<name>`, with what every published package has: a `package.json` with the name, the license, `publishConfig`, `repository` and `files`; a copy of the root `LICENSE`; `README.md` for npmjs.com. Its version is the one all `@verstat` packages share now: the `fixed` group of `.changeset/config.json` takes every `@verstat/*` package in.
+1. Make its source, `packages/<name>`, with what every published package has: a `package.json` with the name, the license, `publishConfig`, `repository` and `files`; a copy of the root `LICENSE`; `README.md` for npmjs.com. A package of code also has what [packages of code](#packages-of-code) say. Its version is the one all `@verstat` packages share now: the `fixed` group of `.changeset/config.json` takes every `@verstat/*` package in. Until its first publication it is private, `"private": true`, so that no release publishes it before the user decides: [the first publication of a package](releasing.md#the-first-publication-of-a-package).
 2. Write its documents: `docs/install.md`; the upgrade note of the version it starts at, which says that the package is not published at that version, and that its first release is the next one, installed by its `install.md`; for a package of code, the description of its module. Give it a digest, `AGENTS.md`, only if it has rules; then its `install.md` tells the agent of a project to add the import line of the digest.
 3. Install it at the root from the workspace: add `"@verstat/<name>": "workspace:*"` to `devDependencies` of the root `package.json`, and run `pnpm install`. Until then `verstat check` fails: its source is here, and the root doesn't install it.
 4. Run `verstat map`: it builds the map of the package, and the root map links to it.
 5. Give it tests of what it publishes, as `packages/method/test/package.test.ts` does for the method: the manifest, the license, the files that its documents name.
-6. Write a changeset that names it, with the upgrade note of its first release: what the package gives a project, and that it is installed by its `install.md`.
+6. When the user decides to publish it, remove `"private": true`, and write a changeset that names it, with the upgrade note of its first release: what the package gives a project, and that it is installed by its `install.md`. Not before, while the package is private:
+   - a changeset that names it together with a public package is refused by changesets as a "mixed changeset";
+   - a changeset that names only private packages stays in `.changeset/`: `changeset version` keeps it. While it is there, the release workflow always opens the release pull request and never publishes, so no release of the other packages would reach npm.
 7. Its first release goes from the user's machine, from the branch of the release pull request before it is merged, with its tag and its GitHub release made by hand; the trusted publisher is attached after it: `docs/releasing.md`.
 
 ## Before a release
