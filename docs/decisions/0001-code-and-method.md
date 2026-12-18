@@ -36,7 +36,7 @@ Verstat is code and a method. Its documentation falls into three layers, by who 
 | Layer | What it holds | Where it lives | Who gets it |
 |---|---|---|---|
 | 1. How the framework is developed | decisions about its design, its requirements, how it is tested, guides to changing it | this repository | the framework only |
-| 2. How code is written on Verstat | the API; the rules of building on the code, such as that the kernel declares a mechanism and the domain gives its values, and the rules of models, forms and the collection; skills that write code | the packages of code, `@verstat/*` | whoever installs a package |
+| 2. How code is written on Verstat | the API; the rules of building on the code, such as that the framework declares a mechanism and the project's domain gives its values, and the rules of models, forms and the collection; skills that write code | the packages of code, `@verstat/*` | whoever installs a package |
 | 3. How a project on Verstat is kept | the layers of documentation, decisions, task directories, domain cards, the rules of the agent's behavior, the checks of the documentation, templates | `@verstat/method` | a project on Verstat |
 
 The division appealed to the maintainer when it was proposed. Skills are divided by the same layers: the skills that write code ship with the packages of code, and the skills that keep a project ship with the method ([0012](0012-skills-in-packages.md)).
@@ -50,3 +50,7 @@ This repository is kept by the method like any project: it is the method's first
 - A project chooses the packages it needs, and the method is one of them: a project may use the packages of code without it. For one planned project that would use only the front end of Verstat, the maintainer left open whether it takes the method, until the work on it starts.
 - Where each document, rule and skill of the repository the framework came from belongs, layer 2 or layer 3, is settled as it moves; this decision left the boundary open.
 - What the first release of the method holds: [0011](0011-checks-and-the-gate-in-the-method.md). What a package publishes, and what stays in this repository: [packaging](../packaging.md).
+
+## History
+
+- 2026-12-18: changed by [0031](0031-code-in-layers.md). The example of a rule of the second layer said that the kernel declares a mechanism; the framework has no package of a kernel, and the core of a project is its own domain package, so it is the framework that declares a mechanism.

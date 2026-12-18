@@ -43,3 +43,7 @@ The rules of TypeScript and React ship with the packages of code, not with the m
 - A project in JavaScript can use the packages, and does without the guarantees of the types.
 - If a project without React comes, the separation starts from the parts of `core`, `entity-ui` and `ui` that don't use React — the logic of collections, the client of the API, the types, the tokens — a notable share of their files.
 - The rules of the method say nothing of TypeScript or React; those rules reach only the projects that install the packages of code.
+
+## History
+
+- 2026-12-18: the package `kernel` named in the context is split into `values`, `contract` and `tenancy`, none of them bound to React ([0031](0031-code-in-layers.md)); the decision itself doesn't change.

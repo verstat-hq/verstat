@@ -33,7 +33,7 @@ In the repository the framework came from, scripts held the documentation — a 
 
 The checks are part of the method and ship in `@verstat/method`, which a project installs as a development dependency. The gate before a push is a rule of the method, and a project may add its own checks to it (the maintainer, 2026-12-14). What the gate runs — the checks of the method and the project's own scripts, not particular tools — is [0013](0013-tools-are-the-projects-choice.md).
 
-The check of translations reads `AppLanguage` from `@verstat/i18n` and the call of `setupI18n` in an application: it is a tool of the package `i18n`, and goes with that package, not with the method.
+The check of translations reads the languages of `@verstat/i18n` and the call of `setupI18n` in an application: it is a tool of the package `i18n`, and goes with that package, not with the method. It comes as parts of a check and their documentation, from which the agent of a project assembles the project's rule ([0033](0033-checks-as-parts.md)).
 
 The first release of the method holds the rules of the agent, the rules of documentation, the gate, and the tools that check (the maintainer, 2026-12-14).
 
@@ -105,3 +105,4 @@ Every package has documents with headers and their map, an `install.md`, and its
 - 2026-12-14: changed by [0016](0016-decisions-and-consent.md). The rules of the agent are eight: the eighth is decisions and consent.
 - 2026-12-15: changed. The upgrade notes of every version replaced the migration documents ([0008](0008-upgrade-notes.md)); the reference of the command joined the package; every package has documents with headers and their map, an `install.md`, and its upgrade notes.
 - 2026-12-17: changed by [0029](0029-documentation-for-the-agent.md). The rules of the agent are nine: the ninth is documents for the agent, the conversation for the user. Documentation first takes the decision in the conversation before it is recorded, and documentation in the same task as code became documentation kept like code, for all of the documentation.
+- 2026-12-18: specified by [0033](0033-checks-as-parts.md) and [0032](0032-open-markets-and-languages.md). The check of translations read the closed list of languages `AppLanguage` and held one rule for the letters of one language; the languages are open now, and the check comes as parts from which a project assembles its rule.
