@@ -3,7 +3,7 @@ type: decision
 description: The strings of the kit live in its package — a dictionary file per language, a section per component — and the kit reads only its own dictionary, never a namespace of an application; what the platform knows, such as the names of languages, countries and months, goes into no dictionary. Read before adding a string to a component of the kit, or a language to its dictionaries.
 status: accepted
 date: 2026-12-18
-related: [docs/decisions/0032-open-markets-and-languages.md, docs/decisions/0031-code-in-layers.md, docs/decisions/0033-checks-as-parts.md]
+related: [docs/decisions/0032-open-markets-and-languages.md, docs/decisions/0031-code-in-layers.md, docs/decisions/0033-checks-as-parts.md, docs/decisions/0035-kit-before-its-first-release.md]
 ---
 
 # 0034. The strings of the kit live in its package: a file per language, a section per component
