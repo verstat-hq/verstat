@@ -14,6 +14,13 @@
 @import "uplot/dist/uPlot.min.css";
 
 /*
+ * The animations that the components name — `animate-in`, `fade-in`, `zoom-in-95`,
+ * `slide-in-from-bottom-2` and their pairs for the exit: utilities of tw-animate-css, which Tailwind
+ * doesn't have itself. Without it, those classes do nothing.
+ */
+@import "tw-animate-css";
+
+/*
  * The classes of the kit: everything next to this file, which in the package is the built code.
  * The automatic detection of Tailwind starts from the product's own sources and doesn't look into
  * `node_modules`, so without this line the classes used only inside the kit would silently be

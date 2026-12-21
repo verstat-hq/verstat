@@ -149,6 +149,11 @@ describe("globals.css", () => {
 		expect(outsideLayers).not.toContain("border-color: var(--md-outline-variant)");
 	});
 
+	it("brings the animations that its classes name, from a dependency of its own", () => {
+		expect(globalsCss).toContain('@import "tw-animate-css";');
+		expect(manifest.dependencies?.["tw-animate-css"]).toBeDefined();
+	});
+
 	it("brings the styles of uPlot and the font", () => {
 		expect(globalsCss).toContain('@import "uplot/dist/uPlot.min.css";');
 		expect(globalsCss).toContain('@import "@fontsource-variable/nunito-sans";');

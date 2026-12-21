@@ -35,7 +35,7 @@ The product's own CSS is the root of the build of its styles, and Tailwind comes
 }
 ```
 
-- The kit's CSS brings its tokens, its light and dark themes, the font Nunito Sans and the styles of its chart, and tells Tailwind where its classes are. Tailwind finds the classes of the product's own sources itself; a source outside the front end, such as a package of the product's monorepo, needs its own `@source` line here.
+- The kit's CSS brings its tokens, its light and dark themes, the font Nunito Sans, the styles of its chart and its animations, and tells Tailwind where its classes are. Tailwind finds the classes of the product's own sources itself; a source outside the front end, such as a package of the product's monorepo, needs its own `@source` line here.
 - The dark theme follows the class `dark` on `<html>`, which `ThemeProvider` sets.
 - The roles of the palette and the font: `node_modules/@verstat/ui/docs/ui.md`.
 
