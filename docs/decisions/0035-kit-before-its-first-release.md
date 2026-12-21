@@ -49,3 +49,4 @@ Each question had the proposal the maintainer chose, and the state the kit was i
   - the entries `./pickers/*`, `./primitives/*` and `./src/*` are used by nobody, and `@date-fns/tz` is declared but not imported: the packaging drops them;
   - the checklists of manual testing lead to the screens of a product: at the move they are turned to the stands of the kit;
   - a comment in `packages/ui/src/tokens/colors.ts` refers to a test of the palette that was deleted.
+- The preparation of the release also separates the schemas of zod of `@verstat/values` from its functions of dates, which go out with the kit (the maintainer, 2026-12-21). A trial of the archive found that a front end that only formats a date bundles zod: a bundle of Vite with `formatDurationHuman` alone weighed 56 KB, most of it zod, since the schemas are built at the top of the module that holds the functions, and a bundler keeps such calls. A front end that checks its forms with zod has it anyway.
