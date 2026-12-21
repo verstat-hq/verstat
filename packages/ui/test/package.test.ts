@@ -137,6 +137,10 @@ describe("globals.css", () => {
 		expect(globalsCss.match(/^@source .*$/gm)).toEqual(['@source ".";']);
 	});
 
+	it("turns the variant dark: on by the class of the theme, not by the setting of the system", () => {
+		expect(globalsCss).toContain("@custom-variant dark (&:where(.dark, .dark *));");
+	});
+
 	it("keeps the color of borders in the base layer, under the utilities border-*", () => {
 		expect(globalsCss).toMatch(
 			/@layer base\s*\{\s*\*,\s*\*::before,\s*\*::after\s*\{\s*border-color: var\(--md-outline-variant\);/,

@@ -22,6 +22,13 @@
 @source ".";
 
 /*
+ * The variant `dark:` follows the class `dark` that `ThemeProvider` sets on `<html>`, as the roles
+ * of the dark theme below do. Without this line, Tailwind turns `dark:` on by the setting of the
+ * system, and the switch of the theme would leave those styles where they were.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
  * ========================================
  * The Tailwind theme: the design tokens of Verstat
  * ========================================

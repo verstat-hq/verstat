@@ -70,7 +70,7 @@ A font of its own is the product's to load, such as `@import "@fontsource-variab
 
 ### The dark theme
 
-`ThemeProvider` keeps the theme, light or dark, and sets the class `dark` on `<html>`; `ThemeToggle` switches it. The roles take their dark values under that class.
+`ThemeProvider` keeps the theme, light or dark, and sets the class `dark` on `<html>`; `ThemeToggle` switches it. The roles take their dark values under that class, and the variant `dark:` of Tailwind follows the same class, not the setting of the system.
 
 ## Dates
 
