@@ -1,6 +1,10 @@
 // The value types of Verstat: what a value is, the schema that checks it, and the functions that
 // count and format it. The same code runs on a server and in a browser, and knows no entity of a
 // product, and no market: the time zone, the language and the currency come from the caller.
+//
+// The zod schemas live in modules of their own, apart from the functions (`date-schemas.ts`,
+// `money-schemas.ts`, `semantic-period-schemas.ts`): a bundler keeps the calls at the top of any
+// module it takes something from, so a front end that only formats a date would bundle zod.
 
 export { DomainTag } from "./enums/domain-tag.js";
 export { ValidationErrorCode } from "./enums/errors.js";
@@ -47,19 +51,21 @@ export {
 	todayInZone,
 	utcToZonedParts,
 	WEEK_STARTS_ON,
-	zIsoDateTime,
-	zIsoDuration,
-	zIsoWeek,
 	zonedWallTimeToUtc,
-	zPlainDate,
-	zPlainMonth,
-	zTimeString,
 } from "./utils/date.js";
 export {
 	type DateFormatPreset,
 	type FormatDateOptions,
 	formatDateInZone,
 } from "./utils/date-formatter.js";
+export {
+	zIsoDateTime,
+	zIsoDuration,
+	zIsoWeek,
+	zPlainDate,
+	zPlainMonth,
+	zTimeString,
+} from "./utils/date-schemas.js";
 export {
 	type SupportedCountry,
 	type SupportedCurrency,
@@ -78,8 +84,8 @@ export {
 	multiplyMoney,
 	subtractMoney,
 	sumMoney,
-	zPrice,
 } from "./utils/money.js";
+export { zPrice } from "./utils/money-schemas.js";
 export { zPhoneNumber } from "./utils/phone.js";
 export {
 	isSemanticPeriod,
@@ -88,5 +94,5 @@ export {
 	SemanticPeriod,
 	semanticPeriodDays,
 	semanticPeriodToUtc,
-	zSemanticPeriod,
 } from "./utils/semantic-period.js";
+export { zSemanticPeriod } from "./utils/semantic-period-schemas.js";

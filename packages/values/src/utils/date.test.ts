@@ -23,14 +23,16 @@ import {
 	startOfDayUtc,
 	todayInZone,
 	utcToZonedParts,
+	zonedWallTimeToUtc,
+} from "./date.js";
+import {
 	zIsoDateTime,
 	zIsoDuration,
 	zIsoWeek,
-	zonedWallTimeToUtc,
 	zPlainDate,
 	zPlainMonth,
 	zTimeString,
-} from "./date.js";
+} from "./date-schemas.js";
 
 describe("utils/date - Date Standard & Wall-Time Converters", () => {
 	describe("diffDays", () => {

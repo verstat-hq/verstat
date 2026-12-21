@@ -7,8 +7,8 @@ import {
 	multiplyMoney,
 	subtractMoney,
 	sumMoney,
-	zPrice,
 } from "./money.js";
+import { zPrice } from "./money-schemas.js";
 
 describe("utils/money: a string in the contract, minor units inside", () => {
 	describe("zPrice", () => {

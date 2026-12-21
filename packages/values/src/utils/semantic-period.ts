@@ -1,4 +1,3 @@
-import { z } from "zod";
 import type { IsoDateTime, PlainDate } from "../types/date.js";
 import {
 	addDaysToPlainDate,
@@ -57,9 +56,6 @@ export const SEMANTIC_PERIODS: readonly SemanticPeriod[] = [
 	SemanticPeriod.ThisYear,
 	SemanticPeriod.PreviousYear,
 ];
-
-/** The schema of a period's key: an unknown key is refused, not quietly replaced by a default. */
-export const zSemanticPeriod: z.ZodEnum<typeof SemanticPeriod> = z.enum(SemanticPeriod);
 
 const KNOWN_PERIODS: ReadonlySet<string> = new Set(SEMANTIC_PERIODS);
 

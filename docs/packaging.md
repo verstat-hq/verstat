@@ -49,6 +49,7 @@ A package of code, such as `@verstat/values` or `@verstat/i18n`, is built by `ts
   - one entry, or a few named ones, in `exports`, each with its `types`;
   - `files`: `dist`, `docs`, `README.md`, `LICENSE`, `CHANGELOG.md`, and the directory of a check the package gives, such as `biome`;
   - `"sideEffects": false` when importing a module changes nothing outside it.
+- A schema of zod, or any other value built by a call at the top of a module, lives in a module of its own, apart from the functions that a front end imports. `sideEffects` lets a bundler drop a module nothing is taken from, but it keeps the calls at the top of a module it takes anything from. While the schemas of `@verstat/values` sat next to its functions of dates, a front end that only formatted a date bundled all of zod: a minified bundle of Vite 8 with `formatDurationHuman` alone weighed 96 KB, and 5.6 KB once they were apart (2026-12-21). `packages/values/test/schemas-apart.test.ts` holds the rule for that package.
 - A library that must be one copy in a project — one zod, one instance of i18next, one React — is a peer dependency, and a development dependency for the package's own tests. A copy of its own would split the project's schemas, contexts and registries in two.
 
 ## Files the agent reads through node_modules

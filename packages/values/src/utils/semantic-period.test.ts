@@ -6,8 +6,8 @@ import {
 	SemanticPeriod,
 	semanticPeriodDays,
 	semanticPeriodToUtc,
-	zSemanticPeriod,
 } from "./semantic-period.js";
+import { zSemanticPeriod } from "./semantic-period-schemas.js";
 
 /** The pair of days as a string, so that the expectations read as a table of rules. */
 function days(period: SemanticPeriod, today: string): string {
