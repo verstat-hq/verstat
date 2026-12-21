@@ -81,3 +81,11 @@ This repository installs its packages from the workspace: `node_modules/@verstat
 ## Before a release
 
 Check what a package will publish: run `pnpm pack` in its directory, and list the archive. `prepack` builds `dist/` first.
+
+`pnpm verify` and the gate check the archives too, by `tools/pack-check`, from `gate.commands` of `verstat.config.json`:
+
+- it packs every package of `packages/` with `pnpm pack`, the private ones too;
+- publint checks each archive in its strict mode, where a warning fails as an error does;
+- arethetypeswrong checks the archive of a package with types in its profile `esm-only`. That profile leaves out the resolution `node10` and a `require` from CommonJS, which a package of ES modules doesn't serve: `docs/decisions/0041-packages-built-by-tsc.md`.
+
+The versions of both tools are pinned in `tools/pack-check/package.json`.

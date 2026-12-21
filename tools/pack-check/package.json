@@ -1,0 +1,16 @@
+{
+	"name": "pack-check",
+	"version": "0.0.0",
+	"private": true,
+	"description": "The tool of this repository that checks what the packages publish: it packs every package of packages/ with pnpm pack, as the release does, and checks each archive with publint, and the archive of a package with types with arethetypeswrong in its ESM-only profile.",
+	"type": "module",
+	"scripts": {
+		"check": "tsc"
+	},
+	"devDependencies": {
+		"@arethetypeswrong/cli": "0.18.6",
+		"@types/node": "^24.19.5",
+		"publint": "0.3.25",
+		"typescript": "^7.0.2"
+	}
+}

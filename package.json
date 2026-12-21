@@ -12,7 +12,8 @@
 		"test": "turbo run test",
 		"lint": "biome ci .",
 		"format": "biome check --write .",
-		"verify": "biome ci . && turbo run check test build",
+		"verify": "biome ci . && turbo run check test build && pnpm run check:packs",
+		"check:packs": "node tools/pack-check/src/cli.ts",
 		"changeset": "changeset",
 		"version-packages": "node tools/release-notes/src/cli.ts version"
 	},
