@@ -10,7 +10,7 @@ import {
 } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
-import { dirname, join, relative } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
@@ -74,6 +74,7 @@ beforeAll(() => {
 	}
 
 	// The reporter for GitHub writes a diagnostic as a line: `::error title=plugin,file=…,line=…::…`.
+	// Biome 2.6 writes the path of the file from the root of the disk, and 2.5 from the project.
 	const lint = spawnSync(process.execPath, [biome, "lint", "--reporter=github", "."], {
 		cwd: project,
 		encoding: "utf8",
@@ -82,7 +83,7 @@ beforeAll(() => {
 	hits = [
 		...lint.stdout.matchAll(/^::error title=plugin,file=([^,]+),line=(\d+),[^:]*::(.*)$/gm),
 	].map(([, file = "", line = "", message = ""]) => ({
-		file: relative(project, file),
+		file: relative(project, resolve(project, file)),
 		line: Number(line),
 		message,
 	}));
