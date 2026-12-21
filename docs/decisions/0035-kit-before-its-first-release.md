@@ -3,7 +3,7 @@ type: decision
 description: How the kit, @verstat/ui, goes into its first release — whole, as one package with sideEffects; with three defects that another project would see broken fixed first; icons only from its own entry; all the countries of a phone number, the product's first; the short labels of languages and the font replaceable by a product. Read before preparing the kit for publication, or changing its entries, its countries, its labels of languages or its font.
 status: accepted
 date: 2026-12-18
-related: [docs/decisions/0031-code-in-layers.md, docs/decisions/0032-open-markets-and-languages.md, docs/decisions/0034-strings-of-the-kit.md, docs/decisions/0036-dates-and-times.md, docs/decisions/0039-languages.md, docs/decisions/0041-packages-built-by-tsc.md, docs/packaging.md]
+related: [docs/decisions/0031-code-in-layers.md, docs/decisions/0032-open-markets-and-languages.md, docs/decisions/0034-strings-of-the-kit.md, docs/decisions/0036-dates-and-times.md, docs/decisions/0039-languages.md, docs/decisions/0041-packages-built-by-tsc.md, docs/decisions/0042-the-kit-in-a-product.md, docs/packaging.md]
 ---
 
 # 0035. The kit goes out whole, with its three visible defects fixed first
@@ -42,7 +42,7 @@ Each question had the proposal the maintainer chose, and the state the kit was i
 - A project installs one package for the whole kit, with all its libraries, and gets only what it imports into its bundle.
 - A project imports icons from `@verstat/ui/icons`, and a name from the root of the kit is always a component.
 - A phone input accepts the number of any country, and a product orders the list by declaring its own countries.
-- As the languages are open ([0032](0032-open-markets-and-languages.md)), `getSupportedLanguages` and `toAppLanguage` of `@verstat/i18n` give any language code since the move of that package on 2026-12-18. The kit is the only code that looks up its tables by their results, and the preparation of its release opens both tables to any language: the locales of the calendar, `getDateFnsLocale`, and the names, short labels and choice of `LanguageToggle`. The prop `onChangeLanguage?: (lang: AppLanguage) => void` of `LanguageToggle` becomes `(lang: LanguageCode) => void`. It is a change of the kit's API forced by open languages, and goes into the list of its changes, before → after.
+- As the languages are open ([0032](0032-open-markets-and-languages.md)), `getSupportedLanguages` and `toAppLanguage` of `@verstat/i18n` give any language code since the move of that package on 2026-12-18. The kit is the only code that looks up its tables by their results, and the preparation of its release opens both tables to any language: the locales of the calendar, `getDateFnsLocale`, and the names, short labels and choice of `LanguageToggle`. Both are given to `Intl` on 2026-12-21 ([0042](0042-the-kit-in-a-product.md)). The prop `onChangeLanguage?: (lang: AppLanguage) => void` of `LanguageToggle` becomes `(lang: LanguageCode) => void`. It is a change of the kit's API forced by open languages, and goes into the list of its changes, before → after.
 - Found while listing the kit, and needing no question:
   - its formats serve one market: time in 24 hours only, the axes of a chart as `dd.MM` and `HH:mm`, a week from Monday. They open when another market needs them;
   - there is no writing from right to left, which a language written so, such as Arabic, will need;

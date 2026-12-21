@@ -1,0 +1,171 @@
+---
+type: component
+description: Select — a field that picks one item or several from a list, in a popover on a desktop and in a bottom sheet on a phone, with a virtualized list, a search line, loading, a button of an action and FormField built in; and SelectBaseProps, which a select written over it takes whole. Read before you let a user pick from a list, or write a select of your own over Select.
+---
+
+# Select
+
+A field that picks from a list. The list is virtualized, so its size is not limited.
+
+- It takes every property of `FormFieldProps` — `label`, `required`, `helperText`, `errorMessage`, `fullWidth` and the others — and wraps itself in `FormField` when it needs one.
+- It works on its own, `<Select label="…" />`, and inside a parent `<FormField>`.
+- On a desktop, wider than 768 px, the list opens in a Radix `Popover` under the trigger; on a phone, 768 px wide or less, in a `BottomSheet` that slides up from the bottom of the screen.
+- **It knows nothing of where its items come from.** `items`, `loading` and `action` come from outside, and the component only shows them.
+
+## Examples
+
+```tsx
+import { Select } from "@verstat/ui";
+import { Plus } from "@verstat/ui/icons";
+
+const categories = [
+  { id: "1", name: "Books" },
+  { id: "2", name: "Music" },
+  { id: "3", name: "Films" },
+];
+
+// A single choice, with a label, required
+<Select
+  items={categories}
+  itemValue="id"
+  itemLabel="name"
+  value={selectedId}
+  onChange={setSelectedId}
+  label="Category"
+  placeholder="Choose a category"
+  required
+/>
+
+// A multiple choice
+<Select
+  items={categories}
+  itemValue="id"
+  itemLabel="name"
+  value={selectedIds}
+  onChange={setSelectedIds}
+  multiple
+  label="Categories"
+/>
+
+// The second line of an item, and loading
+<Select
+  items={contacts}
+  itemValue="id"
+  itemLabel="fullName"
+  itemCaption="phone"
+  loading={isLoading}
+  label="Contact"
+/>
+
+// An action next to the trigger: the component doesn't know what it means
+<Select
+  items={tags}
+  itemValue="id"
+  itemLabel="name"
+  action={{ icon: <Plus size={16} />, label: "Create", onClick: openForm }}
+  label="Tag"
+/>
+```
+
+## Two types of properties
+
+The properties are split into two interfaces, and this is the one place where they are described:
+
+- **`SelectBaseProps`** — everything that is **not** about the data: the look, the value, the states, the action. A wrapper over `Select`, such as a select bound to a source of data, takes this type **whole** and doesn't declare its properties again.
+- **`SelectProps<T> extends SelectBaseProps`** — adds the data: `items`, `itemValue`, `itemLabel`, `itemCaption`, `itemCount`.
+
+A new property of the look added to `SelectBaseProps` reaches every wrapper by itself.
+
+`@verstat/ui` exports these types, `SelectAction` and `SelectValue`, and `triggerVariants`: the `cva` classes of the trigger, by `variant` and `triggerSize`.
+
+## Properties
+
+### `SelectProps<T>` — the data
+
+| Property | Type | Default | Meaning |
+|---|---|---|---|
+| `items` | `T[]` | required | The items, as objects |
+| `itemValue` | `keyof T & string` | required | The key of an item's value |
+| `itemLabel` | `keyof T & string` | required | The key of an item's displayed text |
+| `itemCaption` | `keyof T & string` | — | The key of an item's second line, such as a phone or a price |
+| `itemCount` | `keyof T & string` | — | The key of the number by the label: how many records the option has. `Count` draws it as a quiet figure at the end of a row of the list, left of the column of the check mark: `node_modules/@verstat/ui/docs/components/count.md`. The place of the check mark is kept in an unselected row too, so the numbers and the check marks stand in even columns. The field shows no number for the selected item. Not named, no number |
+
+### `SelectBaseProps` — everything else
+
+| Property | Type | Default | Meaning |
+|---|---|---|---|
+| `value` | `SelectValue \| SelectValue[] \| null` | — | The selected value, or the selected values in a multiple choice; `SelectValue` is `string \| number` |
+| `onChange` | `(value: any) => void` | — | Called with the new value: one value, `null`, or an array in a multiple choice |
+| `multiple` | `boolean` | `false` | Turns the multiple choice on; an array in `value` turns it on too |
+| `clearable` | `boolean` | `false` | Allows a reset: a button next to the trigger clears the value, to `null` or to `[]`, and in a single choice a second click on the selected item clears it too |
+| `placeholder` | `string` | `""` | The text when nothing is selected |
+| `loading` | `boolean` | `false` | The items are loading: the trigger is disabled, and the panel says so |
+| `loadingText` | `string` | `ui:select.loading` | Overrides the text of loading |
+| `emptyText` | `string` | `ui:select.empty` | Overrides the text of an empty list |
+| `searchable` | `boolean \| "auto"` | `"auto"` | A search line in the panel. `"auto"` shows it when the list is longer than six items |
+| `searchPlaceholder` | `string` | `ui:select.searchPlaceholder` | The placeholder of the search line |
+| `action` | `SelectAction` | — | A button of an action next to the trigger |
+| `variant` | `"outlined" \| "filled"` | `"outlined"` | The look of the trigger |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | The size of the field: 32, 40 or 48 px high |
+| `disabled` | `boolean` | `false` | Disables the field |
+| `fullWidth` | `boolean` | `true` | Stretches the field to the width of its container |
+| `id` | `string` | generated | The id of the trigger |
+| `label` | `string` | — | The label of the field |
+| `required` | `boolean` | `false` | Marks the field as required, with a red `*` |
+| `helperText` | `string` | — | A hint under the field |
+| `errorMessage` | `string \| string[]` | — | The text of an error; its presence is the error state |
+| `containerClassName` | `string` | — | Classes of the field's wrapper |
+
+`ui:` names a key of the kit's dictionary. Outside a parent `FormField`, the select wraps itself in one when it has a `label`, a `helperText`, an `errorMessage`, `required` or a `containerClassName`. Inside a `FormField`, it takes the id, the hint, the error and the disabled state from it.
+
+### `SelectAction`
+
+| Field | Type | Default | Meaning |
+|---|---|---|---|
+| `icon` | `ReactNode` | required | The content of the button, usually an icon |
+| `onClick` | `() => void` | required | The click handler |
+| `label` | `string` | required | The label for a screen reader and for the tooltip |
+| `position` | `"append" \| "prepend"` | `"append"` | On which side of the trigger: after it or before it |
+| `disabled` | `boolean` | `false` | Disables the button, whatever the state of the field |
+
+The action is **nameless in its meaning**: the component doesn't know whether it creates an item, opens a directory or does something else. The caller gives it its meaning.
+
+## Variants
+
+- `variant="outlined"` — a trigger with a border on every side; `variant="filled"` — a filled trigger with a line under it.
+- `size`: `sm`, `md` and `lg`; the button of the action takes the same size.
+
+## The states of the list
+
+| Condition | What the panel shows |
+|---|---|
+| `loading` | the text of loading; the trigger is disabled, with `aria-busy` |
+| `items.length === 0` | the text of an empty list |
+| nothing matches the query of the search | the text `ui:select.noMatches` |
+| otherwise | the virtualized list of the options |
+
+## Virtualization
+
+The list is rendered by `@tanstack/react-virtual`: only the visible rows are in the DOM. No pagination on the server is needed: the size of the list is limited by the data, not by the rendering. The height of a row is measured as it is, so a second line (`itemCaption`) and wrapped text don't break the positions.
+
+## The keyboard
+
+- `Enter`, `Space`, `ArrowDown` and `ArrowUp` on the closed trigger open the panel.
+- `ArrowDown` and `ArrowUp` move through the options: a row is first brought into the window of the virtualization, then it gets the focus.
+- `Enter` and `Space` select the option in focus.
+- `Escape` closes the panel.
+- In the search line, the arrows and `Enter` act on the list, and everything else is typed.
+
+## Search
+
+The search line filters **the loaded list**: there is no search on the server, and the component searches the items it is given.
+
+It matches the label and the second line at once: people search by a phone as often as by a name, and both lines are on the screen anyway.
+
+**It appears by the length of the list, not by the consumer's decision.** Whether a search is needed depends on the data: the same select may show three items in one place and three hundred in another. The threshold is six items, about what the panel shows without scrolling. `searchable` turns it on or off by force.
+
+A query lives for one opening of the panel: coming back to the list and seeing yesterday's filter would be an "empty list" out of nowhere. An empty result of the search and an empty list are **different messages**: with the first, a person writes the query another way; with the second, they wait for the data to appear.
+
+## Inside a modal dialog
+
+On a desktop, when the select is inside a modal dialog, its popover is put into the dialog rather than into `body`: the dialog blocks scrolling everywhere outside itself, and a list outside it would not scroll with the wheel.

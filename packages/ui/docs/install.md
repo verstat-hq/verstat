@@ -1,0 +1,62 @@
+---
+type: guide
+description: How the agent adds @verstat/ui to a React front end — the kit with @verstat/i18n and @verstat/values at one exact version, the libraries it takes from the project, the styles under the product's Tailwind, the kit's dictionary in setupI18n, what the product declares itself — its brand, time zone, currency and countries — and how to check it. Read when the user asks to add the kit of Verstat to a front end.
+related: [node_modules/@verstat/ui/docs/ui.md, node_modules/@verstat/i18n/docs/install.md, node_modules/@verstat/values/docs/install.md]
+---
+
+# Installing @verstat/ui in a front end
+
+`@verstat/ui` is the React kit of Verstat: components, the shell of an application, themes and tokens on Tailwind CSS 4. It runs in a front end built by a bundler that reads CSS imports of packages, such as Vite with `@tailwindcss/vite`.
+
+## 1. The packages
+
+1. Add `@verstat/ui`, `@verstat/i18n` and `@verstat/values` to the front end as dependencies, at the exact version of the project's other `@verstat` packages, without `^` or `~`: `pnpm add --save-exact @verstat/ui@<version> @verstat/i18n@<version> @verstat/values@<version>`, or the same with the project's package manager. The kit depends on the other two, and the front end calls them directly: it sets up its languages with `@verstat/i18n` and writes its dates and money with the types of `@verstat/values`. All `@verstat` packages of a project stay at one exact version; where `@verstat/method` is installed, `verstat check` fails otherwise.
+2. Install the other two by their own procedures first: `node_modules/@verstat/i18n/docs/install.md` and `node_modules/@verstat/values/docs/install.md`.
+3. React 19, Tailwind CSS 4, i18next, react-i18next and zod come from the front end: they are peer dependencies, because a front end must have one copy of each, which the kit shares with it. Add those it doesn't have, such as `pnpm add tailwindcss @tailwindcss/vite`.
+4. The package is made of ES modules with their types. TypeScript finds them with `"moduleResolution": "bundler"` or `"nodenext"` in the project's `tsconfig.json`.
+
+The package has no digest of rules, so the project's `AGENTS.md` imports nothing for it.
+
+## 2. The styles
+
+The product's own CSS is the root of the build of its styles, and Tailwind comes from it, before the kit:
+
+```css
+@import "tailwindcss";
+@import "@verstat/ui/globals.css";
+
+/* The product's palette: the roles of both themes, and the font if it has its own. */
+:root {
+  --md-primary: #8a5100;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+}
+.dark {
+  --md-primary: #ffb870;
+}
+```
+
+- The kit's CSS brings its tokens, its light and dark themes, the font Nunito Sans and the styles of its chart, and tells Tailwind where its classes are. Tailwind finds the classes of the product's own sources itself; a source outside the front end, such as a package of the product's monorepo, needs its own `@source` line here.
+- The dark theme follows the class `dark` on `<html>`, which `ThemeProvider` sets.
+- The roles of the palette and the font: `node_modules/@verstat/ui/docs/ui.md`.
+
+## 3. The words of the kit
+
+Register the kit's dictionary as the namespace `ui` in the front end's call of `setupI18n`: `{ ns: "ui", resources: uiLocales }`, with `uiLocales` from `@verstat/ui`. The kit ships it for Ukrainian, English and Russian; for another language of the product, bring a dictionary of `ui` for it, translated from `uiLocales.en`. The names of languages, countries, months and days come from `Intl` in any language.
+
+## 4. What the product declares
+
+The kit has no values of a product: the product declares them once, where the front end starts.
+
+1. Its brand, by `configureBrand({ name, mark, storagePrefix })`: the name and the mark in the logo, and the prefix of the keys the kit keeps in `localStorage`. Without a mark the logo shows only the name.
+2. Its time zone, by `DateFormatterProvider` around the application, with `timeZone`: every picker of dates and times, and the hook `useDateFormatter`, need it, and throw without it. The language comes from i18n.
+3. Its currency, by `MoneyFormatterProvider` with `currency`, if the front end shows money: `useMoneyFormatter` throws without it.
+4. Its countries, by `configurePhoneInput({ countries })`, if it has a phone number to enter: the countries come first in the list, and the first of them is the default. `PhoneInput` throws without a country.
+5. If the product wants its own short labels of languages instead of their codes, `configureLanguageToggle({ shortLabels })`.
+6. The providers the components it uses ask for: `ThemeProvider` for the themes, `EnvironmentProvider` for `AppShell` and the hooks of the environment, `ConfirmProvider` for `useConfirm`.
+
+How each of them is used: `node_modules/@verstat/ui/docs/ui.md`.
+
+## 5. Check
+
+1. Build the front end and open it: a screen with a component of the kit has its styles, in the light and the dark theme, and its words come in the language of the interface.
+2. Run the project's type check, its lint and its tests. A test of a component of the kit needs a DOM, such as `happy-dom` or `jsdom`, and nothing else from the kit.

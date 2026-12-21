@@ -1,0 +1,446 @@
+import * as Popover from "@radix-ui/react-popover";
+import { useTranslation } from "@verstat/i18n";
+import type { CountryCode } from "libphonenumber-js/min";
+import { ChevronDown, Search } from "lucide-react";
+import {
+	type ChangeEvent,
+	forwardRef,
+	useCallback,
+	useLayoutEffect,
+	useMemo,
+	useRef,
+	useState,
+} from "react";
+import { cn } from "../../../utils/cn.js";
+import { useIsMobile } from "../../../utils/use-is-mobile.js";
+import { usePortalContainer } from "../../../utils/use-portal-container.js";
+import { BottomSheet } from "../../feedback/BottomSheet/index.js";
+import { Input, type InputProps } from "../Input/index.js";
+import { getPhoneInputConfig, resolveDefaultCountry } from "./config.js";
+import { type CountryInfo, countryInfo, countryList, countryNames } from "./country-list.js";
+import {
+	applyInput,
+	caretAfterDigits,
+	formatNational,
+	isCompleteNumber,
+	parsePhoneInput,
+	toE164,
+} from "./phone-value.js";
+
+/* ================================
+ * Types
+ * ================================ */
+
+export interface PhoneInputMeta {
+	/** Whether the number is complete — that is, whether it can be called, not whether it "looks like a number" */
+	isValid: boolean;
+
+	/** The ISO code of the country: chosen in the selector or recognized from international input */
+	country: CountryCode;
+}
+
+export interface PhoneInputProps
+	extends Omit<InputProps, "value" | "onChange" | "type" | "leadingIcon"> {
+	/**
+	 * The number in E.164 (`+380977608251`) — the only form in which the value lives outside the
+	 * component. The formatted string never goes out: `zPhoneNumber` of `@verstat/values` rejects
+	 * it, and that schema is one for the whole system, the one the back end checks with.
+	 */
+	value?: string;
+
+	/** Called when the number changes. The first argument is E.164, not what is on the screen */
+	onChange?: (value: string, meta: PhoneInputMeta) => void;
+
+	/**
+	 * The country before input and after the field is cleared. By default, the first of the
+	 * product's countries, declared with `configurePhoneInput`; with neither, the field throws.
+	 */
+	defaultCountry?: CountryCode;
+}
+
+/** The gap between the selector button and the text, px */
+const SELECTOR_GAP = 8;
+
+/** The offset of the selector from the left edge of the field — `left-3` of the icon's wrapper, px */
+const SELECTOR_OFFSET = 12;
+
+/* ================================
+ * The PhoneInput component
+ * ================================ */
+
+/**
+ * PhoneInput — a field of a phone number with a mask and a choice of the country.
+ *
+ * The field holds **only the national significant number**: the selector on the left shows the
+ * calling code, and the trunk zero is stripped. So `0977608251`, `+380977608251`, `380977608251`
+ * and `977608251` give one and the same state, not different representations of one number.
+ *
+ * The selector lists every country libphonenumber-js knows, with their names in the language of
+ * the interface: the product's countries first (`configurePhoneInput`), then the others by name.
+ *
+ * Parsing, formatting and moving the caret live in `./phone-value`, covered by a table of cases;
+ * here are the state and the markup.
+ *
+ * @example
+ * <PhoneInput label="Phone number" required value={phone} onChange={setPhone} />
+ */
+export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
+	(
+		{
+			value = "",
+			onChange,
+			defaultCountry: defaultCountryProp,
+			disabled,
+			placeholder,
+			className,
+			trailingIcon,
+			...props
+		},
+		ref,
+	) => {
+		const isMobile = useIsMobile();
+
+		const { t, i18n } = useTranslation("ui");
+		const inputRef = useRef<HTMLInputElement | null>(null);
+		const triggerRef = useRef<HTMLButtonElement | null>(null);
+
+		// The product's countries open the list and give the default country; without the prop
+		// and without them, the field throws here, naming both.
+		const { countries: productCountries } = getPhoneInputConfig();
+		const defaultCountry = resolveDefaultCountry(defaultCountryProp);
+
+		// Where to put the caret after formatting. `null` — leave it: the value changed not by
+		// input (a change of the country, a value that came from outside).
+		const pendingCaret = useRef<number | null>(null);
+
+		// The national significant number — the only thing of the input that the component keeps.
+		const [national, setNational] = useState<string>(
+			() => parsePhoneInput(value, defaultCountry, productCountries).national,
+		);
+
+		const [selectedCountry, setSelectedCountry] = useState<CountryInfo>(() => {
+			const { detectedCountry } = parsePhoneInput(value, defaultCountry, productCountries);
+			return countryInfo(detectedCountry ?? defaultCountry);
+		});
+
+		const [isCountryOpen, setIsCountryOpen] = useState(false);
+		const [searchQuery, setSearchQuery] = useState("");
+
+		// Where to portal the list of countries: into the modal, if the field is open in one,
+		// otherwise into body. The node of the trigger is in the state, not only in a `ref`: the
+		// portal must remount once the container is known.
+		const [triggerEl, setTriggerEl] = useState<HTMLButtonElement | null>(null);
+		const countryPortalContainer = usePortalContainer(triggerEl);
+
+		/* --------------------------------
+		 * Following the outside value
+		 * -------------------------------- */
+
+		/**
+		 * A `value` from outside is parsed **during render**, not in an effect. An effect would give
+		 * an extra frame with the old number on the screen, and on a form that seeds its values
+		 * after loading a record, that shows as a flicker.
+		 *
+		 * `onChange` is **not called** here, on purpose: the value came from the parent, and to
+		 * send it back corrected, silently, would put into the form's diff a field the user didn't
+		 * touch.
+		 */
+		const [seenValue, setSeenValue] = useState(value);
+		if (value !== seenValue) {
+			setSeenValue(value);
+
+			if (value !== toE164(national, selectedCountry.dialCode)) {
+				const { national: next, detectedCountry } = parsePhoneInput(
+					value,
+					selectedCountry.code,
+					productCountries,
+				);
+				setNational(next);
+				pendingCaret.current = null;
+
+				if (!value) {
+					// An empty value is a new number, not a continuation of the previous one.
+					setSelectedCountry(countryInfo(defaultCountry));
+				} else if (detectedCountry && detectedCountry !== selectedCountry.code) {
+					setSelectedCountry(countryInfo(detectedCountry));
+				}
+			}
+		}
+
+		const displayed = formatNational(national, selectedCountry.code, selectedCountry.dialCode);
+
+		/* --------------------------------
+		 * The caret
+		 * -------------------------------- */
+
+		// Formatting rewrites the value of the field whole, and the browser throws the caret to
+		// the end. It is put back before the frame is painted, otherwise the jump shows.
+		useLayoutEffect(() => {
+			if (pendingCaret.current === null || !inputRef.current) return;
+
+			const caret = pendingCaret.current;
+			pendingCaret.current = null;
+			inputRef.current.setSelectionRange(caret, caret);
+		});
+
+		/* --------------------------------
+		 * The width of the selector
+		 * -------------------------------- */
+
+		// The room for the button is measured, not set by a constant: calling codes differ in
+		// length (`+1` against `+1268`), and any fixed value either cuts a long code or leaves a
+		// hole after a short one.
+		const [selectorWidth, setSelectorWidth] = useState(0);
+
+		useLayoutEffect(() => {
+			const trigger = triggerRef.current;
+			if (!trigger) return;
+
+			const observer = new ResizeObserver(([entry]) => {
+				if (entry) setSelectorWidth(entry.target.getBoundingClientRect().width);
+			});
+
+			observer.observe(trigger);
+			setSelectorWidth(trigger.getBoundingClientRect().width);
+
+			return () => observer.disconnect();
+		}, []);
+
+		/* --------------------------------
+		 * Typing
+		 * -------------------------------- */
+
+		const emit = useCallback(
+			(nextNational: string, country: CountryInfo) => {
+				const e164 = toE164(nextNational, country.dialCode);
+				onChange?.(e164, { isValid: isCompleteNumber(e164), country: country.code });
+			},
+			[onChange],
+		);
+
+		const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+			const raw = event.target.value;
+			const caret = event.target.selectionStart ?? raw.length;
+
+			const {
+				national: next,
+				detectedCountry,
+				digitsLeft,
+			} = applyInput(raw, caret, displayed, selectedCountry.code, productCountries);
+
+			// The field went empty: back to the default country, otherwise the country sticks, and
+			// the next national number is parsed by somebody else's country.
+			// The country changes only by international input (see parsePhoneInput).
+			let country = selectedCountry;
+			if (!next) {
+				country = countryInfo(defaultCountry);
+			} else if (detectedCountry && detectedCountry !== selectedCountry.code) {
+				country = countryInfo(detectedCountry);
+			}
+
+			if (country.code !== selectedCountry.code) setSelectedCountry(country);
+			setNational(next);
+			setSeenValue(toE164(next, country.dialCode));
+
+			pendingCaret.current = caretAfterDigits(
+				formatNational(next, country.code, country.dialCode),
+				digitsLeft,
+			);
+
+			emit(next, country);
+		};
+
+		/* --------------------------------
+		 * A change of the country
+		 * -------------------------------- */
+
+		const handleCountrySelect = (country: CountryInfo) => {
+			setSelectedCountry(country);
+			setIsCountryOpen(false);
+			setSearchQuery("");
+
+			// The user typed the digits — they must not be erased for them: only the country they
+			// are formatted for changes.
+			setSeenValue(toE164(national, country.dialCode));
+			emit(national, country);
+		};
+
+		/* --------------------------------
+		 * Countries and the search
+		 * -------------------------------- */
+		/**
+		 * The names of the countries in the language of the interface come from
+		 * `Intl.DisplayNames`, not from a list of the kit's own: the browser already knows them in
+		 * every language. They are the order of the list after the product's countries, and its
+		 * key of search, with the calling code and the ISO code.
+		 */
+		const language = i18n.resolvedLanguage ?? i18n.language;
+		const names = useMemo(() => countryNames(language), [language]);
+		const countries = useMemo(
+			() => countryList(names, productCountries),
+			[names, productCountries],
+		);
+
+		const filteredCountries = useMemo(() => {
+			if (!searchQuery.trim()) return countries;
+			const query = searchQuery.toLowerCase().trim();
+			return countries.filter(
+				(c) =>
+					names.of(c.code).toLowerCase().includes(query) ||
+					c.dialCode.includes(query) ||
+					c.code.toLowerCase().includes(query),
+			);
+		}, [searchQuery, countries, names]);
+
+		/* --------------------------------
+		 * The list of countries for the selector
+		 * -------------------------------- */
+		const renderCountryList = () => (
+			<div className="flex flex-col max-h-72 overflow-y-auto">
+				{/* The search field */}
+				<div className="p-2 sticky top-0 bg-surface-container-low border-b border-outline-variant z-10">
+					<div className="relative flex items-center">
+						<Search className="absolute left-2.5 h-3.5 w-3.5 text-on-surface-variant" />
+						<input
+							type="text"
+							value={searchQuery}
+							onChange={(e) => setSearchQuery(e.target.value)}
+							placeholder={t("phoneInput.searchPlaceholder")}
+							className="w-full bg-surface text-on-surface text-xs pl-8 pr-3 py-1.5 rounded-md border border-outline focus:outline-none focus:border-primary"
+						/>
+					</div>
+				</div>
+
+				{/* The list of countries */}
+				<div className="py-1">
+					{filteredCountries.length === 0 ? (
+						<p className="p-3 text-xs text-on-surface-variant text-center">
+							{t("phoneInput.notFound")}
+						</p>
+					) : (
+						filteredCountries.map((country) => {
+							const isSelected = country.code === selectedCountry.code;
+							return (
+								<button
+									key={country.code}
+									type="button"
+									onClick={() => handleCountrySelect(country)}
+									className={cn(
+										"w-full text-left px-3 py-2 text-xs flex items-center justify-between gap-2 transition-colors cursor-pointer",
+										isSelected
+											? "bg-primary-container text-on-primary-container font-semibold"
+											: "text-on-surface hover:bg-surface-container-high",
+									)}
+								>
+									<span className="flex items-center gap-2">
+										<span className="text-base">{country.flag}</span>
+										<span>{names.of(country.code)}</span>
+									</span>
+									<span className="font-mono text-on-surface-variant">{country.dialCode}</span>
+								</button>
+							);
+						})
+					)}
+				</div>
+			</div>
+		);
+
+		/* --------------------------------
+		 * The trigger button of the selector
+		 * -------------------------------- */
+		const countryTriggerBtn = (
+			<button
+				ref={(node) => {
+					triggerRef.current = node;
+					setTriggerEl(node);
+				}}
+				type="button"
+				disabled={disabled}
+				onClick={() => setIsCountryOpen(true)}
+				className={cn(
+					"flex items-center gap-1.5 px-2 py-1 rounded hover:bg-surface-container-high text-on-surface transition-colors focus:outline-none select-none",
+					disabled && "opacity-40 cursor-not-allowed",
+				)}
+				title={t("phoneInput.chooseCountry")}
+				aria-label={t("phoneInput.countryCode", {
+					name: names.of(selectedCountry.code),
+					dialCode: selectedCountry.dialCode,
+				})}
+			>
+				<span className="text-base leading-none">{selectedCountry.flag}</span>
+				<span className="text-xs font-mono font-semibold text-on-surface-variant">
+					{selectedCountry.dialCode}
+				</span>
+				<ChevronDown className="h-3 w-3 text-on-surface-variant shrink-0" />
+			</button>
+		);
+
+		/* --------------------------------
+		 * The whole selector on the left
+		 * -------------------------------- */
+		const leadingSelectorNode = isMobile ? (
+			<>
+				{countryTriggerBtn}
+				<BottomSheet
+					open={isCountryOpen}
+					onClose={() => setIsCountryOpen(false)}
+					title={t("phoneInput.chooseCountry")}
+				>
+					{renderCountryList()}
+				</BottomSheet>
+			</>
+		) : (
+			<Popover.Root open={isCountryOpen} onOpenChange={setIsCountryOpen}>
+				<Popover.Trigger asChild>{countryTriggerBtn}</Popover.Trigger>
+				<Popover.Portal container={countryPortalContainer}>
+					<Popover.Content
+						side="bottom"
+						align="start"
+						sideOffset={6}
+						className={cn(
+							"z-50 w-64 overflow-hidden bg-surface-container-low rounded-lg shadow-elevation-2 border border-outline-variant",
+							"animate-in fade-in-0 zoom-in-95",
+						)}
+					>
+						{renderCountryList()}
+					</Popover.Content>
+				</Popover.Portal>
+			</Popover.Root>
+		);
+
+		// There is no placeholder by default, on purpose. The former one (`+380 (67) 123-45-67`)
+		// showed a calling code that is never in the field any more, and there is nothing to
+		// generate an example for the chosen country with: libphonenumber formats only the digits
+		// that fall into its numbering plan — arbitrary ones come back ungrouped, and the hint
+		// turns into a made-up number. If a hint is needed, pass `placeholder` explicitly.
+
+		return (
+			<Input
+				ref={(node) => {
+					inputRef.current = node;
+					if (typeof ref === "function") ref(node);
+					else if (ref) ref.current = node;
+				}}
+				type="text"
+				inputMode="tel"
+				autoComplete="tel"
+				value={displayed}
+				onChange={handleChange}
+				disabled={disabled}
+				placeholder={placeholder}
+				leadingIcon={leadingSelectorNode}
+				trailingIcon={trailingIcon}
+				showPasswordToggle={false}
+				className={cn("font-mono", className)}
+				style={
+					selectorWidth
+						? { paddingLeft: SELECTOR_OFFSET + selectorWidth + SELECTOR_GAP }
+						: undefined
+				}
+				{...props}
+			/>
+		);
+	},
+);
+
+PhoneInput.displayName = "PhoneInput";

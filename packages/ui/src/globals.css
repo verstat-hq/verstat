@@ -1,0 +1,478 @@
+/*
+ * The styles of the Verstat kit, for Tailwind CSS 4.
+ *
+ * The product's own CSS is the root of the build of its styles, and Tailwind comes from it, not
+ * from here: the product writes `@import "tailwindcss";`, then `@import "@verstat/ui/globals.css";`,
+ * then its own `@source` lines and its palette. Tailwind is then imported once, and a product that
+ * forgets it sees a page without styles at once.
+ */
+
+/* Nunito Sans: the font of the kit by default. A product sets its own with `--font-sans`. */
+@import "@fontsource-variable/nunito-sans";
+
+/* The styles of uPlot, the library under `TimeSeriesChart`. */
+@import "uplot/dist/uPlot.min.css";
+
+/*
+ * The classes of the kit: everything next to this file, which in the package is the built code.
+ * The automatic detection of Tailwind starts from the product's own sources and doesn't look into
+ * `node_modules`, so without this line the classes used only inside the kit would silently be
+ * missing from the product's CSS.
+ */
+@source ".";
+
+/*
+ * ========================================
+ * The Tailwind theme: the design tokens of Verstat
+ * ========================================
+ */
+@theme {
+	/* The font */
+	--font-sans: "Nunito Sans Variable", system-ui, -apple-system, sans-serif;
+
+	/* The semantic colors of MD3, which take their values from the variables below */
+	--color-primary: var(--md-primary);
+	--color-on-primary: var(--md-on-primary);
+	--color-primary-container: var(--md-primary-container);
+	--color-on-primary-container: var(--md-on-primary-container);
+
+	--color-secondary: var(--md-secondary);
+	--color-on-secondary: var(--md-on-secondary);
+	--color-secondary-container: var(--md-secondary-container);
+	--color-on-secondary-container: var(--md-on-secondary-container);
+
+	--color-tertiary: var(--md-tertiary);
+	--color-on-tertiary: var(--md-on-tertiary);
+	--color-tertiary-container: var(--md-tertiary-container);
+	--color-on-tertiary-container: var(--md-on-tertiary-container);
+
+	--color-error: var(--md-error);
+	--color-on-error: var(--md-on-error);
+	--color-error-container: var(--md-error-container);
+	--color-on-error-container: var(--md-on-error-container);
+
+	--color-success: var(--md-success);
+	--color-on-success: var(--md-on-success);
+
+	/* A warning: "the deadline is close", not "broken". The container is for the background of a card. */
+	--color-warning: var(--md-warning);
+	--color-on-warning: var(--md-on-warning);
+	--color-warning-container: var(--md-warning-container);
+	--color-on-warning-container: var(--md-on-warning-container);
+
+	/* Charts: the keys of the legend and of the bands are drawn with the same roles as the chart. */
+	--color-chart-1: var(--md-chart-1);
+	--color-chart-2: var(--md-chart-2);
+	--color-chart-3: var(--md-chart-3);
+	--color-chart-4: var(--md-chart-4);
+	--color-chart-5: var(--md-chart-5);
+	--color-chart-6: var(--md-chart-6);
+	--color-chart-band-critical: var(--md-chart-band-critical);
+	--color-chart-band-serious: var(--md-chart-band-serious);
+	--color-chart-band-warning: var(--md-chart-band-warning);
+	--color-chart-band-good: var(--md-chart-band-good);
+	--color-chart-band-info: var(--md-chart-band-info);
+	--color-chart-band-muted: var(--md-chart-band-muted);
+
+	--color-surface: var(--md-surface);
+	--color-surface-dim: var(--md-surface-dim);
+	--color-surface-bright: var(--md-surface-bright);
+	--color-surface-container-lowest: var(--md-surface-container-lowest);
+	--color-surface-container-low: var(--md-surface-container-low);
+	--color-surface-container: var(--md-surface-container);
+	--color-surface-container-high: var(--md-surface-container-high);
+	--color-surface-container-highest: var(--md-surface-container-highest);
+	--color-on-surface: var(--md-on-surface);
+	--color-on-surface-variant: var(--md-on-surface-variant);
+
+	--color-outline: var(--md-outline);
+	--color-outline-variant: var(--md-outline-variant);
+
+	/* The dimming under an overlay. Its transparency is inside the token: `bg-scrim` with no fraction. */
+	--color-scrim: var(--md-scrim);
+
+	/*
+	 * A printed sheet: paper and printing ink. They don't depend on the theme: the dark theme leaves
+	 * them alone on purpose.
+	 *
+	 * This is not a surface of the interface: it draws what leaves the application as a picture or
+	 * on paper, such as a form or the sheet of a schedule. In a messenger and on paper the sheet has
+	 * to be white, whatever theme its sender was in.
+	 */
+	--color-paper: #ffffff;
+	--color-ink: #000000;
+
+	/* Shape: the primitive scale */
+	--radius-xs: 4px;
+	--radius-sm: 8px;
+	--radius-md: 12px;
+	--radius-lg: 16px;
+	--radius-xl: 28px;
+	--radius-full: 9999px;
+
+	/* Shape: the semantic tokens, which make the utilities rounded-control, rounded-container, rounded-compact and rounded-pill */
+	--radius-control: var(--md-radius-control, var(--radius-sm));
+	--radius-container: var(--md-radius-container, var(--radius-md));
+	--radius-compact: var(--md-radius-compact, var(--radius-xs));
+	--radius-pill: var(--md-radius-pill, var(--radius-full));
+
+	/* Elevation: the shadows, five levels of MD3 */
+	--shadow-elevation-1: var(--md-shadow-elevation-1);
+	--shadow-elevation-2: var(--md-shadow-elevation-2);
+	--shadow-elevation-3: var(--md-shadow-elevation-3);
+	--shadow-elevation-4: var(--md-shadow-elevation-4);
+	--shadow-elevation-5: var(--md-shadow-elevation-5);
+
+	/* Motion: the easing curves */
+	--ease-standard: cubic-bezier(0.2, 0, 0, 1);
+	--ease-standard-decelerate: cubic-bezier(0, 0, 0, 1);
+	--ease-standard-accelerate: cubic-bezier(0.3, 0, 1, 1);
+	--ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+	--ease-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+	--ease-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+
+	/* The animations of BottomSheet */
+	--animate-bottom-sheet-in: bottom-sheet-in 300ms var(--ease-emphasized-decelerate) forwards;
+	--animate-bottom-sheet-out: bottom-sheet-out 250ms var(--ease-emphasized-accelerate) forwards;
+}
+
+/*
+ * ========================================
+ * The light theme, by default
+ * ========================================
+ */
+:root {
+	color-scheme: light;
+
+	/*
+	 * The values here are the default of the framework, not the palette of a product.
+	 *
+	 * Every product brings its own palette, in a file of its own CSS imported after this one, and
+	 * overrides these roles there, in both themes; the font too, with `--font-sans`.
+	 *
+	 * The default is neutral on purpose: a blue-grey range without character, in which no product is
+	 * recognized. An application that sets nothing should look faceless rather than pass for another
+	 * product, as `configureBrand` without a name shows no name.
+	 *
+	 * The roles, their names and their link to Tailwind stay here: they are the mechanism, and it is
+	 * shared.
+	 */
+
+	/* Primary — Neutral Blue */
+	--md-primary: #42618f;
+	--md-on-primary: #ffffff;
+	--md-primary-container: #d5e3ff;
+	--md-on-primary-container: #001c38;
+
+	/* Secondary — Muted Slate */
+	--md-secondary: #565e71;
+	--md-on-secondary: #ffffff;
+	--md-secondary-container: #dae2f9;
+	--md-on-secondary-container: #131c2b;
+
+	/* Tertiary — Muted Plum */
+	--md-tertiary: #705575;
+	--md-on-tertiary: #ffffff;
+	--md-tertiary-container: #fad8fd;
+	--md-on-tertiary-container: #28132e;
+
+	/* Error */
+	--md-error: #ba1a1a;
+	--md-on-error: #ffffff;
+	--md-error-container: #ffdad6;
+	--md-on-error-container: #410002;
+
+	/* Success */
+	--md-success: #2d6a2e;
+	--md-on-success: #ffffff;
+
+	/* Warning: a role of the system, like error and success, for a signal to be recognized rather than for taste */
+	--md-warning: #7c5800;
+	--md-on-warning: #ffffff;
+	--md-warning-container: #ffdea3;
+	--md-on-warning-container: #271900;
+
+	/*
+	 * Charts (`TimeSeriesChart`). The series take a tested categorical palette in a fixed order:
+	 * neighboring pairs stay distinct for color-blind eyes too, checked by a validator of palettes on
+	 * a background of #ffffff. The tones of the bands of the background are a scale of quality from
+	 * "bad" to "above the norm", drawn half-transparent under the series. A product may override them
+	 * in its palette, like the other roles.
+	 */
+	--md-chart-1: #2a78d6;
+	--md-chart-2: #eb6834;
+	--md-chart-3: #1baf7a;
+	--md-chart-4: #eda100;
+	--md-chart-5: #e87ba4;
+	--md-chart-6: #6250d6;
+	--md-chart-band-critical: #d32f2f;
+	--md-chart-band-serious: #e8820c;
+	--md-chart-band-warning: #d4b106;
+	--md-chart-band-good: #2e9e5b;
+	--md-chart-band-info: #8e4fd0;
+	--md-chart-band-muted: #9e9e9e;
+
+	/* Surface: neutral greys, leaning neither warm nor cold */
+	--md-surface: #fafafa;
+	--md-surface-dim: #dbdbdb;
+	--md-surface-bright: #fafafa;
+	--md-surface-container-lowest: #ffffff;
+	--md-surface-container-low: #f4f4f4;
+	--md-surface-container: #eeeeee;
+	--md-surface-container-high: #e8e8e8;
+	--md-surface-container-highest: #e2e2e2;
+	--md-on-surface: #1b1b1b;
+	--md-on-surface-variant: #454545;
+
+	/* Outline */
+	--md-outline: #767676;
+	--md-outline-variant: #c6c6c6;
+
+	/*
+	 * Scrim: the dimming under a modal, a sheet and a preview panel.
+	 *
+	 * Not the role of a surface: it is a layer between windows, not the color of anything. So it has
+	 * no `on-*` pair and takes no part in the contrast pairs; it has a token of its own so that the
+	 * depth of the dimming is set once per theme, not rewritten in every overlay.
+	 */
+	--md-scrim: rgba(0, 0, 0, 0.5);
+
+	/* Elevation — Light Mode */
+	--md-shadow-elevation-1: 0 1px 3px 1px rgba(0, 0, 0, 0.15);
+	--md-shadow-elevation-2: 0 2px 6px 2px rgba(0, 0, 0, 0.15);
+	--md-shadow-elevation-3: 0 4px 8px 3px rgba(0, 0, 0, 0.15);
+	--md-shadow-elevation-4: 0 6px 10px 4px rgba(0, 0, 0, 0.15);
+	--md-shadow-elevation-5: 0 8px 12px 6px rgba(0, 0, 0, 0.15);
+
+	/* Shape: the semantic radii, for a phone by default */
+	--md-radius-control: 8px;
+	--md-radius-container: 12px;
+	--md-radius-compact: 4px;
+	--md-radius-pill: 9999px;
+}
+
+/* The radii of a desktop */
+@media (min-width: 768px) {
+	:root {
+		--md-radius-container: 16px;
+	}
+}
+
+/*
+ * ========================================
+ * The dark theme
+ * ========================================
+ */
+html.dark,
+.dark {
+	color-scheme: dark;
+
+	/* Primary — Neutral Blue, lightened for a dark background */
+	--md-primary: #a8c8ff;
+	--md-on-primary: #0a305f;
+	--md-primary-container: #274777;
+	--md-on-primary-container: #d5e3ff;
+
+	/* Secondary — Muted Slate */
+	--md-secondary: #bec6dc;
+	--md-on-secondary: #283141;
+	--md-secondary-container: #3e4759;
+	--md-on-secondary-container: #dae2f9;
+
+	/* Tertiary — Muted Plum */
+	--md-tertiary: #ddbce0;
+	--md-on-tertiary: #3f2844;
+	--md-tertiary-container: #573e5c;
+	--md-on-tertiary-container: #fad8fd;
+
+	/* Error */
+	--md-error: #ffb4ab;
+	--md-on-error: #690005;
+	--md-error-container: #93000a;
+	--md-on-error-container: #ffdad6;
+
+	/* Success */
+	--md-success: #7dd67e;
+	--md-on-success: #003a05;
+
+	/* Warning */
+	--md-warning: #f7be48;
+	--md-on-warning: #412d00;
+	--md-warning-container: #5d4200;
+	--md-on-warning-container: #ffdea3;
+
+	/* Charts: the same hues, chosen apart for a dark background. */
+	--md-chart-1: #3987e5;
+	--md-chart-2: #d95926;
+	--md-chart-3: #199e70;
+	--md-chart-4: #c98500;
+	--md-chart-5: #d55181;
+	--md-chart-6: #9085e9;
+	--md-chart-band-critical: #ff5252;
+	--md-chart-band-serious: #ff9a2e;
+	--md-chart-band-warning: #e6c619;
+	--md-chart-band-good: #3ccb7a;
+	--md-chart-band-info: #b58cff;
+	--md-chart-band-muted: #5c5c5c;
+
+	/* Surface: a neutral charcoal */
+	--md-surface: #161616;
+	--md-surface-dim: #121212;
+	--md-surface-bright: #333333;
+	--md-surface-container-lowest: #101010;
+	--md-surface-container-low: #1c1c1c;
+	--md-surface-container: #232323;
+	--md-surface-container-high: #2d2d2d;
+	--md-surface-container-highest: #383838;
+	--md-on-surface: #e4e4e4;
+	--md-on-surface-variant: #b6b6b6;
+
+	/* Outline: delicate borders */
+	--md-outline: #838383;
+	--md-outline-variant: #393939;
+
+	/*
+	 * The dimming is lighter in the dark theme: the background is dark already, and 50% of black
+	 * brought it almost to nothing, so the list behind a preview panel, kept visible on purpose,
+	 * could no longer be read. Here the shadow, not the depth of the dimming, sets the window apart.
+	 */
+	--md-scrim: rgba(0, 0, 0, 0.45);
+
+	/* Elevation — Dark Mode */
+	--md-shadow-elevation-1: 0 1px 3px 1px rgba(0, 0, 0, 0.45);
+	--md-shadow-elevation-2: 0 2px 6px 2px rgba(0, 0, 0, 0.45);
+	--md-shadow-elevation-3: 0 4px 8px 3px rgba(0, 0, 0, 0.45);
+	--md-shadow-elevation-4: 0 6px 10px 4px rgba(0, 0, 0, 0.45);
+	--md-shadow-elevation-5: 0 8px 12px 6px rgba(0, 0, 0, 0.45);
+}
+
+/*
+ * ========================================
+ * Base styles
+ * ========================================
+ */
+*,
+*::before,
+*::after {
+	border-color: var(--md-outline-variant);
+}
+
+body {
+	background-color: var(--md-surface);
+	color: var(--md-on-surface);
+	font-family: var(--font-sans);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+/*
+ * ========================================
+ * Keyframes — BottomSheet
+ * ========================================
+ */
+@keyframes bottom-sheet-in {
+	from {
+		transform: translateY(100%);
+	}
+	to {
+		transform: translateY(0);
+	}
+}
+
+@keyframes bottom-sheet-out {
+	from {
+		transform: translateY(0);
+	}
+	to {
+		transform: translateY(100%);
+	}
+}
+
+/*
+ * ========================================
+ * Keyframes — the slide of a month in the calendar
+ * ========================================
+ */
+@keyframes calendar-slide-from-right {
+	from {
+		opacity: 0.3;
+		transform: translateX(1.5rem);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+@keyframes calendar-slide-from-left {
+	from {
+		opacity: 0.3;
+		transform: translateX(-1.5rem);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+/*
+ * ========================================
+ * Scrollbar utilities
+ * ========================================
+ */
+.no-scrollbar,
+.scrollbar-none {
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar,
+.scrollbar-none::-webkit-scrollbar {
+	display: none;
+	width: 0;
+	height: 0;
+}
+
+.scrollbar-thin {
+	scrollbar-width: thin;
+	scrollbar-color: var(--md-outline-variant) transparent;
+}
+.scrollbar-thin::-webkit-scrollbar {
+	height: 3px;
+	width: 3px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+	background-color: var(--md-outline-variant);
+	border-radius: 9999px;
+}
+
+/*
+ * ========================================
+ * No zoom into a field on a phone (the 16px rule of iOS WebKit)
+ * ========================================
+ */
+@media (max-width: 767px) {
+	input,
+	select,
+	textarea {
+		/* biome-ignore lint/complexity/noImportantStyles: iOS zooms into a field whose text is under 16px, and the size utilities of a field, such as text-sm, would otherwise win */
+		font-size: 16px !important;
+	}
+}
+
+/*
+ * ========================================
+ * Popovers inside a modal
+ * ========================================
+ *
+ * While it is open, a Radix Dialog sets `pointer-events: none` on `body`, leaving the pointer alive
+ * only inside the content of the dialog. A Radix Popover portals its content into `body`, which is
+ * **outside** the dialog, and the content inherits the ban: a list to choose from, a palette of
+ * colors and the choice of a country are seen but can't be clicked.
+ *
+ * One rule for every popover, not a copy in each control: otherwise the next control with a
+ * popover repeats the same mistake, and it is found by hand again. Outside a modal the rule does no
+ * harm: there `body` has `pointer-events: auto` anyway.
+ */
+[data-radix-popper-content-wrapper] {
+	pointer-events: auto;
+}

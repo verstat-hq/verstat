@@ -73,7 +73,7 @@ A change is breaking when existing projects have to change something after it: t
 
 ## The first publication of a package
 
-A new package waits for its first publication as private: `"private": true` in its `package.json`, at the version all packages shared when it was added, whose upgrade note says that it is not published. The user decides when it is first published, and the releases of the other packages must not publish it before that. `@verstat/values` and `@verstat/i18n` wait so, to go out together with `@verstat/ui`.
+A new package waits for its first publication as private: `"private": true` in its `package.json`, at the version all packages shared when it was added, whose upgrade note says that it is not published. The user decides when it is first published, and the releases of the other packages must not publish it before that. `@verstat/values`, `@verstat/i18n` and `@verstat/ui` wait so, to go out together.
 
 - Changesets 3 neither raises the version of a private package, though the `fixed` group names it, nor publishes it, and `tools/release-notes` writes no upgrade notes for it.
 - No changeset names a waiting package: it would stop the releases of the others, as the steps of [adding a package](packaging.md#adding-a-package) say. The workflow's `select-mode` opens the release pull request whenever a pending changeset names a package, and `changeset version` never consumes a changeset that names only private ones.

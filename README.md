@@ -11,7 +11,7 @@ A framework for agentic development: code and a method. A project on Verstat get
 
 - [`@verstat/method`](packages/method) — the method: the agent's rules, the rules of documentation, the gate, templates, the procedures to install and update Verstat in a project, and the command `verstat` that checks the documentation, builds its maps and runs the gate.
 
-In this repository, not published yet: `@verstat/values` (value types) and `@verstat/i18n` (internationalization), which go out with `@verstat/ui` (the React design system), planned next. Later, `@verstat/contract` (the contract of data) and `@verstat/tenancy` (tenants and access), with the packages of the server and of the screens. Why the code comes in these layers: [docs/decisions/0031-code-in-layers.md](docs/decisions/0031-code-in-layers.md).
+In this repository, not published yet: `@verstat/values` (value types), `@verstat/i18n` (internationalization) and `@verstat/ui` (the React kit), which go out together. Later, `@verstat/contract` (the contract of data) and `@verstat/tenancy` (tenants and access), with the packages of the server and of the screens. Why the code comes in these layers: [docs/decisions/0031-code-in-layers.md](docs/decisions/0031-code-in-layers.md).
 
 ## Using Verstat
 

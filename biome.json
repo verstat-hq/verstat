@@ -15,6 +15,11 @@
 			}
 		}
 	},
+	"css": {
+		"parser": {
+			"tailwindDirectives": true
+		}
+	},
 	"formatter": {
 		"enabled": true,
 		"indentStyle": "tab",
@@ -39,6 +44,16 @@
 								"extensionMappings": { "ts": "js", "tsx": "js" }
 							}
 						}
+					}
+				}
+			}
+		},
+		{
+			"includes": ["packages/ui/**"],
+			"linter": {
+				"rules": {
+					"style": {
+						"noNonNullAssertion": "off"
 					}
 				}
 			}

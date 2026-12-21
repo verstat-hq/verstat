@@ -1,0 +1,174 @@
+{
+	"close": "Close",
+	"cancel": "Cancel",
+	"searchPlaceholder": "Search...",
+	"confirm": {
+		"agree": "Confirm"
+	},
+	"formSection": {
+		"hiddenCount_one": "{{count}} more field",
+		"hiddenCount_other": "{{count}} more fields"
+	},
+	"select": {
+		"loading": "Loading...",
+		"empty": "No items",
+		"noMatches": "Nothing found",
+		"searchPlaceholder": "Search",
+		"clear": "Clear"
+	},
+	"records": {
+		"empty": "No records",
+		"expandGroup": "Expand group",
+		"collapseGroup": "Collapse group",
+		"totals": "Total"
+	},
+	"calendar": {
+		"prevMonth": "Previous month",
+		"nextMonth": "Next month",
+		"prevYear": "Previous year",
+		"nextYear": "Next year",
+		"chooseYear": "Choose year",
+		"today": "Today",
+		"backToCalendar": "Back to calendar"
+	},
+	"theme": {
+		"light": "Light theme",
+		"dark": "Dark theme",
+		"lightShort": "Light",
+		"darkShort": "Dark",
+		"toggleLight": "Switch to light theme",
+		"toggleDark": "Switch to dark theme"
+	},
+	"language": {
+		"toggle": "Change language"
+	},
+	"pwa": {
+		"updateAvailable": "Update available",
+		"updateDescription": "A new version of {{brand}} is ready. Reload the page to apply the latest changes.",
+		"reloadNow": "Reload now",
+		"later": "Later"
+	},
+	"preview": {
+		"passport": "Passport",
+		"notFound": "Record not found",
+		"retry": "Try again",
+		"confirmTitle": "Confirm the action?",
+		"more": "More"
+	},
+	"colorPicker": {
+		"placeholder": "Pick a colour",
+		"reset": "Reset colour"
+	},
+	"nav": {
+		"tabs": "Navigation tabs",
+		"moduleTabs": "Module tabs",
+		"openSystemMenu": "Open system menu",
+		"openSystemMenuSwipe": "Swipe up to open system menu",
+		"quickSearch": "Quick search"
+	},
+	"systemMenu": {
+		"title": "System menu",
+		"account": "Account",
+		"workspaces": "Workspaces",
+		"settings": "Settings",
+		"searchPlaceholder": "Quick search..."
+	},
+	"sidebar": {
+		"collapse": "Collapse",
+		"expand": "Expand"
+	},
+	"errorBoundary": {
+		"title": "Something went wrong",
+		"description": "An unexpected error occurred in the application. Try reloading the page or clearing the cache.",
+		"descriptionWithoutReset": "An unexpected error occurred in the application. Try reloading the page.",
+		"reload": "Reload page",
+		"reset": "Clear cache and restart"
+	},
+	"input": {
+		"clear": "Clear field",
+		"showPassword": "Show password",
+		"hidePassword": "Hide password"
+	},
+	"toolbar": {
+		"label": "Actions",
+		"search": "Search",
+		"searchActive": "Search: “{{value}}”",
+		"collapseSearch": "Collapse search",
+		"more": "More",
+		"withBadge": "{{label}} ({{count}})"
+	},
+	"rangeSlider": {
+		"from": "from",
+		"to": "to",
+		"noLimit": "no limit"
+	},
+	"numberInput": {
+		"decrease": "Decrease",
+		"increase": "Increase"
+	},
+	"formField": {
+		"required": "Required field"
+	},
+	"phoneInput": {
+		"searchPlaceholder": "Search country or code...",
+		"notFound": "Country not found",
+		"chooseCountry": "Choose a country",
+		"countryCode": "Country code: {{name}}, {{dialCode}}"
+	},
+	"picker": {
+		"apply": "Apply",
+		"revert": "Reset",
+		"hours": "Hours",
+		"minutes": "Minutes"
+	},
+	"timePicker": {
+		"placeholder": "Choose time",
+		"chooseHours": "Choose hours",
+		"chooseMinutes": "Choose minutes",
+		"clear": "Clear time"
+	},
+	"datePicker": {
+		"placeholder": "Choose a date",
+		"clear": "Clear date"
+	},
+	"durationPicker": {
+		"placeholder": "Choose duration",
+		"chooseHours": "Choose duration hours",
+		"chooseMinutes": "Choose duration minutes",
+		"clear": "Clear duration"
+	},
+	"dateTimePicker": {
+		"placeholder": "Choose date and time",
+		"time": "Time",
+		"clear": "Clear date and time"
+	},
+	"dateTimeRangePicker": {
+		"placeholder": "Choose a period",
+		"start": "Start",
+		"end": "End",
+		"clear": "Clear period",
+		"periods": "Periods"
+	},
+	"semanticPeriod": {
+		"today": "Today",
+		"yesterday": "Yesterday",
+		"last2Days": "Last 2 days",
+		"thisWeek": "This week",
+		"previousWeek": "Last week",
+		"last7Days": "Last 7 days",
+		"thisMonth": "This month",
+		"previousMonth": "Last month",
+		"last30Days": "Last 30 days",
+		"thisQuarter": "This quarter",
+		"previousQuarter": "Last quarter",
+		"last90Days": "Last 90 days",
+		"thisYear": "This year",
+		"previousYear": "Last year"
+	},
+	"formShell": {
+		"submitFailed": {
+			"title": "Could not save",
+			"text": "Your input is still here — try again."
+		}
+	}
+}

@@ -44,7 +44,7 @@ The rest of the description repeated what had been decided before. The maintaine
 
 ### A duration is written by `Intl.DurationFormat`, in every language
 
-The table of abbreviations, `DURATION_UNIT_LABELS`, doesn't move: what is standardized is not made up again ([0032](0032-open-markets-and-languages.md)). `formatDurationHuman` writes a duration by `Intl.DurationFormat`, and `durationUnitLabels` keeps its signature and takes its labels from `Intl` for any language, where it refused every language outside the table ([0036](0036-dates-and-times.md)). It writes in the short style, so the Ukrainian text changes, "1 год і 30 хв" instead of "1 г 30 хв", and the English one, "1 hr, 30 min" instead of "1 h 30 m"; the Russian stays "1 ч 30 мин". The other table of three languages, the locales of `date-fns` for the calendar of the kit, opens when the kit is prepared.
+The table of abbreviations, `DURATION_UNIT_LABELS`, doesn't move: what is standardized is not made up again ([0032](0032-open-markets-and-languages.md)). `formatDurationHuman` writes a duration by `Intl.DurationFormat`, and `durationUnitLabels` keeps its signature and takes its labels from `Intl` for any language, where it refused every language outside the table ([0036](0036-dates-and-times.md)). It writes in the short style, so the Ukrainian text changes, "1 год і 30 хв" instead of "1 г 30 хв", and the English one, "1 hr, 30 min" instead of "1 h 30 m"; the Russian stays "1 ч 30 мин". The other table of three languages, the locales of `date-fns` for the calendar of the kit, opens when the kit is prepared; it went to `Intl` too ([0042](0042-the-kit-in-a-product.md)).
 
 ### The check and the rules of translations come with the next release
 

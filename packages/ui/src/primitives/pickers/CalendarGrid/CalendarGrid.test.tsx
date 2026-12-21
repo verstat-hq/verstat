@@ -1,0 +1,297 @@
+// @vitest-environment happy-dom
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { AppLanguage, setupI18n } from "@verstat/i18n";
+import type React from "react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { uiLocales } from "../../../locales/index.js";
+import { DateFormatterProvider } from "../../../utils/use-date-formatter.js";
+import { CalendarGrid } from "./CalendarGrid.js";
+
+/**
+ * The "Today" button.
+ *
+ * The test was written after a defect: the button selected today past the grid and asked neither
+ * the bounds nor the disabled days. In a field with edges, the day was selected past them, and
+ * where a choice is saved at once, it was saved.
+ *
+ * The edges are set from the real today, not by faking the clock: what is checked is the relation
+ * of the day to the bound, and it is the same on any day of a run.
+ */
+
+beforeEach(() => {
+	setupI18n({
+		supportedLngs: [AppLanguage.Uk, AppLanguage.En],
+		defaultLng: AppLanguage.Uk,
+		fallbackLng: AppLanguage.Uk,
+		useLanguageDetector: false,
+		namespaces: [{ ns: "ui", resources: uiLocales }],
+		defaultNS: "ui",
+	});
+});
+
+afterEach(cleanup);
+
+/**
+ * The provider the grid needs: the time zone the kit used to take by default, and the language of
+ * i18n, Ukrainian.
+ */
+function Providers({ children }: { children: React.ReactNode }): React.ReactElement {
+	return <DateFormatterProvider timeZone="Europe/Kyiv">{children}</DateFormatterProvider>;
+}
+
+/** A caption of a consumer's own, which the grid must not take. */
+function ForeignCaption(): React.ReactElement {
+	return <span>a foreign caption</span>;
+}
+
+/** Midnight of the day `shift` days away from today. */
+function midnight(shift = 0): Date {
+	const now = new Date();
+	return new Date(now.getFullYear(), now.getMonth(), now.getDate() + shift);
+}
+
+function todayButton(): HTMLButtonElement {
+	return screen.getByRole("button", { name: "Сьогодні" }) as HTMLButtonElement;
+}
+
+/** A month in the past, so that no day of it is today, whatever the day of a run. */
+const JULY_2025 = new Date(2025, 6, 1);
+
+/** The labels of the weekdays of the header, for screen readers, in their order. */
+function weekdayLabels(container: HTMLElement): (string | null)[] {
+	return Array.from(container.querySelectorAll("thead th"), (cell) =>
+		cell.getAttribute("aria-label"),
+	);
+}
+
+describe("CalendarGrid — its own parts of the grid and the language", () => {
+	// A defect: the consumer's props were spread after the built-in ones, and the `components` or
+	// `classNames` passed replaced the caption with its arrows and the styles entirely.
+	it("the components and classNames passed don't replace the caption and the styles of the grid", () => {
+		const { container } = render(
+			<CalendarGrid
+				mode="single"
+				selected={undefined}
+				onSelect={vi.fn()}
+				components={{ MonthCaption: ForeignCaption }}
+				classNames={{ month: "foreign-month" }}
+			/>,
+			{ wrapper: Providers },
+		);
+
+		expect(screen.queryByText("a foreign caption")).toBeNull();
+		expect(container.querySelector(".foreign-month")).toBeNull();
+		// The caption of the grid is in place, with the arrows that turn the months.
+		expect(container.querySelectorAll("button[aria-label]").length).toBeGreaterThan(0);
+	});
+
+	// A defect of the type: `locale` was the intersection of a string with the locale of
+	// `react-day-picker` and accepted nothing; the compilation of this test is the check itself.
+	it("locale takes a language code and translates the weekdays", () => {
+		const { container, rerender } = render(
+			<CalendarGrid mode="single" selected={undefined} onSelect={vi.fn()} locale="en" />,
+			{ wrapper: Providers },
+		);
+		const english = container.querySelector("thead")?.textContent ?? "";
+
+		rerender(<CalendarGrid mode="single" selected={undefined} onSelect={vi.fn()} locale="uk" />);
+		const ukrainian = container.querySelector("thead")?.textContent ?? "";
+
+		expect(english).not.toBe("");
+		expect(english).not.toBe(ukrainian);
+	});
+});
+
+/**
+ * The words of the grid are written by `Intl` in the language of the grid: the caption, the
+ * weekdays, the months of the overlay and the labels for screen readers, the full date of a day
+ * among them. Written by the locale of date-fns, the label of a day would stay English, as would
+ * every language but the three the grid had a locale for.
+ */
+describe("CalendarGrid — the words of the grid in its language", () => {
+	it("an English grid writes the months, the weekdays and the date of a day in English", () => {
+		const { container } = render(
+			<CalendarGrid
+				mode="single"
+				selected={undefined}
+				onSelect={vi.fn()}
+				locale="en"
+				defaultMonth={JULY_2025}
+			/>,
+			{ wrapper: Providers },
+		);
+
+		expect(container.querySelector("[lang]")?.getAttribute("lang")).toBe("en");
+		expect(weekdayLabels(container)[0]).toBe("Monday");
+		expect(screen.getByRole("button", { name: "Tuesday, July 15, 2025" })).toBeDefined();
+
+		fireEvent.click(screen.getByText("July 2025"));
+
+		expect(screen.getByRole("button", { name: "Jan" })).toBeDefined();
+	});
+
+	it("a Ukrainian interface gives a Ukrainian grid: the language of i18n reaches it through the provider", () => {
+		const { container } = render(
+			<CalendarGrid
+				mode="single"
+				selected={undefined}
+				onSelect={vi.fn()}
+				defaultMonth={JULY_2025}
+			/>,
+			{ wrapper: Providers },
+		);
+
+		expect(container.querySelector("[lang]")?.getAttribute("lang")).toBe("uk");
+		expect(weekdayLabels(container)[0]).toBe("понеділок");
+		expect(screen.getByRole("button", { name: "вівторок, 15 липня 2025 р." })).toBeDefined();
+
+		fireEvent.click(screen.getByText("липень 2025 р."));
+
+		expect(screen.getByRole("button", { name: "січ." })).toBeDefined();
+	});
+
+	it("a language outside the kit's dictionaries, such as kk, works", () => {
+		const { container } = render(
+			<CalendarGrid
+				mode="single"
+				selected={undefined}
+				onSelect={vi.fn()}
+				locale="kk"
+				defaultMonth={JULY_2025}
+			/>,
+			{ wrapper: Providers },
+		);
+
+		expect(weekdayLabels(container)[0]).toBe("дүйсенбі");
+		expect(screen.getByText("2025 ж. шілде")).toBeDefined();
+		expect(screen.getByRole("button", { name: "2025 ж. 15 шілде, сейсенбі" })).toBeDefined();
+	});
+
+	it("the week starts on Monday in English too", () => {
+		// The first day of the week is a property of the country, not of the language: taken from
+		// English, it would be Sunday, and switching the language would shift the layout by a day.
+		const { container } = render(
+			<CalendarGrid
+				mode="single"
+				selected={undefined}
+				onSelect={vi.fn()}
+				locale="en"
+				defaultMonth={JULY_2025}
+			/>,
+			{ wrapper: Providers },
+		);
+
+		expect(weekdayLabels(container)).toEqual([
+			"Monday",
+			"Tuesday",
+			"Wednesday",
+			"Thursday",
+			"Friday",
+			"Saturday",
+			"Sunday",
+		]);
+		// The first cell of the month is the Monday before July 1, 2025, a Tuesday.
+		expect(container.querySelector("tbody button")?.getAttribute("aria-label")).toBe(
+			"Monday, June 30, 2025",
+		);
+	});
+});
+
+describe("CalendarGrid — the “Today” button", () => {
+	it("without bounds, selects today as the start of the day, as a cell of the grid does", () => {
+		const onSelect = vi.fn();
+		render(<CalendarGrid mode="single" selected={undefined} onSelect={onSelect} />, {
+			wrapper: Providers,
+		});
+
+		fireEvent.click(todayButton());
+
+		expect(onSelect).toHaveBeenCalledTimes(1);
+		// The call is there: the line above checks it.
+		expect((onSelect.mock.calls[0]![0] as Date).getTime()).toBe(midnight().getTime());
+	});
+
+	it("today later than the upper bound: the button is off and selects no day", () => {
+		const onSelect = vi.fn();
+		const yesterday = midnight(-1);
+		render(
+			<CalendarGrid
+				mode="single"
+				selected={undefined}
+				onSelect={onSelect}
+				disabled={(day: Date) => day > yesterday}
+				endMonth={yesterday}
+			/>,
+			{ wrapper: Providers },
+		);
+
+		expect(todayButton().disabled).toBe(true);
+		fireEvent.click(todayButton());
+
+		expect(onSelect).not.toHaveBeenCalled();
+	});
+
+	it("today earlier than the lower bound: the button is off", () => {
+		const tomorrow = midnight(1);
+		render(
+			<CalendarGrid
+				mode="single"
+				selected={undefined}
+				onSelect={vi.fn()}
+				disabled={(day: Date) => day < tomorrow}
+				startMonth={tomorrow}
+			/>,
+			{ wrapper: Providers },
+		);
+
+		expect(todayButton().disabled).toBe(true);
+	});
+
+	it("today on the upper bound itself is selected", () => {
+		// The bound comes at midnight: with the current time instead of the start of the day, today
+		// would be "later" than it.
+		const onSelect = vi.fn();
+		const today = midnight();
+		render(
+			<CalendarGrid
+				mode="single"
+				selected={undefined}
+				onSelect={onSelect}
+				disabled={(day: Date) => day > today}
+				endMonth={today}
+			/>,
+			{ wrapper: Providers },
+		);
+
+		expect(todayButton().disabled).toBe(false);
+		fireEvent.click(todayButton());
+
+		expect(onSelect).toHaveBeenCalledTimes(1);
+	});
+
+	it("the month of today beyond the edge of the range: the button is off even without disabled days", () => {
+		const now = new Date();
+		const monthAgo = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+		render(
+			<CalendarGrid mode="single" selected={undefined} onSelect={vi.fn()} endMonth={monthAgo} />,
+			{ wrapper: Providers },
+		);
+
+		expect(todayButton().disabled).toBe(true);
+	});
+
+	it("in the range mode the button only turns the months and doesn't obey the disabled days", () => {
+		const yesterday = midnight(-1);
+		render(
+			<CalendarGrid
+				mode="range"
+				selected={undefined}
+				onSelect={vi.fn()}
+				disabled={(day: Date) => day > yesterday}
+			/>,
+			{ wrapper: Providers },
+		);
+
+		expect(todayButton().disabled).toBe(false);
+	});
+});

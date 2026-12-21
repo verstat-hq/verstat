@@ -20,10 +20,12 @@ Built by `verstat map` from the headers of the documents. Don't edit it by hand:
 ## Sections
 
 - `docs/decisions/MAP.md` — The decisions of the framework — why its packages, its method, its repository and its releases are as they are, and what else was considered — a record for each decision or group of related ones, in one sequence of numbers. Read before changing something a decision settled, or to find out why the framework is as it is.
+- `docs/kit/MAP.md` — The documents of the kit, @verstat/ui, for whoever develops it in this repository — the checklists of manual testing of its components on their stands, which projects don't get. Read before changing a component of the kit that has a checklist, or when checking one by hand.
 - `docs/research/MAP.md` — 2 documents
 
 ## Verstat packages
 
 - `node_modules/@verstat/i18n/docs/MAP.md` — Every document of @verstat/i18n, with what it is about and when to read it. Read it to find the document you need.
 - `node_modules/@verstat/method/docs/MAP.md` — Every document of @verstat/method, with what it is about and when to read it. Read it to find the document you need.
+- `node_modules/@verstat/ui/docs/MAP.md` — Every document of @verstat/ui, with what it is about and when to read it. Read it to find the document you need.
 - `node_modules/@verstat/values/docs/MAP.md` — Every document of @verstat/values, with what it is about and when to read it. Read it to find the document you need.

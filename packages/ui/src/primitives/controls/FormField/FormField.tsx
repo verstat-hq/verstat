@@ -1,0 +1,157 @@
+import { useTranslation } from "@verstat/i18n";
+import { createContext, useContext, useId, useMemo } from "react";
+import { cn } from "../../../utils/cn.js";
+
+/* ================================
+ * Types
+ * ================================ */
+
+export interface FormFieldProps {
+	/** The label of the field */
+	label?: string;
+
+	/** Whether the field is required (adds a red asterisk *) */
+	required?: boolean;
+
+	/** A hint under the field */
+	helperText?: string;
+
+	/**
+	 * The text of the error — a string or an array of strings.
+	 * Its presence is the state of error: there is no separate flag, otherwise there are two
+	 * sources of truth, and the question of which one wins.
+	 */
+	errorMessage?: string | string[];
+
+	/** Disabled */
+	disabled?: boolean;
+
+	/** Stretch to the full width of the container (true by default) */
+	fullWidth?: boolean;
+
+	/** Custom CSS classes of the wrapper */
+	containerClassName?: string;
+
+	/** The identifier of the element of input */
+	id?: string;
+}
+
+/**
+ * Brings the text of an error to one string. An empty array is not an error — otherwise
+ * `errorMessage={[]}` would paint the field red without a single message under it.
+ */
+export function formatErrorMessage(errorMessage?: string | string[]): string | undefined {
+	if (!errorMessage) return undefined;
+	if (Array.isArray(errorMessage)) {
+		return errorMessage.length > 0 ? errorMessage.join(", ") : undefined;
+	}
+	return errorMessage;
+}
+
+interface FormFieldContextValue {
+	id: string;
+	helperId?: string;
+	hasError: boolean;
+	disabled?: boolean;
+}
+
+const FormFieldContext = createContext<FormFieldContextValue | null>(null);
+
+/**
+ * The hook that gives the context of the parent FormField inside any control.
+ */
+export function useFormField() {
+	return useContext(FormFieldContext);
+}
+
+/* ================================
+ * The FormField component
+ * ================================ */
+
+export interface FormFieldContainerProps extends FormFieldProps {
+	children: React.ReactNode;
+}
+
+/**
+ * FormField — a container for any control of input.
+ * Holds the markup of the label, of the texts of an error and a hint, and the attributes of
+ * accessibility.
+ */
+export function FormField({
+	label,
+	required,
+	helperText,
+	errorMessage,
+	disabled = false,
+	fullWidth = true,
+	containerClassName,
+	id,
+	children,
+}: FormFieldContainerProps) {
+	const { t } = useTranslation("ui");
+	const generatedId = useId();
+	const fieldId = id ?? generatedId;
+
+	const errorText = formatErrorMessage(errorMessage);
+	const hasError = Boolean(errorText);
+
+	const helperTextContent = errorText || helperText;
+	const helperId = helperTextContent ? `${fieldId}-helper` : undefined;
+
+	// The value of the context stays one and the same while its content doesn't change: otherwise
+	// every control inside would re-render on any render of the wrapper.
+	const contextValue = useMemo<FormFieldContextValue>(
+		() => ({ id: fieldId, helperId, hasError, disabled }),
+		[fieldId, helperId, hasError, disabled],
+	);
+
+	return (
+		<FormFieldContext.Provider value={contextValue}>
+			<div
+				className={cn("flex flex-col gap-1.5", fullWidth ? "w-full" : "w-fit", containerClassName)}
+			>
+				{/* The label */}
+				{label && (
+					<label
+						htmlFor={fieldId}
+						className={cn(
+							"text-sm font-semibold transition-colors flex items-center gap-1",
+							hasError ? "text-error" : "text-on-surface-variant",
+							disabled && "opacity-40 cursor-not-allowed",
+						)}
+					>
+						{label}
+						{required && (
+							<span
+								className="text-error font-bold"
+								title={t("formField.required")}
+								aria-hidden="true"
+							>
+								*
+							</span>
+						)}
+					</label>
+				)}
+
+				{/* The child control of input */}
+				{children}
+
+				{/* The text of the error, or the hint */}
+				{helperTextContent && (
+					<p
+						id={helperId}
+						className={cn(
+							"text-xs transition-colors",
+							hasError ? "text-error" : "text-on-surface-variant",
+							disabled && "opacity-40",
+						)}
+					>
+						{helperTextContent}
+					</p>
+				)}
+			</div>
+		</FormFieldContext.Provider>
+	);
+}
+
+FormField.displayName = "FormField";

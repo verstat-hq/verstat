@@ -1,7 +1,7 @@
 ---
 type: guide
 description: What goes into a published @verstat package and what stays in this repository, what every package must have, and how a package is added. Read before adding a package or changing what a package publishes.
-related: [docs/releasing.md, docs/writing-rules.md, docs/git.md, docs/decisions/0024-git.md, docs/decisions/0001-code-and-method.md, docs/decisions/0004-mit-license.md, docs/decisions/0005-npm-registry.md, docs/decisions/0011-checks-and-the-gate-in-the-method.md, docs/decisions/0012-skills-in-packages.md, docs/decisions/0026-commonmark-parser.md, docs/decisions/0041-packages-built-by-tsc.md]
+related: [docs/releasing.md, docs/writing-rules.md, docs/git.md, docs/decisions/0024-git.md, docs/decisions/0001-code-and-method.md, docs/decisions/0004-mit-license.md, docs/decisions/0005-npm-registry.md, docs/decisions/0011-checks-and-the-gate-in-the-method.md, docs/decisions/0012-skills-in-packages.md, docs/decisions/0026-commonmark-parser.md, docs/decisions/0041-packages-built-by-tsc.md, docs/decisions/0042-the-kit-in-a-product.md]
 ---
 
 # Packaging
@@ -15,7 +15,7 @@ related: [docs/releasing.md, docs/writing-rules.md, docs/git.md, docs/decisions/
 - Its documents, in `docs/`, each with a header like any document, and their map, `docs/MAP.md`, which `verstat map` builds from the headers. The root map of a project links to the map of every installed package, and the agent of the project finds a document of the package through it. Without a header and not on the map: `AGENTS.md`, the digest that is always loaded; `README.md`, which npmjs.com shows as GitHub Flavored Markdown, where a front matter is not part of the syntax; `CHANGELOG.md`, which changesets writes; and `templates/`. `verstat.config.json` of this repository lists the last three in `map.exclude`.
 - `docs/install.md`: how an agent installs the package in a project. An installation goes from scratch, by the `install.md` of the version being installed, so it needs no history of versions.
 - The upgrade note of every version, `docs/upgrades/<version>.md`: for each change, what changes for a project, where to find it, what to do and how to check it; a version that changed nothing in the package says so. The release writes the notes from the changesets: `docs/releasing.md`. The agent of a project follows them when it updates: `packages/method/docs/update.md`.
-- A package of code, such as `@verstat/values` or `@verstat/i18n`, describes its module in a document of `type: module`: what the package does and how it is used. The React design system, `@verstat/ui`, also describes each of its components, in a document of `type: component`.
+- A package of code, such as `@verstat/values` or `@verstat/i18n`, describes its module in a document of `type: module`: what the package does and how it is used. The React design system, `@verstat/ui`, also describes each of its components, in a document of `type: component`, `docs/components/<name>.md`.
 - The digest of its rules, `AGENTS.md`, only if the package has rules: a project imports the digest of every installed package into every session, and `verstat check` requires that import for every digest a package has.
 
 ## What goes into a package, and what stays here
@@ -34,6 +34,7 @@ These stay in the repository and are not published:
 
 - the decisions of the framework and their reasons;
 - this document, the release procedure, how to write a rule, and how to develop the command;
+- the checklists of manual testing of the kit's components, `docs/kit/manual-tests/`: they check the kit, not a project;
 - the sources and tests of the tools, `src/` and `test/`.
 
 A package's runtime dependencies are installed into every project with it: add one only when the package can't do without it, and name what it is for in the report. `@verstat/method` depends on `yaml` alone, to read the headers of documents as the YAML they are.
@@ -51,6 +52,19 @@ A package of code, such as `@verstat/values` or `@verstat/i18n`, is built by `ts
   - `"sideEffects": false` when importing a module changes nothing outside it.
 - A schema of zod, or any other value built by a call at the top of a module, lives in a module of its own, apart from the functions that a front end imports. `sideEffects` lets a bundler drop a module nothing is taken from, but it keeps the calls at the top of a module it takes anything from. While the schemas of `@verstat/values` sat next to its functions of dates, a front end that only formatted a date bundled all of zod: a minified bundle of Vite 8 with `formatDurationHuman` alone weighed 96 KB, and 5.6 KB once they were apart (2026-12-21). `packages/values/test/schemas-apart.test.ts` holds the rule for that package.
 - A library that must be one copy in a project — one zod, one instance of i18next, one React — is a peer dependency, and a development dependency for the package's own tests. A copy of its own would split the project's schemas, contexts and registries in two.
+- A package that depends on another `@verstat` package declares that package's peer dependencies as its own too, as the kit does with i18next and react-i18next of `@verstat/i18n` and zod of `@verstat/values`. The project then sees in the package it installs everything it has to install with it.
+
+### The kit
+
+`@verstat/ui` is a package of code with styles, built and published as above, with what its styles and its React need. Why: `docs/decisions/0042-the-kit-in-a-product.md`.
+
+- Three entries: `.`, the components and everything else; `./icons`, the icons of lucide, which the root doesn't re-export; and `./globals.css`, its styles, with `types` first, `style` and `default`, and an empty `globals.css.d.ts` beside it, as react-day-picker has. With that, publint and arethetypeswrong pass on it, and TypeScript 7 takes `import "@verstat/ui/globals.css"` without the types of a bundler; publint refuses `style` before `types`.
+- `"sideEffects": ["**/*.css"]`: for the code it is `false`, and it keeps the CSS in the bundlers that drop a package's CSS by that flag.
+- `tsc` doesn't copy CSS, so `build` and `prepack` run `scripts/copy-css.ts` after it, which copies every file of CSS of `src/` and its declaration into `dist/`, with the same layout.
+- `globals.css` doesn't import Tailwind: the product's CSS imports it, then the kit's. It names the classes of the kit by `@source "."`, everything next to it, which in the package is the built code, and imports the CSS of its libraries itself, the font and the styles of the chart. No module of the kit imports CSS, so that its root imports in Node and in the Vitest of a product without configuration.
+- Its peer dependencies: React and React DOM, Tailwind CSS, and those it passes on, i18next, react-i18next and zod.
+- Its `tsconfig.json` turns `exactOptionalPropertyTypes` off, as Radix does; `noUncheckedIndexedAccess` stays on, as in the base. Where an index is in range by construction, such as a row that a virtualizer counted, the kit writes `!`, and `biome.json` turns `style/noNonNullAssertion` off for it. Biome reads the directives of Tailwind in its CSS: `css.parser.tailwindDirectives`.
+- Its documents: `docs/ui.md`, the module, with how a product connects the kit; `docs/components/`, a document of each component; `docs/pickers.md`, `docs/icons.md` and `docs/environment.md`, the parts that several components share.
 
 ## Files the agent reads through node_modules
 

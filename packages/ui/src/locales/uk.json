@@ -1,0 +1,176 @@
+{
+	"close": "Закрити",
+	"cancel": "Скасувати",
+	"searchPlaceholder": "Пошук...",
+	"confirm": {
+		"agree": "Підтвердити"
+	},
+	"formSection": {
+		"hiddenCount_one": "ще {{count}} поле",
+		"hiddenCount_few": "ще {{count}} поля",
+		"hiddenCount_many": "ще {{count}} полів",
+		"hiddenCount_other": "ще {{count}} поля"
+	},
+	"select": {
+		"loading": "Завантаження...",
+		"empty": "Немає елементів",
+		"noMatches": "Нічого не знайдено",
+		"searchPlaceholder": "Пошук",
+		"clear": "Очистити"
+	},
+	"records": {
+		"empty": "Немає записів",
+		"expandGroup": "Розгорнути групу",
+		"collapseGroup": "Згорнути групу",
+		"totals": "Разом"
+	},
+	"calendar": {
+		"prevMonth": "Попередній місяць",
+		"nextMonth": "Наступний місяць",
+		"prevYear": "Попередній рік",
+		"nextYear": "Наступний рік",
+		"chooseYear": "Обрати рік",
+		"today": "Сьогодні",
+		"backToCalendar": "Назад до календаря"
+	},
+	"theme": {
+		"light": "Світла тема",
+		"dark": "Темна тема",
+		"lightShort": "Світла",
+		"darkShort": "Темна",
+		"toggleLight": "Переключити на світлу тему",
+		"toggleDark": "Переключити на темну тему"
+	},
+	"language": {
+		"toggle": "Змінити мову"
+	},
+	"pwa": {
+		"updateAvailable": "Доступне оновлення",
+		"updateDescription": "Нова версія {{brand}} вже готова. Оновіть сторінку, щоб застосувати останні зміни.",
+		"reloadNow": "Оновити зараз",
+		"later": "Пізніше"
+	},
+	"preview": {
+		"passport": "Паспорт",
+		"notFound": "Запис не знайдено",
+		"retry": "Спробувати ще раз",
+		"confirmTitle": "Підтвердити дію?",
+		"more": "Ще"
+	},
+	"colorPicker": {
+		"placeholder": "Оберіть колір",
+		"reset": "Скинути колір"
+	},
+	"nav": {
+		"tabs": "Вкладки навігації",
+		"moduleTabs": "Вкладки модуля",
+		"openSystemMenu": "Відкрити системне меню",
+		"openSystemMenuSwipe": "Відкрити системне меню свайпом угору",
+		"quickSearch": "Швидкий пошук"
+	},
+	"systemMenu": {
+		"title": "Системне меню",
+		"account": "Акаунт",
+		"workspaces": "Робочі простори",
+		"settings": "Налаштування",
+		"searchPlaceholder": "Швидкий пошук..."
+	},
+	"sidebar": {
+		"collapse": "Згорнути",
+		"expand": "Розгорнути"
+	},
+	"errorBoundary": {
+		"title": "Щось пішло не так",
+		"description": "Сталася непередбачена помилка в роботі застосунку. Спробуйте оновити сторінку або очистити кеш.",
+		"descriptionWithoutReset": "Сталася непередбачена помилка в роботі застосунку. Спробуйте оновити сторінку.",
+		"reload": "Оновити сторінку",
+		"reset": "Очистити кеш і перезапустити"
+	},
+	"input": {
+		"clear": "Очистити поле",
+		"showPassword": "Показати пароль",
+		"hidePassword": "Сховати пароль"
+	},
+	"toolbar": {
+		"label": "Дії",
+		"search": "Пошук",
+		"searchActive": "Пошук: «{{value}}»",
+		"collapseSearch": "Згорнути пошук",
+		"more": "Ще",
+		"withBadge": "{{label}} ({{count}})"
+	},
+	"rangeSlider": {
+		"from": "від",
+		"to": "до",
+		"noLimit": "без межі"
+	},
+	"numberInput": {
+		"decrease": "Зменшити",
+		"increase": "Збільшити"
+	},
+	"formField": {
+		"required": "Обов'язкове поле"
+	},
+	"phoneInput": {
+		"searchPlaceholder": "Пошук країни або коду...",
+		"notFound": "Країну не знайдено",
+		"chooseCountry": "Оберіть країну",
+		"countryCode": "Код країни: {{name}}, {{dialCode}}"
+	},
+	"picker": {
+		"apply": "Застосувати",
+		"revert": "Скинути",
+		"hours": "Години",
+		"minutes": "Хвилини"
+	},
+	"timePicker": {
+		"placeholder": "Оберіть час",
+		"chooseHours": "Оберіть години",
+		"chooseMinutes": "Оберіть хвилини",
+		"clear": "Очистити час"
+	},
+	"datePicker": {
+		"placeholder": "Оберіть дату",
+		"clear": "Очистити дату"
+	},
+	"durationPicker": {
+		"placeholder": "Оберіть тривалість",
+		"chooseHours": "Оберіть години тривалості",
+		"chooseMinutes": "Оберіть хвилини тривалості",
+		"clear": "Очистити тривалість"
+	},
+	"dateTimePicker": {
+		"placeholder": "Оберіть дату та час",
+		"time": "Час",
+		"clear": "Очистити дату та час"
+	},
+	"dateTimeRangePicker": {
+		"placeholder": "Оберіть період",
+		"start": "Початок",
+		"end": "Завершення",
+		"clear": "Очистити період",
+		"periods": "Періоди"
+	},
+	"semanticPeriod": {
+		"today": "Сьогодні",
+		"yesterday": "Вчора",
+		"last2Days": "Останні 2 дні",
+		"thisWeek": "Цей тиждень",
+		"previousWeek": "Минулий тиждень",
+		"last7Days": "Останні 7 днів",
+		"thisMonth": "Цей місяць",
+		"previousMonth": "Минулий місяць",
+		"last30Days": "Останні 30 днів",
+		"thisQuarter": "Цей квартал",
+		"previousQuarter": "Минулий квартал",
+		"last90Days": "Останні 90 днів",
+		"thisYear": "Цей рік",
+		"previousYear": "Минулий рік"
+	},
+	"formShell": {
+		"submitFailed": {
+			"title": "Не вдалося зберегти",
+			"text": "Дані залишилися у формі — спробуйте ще раз."
+		}
+	}
+}

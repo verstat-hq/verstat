@@ -1,0 +1,176 @@
+{
+	"close": "Закрыть",
+	"cancel": "Отмена",
+	"searchPlaceholder": "Поиск...",
+	"confirm": {
+		"agree": "Подтвердить"
+	},
+	"formSection": {
+		"hiddenCount_one": "ещё {{count}} поле",
+		"hiddenCount_few": "ещё {{count}} поля",
+		"hiddenCount_many": "ещё {{count}} полей",
+		"hiddenCount_other": "ещё {{count}} поля"
+	},
+	"select": {
+		"loading": "Загрузка...",
+		"empty": "Нет элементов",
+		"noMatches": "Ничего не найдено",
+		"searchPlaceholder": "Поиск",
+		"clear": "Очистить"
+	},
+	"records": {
+		"empty": "Нет записей",
+		"expandGroup": "Развернуть группу",
+		"collapseGroup": "Свернуть группу",
+		"totals": "Итого"
+	},
+	"calendar": {
+		"prevMonth": "Предыдущий месяц",
+		"nextMonth": "Следующий месяц",
+		"prevYear": "Предыдущий год",
+		"nextYear": "Следующий год",
+		"chooseYear": "Выбрать год",
+		"today": "Сегодня",
+		"backToCalendar": "Назад к календарю"
+	},
+	"theme": {
+		"light": "Светлая тема",
+		"dark": "Тёмная тема",
+		"lightShort": "Светлая",
+		"darkShort": "Тёмная",
+		"toggleLight": "Переключить на светлую тему",
+		"toggleDark": "Переключить на тёмную тему"
+	},
+	"language": {
+		"toggle": "Сменить язык"
+	},
+	"pwa": {
+		"updateAvailable": "Доступно обновление",
+		"updateDescription": "Новая версия {{brand}} уже готова. Обновите страницу, чтобы применить последние изменения.",
+		"reloadNow": "Обновить сейчас",
+		"later": "Позже"
+	},
+	"preview": {
+		"passport": "Паспорт",
+		"notFound": "Запись не найдена",
+		"retry": "Попробовать ещё раз",
+		"confirmTitle": "Подтвердить действие?",
+		"more": "Ещё"
+	},
+	"colorPicker": {
+		"placeholder": "Выберите цвет",
+		"reset": "Сбросить цвет"
+	},
+	"nav": {
+		"tabs": "Вкладки навигации",
+		"moduleTabs": "Вкладки модуля",
+		"openSystemMenu": "Открыть системное меню",
+		"openSystemMenuSwipe": "Открыть системное меню свайпом вверх",
+		"quickSearch": "Быстрый поиск"
+	},
+	"systemMenu": {
+		"title": "Системное меню",
+		"account": "Аккаунт",
+		"workspaces": "Рабочие пространства",
+		"settings": "Настройки",
+		"searchPlaceholder": "Быстрый поиск..."
+	},
+	"sidebar": {
+		"collapse": "Свернуть",
+		"expand": "Развернуть"
+	},
+	"errorBoundary": {
+		"title": "Что-то пошло не так",
+		"description": "В работе приложения произошла непредвиденная ошибка. Попробуйте обновить страницу или очистить кеш.",
+		"descriptionWithoutReset": "В работе приложения произошла непредвиденная ошибка. Попробуйте обновить страницу.",
+		"reload": "Обновить страницу",
+		"reset": "Очистить кеш и перезапустить"
+	},
+	"input": {
+		"clear": "Очистить поле",
+		"showPassword": "Показать пароль",
+		"hidePassword": "Скрыть пароль"
+	},
+	"toolbar": {
+		"label": "Действия",
+		"search": "Поиск",
+		"searchActive": "Поиск: «{{value}}»",
+		"collapseSearch": "Свернуть поиск",
+		"more": "Ещё",
+		"withBadge": "{{label}} ({{count}})"
+	},
+	"rangeSlider": {
+		"from": "от",
+		"to": "до",
+		"noLimit": "без границы"
+	},
+	"numberInput": {
+		"decrease": "Уменьшить",
+		"increase": "Увеличить"
+	},
+	"formField": {
+		"required": "Обязательное поле"
+	},
+	"phoneInput": {
+		"searchPlaceholder": "Поиск страны или кода...",
+		"notFound": "Страна не найдена",
+		"chooseCountry": "Выберите страну",
+		"countryCode": "Код страны: {{name}}, {{dialCode}}"
+	},
+	"picker": {
+		"apply": "Применить",
+		"revert": "Сбросить",
+		"hours": "Часы",
+		"minutes": "Минуты"
+	},
+	"timePicker": {
+		"placeholder": "Выберите время",
+		"chooseHours": "Выберите часы",
+		"chooseMinutes": "Выберите минуты",
+		"clear": "Очистить время"
+	},
+	"datePicker": {
+		"placeholder": "Выберите дату",
+		"clear": "Очистить дату"
+	},
+	"durationPicker": {
+		"placeholder": "Выберите длительность",
+		"chooseHours": "Выберите часы длительности",
+		"chooseMinutes": "Выберите минуты длительности",
+		"clear": "Очистить длительность"
+	},
+	"dateTimePicker": {
+		"placeholder": "Выберите дату и время",
+		"time": "Время",
+		"clear": "Очистить дату и время"
+	},
+	"dateTimeRangePicker": {
+		"placeholder": "Выберите период",
+		"start": "Начало",
+		"end": "Окончание",
+		"clear": "Очистить период",
+		"periods": "Периоды"
+	},
+	"semanticPeriod": {
+		"today": "Сегодня",
+		"yesterday": "Вчера",
+		"last2Days": "Последние 2 дня",
+		"thisWeek": "Эта неделя",
+		"previousWeek": "Прошлая неделя",
+		"last7Days": "Последние 7 дней",
+		"thisMonth": "Этот месяц",
+		"previousMonth": "Прошлый месяц",
+		"last30Days": "Последние 30 дней",
+		"thisQuarter": "Этот квартал",
+		"previousQuarter": "Прошлый квартал",
+		"last90Days": "Последние 90 дней",
+		"thisYear": "Этот год",
+		"previousYear": "Прошлый год"
+	},
+	"formShell": {
+		"submitFailed": {
+			"title": "Не удалось сохранить",
+			"text": "Данные остались в форме — попробуйте ещё раз."
+		}
+	}
+}

@@ -1,0 +1,175 @@
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+
+// A project's agent reads the package through `node_modules`, so every path its documents mention
+// is written from the project root, with this prefix.
+const PROJECT_PREFIX = "node_modules/@verstat/ui/";
+const REPOSITORY_URL = "git+https://github.com/verstat-hq/verstat.git";
+
+// The libraries that must be one copy in a project: the kit shares React, the instance of i18next
+// and the context of react-i18next with the application, Tailwind builds the product's styles, and
+// zod is a peer of `@verstat/values`, which the kit passes on.
+const PEERS = ["i18next", "react", "react-dom", "react-i18next", "tailwindcss", "zod"];
+
+const packageDir = fileURLToPath(new URL("..", import.meta.url));
+const repoRoot = join(packageDir, "..", "..");
+
+interface Manifest {
+	name: string;
+	type?: string;
+	license?: string;
+	sideEffects?: boolean | string[];
+	exports?: unknown;
+	files?: string[];
+	scripts?: Record<string, string>;
+	repository?: { type?: string; url?: string; directory?: string };
+	publishConfig?: { access?: string };
+	dependencies?: Record<string, string>;
+	peerDependencies?: Record<string, string>;
+	devDependencies?: Record<string, string>;
+}
+
+function read(path: string): string {
+	return readFileSync(path, "utf8");
+}
+
+function readManifest(path: string): Manifest {
+	return JSON.parse(read(path)) as Manifest;
+}
+
+function markdownFiles(dir: string): string[] {
+	return readdirSync(dir, { recursive: true, encoding: "utf8" })
+		.filter((name) => name.endsWith(".md"))
+		.map((name) => join(dir, name));
+}
+
+function projectPaths(markdown: string): string[] {
+	const pattern = new RegExp(`\`(${PROJECT_PREFIX.replaceAll("/", "\\/")}[^\`]+)\``, "g");
+	return [...markdown.matchAll(pattern)].map((match) => match[1] ?? "");
+}
+
+// A link inside a code span or a code block is an example, not a link.
+function withoutCode(markdown: string): string {
+	return markdown.replace(/```[\s\S]*?```/g, "").replace(/`[^`\n]*`/g, "");
+}
+
+const manifest = readManifest(join(packageDir, "package.json"));
+const documents = markdownFiles(join(packageDir, "docs")).map((path) => relative(packageDir, path));
+// The rules of the kit's CSS, without its comments, which show the product's own lines.
+const globalsCss = read(join(packageDir, "src", "globals.css")).replace(/\/\*[\s\S]*?\*\//g, "");
+
+describe("package.json", () => {
+	it("is publishable as a public MIT package of this repository", () => {
+		expect(manifest.name).toBe("@verstat/ui");
+		expect(manifest.license).toBe("MIT");
+		expect(manifest.publishConfig?.access).toBe("public");
+		// npm trusted publishing rejects a package whose repository URL differs from the repository.
+		expect(manifest.repository).toEqual({
+			type: "git",
+			url: REPOSITORY_URL,
+			directory: relative(repoRoot, packageDir).replace(/\/$/, ""),
+		});
+	});
+
+	it("publishes the built code, the docs, the readme, the license and the changelog", () => {
+		expect(manifest.files).toEqual(["dist", "docs", "README.md", "LICENSE", "CHANGELOG.md"]);
+	});
+
+	it("has three entries: the root, the icons and the styles, each with its types", () => {
+		expect(manifest.type).toBe("module");
+		expect(manifest.exports).toEqual({
+			".": { types: "./dist/index.d.ts", default: "./dist/index.js" },
+			"./icons": { types: "./dist/icons/index.d.ts", default: "./dist/icons/index.js" },
+			"./globals.css": {
+				types: "./dist/globals.css.d.ts",
+				style: "./dist/globals.css",
+				default: "./dist/globals.css",
+			},
+		});
+	});
+
+	it("builds into dist, the CSS with its declaration too, before it is packed", () => {
+		expect(manifest.scripts?.prepack).toBe(manifest.scripts?.build);
+		expect(manifest.scripts?.build).toContain("tsc -p tsconfig.build.json");
+		expect(manifest.scripts?.build).toContain("scripts/copy-css.ts");
+		expect(existsSync(join(packageDir, "src", "globals.css.d.ts"))).toBe(true);
+	});
+
+	it("tells bundlers that only its CSS has side effects", () => {
+		expect(manifest.sideEffects).toEqual(["**/*.css"]);
+	});
+
+	it("takes the libraries that must be one copy from the project", () => {
+		for (const peer of PEERS) {
+			expect(manifest.peerDependencies?.[peer], peer).toBeDefined();
+			expect(manifest.dependencies?.[peer], peer).toBeUndefined();
+		}
+	});
+
+	it("depends on the other packages of Verstat at the version of the workspace", () => {
+		expect(manifest.dependencies?.["@verstat/i18n"]).toBe("workspace:*");
+		expect(manifest.dependencies?.["@verstat/values"]).toBe("workspace:*");
+	});
+
+	it("doesn't declare @date-fns/tz, which the kit doesn't import", () => {
+		expect(manifest.dependencies?.["@date-fns/tz"]).toBeUndefined();
+	});
+
+	it("ships the same LICENSE as the repository", () => {
+		expect(read(join(packageDir, "LICENSE"))).toBe(read(join(repoRoot, "LICENSE")));
+	});
+});
+
+describe("the root of the kit", () => {
+	it("doesn't re-export the icons: they come from @verstat/ui/icons", () => {
+		expect(read(join(packageDir, "src", "index.ts"))).not.toMatch(/from "\.\/icons/);
+	});
+});
+
+describe("globals.css", () => {
+	it("doesn't import Tailwind: the product's CSS does, before the kit's", () => {
+		expect(globalsCss).not.toMatch(/@import\s+["']tailwindcss["']/);
+	});
+
+	it("gives Tailwind the classes of everything next to it", () => {
+		expect(globalsCss.match(/^@source .*$/gm)).toEqual(['@source ".";']);
+	});
+
+	it("brings the styles of uPlot and the font", () => {
+		expect(globalsCss).toContain('@import "uplot/dist/uPlot.min.css";');
+		expect(globalsCss).toContain('@import "@fontsource-variable/nunito-sans";');
+	});
+});
+
+describe("documents", () => {
+	it("has documents, among them install.md", () => {
+		expect(documents).toContain(join("docs", "install.md"));
+	});
+
+	it.each(documents)("%s mentions only package files that exist and are published", (file) => {
+		for (const path of projectPaths(read(join(packageDir, file)))) {
+			const inPackage = path.slice(PROJECT_PREFIX.length);
+			expect(existsSync(join(packageDir, inPackage)), path).toBe(true);
+			expect(manifest.files, path).toContain(inPackage.split("/")[0]);
+		}
+	});
+
+	it.each(documents)(
+		"%s has no relative links: they break when read through node_modules",
+		(file) => {
+			const relativeLinks = withoutCode(read(join(packageDir, file))).match(
+				/\]\((?!https?:\/\/)[^)]*\)/g,
+			);
+			expect(relativeLinks).toBeNull();
+		},
+	);
+});
+
+describe("this repository", () => {
+	it("installs the package from the workspace", () => {
+		const rootManifest = readManifest(join(repoRoot, "package.json"));
+		expect(rootManifest.devDependencies?.["@verstat/ui"]).toBe("workspace:*");
+	});
+});
