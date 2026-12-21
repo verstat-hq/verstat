@@ -137,6 +137,14 @@ describe("globals.css", () => {
 		expect(globalsCss.match(/^@source .*$/gm)).toEqual(['@source ".";']);
 	});
 
+	it("keeps the color of borders in the base layer, under the utilities border-*", () => {
+		expect(globalsCss).toMatch(
+			/@layer base\s*\{\s*\*,\s*\*::before,\s*\*::after\s*\{\s*border-color: var\(--md-outline-variant\);/,
+		);
+		const outsideLayers = globalsCss.replace(/@layer base\s*\{[\s\S]*?\n\}/g, "");
+		expect(outsideLayers).not.toContain("border-color: var(--md-outline-variant)");
+	});
+
 	it("brings the styles of uPlot and the font", () => {
 		expect(globalsCss).toContain('@import "uplot/dist/uPlot.min.css";');
 		expect(globalsCss).toContain('@import "@fontsource-variable/nunito-sans";');

@@ -351,10 +351,17 @@ html.dark,
  * Base styles
  * ========================================
  */
-*,
-*::before,
-*::after {
-	border-color: var(--md-outline-variant);
+
+/*
+ * The color of a border by default, in the base layer of Tailwind: outside the layers it beat the
+ * utilities, and `border-primary` or `border-error` drew the default color.
+ */
+@layer base {
+	*,
+	*::before,
+	*::after {
+		border-color: var(--md-outline-variant);
+	}
 }
 
 body {
