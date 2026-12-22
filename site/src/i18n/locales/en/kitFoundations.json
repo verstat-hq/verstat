@@ -85,7 +85,7 @@
 			"title": "Radii",
 			"lead": "Four roles of the shape of a component. A product may set each of them with its variable.",
 			"control": "What is entered or pressed: `Button`, `Input`, `Select`, `Switch`, `PhoneInput`.",
-			"container": "Surfaces and containers: `Card`, `Modal`, `BottomSheet`, `Alert`, `Popover`. 12 px on a phone and 16 px from 768 px: change the width of the window, and the value follows.",
+			"container": "Surfaces and containers: `Card`, `Modal`, `BottomSheet`, `Alert`, `Popover`. 12 px in the layout of a phone and 16 px in that of a desktop: narrow the window of a desktop below 768 px, and the value follows.",
 			"compact": "Chips and tooltips: `Chip`, `Tooltip`.",
 			"pill": "Circles, dots and pills, whose ends are half-circles: `Radio`, `Switch`, `Badge`."
 		},
@@ -192,7 +192,7 @@
 			"title": "Good to know",
 			"rule": "A phone is always `mobile`; a tablet is `mobile` in portrait and `desktop` in landscape; a desktop is `desktop`, and `mobile` in a window narrower than 768 px.",
 			"hooks": "`useEnvironment()` gives the whole state, `EnvironmentState`, and `useLayoutMode()` the layout mode alone. Both throw outside an `EnvironmentProvider`.",
-			"components": "The components of the kit that take another form on a phone go by the same layout mode: `Select`, `ColorPicker`, `PhoneInput`, `PickerWrapper` with the pickers of dates, `DateTimeRangePicker`, `DialogShell` with `FormShell`, `PreviewShell` and `ConfirmProvider` open a `BottomSheet` in the layout of a phone, as `AppShell` draws its navigation for one. So they need the provider too.",
+			"components": "The components of the kit that take another form on a phone go by the same layout mode: `Select`, `ColorPicker`, `PhoneInput`, `PickerWrapper` with the pickers of dates, `DateTimeRangePicker`, `DialogShell` with `FormShell`, `PreviewShell` and `ConfirmProvider` open a `BottomSheet` in the layout of a phone, as `AppShell` draws its navigation for one. So they need the provider too. The styles of the kit go by the same mode: the provider puts it on the root of the document, `data-layout-mode`, where the radius of a container and the text of a field read it.",
 			"updates": "The provider follows `resize` and `orientationchange` at most once a frame, and replaces its state only when the width, the height, the orientation or the layout mode change.",
 			"initialState": "`initialState` gives the provider a state to start with instead of the detected one: for rendering on a server, or for a test. A test can also give a state through `EnvironmentContext` itself."
 		},

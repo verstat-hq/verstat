@@ -52,7 +52,7 @@ The kit has no values of a product: the product declares them once, where the fr
 3. Its currency, by `MoneyFormatterProvider` with `currency`, if the front end shows money: `useMoneyFormatter` throws without it.
 4. Its countries, by `configurePhoneInput({ countries })`, if it has a phone number to enter: the countries come first in the list, and the first of them is the default. `PhoneInput` throws without a country.
 5. If the product wants its own short labels of languages instead of their codes, `configureLanguageToggle({ shortLabels })`.
-6. The providers the components it uses ask for: `EnvironmentProvider` at the root, for `AppShell`, for every component that takes another form on a phone — `Select`, `ColorPicker`, `PhoneInput`, the pickers, `DialogShell` and `FormShell`, `PreviewShell`, `ConfirmProvider` — and for the hooks of the environment, which all throw without it; `ThemeProvider` for the themes; `ConfirmProvider` for `useConfirm`, inside `EnvironmentProvider`.
+6. The providers the components it uses ask for: `EnvironmentProvider` at the root, for `AppShell`, for every component that takes another form on a phone — `Select`, `ColorPicker`, `PhoneInput`, the pickers, `DialogShell` and `FormShell`, `PreviewShell`, `ConfirmProvider` — and for the hooks of the environment, which all throw without it. It also puts the layout mode on the root of the document, where the styles of the kit read it, and the project does nothing else for them: without the provider, the styles keep the values of a phone, `node_modules/@verstat/ui/docs/environment.md`. `ThemeProvider` for the themes; `ConfirmProvider` for `useConfirm`, inside `EnvironmentProvider`.
 
 How each of them is used: `node_modules/@verstat/ui/docs/ui.md`.
 

@@ -265,11 +265,15 @@
 	--md-radius-pill: 9999px;
 }
 
-/* The radii of a desktop */
-@media (min-width: 768px) {
-	:root {
-		--md-radius-container: 16px;
-	}
+/*
+ * The radii of a desktop, by the layout mode that `EnvironmentProvider` puts on the root of the
+ * document, `data-layout-mode`: the styles of the kit follow the same rule of a phone as its
+ * components, a tablet in portrait included. Until the provider has put it, and without a
+ * provider, the values of a phone above stand. The selector weighs as much as `:root`, as the
+ * query of the width before it did, so the order of the styles decides as it did.
+ */
+[data-layout-mode="desktop"] {
+	--md-radius-container: 16px;
 }
 
 /*
@@ -470,14 +474,16 @@ body {
  * ========================================
  * No zoom into a field on a phone (the 16px rule of iOS WebKit)
  * ========================================
+ *
+ * By the layout mode on the root of the document, as the radii of a desktop. A document whose
+ * mode isn't put yet, before the provider has put it or without a provider, counts as a phone:
+ * the rule then guards a phone, and costs a desktop only a larger text in its fields.
  */
-@media (max-width: 767px) {
-	input,
-	select,
-	textarea {
-		/* biome-ignore lint/complexity/noImportantStyles: iOS zooms into a field whose text is under 16px, and the size utilities of a field, such as text-sm, would otherwise win */
-		font-size: 16px !important;
-	}
+:root:not([data-layout-mode="desktop"]) input,
+:root:not([data-layout-mode="desktop"]) select,
+:root:not([data-layout-mode="desktop"]) textarea {
+	/* biome-ignore lint/complexity/noImportantStyles: iOS zooms into a field whose text is under 16px, and the size utilities of a field, such as text-sm, would otherwise win */
+	font-size: 16px !important;
 }
 
 /*

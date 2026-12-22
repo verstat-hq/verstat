@@ -85,7 +85,7 @@
 			"title": "Радіуси",
 			"lead": "Чотири ролі форми компонента. Продукт може задати кожну з них своєю змінною.",
 			"control": "Те, що вводять або натискають: `Button`, `Input`, `Select`, `Switch`, `PhoneInput`.",
-			"container": "Поверхні й контейнери: `Card`, `Modal`, `BottomSheet`, `Alert`, `Popover`. 12 px на телефоні й 16 px від 768 px: змініть ширину вікна — і значення зміниться слідом.",
+			"container": "Поверхні й контейнери: `Card`, `Modal`, `BottomSheet`, `Alert`, `Popover`. 12 px у розкладці телефона й 16 px у розкладці комп'ютера: звузьте вікно комп'ютера до менш ніж 768 px — і значення зміниться слідом.",
 			"compact": "Чипи й підказки: `Chip`, `Tooltip`.",
 			"pill": "Кола, точки й пігулки, кінці яких — півкола: `Radio`, `Switch`, `Badge`."
 		},
@@ -192,7 +192,7 @@
 			"title": "Варто знати",
 			"rule": "Телефон завжди `mobile`; планшет — `mobile` у портретній орієнтації й `desktop` у ландшафтній; комп'ютер — `desktop`, а у вікні, вужчому за 768 px, — `mobile`.",
 			"hooks": "`useEnvironment()` дає весь стан, `EnvironmentState`, а `useLayoutMode()` — лише режим розкладки. Обидва кидають помилку поза `EnvironmentProvider`.",
-			"components": "Компоненти набору, що на телефоні мають іншу форму, ідуть за тим самим режимом розкладки: `Select`, `ColorPicker`, `PhoneInput`, `PickerWrapper` із пікерами дат, `DateTimeRangePicker`, `DialogShell` із `FormShell`, `PreviewShell` і `ConfirmProvider` у розкладці телефона відкривають `BottomSheet` — так само, як `AppShell` малює для нього свою навігацію. Тож і їм потрібен провайдер.",
+			"components": "Компоненти набору, що на телефоні мають іншу форму, ідуть за тим самим режимом розкладки: `Select`, `ColorPicker`, `PhoneInput`, `PickerWrapper` із пікерами дат, `DateTimeRangePicker`, `DialogShell` із `FormShell`, `PreviewShell` і `ConfirmProvider` у розкладці телефона відкривають `BottomSheet` — так само, як `AppShell` малює для нього свою навігацію. Тож і їм потрібен провайдер. Стилі набору йдуть за тим самим режимом: провайдер ставить його на корінь документа, `data-layout-mode`, і звідти його читають радіус контейнера й текст поля.",
 			"updates": "Провайдер стежить за `resize` і `orientationchange` щонайбільше раз за кадр і замінює свій стан лише тоді, коли змінюється ширина, висота, орієнтація або режим розкладки.",
 			"initialState": "`initialState` дає провайдерові стан на початок замість виявленого: для рендерингу на сервері чи для тесту. Тест може також дати стан через сам `EnvironmentContext`."
 		},

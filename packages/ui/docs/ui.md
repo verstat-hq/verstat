@@ -192,11 +192,11 @@ Every role of the kit's CSS, and what a product's palette may set. A role of col
 | Class | By default | For |
 |---|---|---|
 | `rounded-control` | 8 px | What is entered or pressed |
-| `rounded-container` | 12 px on a phone, 16 px from 768 px | Surfaces and containers |
+| `rounded-container` | 12 px in the layout of a phone, 16 px in that of a desktop | Surfaces and containers |
 | `rounded-compact` | 4 px | Chips and tooltips |
 | `rounded-pill` | 9999 px | Circles, dots and pills, whose ends are half-circles |
 
-Beneath them lies the scale they take their defaults from — `--radius-xs` 4 px, `sm` 8, `md` 12, `lg` 16, `xl` 28 and `full` — which the code of a product doesn't use.
+The layout is the mode of the environment, which `EnvironmentProvider` puts on the root of the document, and the values of a phone stand until it does: `node_modules/@verstat/ui/docs/environment.md`. Beneath the roles lies the scale they take their defaults from — `--radius-xs` 4 px, `sm` 8, `md` 12, `lg` 16, `xl` 28 and `full` — which the code of a product doesn't use.
 
 **Shadows, 5 roles:** `shadow-elevation-1`, `shadow-elevation-2`, `shadow-elevation-3`, `shadow-elevation-4` and `shadow-elevation-5`, the five levels of elevation of Material Design 3, each set by its `--md-` variable, such as `--md-shadow-elevation-1`, in both themes.
 
