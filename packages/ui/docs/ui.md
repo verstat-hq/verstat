@@ -1,6 +1,6 @@
 ---
 type: module
-description: What @verstat/ui gives and how a front end uses it — the components and the shell of an application, the themes and semantic tokens on Tailwind CSS 4, with the rules of styling a product by the roles and the reference of every role, the kit's dictionary, the formatters of dates and money, and what the product declares for the kit, such as its brand, time zone, currency, countries and labels of languages. Read before you build a screen on the kit, or style one.
+description: What @verstat/ui gives and how a front end uses it — the components and the shell of an application, with what the frame of its navigation draws itself, a typical assembly of the four slots a product fills and the rule of five modules in a workspace; the themes and semantic tokens on Tailwind CSS 4, with the rules of styling a product by the roles and the reference of every role; the kit's dictionary, the formatters of dates and money, the providers the components need, and what the product declares for the kit, such as its brand, time zone, currency, countries and labels of languages. Read before you build a screen or the navigation of an application on the kit, or style one.
 related: [node_modules/@verstat/ui/docs/install.md, node_modules/@verstat/ui/docs/pickers.md, node_modules/@verstat/ui/docs/icons.md, node_modules/@verstat/ui/docs/environment.md]
 ---
 
@@ -24,7 +24,7 @@ Installing the kit, with its styles and its dictionary: `node_modules/@verstat/u
 
 | What | How | Who needs it |
 |---|---|---|
-| its brand | `configureBrand({ name, suffix?, mark?, storagePrefix })`, once at the start | `Logo`, the sidebar, the system menu, the prompt of an update; the keys of `localStorage` |
+| its brand | `configureBrand({ name, suffix?, mark?, storagePrefix })`, once at the start | `Logo`, the sidebar, the prompt of an update; the keys of `localStorage` |
 | its time zone | `<DateFormatterProvider timeZone="Europe/Kyiv">` around the application | the pickers of dates and times, `CalendarGrid`, `useDateFormatter`; they throw without it |
 | its currency | `<MoneyFormatterProvider currency="UAH">` | `useMoneyFormatter`; it throws without it |
 | its countries of a phone number | `configurePhoneInput({ countries: ["UA", "PL"] })`, once at the start | `PhoneInput`: these countries come first, and the first is the default; without a country it throws |
@@ -33,7 +33,80 @@ Installing the kit, with its styles and its dictionary: `node_modules/@verstat/u
 
 The kit has no default of any of these values: a value of one market by default would be wrong for every other one, and an error that names what to declare is found at once. The language comes from i18n: the providers of dates and money take the language of the interface when they are given no `locale`. With no language from i18n either, they write in the language of the runtime, as `Intl` does when it is given none, rather than throw.
 
-Other providers, for the components that need them: `ThemeProvider` for the themes and `ThemeToggle`, `EnvironmentProvider` for `AppShell` and the hooks of the environment, `ConfirmProvider` for `useConfirm`.
+Other providers, for the components that need them:
+
+- `EnvironmentProvider`, at the root of the application: `AppShell` and every component that takes another form on a phone go by its layout mode, and throw without it — `Select`, `ColorPicker`, `PhoneInput`, the pickers that open a panel and `PickerWrapper`, `DateTimeRangePicker`, `DialogShell` and `FormShell`, `PreviewShell`, `ConfirmProvider` — and so do the hooks of the environment: `node_modules/@verstat/ui/docs/environment.md`;
+- `ThemeProvider` for the themes and `ThemeToggle`;
+- `ConfirmProvider` for `useConfirm`, inside `EnvironmentProvider`.
+
+## The navigation of an application
+
+`AppShell` is the navigation of an application: `node_modules/@verstat/ui/docs/components/app-shell.md`. The kit keeps its frame, which a product doesn't build again:
+
+- the logo of the brand, from `configureBrand`, at the top of the side panel;
+- the tree of workspaces, modules and tabs, from the items the product gives: in the side panel, and in the tabs and the bottom navigation of a phone;
+- the collapse of the side panel into a rail of icons, with its state kept;
+- the header of a phone, with ☰ and the label of the section, and its system menu, which ☰, the handle and the swipe up open, with the buttons of the workspaces at its bottom when there are two or more.
+
+Everything else is the product's, in four slots, named by their places: `sidebarTop`, under the logo; `sidebarBottom`, above the button that collapses the side panel; `systemMenuContent`, the content of the system menu, above the buttons of the workspaces; and `mobileHeaderTrailing`, the right part of the header of a phone. The frame draws no switch of the theme or of the language, no search, no tile of the user and no version.
+
+### A typical assembly
+
+A switcher of a tenant at the top of the side panel and in the menu; the tile of the user, with its exit, and the switches of the theme and the language at the bottom of the side panel and in the menu, in their compact forms when the panel is collapsed; the button of a search in the right part of the header of a phone:
+
+```tsx
+import { AppShell, cn, LanguageToggle, ThemeToggle } from "@verstat/ui";
+// The product's own: a switcher of a tenant, the tile of the user with its exit, a search.
+import { SearchButton, TenantSwitcher, UserTile } from "./navigation";
+
+function InterfaceSwitches({ column = false }: { column?: boolean }) {
+  return (
+    <div className={cn("flex gap-1.5", column ? "flex-col items-center" : "items-center")}>
+      <ThemeToggle variant="icon" />
+      <LanguageToggle variant="icon" />
+    </div>
+  );
+}
+
+<AppShell
+  workspaces={workspaces}
+  activeWorkspaceId={workspaceId}
+  activeModuleId={moduleId}
+  activeTabId={tabId}
+  onSelectWorkspace={openWorkspace}
+  onSelectModule={openModule}
+  sidebarTop={({ collapsed }) => <TenantSwitcher compact={collapsed} />}
+  sidebarBottom={({ collapsed }) => (
+    <div className="flex flex-col gap-2">
+      <UserTile compact={collapsed} />
+      <InterfaceSwitches column={collapsed} />
+    </div>
+  )}
+  systemMenuContent={({ close }) => (
+    <div className="flex flex-col gap-3">
+      <UserTile onOpenProfile={() => { close(); openProfile(); }} />
+      <TenantSwitcher />
+      <InterfaceSwitches />
+    </div>
+  )}
+  mobileHeaderTrailing={<SearchButton />}
+>
+  <Outlet />
+</AppShell>
+```
+
+- **A slot of the side panel that is a function** gets `{ collapsed }`: in the rail, about 72 px wide, it draws a compact form, an icon in place of a name, or `null`. A node is drawn as it is in both states, the rail too.
+- **The content of the menu that is a function** gets `{ close }`: an item that leads elsewhere, such as the tile to the profile, closes the menu by it. The menu doesn't close by itself when its content is pressed.
+- **Only what the product has.** A product with one theme puts no `ThemeToggle`, and `LanguageToggle` draws nothing with one language; a product that searches nothing puts no button of a search.
+- **The frame isn't built twice:** no logo, no list of modules, no button of a collapse and no switcher of workspaces in a slot — the frame draws them.
+
+### Five modules in a workspace
+
+Every session of a project that installs the kit reads this rule in its digest, `node_modules/@verstat/ui/AGENTS.md`. Here it is in full.
+
+- **Don't give a workspace of `AppShell` more than five modules.** The bottom navigation of a phone shows the first five, and nothing else on a phone offers the rest: the sixth module is out of reach on a phone, while the side panel of a wide screen shows it, so whoever develops on a wide screen sees the loss last.
+- **The shell says it at once:** in development it writes an error to the console for every workspace with more than five modules, naming it, in either layout. It still shows five at the bottom of a phone, and cuts nothing from the tree.
+- **How a project keeps within five is its own decision.** The kit says that more than five can't be, and leaves the way to the project.
 
 ## Styles
 

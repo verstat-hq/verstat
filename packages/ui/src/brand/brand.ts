@@ -15,7 +15,7 @@ export type BrandMark = ComponentType<SVGProps<SVGSVGElement>>;
  * brand, and the application brings the values from its composition root.
  *
  * The components that need the brand are in the package itself (`Logo` inside `DesktopSidebar`,
- * the version in `SystemMenuSheet`), so it is a configuration, not a prop: carrying the name of the
+ * the name in `UpdatePromptModal`), so it is a configuration, not a prop: carrying the name of the
  * product through three layers of layout would be work for nothing.
  */
 export interface BrandConfig {

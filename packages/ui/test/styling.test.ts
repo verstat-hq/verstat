@@ -14,6 +14,12 @@ import { describe, expect, it } from "vitest";
 
 /** The source files of the components that keep the rules, from `src`. */
 const COMPONENTS = [
+	"layout/AppShell/AppShell.tsx",
+	"layout/DesktopSidebar/DesktopSidebar.tsx",
+	"layout/MobileBottomNav/MobileBottomNav.tsx",
+	"layout/MobileSubTabBar/MobileSubTabBar.tsx",
+	"layout/MobileTopHeader/MobileTopHeader.tsx",
+	"layout/SystemMenuSheet/SystemMenuSheet.tsx",
 	"primitives/controls/Input/Input.tsx",
 	"primitives/controls/PhoneInput/PhoneInput.tsx",
 	"primitives/controls/RangeSlider/RangeSlider.tsx",

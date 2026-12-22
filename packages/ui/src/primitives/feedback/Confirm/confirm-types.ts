@@ -18,7 +18,8 @@ export type ConfirmTone = "danger" | "neutral";
  * - `modal` — a dialog in the center. The default.
  * - `sheet` — a sheet from the bottom, for mobile: on a phone the center of the screen is
  *   out of the thumb's reach, and a sheet comes to where the hand is.
- * - `auto` — `sheet` on a narrow screen, `modal` on a wide one.
+ * - `auto` — `sheet` in the layout of a phone, `modal` in that of a desktop, by the layout mode
+ *   of the environment, as the shell of the application goes.
  *
  * **What isn't here:** a popover at the element the action started from. It looks like the
  * closest candidate, but it needs what this API doesn't have and shouldn't — an anchor

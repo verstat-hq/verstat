@@ -1,6 +1,6 @@
 {
 	"overview": {
-		"lead": "What opens over the screen, the shell of an application around it, and the two switches the shell holds. Each component has its stand, which links to its document.",
+		"lead": "What opens over the screen, the shell of an application around it, and the two switches an application puts into the shell. Each component has its stand, which links to its document.",
 		"popover": "A panel at its trigger, which closes on a press outside or on Escape: only a shell, its content is the caller's.",
 		"bottomSheet": "The modal container of a phone, which slides up from the bottom of the screen and closes with a swipe.",
 		"modal": "The modal dialog of a wide screen, with the focus kept inside and the page behind it locked.",
@@ -14,10 +14,10 @@
 		"errorBoundary": "Catches an error in the tree under it and shows a screen of the error instead of a blank one.",
 		"appShell": "The shell of an application: its navigation around the screen, on a wide screen and on a phone.",
 		"desktopSidebar": "The navigation of a wide screen, which collapses into a rail of icons.",
-		"mobileTopHeader": "The header of a phone: the system menu, the label of the section, and the search.",
+		"mobileTopHeader": "The header of a phone: the system menu, the label of the section, and a slot of the application at its right.",
 		"mobileSubTabBar": "The tabs of the active module on a phone, in a strip under the header.",
 		"mobileBottomNav": "The bottom navigation of a phone: the modules of the workspace and the handle of the system menu.",
-		"systemMenuSheet": "The system menu of a phone: the profile, the theme and the language, the search and the workspaces.",
+		"systemMenuSheet": "The system menu of a phone: the content of the application, and the workspaces under it.",
 		"themeToggle": "The switch of the theme between light and dark.",
 		"languageToggle": "The choice of the language of the interface, from the set the product declared."
 	},
@@ -496,14 +496,15 @@
 			"mobile": "Phone"
 		},
 		"controls": {
-			"tenantSwitcher": "tenantSwitcher — placeholder",
-			"userTile": "userTile — placeholder",
 			"workspaceCount": "Number of workspaces"
 		},
 		"slots": {
 			"tenantName": "Workshop on Main Street",
 			"userName": "Ivan Ivanenko",
-			"userRole": "Administrator"
+			"userRole": "Administrator",
+			"search": "Search",
+			"searchPlaceholder": "Search the workshop",
+			"version": "v{{version}}"
 		},
 		"screen": {
 			"hint": "The screen of the active tab. Only this area scrolls; the bars around it stay where they are."
@@ -548,54 +549,65 @@
 		}
 	},
 	"appShell": {
-		"lead": "The application shell: the navigation around a screen. One component draws `DesktopSidebar` on a wide screen and the phone bars on a phone; the application gives it the navigation and the place the user is at.",
+		"lead": "The application shell: the navigation around a screen. One component draws `DesktopSidebar` on a wide screen and the phone bars on a phone; the application gives it the navigation, the place the user is at, and what goes into its slots.",
 		"description": "A second shell inside the page, with the made-up navigation of a repair workshop. The switch above the window changes the layout; clicks in the menu move only the nested shell — the address of the site stays the same.",
 		"controls": {
-			"userTile": "userTile + renderUserTile — placeholder",
-			"mobileHeaderAccessory": "mobileHeaderAccessory — placeholder"
+			"switcher": "sidebarTop · systemMenuContent — a switcher, placeholder",
+			"tile": "sidebarBottom · systemMenuContent — a tile, placeholder",
+			"switches": "sidebarBottom · systemMenuContent — ThemeToggle and LanguageToggle",
+			"version": "sidebarBottom · systemMenuContent — a version",
+			"searchLine": "systemMenuContent — a search line, placeholder",
+			"accessory": "mobileHeaderTrailing — a compact control, placeholder",
+			"searchButton": "mobileHeaderTrailing — a search button, placeholder"
 		},
 		"notes": {
 			"title": "How it behaves",
 			"layout": "The layout comes from `useLayoutMode()`. On a phone the shell is a column: `MobileTopHeader`, `MobileSubTabBar`, the screen, `MobileBottomNav`, and `SystemMenuSheet` on demand. On a wide screen it is `DesktopSidebar` next to the screen. The window above substitutes `layoutMode` in `EnvironmentContext`, so either layout can be seen at any window width.",
 			"scroll": "In both layouts only `main` scrolls: the bars stand in the flow around it and never cover the content. When the active workspace, module or tab changes, `main` returns to the top.",
 			"location": "The shell keeps no location of its own. It draws what `activeWorkspaceId`, `activeModuleId` and `activeTabId` say and reports clicks: `onSelectModule` from the sidebar, the tabs and the bottom bar, `onSelectWorkspace` from the system menu. Where to go next is the application's decision.",
-			"search": "Search exists only in the phone layout and only when asked for: `onOpenSearch` adds the magnifier to the header, `onSearch` adds the search field to the system menu. The wide layout has no search control.",
-			"slots": "`tenantSwitcher` is placed under the logo of the sidebar and inside the system menu. The profile tile goes to the footer of the sidebar and to the system menu: the sidebar prefers `renderUserTile`, which is told whether the sidebar is collapsed, the system menu takes `userTile`.",
-			"accessory": "`mobileHeaderAccessory` is a small control of the application in the header of a phone, at its right: `AppShell` passes it to `MobileTopHeader` as `accessory`. A wide screen has no header and doesn't draw it; a control there goes into `tenantSwitcher`, as this site does with its switcher of versions.",
-			"hideNavigation": "`hideNavigation` removes workspaces and modules and leaves the rest: the sidebar keeps the logo, the slots and the footer; the phone keeps the header and the system menu without the workspace switcher.",
+			"search": "The shell draws no search: an application that searches puts its magnifier into `mobileHeaderTrailing` and its line into `systemMenuContent`, as the placeholders above do.",
+			"slots": "The frame is the kit's, and four slots, named by their places, are the application's: `sidebarTop` under the logo of the sidebar, `sidebarBottom` above its collapse button, `systemMenuContent` in the system menu above the workspaces, and `mobileHeaderTrailing` at the right of the header of a phone. A slot of the sidebar takes a node or a function of `{ collapsed }`; the content of the menu, a node or a function of `{ close }`.",
+			"trailing": "`mobileHeaderTrailing` is the right part of the header of a phone: `AppShell` passes it to `MobileTopHeader` as `trailing`, in the height of the header. A wide screen has no header and doesn't draw it; this site puts its switcher of versions there on a phone, and into `sidebarTop` on a wide screen.",
+			"modules": "A workspace has at most five modules, as many as the bottom bar of a phone shows: in development the shell writes an error to the console for a workspace with more, on either layout.",
+			"hideNavigation": "`hideNavigation` removes workspaces and modules and leaves the rest: the sidebar keeps the logo, its slots and the collapse button; the phone keeps the header and the system menu, with its content and without the workspace switcher.",
 			"ownScroll": "A screen that needs a scroll area of its own calls `useScreenOwnsScroll()`: while it is mounted, `main` stops scrolling and gives the screen its height.",
-			"nested": "The nested shell is a real one. Its theme and language toggles switch the whole site, and its sidebar stores the collapsed state under the same `localStorage` key as the sidebar of the site."
+			"nested": "The nested shell is a real one. The theme and language toggles in its slots switch the whole site, and its sidebar stores the collapsed state under the same `localStorage` key as the sidebar of the site."
 		}
 	},
 	"desktopSidebar": {
 		"lead": "The navigation of the wide layout: a tree of workspaces, modules and tabs that collapses into a rail of icons.",
 		"description": "The sidebar on its own, next to a placeholder of the screen. The collapse button at the bottom works: the page holds the state through collapsed and onCollapseChange.",
 		"controls": {
-			"renderUserTile": "renderUserTile — placeholder"
+			"top": "top — a switcher, placeholder",
+			"tileNode": "bottom — a tile as a node, placeholder",
+			"tileFunction": "bottom — a tile as a function of the state, placeholder",
+			"switches": "bottom — ThemeToggle and LanguageToggle",
+			"version": "bottom — a version"
 		},
 		"notes": {
 			"title": "How it behaves",
-			"rail": "Collapsed, the sidebar is a rail of icons: labels, badges, tabs, the tenant switcher, the theme and language toggles and the version are hidden, and the name of a module or a workspace moves to its `title` tooltip.",
+			"rail": "Collapsed, the sidebar is a rail of icons: labels, badges and tabs are hidden, and the name of a module or a workspace moves to its `title` tooltip. What its slots show in the rail, they decide.",
 			"collapsed": "`collapsed` together with `onCollapseChange` makes the state controlled — that is how this page holds it. Without `collapsed` the sidebar keeps the state itself and stores it in `localStorage` under a key built from the `storagePrefix` of the brand.",
 			"accordion": "With several workspaces each one is an accordion: its header only opens and closes the list of modules, and the active workspace opens by itself. In the rail the modules of every workspace are shown. With a single workspace there is no header at all — the modules stand at the top level.",
 			"select": "A click on a module calls `onSelectModule` with the workspace, the module and its first tab. The tabs of the active module are listed under it; a click on one reports that tab.",
 			"selectWorkspace": "`onSelectWorkspace` is among the props, but the sidebar does not call it: a workspace is entered by picking a module in it.",
-			"userTile": "The profile tile comes as `userTile` or as `renderUserTile`; when both are passed, the function wins. Only the function is told that the sidebar is collapsed.",
-			"hideNavigation": "`hideNavigation` empties the navigation area; the logo, the tenant switcher and the footer stay."
+			"slots": "The sidebar has two slots of the application: `top`, under the logo, and `bottom`, above the collapse button. A slot takes a node, drawn as it is in both states, or a function of `{ collapsed }`, which draws a form for the rail or nothing: here the switcher becomes an icon, the tile an avatar, the toggles stand in a column and the version hides. Turn the function off and leave the node on to see a node in the rail.",
+			"hideNavigation": "`hideNavigation` empties the navigation area; the logo, the slots and the collapse button stay."
 		}
 	},
 	"mobileTopHeader": {
-		"lead": "The top bar of the phone layout: the menu button, the caption of the current section and, when asked for, the application's own small control and search.",
-		"description": "The header on its own, at the top of a phone-sized window. Both buttons report to the log below.",
+		"lead": "The top bar of the phone layout: the menu button, the caption of the current section and, at its right, a slot of the application.",
+		"description": "The header on its own, at the top of a phone-sized window. The menu button reports to the log below.",
 		"controls": {
-			"accessory": "accessory — placeholder"
+			"accessory": "trailing — a compact control, placeholder",
+			"searchButton": "trailing — a search button, placeholder"
 		},
 		"notes": {
 			"title": "How it behaves",
 			"caption": "`title` is a caption, not a control: it tells the user where they are and is cut with an ellipsis when it does not fit. `AppShell` puts the label of the active module there.",
 			"menu": "The menu button is always there and calls `onOpenSystemMenu` — the only required prop.",
-			"search": "The magnifier is drawn only when `onOpenSearch` is passed. Without it a spacer of the same width takes its place, so the caption stays centred.",
-			"accessory": "`accessory` is the application's small control, such as a compact switcher of versions: it stands at the right, before the magnifier, in the height of the header, and what is wider than the room left is cut. With it the spacer goes, and the caption is no longer exactly centred. `AppShell` passes it as `mobileHeaderAccessory`.",
+			"search": "The header draws no search: an application that searches puts its magnifier into `trailing`, as the placeholder here does. With nothing in `trailing`, a spacer as wide as the menu button takes its place, so the caption stays centred.",
+			"trailing": "`trailing` is the right part of the header, a slot of the application, such as a compact switcher of versions or a magnifier: it gets the height of the header, and what is wider than the room left is cut. With it the spacer goes, and the caption is no longer exactly centred. `AppShell` passes it as `mobileHeaderTrailing`.",
 			"flow": "The header is an ordinary row, not a fixed bar: in `AppShell` it is the first row of the column, and the screen scrolls below it inside `main`."
 		}
 	},
@@ -622,7 +634,7 @@
 		},
 		"notes": {
 			"title": "How it behaves",
-			"limit": "The bar draws the first five modules and leaves out the rest, so a workspace is planned for five modules at most.",
+			"limit": "The bar draws the first five modules and leaves out the rest, so a workspace has five modules at most: `AppShell` writes an error to the console in development for a workspace with more.",
 			"handle": "The handle above the modules opens the system menu: a click on it, or a swipe up over the bar by more than 40 px, calls `onOpenSystemMenu`. On a swipe the bar also asks the device for a short vibration.",
 			"select": "`onSelectModule` receives only the id of the module. `AppShell` adds the active workspace and the first tab of the module before passing the call on.",
 			"badge": "The `badge` of a module is drawn over its icon; a label longer than its cell is cut.",
@@ -630,17 +642,25 @@
 		}
 	},
 	"systemMenuSheet": {
-		"lead": "The system menu of the phone layout: a bottom sheet with the profile, theme and language, search, the tenant switcher and the workspaces.",
+		"lead": "The system menu of the phone layout: a bottom sheet with the content of the application and, at its bottom, the workspaces.",
 		"description": "The sheet opens over the whole window, the way it does in an application, so there is no window frame here — only the button that opens it.",
 		"open": "Open the system menu",
+		"controls": {
+			"tile": "children — a tile, placeholder",
+			"switches": "children — ThemeToggle and LanguageToggle",
+			"searchLine": "children — a search line, placeholder",
+			"switcher": "children — a switcher, placeholder",
+			"version": "children — a version",
+			"close": "children — a function: the tile closes the menu"
+		},
 		"notes": {
 			"title": "How it behaves",
 			"sheet": "The sheet is built on `BottomSheet`: it is drawn over the whole window, not inside the shell. It keeps no open state of its own — `open` comes from outside, and closing it ends in `onClose`.",
-			"order": "From top to bottom: the profile tile, the theme and language toggles, the search field, the tenant switcher, the workspaces, the version. Only the toggles are always there — every other block appears with its prop.",
-			"search": "The search field exists only when `onSearch` is passed; the callback receives the text on every change.",
+			"order": "The sheet holds the content of the application, `children`, and under it the workspaces, within reach of the thumb. The frame draws nothing else: the profile, the toggles, a search, a switcher of tenants and the version are the application's, put into `children` as the placeholders here are.",
+			"content": "`children` is a node, or a function of `{ close }`: an item of the content that leads elsewhere, such as a tile that opens the profile, closes the menu by it. Turn the function on and tap the tile: `onClose` shows in the log.",
 			"workspaces": "The workspaces are shown when there are at least two of them and `hideNavigation` is off. A click calls `onSelectWorkspace` and then `onClose`.",
-			"version": "The last line is the brand name from `configureBrand` followed by `appVersion`; without `appVersion` there is no such line.",
-			"toggles": "The theme and language toggles are the real ones: on this page they switch the theme and language of the whole site."
+			"version": "The sheet doesn't know the version of the application: an application that shows one puts it into `children`, as the setting of the version does here.",
+			"toggles": "The theme and language toggles are the real ones, put into `children` as this site puts them into its menu: on this page they switch the theme and language of the whole site."
 		}
 	},
 	"themeToggle": {
@@ -661,7 +681,7 @@
 			"initial": "The theme to start with is the saved one; if nothing is saved, the system setting — `prefers-color-scheme`.",
 			"apply": "The provider puts the `dark` class on the root `html` element — the colour tokens of the kit switch on it — and saves the theme in `localStorage` under the key `<prefix>_theme`, where the prefix is the `storagePrefix` given to `configureBrand`.",
 			"tabs": "A change made in another tab of the same site arrives through the `storage` event.",
-			"shell": "The application shell, `AppShell`, already has the toggle: in the footer of the expanded sidebar and in the system menu on a phone. A page rarely needs one of its own."
+			"shell": "The application shell, `AppShell`, draws no switch of the theme: not every product has a light and a dark theme. One that has puts `ThemeToggle` into the slots of the shell, as this site does — `variant=\"icon\"` at the bottom of the sidebar and in the system menu."
 		}
 	},
 	"languageToggle": {
@@ -677,7 +697,7 @@
 			"shortLabels": "The short label on the button is the code of the language in capitals, unless the product set its own with `configureLanguageToggle`: this site shows `UA` for Ukrainian.",
 			"change": "Choosing a language calls `changeLanguage` on the instance and then `onChangeLanguage` with its code, a `LanguageCode`; choosing the current one does neither.",
 			"storage": "The choice is remembered by the i18next language detector — in `localStorage`, under the `storageKey` from `setupI18n`. The component itself stores nothing.",
-			"shell": "The application shell, `AppShell`, already has it next to the theme toggle: in the footer of the expanded sidebar and in the system menu on a phone."
+			"shell": "The application shell, `AppShell`, draws no switch of the language: a product puts `LanguageToggle` into the slots of the shell, as this site does — `variant=\"icon\"` next to the theme, at the bottom of the sidebar and in the system menu."
 		}
 	}
 }

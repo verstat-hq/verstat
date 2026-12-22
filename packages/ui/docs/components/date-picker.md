@@ -7,7 +7,7 @@ description: DatePicker — the field of a calendar date, a PlainDate "YYYY-MM-D
 
 The field of a calendar date: a `PlainDate`, `"YYYY-MM-DD"`, without a time and without a time zone, so a day doesn't move when the time zone changes.
 
-- On a desktop the calendar opens in a Radix `Popover`, on a phone in a `BottomSheet`: `node_modules/@verstat/ui/docs/components/picker-wrapper.md`.
+- In the layout of a desktop the calendar opens in a Radix `Popover`, in that of a phone in a `BottomSheet`, by the layout mode of the environment, so the field needs an `EnvironmentProvider` above it: `node_modules/@verstat/ui/docs/components/picker-wrapper.md`.
 - The field shows the date by `useDateFormatter`, in the language of the interface: «16 лип. 1993 р.» in Ukrainian, "Jul 16, 1993" in English. It needs `DateFormatterProvider` above it, and throws without it.
 - The choice lives in a draft: the value changes only on "Apply".
 - The calendar is `CalendarGrid`: `node_modules/@verstat/ui/docs/components/calendar-grid.md`.

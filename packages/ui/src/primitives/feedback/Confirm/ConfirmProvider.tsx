@@ -1,6 +1,6 @@
 import { useTranslation } from "@verstat/i18n";
 import { useCallback, useMemo, useRef, useState } from "react";
-import { useIsMobile } from "../../../utils/use-is-mobile.js";
+import { useLayoutMode } from "../../../environment/useLayoutMode.js";
 import { BottomSheet } from "../BottomSheet/index.js";
 import { Modal } from "../Modal/index.js";
 import { ConfirmActions } from "./ConfirmActions.js";
@@ -47,7 +47,7 @@ export function ConfirmProvider({
 	children,
 }: ConfirmProviderProps): React.ReactElement {
 	const { t } = useTranslation("ui");
-	const isMobile = useIsMobile();
+	const isMobile = useLayoutMode() === "mobile";
 	const [pending, setPending] = useState<PendingConfirm | null>(null);
 
 	// The last question is held in a ref, so that `confirm` isn't recreated on every show:

@@ -66,15 +66,11 @@
 		"tabs": "Navigation tabs",
 		"moduleTabs": "Module tabs",
 		"openSystemMenu": "Open system menu",
-		"openSystemMenuSwipe": "Swipe up to open system menu",
-		"quickSearch": "Quick search"
+		"openSystemMenuSwipe": "Swipe up to open system menu"
 	},
 	"systemMenu": {
 		"title": "System menu",
-		"account": "Account",
-		"workspaces": "Workspaces",
-		"settings": "Settings",
-		"searchPlaceholder": "Quick search..."
+		"workspaces": "Workspaces"
 	},
 	"sidebar": {
 		"collapse": "Collapse",

@@ -39,8 +39,8 @@ let languageToggleConfig: LanguageToggleConfig = { shortLabels: {} };
  * Sets the short labels of languages for every `LanguageToggle` of the application. Called once, at
  * the start of the application, as `configureBrand` is; a second call replaces the setting.
  *
- * A setting, not a prop: the kit draws `LanguageToggle` itself inside `DesktopSidebar` and
- * `SystemMenuSheet`, where a prop of the application doesn't reach.
+ * A setting, not a prop: the labels are the product's, one set for every switch of the language it
+ * draws, wherever it puts one.
  */
 export function configureLanguageToggle(config: LanguageToggleConfig): void {
 	languageToggleConfig = config;

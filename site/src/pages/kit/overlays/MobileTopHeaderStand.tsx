@@ -8,6 +8,7 @@ import { ShowcasePanel } from "../../../showcase/ShowcasePanel";
 import { StandHeader } from "../../../showcase/StandHeader";
 import { CallbackLog } from "./shell/CallbackLog";
 import { DemoAccessory } from "./shell/DemoAccessory";
+import { DemoSearchButton } from "./shell/DemoSearchButton";
 import { useCallbackLog } from "./shell/hooks/use-callback-log";
 import { ScreenSkeleton } from "./shell/ScreenSkeleton";
 import { ShellFrame } from "./shell/ShellFrame";
@@ -24,7 +25,12 @@ export default function MobileTopHeaderStand(): React.ReactElement {
 				label: "title",
 				defaultValue: t("shell.nav.module.repairs"),
 			},
-			{ name: "onOpenSearch", type: "switch", label: "onOpenSearch", defaultValue: true },
+			{
+				name: "searchButton",
+				type: "switch",
+				label: t("mobileTopHeader.controls.searchButton"),
+				defaultValue: true,
+			},
 			{
 				name: "accessory",
 				type: "switch",
@@ -47,19 +53,30 @@ export default function MobileTopHeaderStand(): React.ReactElement {
 				title="MobileTopHeader"
 				description={t("mobileTopHeader.description")}
 				controls={controls}
-				renderPreview={(props) => (
-					<ShellFrame fixedLayout="mobile" size="strip">
-						<div className="flex h-full flex-col">
-							<MobileTopHeader
-								title={String(props.title ?? "")}
-								onOpenSystemMenu={() => record("onOpenSystemMenu")}
-								onOpenSearch={props.onOpenSearch ? () => record("onOpenSearch") : undefined}
-								accessory={props.accessory ? <DemoAccessory /> : undefined}
-							/>
-							<ScreenSkeleton className="min-h-0 flex-1 p-4" />
-						</div>
-					</ShellFrame>
-				)}
+				renderPreview={(props) => {
+					const accessory = Boolean(props.accessory);
+					const searchButton = Boolean(props.searchButton);
+
+					return (
+						<ShellFrame fixedLayout="mobile" size="strip">
+							<div className="flex h-full flex-col">
+								<MobileTopHeader
+									title={String(props.title ?? "")}
+									onOpenSystemMenu={() => record("onOpenSystemMenu")}
+									trailing={
+										accessory || searchButton ? (
+											<>
+												{accessory && <DemoAccessory />}
+												{searchButton && <DemoSearchButton />}
+											</>
+										) : undefined
+									}
+								/>
+								<ScreenSkeleton className="min-h-0 flex-1 p-4" />
+							</div>
+						</ShellFrame>
+					);
+				}}
 			/>
 
 			<CallbackLog entries={entries} />
@@ -70,7 +87,7 @@ export default function MobileTopHeaderStand(): React.ReactElement {
 						t("mobileTopHeader.notes.caption"),
 						t("mobileTopHeader.notes.menu"),
 						t("mobileTopHeader.notes.search"),
-						t("mobileTopHeader.notes.accessory"),
+						t("mobileTopHeader.notes.trailing"),
 						t("mobileTopHeader.notes.flow"),
 					]}
 				/>

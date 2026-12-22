@@ -8,7 +8,7 @@ description: TimePicker — the field of a time of day, a TimeString "HH:mm", wi
 The field of a time of day: a `TimeString`, such as `"15:30"`. It takes and gives that type only.
 
 - It works as a field of its own (`variant="input"`), with the icon of a clock and a cross that clears it, and as a bare grid of the hours and the minutes built into another control (`variant="inline"`), as `DateTimePicker` and `DateTimeRangePicker` use it.
-- On a desktop the panel opens in a Radix `Popover`, on a phone in a `BottomSheet`: `node_modules/@verstat/ui/docs/components/picker-wrapper.md`.
+- In the layout of a desktop the panel opens in a Radix `Popover`, in that of a phone in a `BottomSheet`, by the layout mode of the environment, so the field needs an `EnvironmentProvider` above it: `node_modules/@verstat/ui/docs/components/picker-wrapper.md`.
 - The field shows the time by `useDateFormatter`; it needs `DateFormatterProvider` above it, and throws without it.
 
 ## Examples

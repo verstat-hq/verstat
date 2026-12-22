@@ -15,7 +15,7 @@ It consists of a provider, which holds the question and draws it, and a hook, wh
 import { ConfirmProvider, useConfirm } from "@verstat/ui";
 ```
 
-The provider is put **once**, above the whole application, next to the other providers, inside `I18nextProvider`: the default texts of the buttons come from the kit's dictionary.
+The provider is put **once**, above the whole application, next to the other providers, inside `I18nextProvider`: the default texts of the buttons come from the kit's dictionary. It stands inside `EnvironmentProvider` too, and throws without it: it chooses between a dialog and a sheet by the layout mode of the environment, `node_modules/@verstat/ui/docs/environment.md`.
 
 ```tsx
 <ConfirmProvider>
@@ -50,7 +50,7 @@ It resolves `true` only on the agreement. A refusal, `Esc` and a click outside g
 
 | Property | Type | Default | Meaning |
 |---|---|---|---|
-| `surface` | `"modal" \| "sheet" \| "auto"` | `"modal"` | The surface of the question for the whole application. `auto` is a sheet on a narrow screen and a dialog on a wide one |
+| `surface` | `"modal" \| "sheet" \| "auto"` | `"modal"` | The surface of the question for the whole application. `auto` is a sheet in the layout of a phone and a dialog in that of a desktop, by the layout mode of the environment, as `AppShell` goes |
 | `children` | `React.ReactNode` | required | The tree of the application |
 
 ### The question, `ConfirmOptions`

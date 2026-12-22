@@ -66,7 +66,7 @@ The kit gives two components, and only draws them:
 
 The documents of the two: [UpdatePromptModal](../../packages/ui/docs/components/update-prompt-modal.md) and [ErrorBoundary](../../packages/ui/docs/components/error-boundary.md).
 
-The kit has no service worker and no manifest, and doesn't depend on `vite-plugin-pwa`: it registers no worker, doesn't learn of a new version, and clears no cache or storage. Nor does it know the version of an application: its shell shows the one the product passes, `appVersion`. A reset clears what an application keeps — its service workers, its caches, its storage — and only the product knows what that is; the kit knows no data at all ([0043](0043-package-boundaries.md)).
+The kit has no service worker and no manifest, and doesn't depend on `vite-plugin-pwa`: it registers no worker, doesn't learn of a new version, and clears no cache or storage. Nor does it know the version of an application: a product that shows its version puts it into a slot of the shell ([0046](0046-navigation.md)). A reset clears what an application keeps — its service workers, its caches, its storage — and only the product knows what that is; the kit knows no data at all ([0043](0043-package-boundaries.md)).
 
 The product has the rest:
 
@@ -128,3 +128,4 @@ Where the server serves only the directory of the active release, as the server 
 - 2026-12-21: recovery after an error left the kit with the move of its code: `ErrorBoundary` takes the product's `onReload` and `onResetCache`; without the first it reloads the page at its address, its query and hash kept, and without the second it shows no reset button, and its text doesn't advise clearing the cache. The maintainer accepted that shape on 2026-12-22 ([0042](0042-the-kit-in-a-product.md)).
 - 2026-12-22: moved to the framework with the kit. What the boundary catches is said as its code does it: an error in the tree of React under it, where the record said any error of syntax or of run time. What the record said of the manifest and the host of one product, and of the files of the products, is left out.
 - 2026-12-22: without the name of a brand, the description of `UpdatePromptModal` names no product, with the findings fixed before the first release of the kit ([0035](0035-kit-before-its-first-release.md)). Until then it left a gap where the name was.
+- 2026-12-22: the shell no longer shows the version of an application, `appVersion`: a product that shows it puts it into a slot of the shell, with the navigation made anew ([0046](0046-navigation.md)).

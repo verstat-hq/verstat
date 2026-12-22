@@ -11,8 +11,8 @@ import {
 	useRef,
 	useState,
 } from "react";
+import { useLayoutMode } from "../../../environment/useLayoutMode.js";
 import { cn } from "../../../utils/cn.js";
-import { useIsMobile } from "../../../utils/use-is-mobile.js";
 import { usePortalContainer } from "../../../utils/use-portal-container.js";
 import { BottomSheet } from "../../feedback/BottomSheet/index.js";
 import { Input, type InputProps } from "../Input/index.js";
@@ -109,7 +109,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
 		},
 		ref,
 	) => {
-		const isMobile = useIsMobile();
+		const isMobile = useLayoutMode() === "mobile";
 
 		const { t, i18n } = useTranslation("ui");
 		const inputRef = useRef<HTMLInputElement | null>(null);

@@ -5,7 +5,7 @@ description: PhoneInput — a field of a phone number that holds only the nation
 
 # PhoneInput
 
-A field of a phone number with a mask that formats it as it is typed (`libphonenumber-js`), and a selector of the country with a search: in a `BottomSheet` on a phone, in a Radix `Popover` on a desktop.
+A field of a phone number with a mask that formats it as it is typed (`libphonenumber-js`), and a selector of the country with a search: in a `BottomSheet` in the layout of a phone, in a Radix `Popover` in that of a desktop. The layout mode is that of the environment, `useLayoutMode()`, as for `AppShell`, so the field needs an `EnvironmentProvider` above it, and throws without one: `node_modules/@verstat/ui/docs/environment.md`.
 
 ## The main rule
 

@@ -6,9 +6,8 @@ import type { RowGroup } from "./types.js";
  * Warn in the console that the rows and the groups didn't come by the contract.
  *
  * A broken input would look like an error of the component, so the violations go
- * to the console. The check is always on, not only in development: the kit doesn't
- * know the mode of the build, and the check costs about a millisecond for 20 to 45
- * thousand rows.
+ * to the console. The check is always on, in production too: it costs about a
+ * millisecond for 20 to 45 thousand rows.
  */
 export function useCheckGroups(
 	component: string,

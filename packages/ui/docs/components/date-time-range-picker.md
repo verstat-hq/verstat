@@ -14,7 +14,7 @@ The field of **a period with the exact time of both bounds**: a pair of `IsoDate
 - **The wall clock of the tenant:** a moment is built by `zonedWallTimeToUtc` of `@verstat/values` in the tenant's time zone, with the switches of the clocks taken into account.
 - **An auto-swap by layers:** **dates** chosen the wrong way round swap as dates, and the times stay in their fields — choosing `24 → 21` gives `21 09:00 → 24 18:30`, not mixed times. **Times** the wrong way round swap only within one day, where the end would otherwise be before the start.
 - **The limit of the window:** `maxRangeDays` disables the days beyond the window — in the calendar from the start already chosen, in a field of a date from the opposite bound.
-- **Adaptivity:** on a desktop a `Popover` with two months, on a phone a `BottomSheet` with one; the nested `DatePicker` and `TimePicker` open as a second sheet over it.
+- **Adaptivity:** in the layout of a desktop a `Popover` with two months, in that of a phone a `BottomSheet` with one; the nested `DatePicker` and `TimePicker` open as a second sheet over it. The layout mode is that of the environment, `useLayoutMode()`, as for `AppShell`, so the picker needs an `EnvironmentProvider` above it, and throws without one: `node_modules/@verstat/ui/docs/environment.md`.
 - **The moment of `onChange`:** only on "Apply" of the panel of the period, and `null` on the cross. The button is off until both bounds are chosen.
 - **Semantic periods** (the property `periods`): «Сьогодні», «Цей тиждень», «Останні 30 днів», «Минулий рік» in Ukrainian — the value becomes the key of a period, which means the same tomorrow.
 
@@ -85,7 +85,7 @@ It takes the properties of `FormField` — `label`, `helperText`, `errorMessage`
 | `startLabel` | `string` | `ui:dateTimeRangePicker.start` | The label of the start |
 | `endLabel` | `string` | `ui:dateTimeRangePicker.end` | The label of the end |
 | `separator` | `string` | `" — "` | The separator of the bounds in the text of the field |
-| `numberOfMonths` | `1 \| 2 \| "auto"` | `"auto"` | Months in the grid; `"auto"` gives two on a desktop and one on a phone |
+| `numberOfMonths` | `1 \| 2 \| "auto"` | `"auto"` | Months in the grid; `"auto"` gives two in the layout of a desktop and one in that of a phone |
 | `variant` | `"input" \| "inline"` | `"input"` | `"input"` is a field that opens the panel; `"inline"` is the bare panel, which gives out the value as soon as it is whole |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | The size of the field |
 | `className` | `string` | — | More classes of the field |
@@ -103,7 +103,7 @@ If the consumer needs "the whole day inclusive", 23:59:59.999, it expands the bo
 The property `periods` turns them on. A period written as dates freezes: "the last 7 days" saved a week ago show the week before today. The key of a period stays what it was named.
 
 - **The list and the bounds** live in `@verstat/values`: `SemanticPeriod`, `SEMANTIC_PERIODS`, `semanticPeriodDays`. Everything is counted in the tenant's zone; "this …" is the whole period (this week is from Monday to Sunday), "the last N days" are N calendar days, today included.
-- **Where the list is:** a column left of the calendar from the width of the window `xl`, 1280 px; a row of chips over the fields when narrower, and on a phone. The column with two months makes the panel about 1030 px wide, so on a narrow desktop it wouldn't fit. The column doesn't stretch the panel in height: a long list scrolls, and the period selected is scrolled into the visible part on opening.
+- **Where the list is:** a column left of the calendar from the width of the window `xl`, 1280 px; a row of chips over the fields when narrower, and in the layout of a phone. The column with two months makes the panel about 1030 px wide, so on a narrow desktop it wouldn't fit. The column doesn't stretch the panel in height: a long list scrolls, and the period selected is scrolled into the visible part on opening.
 - **The choice:** a click on a period shows its dates in the fields and in the calendar — the grid goes to the month of today, if today is inside the period, and otherwise to the month of its end. The key goes out on "Apply".
 - **An edit by hand removes the period:** a click on a day, a change of a date or of a time after the choice of a period turn the value into a pair of dates — the person chose particular bounds, and they must not move tomorrow.
 - **The text of the field:** the name and the dates without the time — «Цей тиждень · 05.10 – 11.10», "This week · 05.10 – 11.10"; the year is written only if the period is not wholly within the current year.

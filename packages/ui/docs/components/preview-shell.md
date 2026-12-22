@@ -7,7 +7,7 @@ description: PreviewShell — the shell of the preview of a record, a SideDrawer
 
 The shell of the preview of an entity: the frame, the states, the action bar and the context for the content.
 
-On a desktop it is a `SideDrawer` on the right, `node_modules/@verstat/ui/docs/components/side-drawer.md`; on a phone, a `BottomSheet`. It asks its confirmations through `useConfirm`, so a `ConfirmProvider` must be above it: `node_modules/@verstat/ui/docs/components/confirm.md`.
+In the layout of a desktop it is a `SideDrawer` on the right, `node_modules/@verstat/ui/docs/components/side-drawer.md`; in that of a phone, a `BottomSheet`. The layout mode is that of the environment, `useLayoutMode()`, as for `AppShell`, so an `EnvironmentProvider` must be above it: `node_modules/@verstat/ui/docs/environment.md`. It asks its confirmations through `useConfirm`, so a `ConfirmProvider` must be above it too: `node_modules/@verstat/ui/docs/components/confirm.md`.
 
 ## Examples
 

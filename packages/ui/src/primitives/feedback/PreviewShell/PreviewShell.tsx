@@ -1,6 +1,6 @@
 import { useTranslation } from "@verstat/i18n";
 import { useMemo } from "react";
-import { useIsMobile } from "../../../utils/use-is-mobile.js";
+import { useLayoutMode } from "../../../environment/useLayoutMode.js";
 import { BottomSheet } from "../BottomSheet/index.js";
 import { useConfirm } from "../Confirm/index.js";
 import { PreviewActionBar } from "../PreviewActionBar/index.js";
@@ -78,7 +78,7 @@ export function PreviewShell({
 	children,
 }: PreviewShellProps): React.ReactElement {
 	const { t } = useTranslation("ui");
-	const isMobile = useIsMobile();
+	const isMobile = useLayoutMode() === "mobile";
 	const confirm = useConfirm();
 
 	const context = useMemo<PreviewContextValue>(

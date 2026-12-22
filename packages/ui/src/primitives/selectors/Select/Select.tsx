@@ -2,9 +2,9 @@ import * as Popover from "@radix-ui/react-popover";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { useTranslation } from "@verstat/i18n";
 import { useCallback, useEffect, useId, useMemo, useState } from "react";
+import { useLayoutMode } from "../../../environment/useLayoutMode.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
-import { useIsMobile } from "../../../utils/use-is-mobile.js";
 import { usePortalContainer } from "../../../utils/use-portal-container.js";
 import { cva } from "../../../utils/variants.js";
 import {
@@ -238,7 +238,7 @@ function Select<T extends Record<string, unknown>>({
 }: SelectProps<T>): React.ReactElement {
 	const { t } = useTranslation("ui");
 	const [isOpen, setIsOpen] = useState(false);
-	const isMobile = useIsMobile();
+	const isMobile = useLayoutMode() === "mobile";
 	const formFieldContext = useFormField();
 
 	// The final ids and states, with the parent FormField taken into account

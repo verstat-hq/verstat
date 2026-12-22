@@ -1,14 +1,17 @@
 import { useTranslation } from "@verstat/i18n";
-import { DesktopSidebar, type NavWorkspaceItem } from "@verstat/ui";
+import { DesktopSidebar, type NavWorkspaceItem, type SidebarSlot } from "@verstat/ui";
 import { useMemo, useState } from "react";
+import { InterfaceSwitches } from "../../../app/InterfaceSwitches";
 import { InlineText } from "../../../article/InlineText";
 import { ProseList } from "../../../article/ProseList";
 import { ComponentShowcase, type ShowcaseControl } from "../../../showcase/ComponentShowcase";
 import { ShowcasePanel } from "../../../showcase/ShowcasePanel";
 import { StandHeader } from "../../../showcase/StandHeader";
 import { CallbackLog } from "./shell/CallbackLog";
+import { DemoStack } from "./shell/DemoStack";
 import { DemoTenantSwitcher } from "./shell/DemoTenantSwitcher";
 import { DemoUserTile } from "./shell/DemoUserTile";
+import { DemoVersion } from "./shell/DemoVersion";
 import { useCallbackLog } from "./shell/hooks/use-callback-log";
 import {
 	type DemoLocation,
@@ -23,6 +26,33 @@ import { ShellFrame } from "./shell/ShellFrame";
 interface DemoView {
 	workspaces: NavWorkspaceItem[];
 	location: DemoLocation;
+}
+
+/**
+ * The bottom slot as the page puts it together: the tile, the switches of the theme and the
+ * language, and the version. As a function of the state, every part takes its form in the rail; as
+ * a node, the slot is drawn as it is, the rail knowing nothing of it.
+ */
+function bottomSlot(props: Record<string, unknown>): SidebarSlot | undefined {
+	const version = String(props.version ?? "");
+	const switches = Boolean(props.switches);
+
+	function parts(collapsed: boolean, tile: React.ReactNode): React.ReactElement {
+		return (
+			<DemoStack centered={collapsed}>
+				{tile}
+				{switches && <InterfaceSwitches column={collapsed} />}
+				{version !== "" && !collapsed && <DemoVersion version={version} />}
+			</DemoStack>
+		);
+	}
+
+	if (props.tileFunction) {
+		return ({ collapsed }) => parts(collapsed, <DemoUserTile collapsed={collapsed} />);
+	}
+	if (props.tileNode) return parts(false, <DemoUserTile />);
+	if (switches || version !== "") return ({ collapsed }) => parts(collapsed, null);
+	return undefined;
 }
 
 export default function DesktopSidebarStand(): React.ReactElement {
@@ -44,7 +74,12 @@ export default function DesktopSidebarStand(): React.ReactElement {
 
 	const controls = useMemo<ShowcaseControl[]>(
 		() => [
-			{ name: "appVersion", type: "input", label: "appVersion", defaultValue: "1.4.0" },
+			{
+				name: "version",
+				type: "input",
+				label: t("desktopSidebar.controls.version"),
+				defaultValue: "1.4.0",
+			},
 			{
 				name: "workspaces",
 				type: "select",
@@ -52,22 +87,23 @@ export default function DesktopSidebarStand(): React.ReactElement {
 				options: ["3", "1"],
 				defaultValue: "3",
 			},
+			{ name: "top", type: "switch", label: t("desktopSidebar.controls.top"), defaultValue: true },
 			{
-				name: "tenantSwitcher",
+				name: "tileNode",
 				type: "switch",
-				label: t("shell.controls.tenantSwitcher"),
-				defaultValue: true,
-			},
-			{
-				name: "userTile",
-				type: "switch",
-				label: t("shell.controls.userTile"),
+				label: t("desktopSidebar.controls.tileNode"),
 				defaultValue: false,
 			},
 			{
-				name: "renderUserTile",
+				name: "tileFunction",
 				type: "switch",
-				label: t("desktopSidebar.controls.renderUserTile"),
+				label: t("desktopSidebar.controls.tileFunction"),
+				defaultValue: true,
+			},
+			{
+				name: "switches",
+				type: "switch",
+				label: t("desktopSidebar.controls.switches"),
 				defaultValue: true,
 			},
 			{ name: "hideNavigation", type: "switch", label: "hideNavigation", defaultValue: false },
@@ -103,20 +139,20 @@ export default function DesktopSidebarStand(): React.ReactElement {
 										record("onSelectModule", workspaceId, moduleId, tabId);
 										selectModule(workspaceId, moduleId, tabId);
 									}}
-									tenantSwitcher={props.tenantSwitcher ? <DemoTenantSwitcher /> : undefined}
 									hideNavigation={Boolean(props.hideNavigation)}
 									collapsed={collapsed}
 									onCollapseChange={(next) => {
 										record("onCollapseChange", next);
 										setCollapsed(next);
 									}}
-									userTile={props.userTile ? <DemoUserTile /> : undefined}
-									renderUserTile={
-										props.renderUserTile
-											? (isCollapsed) => <DemoUserTile collapsed={isCollapsed} />
+									top={
+										props.top
+											? ({ collapsed: isCollapsed }) => (
+													<DemoTenantSwitcher collapsed={isCollapsed} />
+												)
 											: undefined
 									}
-									appVersion={String(props.appVersion ?? "")}
+									bottom={bottomSlot(props)}
 								/>
 								<ScreenSkeleton rows={6} className="min-w-0 flex-1 p-6" />
 							</div>
@@ -145,7 +181,7 @@ export default function DesktopSidebarStand(): React.ReactElement {
 						t("desktopSidebar.notes.accordion"),
 						t("desktopSidebar.notes.select"),
 						t("desktopSidebar.notes.selectWorkspace"),
-						t("desktopSidebar.notes.userTile"),
+						t("desktopSidebar.notes.slots"),
 						t("desktopSidebar.notes.hideNavigation"),
 					]}
 				/>

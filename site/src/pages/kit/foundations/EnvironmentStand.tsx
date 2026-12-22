@@ -9,7 +9,6 @@ import {
 	detectOS,
 	type Orientation,
 	useEnvironment,
-	useIsMobile,
 	useLayoutMode,
 } from "@verstat/ui";
 import { useState } from "react";
@@ -64,13 +63,12 @@ function Readout({
 }
 
 /**
- * The state of `useEnvironment()`, field by field, and the two hooks: they render again whenever
- * the provider replaces its state, or the media query of `useIsMobile` changes.
+ * The state of `useEnvironment()`, field by field, and the layout mode of `useLayoutMode()`: they
+ * render again whenever the provider replaces its state.
  */
 function BrowserState(): React.ReactElement {
 	const environment = useEnvironment();
 	const layoutMode = useLayoutMode();
-	const isMobile = useIsMobile();
 	const { viewport, device, capabilities, app } = environment;
 
 	return (
@@ -87,7 +85,6 @@ function BrowserState(): React.ReactElement {
 				["capabilities.canHover", capabilities.canHover],
 				["app.isStandalone", app.isStandalone],
 				["useLayoutMode()", layoutMode],
-				["useIsMobile()", isMobile],
 			]}
 		/>
 	);
@@ -217,7 +214,7 @@ export default function EnvironmentStand(): React.ReactElement {
 				lead={t("environment.usage.lead")}
 				notes={[
 					t("environment.notes.hooks"),
-					t("environment.notes.isMobile"),
+					t("environment.notes.components"),
 					t("environment.notes.initialState"),
 				]}
 				code={USAGE_SAMPLE}

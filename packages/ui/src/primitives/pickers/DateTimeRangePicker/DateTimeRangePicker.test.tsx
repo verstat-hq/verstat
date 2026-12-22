@@ -4,6 +4,7 @@ import { AppLanguage, setupI18n } from "@verstat/i18n";
 import { toIsoDateTime } from "@verstat/values";
 import type React from "react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { detectEnvironmentState, EnvironmentContext } from "../../../environment/index.js";
 import { uiLocales } from "../../../locales/index.js";
 import { DateFormatterProvider } from "../../../utils/use-date-formatter.js";
 import type { DateTimeRange } from "../internal/range-draft.js";
@@ -31,9 +32,16 @@ beforeEach(() => {
 
 afterEach(cleanup);
 
-/** The provider of dates in Kyiv: the zone of the picker below differs from it. */
+/**
+ * The provider of dates in Kyiv: the zone of the picker below differs from it. The environment of
+ * a desktop above it, from which the picker takes its form.
+ */
 function InKyiv({ children }: { children: React.ReactNode }): React.ReactElement {
-	return <DateFormatterProvider timeZone="Europe/Kyiv">{children}</DateFormatterProvider>;
+	return (
+		<EnvironmentContext.Provider value={{ ...detectEnvironmentState(), layoutMode: "desktop" }}>
+			<DateFormatterProvider timeZone="Europe/Kyiv">{children}</DateFormatterProvider>
+		</EnvironmentContext.Provider>
+	);
 }
 
 /** 09:00 on July 15 and 18:30 on July 16 in Kyiv; 02:00 and 11:30 in New York. */

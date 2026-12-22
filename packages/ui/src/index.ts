@@ -273,7 +273,6 @@ export {
 } from "./utils/use-date-formatter.js";
 export { type DragHandleProps, type DragOrder, useDragOrder } from "./utils/use-drag-order.js";
 export { useHasPointerFine } from "./utils/use-has-pointer-fine.js";
-export { useIsMobile } from "./utils/use-is-mobile.js";
 export {
 	MoneyFormatterProvider,
 	type MoneyFormatterProviderProps,

@@ -68,15 +68,11 @@
 		"tabs": "Вкладки навигации",
 		"moduleTabs": "Вкладки модуля",
 		"openSystemMenu": "Открыть системное меню",
-		"openSystemMenuSwipe": "Открыть системное меню свайпом вверх",
-		"quickSearch": "Быстрый поиск"
+		"openSystemMenuSwipe": "Открыть системное меню свайпом вверх"
 	},
 	"systemMenu": {
 		"title": "Системное меню",
-		"account": "Аккаунт",
-		"workspaces": "Рабочие пространства",
-		"settings": "Настройки",
-		"searchPlaceholder": "Быстрый поиск..."
+		"workspaces": "Рабочие пространства"
 	},
 	"sidebar": {
 		"collapse": "Свернуть",

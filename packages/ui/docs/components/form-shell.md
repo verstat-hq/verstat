@@ -7,7 +7,7 @@ description: FormShell — the adaptive container of a form, a DialogShell that 
 
 The adaptive container of a form: `Modal` on a desktop, `BottomSheet` on a phone.
 
-The choice between `Modal` and `BottomSheet` is made by `DialogShell`, `node_modules/@verstat/ui/docs/components/dialog-shell.md`, and `FormShell` is its special case: `persistent` is `true` by default, and there is an alert about a failed submission, `error`. The other properties are the same, `showCloseButton` and `modalSize` included. `DialogShell` chooses by `useIsMobile()`, the same hook that `Select` uses, so the behavior is consistent.
+The choice between `Modal` and `BottomSheet` is made by `DialogShell`, `node_modules/@verstat/ui/docs/components/dialog-shell.md`, and `FormShell` is its special case: `persistent` is `true` by default, and there is an alert about a failed submission, `error`. The other properties are the same, `showCloseButton` and `modalSize` included. `DialogShell` chooses by the layout mode of the environment, `useLayoutMode()`, the same rule that `AppShell` and `Select` follow, so the behavior is consistent, and a `FormShell` needs an `EnvironmentProvider` above it, and throws without one: `node_modules/@verstat/ui/docs/environment.md`.
 
 ## Examples
 
@@ -69,8 +69,8 @@ const editForm = useOverlayState<string>();
 
 ## Behavior
 
-- **A desktop**, a viewport wider than 768 px: a `Modal`, at the center of the screen.
-- **A phone**, a viewport of 768 px or less: a `BottomSheet`, at the bottom of the screen.
+- **The layout of a desktop:** a `Modal`, at the center of the screen.
+- **The layout of a phone:** a `BottomSheet`, at the bottom of the screen.
 - **`persistent={true}`**: Esc, a click on the backdrop and a swipe don't close it. On a desktop the modal shakes.
 - **`error`**: the alert stays until the caller takes the error away. A toast doesn't suit here: it goes away after a few seconds, while the person is looking at the fields. Its text is common, from the kit's dictionary, `ui:formShell.submitFailed`: what was entered is intact, and the attempt can be repeated.
 

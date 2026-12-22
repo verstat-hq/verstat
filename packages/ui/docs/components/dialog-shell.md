@@ -7,7 +7,7 @@ description: DialogShell — the adaptive shell of a dialog, a Modal on a deskto
 
 The adaptive shell of a dialog: `Modal` on a desktop, `BottomSheet` on a phone. It doesn't know its content: a choice from a list, a view, a confirmation with details.
 
-The choice is made by `useIsMobile()`, the same hook as in `Select`: if a select on this screen opens a sheet, the shell opens one too.
+The choice is made by the layout mode of the environment, `useLayoutMode()`, the same rule as of `AppShell` and `Select`: if the shell of the application is that of a phone, and a select on this screen opens a sheet, the dialog opens one too. So the shell needs an `EnvironmentProvider` above it, and throws without one: `node_modules/@verstat/ui/docs/environment.md`.
 
 ## Examples
 
@@ -68,8 +68,8 @@ const picker = useOverlayState<string>();
 
 ## Behavior
 
-- **A desktop**, a viewport wider than 768 px: `Modal`, at the center of the screen.
-- **A phone**, a viewport of 768 px or less: `BottomSheet`, at the bottom of the screen.
+- **The layout of a desktop:** `Modal`, at the center of the screen.
+- **The layout of a phone:** `BottomSheet`, at the bottom of the screen.
 - **The body scrolls; the header and the buttons don't.** A search line above a long list is fixed inside the content: `sticky top-0` and the background of the shell's surface, `bg-surface-container-low`.
 - **Nesting.** A shell inside a shell works like a form inside a form: a stack of modals on a desktop, and on a phone the sheet learns about its parent from a context. The child shell is declared **inside** the parent one.
 

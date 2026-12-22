@@ -8,3 +8,9 @@ The rules of `@verstat/ui` in short; read the full text, at the path after each 
 - Don't write a radius by its size, such as `rounded-md` or `rounded-[6px]`: write a role, such as `rounded-control` or `rounded-container`.
 
 Full text: `node_modules/@verstat/ui/docs/ui.md`
+
+## Five modules in a workspace
+
+- Don't give a workspace of `AppShell` more than five modules: the bottom navigation of a phone shows five, and a phone offers the rest nowhere.
+
+Full text: `node_modules/@verstat/ui/docs/ui.md`

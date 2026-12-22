@@ -4,10 +4,10 @@ import { ChevronDown } from "@verstat/ui/icons";
 const DEMO_VERSION = "1.4";
 
 /**
- * A placeholder of the application's control in the header of a phone, the slot `accessory` of
- * `MobileTopHeader` and `mobileHeaderAccessory` of `AppShell`: it looks like a compact switcher of
- * versions and switches nothing. The real control comes from the application; the header only gives
- * it its place.
+ * A placeholder of a compact control of the application in the right part of the header of a
+ * phone, the slot `trailing` of `MobileTopHeader` and `mobileHeaderTrailing` of `AppShell`: it
+ * looks like a compact switcher of versions and switches nothing. The real control comes from the
+ * application; the header only gives it its place.
  */
 export function DemoAccessory(): React.ReactElement {
 	return (

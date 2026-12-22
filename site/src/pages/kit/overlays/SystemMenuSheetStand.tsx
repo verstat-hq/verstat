@@ -1,14 +1,18 @@
 import { useTranslation } from "@verstat/i18n";
-import { Button, type NavWorkspaceItem, SystemMenuSheet } from "@verstat/ui";
+import { Button, type NavWorkspaceItem, SystemMenuSheet, type SystemMenuSlot } from "@verstat/ui";
 import { useMemo, useState } from "react";
+import { InterfaceSwitches } from "../../../app/InterfaceSwitches";
 import { InlineText } from "../../../article/InlineText";
 import { ProseList } from "../../../article/ProseList";
 import { ComponentShowcase, type ShowcaseControl } from "../../../showcase/ComponentShowcase";
 import { ShowcasePanel } from "../../../showcase/ShowcasePanel";
 import { StandHeader } from "../../../showcase/StandHeader";
 import { CallbackLog } from "./shell/CallbackLog";
+import { DemoSearchField } from "./shell/DemoSearchField";
+import { DemoStack } from "./shell/DemoStack";
 import { DemoTenantSwitcher } from "./shell/DemoTenantSwitcher";
 import { DemoUserTile } from "./shell/DemoUserTile";
+import { DemoVersion } from "./shell/DemoVersion";
 import { useCallbackLog } from "./shell/hooks/use-callback-log";
 import { useDemoNav } from "./shell/hooks/use-demo-nav";
 
@@ -16,6 +20,44 @@ import { useDemoNav } from "./shell/hooks/use-demo-nav";
 interface DemoView {
 	workspaces: NavWorkspaceItem[];
 	activeWorkspaceId: string;
+}
+
+/**
+ * The content of the sheet as the page puts it together: the tile, the switches of the theme and
+ * the language, a line of a search, a switcher and the version. As a function, it gets the way to
+ * close the menu, and the tile becomes a button that leads away and closes it, as a tile that opens
+ * the profile would.
+ */
+function menuContent(props: Record<string, unknown>): SystemMenuSlot | undefined {
+	const version = String(props.version ?? "");
+	const switches = Boolean(props.switches);
+	const searchLine = Boolean(props.searchLine);
+	const switcher = Boolean(props.switcher);
+
+	function parts(tile: React.ReactNode): React.ReactElement {
+		return (
+			<DemoStack>
+				{tile}
+				{switches && <InterfaceSwitches />}
+				{searchLine && <DemoSearchField />}
+				{switcher && <DemoTenantSwitcher />}
+				{version !== "" && <DemoVersion version={version} />}
+			</DemoStack>
+		);
+	}
+
+	if (props.close) {
+		return ({ close }) =>
+			parts(
+				<button type="button" onClick={close} className="block w-full text-left">
+					<DemoUserTile />
+				</button>,
+			);
+	}
+	if (props.tile || switches || searchLine || switcher || version !== "") {
+		return parts(props.tile ? <DemoUserTile /> : null);
+	}
+	return undefined;
 }
 
 export default function SystemMenuSheetStand(): React.ReactElement {
@@ -27,7 +69,12 @@ export default function SystemMenuSheetStand(): React.ReactElement {
 
 	const controls = useMemo<ShowcaseControl[]>(
 		() => [
-			{ name: "appVersion", type: "input", label: "appVersion", defaultValue: "1.4.0" },
+			{
+				name: "version",
+				type: "input",
+				label: t("systemMenuSheet.controls.version"),
+				defaultValue: "1.4.0",
+			},
 			{
 				name: "workspaces",
 				type: "select",
@@ -36,18 +83,35 @@ export default function SystemMenuSheetStand(): React.ReactElement {
 				defaultValue: "3",
 			},
 			{
-				name: "userTile",
+				name: "tile",
 				type: "switch",
-				label: t("shell.controls.userTile"),
+				label: t("systemMenuSheet.controls.tile"),
 				defaultValue: true,
 			},
 			{
-				name: "tenantSwitcher",
+				name: "switcher",
 				type: "switch",
-				label: t("shell.controls.tenantSwitcher"),
+				label: t("systemMenuSheet.controls.switcher"),
 				defaultValue: true,
 			},
-			{ name: "onSearch", type: "switch", label: "onSearch", defaultValue: true },
+			{
+				name: "searchLine",
+				type: "switch",
+				label: t("systemMenuSheet.controls.searchLine"),
+				defaultValue: true,
+			},
+			{
+				name: "switches",
+				type: "switch",
+				label: t("systemMenuSheet.controls.switches"),
+				defaultValue: true,
+			},
+			{
+				name: "close",
+				type: "switch",
+				label: t("systemMenuSheet.controls.close"),
+				defaultValue: false,
+			},
 			{ name: "hideNavigation", type: "switch", label: "hideNavigation", defaultValue: false },
 		],
 		[t],
@@ -93,12 +157,10 @@ export default function SystemMenuSheetStand(): React.ReactElement {
 									record("onSelectWorkspace", workspaceId);
 									setChosenWorkspaceId(workspaceId);
 								}}
-								tenantSwitcher={props.tenantSwitcher ? <DemoTenantSwitcher /> : undefined}
 								hideNavigation={Boolean(props.hideNavigation)}
-								userTile={props.userTile ? <DemoUserTile /> : undefined}
-								onSearch={props.onSearch ? (query) => record("onSearch", query) : undefined}
-								appVersion={String(props.appVersion ?? "")}
-							/>
+							>
+								{menuContent(props)}
+							</SystemMenuSheet>
 						</>
 					);
 				}}
@@ -112,7 +174,7 @@ export default function SystemMenuSheetStand(): React.ReactElement {
 					items={[
 						t("systemMenuSheet.notes.sheet"),
 						t("systemMenuSheet.notes.order"),
-						t("systemMenuSheet.notes.search"),
+						t("systemMenuSheet.notes.content"),
 						t("systemMenuSheet.notes.workspaces"),
 						t("systemMenuSheet.notes.version"),
 						t("systemMenuSheet.notes.toggles"),

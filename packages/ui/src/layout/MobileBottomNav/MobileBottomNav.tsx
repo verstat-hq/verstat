@@ -2,6 +2,7 @@ import { useTranslation } from "@verstat/i18n";
 import { type TouchEvent, useRef } from "react";
 import { cn } from "../../utils/cn.js";
 import type { NavModuleItem } from "../DesktopSidebar/index.js";
+import { MODULE_LIMIT } from "../module-limit.js";
 
 export interface MobileBottomNavProps {
 	/** The modules of the current workspace: up to 5 are shown. */
@@ -58,8 +59,8 @@ export function MobileBottomNav({
 		touchStartYRef.current = null;
 	}
 
-	// At most 5 modules.
-	const displayModules = modules.slice(0, 5);
+	// At most 5 modules: `AppShell` writes an error for a workspace of more, in development.
+	const displayModules = modules.slice(0, MODULE_LIMIT);
 
 	return (
 		<nav
@@ -77,7 +78,7 @@ export function MobileBottomNav({
 				aria-label={t("nav.openSystemMenuSwipe")}
 				className="group flex w-full items-center justify-center py-1.5 focus:outline-none"
 			>
-				<div className="h-1 w-10 rounded-full bg-outline-variant group-hover:bg-primary transition-colors" />
+				<div className="h-1 w-10 rounded-pill bg-outline-variant group-hover:bg-primary transition-colors" />
 			</button>
 
 			{/* The buttons of the modules */}

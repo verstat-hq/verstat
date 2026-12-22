@@ -3,6 +3,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { AppLanguage, setupI18n } from "@verstat/i18n";
 import type React from "react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { detectEnvironmentState, EnvironmentContext } from "../../environment/index.js";
 import { uiLocales } from "../../locales/index.js";
 import { DateFormatterProvider } from "../../utils/use-date-formatter.js";
 import type { FormFieldProps } from "../controls/FormField/index.js";
@@ -34,8 +35,13 @@ beforeEach(() => {
 
 afterEach(cleanup);
 
+/** The providers of an application above its fields: the environment, a desktop, and the dates. */
 function InKyiv({ children }: { children: React.ReactNode }): React.ReactElement {
-	return <DateFormatterProvider timeZone="Europe/Kyiv">{children}</DateFormatterProvider>;
+	return (
+		<EnvironmentContext.Provider value={{ ...detectEnvironmentState(), layoutMode: "desktop" }}>
+			<DateFormatterProvider timeZone="Europe/Kyiv">{children}</DateFormatterProvider>
+		</EnvironmentContext.Provider>
+	);
 }
 
 const PICKERS: [string, (props: FormFieldProps) => React.ReactElement][] = [

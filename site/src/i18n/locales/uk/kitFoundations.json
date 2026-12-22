@@ -192,7 +192,7 @@
 			"title": "Варто знати",
 			"rule": "Телефон завжди `mobile`; планшет — `mobile` у портретній орієнтації й `desktop` у ландшафтній; комп'ютер — `desktop`, а у вікні, вужчому за 768 px, — `mobile`.",
 			"hooks": "`useEnvironment()` дає весь стан, `EnvironmentState`, а `useLayoutMode()` — лише режим розкладки. Обидва кидають помилку поза `EnvironmentProvider`.",
-			"isMobile": "`useIsMobile(breakpoint = 768)` іде за медіазапитом `(max-width: 768px)` і не потребує провайдера: за ним набір відкриває `BottomSheet` замість поповера чи модального вікна — у `Select`, `DialogShell` і пікерах дат.",
+			"components": "Компоненти набору, що на телефоні мають іншу форму, ідуть за тим самим режимом розкладки: `Select`, `ColorPicker`, `PhoneInput`, `PickerWrapper` із пікерами дат, `DateTimeRangePicker`, `DialogShell` із `FormShell`, `PreviewShell` і `ConfirmProvider` у розкладці телефона відкривають `BottomSheet` — так само, як `AppShell` малює для нього свою навігацію. Тож і їм потрібен провайдер.",
 			"updates": "Провайдер стежить за `resize` і `orientationchange` щонайбільше раз за кадр і замінює свій стан лише тоді, коли змінюється ширина, висота, орієнтація або режим розкладки.",
 			"initialState": "`initialState` дає провайдерові стан на початок замість виявленого: для рендерингу на сервері чи для тесту. Тест може також дати стан через сам `EnvironmentContext`."
 		},

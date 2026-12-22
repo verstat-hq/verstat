@@ -1,12 +1,22 @@
 import { useTranslation } from "@verstat/i18n";
-import { Check, Search } from "lucide-react";
-import { useState } from "react";
-import { getBrand } from "../../brand/brand.js";
-import { LanguageToggle } from "../../components/LanguageToggle/index.js";
-import { ThemeToggle } from "../../components/ThemeToggle/index.js";
+import { Check } from "lucide-react";
+import type { ReactNode } from "react";
 import { BottomSheet } from "../../primitives/feedback/BottomSheet/index.js";
 import { cn } from "../../utils/cn.js";
 import type { NavWorkspaceItem } from "../DesktopSidebar/index.js";
+import { isFilled, renderSlot } from "../slot.js";
+
+/** What the system menu gives its content when the content is a function. */
+export interface SystemMenuSlotState {
+	/** Closes the menu: for an item of the content that leads elsewhere, such as to the profile. */
+	close: () => void;
+}
+
+/**
+ * The content of the system menu, which the application fills: a node, or a function that gets
+ * the way to close the menu.
+ */
+export type SystemMenuSlot = ReactNode | ((state: SystemMenuSlotState) => ReactNode);
 
 export interface SystemMenuSheetProps {
 	/** Whether the sheet of the menu is open. */
@@ -19,22 +29,20 @@ export interface SystemMenuSheetProps {
 	activeWorkspaceId: string;
 	/** Called when the workspace changes. */
 	onSelectWorkspace?: (workspaceId: string) => void;
-	/** The slot of the switcher of tenants. */
-	tenantSwitcher?: React.ReactNode;
 	/** Hides the tenant's workspaces. */
 	hideNavigation?: boolean;
-	/** The slot of the tile of the user's profile. */
-	userTile?: React.ReactNode;
-	/** Called with the query of the search. */
-	onSearch?: (query: string) => void;
-	/** The version of the application, such as 1.3.15. */
-	appVersion?: string;
+	/**
+	 * The content of the menu, above the buttons of the workspaces: a slot of the application, such
+	 * as the tile of the user, a switcher of a tenant, the switches of the theme and the language.
+	 */
+	children?: SystemMenuSlot;
 }
 
 /**
- * SystemMenuSheet — the one system menu of an application, on the kit's own `BottomSheet`.
- * It holds the global search line, the switchers of workspaces and tenants, the switches of the
- * theme and the language, and the user's profile.
+ * SystemMenuSheet — the one system menu of an application on a phone, on the kit's own
+ * `BottomSheet`. The frame is the kit's — the sheet, its heading and the buttons of the workspaces
+ * at the very bottom, within reach of the thumb — and the content above them is the application's.
+ * The frame draws no switch of the theme or of the language, no search, no tile and no version.
  */
 export function SystemMenuSheet({
 	open,
@@ -42,60 +50,19 @@ export function SystemMenuSheet({
 	workspaces,
 	activeWorkspaceId,
 	onSelectWorkspace,
-	tenantSwitcher,
 	hideNavigation,
-	userTile,
-	onSearch,
-	appVersion,
+	children,
 }: SystemMenuSheetProps) {
 	const { t } = useTranslation("ui");
-	const [searchQuery, setSearchQuery] = useState("");
+	const content = renderSlot(children, { close: onClose });
 
 	return (
 		<BottomSheet open={open} onClose={onClose} title={t("systemMenu.title")}>
 			<div className="space-y-5 pb-4 select-none">
-				{/* 1. The slot of the tile of the user's profile: the account */}
-				{userTile && (
-					<div className="space-y-2">
-						<span className="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant px-1">
-							{t("systemMenu.account")}
-						</span>
-						{userTile}
-					</div>
-				)}
+				{/* 1. The content of the application */}
+				{isFilled(content) && <div>{content}</div>}
 
-				{/* 2. The settings of the interface: the theme and the language */}
-				<div className="space-y-2">
-					<span className="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant px-1">
-						{t("systemMenu.settings")}
-					</span>
-					<div className="grid grid-cols-2 gap-2">
-						<ThemeToggle variant="full" />
-						<LanguageToggle variant="full" />
-					</div>
-				</div>
-
-				{/* 3. The global search line: only when something does the search */}
-				{onSearch && (
-					<div className="relative">
-						<Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-on-surface-variant pointer-events-none" />
-						<input
-							type="text"
-							value={searchQuery}
-							onChange={(e) => {
-								setSearchQuery(e.target.value);
-								onSearch(e.target.value);
-							}}
-							placeholder={t("systemMenu.searchPlaceholder")}
-							className="w-full rounded-control border border-outline-variant bg-surface-container pl-10 pr-4 py-2.5 text-xs text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:bg-surface focus:outline-none focus:ring-1 focus:ring-primary transition-all"
-						/>
-					</div>
-				)}
-
-				{/* 4. The slot of the switcher of tenants */}
-				{tenantSwitcher && <div className="w-full">{tenantSwitcher}</div>}
-
-				{/* 5. The switcher of workspaces, at the very bottom, within reach of the thumb.
+				{/* 2. The switcher of workspaces, at the very bottom, within reach of the thumb.
 				     A degenerate level is not shown: a control with one item has nothing to
 				     switch. */}
 				{!hideNavigation && workspaces.length > 1 && (
@@ -127,13 +94,6 @@ export function SystemMenuSheet({
 								);
 							})}
 						</div>
-					</div>
-				)}
-
-				{/* 6. The version of the application */}
-				{appVersion && (
-					<div className="pt-2 text-center text-[11px] font-medium text-on-surface-variant/70">
-						{getBrand().name} v{appVersion}
 					</div>
 				)}
 			</div>

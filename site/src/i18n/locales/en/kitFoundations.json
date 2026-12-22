@@ -192,7 +192,7 @@
 			"title": "Good to know",
 			"rule": "A phone is always `mobile`; a tablet is `mobile` in portrait and `desktop` in landscape; a desktop is `desktop`, and `mobile` in a window narrower than 768 px.",
 			"hooks": "`useEnvironment()` gives the whole state, `EnvironmentState`, and `useLayoutMode()` the layout mode alone. Both throw outside an `EnvironmentProvider`.",
-			"isMobile": "`useIsMobile(breakpoint = 768)` follows the media query `(max-width: 768px)` and needs no provider: by it the kit opens `BottomSheet` in place of a popover or a modal, in `Select`, `DialogShell` and the pickers of dates.",
+			"components": "The components of the kit that take another form on a phone go by the same layout mode: `Select`, `ColorPicker`, `PhoneInput`, `PickerWrapper` with the pickers of dates, `DateTimeRangePicker`, `DialogShell` with `FormShell`, `PreviewShell` and `ConfirmProvider` open a `BottomSheet` in the layout of a phone, as `AppShell` draws its navigation for one. So they need the provider too.",
 			"updates": "The provider follows `resize` and `orientationchange` at most once a frame, and replaces its state only when the width, the height, the orientation or the layout mode change.",
 			"initialState": "`initialState` gives the provider a state to start with instead of the detected one: for rendering on a server, or for a test. A test can also give a state through `EnvironmentContext` itself."
 		},

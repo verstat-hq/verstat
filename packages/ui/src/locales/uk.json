@@ -68,15 +68,11 @@
 		"tabs": "Вкладки навігації",
 		"moduleTabs": "Вкладки модуля",
 		"openSystemMenu": "Відкрити системне меню",
-		"openSystemMenuSwipe": "Відкрити системне меню свайпом угору",
-		"quickSearch": "Швидкий пошук"
+		"openSystemMenuSwipe": "Відкрити системне меню свайпом угору"
 	},
 	"systemMenu": {
 		"title": "Системне меню",
-		"account": "Акаунт",
-		"workspaces": "Робочі простори",
-		"settings": "Налаштування",
-		"searchPlaceholder": "Швидкий пошук..."
+		"workspaces": "Робочі простори"
 	},
 	"sidebar": {
 		"collapse": "Згорнути",

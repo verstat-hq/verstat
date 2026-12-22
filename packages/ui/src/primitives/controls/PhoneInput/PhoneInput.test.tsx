@@ -1,12 +1,32 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import {
+	cleanup,
+	render as draw,
+	fireEvent,
+	type RenderResult,
+	screen,
+	within,
+} from "@testing-library/react";
 import { AppLanguage, setupI18n } from "@verstat/i18n";
 import type { CountryCode } from "libphonenumber-js/min";
 import { useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { detectEnvironmentState, EnvironmentContext } from "../../../environment/index.js";
 import { uiLocales } from "../../../locales/index.js";
 import { configurePhoneInput } from "./config.js";
 import { PhoneInput, type PhoneInputProps } from "./PhoneInput.js";
+
+/**
+ * Draws the field in the layout of a desktop, where its selector opens a popover: the field takes
+ * its form by the layout mode of the environment, which an application gives from above.
+ */
+function render(ui: React.ReactElement): RenderResult {
+	return draw(
+		<EnvironmentContext.Provider value={{ ...detectEnvironmentState(), layoutMode: "desktop" }}>
+			{ui}
+		</EnvironmentContext.Provider>,
+	);
+}
 
 function setupLanguage(language: AppLanguage): void {
 	setupI18n({

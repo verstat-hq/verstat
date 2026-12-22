@@ -9,7 +9,7 @@ The field of an exact moment: an `IsoDateTime`. A person chooses a date and a ti
 
 - **It takes any form of the record of a moment** — UTC or with an offset, which are one moment — and gives out the canonical UTC form, such as `"2026-07-23T11:30:00.000Z"`. The time zone takes part in computing the moment from the wall clock chosen, not in the way it is written; showing the moment in the tenant's hours is the formatter's work.
 - **The time zone** is the one of `DateFormatterProvider`, or the property `timeZone`, such as `"Europe/Kyiv"`. It needs the provider above it in any case, and throws without it.
-- On a desktop the panel opens in a Radix `Popover`, on a phone in a `BottomSheet`: `node_modules/@verstat/ui/docs/components/picker-wrapper.md`.
+- In the layout of a desktop the panel opens in a Radix `Popover`, in that of a phone in a `BottomSheet`, by the layout mode of the environment, so the field needs an `EnvironmentProvider` above it: `node_modules/@verstat/ui/docs/components/picker-wrapper.md`.
 - The choice of the date and the time lives in a draft until "Apply".
 
 ## Examples

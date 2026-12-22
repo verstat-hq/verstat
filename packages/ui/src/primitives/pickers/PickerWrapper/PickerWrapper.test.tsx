@@ -1,7 +1,14 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+	cleanup,
+	render as draw,
+	fireEvent,
+	type RenderResult,
+	screen,
+} from "@testing-library/react";
 import { AppLanguage, setupI18n } from "@verstat/i18n";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { detectEnvironmentState, EnvironmentContext } from "../../../environment/index.js";
 import { uiLocales } from "../../../locales/index.js";
 import { PickerWrapper } from "./PickerWrapper.js";
 
@@ -11,6 +18,15 @@ import { PickerWrapper } from "./PickerWrapper.js";
  * The test was written after a defect: only the branch of the sheet read a disabled wrapper, and
  * in the popover a press on the trigger opened the panel.
  */
+
+/** Draws in the layout of a desktop, the branch of the popover. */
+function render(ui: React.ReactElement): RenderResult {
+	return draw(
+		<EnvironmentContext.Provider value={{ ...detectEnvironmentState(), layoutMode: "desktop" }}>
+			{ui}
+		</EnvironmentContext.Provider>,
+	);
+}
 
 beforeEach(() => {
 	setupI18n({

@@ -1,21 +1,22 @@
-import { AppShell, useLayoutMode } from "@verstat/ui";
+import { AppShell } from "@verstat/ui";
 import { Outlet, useNavigate, useParams } from "react-router";
+import { InterfaceSwitches } from "./InterfaceSwitches";
 import { useNav } from "./nav";
-import { SITE_VERSION } from "./site";
 import { SiteBanner } from "./versions/SiteBanner";
 import { VersionSwitcher } from "./versions/VersionSwitcher";
 
 /**
  * The frame of the site: the same `AppShell` the products stand on, so the site is its live example
- * too. It has no tenant and no user. The switcher of versions stands at the top: on a wide screen in
- * the slot under the logo, on a phone in the header; on a phone the slot of the side panel stays
- * empty, or the system menu would show the switcher a second time.
+ * too. It has no tenant and no user. What the site has besides its navigation goes into the slots
+ * of the shell: the switcher of versions at the top, under the logo of the side panel on a wide
+ * screen and at the right of the header on a phone, in its narrow form; the switches of the theme
+ * and the language at the bottom of the side panel, and in the system menu of a phone. The menu
+ * doesn't hold the switcher of versions: the header already shows it.
  */
 export function ShellLayout(): React.ReactElement {
 	const { workspaceId, moduleId, tabId } = useParams();
 	const navigate = useNavigate();
 	const workspaces = useNav();
-	const layoutMode = useLayoutMode();
 
 	// The address is the one source of where we are: an unknown one never gets here, `PageRoute`
 	// sends it to the first page.
@@ -43,9 +44,11 @@ export function ShellLayout(): React.ReactElement {
 			onSelectModule={(targetWorkspaceId, targetModuleId, targetTabId) =>
 				open(targetWorkspaceId, targetModuleId, targetTabId)
 			}
-			tenantSwitcher={layoutMode === "desktop" ? <VersionSwitcher /> : undefined}
-			mobileHeaderAccessory={<VersionSwitcher compact />}
-			appVersion={SITE_VERSION}
+			// The rail of icons has no room for the name of a version.
+			sidebarTop={({ collapsed }) => (collapsed ? null : <VersionSwitcher />)}
+			sidebarBottom={({ collapsed }) => <InterfaceSwitches column={collapsed} />}
+			systemMenuContent={<InterfaceSwitches />}
+			mobileHeaderTrailing={<VersionSwitcher compact />}
 		>
 			<SiteBanner />
 			<Outlet />

@@ -7,7 +7,7 @@ description: PickerWrapper — the adaptive container of the pickers of dates, t
 
 The adaptive container of every picker of a date, a time and a period. The kit's pickers open their panels through it; a picker of a product's own can too.
 
-- **It adapts by itself,** by `useIsMobile`: on a desktop it draws a Radix `Popover` by the trigger; on a phone, 768 px wide or less, a `BottomSheet`: `node_modules/@verstat/ui/docs/components/bottom-sheet.md`.
+- **It adapts by itself,** by the layout mode of the environment, `useLayoutMode()`, by which `AppShell` draws its navigation too: in the layout of a desktop it draws a Radix `Popover` by the trigger; in that of a phone, a `BottomSheet`: `node_modules/@verstat/ui/docs/components/bottom-sheet.md`. So the wrapper, and every picker on it, needs an `EnvironmentProvider` above it, and throws without one: `node_modules/@verstat/ui/docs/environment.md`.
 - **One bar of actions:** "Reset" brings the draft back to the value the panel was opened with and closes the panel; "Apply" calls `onApply` and closes the panel. A button is drawn only when its handler is given.
 - **Closing by a click outside:** a click on the backdrop or outside the popover closes the panel, `onOpenChange(false)`.
 - **The trigger opens it:** the wrapper opens the panel itself on a press on the trigger, so the trigger needs no `onClick` of its own.

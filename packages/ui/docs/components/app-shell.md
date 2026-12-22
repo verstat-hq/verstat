@@ -1,6 +1,6 @@
 ---
 type: component
-description: AppShell — the shell of an application, the navigation of its workspaces, modules and tabs, as a side panel on a wide screen and as a header, tabs, a bottom navigation and a system menu on a phone, around the working area, which alone scrolls; and the mode in which a screen scrolls itself. Read before you lay out the screens of an application, or give a screen a scroll of its own.
+description: AppShell — the shell of an application, one frame of navigation in six parts — a side panel on a wide screen; a header, tabs, a bottom navigation and a system menu on a phone — around the working area, which alone scrolls; what the frame draws itself, the tree of workspaces, modules and tabs, and the four slots, named by their places, which the application fills; the limit of five modules; and the mode in which a screen scrolls itself. Read before you lay out the screens of an application, put a control into its navigation, or give a screen a scroll of its own.
 ---
 
 # AppShell
@@ -10,7 +10,27 @@ The shell of an application. It draws the navigation by the layout mode of the d
 - on a wide screen, `DesktopSidebar` with `main` beside it;
 - on a phone, `MobileTopHeader`, the tabs of the active module in `MobileSubTabBar`, `main`, `MobileBottomNav`, and `SystemMenuSheet`, which the header and the bottom navigation open.
 
-The layout mode comes from the environment, so `AppShell` needs an `EnvironmentProvider` above it: `node_modules/@verstat/ui/docs/environment.md`.
+The layout mode comes from the environment, so `AppShell` needs an `EnvironmentProvider` above it, as the components of the kit that take another form on a phone do: `node_modules/@verstat/ui/docs/environment.md`.
+
+## The frame and its slots
+
+The kit keeps the frame of the navigation, its behavior and its tree; everything else is slots, which the application fills. What the frame draws itself, a product doesn't build again.
+
+| Part | What the frame keeps | Its slots |
+|---|---|---|
+| `DesktopSidebar`, a wide screen | the logo of the brand; the tree of workspaces, modules and tabs; the collapse into a rail of icons, with its state kept | `sidebarTop`, under the logo; `sidebarBottom`, above the button that collapses the panel |
+| `MobileTopHeader`, a phone | ☰, which opens the system menu; the label of the active module | `mobileHeaderTrailing`, its right part |
+| `MobileSubTabBar`, a phone | the tabs of the active module | none |
+| `MobileBottomNav`, a phone | up to five modules of the active workspace; the handle and the swipe up, which open the system menu | none |
+| `SystemMenuSheet`, a phone | the bottom sheet and how it opens, by ☰, the handle and the swipe; the buttons of the workspaces, at two or more | `systemMenuContent`, above the buttons of the workspaces |
+| `main`, both | the only area that scrolls | the screen, `children` |
+
+- **The frame draws no switch of the theme or of the language, no search, no tile of the user and no version.** What a product has of them goes into the slots: a switcher of a tenant, the tile of the user with its exit, `ThemeToggle` and `LanguageToggle`, which the kit gives as components of their own, the button of a search. Not every product has a light and a dark theme, or more than one language, so the frame draws no switch of its own. A typical assembly of the four slots: "The navigation of an application" in `node_modules/@verstat/ui/docs/ui.md`.
+- **The slots are named by their places, not by what goes into them:** what a product puts there is its own, and a name of a meaning, such as a switcher of tenants, would promise a content the kit doesn't know.
+- **A slot of the side panel** is a node, drawn as it is whether the panel is expanded or collapsed, or a function of the panel's state, `({ collapsed }) => …`, for content that takes another form in the rail of icons, or none: `SidebarSlot`, `node_modules/@verstat/ui/docs/components/desktop-sidebar.md`.
+- **The content of the system menu** is a node, or a function that gets the way to close the menu, `({ close }) => …`, for an item of the content that leads elsewhere, such as the tile of the user to the profile: `SystemMenuSlot`, `node_modules/@verstat/ui/docs/components/system-menu-sheet.md`.
+- **The right part of the header** is a node, in the height of the header.
+- **An empty slot takes no room:** the frame draws no wrapper and no margin for it, and in the header a spacer as wide as ☰ keeps the label of the section in the middle.
 
 ## Examples
 
@@ -46,6 +66,8 @@ export function App() {
         activeModuleId="tasks"
         activeTabId="open"
         onSelectModule={(workspaceId, moduleId, tabId) => navigate(workspaceId, moduleId, tabId)}
+        sidebarBottom={({ collapsed }) => <UserTile compact={collapsed} />}
+        systemMenuContent={<UserTile />}
       >
         <div>The screen of the active module</div>
       </AppShell>
@@ -54,31 +76,36 @@ export function App() {
 }
 ```
 
-The items of the navigation, `NavWorkspaceItem`, `NavModuleItem` and `NavTabItem`, are described with the side panel: `node_modules/@verstat/ui/docs/components/desktop-sidebar.md`.
+`UserTile` is the product's own component. The items of the navigation, `NavWorkspaceItem`, `NavModuleItem` and `NavTabItem`, are described with the side panel: `node_modules/@verstat/ui/docs/components/desktop-sidebar.md`.
 
 ## Properties
 
 | Property | Type | Default | Meaning |
 |---|---|---|---|
-| `workspaces` | `NavWorkspaceItem[]` | required | The whole navigation: the workspaces, their modules and tabs |
+| `workspaces` | `NavWorkspaceItem[]` | required | The whole navigation: the workspaces, their modules and tabs. A workspace has at most five modules, below |
 | `activeWorkspaceId` | `string` | required | The active workspace. An empty string: none is active, as on a screen outside the workspaces, such as the settings of a tenant or the profile. The side panel and the system menu stay; a phone has no bottom navigation and no tabs then |
 | `activeModuleId` | `string` | required | The active module; its label is the title of the header on a phone |
 | `activeTabId` | `string` | — | The active tab of the module |
 | `mobileTabVariant` | `"segmented" \| "underline"` | `"segmented"` | How the tabs look on a phone: `node_modules/@verstat/ui/docs/components/mobile-sub-tab-bar.md` |
 | `onSelectWorkspace` | `(workspaceId: string) => void` | — | Called when the user chooses a workspace in the system menu of a phone. The side panel of a wide screen doesn't call it: it shows every workspace, and a module is chosen with its workspace through `onSelectModule` |
 | `onSelectModule` | `(workspaceId: string, moduleId: string, tabId?: string) => void` | — | Called when the user chooses a module, with its first tab, or a tab |
-| `tenantSwitcher` | `ReactNode` | — | The switcher of tenants: under the logo of the side panel, and in the system menu |
-| `mobileHeaderAccessory` | `ReactNode` | — | A small control in the header of a phone, at its right, such as a compact switcher of versions: `accessory` of `MobileTopHeader`. A wide screen has no header, and doesn't draw it; put the control there into `tenantSwitcher` |
-| `hideNavigation` | `boolean` | — | Hides the workspaces, the modules and the tabs: for a user with no tenant yet, or while one is being created |
-| `userTile` | `ReactNode` | — | The tile of the user's profile: in the footer of the side panel, and at the top of the system menu |
-| `renderUserTile` | `(collapsed: boolean) => ReactNode` | — | Draws the tile by whether the side panel is collapsed; on a wide screen it takes the place of `userTile` |
-| `onOpenSearch` | `() => void` | — | Opens the search. Without it, the header of a phone has no magnifier |
-| `onSearch` | `(query: string) => void` | — | The search line of the system menu, called with the query as it is typed. Without it, there is no line |
+| `hideNavigation` | `boolean` | — | Hides the workspaces, the modules and the tabs: for a user with no tenant yet, or while one is being created. The slots stay |
+| `sidebarTop` | `SidebarSlot` | — | The top of the side panel of a wide screen, under the logo: a node, or a function of `{ collapsed }` |
+| `sidebarBottom` | `SidebarSlot` | — | The bottom of the side panel of a wide screen, above the button that collapses it: a node, or a function of `{ collapsed }` |
+| `systemMenuContent` | `SystemMenuSlot` | — | The content of the system menu of a phone, above the buttons of the workspaces: a node, or a function of `{ close }` |
+| `mobileHeaderTrailing` | `ReactNode` | — | The right part of the header of a phone, in the height of the header. A wide screen has no header, and doesn't draw it |
 | `children` | `ReactNode` | required | The screen of the active module |
 | `className` | `string` | — | Classes of the root |
-| `appVersion` | `string` | — | The version of the application, such as `1.3.15`: at the bottom of the side panel and of the system menu |
 
-There is no search until the application gives a handler: a control that looks working and searches nothing promises a function that isn't there.
+The shell has no prop of a search, of a version or of a tenant: they are the product's, and go into the slots.
+
+## Five modules in a workspace
+
+A workspace has at most five modules. The bottom navigation of a phone shows the first five, and nothing else on a phone offers the rest; the side panel of a wide screen shows them all.
+
+- **In development, the shell writes an error to the console** for every workspace with more than five modules, naming it and the number of its modules, in either layout: the developer, who works on a wide screen, learns of it before a phone drops anything. It is written once for the same tree, not at every render. Development is what the bundler says, as for React: a build for production, whose bundler sets `process.env.NODE_ENV` to `"production"`, writes nothing.
+- **The shell still shows five** at the bottom of a phone: it doesn't cut the tree, and doesn't choose which modules go.
+- How a project keeps within five is the project's: the rule, `node_modules/@verstat/ui/docs/ui.md`.
 
 ## Layout
 
@@ -92,7 +119,8 @@ There is no search until the application gives a handler: a control that looks w
 
 - **What sticks to the bottom of `main` sits above the navigation by itself**, such as a floating toolbar, `node_modules/@verstat/ui/docs/components/floating-toolbar.md`: `main` ends where the navigation begins, so the content needs no padding for it. When the document scrolled and the navigation was fixed to the window, everything stuck to the bottom of the screen went under the navigation, the floating toolbar among it, and with the keyboard of iOS open the navigation rose into the middle of the screen.
 - **The shell takes no floating toolbar.** The component that needs one draws it.
-- **A column, not a registry of panels as in Vuetify.** Vuetify computes the padding of `main` from the sizes of the panels registered with it (`--v-layout-*`), since its panels are any components anywhere in the tree. Here the shell draws every panel itself, and the flow of the column does the same work without a registry; an application adds no panels of its own.
+- **The shell draws no search.** An application that searches puts the button of its search into `mobileHeaderTrailing`, and its line into `systemMenuContent`. A control of the frame that looks working and searches nothing would promise a function that isn't there.
+- **A column, not a registry of panels as in Vuetify.** Vuetify computes the padding of `main` from the sizes of the panels registered with it (`--v-layout-*`), since its panels are any components anywhere in the tree. Here the shell draws every panel itself, and the flow of the column does the same work without a registry; an application adds no panels of its own, only the content of the slots.
 - **`dvh`, not `vh`.** On iOS, `100vh` is higher than the visible area while the bars of Safari are expanded, and the navigation at the bottom of the column would go past the edge.
 - **What was lost with the scroll of the document.** A tap on the status bar of iOS scrolls only the document to the top, and the bars of Safari collapse only when the document scrolls: on the screens of the shell in a browser, neither works. An installed PWA has no bars of Safari.
 

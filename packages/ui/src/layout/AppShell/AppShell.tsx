@@ -1,15 +1,23 @@
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { useLayoutMode } from "../../environment/index.js";
 import { cn } from "../../utils/cn.js";
-import { DesktopSidebar, type NavWorkspaceItem } from "../DesktopSidebar/index.js";
+import {
+	DesktopSidebar,
+	type NavWorkspaceItem,
+	type SidebarSlot,
+} from "../DesktopSidebar/index.js";
 import { MobileBottomNav } from "../MobileBottomNav/index.js";
 import { MobileSubTabBar } from "../MobileSubTabBar/index.js";
 import { MobileTopHeader } from "../MobileTopHeader/index.js";
-import { SystemMenuSheet } from "../SystemMenuSheet/index.js";
+import { useModuleLimit } from "../module-limit.js";
+import { SystemMenuSheet, type SystemMenuSlot } from "../SystemMenuSheet/index.js";
 import { type ScreenScrollClaim, ScreenScrollContext } from "./screen-scroll.js";
 
 export interface AppShellProps {
-	/** The whole navigation: the workspaces, their modules and tabs. */
+	/**
+	 * The whole navigation: the workspaces, their modules and tabs. A workspace has at most five
+	 * modules: a phone shows five, and in development the shell writes an error for more.
+	 */
 	workspaces: NavWorkspaceItem[];
 	/** The active workspace. An empty string: none is active (a screen outside the workspaces). */
 	activeWorkspaceId: string;
@@ -23,34 +31,34 @@ export interface AppShellProps {
 	onSelectWorkspace?: (workspaceId: string) => void;
 	/** Called when a module or a tab is chosen. */
 	onSelectModule?: (workspaceId: string, moduleId: string, tabId?: string) => void;
-
-	/** The slot of the switcher of tenants. */
-	tenantSwitcher?: ReactNode;
-	/**
-	 * A small control in the header of a phone, at its right, such as a compact switcher of versions.
-	 * A wide screen has no header, so the shell draws it only on a phone; there, `tenantSwitcher`
-	 * stays in the system menu.
-	 */
-	mobileHeaderAccessory?: ReactNode;
 	/** Hides the tenant's workspaces and modules. */
 	hideNavigation?: boolean;
 
-	/** The tile of the user's profile, as a node or as a function of the collapsed state. */
-	userTile?: ReactNode;
-	renderUserTile?: (collapsed: boolean) => ReactNode;
 	/**
-	 * The search. Until the application gives a handler, there is neither a magnifier in the header
-	 * nor a search line in the sheet: a control that looks working and searches nothing promises a
-	 * function that isn't there.
+	 * The top of the side panel of a wide screen, under the logo: a slot of the application. A node,
+	 * or a function of the panel's state, `{ collapsed }`.
 	 */
-	onOpenSearch?: () => void;
-	onSearch?: (query: string) => void;
+	sidebarTop?: SidebarSlot;
+	/**
+	 * The bottom of the side panel of a wide screen, above the button that collapses it: a slot of
+	 * the application. A node, or a function of the panel's state, `{ collapsed }`.
+	 */
+	sidebarBottom?: SidebarSlot;
+	/**
+	 * The content of the system menu of a phone, above the buttons of the workspaces: a slot of the
+	 * application. A node, or a function that gets the way to close the menu, `{ close }`.
+	 */
+	systemMenuContent?: SystemMenuSlot;
+	/**
+	 * The right part of the header of a phone: a slot of the application, in the height of the
+	 * header. A wide screen has no header, and doesn't draw it.
+	 */
+	mobileHeaderTrailing?: ReactNode;
+
 	/** The content of the working area. */
 	children: ReactNode;
 	/** Additional CSS classes. */
 	className?: string;
-	/** The version of the application, such as 1.3.15. */
-	appVersion?: string;
 }
 
 /**
@@ -58,6 +66,12 @@ export interface AppShellProps {
  * It follows `layoutMode`:
  * - on a phone, it draws MobileTopHeader, MobileBottomNav and SystemMenuSheet;
  * - on a wide screen, it draws DesktopSidebar, which collapses into a navigation rail.
+ *
+ * **The frame is the kit's, the rest is the application's.** The shell draws the navigation of the
+ * tree it is given, the panels and how they open and collapse; what else stands in them — a
+ * switcher of a tenant, the tile of the user, the switches of the theme and the language, a search —
+ * the application puts into four slots, named by their places: `sidebarTop`, `sidebarBottom`,
+ * `systemMenuContent` and `mobileHeaderTrailing`.
  *
  * **In both layouts `main` scrolls, not the page.** The panels stand in the flow around it and
  * don't cover the content: on a phone it is a column exactly as high as the screen — the header,
@@ -76,20 +90,18 @@ export function AppShell({
 	mobileTabVariant = "segmented",
 	onSelectWorkspace,
 	onSelectModule,
-	tenantSwitcher,
-	mobileHeaderAccessory,
 	hideNavigation,
-	userTile,
-	renderUserTile,
-	onOpenSearch,
-	onSearch,
+	sidebarTop,
+	sidebarBottom,
+	systemMenuContent,
+	mobileHeaderTrailing,
 	children,
 	className,
-	appVersion,
 }: AppShellProps) {
 	const layoutMode = useLayoutMode();
 	const [isSystemMenuOpen, setIsSystemMenuOpen] = useState(false);
 	const mainRef = useRef<HTMLElement>(null);
+	useModuleLimit(workspaces);
 
 	// How many mounted screens scroll themselves, and how many of them ask for a bottom without
 	// padding. Counters, not flags: when the screen changes, the new one may claim the mode before
@@ -155,8 +167,7 @@ export function AppShell({
 				<MobileTopHeader
 					title={activeModule?.label}
 					onOpenSystemMenu={() => setIsSystemMenuOpen(true)}
-					onOpenSearch={onOpenSearch}
-					accessory={mobileHeaderAccessory}
+					trailing={mobileHeaderTrailing}
 				/>
 
 				{/* The bar of the tabs of the active module, on a phone */}
@@ -206,12 +217,10 @@ export function AppShell({
 					workspaces={workspaces}
 					activeWorkspaceId={activeWorkspaceId}
 					onSelectWorkspace={onSelectWorkspace}
-					tenantSwitcher={tenantSwitcher}
 					hideNavigation={hideNavigation}
-					userTile={userTile}
-					onSearch={onSearch}
-					appVersion={appVersion}
-				/>
+				>
+					{systemMenuContent}
+				</SystemMenuSheet>
 			</div>
 		);
 	}
@@ -229,11 +238,9 @@ export function AppShell({
 				activeTabId={activeTabId}
 				onSelectWorkspace={onSelectWorkspace}
 				onSelectModule={onSelectModule}
-				tenantSwitcher={tenantSwitcher}
 				hideNavigation={hideNavigation}
-				userTile={userTile}
-				renderUserTile={renderUserTile}
-				appVersion={appVersion}
+				top={sidebarTop}
+				bottom={sidebarBottom}
 			/>
 
 			{/* The working area of a wide screen. A screen that scrolls itself gets its

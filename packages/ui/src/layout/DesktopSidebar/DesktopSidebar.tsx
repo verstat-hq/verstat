@@ -1,11 +1,10 @@
 import { useTranslation } from "@verstat/i18n";
 import { ChevronRight, PanelLeftClose, PanelLeftOpen } from "lucide-react";
-import { type ComponentType, useEffect, useState } from "react";
+import { type ComponentType, type ReactNode, useEffect, useState } from "react";
 import { brandStorageKey } from "../../brand/brand.js";
-import { LanguageToggle } from "../../components/LanguageToggle/index.js";
-import { ThemeToggle } from "../../components/ThemeToggle/index.js";
 import { Logo } from "../../primitives/display/Logo/index.js";
 import { cn } from "../../utils/cn.js";
+import { isFilled, renderSlot } from "../slot.js";
 
 export interface NavTabItem {
 	id: string;
@@ -28,6 +27,19 @@ export interface NavWorkspaceItem {
 	modules: NavModuleItem[];
 }
 
+/** What the side panel gives a slot that is a function. */
+export interface SidebarSlotState {
+	/** The panel is collapsed into a rail of icons, about 72 px wide. */
+	collapsed: boolean;
+}
+
+/**
+ * A slot of the side panel, which the application fills: a node, drawn as it is whether the panel
+ * is expanded or collapsed, or a function of the panel's state, for content that changes in the
+ * rail — an icon in place of a name, or nothing.
+ */
+export type SidebarSlot = ReactNode | ((state: SidebarSlotState) => ReactNode);
+
 export interface DesktopSidebarProps {
 	/** The workspaces the user can open. */
 	workspaces: NavWorkspaceItem[];
@@ -41,8 +53,6 @@ export interface DesktopSidebarProps {
 	onSelectWorkspace?: (workspaceId: string) => void;
 	/** Called when the module or the tab changes. */
 	onSelectModule?: (workspaceId: string, moduleId: string, tabId?: string) => void;
-	/** The slot of the switcher of tenants. */
-	tenantSwitcher?: React.ReactNode;
 	/**
 	 * Hides the navigation of the tenant's workspaces entirely: when there is no tenant yet, or while
 	 * one is being created.
@@ -52,11 +62,13 @@ export interface DesktopSidebarProps {
 	collapsed?: boolean;
 	/** Called when the collapsed state changes. */
 	onCollapseChange?: (collapsed: boolean) => void;
-	/** The tile of the user's profile, as a node or as a function of the collapsed state. */
-	userTile?: React.ReactNode;
-	renderUserTile?: (collapsed: boolean) => React.ReactNode;
-	/** The version of the application, such as 1.3.15. */
-	appVersion?: string;
+	/** The top of the panel, under the logo: a slot of the application, such as a switcher. */
+	top?: SidebarSlot;
+	/**
+	 * The bottom of the panel, above the button that collapses it: a slot of the application, such
+	 * as the tile of the user.
+	 */
+	bottom?: SidebarSlot;
 }
 
 /**
@@ -67,12 +79,16 @@ export interface DesktopSidebarProps {
 const storageKey = () => brandStorageKey("sidebar_collapsed");
 
 /**
- * DesktopSidebar — the side panel of a wide screen (768 px and wider), which expands and
- * collapses. It holds:
- * 1. The switcher of tenants, under the logo.
+ * DesktopSidebar — the side panel of a wide screen (`layoutMode === 'desktop'`), which expands and
+ * collapses. The frame is the kit's, and the rest is the application's:
+ * 1. The logo of the brand, and under it the slot `top`.
  * 2. The whole tree of workspaces, as an accordion.
- * 3. The switches of the theme and the language, and the tile of the user's profile, in the footer.
- * 4. The collapse into a navigation rail, icons only, with the state kept.
+ * 3. The slot `bottom`, then the button that collapses the panel into a rail of icons, with the
+ *    state kept.
+ *
+ * The frame draws no switch of the theme or of the language, no tile of the user and no version:
+ * what an application has of them goes into its slots, which get the collapsed state when they are
+ * functions.
  */
 export function DesktopSidebar({
 	workspaces,
@@ -81,13 +97,11 @@ export function DesktopSidebar({
 	activeTabId,
 	onSelectWorkspace: _onSelectWorkspace,
 	onSelectModule,
-	tenantSwitcher,
 	hideNavigation,
 	collapsed: controlledCollapsed,
 	onCollapseChange,
-	userTile,
-	renderUserTile,
-	appVersion,
+	top,
+	bottom,
 }: DesktopSidebarProps) {
 	const { t } = useTranslation("ui");
 
@@ -98,6 +112,9 @@ export function DesktopSidebar({
 	});
 
 	const isCollapsed = controlledCollapsed ?? internalCollapsed;
+	const slotState: SidebarSlotState = { collapsed: isCollapsed };
+	const topContent = renderSlot(top, slotState);
+	const bottomContent = renderSlot(bottom, slotState);
 
 	function toggleCollapse() {
 		const nextState = !isCollapsed;
@@ -129,14 +146,13 @@ export function DesktopSidebar({
 				isCollapsed ? "w-18" : "w-64",
 			)}
 		>
-			{/* 1. The header: the logo and the switcher of tenants */}
+			{/* 1. The header: the logo, and the top slot under it */}
 			<div className="flex flex-col border-b border-outline-variant p-4">
 				<div className="flex items-center justify-between">
 					<Logo collapsed={isCollapsed} size="md" />
 				</div>
 
-				{/* The dropdown of tenants: the slot of the switcher */}
-				{!isCollapsed && tenantSwitcher && <div className="mt-3">{tenantSwitcher}</div>}
+				{isFilled(topContent) && <div className="mt-3">{topContent}</div>}
 			</div>
 
 			{/* 2. The navigation: every workspace, as an accordion */}
@@ -233,7 +249,7 @@ export function DesktopSidebar({
 																className={cn(
 																	"rounded-compact px-2 py-0.5 text-[10px] font-bold",
 																	isActiveModule
-																		? "bg-white/20 text-white"
+																		? "bg-on-primary/20 text-on-primary"
 																		: "bg-surface-container-highest text-on-surface-variant",
 																)}
 															>
@@ -284,19 +300,9 @@ export function DesktopSidebar({
 				</div>
 			)}
 
-			{/* 3. The footer: the switches of the theme and the language (expanded only), the
-			    profile, the collapse */}
+			{/* 3. The footer: the bottom slot, then the collapse */}
 			<div className="border-t border-outline-variant p-3 flex flex-col gap-2">
-				{/* The switches of the theme and the language, hidden when collapsed */}
-				{!isCollapsed && (
-					<div className="grid grid-cols-2 gap-1.5">
-						<ThemeToggle />
-						<LanguageToggle />
-					</div>
-				)}
-
-				{/* The tile of the user's profile */}
-				{renderUserTile ? renderUserTile(isCollapsed) : userTile}
+				{isFilled(bottomContent) && <div>{bottomContent}</div>}
 
 				{/* The button that collapses the panel into a navigation rail */}
 				<button
@@ -314,13 +320,6 @@ export function DesktopSidebar({
 						</>
 					)}
 				</button>
-
-				{/* The version of the application */}
-				{appVersion && !isCollapsed && (
-					<div className="text-center text-[10px] font-medium text-on-surface-variant/70 pt-0.5">
-						v{appVersion}
-					</div>
-				)}
 			</div>
 		</aside>
 	);

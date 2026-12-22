@@ -5,7 +5,7 @@ import {
 	Select,
 	Switch,
 	TimePicker,
-	useIsMobile,
+	useLayoutMode,
 } from "@verstat/ui";
 import { toIsoDateTime, toTimeString } from "@verstat/values";
 import { useId } from "react";
@@ -25,7 +25,7 @@ export function ControlRenderer({
 	// The name of a prop is not unique on a page: a page can have two showcases, both with `size`.
 	const scope = useId();
 	const controlId = `${scope}control-${name}`;
-	const isMobile = useIsMobile();
+	const isMobile = useLayoutMode() === "mobile";
 
 	const selectItems = options ? options.map((opt) => ({ value: opt, label: opt })) : [];
 	const currentVal = String(value ?? options?.[0] ?? "");

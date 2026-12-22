@@ -1,11 +1,18 @@
 ---
 type: component
-description: MobileBottomNav — the bottom navigation of a phone, up to five modules of the current workspace with their counters, and the handle and the swipe up that open the system menu. Read before you change the navigation of a phone.
+description: MobileBottomNav — the bottom navigation of a phone, a part of the frame of AppShell with no slots — up to five modules of the current workspace with their counters, and the handle and the swipe up that open the system menu. Read before you change the navigation of a phone.
 ---
 
 # MobileBottomNav
 
 The bottom navigation of a phone, `layoutMode === "mobile"`: the modules of the current workspace. It stands in the flow of the layout (`shrink-0`), with no `position: fixed`: the column of `AppShell`, as high as the screen, holds it at the bottom. `AppShell` draws it: `node_modules/@verstat/ui/docs/components/app-shell.md`. Its modules are the items of `DesktopSidebar`: `node_modules/@verstat/ui/docs/components/desktop-sidebar.md`.
+
+## In the frame of the navigation
+
+The bottom navigation is one of the six parts of the frame of `AppShell`, the last row of a phone.
+
+- **The frame keeps here:** up to five modules of the active workspace, from the tree the application gives, and the handle and the swipe up, which open the system menu.
+- **No slots:** the bar draws only the modules it is given. What concerns the whole application goes into the system menu, through its content, and a screen's own actions into the floating toolbar of the component that needs them.
 
 ## Examples
 
@@ -39,7 +46,7 @@ const modules = [
 
 ## Behavior
 
-- **Up to five modules** of the current workspace, with no central button of an action; the modules after the fifth are not shown.
+- **Up to five modules** of the current workspace, with no central button of an action; the modules after the fifth are not shown. A workspace has at most five modules: in development, `AppShell` writes an error to the console for a workspace with more, `node_modules/@verstat/ui/docs/components/app-shell.md`.
 - **The handle `—`** at the top tells the user that the panel can be swiped up. A swipe up of more than 40 px, or a tap on the handle, opens the system menu, `SystemMenuSheet`.
 - **A short vibration** confirms the swipe on a phone that supports it, `navigator.vibrate(15)`.
 - **A counter** of `0` is not drawn.

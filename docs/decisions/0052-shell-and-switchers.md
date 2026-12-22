@@ -1,12 +1,12 @@
 ---
 type: decision
-description: The shell of an application, AppShell, draws no level with a single item, so that one workspace has neither a switcher nor a header; it switches workspaces on a phone only in its system menu, with the label of the section in the header, draws a search only when the application gives a handler, and draws the items of navigation it is given, which no role or permission adds or removes; on a phone it is a column as high as the screen in which only main scrolls, and a screen may scroll itself and ask for a bottom without padding. Read before changing the shell, its panels, its switchers or its search, or giving a screen a scroll of its own.
+description: The shell of an application, AppShell, draws no level with a single item, so that one workspace has neither a switcher nor a header; it switches workspaces on a phone only in its system menu, with the label of the section in the header, draws no search and no switcher of a context of its own, which an application puts into the slots of the shell, and draws the items of navigation it is given, which no role or permission adds or removes; on a phone it is a column as high as the screen in which only main scrolls, and a screen may scroll itself and ask for a bottom without padding. Read before changing the shell, its panels, its switchers, its slots or a search in it, or giving a screen a scroll of its own.
 status: accepted
 date: 2026-09-19
 related: [docs/decisions/0043-package-boundaries.md, docs/decisions/0046-navigation.md, docs/decisions/0047-environment-and-device.md, docs/decisions/0048-input-and-gestures.md, docs/decisions/0053-floating-toolbar.md, docs/decisions/0054-table-and-virtual-list.md, docs/decisions/0056-framework-site.md, docs/kit/manual-tests/app-shell.md, packages/ui/docs/components/app-shell.md]
 ---
 
-# 0052. The shell: no level with a single item, the switcher of workspaces only in the system menu, a search only with a handler, and only the working area scrolls
+# 0052. The shell: no level with a single item, the switcher of workspaces only in the system menu, a search only from the application, and only the working area scrolls
 
 ## Context
 
@@ -54,7 +54,7 @@ Later, the layout raised three more questions.
 
 ## Decision
 
-The maintainer decided the level of a workspace, its switcher, the search and the workstations on 2026-09-19, and the layout of a phone on 2026-10-07. The agent proposed a screen's own scroll, which the maintainer accepted on 2026-10-15, and recommended its bottom without padding, which the maintainer accepted on 2026-10-18. On 2026-11-25 the maintainer decided that navigation is not built dynamically.
+The maintainer decided the level of a workspace, its switcher, the search and the workstations on 2026-09-19, and the layout of a phone on 2026-10-07. The agent proposed a screen's own scroll, which the maintainer accepted on 2026-10-15, and recommended its bottom without padding, which the maintainer accepted on 2026-10-18. On 2026-11-25 the maintainer decided that navigation is not built dynamically, and on 2026-12-22 that the search and the switchers of a context are the application's, in the slots of the shell.
 
 ### The level of a workspace
 
@@ -65,10 +65,11 @@ The maintainer decided the level of a workspace, its switcher, the search and th
 
 - **The switcher of workspaces is only in the system menu of a phone.** The header of a phone has none. A wide screen never had a switcher: the header of a workspace in the side panel folds its accordion and navigates nowhere, and a workspace is chosen together with one of its modules.
 - **The header of a phone shows the label of the current section** in place of the switcher: the label of the active module. It is not a control, but the answer to "where am I": on a phone the place is otherwise shown only by the highlight in the bottom navigation, and the bar of the tabs is gone where a module has a single tab.
+- **A switcher of a context is the application's** (the maintainer, 2026-12-22), such as that of the tenant of a product or of the version of a site: the shell draws none, and the application puts it into the slots of the shell it chooses — at the top of the side panel, into the content of the system menu, or into the right part of the header of a phone ([0046](0046-navigation.md)).
 
 ### The search
 
-- **The search is drawn only when the application gives a handler:** the magnifier of the header with `onOpenSearch`, and the search line of the system menu with `onSearch`. A control that looks working and does nothing is worse than none: it promises a function that isn't there. The code of the search stays in the shell, and turns on as soon as a product has something to search.
+- **The shell draws no search** (the maintainer, 2026-12-22). An application that searches puts its control into a slot of the shell: its button into the right part of the header of a phone, its line into the content of the system menu or at the top of the side panel ([0046](0046-navigation.md)). A control that looks working and does nothing is worse than none, as it promises a function that isn't there, and a slot left empty draws nothing.
 
 ### Workstations, roles and permissions
 
@@ -103,10 +104,10 @@ How the components behave, with their props: [AppShell](../../packages/ui/docs/c
 
 - An application with one workspace shows no switcher of one item: not in the system menu, not in the header and not in the side panel.
 - The switcher of workspaces is in one place instead of two, and it is the place that the decision on navigation named the single system menu ([0046](0046-navigation.md)).
-- The dead search went out of all four applications without being deleted: the code stays, and only the control goes out.
+- The dead search went out of all four applications. Its code stayed in the shell, waiting for a product with something to search, until the search left the shell for its slots on 2026-12-22.
 - The two workstations of a product came with no new level of the shell and no change of the scheme of addresses.
 - On a phone, an application with several workspaces switches them only in the system menu, two taps more than from the header. One product had two then, the second of them the sandbox of the kit, and has had one since 2026-12-01, when the sandbox moved to the framework's site ([0056](0056-framework-site.md)); the site itself has several.
-- The header of a phone is nearly empty: until a product gives a search, it holds the button of the menu and the label of the section, and a spacer stands in place of the button on the right, so that the label stays in the middle.
+- The header of a phone is nearly empty: until an application puts something into its right part, it holds the button of the menu and the label of the section, and a spacer as wide as the button of the menu stands on the right, so that the label stays in the middle.
 - The layout of a phone was checked on 2026-10-07 in the simulator of an iPhone 17 with iOS 26.5, and in four front ends at a width of 375 px, by the checklist of the shell, [AppShell](../kit/manual-tests/app-shell.md):
   - the toolbar of a long list holds above the bottom navigation, and the limit that the decision on the toolbar had written down is lifted ([0053](0053-floating-toolbar.md));
   - with the keyboard of iOS open, the navigation goes behind the keyboard instead of rising into the middle of the screen. To show a field, Safari moves the page for that time, and the header goes up; when the keyboard closes, everything is back in its place;
@@ -116,9 +117,9 @@ How the components behave, with their props: [AppShell](../../packages/ui/docs/c
 - A pull to refresh in Chrome on Android starts from the scroll of the document, by the known behavior of Chrome, and so stops working with a `main` that scrolls. It was not checked: there was no Android device at hand.
 - On a screen that scrolls itself, the reset of the scroll on a change of the section does nothing: there is nothing to scroll in `main`, and the screen keeps its own areas.
 - The users of the mode are in the UI by model of the repository the framework came from: the screen of a collection on a wide screen, with its table, and on a phone, with its virtual list under the floating toolbar, which asks for the bottom without padding.
-- No test holds the hidden level of a workspace or the conditional search, so a regression of them is caught only by eye; the tests of the shell hold the mode of a screen's own scroll, the labels of the side panel and the counters of zero in the navigation.
+- No test holds the hidden level of a single workspace, so a regression of it is caught only by eye. The tests of the shell hold the mode of a screen's own scroll, the labels of the side panel, the counters of zero in the navigation, the slots in either layout, the error for a workspace of more than five modules, and that the frame draws no search and no switch of its own.
 - The kit has no notion of a workstation: a workstation is a workspace of the top level, and "workstation" is the product's word.
-- The labels of the search stay in the kit's dictionary, `nav.quickSearch` and `systemMenu.searchPlaceholder`, and are shown only when an application gives a search.
+- The labels of the search, `nav.quickSearch` and `systemMenu.searchPlaceholder`, left the kit's dictionary with the search on 2026-12-22, and so did the headings of the menu, `systemMenu.account` and `systemMenu.settings`: the menu holds the application's content under no heading of the kit.
 
 ## History
 
@@ -129,3 +130,4 @@ How the components behave, with their props: [AppShell](../../packages/ui/docs/c
 - 2026-11-25: permissions don't cut the menu either. The record had said that a section disappears without a permission, and that what a workstation holds is crossed with the permissions; but no application built its menu by permissions, and the items of navigation had no field for one. The maintainer decided that navigation is not built dynamically, and the record was brought to the code.
 - 2026-12-01: the product with two workspaces kept one, as the sandbox of the kit moved to the framework's site ([0056](0056-framework-site.md)).
 - 2026-12-22: moved to the framework with the kit. The kit knows no tenants, roles or permissions, and gets the items of navigation through its props ([0043](0043-package-boundaries.md)), so what the record says of workstations and permissions is how a product composes those items, not what the kit knows. What the record said of the documents that were to follow it, and of a warning of the check of translations on the labels of the search, is left out.
+- 2026-12-22: the search and the switchers of a context left the shell for the slots of the application ([0046](0046-navigation.md)). The shell draws no magnifier in the header of a phone and no search line in its system menu, and its props `onOpenSearch` and `onSearch` are gone, with the code that waited for a product to search.

@@ -9,7 +9,7 @@ A field that picks from a list. The list is virtualized, so its size is not limi
 
 - It takes every property of `FormFieldProps` — `label`, `required`, `helperText`, `errorMessage`, `fullWidth` and the others — and wraps itself in `FormField` when it needs one.
 - It works on its own, `<Select label="…" />`, and inside a parent `<FormField>`.
-- On a desktop, wider than 768 px, the list opens in a Radix `Popover` under the trigger; on a phone, 768 px wide or less, in a `BottomSheet` that slides up from the bottom of the screen.
+- In the layout of a desktop the list opens in a Radix `Popover` under the trigger; in that of a phone, in a `BottomSheet` that slides up from the bottom of the screen. The layout mode is that of the environment, `useLayoutMode()`, by which `AppShell` draws its navigation too, so a `Select` needs an `EnvironmentProvider` above it, and throws without one: `node_modules/@verstat/ui/docs/environment.md`.
 - **It knows nothing of where its items come from.** `items`, `loading` and `action` come from outside, and the component only shows them.
 
 ## Examples

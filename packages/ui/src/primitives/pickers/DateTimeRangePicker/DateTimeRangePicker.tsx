@@ -13,10 +13,10 @@ import { differenceInCalendarDays, startOfMonth, subMonths } from "date-fns";
 import { CalendarClock, ChevronDown, XCircle } from "lucide-react";
 import type React from "react";
 import { useEffect, useId, useMemo, useState } from "react";
+import { useLayoutMode } from "../../../environment/useLayoutMode.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
 import { useDateFormatter } from "../../../utils/use-date-formatter.js";
-import { useIsMobile } from "../../../utils/use-is-mobile.js";
 import { FormField, type FormFieldProps } from "../../controls/FormField/index.js";
 import { Input } from "../../controls/Input/index.js";
 import { CalendarGrid } from "../CalendarGrid/index.js";
@@ -197,7 +197,7 @@ export function DateTimeRangePicker(props: DateTimeRangePickerProps): React.Reac
 	const dateFieldPlaceholder = dateFieldPlaceholderProp ?? t("datePicker.placeholder");
 	const startLabel = startLabelProp ?? t("dateTimeRangePicker.start");
 	const endLabel = endLabelProp ?? t("dateTimeRangePicker.end");
-	const isMobile = useIsMobile();
+	const isMobile = useLayoutMode() === "mobile";
 	const activeTimeZone = customTimeZone ?? formatter.timeZone;
 	// The tenant's today for this render: the keys in the field and in the list unfold from it.
 	const today = todayInZone(activeTimeZone);

@@ -1,11 +1,27 @@
 ---
 type: component
-description: DesktopSidebar — the side panel of navigation on a wide screen, with the logo, the switcher of tenants, the workspaces as an accordion with their modules and the tabs of the active one, the switches of the theme and the language and the user's tile, which collapses into a rail of icons and keeps that state; and the items of navigation, which AppShell takes too. Read before you change the navigation of a wide screen, or describe the workspaces, modules and tabs of an application.
+description: DesktopSidebar — the side panel of navigation on a wide screen, a part of the frame of AppShell — the logo of the brand, the workspaces as an accordion with their modules and the tabs of the active one, and the collapse into a rail of icons, which keeps its state — with two slots of the application, at its top and its bottom, each a node or a function of the collapsed state; and the items of navigation, which AppShell takes too. Read before you change the navigation of a wide screen, put a control into the side panel, or describe the workspaces, modules and tabs of an application.
 ---
 
 # DesktopSidebar
 
 The side panel of navigation on a wide screen, `layoutMode === "desktop"`. `AppShell` draws it: `node_modules/@verstat/ui/docs/components/app-shell.md`.
+
+## In the frame of the navigation
+
+The side panel is one of the six parts of the frame of `AppShell`, and the only one of a wide screen.
+
+- **The frame keeps here:** the logo of the brand, which `configureBrand` sets; the tree of the navigation, every workspace as an accordion of its modules, with the tabs of the active module under it; and the collapse into a rail of icons, with its state kept.
+- **Two slots of the application:** `top`, under the logo, and `bottom`, above the button that collapses the panel; through `AppShell`, `sidebarTop` and `sidebarBottom`. What goes there is the product's, such as a switcher of a tenant at the top, and the tile of the user with `ThemeToggle` and `LanguageToggle` at the bottom: the panel draws no switch, no tile and no version of its own.
+- **A slot is a `SidebarSlot`:** a node, drawn as it is in both states, or a function of the panel's state, which gets `{ collapsed }` and draws what fits a rail about 72 px wide — an icon in place of a name, an avatar in place of a tile — or `null`, to draw nothing there. A node knows nothing of the rail: in the rail it is as wide as it is.
+
+```ts
+interface SidebarSlotState {
+  collapsed: boolean; // the panel is a rail of icons
+}
+
+type SidebarSlot = ReactNode | ((state: SidebarSlotState) => ReactNode);
+```
 
 ## Examples
 
@@ -29,8 +45,12 @@ const workspaces: NavWorkspaceItem[] = [
   activeWorkspaceId="work"
   activeModuleId="calendar"
   onSelectModule={(workspaceId, moduleId, tabId) => navigate(workspaceId, moduleId, tabId)}
+  top={({ collapsed }) => (collapsed ? null : <TenantSwitcher />)}
+  bottom={({ collapsed }) => <UserTile compact={collapsed} />}
 />
 ```
+
+`TenantSwitcher` and `UserTile` are the product's own components.
 
 ## Properties
 
@@ -42,13 +62,11 @@ const workspaces: NavWorkspaceItem[] = [
 | `activeTabId` | `string` | — | The active tab of the active module |
 | `onSelectModule` | `(workspaceId: string, moduleId: string, tabId?: string) => void` | — | Called when the user chooses a module, with its first tab, or a tab of the active module |
 | `onSelectWorkspace` | `(workspaceId: string) => void` | — | Accepted and not called: the side panel chooses a workspace only together with a module of it, through `onSelectModule` |
-| `tenantSwitcher` | `ReactNode` | — | The switcher of tenants, under the logo; not shown when the panel is collapsed |
-| `hideNavigation` | `boolean` | — | Hides the workspaces entirely: for a user with no tenant yet, or while one is being created |
+| `hideNavigation` | `boolean` | — | Hides the workspaces entirely: for a user with no tenant yet, or while one is being created. The logo, the slots and the collapse stay |
 | `collapsed` | `boolean` | — | The collapsed state, given from outside. Without it, the panel keeps the state itself, in `localStorage` |
 | `onCollapseChange` | `(collapsed: boolean) => void` | — | Called with the new state when the button at the bottom is pressed |
-| `userTile` | `ReactNode` | — | The tile of the user's profile, in the footer |
-| `renderUserTile` | `(collapsed: boolean) => ReactNode` | — | Draws the tile by the collapsed state; takes the place of `userTile` |
-| `appVersion` | `string` | — | The version of the application, shown as `v1.3.15` under the button; not shown when the panel is collapsed |
+| `top` | `SidebarSlot` | — | The top of the panel, under the logo: a slot of the application |
+| `bottom` | `SidebarSlot` | — | The bottom of the panel, above the button that collapses it: a slot of the application |
 
 ### The items of navigation
 
@@ -58,7 +76,7 @@ const workspaces: NavWorkspaceItem[] = [
 |---|---|---|---|
 | `NavWorkspaceItem` | `id`, `label` | `string` | The workspace and its name |
 | | `icon` | `ComponentType<{ className?: string }>` | An icon before the name, optional |
-| | `modules` | `NavModuleItem[]` | Its modules |
+| | `modules` | `NavModuleItem[]` | Its modules, at most five: a phone shows five |
 | `NavModuleItem` | `id`, `label` | `string` | The module and its name |
 | | `icon` | `ComponentType<{ className?: string }>` | Its icon, required: a collapsed panel and the bottom navigation of a phone show it |
 | | `tabs` | `NavTabItem[]` | Its tabs, optional |
@@ -70,13 +88,13 @@ An icon is a component, such as an icon of `@verstat/ui/icons`: `icon: CalendarD
 
 ## Variants
 
-- **Expanded**, about 256 px wide: the logo with the name, the switcher of tenants, the workspaces, their modules and the tabs of the active module, the switches of the theme and the language, the user's tile, the button that collapses the panel, and the version.
-- **Collapsed into a navigation rail**, about 72 px wide: the logo, the icons of the modules with their names as tooltips, the user's tile and the button that expands the panel.
+- **Expanded**, about 256 px wide: the logo with the name, the top slot, the workspaces, their modules and the tabs of the active module, the bottom slot, and the button that collapses the panel.
+- **Collapsed into a navigation rail**, about 72 px wide: the logo, the icons of the modules with their names as tooltips, what the slots draw for the rail, and the button that expands the panel.
 
 ## Behavior
 
 - **The button at the bottom** collapses and expands the panel. Its labels come from the kit's own dictionary, `sidebar.collapse` and `sidebar.expand` of the namespace `ui`: the panel reads no namespace of the application.
-- **The state is kept** in `localStorage` under `<storagePrefix>_sidebar_collapsed`, with the prefix that `configureBrand` sets, unless the application controls it with `collapsed`.
+- **The state is kept** in `localStorage` under `<storagePrefix>_sidebar_collapsed`, with the prefix that `configureBrand` sets, unless the application controls it with `collapsed`. Collapsing is the panel's own task: `AppShell` passes no state of it.
 - **A degenerate level is not drawn:** with one workspace there is no header of an accordion at all, and its modules take its place.
 - **The header of a workspace** folds and unfolds its modules, and navigates nowhere. The accordion of the active workspace is open, and the accordion of a workspace that becomes active opens.
-- The switches of the theme and the language: `node_modules/@verstat/ui/docs/components/theme-toggle.md` and `node_modules/@verstat/ui/docs/components/language-toggle.md`.
+- **An empty slot takes no room:** a slot that draws nothing, such as a function that gives `null` in the rail, gets no wrapper and no margin.

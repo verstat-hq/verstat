@@ -4,7 +4,7 @@ import {
 	Button,
 	FloatingToolbar,
 	type ToolbarIconAction,
-	useIsMobile,
+	useLayoutMode,
 } from "@verstat/ui";
 import {
 	ArrowLeft,
@@ -302,7 +302,7 @@ function ListDemo(): React.ReactElement {
 	const [byYear, setByYear] = useState(false);
 	const [selected, setSelected] = useState<Set<string>>(new Set());
 	const [log, setLog] = useState(NO_ACTION);
-	const isMobile = useIsMobile();
+	const isMobile = useLayoutMode() === "mobile";
 
 	// By the title, the language of the interface sorts: each has its own alphabet.
 	const q = query.trim().toLowerCase();
@@ -454,7 +454,7 @@ function PassportDemo(): React.ReactElement | null {
 	const books = useMemo(() => buildBooks(t), [t]);
 	const [index, setIndex] = useState(4);
 	const [log, setLog] = useState(NO_ACTION);
-	const isMobile = useIsMobile();
+	const isMobile = useLayoutMode() === "mobile";
 	const book = books[index];
 
 	// The arrows keep the position inside the list, so there is always a book here.

@@ -1,9 +1,10 @@
 // @vitest-environment happy-dom
-import { cleanup } from "@testing-library/react";
+import { cleanup, fireEvent, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { BUILD_NAME } from "../../app/site";
 import { KIT_WORKSPACE } from "../../app/structure";
-import { SUPPORTED_LANGUAGES } from "../../i18n/config";
-import { consoleErrors, expectClean, openPage, pathsOf } from "../../testing/site-pages";
+import i18n, { SUPPORTED_LANGUAGES } from "../../i18n/config";
+import { consoleErrors, expectClean, openPage, pathsOf, settle } from "../../testing/site-pages";
 
 /**
  * The smoke test of the kit: every page of a stand opens in both languages in the real frame of the
@@ -17,6 +18,22 @@ import { consoleErrors, expectClean, openPage, pathsOf } from "../../testing/sit
 vi.setConfig({ testTimeout: 30_000 });
 
 const paths = pathsOf([KIT_WORKSPACE]);
+
+/** The name of the switcher of versions for a screen reader, in the language of the page. */
+function versionSwitcherName(): string {
+	const name = BUILD_NAME === "next" ? i18n.t("shell:next") : BUILD_NAME;
+	return i18n.t("shell:versionOf", { name });
+}
+
+/** The switch of the theme, by its name in either theme. */
+function themeSwitchName(): RegExp {
+	return new RegExp(`^(${i18n.t("ui:theme.toggleDark")}|${i18n.t("ui:theme.toggleLight")})$`);
+}
+
+/** The switch of the language, an icon: its name goes on with the current language. */
+function languageSwitchName(): RegExp {
+	return new RegExp(`^${i18n.t("ui:language.toggle")}`);
+}
 
 afterEach(() => {
 	cleanup();
@@ -35,11 +52,35 @@ describe("the pages of the kit open", () => {
 			expectClean();
 		});
 
-		it("the header of a phone holds the switcher of versions", async () => {
-			await openPage("/kit/input/button", language, 390);
+		it("the top of the side panel holds the switcher of versions, its bottom the theme and the language", async () => {
+			await openPage("/kit/input/button", language);
+			const panel = document.querySelector<HTMLElement>("aside");
+			if (panel === null) throw new Error("A wide screen draws no side panel");
 
 			expectClean();
-			expect(document.querySelector("header button[aria-label]")).not.toBeNull();
+			expect(within(panel).getByRole("button", { name: versionSwitcherName() })).toBeTruthy();
+			expect(within(panel).getByRole("button", { name: themeSwitchName() })).toBeTruthy();
+			expect(within(panel).getByRole("button", { name: languageSwitchName() })).toBeTruthy();
+		});
+
+		it("the header of a phone holds the switcher of versions, and its menu the theme and the language", async () => {
+			await openPage("/kit/input/button", language, 390);
+			const header = document.querySelector<HTMLElement>("header");
+			if (header === null) throw new Error("A phone draws no header");
+			expect(within(header).getByRole("button", { name: versionSwitcherName() })).toBeTruthy();
+
+			fireEvent.click(
+				within(header).getByRole("button", { name: i18n.t("ui:nav.openSystemMenu") }),
+			);
+			await settle();
+			const menu = document.querySelector<HTMLElement>("[data-vaul-drawer]");
+			if (menu === null) throw new Error("The system menu didn't open");
+
+			expectClean();
+			expect(within(menu).getByRole("button", { name: themeSwitchName() })).toBeTruthy();
+			expect(within(menu).getByRole("button", { name: languageSwitchName() })).toBeTruthy();
+			// The header already shows the version: the menu doesn't repeat it.
+			expect(within(menu).queryByRole("button", { name: versionSwitcherName() })).toBeNull();
 		});
 	});
 });

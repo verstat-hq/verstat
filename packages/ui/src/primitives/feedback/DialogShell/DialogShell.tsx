@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { useIsMobile } from "../../../utils/use-is-mobile.js";
+import { useLayoutMode } from "../../../environment/useLayoutMode.js";
 import { BottomSheet } from "../BottomSheet/index.js";
 import { Modal, type ModalSize } from "../Modal/index.js";
 import type { OverlayAction } from "../overlay-types.js";
@@ -59,8 +59,9 @@ export interface DialogShellProps {
  * DialogShell — the adaptive shell of a dialog: `Modal` on a desktop, `BottomSheet` on
  * mobile.
  *
- * The choice is made with `useIsMobile()` — the same hook as in `Select`: if a select on
- * this screen opens a sheet, the shell opens one too.
+ * The choice is made by the layout mode of the environment, `useLayoutMode()` — the same rule
+ * as in `AppShell` and `Select`: if the shell of the application is that of a phone, and a
+ * select on this screen opens a sheet, the dialog opens one too.
  *
  * The shell doesn't know its content: a choice from a list, a view, a confirmation with
  * details. A form is its special case, `FormShell`: it adds being non-dismissible by
@@ -85,7 +86,7 @@ export interface DialogShellProps {
  */
 export const DialogShell = forwardRef<HTMLDivElement, DialogShellProps>(
 	({ modalSize, children, ...props }, ref) => {
-		const isMobile = useIsMobile();
+		const isMobile = useLayoutMode() === "mobile";
 
 		if (isMobile) {
 			return (

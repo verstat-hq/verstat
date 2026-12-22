@@ -2,9 +2,9 @@ import * as Popover from "@radix-ui/react-popover";
 import { useTranslation } from "@verstat/i18n";
 import { Check, ChevronDown, X } from "lucide-react";
 import { forwardRef, useId, useState } from "react";
+import { useLayoutMode } from "../../../environment/useLayoutMode.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
-import { useIsMobile } from "../../../utils/use-is-mobile.js";
 import { cva } from "../../../utils/variants.js";
 import {
 	FormField,
@@ -132,7 +132,7 @@ const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(
 	) => {
 		const { t } = useTranslation("ui");
 		const [isOpen, setIsOpen] = useState(false);
-		const isMobile = useIsMobile();
+		const isMobile = useLayoutMode() === "mobile";
 		const formFieldContext = useFormField();
 
 		const generatedId = useId();

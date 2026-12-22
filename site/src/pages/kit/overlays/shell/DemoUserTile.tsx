@@ -7,9 +7,9 @@ export interface DemoUserTileProps {
 }
 
 /**
- * A placeholder of the tile of the profile, for the slots `userTile` and `renderUserTile`. The real
- * tile comes from the application; `collapsed` gets here only through `renderUserTile`, since a node
- * from `userTile` knows nothing of the rail.
+ * A placeholder of the tile of the profile, for the slots of the shell: the bottom of the side panel
+ * and the content of the system menu. The real tile comes from the application; `collapsed` gets
+ * here only through a slot that is a function, since a node knows nothing of the rail.
  */
 export function DemoUserTile({ collapsed = false }: DemoUserTileProps): React.ReactElement {
 	const { t } = useTranslation("kitOverlays");

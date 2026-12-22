@@ -5,7 +5,8 @@ import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { uiLocales } from "../../locales/index.js";
 import { DesktopSidebar } from "./DesktopSidebar.js";
 
-// Only the namespace of the kit is registered: an application's own namespaces are not there.
+// Only the namespace of the kit is registered: an application's own namespaces are not there. Two
+// languages, so that a switch of the language would have something to switch.
 beforeAll(() => {
 	setupI18n({
 		supportedLngs: [AppLanguage.Uk, AppLanguage.En],
@@ -19,6 +20,16 @@ beforeAll(() => {
 
 afterEach(cleanup);
 
+/** The button that collapses and expands the panel. */
+function collapseButton(): HTMLElement {
+	return screen.getByRole("button", { name: /^(Згорнути|Розгорнути)$/ });
+}
+
+/** Whether a node stands before another one in the document. */
+function isBefore(node: Node, other: Node): boolean {
+	return Boolean(node.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING);
+}
+
 describe("DesktopSidebar", () => {
 	it("labels the button of an expanded panel from the dictionary of the kit", () => {
 		render(<DesktopSidebar workspaces={[]} activeWorkspaceId="" activeModuleId="" />);
@@ -31,5 +42,66 @@ describe("DesktopSidebar", () => {
 		render(<DesktopSidebar workspaces={[]} activeWorkspaceId="" activeModuleId="" collapsed />);
 
 		expect(screen.getByRole("button", { name: "Розгорнути" })).toBeTruthy();
+	});
+});
+
+describe("DesktopSidebar — the slots of the application", () => {
+	it("draws the top under the logo, and the bottom above the button that collapses the panel", () => {
+		render(
+			<DesktopSidebar
+				workspaces={[]}
+				activeWorkspaceId=""
+				activeModuleId=""
+				top={<span>a switcher</span>}
+				bottom={<span>a tile</span>}
+			/>,
+		);
+		const top = screen.getByText("a switcher");
+		const bottom = screen.getByText("a tile");
+
+		expect(isBefore(top, bottom)).toBe(true);
+		expect(isBefore(bottom, collapseButton())).toBe(true);
+	});
+
+	it.each([false, true])(
+		"gives a slot that is a function its state, collapsed: %s",
+		(collapsed) => {
+			render(
+				<DesktopSidebar
+					workspaces={[]}
+					activeWorkspaceId=""
+					activeModuleId=""
+					collapsed={collapsed}
+					top={(state) => <span>top, collapsed: {String(state.collapsed)}</span>}
+					bottom={(state) => <span>bottom, collapsed: {String(state.collapsed)}</span>}
+				/>,
+			);
+
+			expect(screen.getByText(`top, collapsed: ${collapsed}`)).toBeTruthy();
+			expect(screen.getByText(`bottom, collapsed: ${collapsed}`)).toBeTruthy();
+		},
+	);
+
+	it("draws a slot that is a node as it is, in the rail too", () => {
+		render(
+			<DesktopSidebar
+				workspaces={[]}
+				activeWorkspaceId=""
+				activeModuleId=""
+				collapsed
+				top={<span>a switcher</span>}
+				bottom={<span>a tile</span>}
+			/>,
+		);
+
+		expect(screen.getByText("a switcher")).toBeTruthy();
+		expect(screen.getByText("a tile")).toBeTruthy();
+	});
+
+	it("draws no switch of the theme or of the language of its own: they are the application's", () => {
+		render(<DesktopSidebar workspaces={[]} activeWorkspaceId="" activeModuleId="" />);
+
+		// The collapse is the only control of the frame in an empty panel.
+		expect(screen.getAllByRole("button")).toEqual([collapseButton()]);
 	});
 });

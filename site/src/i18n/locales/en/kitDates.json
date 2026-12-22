@@ -202,7 +202,7 @@
 		},
 		"notes": {
 			"title": "Good to know",
-			"surface": "On a viewport up to 768 px wide the panel is a `BottomSheet`; on a wider one it is a popover aligned to the start of the trigger. The title and the actions are the same in both.",
+			"surface": "In the layout of a phone the panel is a `BottomSheet`; in that of a desktop it is a popover aligned to the start of the trigger. The layout mode comes from `EnvironmentProvider`, as for `AppShell`. The title and the actions are the same in both.",
 			"opening": "Opening is the wrapper's job: a click on `trigger` calls `onOpenChange`, so the trigger needs no `onClick` of its own. On a wide screen the trigger has to be a single element that accepts a ref — the popover is anchored to it.",
 			"actions": "Apply calls `onApply` and closes the panel; Reset calls `onRevert` and closes it as well. Without both handlers the action row is not drawn; `applyDisabled` switches Apply off.",
 			"closing": "A click outside and `Esc` close the panel through `onOpenChange(false)` — neither handler is called.",

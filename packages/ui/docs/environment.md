@@ -1,11 +1,11 @@
 ---
 type: layer
-description: The environment of the device in the kit — the detectors of the window, its orientation, the type of the device, its system and its input, the layout mode of the navigation that follows from them, and EnvironmentProvider with its hooks, which keep it current in React; all exported from the root of the kit. Read before you make a screen or a component depend on the device or on the width of the window.
+description: The environment of the device in the kit — the detectors of the window, its orientation, the type of the device, its system and its input, the layout mode that follows from them, the one rule of a phone by which AppShell and every component that takes another form on a phone go, and EnvironmentProvider with its hooks, which keep it current in React and which those components need above them; all exported from the root of the kit. Read before you make a screen or a component depend on the device or on the width of the window, or put the providers of an application.
 ---
 
 # Environment
 
-What the kit knows about the device it runs on: the size and the orientation of the window, the type of the device and its operating system, the kind of pointer and of input, whether the application runs installed, and the layout mode of the navigation that follows from them, `mobile` or `desktop`. `AppShell` draws its navigation by that mode.
+What the kit knows about the device it runs on: the size and the orientation of the window, the type of the device and its operating system, the kind of pointer and of input, whether the application runs installed, and the layout mode that follows from them, `mobile` or `desktop`. It is the one rule of a phone for the whole kit: `AppShell` draws its navigation by that mode, and the components that take another form on a phone take it by the same mode.
 
 Two parts, both exported from the root of the kit, `@verstat/ui`:
 
@@ -31,6 +31,13 @@ export function App() {
 ```
 
 `useEnvironment()` gives the whole state, `EnvironmentState`, and `useLayoutMode()` the layout mode alone. Both throw outside an `EnvironmentProvider`.
+
+**Who needs the provider.** Every component of the kit that reads the layout mode, and so throws without an `EnvironmentProvider` above it:
+
+- `AppShell`, which draws the navigation of a phone or of a wide screen;
+- the components that take another form on a phone, a bottom sheet in place of a popover, a modal or a side drawer: `Select`, `ColorPicker`, `PhoneInput`, `PickerWrapper` with the pickers that open their panels through it, `DateTimeRangePicker`, `DialogShell` with `FormShell`, `PreviewShell`, and `ConfirmProvider`, whatever its `surface`.
+
+A product puts the provider at its root, above all of them, not only above `AppShell`; `ConfirmProvider` goes inside it. A test gives the state through `EnvironmentContext`, below.
 
 ```tsx
 import { useEnvironment, useLayoutMode } from "@verstat/ui";
@@ -78,6 +85,7 @@ The types are exported too: `EnvironmentState`, `LayoutMode`, `DeviceType`, `Ori
 
 ## Why it is built this way
 
+- **One rule of a phone for the whole kit.** The navigation and the components that take the form of a phone go by the same layout mode, so a screen never mixes the two: a tablet in portrait gets the navigation of a phone and its bottom sheets together. The components once measured the window themselves, counting 768 px or less as a phone, while the shell went by the layout mode, in which a window of a desktop is a phone below 768 px and a tablet in portrait is one at any width: the two rules parted on tablets, on phones in landscape and at 768 px exactly.
 - **The state is detected again at most once a frame.** `EnvironmentProvider` follows `resize` and `orientationchange` through `requestAnimationFrame`, and replaces its state only when the width, the height, the orientation or the layout mode changed, so that a component that reads the environment doesn't render at every pixel of a resize. A change of another field alone, such as a mouse plugged into a tablet, doesn't reach the state until one of those four changes.
 - **An iPad presents itself as a Mac.** On iPadOS 13 and later its platform is `MacIntel`, as a Mac's is, and only its touch points tell it apart: more than one.
 - **The detectors have no React:** they are plain functions of the window and its navigator, and run where there is no component, on a server and in a test.

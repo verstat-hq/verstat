@@ -1,11 +1,18 @@
 ---
 type: component
-description: MobileSubTabBar — the bar of the tabs of the active module on a phone, segmented or underlined, which scrolls sideways and brings the active tab to its middle. Read before you change the tabs of a module on a phone.
+description: MobileSubTabBar — the bar of the tabs of the active module on a phone, a part of the frame of AppShell with no slots, segmented or underlined, which scrolls sideways and brings the active tab to its middle. Read before you change the tabs of a module on a phone.
 ---
 
 # MobileSubTabBar
 
 The bar of the tabs of the active module on a phone, right under `MobileTopHeader`. It scrolls sideways when the tabs don't fit. `AppShell` draws it with the tabs of the active module: `node_modules/@verstat/ui/docs/components/app-shell.md`. The tabs are the items of `DesktopSidebar`: `node_modules/@verstat/ui/docs/components/desktop-sidebar.md`.
+
+## In the frame of the navigation
+
+The bar is one of the six parts of the frame of `AppShell`, the row of a phone under its header.
+
+- **The frame keeps here:** the tabs of the active module, from the tree the application gives; a module with one tab or none has no bar.
+- **No slots:** the bar draws only the tabs it is given.
 
 ## Examples
 

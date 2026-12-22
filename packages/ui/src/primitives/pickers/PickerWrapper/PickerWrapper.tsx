@@ -1,8 +1,8 @@
 import { Popover, PopoverContent, PopoverTrigger } from "@radix-ui/react-popover";
 import { useTranslation } from "@verstat/i18n";
 import type React from "react";
+import { useLayoutMode } from "../../../environment/useLayoutMode.js";
 import { cn } from "../../../utils/cn.js";
-import { useIsMobile } from "../../../utils/use-is-mobile.js";
 import { BottomSheet } from "../../feedback/BottomSheet/index.js";
 
 export interface PickerWrapperProps {
@@ -34,8 +34,8 @@ export interface PickerWrapperProps {
 
 /**
  * PickerWrapper — the adaptive container of every picker of dates and times.
- * It switches between a Radix Popover (a desktop) and a BottomSheet (the viewport of a phone) by
- * the built-in hook `useIsMobile`.
+ * It switches between a Radix Popover (a desktop) and a BottomSheet (a phone) by the layout mode
+ * of the environment, `useLayoutMode()`, as the shell of the application does.
  * It has one bar of the actions "Reset" and "Apply".
  */
 export function PickerWrapper({
@@ -52,7 +52,7 @@ export function PickerWrapper({
 	applyDisabled = false,
 	disabled = false,
 }: PickerWrapperProps) {
-	const isMobile = useIsMobile();
+	const isMobile = useLayoutMode() === "mobile";
 	const { t } = useTranslation("ui");
 	const applyLabel = applyLabelProp ?? t("picker.apply");
 	const revertLabel = revertLabelProp ?? t("picker.revert");

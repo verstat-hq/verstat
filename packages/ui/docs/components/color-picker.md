@@ -5,7 +5,7 @@ description: ColorPicker — a field that picks a color from a palette, in a pop
 
 # ColorPicker
 
-A field that picks a color from a palette, in the style of `Select`: `node_modules/@verstat/ui/docs/components/select.md`. Its trigger shows a swatch of the selected color and its HEX code. On a desktop the palette opens in a Radix `Popover` under the trigger; on a phone, in a `BottomSheet`.
+A field that picks a color from a palette, in the style of `Select`: `node_modules/@verstat/ui/docs/components/select.md`. Its trigger shows a swatch of the selected color and its HEX code. In the layout of a desktop the palette opens in a Radix `Popover` under the trigger; in that of a phone, in a `BottomSheet`. The layout mode is that of the environment, `useLayoutMode()`, as for `AppShell`, so the picker needs an `EnvironmentProvider` above it, and throws without one: `node_modules/@verstat/ui/docs/environment.md`.
 
 ## Examples
 
@@ -73,8 +73,8 @@ The ref goes to the trigger, a `<button>`. `ui:` names a key of the kit's dictio
 
 ## Behavior
 
-- **A desktop**: the palette is a grid in a Radix `Popover` under the trigger.
-- **A phone** (a viewport of 768 px or less): the same grid in a `BottomSheet` from the bottom edge of the screen, titled with the label, or else with the placeholder.
+- **The layout of a desktop**: the palette is a grid in a Radix `Popover` under the trigger.
+- **The layout of a phone**: the same grid in a `BottomSheet` from the bottom edge of the screen, titled with the label, or else with the placeholder.
 - **Choosing** a color closes the palette.
 - **Clearing**: with `clearable` and a color selected, a button next to the trigger resets the value to `null`. It stands beside the trigger, not inside it: a button can't be nested in a button. A second click on the selected color clears it too.
 - **The field**: outside a parent `FormField`, the picker wraps itself in one when it has a `label`, a `helperText`, an error, `required` or a `containerClassName`. Inside a `FormField`, it takes the id, the hint, the error and the disabled state from it.
