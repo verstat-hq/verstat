@@ -1,6 +1,6 @@
 # Verstat method
 
-The rules of the Verstat method in short. Each rule's full text, with its reasons and examples, is in the package at the path given from the project root; read it when you need the details. All documents of the package: `node_modules/@verstat/method/docs/MAP.md`.
+The rules of the Verstat method in short. Each rule's full text, with its reasons and examples, is in the package at the path given from the project root; read it when you need the details.
 
 ## Verified claims
 
@@ -74,8 +74,3 @@ Full text: `node_modules/@verstat/method/docs/rules/documentation.md`
 - Don't push before `verstat gate` passes, and don't bypass it (`--no-verify`, a disabled hook) unless the user tells you to for this push.
 
 Full text: `node_modules/@verstat/method/docs/rules/gate.md`
-
-## Installing and updating Verstat
-
-- To install Verstat in a project, or to check that it is connected: `node_modules/@verstat/method/docs/install.md`.
-- To update it: `node_modules/@verstat/method/docs/update.md`.

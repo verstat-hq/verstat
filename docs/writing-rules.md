@@ -10,7 +10,7 @@ How the rules of the method are written in this repository. Projects don't get t
 
 ## What a rule is
 
-Everything the agent of a project has to follow is a rule: a file in `packages/method/docs/rules/` with the header `type: rule`, and its short form in `packages/method/AGENTS.md`. The rules of documentation and the gate are rules too, each one document. Procedures — installing, updating, migrating — are not rules: the digest only points to them.
+Everything the agent of a project has to follow is a rule: a file in `packages/method/docs/rules/` with the header `type: rule`, and its short form in `packages/method/AGENTS.md`. The rules of documentation and the gate are rules too, each one document. Procedures — installing, updating, migrating — are not rules, and the digest doesn't point to them: the template of a project's `AGENTS.md` leads to installing, the map of the method, which the root map of a project links, lists the procedure of updating, and `verstat check` names it when a newer version is out.
 
 ## Prohibitions that name the action
 
