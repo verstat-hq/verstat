@@ -50,7 +50,7 @@ The product's CSS imports Tailwind, then the kit's CSS, then its own palette:
 Every component is styled by semantic tokens, never by raw colors or pixel sizes, so that the palette of a product and the dark theme reach it:
 
 - **Colors** are roles of Material Design 3: `bg-primary` with `text-on-primary`, `bg-surface-container` with `text-on-surface`, `border-outline-variant`, and `error`, `success`, `warning` with their containers; `bg-scrim` under an overlay; `bg-paper` and `text-ink` for what leaves the application as a picture or on paper, the same in both themes.
-- **Radii** are roles too: `rounded-control` for what is entered or pressed (`Button`, `Input`, `Select`, `Switch`, `PhoneInput`), `rounded-container` for surfaces and containers (`Card`, `Modal`, `BottomSheet`, `Alert`, `Popover`), `rounded-compact` for badges, chips and tooltips (`Badge`, `Chip`, `Tooltip`), `rounded-pill` for circles and dots. The kit sets them for a phone and a desktop in its CSS.
+- **Radii** are roles too: `rounded-control` for what is entered or pressed (`Button`, `Input`, `Select`, `Switch`, `PhoneInput`), `rounded-container` for surfaces and containers (`Card`, `Modal`, `BottomSheet`, `Alert`, `Popover`), `rounded-compact` for chips and tooltips (`Chip`, `Tooltip`), `rounded-pill` for circles and dots. The kit sets them for a phone and a desktop in its CSS.
 - **Shadows** are `shadow-elevation-1` to `shadow-elevation-5`; **motion** takes the curves `ease-standard` and `ease-emphasized` with their variants.
 
 ### The rules of styling
@@ -120,7 +120,7 @@ Every role of the kit's CSS, and what a product's palette may set. A role of col
 |---|---|---|
 | `rounded-control` | 8 px | What is entered or pressed |
 | `rounded-container` | 12 px on a phone, 16 px from 768 px | Surfaces and containers |
-| `rounded-compact` | 4 px | Badges, chips and tooltips |
+| `rounded-compact` | 4 px | Chips and tooltips |
 | `rounded-pill` | 9999 px | Circles and dots |
 
 Beneath them lies the scale they take their defaults from — `--radius-xs` 4 px, `sm` 8, `md` 12, `lg` 16, `xl` 28 and `full` — which the code of a product doesn't use.
