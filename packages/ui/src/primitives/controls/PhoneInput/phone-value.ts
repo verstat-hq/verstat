@@ -46,20 +46,20 @@ function digitsOf(value: string): string {
  * `detectedCountry` comes only when the input started with `+`: a set of national digits doesn't
  * determine the country, and the selector must not be switched by them silently. The country is
  * the one libphonenumber-js parses the number into; where the calling code is shared by several
- * countries and the digits don't tell yet, it is the first of `productCountries` with that code,
+ * countries and the digits don't tell yet, it is the first of `preferredCountries` with that code,
  * else the main country of the code (`countryOfCallingCode`).
  */
 export function parsePhoneInput(
 	raw: string,
 	fallbackCountry: CountryCode,
-	productCountries: readonly CountryCode[] = [],
+	preferredCountries: readonly CountryCode[] = [],
 ): { national: string; detectedCountry?: CountryCode } {
 	const formatter = new AsYouType(fallbackCountry) as AsYouTypeWithNational;
 	formatter.input(raw);
 
 	const national = formatter.getNationalNumber() ?? "";
 	const detected = raw.trim().startsWith("+")
-		? detectCountry(formatter, productCountries)
+		? detectCountry(formatter, preferredCountries)
 		: undefined;
 
 	return { national, detectedCountry: detected };
@@ -68,13 +68,13 @@ export function parsePhoneInput(
 /** The country of an international input: see `parsePhoneInput`. */
 function detectCountry(
 	formatter: AsYouType,
-	productCountries: readonly CountryCode[],
+	preferredCountries: readonly CountryCode[],
 ): CountryCode | undefined {
 	const country = formatter.getCountry();
 	if (country) return country;
 
 	const callingCode = formatter.getCallingCode();
-	return callingCode ? countryOfCallingCode(callingCode, productCountries) : undefined;
+	return callingCode ? countryOfCallingCode(callingCode, preferredCountries) : undefined;
 }
 
 /**
@@ -146,14 +146,15 @@ export function caretAfterDigits(formatted: string, count: number): number {
  * @param raw        the value of the field right after the input (with separators)
  * @param caret      the position of the caret in `raw`
  * @param previous   what was shown before the input — needed to tell a deletion from typing
- * @param productCountries  the product's countries, for a calling code that several countries share
+ * @param preferredCountries  the countries for a calling code that several countries share, in
+ *                   order: the field's own, then the product's
  */
 export function applyInput(
 	raw: string,
 	caret: number,
 	previous: string,
 	fallbackCountry: CountryCode,
-	productCountries: readonly CountryCode[] = [],
+	preferredCountries: readonly CountryCode[] = [],
 ): { national: string; detectedCountry?: CountryCode; digitsLeft: number } {
 	const isDeletion = raw.length < previous.length;
 	const digitsUnchanged = digitsOf(raw) === digitsOf(previous);
@@ -171,7 +172,7 @@ export function applyInput(
 	const { national, detectedCountry } = parsePhoneInput(
 		effective,
 		fallbackCountry,
-		productCountries,
+		preferredCountries,
 	);
 
 	// The zero and the calling code are stripped from the start of the string, so the caret moves

@@ -73,4 +73,14 @@ describe("countryOfCallingCode", () => {
 	it("a calling code of one country gives that country", () => {
 		expect(countryOfCallingCode("380", ["PL"])).toBe("UA");
 	});
+
+	it("a calling code of several countries gives the first of the preferred countries with it", () => {
+		expect(countryOfCallingCode("7", ["UA", "KZ", "RU"])).toBe("KZ");
+		expect(countryOfCallingCode("7", ["RU", "KZ"])).toBe("RU");
+	});
+
+	it("with no preferred country that has the code, the main country of the code", () => {
+		expect(countryOfCallingCode("7", ["UA"])).toBe("RU");
+		expect(countryOfCallingCode("1", [])).toBe("US");
+	});
 });

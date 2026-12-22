@@ -6,7 +6,9 @@ export interface PhoneInputConfig {
 	/**
 	 * The product's countries, in its order, as ISO 3166-1 alpha-2 codes: they open the list of
 	 * the selector, and the first of them is the country of a field without `defaultCountry`. All
-	 * the other countries follow them, by their names in the language of the interface.
+	 * the other countries follow them, by their names in the language of the interface. A calling
+	 * code that several countries share, typed before its digits tell the country, is the first of
+	 * them with that code, unless the field's own country has it.
 	 */
 	countries: readonly CountryCode[];
 }

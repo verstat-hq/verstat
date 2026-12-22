@@ -52,8 +52,10 @@ export interface PhoneInputProps
 	onChange?: (value: string, meta: PhoneInputMeta) => void;
 
 	/**
-	 * The country before input and after the field is cleared. By default, the first of the
-	 * product's countries, declared with `configurePhoneInput`; with neither, the field throws.
+	 * The country before input and after the field is cleared, and the country of a calling code
+	 * it shares with others, such as `+7`, until the digits tell the country. By default, the
+	 * first of the product's countries, declared with `configurePhoneInput`; with neither, the
+	 * field throws.
 	 */
 	defaultCountry?: CountryCode;
 }
@@ -108,6 +110,10 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
 		// and without them, the field throws here, naming both.
 		const { countries: productCountries } = getPhoneInputConfig();
 		const defaultCountry = resolveDefaultCountry(defaultCountryProp);
+		// A calling code that several countries share, such as `+7`, typed before its digits tell
+		// the country: the field's own country, if it has the code, then the first of the
+		// product's countries that has it (`countryOfCallingCode`).
+		const preferredCountries = [defaultCountry, ...productCountries];
 
 		// Where to put the caret after formatting. `null` — leave it: the value changed not by
 		// input (a change of the country, a value that came from outside).
@@ -115,11 +121,11 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
 
 		// The national significant number — the only thing of the input that the component keeps.
 		const [national, setNational] = useState<string>(
-			() => parsePhoneInput(value, defaultCountry, productCountries).national,
+			() => parsePhoneInput(value, defaultCountry, preferredCountries).national,
 		);
 
 		const [selectedCountry, setSelectedCountry] = useState<CountryInfo>(() => {
-			const { detectedCountry } = parsePhoneInput(value, defaultCountry, productCountries);
+			const { detectedCountry } = parsePhoneInput(value, defaultCountry, preferredCountries);
 			return countryInfo(detectedCountry ?? defaultCountry);
 		});
 
@@ -153,7 +159,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
 				const { national: next, detectedCountry } = parsePhoneInput(
 					value,
 					selectedCountry.code,
-					productCountries,
+					preferredCountries,
 				);
 				setNational(next);
 				pendingCaret.current = null;
@@ -226,7 +232,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
 				national: next,
 				detectedCountry,
 				digitsLeft,
-			} = applyInput(raw, caret, displayed, selectedCountry.code, productCountries);
+			} = applyInput(raw, caret, displayed, selectedCountry.code, preferredCountries);
 
 			// The field went empty: back to the default country, otherwise the country sticks, and
 			// the next national number is parsed by somebody else's country.

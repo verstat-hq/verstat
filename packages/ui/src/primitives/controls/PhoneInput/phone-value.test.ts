@@ -56,12 +56,12 @@ describe("parsePhoneInput — normalizing arbitrary input", () => {
 		expect(parsePhoneInput("+1212", "UA").detectedCountry).toBe("US");
 	});
 
-	it("a calling code that the digits don't tell yet gives the product's country with that code", () => {
+	it("a calling code that the digits don't tell yet gives the first preferred country with that code", () => {
 		expect(parsePhoneInput("+7", "UA", ["UA", "KZ"]).detectedCountry).toBe("KZ");
 		expect(parsePhoneInput("+1212", "UA", ["CA"]).detectedCountry).toBe("CA");
 	});
 
-	it("the digits that tell the country win over the product's countries", () => {
+	it("the digits that tell the country win over the preferred countries", () => {
 		expect(parsePhoneInput("+79123456789", "UA", ["KZ"]).detectedCountry).toBe("RU");
 	});
 });

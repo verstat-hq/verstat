@@ -34,17 +34,26 @@ function selector(name: string, dialCode: string): HTMLElement {
 }
 
 /** The field as a form holds it: what `onChange` gives comes back as `value`. */
-function ControlledPhoneInput({ onChange }: Pick<PhoneInputProps, "onChange">) {
+function ControlledPhoneInput({
+	onChange,
+	defaultCountry,
+}: Pick<PhoneInputProps, "onChange" | "defaultCountry">) {
 	const [value, setValue] = useState("");
 	return (
 		<PhoneInput
 			value={value}
+			defaultCountry={defaultCountry}
 			onChange={(next, meta) => {
 				setValue(next);
 				onChange?.(next, meta);
 			}}
 		/>
 	);
+}
+
+/** Types a whole value into the field, as a paste does. */
+function type(raw: string): void {
+	fireEvent.change(screen.getByRole("textbox"), { target: { value: raw } });
 }
 
 describe("PhoneInput — the product's countries", () => {
@@ -122,18 +131,58 @@ describe("PhoneInput — a number typed with its calling code", () => {
 		const onChange = vi.fn();
 		render(<ControlledPhoneInput onChange={onChange} />);
 
-		fireEvent.change(screen.getByRole("textbox"), { target: { value: raw } });
+		type(raw);
 
 		expect(onChange).toHaveBeenLastCalledWith(raw, expect.objectContaining({ country }));
 		expect(selector(name, "+7")).toBeTruthy();
 	});
+});
 
-	it("a number after +7 that the digits don't tell yet gets the product's country with that code", () => {
+// Russia and Kazakhstan share `+7`, and `+7 600…` doesn't tell them apart yet.
+describe("PhoneInput — a calling code of several countries, before the digits tell the country", () => {
+	it("is the field's own country, if that country has the code", () => {
+		configurePhoneInput({ countries: ["UA", "RU"] });
+		const onChange = vi.fn();
+		render(<ControlledPhoneInput defaultCountry="KZ" onChange={onChange} />);
+
+		type("+7600");
+
+		expect(onChange).toHaveBeenLastCalledWith("+7600", expect.objectContaining({ country: "KZ" }));
+		expect(selector("Казахстан", "+7")).toBeTruthy();
+	});
+
+	it("else the first of the product's countries with the code", () => {
 		configurePhoneInput({ countries: ["UA", "KZ"] });
 		render(<ControlledPhoneInput />);
 
-		fireEvent.change(screen.getByRole("textbox"), { target: { value: "+7600" } });
+		type("+7600");
 
 		expect(selector("Казахстан", "+7")).toBeTruthy();
 	});
+
+	it("else the main country of the code", () => {
+		configurePhoneInput({ countries: ["UA"] });
+		render(<ControlledPhoneInput defaultCountry="PL" />);
+
+		type("+7600");
+
+		expect(selector("Росія", "+7")).toBeTruthy();
+	});
+
+	it.each([
+		["KZ", "a Russian number", "+79123456789", "RU", "Росія"],
+		["RU", "a Kazakh number", "+77011234567", "KZ", "Казахстан"],
+	] as const)(
+		"once the digits tell the country, the number's country wins: field %s, %s",
+		(defaultCountry, _case, raw, country, name) => {
+			configurePhoneInput({ countries: ["UA"] });
+			const onChange = vi.fn();
+			render(<ControlledPhoneInput defaultCountry={defaultCountry} onChange={onChange} />);
+
+			type(raw);
+
+			expect(onChange).toHaveBeenLastCalledWith(raw, expect.objectContaining({ country }));
+			expect(selector(name, "+7")).toBeTruthy();
+		},
+	);
 });

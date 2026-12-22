@@ -94,18 +94,19 @@ export function countryList(
 
 /**
  * The country of a calling code when the digits after it don't tell the country yet, as with
- * `+7`, which Russia and Kazakhstan share: the first of the product's countries with that code,
- * else the main country of the code in `libphonenumber-js` — Russia for `7`, the United States for
- * `1`. `undefined` for a code of no country, such as the non-geographic `800`.
+ * `+7`, which Russia and Kazakhstan share: the first of `preferredCountries` with that code — for
+ * a field, its own country, then the product's countries — else the main country of the code in
+ * `libphonenumber-js`: Russia for `7`, the United States for `1`. `undefined` for a code of no
+ * country, such as the non-geographic `800`.
  */
 export function countryOfCallingCode(
 	callingCode: string,
-	productCountries: readonly CountryCode[],
+	preferredCountries: readonly CountryCode[],
 ): CountryCode | undefined {
 	// The metadata lists the countries of each calling code with the main one first: it is the
 	// country whose plan `libphonenumber-js` itself takes for a number of the code alone.
 	const countries = metadata.country_calling_codes[callingCode];
 	if (!countries) return undefined;
 
-	return productCountries.find((code) => countries.includes(code)) ?? countries[0];
+	return preferredCountries.find((code) => countries.includes(code)) ?? countries[0];
 }
