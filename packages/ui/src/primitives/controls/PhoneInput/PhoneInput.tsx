@@ -42,7 +42,7 @@ export interface PhoneInputMeta {
 export interface PhoneInputProps
 	extends Omit<InputProps, "value" | "onChange" | "type" | "leadingIcon"> {
 	/**
-	 * The number in E.164 (`+380977608251`) — the only form in which the value lives outside the
+	 * The number in E.164 (`+380501234567`) — the only form in which the value lives outside the
 	 * component. The formatted string never goes out: `zPhoneNumber` of `@verstat/values` rejects
 	 * it, and that schema is one for the whole system, the one the back end checks with.
 	 */
@@ -83,8 +83,8 @@ const SELECTOR_OFFSET = 12;
  * PhoneInput — a field of a phone number with a mask and a choice of the country.
  *
  * The field holds **only the national significant number**: the selector on the left shows the
- * calling code, and the trunk zero is stripped. So `0977608251`, `+380977608251`, `380977608251`
- * and `977608251` give one and the same state, not different representations of one number.
+ * calling code, and the trunk zero is stripped. So `0501234567`, `+380501234567`, `380501234567`
+ * and `501234567` give one and the same state, not different representations of one number.
  *
  * The selector lists every country libphonenumber-js knows, with their names in the language of
  * the interface: the product's countries first (`configurePhoneInput`), then the others by name.

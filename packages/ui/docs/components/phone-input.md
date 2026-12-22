@@ -12,15 +12,15 @@ A field of a phone number with a mask that formats it as it is typed (`libphonen
 **The field holds only the national significant number.** The selector on the left shows the calling code, and the trunk zero is stripped. So all the ways of writing one number give one state, not several:
 
 ```
-"0977608251"        → 97 760 8251   🇺🇦 +380
-"+380977608251"     → 97 760 8251   🇺🇦 +380
-"380977608251"      → 97 760 8251   🇺🇦 +380
-"977608251"         → 97 760 8251   🇺🇦 +380
-"0 (97) 760-82-51"  → 97 760 8251   🇺🇦 +380
+"0501234567"        → 50 123 4567   🇺🇦 +380
+"+380501234567"     → 50 123 4567   🇺🇦 +380
+"380501234567"      → 50 123 4567   🇺🇦 +380
+"501234567"         → 50 123 4567   🇺🇦 +380
+"0 (50) 123-45-67"  → 50 123 4567   🇺🇦 +380
 "+48123456789"      → 12 345 67 89  🇵🇱 +48
 ```
 
-**Out of the component goes E.164** (`+380977608251`) — in `value`, and as the first argument of `onChange`. The formatted string never leaves the component: `zPhoneNumber` of `@verstat/values` rejects it, and that schema is one for the whole system, the one the back end checks with. The mask is a state of the display alone.
+**Out of the component goes E.164** (`+380501234567`) — in `value`, and as the first argument of `onChange`. The formatted string never leaves the component: `zPhoneNumber` of `@verstat/values` rejects it, and that schema is one for the whole system, the one the back end checks with. The mask is a state of the display alone.
 
 It follows that **a leading zero is swallowed**: a number started with `0` leaves the field empty, and the first visible digit comes with the next character. The zero is the trunk prefix, not a part of the significant number.
 
@@ -70,7 +70,7 @@ import { PhoneInput } from "@verstat/ui";
 <PhoneInput
   label="Phone number"
   required
-  value={phone}                       // "+380977608251"
+  value={phone}                       // "+380501234567"
   onChange={(next, meta) => {
     setPhone(next);                   // E.164 too
     console.log(meta.isValid, meta.country);
@@ -87,7 +87,7 @@ A form that keeps the phone in E.164, as `zPhoneNumber` checks it, needs no conv
 
 | Property | Type | Default | Meaning |
 |---|---|---|---|
-| `value` | `string` | `""` | The number in **E.164** (`+380977608251`) |
+| `value` | `string` | `""` | The number in **E.164** (`+380501234567`) |
 | `onChange` | `(value: string, meta: PhoneInputMeta) => void` | — | The first argument is E.164, not what is on the screen |
 | `defaultCountry` | `CountryCode` | the first of the product's countries | The country before input and after the field is cleared, and of a calling code it shares with others until the digits tell the country, unless the person chose another country of that code by hand |
 | `placeholder` | `string` | — | None by default: see below |
@@ -117,7 +117,7 @@ There is no separate `e164` in `meta`: it would repeat `value`, and two names fo
 
 ## Decisions the code doesn't show
 
-**Why `value` is E.164, not what is on the screen.** The formatted string (`097 760 8251`) doesn't pass `zPhoneNumber` (`/^\+?[0-9]{7,15}$/`): spaces are not allowed. While the component gave out the mask, a phone couldn't be saved in any form. The schema is not to be loosened: it is one for the whole system, and the back end checks with it, so it is the control that brings the value to its form.
+**Why `value` is E.164, not what is on the screen.** The formatted string (`050 123 4567`) doesn't pass `zPhoneNumber` (`/^\+?[0-9]{7,15}$/`): spaces are not allowed. While the component gave out the mask, a phone couldn't be saved in any form. The schema is not to be loosened: it is one for the whole system, and the back end checks with it, so it is the control that brings the value to its form.
 
 **Why `onChange` isn't called on mount.** The component normalizes a value from the parent only for the display, and stays silent. Otherwise the form would get into its diff a field the user didn't touch — the same class of error as with derived values.
 

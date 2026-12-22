@@ -10,7 +10,7 @@ import { countryOfCallingCode } from "./country-list.js";
  *
  * The key rule: **the field holds only the national significant number.** Neither the calling
  * code nor the trunk zero: the selector on the left shows the calling code. Thanks to this,
- * `0977608251`, `+380977608251`, `380977608251` and `977608251` reach one and the same state,
+ * `0501234567`, `+380501234567`, `380501234567` and `501234567` reach one and the same state,
  * not three different ones, as they once did.
  *
  * Out of the component goes E.164, the only form that `zPhoneNumber` of `@verstat/values`
