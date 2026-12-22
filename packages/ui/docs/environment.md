@@ -57,7 +57,7 @@ environment.layoutMode; // "mobile" | "desktop"
 
 - `detectEnvironmentState(window?)` — the whole state at this moment. Without a window, on a server, it takes a window of 1024 × 768 px: a desktop.
 - `calculateLayoutMode(deviceType, orientation, width)` — the layout mode: a phone is always `mobile`; a tablet is `mobile` in portrait and `desktop` in landscape; a desktop is `desktop`, and `mobile` in a window narrower than 768 px.
-- `detectDevice(userAgent, width, maxTouchPoints)` — `mobile`, `tablet` or `desktop`: by the user agent first, then by touch and the width of the screen.
+- `detectDevice(userAgent, width, maxTouchPoints)` — `mobile`, `tablet` or `desktop`: by the user agent first, then by touch and the width it is given, which `detectEnvironmentState` takes from the window, `innerWidth`.
 - `detectIsIPad(navigator)` — an iPad on iPadOS 13 and later.
 - `detectOS(userAgent, platform, maxTouchPoints)` — `ios`, `android`, `mac`, `windows`, `linux` or `unknown`.
 - `detectOrientation(width, height)` — `landscape` when the width is at least the height, `portrait` otherwise.

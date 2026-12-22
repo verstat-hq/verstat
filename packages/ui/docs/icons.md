@@ -22,7 +22,7 @@ export function IconExample() {
 }
 ```
 
-A component of the kit that takes an icon, such as a module of the navigation, takes the component itself: `icon: CalendarDays`.
+Most components of the kit that take an icon — a module of the navigation, a tab, `IconButton`, `Badge`, an action of `FloatingToolbar` — take the component itself: `icon: CalendarDays`. `Button`, `Alert` and the action of `Select` take an element: `icon={<CalendarDays className="h-4 w-4" />}`.
 
 **Only `@verstat/ui/icons` gives icons.** The root of the kit, `@verstat/ui`, doesn't re-export them: three icons of `lucide-react`, `Badge`, `Table` and `Radio`, have the names of components of the kit, and in the root a name is always a component.
 
