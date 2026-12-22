@@ -143,7 +143,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
 			<button
 				type="button"
 				onClick={handleClear}
-				className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-surface-container-highest text-on-surface-variant hover:bg-outline-variant hover:text-on-surface focus:outline-none transition-colors cursor-pointer"
+				className="flex h-5 w-5 shrink-0 items-center justify-center rounded-pill bg-surface-container-highest text-on-surface-variant hover:bg-outline-variant hover:text-on-surface focus:outline-none transition-colors cursor-pointer"
 				title={t("input.clear")}
 				tabIndex={-1}
 			>

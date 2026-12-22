@@ -22,6 +22,7 @@ The styles of uPlot come with the kit's `globals.css`, which a product imports a
 - **Zoom by dragging;** a double click brings back the whole series. New data doesn't reset the zoom.
 - **A tooltip:** the moment, the values of the lines and the spread; `tooltipRows` adds rows of its own, first.
 - **The theme:** the tokens are read again when the class of `<html>` changes, since a canvas doesn't see CSS variables by itself.
+- **Any color of CSS in the palette:** the chart gives a role `--md-chart-*` to the canvas as the palette wrote it, and makes the bands translucent by the transparency of the canvas (`globalAlpha`), not by rewriting the color. So a role may be a hexadecimal of three, four, six or eight digits, `rgb()`, `hsl()`, `oklch()`, a name, or any other color that the canvas of the browser draws; a color with a transparency of its own makes its band fainter still.
 - **The time axis** is in the time zone `timeZone`, the zone of the tenant.
 - **It doesn't crash without a canvas:** where there is no drawing context (a test DOM, a browser with the canvas turned off), the chart is not built; its place stays empty, and the label `ariaLabel` stays.
 

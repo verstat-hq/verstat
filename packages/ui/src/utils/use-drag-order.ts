@@ -8,6 +8,11 @@ export interface DragHandleProps {
 	onPointerCancel: (event: React.PointerEvent<HTMLElement>) => void;
 	onKeyDown: (event: React.KeyboardEvent<HTMLElement>) => void;
 	style: React.CSSProperties;
+	/**
+	 * The mark that vaul leaves alone: in a `BottomSheet`, a drag by the handle moves the row,
+	 * and the sheet doesn't follow the finger down.
+	 */
+	"data-vaul-no-drag": true;
 }
 
 export interface DragOrder<T extends { id: string }> {
@@ -33,7 +38,9 @@ const STEP = 14;
  * collection needed the same way.
  *
  * On Pointer Events, without a library: they work the same with a mouse and a finger, and
- * `touch-action: none` on the handle keeps a phone from starting a scroll instead of a drag.
+ * `touch-action: none` on the handle keeps a phone from starting a scroll instead of a drag. The
+ * handle is marked `data-vaul-no-drag`, so in a `BottomSheet` a drag by it doesn't pull the sheet
+ * down with the row. The mark is on the handle alone: the rest of the row is left to the sheet.
  *
  * How it works:
  *
@@ -183,6 +190,7 @@ export function useDragOrder<T extends { id: string }>(
 				}
 			},
 			style: { touchAction: "none", cursor: disabled ? "default" : "grab" },
+			"data-vaul-no-drag": true,
 		}),
 		[disabled, items, tick, follow, finish, moveByKey],
 	);

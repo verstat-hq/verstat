@@ -1,5 +1,19 @@
 import { type ClassValue, clsx } from "clsx";
-import { twMerge } from "tailwind-merge";
+import { extendTailwindMerge } from "tailwind-merge";
+
+/**
+ * tailwind-merge knows the scale of Tailwind, not the kit's roles: without them it keeps a role of a
+ * radius beside the class meant to replace it, and reads a shadow of elevation as a color of a
+ * shadow. The roles are those of the kit's CSS (`packages/ui/docs/ui.md`, the tokens).
+ */
+const twMerge = extendTailwindMerge({
+	extend: {
+		theme: {
+			radius: ["control", "container", "compact", "pill"],
+			shadow: ["elevation-1", "elevation-2", "elevation-3", "elevation-4", "elevation-5"],
+		},
+	},
+});
 
 /**
  * Joins CSS classes.

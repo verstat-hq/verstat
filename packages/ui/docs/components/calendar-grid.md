@@ -47,7 +47,7 @@ It takes every property of `DayPickerProps` of `react-day-picker` 9 — `mode`, 
 
 ## The language of the grid
 
-The names of the months and the weekdays, the caption of a month, the months of the overlay and the labels for screen readers — the full date of a day, the weekdays, the month of the grid — are written by `Intl.DateTimeFormat` in the language of the grid. Any language code works: `Intl` writes every language the platform has data for, and the grid keeps no table of languages. A malformed code throws the `RangeError` of `Intl`. The words of the kit on the grid — the arrows, "Today", "Back to calendar" — come from its dictionary `ui`.
+The names of the months and the weekdays, the caption of a month, the months of the overlay and the labels for screen readers — the full date of a day, the weekdays, the month of the grid — are written by `Intl.DateTimeFormat` in the language of the grid. Any language code works: `Intl` writes every language the platform has data for, and the grid keeps no table of languages. A malformed code throws the `RangeError` of `Intl`. The words of the kit on the grid — the arrows, "Today", "Back to calendar", and "today" and "selected" in the label of a day — come from its dictionary `ui`, in the language of the interface.
 
 What `Intl` writes, for example:
 
@@ -56,7 +56,7 @@ What `Intl` writes, for example:
 - the short months of the overlay: «бер.», «вер.», «лист.» in Ukrainian;
 - the label of a day, the full date: "Monday, December 21, 2026", «понеділок, 21 грудня 2026 р.».
 
-The words "Today" and "selected" in the label of a day are the library's own and stay in English in every language: "Today, Monday, December 21, 2026, selected".
+The label of today and of a selected day wraps its full date in the words of the kit, `ui:calendar.todayDate` and `ui:calendar.selectedDate`: "Today, Monday, December 21, 2026, selected", «Сьогодні, понеділок, 21 грудня 2026 р., обрано». In a grid without a mode, whose days are not buttons, the label of the cell of today has the first of them. The words of `react-day-picker` itself are English in every language, so the grid doesn't take them.
 
 **The week starts on Monday in every language:** `WEEK_STARTS_ON` of `@verstat/values`. The first day of the week is a property of the country, not of the language: the semantic periods count the weeks by the same constant, and "this week" in their list matches the week of the grid. Taken from the language, the week of English would start on Sunday, and switching the language would shift the layout by a day.
 

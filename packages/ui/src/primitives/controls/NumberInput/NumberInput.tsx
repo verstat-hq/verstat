@@ -16,20 +16,15 @@ import { Input, type InputProps } from "../Input/index.js";
  * ================================ */
 
 /**
- * Counts the digits of a number after the decimal point.
+ * Counts the digits of a number after the decimal point. JavaScript writes a very small or a very
+ * large number in the exponential form, and its digits are those of the mantissa moved by the
+ * exponent: `1.5e-7` has 8, and `1.5e+21` none.
  */
 function getDecimalsCount(num: number): number {
 	if (!Number.isFinite(num)) return 0;
-	const str = num.toString();
-	const [, exponent] = str.split("e-");
-	if (exponent !== undefined) {
-		return Number.parseInt(exponent, 10);
-	}
-	const [, fraction] = str.split(".");
-	if (fraction !== undefined) {
-		return fraction.length;
-	}
-	return 0;
+	const [mantissa = "", exponent = "0"] = num.toString().split("e");
+	const [, fraction = ""] = mantissa.split(".");
+	return Math.max(0, fraction.length - Number.parseInt(exponent, 10));
 }
 
 /**

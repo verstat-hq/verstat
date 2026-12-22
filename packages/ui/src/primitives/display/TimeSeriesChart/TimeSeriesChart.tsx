@@ -128,14 +128,6 @@ function token(el: Element, name: string): string {
 	return getComputedStyle(el).getPropertyValue(name).trim();
 }
 
-/** A color with transparency: the tokens are hexadecimal. */
-function withAlpha(hex: string, alpha: number): string {
-	const match = /^#([0-9a-f]{6})$/i.exec(hex);
-	if (!match?.[1]) return hex;
-	const n = Number.parseInt(match[1], 16);
-	return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
-}
-
 /**
  * A chart of a time series, on uPlot.
  *
@@ -147,7 +139,10 @@ function withAlpha(hex: string, alpha: number): string {
  * the tooltip are shared by the charts with one `syncKey`.
  *
  * The colors are tokens of the theme (`--md-chart-*`): the chart reads them again
- * when the theme changes. The styles of uPlot come with the kit's `globals.css`.
+ * when the theme changes, and gives them to the canvas as the palette wrote them. The
+ * bands are made translucent by the transparency of the canvas (`globalAlpha`), not
+ * by rewriting the color, so a token may be any color of CSS that the canvas draws.
+ * The styles of uPlot come with the kit's `globals.css`.
  */
 export function TimeSeriesChart({
 	time,
@@ -225,11 +220,19 @@ export function TimeSeriesChart({
 			});
 			if (line.min && line.max) {
 				const maxIndex = series.length;
-				series.push({ scale, stroke: "transparent", width: 0, points: { show: false } });
+				// uPlot fills a band while it draws the band's upper edge, at the alpha of that
+				// series: the canvas makes the color translucent, whatever form of CSS it is in.
+				series.push({
+					scale,
+					stroke: "transparent",
+					width: 0,
+					points: { show: false },
+					alpha: 0.14,
+				});
 				series.push({ scale, stroke: "transparent", width: 0, points: { show: false } });
 				uBands.push({
 					series: [maxIndex, maxIndex + 1],
-					fill: () => withAlpha(color(line.color), 0.14),
+					fill: () => color(line.color),
 				});
 			}
 		}
@@ -297,8 +300,10 @@ export function TimeSeriesChart({
 								if (x1 <= u.bbox.left || x0 >= u.bbox.left + u.bbox.width) continue;
 								const left = Math.max(x0, u.bbox.left);
 								const right = Math.min(x1, u.bbox.left + u.bbox.width);
-								const tone = token(host, TONE_VAR[band.tone]);
-								ctx.fillStyle = withAlpha(tone, band.tone === "muted" ? 0.25 : 0.18);
+								// The transparency is the canvas's, not written into the color: the
+								// role may be any color of CSS, and the canvas parses it as it is.
+								ctx.globalAlpha = band.tone === "muted" ? 0.25 : 0.18;
+								ctx.fillStyle = token(host, TONE_VAR[band.tone]);
 								ctx.fillRect(left, top, right - left, h);
 							}
 							ctx.restore();

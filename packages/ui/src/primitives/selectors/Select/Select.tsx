@@ -676,7 +676,7 @@ function Select<T extends Record<string, unknown>>({
 			onClick={() => onChange?.((isMulti ? [] : null) as never)}
 			className={cn(
 				"absolute top-1/2 -translate-y-1/2 right-9 z-10",
-				"flex h-5 w-5 items-center justify-center rounded-full",
+				"flex h-5 w-5 items-center justify-center rounded-pill",
 				"bg-surface-container-highest text-on-surface-variant",
 				"hover:bg-outline-variant hover:text-on-surface transition-colors cursor-pointer",
 			)}

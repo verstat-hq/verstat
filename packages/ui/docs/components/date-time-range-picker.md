@@ -64,14 +64,14 @@ A product turns the key into the dates of a query at the moment of the query, fr
 
 ## Properties
 
-It takes the properties of `FormField` that a picker uses — `label`, `helperText`, `errorMessage`, `required`, `disabled` — and wraps itself in `FormField` when it has a `label`, a `helperText` or an `errorMessage`. A disabled picker doesn't open its panel and shows no cross.
+It takes the properties of `FormField` — `label`, `helperText`, `errorMessage`, `required`, `disabled`, `fullWidth`, `containerClassName` and `id` — and wraps itself in `FormField` when it has a `label`, a `helperText`, an `errorMessage` or a `containerClassName`. `id` is the id of its field, so that a label of the form, `<label htmlFor>`, points at it; `fullWidth`, `true` by default, stretches the field and its container to the width around them; `containerClassName` goes to the container. In the variant `"inline"` there is no field, and the three don't act. A disabled picker doesn't open its panel and shows no cross.
 
 | Property | Type | Default | Meaning |
 |---|---|---|---|
 | `periods` | `true \| readonly SemanticPeriod[]` | — | The semantic periods in the panel: `true` is the whole list, an array is a list of one's own in its order. Without it the picker works with a pair of dates only |
 | `value` | without `periods`, `DateTimeRange \| null`; with `periods`, `DateTimeRangeValue \| null` | — | The pair `[IsoDateTime, IsoDateTime]`, or with `periods` also the key of a `SemanticPeriod`. Strings are not taken: brand them with `toIsoDateTime` |
 | `onChange` | `(value) => void` | — | The type of the value is the one of `value`. A period chosen comes as its key; if a date or a time was corrected after the choice, as a pair |
-| `timeZone` | `string` | the zone of `DateFormatterProvider` | The IANA time zone of the wall clock |
+| `timeZone` | `string` | the zone of `DateFormatterProvider` | The IANA time zone of the wall clock, and of the text of the field |
 | `minDate` | `IsoDateTime \| null` | — | The earliest day: compared as the calendar day of the moment in the tenant's zone |
 | `maxDate` | `IsoDateTime \| null` | — | The latest day: compared as the calendar day of the moment in the tenant's zone |
 | `disabledDates` | `(date: Date) => boolean` | — | Disables more days; the `Date` is a calendar day in the tenant's zone |
@@ -126,4 +126,4 @@ The text the picker writes in its field is given by two hooks, so that a place t
 - `useDateTimeRangeText(options?)` gives a function `(value) => string`: the name and the dates for a key, «Цей тиждень · 05.10 – 11.10»; both bounds with the separator for a pair.
 - `useDateTimeRangeParts(options?)` gives a function `(value) => DateTimeRangeParts`, `{ name, dates }`, for a place where the name and the dates stand apart; a pair has an empty `name`.
 
-`DateTimeRangeTextOptions` has `timeZone`, the zone of the today from which a key unfolds, by default the zone of `DateFormatterProvider`, and `separator`, `" — "` by default. The bounds of a pair are written by `formatDateTime` of `useDateFormatter`, in the zone of the provider. Today is taken at each call, so a screen that lives past midnight shows the new day.
+`DateTimeRangeTextOptions` has `timeZone`, by default the zone of `DateFormatterProvider`, and `separator`, `" — "` by default. The bounds of a pair are written in `timeZone`, by `formatDateInZone` of `@verstat/values` with the preset `dateTime` and the language of the provider, and a key unfolds from today in it. So a picker given its own `timeZone` writes in its field the hours its panel shows: written by the formatter of the provider, the field named the hours of the provider's zone. Today is taken at each call, so a screen that lives past midnight shows the new day.

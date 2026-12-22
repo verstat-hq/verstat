@@ -53,7 +53,14 @@ export function UpdatePromptModal({
 	};
 
 	const modalTitle = title ?? t("pwa.updateAvailable");
-	const modalDescription = description ?? t("pwa.updateDescription", { brand: getBrand().name });
+	// The name of the brand is empty until the product sets it: the text without a name is a text
+	// of its own, not the one with a name and a gap in its place.
+	const brandName = getBrand().name;
+	const modalDescription =
+		description ??
+		(brandName
+			? t("pwa.updateDescription", { brand: brandName })
+			: t("pwa.updateDescriptionWithoutBrand"));
 	const reloadText = reloadLabel ?? t("pwa.reloadNow");
 	const laterText = laterLabel ?? t("pwa.later");
 
@@ -70,7 +77,7 @@ export function UpdatePromptModal({
 			>
 				{/* Header Section with Icon */}
 				<div className="flex items-start gap-4">
-					<div className="flex items-center justify-center w-12 h-12 rounded-full bg-primary-container text-on-primary-container shrink-0">
+					<div className="flex items-center justify-center w-12 h-12 rounded-pill bg-primary-container text-on-primary-container shrink-0">
 						<Sparkles className="w-6 h-6 animate-pulse" />
 					</div>
 					<div className="flex flex-col gap-1">

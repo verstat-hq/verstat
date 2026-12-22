@@ -31,6 +31,8 @@
 		"nextYear": "Следующий год",
 		"chooseYear": "Выбрать год",
 		"today": "Сегодня",
+		"todayDate": "Сегодня, {{date}}",
+		"selectedDate": "{{date}}, выбрано",
 		"backToCalendar": "Назад к календарю"
 	},
 	"theme": {
@@ -47,6 +49,7 @@
 	"pwa": {
 		"updateAvailable": "Доступно обновление",
 		"updateDescription": "Новая версия {{brand}} уже готова. Обновите страницу, чтобы применить последние изменения.",
+		"updateDescriptionWithoutBrand": "Новая версия уже готова. Обновите страницу, чтобы применить последние изменения.",
 		"reloadNow": "Обновить сейчас",
 		"later": "Позже"
 	},

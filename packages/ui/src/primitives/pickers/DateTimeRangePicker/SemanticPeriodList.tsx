@@ -101,7 +101,7 @@ export function SemanticPeriodList({
 							aria-pressed={active}
 							onClick={() => onSelect(period)}
 							className={cn(
-								"shrink-0 h-8 px-3 rounded-full text-sm whitespace-nowrap transition-colors cursor-pointer",
+								"shrink-0 h-8 px-3 rounded-pill text-sm whitespace-nowrap transition-colors cursor-pointer",
 								"outline-none focus-visible:ring-2 focus-visible:ring-primary",
 								active
 									? "bg-primary text-on-primary font-semibold"

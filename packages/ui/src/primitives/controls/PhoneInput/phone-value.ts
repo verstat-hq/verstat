@@ -147,7 +147,7 @@ export function caretAfterDigits(formatted: string, count: number): number {
  * @param caret      the position of the caret in `raw`
  * @param previous   what was shown before the input — needed to tell a deletion from typing
  * @param preferredCountries  the countries for a calling code that several countries share, in
- *                   order: the field's own, then the product's
+ *                   order: the one chosen by hand, the field's own, then the product's
  */
 export function applyInput(
 	raw: string,

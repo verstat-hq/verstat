@@ -38,15 +38,15 @@ export function StartsAtField() {
 
 ## Properties
 
-It takes the properties of `FormField` that a picker uses — `label`, `helperText`, `errorMessage`, `required`, `disabled` — and wraps itself in `FormField` when it has a `label`, a `helperText` or an `errorMessage`.
+It takes the properties of `FormField` — `label`, `helperText`, `errorMessage`, `required`, `disabled`, `fullWidth`, `containerClassName` and `id` — and wraps itself in `FormField` when it has a `label`, a `helperText`, an `errorMessage` or a `containerClassName`. `id` is the id of its field, so that a label of the form, `<label htmlFor>`, points at it; `fullWidth`, `true` by default, stretches the field and its container to the width around them; `containerClassName` goes to the container. In the variant `"inline"` there is no field, and the three don't act.
 
 | Property | Type | Default | Meaning |
 |---|---|---|---|
 | `value` | `IsoDateTime \| null` | — | The selected moment |
 | `onChange` | `(value: IsoDateTime \| null) => void` | — | Called on "Apply" with the moment, `null` if no date is chosen, and on the cross with `null`; in the variant `"inline"`, on each choice of a date or a time once a date is chosen |
 | `timeZone` | `string` | the zone of `DateFormatterProvider` | The IANA time zone of the wall clock |
-| `minDate` | `IsoDateTime \| null` | — | The earliest moment: its day and the days after it can be chosen |
-| `maxDate` | `IsoDateTime \| null` | — | The latest moment: its day and the days before it can be chosen |
+| `minDate` | `IsoDateTime \| null` | — | The earliest moment: its day in the zone of the field and the days after it can be chosen |
+| `maxDate` | `IsoDateTime \| null` | — | The latest moment: its day in the zone of the field and the days before it can be chosen |
 | `disabledDates` | `(date: Date) => boolean` | — | Disables more days by a function of its own |
 | `minuteStep` | `1 \| 5 \| 10 \| 15 \| 30` | `15` | The step of the minutes. `1` means any minute, for a time recorded as it happened rather than scheduled: rounding an event at 14:37 to five minutes already distorts the record |
 | `clearable` | `boolean` | `false` | A cross in the field, while there is a value, that clears it to `null` |
@@ -63,4 +63,4 @@ It takes the properties of `FormField` that a picker uses — `label`, `helperTe
 - The panel holds the calendar of the date and the columns of the time side by side from the width `sm`, 640 px, and one under the other below it. The columns are `TimePicker` in its variant `"inline"`: `node_modules/@verstat/ui/docs/components/time-picker.md`.
 - The calendar opens on the month of the selected moment, not on today's: the panel mounts anew on every opening.
 - With no value, the draft of the time is 09:00.
-- `minDate` and `maxDate` limit the days, not the time within a day: a day is taken from the moment in the time zone of the device, and goes to the calendar as a disabled day and as an edge of its range.
+- `minDate` and `maxDate` limit the days, not the time within a day: a day is the calendar day of the moment in the time zone of the field — `timeZone`, or the zone of `DateFormatterProvider` — as the day of its value is, and goes to the calendar as a disabled day and as an edge of its range. It used to be taken in the time zone of the device: near midnight, where the two zones are on different days, the field disabled the day its bound allows, or allowed the day after it.

@@ -1,12 +1,21 @@
 import { useTranslation } from "@verstat/i18n";
-import { isSemanticPeriod, semanticPeriodDays, todayInZone } from "@verstat/values";
+import {
+	formatDateInZone,
+	type IsoDateTime,
+	isSemanticPeriod,
+	semanticPeriodDays,
+	todayInZone,
+} from "@verstat/values";
 import { useCallback } from "react";
 import { useDateFormatter } from "../../../utils/use-date-formatter.js";
 import type { RangeValue } from "../internal/range-draft.js";
 import { formatPeriodDays, SEMANTIC_PERIOD_LABEL_KEYS } from "./semantic-period-labels.js";
 
 export interface DateTimeRangeTextOptions {
-	/** The time zone of the tenant (by default, the one of DateFormatterProvider). */
+	/**
+	 * The time zone of the tenant (by default, the one of DateFormatterProvider): the bounds of a
+	 * pair are written in it, and a key unfolds from today in it.
+	 */
 	timeZone?: string;
 	/** The separator of the bounds of a pair of dates. */
 	separator?: string;
@@ -30,9 +39,9 @@ export interface DateTimeRangeParts {
 export function useDateTimeRangeParts(
 	options: DateTimeRangeTextOptions = {},
 ): (value: RangeValue | null | undefined) => DateTimeRangeParts {
-	const formatter = useDateFormatter();
+	const { locale, timeZone: providerTimeZone } = useDateFormatter();
 	const { t } = useTranslation("ui");
-	const timeZone = options.timeZone ?? formatter.timeZone;
+	const timeZone = options.timeZone ?? providerTimeZone;
 	const separator = options.separator ?? " — ";
 
 	return useCallback(
@@ -46,12 +55,13 @@ export function useDateTimeRangeParts(
 					dates: formatPeriodDays(from, to, today),
 				};
 			}
-			return {
-				name: "",
-				dates: `${formatter.formatDateTime(value[0])}${separator}${formatter.formatDateTime(value[1])}`,
-			};
+			// The bounds in the zone of the options, as the picker shows them in its panel: the
+			// formatter of the provider would write them in the provider's zone.
+			const bound = (moment: IsoDateTime) =>
+				formatDateInZone(moment, { timeZone, locale, preset: "dateTime" });
+			return { name: "", dates: `${bound(value[0])}${separator}${bound(value[1])}` };
 		},
-		[timeZone, separator, formatter, t],
+		[timeZone, locale, separator, t],
 	);
 }
 

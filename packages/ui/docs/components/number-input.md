@@ -73,3 +73,4 @@ import { NumberInput } from "@verstat/ui";
 
 - **While a number is typed**, `onChange` gets it as typed: a comma counts as a decimal point, an empty field and a lone minus give `null`, and a character that makes no number is not taken.
 - **When the field loses focus, and at a step**, the value is brought within `min` and `max` and rounded: to a multiple of `multipleOf`, or, without it, to the digits of `step` after the point. With the default step, 1, a decimal number becomes a whole one: a field of decimals sets `multipleOf` or a decimal `step`.
+- **The digits of a precision are counted by its value,** also when JavaScript writes it in the exponential form: `multipleOf={1.5e-7}` rounds to 8 digits after the point, as `0.00000015` has.

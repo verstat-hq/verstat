@@ -49,7 +49,7 @@ configureLanguageToggle({ shortLabels: { uk: "UA" } });
 
 ## Behavior
 
-- **Each language is named in itself,** whatever the language of the interface: a person who doesn't read the current language still finds theirs. The names come from `Intl.DisplayNames`, with the first letter in capitals by the rules of that language, such as "Українська" or "Қазақ тілі"; a code that `Intl` can't name shows in capitals. The kit's dictionary holds no names of languages, so every language has a name.
+- **Each language is named in itself,** whatever the language of the interface: a person who doesn't read the current language still finds theirs. The names come from `Intl.DisplayNames`, with the first letter in capitals by the rules of that language, such as "Українська" or "Қазақ тілі", where the script begins a word with a capital: Georgian has capitals, mtavruli, but writes a whole word in them and never its first letter alone, so its name stays "ქართული", as `Intl` gives it. A code that `Intl` can't name shows in capitals. The kit's dictionary holds no names of languages, so every language has a name.
 - **The short label is a code, not a flag:** a flag stands for a country, not for a language.
 - **The choice is remembered by the detector of i18next,** in `localStorage`; the component keeps no record of its own.
 - **Inside the system menu** the list opens in the sheet itself, not in `body`: the sheet is a modal layer, and a list outside its content would take no touches.

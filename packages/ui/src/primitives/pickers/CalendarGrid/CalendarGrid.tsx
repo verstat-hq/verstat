@@ -52,8 +52,9 @@ export type CalendarGridProps = OmitFromEach<DayPickerProps, "locale"> & {
  * a quick choice of the month and the year, and swipes on touch screens.
  *
  * The names of the months and the weekdays, the caption and the labels for screen readers are
- * written by `Intl` in the language of the grid, any language code; the week starts on Monday in
- * every language.
+ * written by `Intl` in the language of the grid, any language code, and "today" and "selected"
+ * around the date of a day come from the kit's dictionary; the week starts on Monday in every
+ * language.
  */
 export function CalendarGrid({
 	locale: customLocale,
@@ -68,7 +69,16 @@ export function CalendarGrid({
 	const { t } = useTranslation("ui");
 	const formatter = useDateFormatter();
 	const activeLocale = customLocale ?? formatter.locale;
-	const text = useMemo(() => calendarText(activeLocale), [activeLocale]);
+	// "Today" and "selected" in the label of a day are the kit's words, from its dictionary, as the
+	// other words of the kit on the grid: the library's own are English in every language.
+	const text = useMemo(
+		() =>
+			calendarText(activeLocale, {
+				today: (date) => t("calendar.todayDate", { date }),
+				selected: (date) => t("calendar.selectedDate", { date }),
+			}),
+		[activeLocale, t],
+	);
 
 	// The words of the grid by `Intl`; the consumer's formatters and labels go over them, as they
 	// went over the library's own.
@@ -316,7 +326,7 @@ export function CalendarGrid({
 								"h-9 w-9 text-center text-sm p-0 relative flex items-center justify-center focus-within:relative focus-within:z-20",
 							),
 							day_button: cn(
-								"h-9 w-9 p-0 font-normal rounded-full transition-colors cursor-pointer flex items-center justify-center text-on-surface",
+								"h-9 w-9 p-0 font-normal rounded-pill transition-colors cursor-pointer flex items-center justify-center text-on-surface",
 								"hover:bg-on-surface/8 active:bg-on-surface/12",
 								"focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
 							),
@@ -337,22 +347,22 @@ export function CalendarGrid({
 							range_start: cn(
 								"day-range-start",
 								"[&>button]:bg-primary [&>button]:!text-on-primary [&>button]:font-semibold",
-								"[&>button]:rounded-l-full [&>button]:rounded-r-none",
-								"[&:is(.day-range-end)>button]:rounded-full",
-								"first:[&>button]:rounded-l-full last:[&>button]:rounded-r-full",
+								"[&>button]:rounded-l-pill [&>button]:rounded-r-none",
+								"[&:is(.day-range-end)>button]:rounded-pill",
+								"first:[&>button]:rounded-l-pill last:[&>button]:rounded-r-pill",
 							),
 							range_end: cn(
 								"day-range-end",
 								"[&>button]:bg-primary [&>button]:!text-on-primary [&>button]:font-semibold",
-								"[&>button]:rounded-r-full [&>button]:rounded-l-none",
-								"[&:is(.day-range-start)>button]:rounded-full",
-								"first:[&>button]:rounded-l-full last:[&>button]:rounded-r-full",
+								"[&>button]:rounded-r-pill [&>button]:rounded-l-none",
+								"[&:is(.day-range-start)>button]:rounded-pill",
+								"first:[&>button]:rounded-l-pill last:[&>button]:rounded-r-pill",
 							),
 							range_middle: cn(
 								"day-range-middle",
 								"[&>button]:bg-primary-container/80 [&>button]:!text-on-primary-container [&>button]:font-medium",
 								"[&>button]:rounded-none",
-								"first:[&>button]:rounded-l-full last:[&>button]:rounded-r-full",
+								"first:[&>button]:rounded-l-pill last:[&>button]:rounded-r-pill",
 							),
 						}}
 						className="p-2 select-none relative"
@@ -394,7 +404,7 @@ export function CalendarGrid({
 							type="button"
 							onClick={() => setSelectorView((prev) => (prev === "years" ? "months" : "years"))}
 							aria-label={t("calendar.chooseYear")}
-							className="h-8 px-3 rounded-full inline-flex items-center justify-center gap-1.5 text-base font-bold text-on-surface cursor-pointer transition-colors hover:bg-on-surface/8 active:bg-on-surface/12"
+							className="h-8 px-3 rounded-pill inline-flex items-center justify-center gap-1.5 text-base font-bold text-on-surface cursor-pointer transition-colors hover:bg-on-surface/8 active:bg-on-surface/12"
 						>
 							<span>
 								{selectorView === "years"
@@ -571,7 +581,7 @@ function GridMonthCaption({ calendarMonth }: MonthCaptionProps): React.ReactElem
 				<button
 					type="button"
 					onClick={() => caption.onToggleSelector(calendarMonth.date.getFullYear())}
-					className="h-8 px-3 rounded-full inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-on-surface capitalize cursor-pointer transition-colors hover:bg-on-surface/8 active:bg-on-surface/12"
+					className="h-8 px-3 rounded-pill inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-on-surface capitalize cursor-pointer transition-colors hover:bg-on-surface/8 active:bg-on-surface/12"
 				>
 					<span>{monthLabel}</span>
 					<ChevronDown

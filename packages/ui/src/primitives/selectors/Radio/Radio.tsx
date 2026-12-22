@@ -28,7 +28,7 @@ export interface RadioProps
 }
 
 const radioCircleVariants = cva(
-	"relative rounded-full border transition-all duration-200 shrink-0 flex items-center justify-center bg-surface",
+	"relative rounded-pill border transition-all duration-200 shrink-0 flex items-center justify-center bg-surface",
 	{
 		variants: {
 			size: {
@@ -55,7 +55,7 @@ const radioCircleVariants = cva(
 	},
 );
 
-const dotVariants = cva("rounded-full bg-on-primary transition-transform duration-200", {
+const dotVariants = cva("rounded-pill bg-on-primary transition-transform duration-200", {
 	variants: {
 		size: {
 			sm: "w-1.5 h-1.5",

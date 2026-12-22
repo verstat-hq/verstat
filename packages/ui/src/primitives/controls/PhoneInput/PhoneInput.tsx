@@ -53,11 +53,20 @@ export interface PhoneInputProps
 
 	/**
 	 * The country before input and after the field is cleared, and the country of a calling code
-	 * it shares with others, such as `+7`, until the digits tell the country. By default, the
-	 * first of the product's countries, declared with `configurePhoneInput`; with neither, the
-	 * field throws.
+	 * it shares with others, such as `+7`, until the digits tell the country — unless the person
+	 * chose another country of that code in the selector. By default, the first of the product's
+	 * countries, declared with `configurePhoneInput`; with neither, the field throws.
 	 */
 	defaultCountry?: CountryCode;
+}
+
+/**
+ * The country of the selector, marked when the person chose it there by hand. The mark lasts
+ * until the selector changes otherwise — by the digits of a number, a cleared field or a value
+ * from outside — since each of them puts a country of `countryInfo`, which has no mark.
+ */
+interface SelectedCountry extends CountryInfo {
+	chosenByHand?: true;
 }
 
 /** The gap between the selector button and the text, px */
@@ -110,10 +119,9 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
 		// and without them, the field throws here, naming both.
 		const { countries: productCountries } = getPhoneInputConfig();
 		const defaultCountry = resolveDefaultCountry(defaultCountryProp);
-		// A calling code that several countries share, such as `+7`, typed before its digits tell
-		// the country: the field's own country, if it has the code, then the first of the
-		// product's countries that has it (`countryOfCallingCode`).
-		const preferredCountries = [defaultCountry, ...productCountries];
+		// The field's own country, then the product's: the order for a calling code that several
+		// countries share, until the person chooses a country by hand (`preferredCountries`).
+		const fieldCountries = [defaultCountry, ...productCountries];
 
 		// Where to put the caret after formatting. `null` — leave it: the value changed not by
 		// input (a change of the country, a value that came from outside).
@@ -121,13 +129,21 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
 
 		// The national significant number — the only thing of the input that the component keeps.
 		const [national, setNational] = useState<string>(
-			() => parsePhoneInput(value, defaultCountry, preferredCountries).national,
+			() => parsePhoneInput(value, defaultCountry, fieldCountries).national,
 		);
 
-		const [selectedCountry, setSelectedCountry] = useState<CountryInfo>(() => {
-			const { detectedCountry } = parsePhoneInput(value, defaultCountry, preferredCountries);
+		const [selectedCountry, setSelectedCountry] = useState<SelectedCountry>(() => {
+			const { detectedCountry } = parsePhoneInput(value, defaultCountry, fieldCountries);
 			return countryInfo(detectedCountry ?? defaultCountry);
 		});
+
+		// A calling code that several countries share, such as `+7`, typed before its digits tell
+		// the country: the country the person chose in the selector by hand, while it stays chosen,
+		// then the field's own country, then the first of the product's countries that has the
+		// code (`countryOfCallingCode`).
+		const preferredCountries = selectedCountry.chosenByHand
+			? [selectedCountry.code, ...fieldCountries]
+			: fieldCountries;
 
 		const [isCountryOpen, setIsCountryOpen] = useState(false);
 		const [searchQuery, setSearchQuery] = useState("");
@@ -261,7 +277,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
 		 * -------------------------------- */
 
 		const handleCountrySelect = (country: CountryInfo) => {
-			setSelectedCountry(country);
+			setSelectedCountry({ ...country, chosenByHand: true });
 			setIsCountryOpen(false);
 			setSearchQuery("");
 
@@ -312,7 +328,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
 							value={searchQuery}
 							onChange={(e) => setSearchQuery(e.target.value)}
 							placeholder={t("phoneInput.searchPlaceholder")}
-							className="w-full bg-surface text-on-surface text-xs pl-8 pr-3 py-1.5 rounded-md border border-outline focus:outline-none focus:border-primary"
+							className="w-full bg-surface text-on-surface text-xs pl-8 pr-3 py-1.5 rounded-control border border-outline focus:outline-none focus:border-primary"
 						/>
 					</div>
 				</div>
@@ -364,7 +380,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
 				disabled={disabled}
 				onClick={() => setIsCountryOpen(true)}
 				className={cn(
-					"flex items-center gap-1.5 px-2 py-1 rounded hover:bg-surface-container-high text-on-surface transition-colors focus:outline-none select-none",
+					"flex items-center gap-1.5 px-2 py-1 rounded-control hover:bg-surface-container-high text-on-surface transition-colors focus:outline-none select-none",
 					disabled && "opacity-40 cursor-not-allowed",
 				)}
 				title={t("phoneInput.chooseCountry")}
@@ -404,7 +420,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
 						align="start"
 						sideOffset={6}
 						className={cn(
-							"z-50 w-64 overflow-hidden bg-surface-container-low rounded-lg shadow-elevation-2 border border-outline-variant",
+							"z-50 w-64 overflow-hidden bg-surface-container-low rounded-container shadow-elevation-2 border border-outline-variant",
 							"animate-in fade-in-0 zoom-in-95",
 						)}
 					>

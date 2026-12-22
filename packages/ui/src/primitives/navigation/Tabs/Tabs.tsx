@@ -102,7 +102,7 @@ const tabItemVariants = cva(
 				variant: "underline",
 				isActive: true,
 				className:
-					"text-primary font-bold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:rounded-full after:bg-primary",
+					"text-primary font-bold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:rounded-pill after:bg-primary",
 			},
 			{
 				variant: "underline",
@@ -302,7 +302,7 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
 							{Boolean(tab.badge) && (
 								<span
 									className={cn(
-										"flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[9px] font-extrabold",
+										"flex h-4 min-w-4 items-center justify-center rounded-pill px-1 text-[9px] font-extrabold",
 										isActive
 											? "bg-primary/15 text-primary"
 											: "bg-surface-container-high text-on-surface-variant",

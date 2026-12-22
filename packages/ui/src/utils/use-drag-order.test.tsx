@@ -81,6 +81,14 @@ describe("useDragOrder", () => {
 		expect(onCommit).toHaveBeenCalledWith(["b", "c", "a"]);
 	});
 
+	it("the handle carries the mark that vaul leaves alone: in a bottom sheet it drags the row, not the sheet", () => {
+		render(<List onCommit={vi.fn()} />);
+
+		expect(screen.getByRole("button", { name: "Drag a" }).hasAttribute("data-vaul-no-drag")).toBe(
+			true,
+		);
+	});
+
 	it("a cancelled drag reports no order", () => {
 		const onCommit = vi.fn();
 		render(<List onCommit={onCommit} />);

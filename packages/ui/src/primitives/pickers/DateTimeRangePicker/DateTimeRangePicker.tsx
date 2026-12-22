@@ -180,12 +180,17 @@ export function DateTimeRangePicker(props: DateTimeRangePickerProps): React.Reac
 		errorMessage,
 		disabled,
 		required,
+		fullWidth,
+		containerClassName,
+		id,
 	} = props;
 	// Without `periods` the draft never gets a key, so a key won't reach a handler that expects only
 	// a pair: the type narrows the props, not this call.
 	const emit = onChange as ((next: DateTimeRangeValue | null) => void) | undefined;
 
 	const generatedId = useId();
+	// The id given goes to the field, so that a label of the form points at it.
+	const fieldId = id ?? generatedId;
 	const formatter = useDateFormatter();
 	const { t } = useTranslation("ui");
 	const placeholder = placeholderProp ?? t("dateTimeRangePicker.placeholder");
@@ -437,15 +442,16 @@ export function DateTimeRangePicker(props: DateTimeRangePickerProps): React.Reac
 		return content;
 	}
 
-	const hasWrapper = Boolean(label || errorMessage || helperText);
+	const hasWrapper = Boolean(label || errorMessage || helperText || containerClassName);
 
 	const triggerInput = (
 		<Input
-			id={generatedId}
+			id={fieldId}
 			readOnly
 			inputMode="none"
 			disabled={disabled}
 			size={size}
+			fullWidth={fullWidth}
 			value={formattedText}
 			placeholder={placeholder}
 			leadingIcon={<CalendarClock className="w-4 h-4 text-on-surface-variant" />}
@@ -487,12 +493,14 @@ export function DateTimeRangePicker(props: DateTimeRangePickerProps): React.Reac
 	if (hasWrapper) {
 		return (
 			<FormField
-				id={generatedId}
+				id={fieldId}
 				label={label}
 				required={required}
 				helperText={helperText}
 				errorMessage={errorMessage}
 				disabled={disabled}
+				fullWidth={fullWidth}
+				containerClassName={containerClassName}
 			>
 				{pickerContent}
 			</FormField>

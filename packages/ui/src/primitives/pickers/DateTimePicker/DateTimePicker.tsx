@@ -7,6 +7,7 @@ import {
 	utcToZonedParts,
 	zonedWallTimeToUtc,
 } from "@verstat/values";
+import { endOfDay } from "date-fns";
 import { CalendarClock, ChevronDown, XCircle } from "lucide-react";
 import type React from "react";
 import { useId, useMemo, useState } from "react";
@@ -16,6 +17,7 @@ import { useDateFormatter } from "../../../utils/use-date-formatter.js";
 import { FormField, type FormFieldProps } from "../../controls/FormField/index.js";
 import { Input } from "../../controls/Input/index.js";
 import { CalendarGrid } from "../CalendarGrid/index.js";
+import { plainDateToJsDate } from "../internal/range-draft.js";
 import { PickerWrapper } from "../PickerWrapper/index.js";
 import { TimePicker } from "../TimePicker/index.js";
 
@@ -26,9 +28,9 @@ export interface DateTimePickerProps extends FormFieldProps {
 	onChange?: (value: IsoDateTime | null) => void;
 	/** The time zone of the tenant (by default, the one of DateFormatterProvider) */
 	timeZone?: string;
-	/** The earliest moment allowed */
+	/** The earliest moment allowed: its day in the zone of the field and the days after it */
 	minDate?: IsoDateTime | null;
-	/** The latest moment allowed */
+	/** The latest moment allowed: its day in the zone of the field and the days before it */
 	maxDate?: IsoDateTime | null;
 	/** A function that disables days of its own */
 	disabledDates?: (date: Date) => boolean;
@@ -56,15 +58,6 @@ export interface DateTimePickerProps extends FormFieldProps {
 }
 
 /**
- * Turns an IsoDateTime into a JS Date, to compare it with the bounds of the calendar
- */
-function parseToJsDate(input?: IsoDateTime | null): Date | undefined {
-	if (!input) return undefined;
-	const d = new Date(input);
-	return Number.isNaN(d.getTime()) ? undefined : d;
-}
-
-/**
  * DateTimePicker — the control of an exact date and time (IsoDateTime, UTC).
  * It unpacks the moment into the wall clock of the tenant's time zone (timeZone) for the person,
  * and gives back the moment as a UTC ISO 8601 string.
@@ -89,8 +82,13 @@ export function DateTimePicker({
 	errorMessage,
 	disabled,
 	required,
+	fullWidth,
+	containerClassName,
+	id,
 }: DateTimePickerProps): React.ReactElement {
 	const generatedId = useId();
+	// The id given goes to the field, so that a label of the form points at it.
+	const fieldId = id ?? generatedId;
 	const formatter = useDateFormatter();
 	const { t } = useTranslation("ui");
 	const placeholder = placeholderProp ?? t("dateTimePicker.placeholder");
@@ -113,18 +111,19 @@ export function DateTimePicker({
 	const [draftDate, setDraftDate] = useState<Date | undefined>(calendarDate);
 	const [draftTime, setDraftTime] = useState<TimeString>(zonedParts?.time ?? toTimeString("09:00"));
 
-	// The limiting dates, at the start and at the end of their days
+	// The limiting dates, at the start and at the end of their days. The day of a bound is the
+	// calendar day of the moment in the zone of the field, as the day of the value is: taken in the
+	// device's zone, near midnight it was the day before or the day after.
 	const minJsDate = useMemo(() => {
-		const parsed = parseToJsDate(minDate);
-		return parsed ? new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate()) : undefined;
-	}, [minDate]);
+		const parts = utcToZonedParts(minDate, activeTimeZone);
+		return parts ? plainDateToJsDate(parts.date) : undefined;
+	}, [minDate, activeTimeZone]);
 
 	const maxJsDate = useMemo(() => {
-		const parsed = parseToJsDate(maxDate);
-		return parsed
-			? new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate(), 23, 59, 59, 999)
-			: undefined;
-	}, [maxDate]);
+		const parts = utcToZonedParts(maxDate, activeTimeZone);
+		const day = parts ? plainDateToJsDate(parts.date) : undefined;
+		return day ? endOfDay(day) : undefined;
+	}, [maxDate, activeTimeZone]);
 
 	const disabledMatchers = useMemo(() => {
 		const matchers: Array<(d: Date) => boolean> = [];
@@ -237,15 +236,16 @@ export function DateTimePicker({
 		return renderContent();
 	}
 
-	const hasWrapper = Boolean(label || errorMessage || helperText);
+	const hasWrapper = Boolean(label || errorMessage || helperText || containerClassName);
 
 	const triggerInput = (
 		<Input
-			id={generatedId}
+			id={fieldId}
 			readOnly
 			inputMode="none"
 			disabled={disabled}
 			size={size}
+			fullWidth={fullWidth}
 			value={formattedText}
 			placeholder={placeholder}
 			onClick={() => !disabled && handleOpenChange(true)}
@@ -284,12 +284,14 @@ export function DateTimePicker({
 	if (hasWrapper) {
 		return (
 			<FormField
-				id={generatedId}
+				id={fieldId}
 				label={label}
 				required={required}
 				helperText={helperText}
 				errorMessage={errorMessage}
 				disabled={disabled}
+				fullWidth={fullWidth}
+				containerClassName={containerClassName}
 			>
 				{pickerContent}
 			</FormField>

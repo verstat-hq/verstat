@@ -73,7 +73,7 @@ export function DefaultErrorFallback({
 			>
 				{/* Icon and Message */}
 				<div className="flex items-start gap-4">
-					<div className="flex items-center justify-center w-12 h-12 rounded-full bg-error/10 text-error shrink-0">
+					<div className="flex items-center justify-center w-12 h-12 rounded-pill bg-error/10 text-error shrink-0">
 						<AlertTriangle className="w-6 h-6" />
 					</div>
 					<div className="flex flex-col gap-1">

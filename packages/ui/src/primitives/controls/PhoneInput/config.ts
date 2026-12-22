@@ -8,7 +8,8 @@ export interface PhoneInputConfig {
 	 * the selector, and the first of them is the country of a field without `defaultCountry`. All
 	 * the other countries follow them, by their names in the language of the interface. A calling
 	 * code that several countries share, typed before its digits tell the country, is the first of
-	 * them with that code, unless the field's own country has it.
+	 * them with that code, unless the country chosen in the field by hand, or the field's own
+	 * country, has it.
 	 */
 	countries: readonly CountryCode[];
 }

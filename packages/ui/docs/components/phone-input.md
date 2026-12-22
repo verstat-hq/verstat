@@ -49,7 +49,8 @@ The search of the list goes by the name in the language of the interface, by the
 
 - A number typed or pasted **in the international format**, `+48…`, switches the selector to its country. National digits never switch it.
 - The country is the one the number belongs to, as `libphonenumber-js` parses it: `+7 912…` is Russia, `+7 701…` is Kazakhstan.
-- Where a calling code is shared by several countries and the digits don't tell the country yet, such as `+7 600…` or an unfinished `+1 212…`, the field takes its own country, `defaultCountry`, if that country has the code; else the first of the product's countries with that code; else the main country of the code in `libphonenumber-js`: Russia for `+7`, the United States for `+1`. So a field with `defaultCountry="KZ"` stays in Kazakhstan at `+7`, whatever countries the product declared, until the digits tell another country.
+- Where a calling code is shared by several countries and the digits don't tell the country yet, such as `+7 600…` or an unfinished `+1 212…`, the field takes the country the person chose in the selector by hand, if that country has the code; else its own country, `defaultCountry`, if that country has the code; else the first of the product's countries with that code; else the main country of the code in `libphonenumber-js`: Russia for `+7`, the United States for `+1`. So a person who chose Kazakhstan stays in Kazakhstan at `+7`, and so does a field with `defaultCountry="KZ"`, whatever countries the product declared, until the digits tell another country.
+- A country chosen by hand holds until the selector changes otherwise — by the digits of a number, a cleared field or a value from outside; then the order starts again from the field's own country.
 
 ## Features
 
@@ -88,7 +89,7 @@ A form that keeps the phone in E.164, as `zPhoneNumber` checks it, needs no conv
 |---|---|---|---|
 | `value` | `string` | `""` | The number in **E.164** (`+380977608251`) |
 | `onChange` | `(value: string, meta: PhoneInputMeta) => void` | — | The first argument is E.164, not what is on the screen |
-| `defaultCountry` | `CountryCode` | the first of the product's countries | The country before input and after the field is cleared, and of a calling code it shares with others until the digits tell the country |
+| `defaultCountry` | `CountryCode` | the first of the product's countries | The country before input and after the field is cleared, and of a calling code it shares with others until the digits tell the country, unless the person chose another country of that code by hand |
 | `placeholder` | `string` | — | None by default: see below |
 | `label` | `string` | — | The label of the field |
 | `required` | `boolean` | `false` | A required field, `*` |
@@ -112,7 +113,7 @@ There is no separate `e164` in `meta`: it would repeat `value`, and two names fo
 
 | Field of `PhoneInputConfig` | Type | Meaning |
 |---|---|---|
-| `countries` | `readonly CountryCode[]` | The product's countries, in its order: they open the list of the selector, the first of them is the country of a field without `defaultCountry`, and a shared calling code is the first of them with that code, unless the field's own country has it |
+| `countries` | `readonly CountryCode[]` | The product's countries, in its order: they open the list of the selector, the first of them is the country of a field without `defaultCountry`, and a shared calling code is the first of them with that code, unless the country chosen by hand or the field's own country has it |
 
 ## Decisions the code doesn't show
 

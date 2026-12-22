@@ -163,8 +163,8 @@ const Slider = forwardRef<HTMLInputElement, SliderProps>(
 						sliderVariants({ size }),
 						"rounded-pill transition-all",
 						// The styles of the thumb
-						"[&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-primary [&::-webkit-slider-thumb]:shadow-elevation-1 [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:hover:scale-110",
-						"[&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-primary [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:shadow-elevation-1 [&::-moz-range-thumb]:transition-transform [&::-moz-range-thumb]:cursor-pointer [&::-moz-range-thumb]:hover:scale-110",
+						"[&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-pill [&::-webkit-slider-thumb]:bg-primary [&::-webkit-slider-thumb]:shadow-elevation-1 [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:hover:scale-110",
+						"[&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:rounded-pill [&::-moz-range-thumb]:bg-primary [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:shadow-elevation-1 [&::-moz-range-thumb]:transition-transform [&::-moz-range-thumb]:cursor-pointer [&::-moz-range-thumb]:hover:scale-110",
 						"focus-visible:[&::-webkit-slider-thumb]:ring-2 focus-visible:[&::-webkit-slider-thumb]:ring-primary focus-visible:[&::-webkit-slider-thumb]:ring-offset-2",
 						"focus-visible:[&::-moz-range-thumb]:ring-2 focus-visible:[&::-moz-range-thumb]:ring-primary focus-visible:[&::-moz-range-thumb]:ring-offset-2",
 						hasError && "[&::-webkit-slider-thumb]:bg-error [&::-moz-range-thumb]:bg-error",

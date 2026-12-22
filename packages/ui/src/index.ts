@@ -1,6 +1,6 @@
 // The root of the Verstat kit: its components, the shell of an application, the hooks and
-// providers, the tokens of the design system and the utilities. The icons come from
-// `@verstat/ui/icons`, not from here; the styles from `@verstat/ui/globals.css`.
+// providers, and the utilities. The icons come from `@verstat/ui/icons`, not from here; the styles,
+// with the tokens of the design system, from `@verstat/ui/globals.css`.
 
 export {
 	type BrandConfig,
@@ -218,6 +218,7 @@ export {
 	type DateTimeRangeValue,
 	DurationPicker,
 	type DurationPickerProps,
+	type DurationPreset,
 	PickerWrapper,
 	type PickerWrapperProps,
 	TimePicker,
@@ -258,7 +259,6 @@ export {
 	triggerVariants,
 } from "./primitives/selectors/Select/index.js";
 export * from "./theme/ThemeContext.js";
-export * from "./tokens/index.js";
 export type { ControlSize } from "./types/size.js";
 export { cn } from "./utils/cn.js";
 export {

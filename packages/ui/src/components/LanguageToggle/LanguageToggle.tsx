@@ -48,13 +48,20 @@ export function configureLanguageToggle(config: LanguageToggleConfig): void {
 
 /**
  * The name of a language in itself, as `Intl` gives it, with its first letter in capitals by the
- * rules of that language: `uk` → "Українська", `kk` → "Қазақ тілі". A code that `Intl` can't name
- * shows in capitals.
+ * rules of that language: `uk` → "Українська", `kk` → "Қазақ тілі". Only a letter that has a
+ * capital for the start of a word changes — in Unicode, one that changes when titlecased. A script
+ * without such capitals keeps the name as it is: Georgian has capitals, mtavruli, but writes a
+ * whole word in them, never its first letter alone, so `ka` stays "ქართული". A code that `Intl`
+ * can't name shows in capitals.
  */
 function languageName(code: LanguageCode): string {
 	try {
 		const name = new Intl.DisplayNames([code], { type: "language", fallback: "none" }).of(code);
-		if (name) return name.replace(/^./u, (first) => first.toLocaleUpperCase(code));
+		if (name) {
+			return name.replace(/^\p{Changes_When_Titlecased}/u, (first) =>
+				first.toLocaleUpperCase(code),
+			);
+		}
 	} catch {
 		// Not a language tag: `Intl` refuses it with a `RangeError`.
 	}

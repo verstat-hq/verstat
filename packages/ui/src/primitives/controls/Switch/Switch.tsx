@@ -48,7 +48,7 @@ export interface SwitchProps
  * ================================ */
 
 const trackVariants = cva(
-	"relative inline-flex shrink-0 border transition-colors duration-200 select-none cursor-pointer rounded-full p-[2px]",
+	"relative inline-flex shrink-0 border transition-colors duration-200 select-none cursor-pointer rounded-pill p-[2px]",
 	{
 		variants: {
 			size: {
@@ -78,7 +78,7 @@ const trackVariants = cva(
 );
 
 const thumbVariants = cva(
-	"absolute top-1/2 -translate-y-1/2 rounded-full shadow-elevation-1 transition-all duration-200 ease-in-out flex items-center justify-center",
+	"absolute top-1/2 -translate-y-1/2 rounded-pill shadow-elevation-1 transition-all duration-200 ease-in-out flex items-center justify-center",
 	{
 		variants: {
 			size: {

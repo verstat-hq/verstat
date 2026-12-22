@@ -14,7 +14,19 @@ import type { DateLibOptions, Formatters, Labels } from "react-day-picker";
  * `Date` at midnight in the time zone of the device, or in the `timeZone` of `DayPicker` when one
  * is given. Its name is written in the same zone; written in another, a day near midnight would be
  * named by its neighbor.
+ *
+ * **The words around the date of a day are not `Intl`'s.** "Today" and "selected" in the label of
+ * a day are words of the kit, from its dictionary `ui`, which the grid gives as `DayLabelWords`:
+ * the library writes its own in English in every language.
  */
+
+/** The words of the kit around the full date in the label of a day, from its dictionary `ui`. */
+export interface DayLabelWords {
+	/** The label of today around its date: "Today, Monday, December 21, 2026". */
+	today: (date: string) => string;
+	/** The label of a selected day around its date: "Monday, December 21, 2026, selected". */
+	selected: (date: string) => string;
+}
 
 /** The styles of the text, as options of `Intl.DateTimeFormat`. */
 const STYLES = {
@@ -45,13 +57,14 @@ export interface CalendarText {
 }
 
 /**
- * The words of the grid in the language `locale`.
+ * The words of the grid in the language `locale`, with the words of the kit around the date of a
+ * day.
  *
  * The formatters and the labels take the time zone and the numerals from the options `DayPicker`
  * passes them, as its own formatters do. Each style is built once per time zone and kept: the label
  * of a day is asked for every cell on every render.
  */
-export function calendarText(locale: string): CalendarText {
+export function calendarText(locale: string, words: DayLabelWords): CalendarText {
 	const formats = new Map<string, Intl.DateTimeFormat>();
 
 	function write(date: Date, style: Style, options?: DateLibOptions): string {
@@ -75,17 +88,17 @@ export function calendarText(locale: string): CalendarText {
 		labels: {
 			labelGrid: (month, options) => write(month, "monthYear", options),
 			labelWeekday: (weekday, options) => write(weekday, "weekdayLong", options),
-			// "Today" and "selected" are the words of the library, in English in every language, as
-			// its own label writes them: the date is in the language of the grid, the words are not.
+			// The date by `Intl`, and "today" and "selected" around it by the words of the kit, in the
+			// order the library's own label has them.
 			labelDayButton: (date, modifiers, options) => {
 				let label = write(date, "fullDate", options);
-				if (modifiers.today) label = `Today, ${label}`;
-				if (modifiers.selected) label = `${label}, selected`;
+				if (modifiers.today) label = words.today(label);
+				if (modifiers.selected) label = words.selected(label);
 				return label;
 			},
 			labelGridcell: (date, modifiers, options) => {
 				const label = write(date, "fullDate", options);
-				return modifiers?.today ? `Today, ${label}` : label;
+				return modifiers?.today ? words.today(label) : label;
 			},
 		},
 		monthYear: (month, timeZone) => write(month, "monthYear", { timeZone }),

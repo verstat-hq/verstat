@@ -64,7 +64,7 @@ Not chosen: the import of Tailwind in the kit, which an extra import by a projec
 - A product connects the kit's styles under its own Tailwind, and moves into its own CSS the `@source` lines that the kit had on other packages of the framework.
 - A project or a package with `exactOptionalPropertyTypes` on gets an error when it passes an explicit `undefined` to an optional prop of the kit. The base `tsconfig` of this repository turns that flag on, so the question returns when the packages that use the kit move here; Radix and Mantine keep their types compatible with such projects.
 - `Intl` writes some names otherwise than `date-fns` did, such as "грудень 2026 р." for a month with its year in Ukrainian, where `date-fns` wrote "грудень 2026". The products that move onto the kit check their calendars by eye.
-- The words "Today" and "selected" in the label of a day's button stay English in every language, as they were: an old debt, outside this decision.
+- The words "Today" and "selected" in the label of a day's button come from the kit's dictionary, in every language of the set, around the date that `Intl` writes ([0035](0035-kit-before-its-first-release.md)).
 - Where the decision leaves the shape of the API open, the move chose it, and the maintainer accepted it on 2026-12-22:
   - `useDateFormatter` and `useMoneyFormatter` without their provider throw an error that names it, rather than fall back to a default;
   - `MoneyFormatterProvider` takes the language from i18n, as the provider of dates does, and its `locale` stays optional;
@@ -77,3 +77,4 @@ Not chosen: the import of Tailwind in the kit, which an extra import by a projec
 ## History
 
 - 2026-12-22: the maintainer accepted the six shapes of the API that the move had chosen; from 2026-12-21 until then, this record named them unconfirmed. The same day they decided that the providers of dates and of money, given no language, keep the language of the runtime rather than throw, as the move had left them; the record names that among the shapes of the API.
+- 2026-12-22: the words "Today" and "selected" in the label of a day came into the kit's dictionary, with the findings fixed before the first release ([0035](0035-kit-before-its-first-release.md)). Until then this record said they stayed English in every language, an old debt outside it.

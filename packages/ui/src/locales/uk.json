@@ -31,6 +31,8 @@
 		"nextYear": "Наступний рік",
 		"chooseYear": "Обрати рік",
 		"today": "Сьогодні",
+		"todayDate": "Сьогодні, {{date}}",
+		"selectedDate": "{{date}}, обрано",
 		"backToCalendar": "Назад до календаря"
 	},
 	"theme": {
@@ -47,6 +49,7 @@
 	"pwa": {
 		"updateAvailable": "Доступне оновлення",
 		"updateDescription": "Нова версія {{brand}} вже готова. Оновіть сторінку, щоб застосувати останні зміни.",
+		"updateDescriptionWithoutBrand": "Нова версія вже готова. Оновіть сторінку, щоб застосувати останні зміни.",
 		"reloadNow": "Оновити зараз",
 		"later": "Пізніше"
 	},

@@ -39,7 +39,7 @@ export function DurationField() {
 
 ## Properties
 
-It takes the properties of `FormField` that a picker uses — `label`, `helperText`, `errorMessage`, `required`, `disabled` — and wraps itself in `FormField` when it has a `label`, a `helperText` or an `errorMessage`.
+It takes the properties of `FormField` — `label`, `helperText`, `errorMessage`, `required`, `disabled`, `fullWidth`, `containerClassName` and `id` — and wraps itself in `FormField` when it has a `label`, a `helperText`, an `errorMessage` or a `containerClassName`. `id` is the id of its field, so that a label of the form, `<label htmlFor>`, points at it; `fullWidth`, `true` by default, stretches the field and its container to the width around them; `containerClassName` goes to the container.
 
 | Property | Type | Default | Meaning |
 |---|---|---|---|

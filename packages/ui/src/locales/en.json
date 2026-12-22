@@ -29,6 +29,8 @@
 		"nextYear": "Next year",
 		"chooseYear": "Choose year",
 		"today": "Today",
+		"todayDate": "Today, {{date}}",
+		"selectedDate": "{{date}}, selected",
 		"backToCalendar": "Back to calendar"
 	},
 	"theme": {
@@ -45,6 +47,7 @@
 	"pwa": {
 		"updateAvailable": "Update available",
 		"updateDescription": "A new version of {{brand}} is ready. Reload the page to apply the latest changes.",
+		"updateDescriptionWithoutBrand": "A new version is ready. Reload the page to apply the latest changes.",
 		"reloadNow": "Reload now",
 		"later": "Later"
 	},

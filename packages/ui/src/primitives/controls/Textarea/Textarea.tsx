@@ -246,7 +246,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
 			<button
 				type="button"
 				onClick={handleClear}
-				className="absolute right-2 top-2 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-surface-container-highest text-on-surface-variant hover:bg-outline-variant hover:text-on-surface focus:outline-none transition-colors cursor-pointer"
+				className="absolute right-2 top-2 flex h-5 w-5 shrink-0 items-center justify-center rounded-pill bg-surface-container-highest text-on-surface-variant hover:bg-outline-variant hover:text-on-surface focus:outline-none transition-colors cursor-pointer"
 				title={t("input.clear")}
 				tabIndex={-1}
 			>

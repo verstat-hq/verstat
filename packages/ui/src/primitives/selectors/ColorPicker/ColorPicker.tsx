@@ -172,7 +172,7 @@ const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(
 				{value ? (
 					<>
 						<span
-							className="w-4 h-4 sm:w-5 sm:h-5 rounded-full shrink-0 border border-outline-variant shadow-elevation-1"
+							className="w-4 h-4 sm:w-5 sm:h-5 rounded-pill shrink-0 border border-outline-variant shadow-elevation-1"
 							style={{ backgroundColor: value }}
 						/>
 						<span className="truncate font-mono text-xs sm:text-sm font-semibold uppercase text-on-surface">
@@ -210,7 +210,7 @@ const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(
 				onClick={() => onChange?.(null)}
 				className={cn(
 					"absolute top-1/2 -translate-y-1/2 right-9 z-10",
-					"flex h-5 w-5 items-center justify-center rounded-full",
+					"flex h-5 w-5 items-center justify-center rounded-pill",
 					"bg-surface-container-highest text-on-surface-variant",
 					"hover:bg-outline-variant hover:text-on-surface transition-colors cursor-pointer",
 				)}
@@ -270,9 +270,14 @@ const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(
 							)}
 							style={{ backgroundColor: colorHex }}
 						>
+							{/* The swatch is a color of the user's, the same in both themes, so its mark
+							    takes the roles that are the same in both themes too: the paper, with a
+							    halo of the ink. It reads on a dark color by itself, and on a light one by
+							    its halo. A role of the theme, such as `on-surface`, would turn with the
+							    theme while the swatch stays, and vanish on a swatch of its own tone. */}
 							{isSelected && (
 								<Check
-									className="w-4 h-4 sm:w-5 sm:h-5 text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]"
+									className="w-4 h-4 sm:w-5 sm:h-5 text-paper drop-shadow-sm drop-shadow-ink/60"
 									strokeWidth={3}
 									aria-hidden="true"
 								/>

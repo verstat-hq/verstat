@@ -87,9 +87,14 @@ export function DurationPicker({
 	errorMessage,
 	disabled,
 	required,
+	fullWidth,
+	containerClassName,
+	id,
 	size = "md",
 }: DurationPickerProps) {
 	const generatedId = useId();
+	// The id given goes to the field, so that a label of the form points at it.
+	const fieldId = id ?? generatedId;
 	const formatter = useDateFormatter();
 	const { t } = useTranslation("ui");
 	const placeholder = placeholderProp ?? t("durationPicker.placeholder");
@@ -222,15 +227,16 @@ export function DurationPicker({
 		setDraftMinutes(total);
 	};
 
-	const hasWrapper = Boolean(label || errorMessage || helperText);
+	const hasWrapper = Boolean(label || errorMessage || helperText || containerClassName);
 
 	const triggerInput = (
 		<Input
-			id={generatedId}
+			id={fieldId}
 			readOnly
 			inputMode="none"
 			disabled={disabled}
 			size={size}
+			fullWidth={fullWidth}
 			value={formattedText}
 			placeholder={placeholder}
 			onClick={() => !disabled && handleOpenChange(true)}
@@ -362,12 +368,14 @@ export function DurationPicker({
 	if (hasWrapper) {
 		return (
 			<FormField
-				id={generatedId}
+				id={fieldId}
 				label={label}
 				required={required}
 				helperText={helperText}
 				errorMessage={errorMessage}
 				disabled={disabled}
+				fullWidth={fullWidth}
+				containerClassName={containerClassName}
 			>
 				{pickerContent}
 			</FormField>

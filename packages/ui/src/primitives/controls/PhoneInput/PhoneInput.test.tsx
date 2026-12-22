@@ -56,6 +56,13 @@ function type(raw: string): void {
 	fireEvent.change(screen.getByRole("textbox"), { target: { value: raw } });
 }
 
+/** Chooses a country by hand: opens the selector and clicks the country in its list. */
+function chooseCountry(name: string): void {
+	fireEvent.click(screen.getByRole("button", { name: /^Код країни:/ }));
+	const list = within(screen.getByRole("dialog"));
+	fireEvent.click(list.getByRole("button", { name: new RegExp(name) }));
+}
+
 describe("PhoneInput — the product's countries", () => {
 	it("without defaultCountry, the field starts with the first of the product's countries", () => {
 		configurePhoneInput({ countries: ["PL", "UA"] });
@@ -140,7 +147,29 @@ describe("PhoneInput — a number typed with its calling code", () => {
 
 // Russia and Kazakhstan share `+7`, and `+7 600…` doesn't tell them apart yet.
 describe("PhoneInput — a calling code of several countries, before the digits tell the country", () => {
-	it("is the field's own country, if that country has the code", () => {
+	// Russia has the code among the product's countries, and is the main country of `+7`.
+	it.each([
+		["the product's countries and the main country of the code", undefined],
+		["the field's own country", "RU"],
+	] as const)(
+		"is the country chosen in the selector by hand, if that country has the code, before %s",
+		(_case, defaultCountry) => {
+			configurePhoneInput({ countries: ["UA", "RU"] });
+			const onChange = vi.fn();
+			render(<ControlledPhoneInput defaultCountry={defaultCountry} onChange={onChange} />);
+
+			chooseCountry("Казахстан");
+			type("+7600");
+
+			expect(onChange).toHaveBeenLastCalledWith(
+				"+7600",
+				expect.objectContaining({ country: "KZ" }),
+			);
+			expect(selector("Казахстан", "+7")).toBeTruthy();
+		},
+	);
+
+	it("else the field's own country, if that country has the code", () => {
 		configurePhoneInput({ countries: ["UA", "RU"] });
 		const onChange = vi.fn();
 		render(<ControlledPhoneInput defaultCountry="KZ" onChange={onChange} />);
@@ -164,6 +193,18 @@ describe("PhoneInput — a calling code of several countries, before the digits 
 		configurePhoneInput({ countries: ["UA"] });
 		render(<ControlledPhoneInput defaultCountry="PL" />);
 
+		type("+7600");
+
+		expect(selector("Росія", "+7")).toBeTruthy();
+	});
+
+	it("a cleared field forgets the country chosen by hand, as it returns to its own country", () => {
+		configurePhoneInput({ countries: ["UA"] });
+		render(<ControlledPhoneInput />);
+
+		chooseCountry("Казахстан");
+		type("7011234567");
+		type("");
 		type("+7600");
 
 		expect(selector("Росія", "+7")).toBeTruthy();

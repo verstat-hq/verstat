@@ -15,7 +15,12 @@ function setupWith(supportedLngs: LanguageCode[]) {
 		defaultLng: supportedLngs[0] ?? AppLanguage.Uk,
 		fallbackLng: supportedLngs[0] ?? AppLanguage.Uk,
 		useLanguageDetector: false,
-		namespaces: [{ ns: "ui", resources: { ...uiLocales, kk: uiLocales.en, qaa: uiLocales.en } }],
+		namespaces: [
+			{
+				ns: "ui",
+				resources: { ...uiLocales, kk: uiLocales.en, ka: uiLocales.en, qaa: uiLocales.en },
+			},
+		],
 		defaultNS: "ui",
 	});
 }
@@ -78,6 +83,18 @@ describe("LanguageToggle", () => {
 
 		const items = screen.getAllByRole("menuitemradio");
 		expect(items.map((item) => item.textContent)).toEqual(["Українська", "Қазақ тілі"]);
+	});
+
+	it("capitalizes a name only where its script begins a word with a capital: Georgian stays as Intl gives it", () => {
+		setupWith([AppLanguage.Uk, AppLanguage.En, "ka"]);
+		render(<LanguageToggle />);
+
+		fireEvent.click(screen.getByRole("button"));
+
+		// "ქართული" begins with the letter of mkhedruli, U+10E5. Georgian writes no capital at the
+		// start of a word: its capitals, mtavruli (U+1CA5 for this letter), write a whole word.
+		const items = screen.getAllByRole("menuitemradio");
+		expect(items.map((item) => item.textContent)).toEqual(["Українська", "English", "ქართული"]);
 	});
 
 	it("names a code that Intl can't name by the code in capitals", () => {

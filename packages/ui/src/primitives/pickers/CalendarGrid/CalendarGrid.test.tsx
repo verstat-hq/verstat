@@ -197,6 +197,66 @@ describe("CalendarGrid — the words of the grid in its language", () => {
 	});
 });
 
+/**
+ * The words of the label of a day, which wrap its full date: "today" and "selected".
+ *
+ * The test was written after a defect: they were the words of the library, in English in every
+ * language, so a Ukrainian screen reader read "Today, середа, 16 липня 2025 р., selected". Today is
+ * set by the property of the library, so the day is the same on any day of a run.
+ */
+describe("CalendarGrid — the words of the label of a day in the language of the interface", () => {
+	/** Wednesday, July 16, 2025: "today" for the grid. */
+	const JULY_16_2025 = new Date(2025, 6, 16);
+
+	it("today and the selected day are named in Ukrainian", () => {
+		render(
+			<CalendarGrid
+				mode="single"
+				selected={new Date(2025, 6, 15)}
+				onSelect={vi.fn()}
+				today={JULY_16_2025}
+				defaultMonth={JULY_2025}
+			/>,
+			{ wrapper: Providers },
+		);
+
+		expect(
+			screen.getByRole("button", { name: "Сьогодні, середа, 16 липня 2025 р." }),
+		).toBeDefined();
+		expect(
+			screen.getByRole("button", { name: "вівторок, 15 липня 2025 р., обрано" }),
+		).toBeDefined();
+	});
+
+	it("today selected has both words", () => {
+		render(
+			<CalendarGrid
+				mode="single"
+				selected={JULY_16_2025}
+				onSelect={vi.fn()}
+				today={JULY_16_2025}
+				defaultMonth={JULY_2025}
+			/>,
+			{ wrapper: Providers },
+		);
+
+		expect(
+			screen.getByRole("button", { name: "Сьогодні, середа, 16 липня 2025 р., обрано" }),
+		).toBeDefined();
+	});
+
+	it("a grid without a mode names today in its cell in Ukrainian too", () => {
+		// Without a mode the days are not buttons, and the label is the cell's own.
+		const { container } = render(<CalendarGrid today={JULY_16_2025} defaultMonth={JULY_2025} />, {
+			wrapper: Providers,
+		});
+
+		expect(container.querySelector('td[data-day="2025-07-16"]')?.getAttribute("aria-label")).toBe(
+			"Сьогодні, середа, 16 липня 2025 р.",
+		);
+	});
+});
+
 describe("CalendarGrid — the “Today” button", () => {
 	it("without bounds, selects today as the start of the day, as a cell of the grid does", () => {
 		const onSelect = vi.fn();

@@ -191,7 +191,7 @@ const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
 					>
 						{/* Drag Handle */}
 						<div className="flex justify-center py-3 shrink-0">
-							<Drawer.Handle className="w-8 h-1 rounded-full bg-on-surface-variant/40 cursor-grab active:cursor-grabbing touch-none" />
+							<Drawer.Handle className="w-8 h-1 rounded-pill bg-on-surface-variant/40 cursor-grab active:cursor-grabbing touch-none" />
 						</div>
 
 						{/* Header */}
