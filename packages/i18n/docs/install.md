@@ -1,6 +1,6 @@
 ---
 type: guide
-description: How the agent adds @verstat/i18n to a React application — the package at the exact version of the project's other Verstat packages, i18next and react-i18next from the project, the call of setupI18n with the product's languages, and how to check it. Read when the user asks to add the internationalization of Verstat to an application.
+description: How the agent adds @verstat/i18n to a React application — the package at the exact version of the project's other Verstat packages, i18next and react-i18next from the project, the import of the digest of its rules, the call of setupI18n with the product's languages, and how to check it. Read when the user asks to add the internationalization of Verstat to an application.
 related: [node_modules/@verstat/i18n/docs/i18n.md]
 ---
 
@@ -12,8 +12,7 @@ related: [node_modules/@verstat/i18n/docs/i18n.md]
 
 1. Add it to the application as a dependency, at the exact version of the project's other `@verstat` packages, without `^` or `~`: `pnpm add --save-exact @verstat/i18n@<version>`, or the same with the project's package manager. All `@verstat` packages of a project stay at one exact version; where `@verstat/method` is installed, `verstat check` fails otherwise.
 2. `i18next`, `react-i18next` and `react` come from the application: they are peer dependencies, because an application must have one instance of i18next and one context of react-i18next, which the components of every package share. Add those the application doesn't have, such as `pnpm add i18next react-i18next`. The package brings the detector of the language itself.
-
-The package has no digest of rules, so the project's `AGENTS.md` imports nothing for it.
+3. Import the digest of its rules into the project's `AGENTS.md`: the line `@node_modules/@verstat/i18n/AGENTS.md`, on a line of its own, outside code spans and code blocks, next to the import of the digest of `@verstat/method`. Every session of the project then reads the rules of text; where `@verstat/method` is installed, `verstat check` fails without the line.
 
 ## 2. The setup
 
