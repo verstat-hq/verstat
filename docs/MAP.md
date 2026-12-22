@@ -21,7 +21,7 @@ Built by `verstat map` from the headers of the documents. Don't edit it by hand:
 ## Sections
 
 - `docs/decisions/MAP.md` — The decisions of the framework — why its packages, its method, its repository and its releases are as they are, and what else was considered — a record for each decision or group of related ones, in one sequence of numbers. Read before changing something a decision settled, or to find out why the framework is as it is.
-- `docs/kit/MAP.md` — The documents of the kit, @verstat/ui, for whoever develops it in this repository, which projects don't get — the checklists of manual testing of its components, the stands they run on, on the framework's site, which moves here right after the first release of the kit, all but the pages of packages the framework doesn't have yet, and how a component of the kit is made. Read before changing or adding a component of the kit, or when checking one by hand.
+- `docs/kit/MAP.md` — The documents of the kit, @verstat/ui, for whoever develops it in this repository, which projects don't get — the checklists of manual testing of its components, the stands they run on, on the framework's site, made here before the first publication of the kit, with a site for each release, and how a component of the kit is made. Read before changing or adding a component of the kit, or when checking one by hand.
 - `docs/research/MAP.md` — 2 documents
 
 ## Verstat packages

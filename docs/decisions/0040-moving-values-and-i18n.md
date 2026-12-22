@@ -48,7 +48,7 @@ The table of abbreviations, `DURATION_UNIT_LABELS`, doesn't move: what is standa
 
 ### The check of translations comes with the next release
 
-The first release of `@verstat/i18n` goes out without the check of translations. The next release brings it, before the front end of a new product starts on the kit: the rule against text in the markup is assembled for the project from the parts the package gives ([0033](0033-checks-as-parts.md)). The framework's site, once it has moved here, is the first to connect to it ([0056](0056-framework-site.md)).
+The first release of `@verstat/i18n` goes out without the check of translations. The next release brings it, before the front end of a new product starts on the kit: the rule against text in the markup is assembled for the project from the parts the package gives ([0033](0033-checks-as-parts.md)). The framework's site, made here for each release, is the first to connect to it ([0056](0056-framework-site.md)).
 
 The rules of translations go out with the first release, as the digest of the package, `AGENTS.md` ([0044](0044-rules-a-package-brings.md)): text for people only by the keys of a dictionary, a key in every language of the product's set at once, and a dictionary registered before it is used. With them go the rules of keys ([0038](0038-react-i18next.md)): keys in camelCase, the keys every module shares in the namespace `common`, and a key not repeated in another namespace (the maintainer, 2026-12-22).
 

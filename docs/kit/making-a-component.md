@@ -68,7 +68,7 @@ A component's directory holds the component, `<Component>.tsx`, its export, `ind
 5. Give its texts: the props, or a section of the kit's dictionary in every language it ships.
 6. Write its description, `packages/ui/docs/components/<name>.md`, `type: component`, by the template of the method, `packages/method/templates/documents/component.md`: its purpose, its examples, its properties, its variants; then run `verstat map`.
 7. Write its checklist of manual testing, `docs/kit/manual-tests/<component>.md`, if a test in code can't hold its behavior: the keyboard of a phone, gestures, the scrolling of a page.
-8. Its stand is a page of the framework's site, which is outside this repository until it moves here, right after the first release of the kit: until then, say in the report which stand has to be made or changed ([the stands](stands.md)).
+8. Its stand is a page of the framework's site, which is outside this repository until the site of the nearest release is made here, before the first publication of the kit: until then, say in the report which stand has to be made or changed ([the stands](stands.md)).
 9. Run `pnpm verify`.
 
 ## A sample component
