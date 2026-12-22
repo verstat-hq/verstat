@@ -72,6 +72,7 @@ The kit's values are a neutral default, blue and grey, in which no product is re
   --md-primary: #8a5100;
   --md-on-primary: #ffffff;
 }
+html.dark,
 .dark {
   --md-primary: #ffb870;
   --md-on-primary: #4a2800;
@@ -80,6 +81,8 @@ The kit's values are a neutral default, blue and grey, in which no product is re
   --font-sans: "Inter Variable", system-ui, sans-serif;
 }
 ```
+
+The kit keeps its dark roles on `html.dark`, stronger than `:root`, so that a product that sets only its light palette still gets the kit's dark roles; so a product writes its own dark roles on the same `html.dark, .dark`, since on `.dark` alone they lose to the kit's, whatever the order of the imports.
 
 A font of its own is the product's to load, such as `@import "@fontsource-variable/inter";`.
 

@@ -29,13 +29,14 @@ The product's own CSS is the root of the build of its styles, and Tailwind comes
   --md-primary: #8a5100;
   --font-sans: "Inter Variable", system-ui, sans-serif;
 }
+html.dark,
 .dark {
   --md-primary: #ffb870;
 }
 ```
 
 - The kit's CSS brings its tokens, its light and dark themes, the font Nunito Sans, the styles of its chart and its animations, and tells Tailwind where its classes are. Tailwind finds the classes of the product's own sources itself; a source outside the front end, such as a package of the product's monorepo, needs its own `@source` line here.
-- The dark theme follows the class `dark` on `<html>`, which `ThemeProvider` sets.
+- The dark theme follows the class `dark` on `<html>`, which `ThemeProvider` sets. The product writes its dark roles on `html.dark, .dark`, the kit's own selector of the dark theme: on `.dark` alone they lose to the kit's, whatever the order of the imports.
 - The roles of the palette and the font: `node_modules/@verstat/ui/docs/ui.md`.
 
 ## 3. The words of the kit
