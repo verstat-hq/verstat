@@ -9,7 +9,7 @@ The component: [TimePicker](../../../packages/ui/docs/components/time-picker.md)
 
 **This checklist carries** `DateTimePicker` and `DateTimeRangePicker`.
 
-**The stand:** the page `/kit/choice/time-picker` of the framework's site.
+**The stand:** the page `/kit/dates/time-picker` of the framework's site.
 
 | # | What to do | What must happen |
 |---|---|---|

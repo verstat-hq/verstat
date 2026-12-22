@@ -1,1 +1,47 @@
-{}
+{
+	"other": {
+		"title": "Other values",
+		"lead": "Besides dates and money, `@verstat/values` gives periods by their meaning, the codes of countries, currencies and time zones, phone numbers, colors and weights, each with its zod schema.",
+		"periods": {
+			"title": "Periods by their meaning",
+			"what": "A `SemanticPeriod` is a period written by its meaning, such as \"this week\" or \"the last 30 days\", instead of dates, which freeze: \"the last 7 days\" saved as dates show the week before, a week later. Keep the key, such as `last_7_days`, and turn it into dates when a query goes.",
+			"list": "`SEMANTIC_PERIODS` — the fourteen keys, in the order of a list to choose from; `zSemanticPeriod` and `isSemanticPeriod` refuse a key they don't know.",
+			"days": "`semanticPeriodDays(period, today)` — the first and the last day of the period, both included.",
+			"utc": "`semanticPeriodToUtc(period, timeZone)` — the moments of a query, from today in that zone: the start of the first day and 23:59:59.999 of the last.",
+			"bounds": "\"This …\" is the whole period, not up to today: this week runs from Monday to Sunday. \"The last N days\" are N days, today included. Quarters are those of the calendar.",
+			"live": "Every period, counted here from today in the zone of this site, `{{zone}}`:"
+		},
+		"codes": {
+			"title": "Countries, currencies and time zones",
+			"open": "Their codes are open strings: `SupportedCountry` is an ISO 3166-1 alpha-2 code such as `UA`, `SupportedCurrency` an ISO 4217 code such as `UAH`, and `SupportedTimezone` an IANA zone such as `Europe/Kyiv`.",
+			"schemas": "`zCountryCode`, `zCurrencyCode` and `zTimeZone` check a code against `Intl`: a country it has a name for, a currency it knows, a zone it accepts. A code in the wrong form fails as a pattern does, with `invalid_format`; a code `Intl` doesn't know fails as a value outside an enum does, with `invalid_value`.",
+			"narrow": "`Intl` knows more than the codes in use, such as the region `EU`. The set a product supports is its own, and the product narrows a schema with its own enum:"
+		},
+		"simple": {
+			"title": "Phone numbers, colors and weights",
+			"phone": "`zPhoneNumber` — an optional `+` and 7 to 15 digits, without spaces or brackets; spaces around the number are trimmed. Formatting by country is a matter of the control: `PhoneInput` of the kit formats a number as it is typed, and gives out the form the schema accepts.",
+			"color": "`zHexColor` — `#` and six hexadecimal digits, in either case; no short form such as `#fff`, and no alpha channel.",
+			"weight": "`zWeightKg` — a positive number of kilograms: the unit is in the name of the schema, and zero fails."
+		},
+		"check": {
+			"title": "Check a value",
+			"lead": "Choose a schema and type a value: the answer is that of the schema of this release.",
+			"schema": "Schema",
+			"value": "Value"
+		},
+		"tags": {
+			"title": "Tags and codes",
+			"domain": "Each schema of a value that is a plain string or number in JSON Schema carries a `DomainTag` in `.meta({ domain })`: `money`, `duration`, `phone`, `weightKg`, `color`. An interface that draws its controls from a JSON Schema tells them apart by it.",
+			"codes": "`ValidationErrorCode` holds the codes the schemas give as the message of their own checks: `INVALID_DURATION`, `INVALID_WEEK`, `INVALID_MONEY`. A value in the wrong form fails as a pattern does, with zod's `invalid_format`; the words for a person come from the dictionaries of the interface."
+		},
+		"next": {
+			"title": "Related pages",
+			"dateTimeRangePicker": "DateTimeRangePicker — a pair of moments, or the key of a period",
+			"phoneInput": "PhoneInput — a phone number by its country",
+			"colorPicker": "ColorPicker — a color from a palette",
+			"dates": "Dates and time — the six types of dates",
+			"money": "Money — amounts as decimal strings",
+			"document": "The document of `@verstat/values`, with every function"
+		}
+	}
+}

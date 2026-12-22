@@ -1,1 +1,18 @@
-{}
+{
+	"whatsNew": {
+		"title": "What's new in Verstat {{version}}",
+		"lead": "The changes of this release, package by package, as the changelogs of the packages list them: a line for each change. The lines are those of the changelogs, in English.",
+		"package": "@verstat/{{name}}",
+		"noItems": "The changelog of this package lists no change in this version.",
+		"note": "The upgrade note of `@verstat/{{name}}` {{version}}: what changes in a project, what to do and how to check it",
+		"none": {
+			"title": "No entries",
+			"lead": "No changelog of the packages has an entry of version {{version}}."
+		},
+		"update": {
+			"title": "Moving a project to this version",
+			"lead": "A line of a changelog names a change. What a project does about it is in the upgrade note of the version, which the agent follows when it updates Verstat: version by version, package by package, at every place the note names.",
+			"more": "Installing and updating — how the agent updates a project"
+		}
+	}
+}

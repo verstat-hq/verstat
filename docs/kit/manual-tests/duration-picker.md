@@ -9,7 +9,7 @@ The component: [DurationPicker](../../../packages/ui/docs/components/duration-pi
 
 **It stands on no other checklist, and no other stands on it:** a duration is not a moment, and has no calendar. It has no consumer in a product yet either.
 
-**The stand:** the page `/kit/choice/duration-picker` of the framework's site. The words of the interface are quoted as the kit writes them in Ukrainian.
+**The stand:** the page `/kit/dates/duration-picker` of the framework's site. The words of the interface are quoted as the kit writes them in Ukrainian.
 
 | # | What to do | What must happen |
 |---|---|---|

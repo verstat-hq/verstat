@@ -1,1 +1,212 @@
-{}
+{
+	"overview": {
+		"lead": "The fields of a date, a moment, a period, a time of day and a duration, and the two parts they are built of: the grid of a calendar and the panel they open. Each field takes and gives the types of `@verstat/values`, not a `Date`, and needs `DateFormatterProvider` above it.",
+		"datePicker": "The field of a calendar date without a time, a `PlainDate`, such as a date of birth.",
+		"dateTimePicker": "The field of an exact moment, an `IsoDateTime`: chosen on the wall clock of the tenant's time zone, given out in UTC.",
+		"dateTimeRangePicker": "The field of a period with the exact time of both bounds, or the key of a semantic period such as “this week”, for a form or a filter.",
+		"timePicker": "The field of a time of day, a `TimeString` such as `\"15:30\"`, in columns of the hours and the minutes.",
+		"durationPicker": "The field of a duration, an `IsoDuration` such as `\"PT1H30M\"`, with quick chips of presets.",
+		"calendarGrid": "The grid of a calendar the pickers of dates draw, for a calendar on a screen or a picker of your own.",
+		"pickerWrapper": "The panel the pickers open, a popover on a desktop and a bottom sheet on a phone, with “Reset” and “Apply”: for a picker of your own."
+	},
+	"datePicker": {
+		"lead": "A calendar date field. The value is a `PlainDate` — a `\"YYYY-MM-DD\"` string.",
+		"description": "A calendar in a popover on desktop and in a bottom sheet on mobile; the value can be cleared.",
+		"sample": {
+			"label": "Visit date",
+			"helperText": "Pick the day you would like to book",
+			"placeholder": "Choose a date"
+		},
+		"controls": {
+			"clearable": "clearable (clear button)"
+		},
+		"examples": {
+			"title": "Examples",
+			"lead": "DatePicker in different scenarios",
+			"basic": "Basic date selection",
+			"clearable": "With a clear button (clearable)",
+			"withError": "Field with an error",
+			"required": "Choose a date of birth",
+			"birthDate": "Date of birth",
+			"birthDateHint": "maxDate is today, with no lower bound: the days after today are closed"
+		},
+		"form": {
+			"title": "In the modal of a form",
+			"lead": "A date of birth inside FormShell, which doesn't close by accident. On a desktop the panel of the picker stays inside the modal and scrolls with the wheel; Esc closes only the panel, and what was entered stays.",
+			"open": "Open the form",
+			"heading": "A new customer",
+			"name": "Name",
+			"birthDate": "Date of birth",
+			"save": "Save",
+			"cancel": "Cancel"
+		}
+	},
+	"dateTimePicker": {
+		"lead": "A date and time field. The value is an `IsoDateTime`, a moment in UTC: `\"YYYY-MM-DDTHH:mm:ss.sssZ\"`; the date and the time are chosen on the wall clock of the tenant's time zone.",
+		"description": "Picks an exact moment on the wall clock of the tenant's time zone, here {{timeZone}} from DateFormatterProvider, and gives it out in UTC.",
+		"sample": {
+			"label": "Visit start",
+			"helperText": "Pick the exact time the visit starts",
+			"placeholder": "Choose a date and time",
+			"timePickerLabel": "Time"
+		},
+		"controls": {
+			"clearable": "clearable (clear button)"
+		},
+		"examples": {
+			"title": "Examples",
+			"lead": "DateTimePicker in different scenarios",
+			"basic": "Appointment start",
+			"clearable": "With a clear button (clearable)",
+			"withError": "Field with an error",
+			"required": "Choose a date and time"
+		},
+		"record": {
+			"title": "A record saved and read back",
+			"lead": "The moment of an event goes to the API in UTC and comes back from it, and the form shows it on the wall clock of the time zone again. The site has no server: the record is kept on the page, as JSON.",
+			"open": "Record an event",
+			"heading": "An event",
+			"field": "When it happened",
+			"fieldHint": "minuteStep 1: any minute, as it happened",
+			"save": "Save",
+			"cancel": "Cancel",
+			"stored": "The record in the API",
+			"readBack": "Read back, on the clock of {{timeZone}}: {{moment}}"
+		}
+	},
+	"dateTimeRangePicker": {
+		"lead": "A period field with an exact time on both bounds; the value is an `[IsoDateTime, IsoDateTime]` pair in UTC, chosen on the wall clock of the tenant's time zone. The `periods` prop adds semantic periods such as “This week” or “Last 30 days”, and the value then becomes the period key.",
+		"description": "A period with exact start and end times: semantic periods, automatic swapping of the bounds, a limit on the range length, and two months side by side on desktop.",
+		"sample": {
+			"label": "Report period",
+			"helperText": "Pick the start and the end of the period",
+			"placeholder": "Choose a period",
+			"startLabel": "Start",
+			"endLabel": "End"
+		},
+		"controls": {
+			"periods": "periods (semantic periods)",
+			"numberOfMonths": "numberOfMonths (months in the grid)",
+			"maxRangeDays": "maxRangeDays (0 — no limit)",
+			"minDate": "minDate (empty — no bound)",
+			"maxDate": "maxDate (empty — no bound)",
+			"defaultStartTime": "defaultStartTime (for an empty value)",
+			"defaultEndTime": "defaultEndTime (for an empty value)",
+			"clearable": "clearable (clear button)"
+		},
+		"examples": {
+			"title": "Examples",
+			"lead": "DateTimeRangePicker in different scenarios",
+			"periods": "Semantic periods",
+			"periodsHint": "The value is the period key; editing the dates by hand turns it into a pair",
+			"ownList": "A custom list of periods",
+			"limitedPeriods": "Periods with a 31-day range limit",
+			"limitedPeriodsHint": "Quarters and years are not offered — they do not fit within the limit",
+			"basic": "Visits period",
+			"limited": "Range limit — 7 days",
+			"bounded": "With selection bounds (minDate / maxDate)",
+			"boundedHint": "Only July 2026 is available",
+			"workday": "A working day instead of a full day",
+			"workdayHint": "defaultStartTime / defaultEndTime for an empty value",
+			"withError": "Field with an error",
+			"required": "Choose a period"
+		}
+	},
+	"timePicker": {
+		"lead": "A time-of-day field. The value is a `TimeString`, for example `\"15:30\"`.",
+		"description": "Time selection in a popover on desktop and in a bottom sheet on mobile; the value can be cleared.",
+		"sample": {
+			"label": "Appointment time",
+			"helperText": "Pick a convenient time for the visit"
+		},
+		"controls": {
+			"clearable": "clearable (clear button)"
+		},
+		"examples": {
+			"title": "Examples",
+			"lead": "TimePicker in different scenarios",
+			"basic": "Shift start time",
+			"clearable": "With clearing enabled (clearable)",
+			"withError": "Field with an error",
+			"required": "Choose a visit time"
+		}
+	},
+	"durationPicker": {
+		"lead": "A duration field. The value is an ISO 8601 duration, for example `\"PT1H30M\"`.",
+		"description": "Duration selection with quick presets and fine adjustment.",
+		"sample": {
+			"label": "Service duration",
+			"helperText": "How long the service takes"
+		},
+		"controls": {
+			"clearable": "clearable (clear button)"
+		},
+		"examples": {
+			"title": "Examples",
+			"lead": "DurationPicker in different scenarios",
+			"basic": "A quick repair (45 min)",
+			"clearable": "Full service, clearable (2 h)"
+		}
+	},
+	"calendarGrid": {
+		"lead": "The month grid that `DatePicker`, `DateTimePicker` and `DateTimeRangePicker` draw. Take it directly when you build a date control of your own.",
+		"description": "A wrapper over react-day-picker: it takes the props of DayPicker and adds its own header, the month and year overlay and the Today button. Its words — the months, the weekdays, the labels for screen readers — are written by Intl in the language of DateFormatterProvider, any language; the week starts on Monday in every language.",
+		"controls": {
+			"bounds": "startMonth / endMonth (two months each way)",
+			"weekends": "disabled (weekends closed)",
+			"pastOnly": "disabled (today and later closed)"
+		},
+		"month": {
+			"title": "Month driven from outside",
+			"lead": "With month and onMonthChange the shown month lives in your state: the buttons move it, and the grid reports its own navigation back. DateTimeRangePicker holds its calendar this way.",
+			"yearBack": "A year back",
+			"yearForward": "A year forward",
+			"current": "Current month"
+		},
+		"edges": {
+			"title": "The edges in a field of a date",
+			"lead": "A DatePicker with maxDate today and no lower bound, as a field of a date of birth has, passes the edges to its grid itself: the arrows stop at the current month, and the overlay greys the months after it and the next year.",
+			"field": "Date of birth"
+		},
+		"notes": {
+			"title": "Good to know",
+			"value": "`selected` and `onSelect` carry a JS `Date`: one day in `single` mode, an array in `multiple`, a `{ from, to }` pair in `range`. Turning it into a `PlainDate` is the job of the picker around the grid.",
+			"overlay": "The month name in the header is a button: it opens an overlay with the twelve months. The year in the overlay is a button too and opens a grid of twelve years.",
+			"bounds": "`startMonth` and `endMonth` are the edges of the calendar: arrows, months and years beyond them are switched off. The `disabled` matcher only closes days — the edges cannot be worked out from it, so they are passed separately.",
+			"today": "Today jumps to the current month; in `single` mode it also selects the day. When today is closed by `disabled` or lies beyond the edges, the button is switched off in that mode.",
+			"swipe": "On a touch screen a horizontal swipe turns the month."
+		}
+	},
+	"pickerWrapper": {
+		"lead": "The panel every date and time picker of the kit opens: a popover on a wide screen, a bottom sheet on a phone. A part for building a picker of your own, not a control.",
+		"description": "The wrapper holds no value: it opens the panel from the trigger and draws the title and the row with Reset and Apply. Here the list inside keeps a draft, and Apply makes the draft the value.",
+		"sample": {
+			"title": "Pickup time",
+			"placeholder": "Choose a time"
+		},
+		"slots": {
+			"morning": "Morning, 9:00–12:00",
+			"afternoon": "Afternoon, 12:00–16:00",
+			"evening": "Evening, 16:00–19:00"
+		},
+		"controls": {
+			"onApply": "onApply (Apply button)",
+			"onRevert": "onRevert (Reset button)",
+			"disabled": "disabled (set on the trigger too)"
+		},
+		"own": {
+			"title": "A picker of your own",
+			"lead": "The three parts DatePicker itself is made of: a read-only field as the trigger, PickerWrapper, and CalendarGrid inside it. The grid works with Date; the value that leaves the picker is a PlainDate.",
+			"field": "Repair date",
+			"placeholder": "Choose a date"
+		},
+		"notes": {
+			"title": "Good to know",
+			"surface": "On a viewport up to 768 px wide the panel is a `BottomSheet`; on a wider one it is a popover aligned to the start of the trigger. The title and the actions are the same in both.",
+			"opening": "Opening is the wrapper's job: a click on `trigger` calls `onOpenChange`, so the trigger needs no `onClick` of its own. On a wide screen the trigger has to be a single element that accepts a ref — the popover is anchored to it.",
+			"actions": "Apply calls `onApply` and closes the panel; Reset calls `onRevert` and closes it as well. Without both handlers the action row is not drawn; `applyDisabled` switches Apply off.",
+			"closing": "A click outside and `Esc` close the panel through `onOpenChange(false)` — neither handler is called.",
+			"labels": "`applyLabel` and `revertLabel` replace the button texts; left out, the texts come from the kit's dictionary in the current language."
+		}
+	}
+}

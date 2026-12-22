@@ -1,1 +1,708 @@
-{}
+{
+	"overview": {
+		"title": "Controls reference",
+		"count_one": "{{count}} component",
+		"count_other": "{{count}} components",
+		"lead": "The controls of `@verstat/ui` for actions, input and choice; the pickers of dates and times have a group of their own. Grouped by what a control is for; the link of a card opens the page of its component.",
+		"open": "Try it",
+		"groups": {
+			"actions": {
+				"title": "Actions",
+				"description": "Buttons and other interactive elements that start a user action"
+			},
+			"controls": {
+				"title": "Input controls",
+				"description": "Text and number fields, sliders and a toggle"
+			},
+			"form": {
+				"title": "Form parts",
+				"description": "The frame around a control and the grouping of fields"
+			},
+			"selectors": {
+				"title": "Selectors",
+				"description": "Components for picking one or several options"
+			}
+		},
+		"button": "The main element of an action: five variants of accent, three sizes, loading, an icon, and a hint that works on a disabled button too.",
+		"iconButton": "A button without a caption, an icon as an action of its own: the ✕ of an overlay, the … of an action bar. Its `label` is required.",
+		"floatingToolbar": "A floating panel of actions at the bottom of the component that plugs it in: “back”, a status, a search, actions, a ⋯ menu and one primary action.",
+		"input": "The text field of the kit, outlined or filled: icons on both sides, the eye of a password, a button that clears it.",
+		"numberInput": "A field of a whole or decimal number: stepper buttons, the bounds `min` and `max`, the precision `multipleOf`, a prefix and a suffix.",
+		"phoneInput": "A field of a phone number: it holds only the national number, formats it as it is typed, and gives out E.164.",
+		"textarea": "A field of many lines that grows with its text between `minRows` and `maxRows`, with a counter of characters.",
+		"slider": "A slider of one number on a native range input, with the formatted value next to it or a field of exact input.",
+		"rangeSlider": "Picks a range of numbers: two thumbs and the fields “from” and “to”; an empty field means no bound.",
+		"switch": "A toggle of `true`, `false` and `null`: at `null` the knob stands in the middle; its label goes on either side.",
+		"formSection": "A section that groups the fields of a form under a title, on a grid of one or two columns.",
+		"formField": "The frame around a control: a label, the mark of a required field, a hint and an error; `useFormField` serves a control of your own.",
+		"select": "Picks one item or several from a list: in a popover on a desktop, in a bottom sheet on a phone, with a search.",
+		"segmentedControl": "A strip of segments for a single or a multiple choice from a short list: one scrolling row, or wrapped lines.",
+		"radio": "`RadioGroup` picks one of the options shown at once; a single `Radio` serves a layout of your own.",
+		"checkbox": "A single `Checkbox` for one yes-or-no answer, and `CheckboxGroup` for picking several options.",
+		"colorPicker": "Picks a color from a palette, in the style of `Select`: the trigger shows a swatch and its HEX code."
+	},
+	"button": {
+		"lead": "The main action element. Five levels of emphasis.",
+		"description": "The main action element with five variants ranked by emphasis (Material Design 3).",
+		"sample": "Click me",
+		"variants": {
+			"title": "All variants"
+		}
+	},
+	"iconButton": {
+		"lead": "A button without a caption: the close cross of an overlay, the “…” of an action bar, the arrows of a calendar.",
+		"description": "The label is required: the button has no text, and without a name a screen reader announces an empty button.",
+		"sample": "Close",
+		"controls": {
+			"label": "label (accessible name)"
+		},
+		"row": {
+			"title": "In a row with a regular button",
+			"lead": "Height and corner radius match in all three sizes — that is what the component exists for.",
+			"save": "Save",
+			"cancel": "Cancel",
+			"add": "Add",
+			"edit": "Edit",
+			"more": "More"
+		},
+		"variants": {
+			"title": "Variants",
+			"lead": "Five levels of emphasis are shared with Button; standard is the component's own, utility one."
+		},
+		"hitArea": {
+			"title": "Hit area",
+			"lead": "The visible size comes from the design; the click target is 44 px, added by a pseudo-element. The highlighted outline shows where a click actually lands.",
+			"size": "Size {{size}}"
+		},
+		"states": {
+			"title": "States",
+			"lead": "loading shows a spinner and blocks clicks; disabled dims the button.",
+			"regular": "Regular",
+			"loading": "Loading",
+			"disabled": "Disabled",
+			"delete": "Delete"
+		}
+	},
+	"floatingToolbar": {
+		"lead": "A floating action bar. It is mounted by the component that needs it and sits at the bottom of that component.",
+		"description": "The toolbar decides nothing: it draws what it is given and calls the callbacks. Only two things are its own — the search and the “⋯” menu.",
+		"none": "none",
+		"controls": {
+			"leading": "“Back” on the left",
+			"status": "Status text (status)",
+			"search": "Search (onSearch)",
+			"actions": "Visible actions",
+			"badge": "Badge on the first action",
+			"firstDisabled": "First action disabled",
+			"hidden": "Actions under “⋯”",
+			"primary": "Primary action",
+			"primaryIconOnly": "Primary action as an icon only"
+		},
+		"actions": {
+			"filters": "Filters",
+			"sorting": "Sorting",
+			"grouping": "Grouping",
+			"exportList": "Export the list",
+			"export": "Export",
+			"writeOff": "Write off",
+			"toList": "Back to the list",
+			"book": "Book",
+			"clearSelection": "Clear selection",
+			"addTag": "Add a tag",
+			"lend": "Lend",
+			"lendBook": "Lend a book",
+			"onlyAvailable": "Available only",
+			"sortByYear": "Sorting: by year",
+			"sortByTitle": "Sorting: by title",
+			"previousBook": "Previous book",
+			"nextBook": "Next book",
+			"duplicate": "Duplicate"
+		},
+		"log": {
+			"label": "Last action: {{action}}",
+			"exported": "export: {{total}}",
+			"export": "export",
+			"addTag": "add a tag",
+			"lent": "lent: {{subject}}",
+			"lend": "lend",
+			"newBook": "new book",
+			"back": "back",
+			"duplicate": "duplicate",
+			"writeOff": "write off"
+		},
+		"list": {
+			"title": "List and multi-select",
+			"lead": "Tick a book — the list hands the toolbar a different set of props. A long list scrolls inside its own container: the toolbar stays at the bottom edge and, at the very end, settles below the last row.",
+			"empty": "Nothing found",
+			"selectAll": "Select all {{total}}",
+			"selected": "{{total}} selected"
+		},
+		"passport": {
+			"title": "Passport",
+			"lead": "“Back” is leadingAction, the position is status, the arrows are ordinary actions.",
+			"year": "Year",
+			"onShelf": "On the shelf",
+			"position": "{{current}} of {{total}}"
+		},
+		"card": {
+			"title": "At the bottom of a card",
+			"lead": "A short container does not scroll — the toolbar sits at its end.",
+			"text": "Library card No. 0142. Three books on loan, due back on 20 October."
+		},
+		"sheet": {
+			"title": "In a bottom sheet",
+			"lead": "Inside a modal the “⋯” menu is portalled into the modal's content — otherwise it would stop scrolling.",
+			"open": "Open the sheet",
+			"heading": "Books by Roman Zoria"
+		},
+		"page": {
+			"title": "Full page",
+			"lead": "The toolbar is the last descendant of the page, so it sticks to the bottom of main. On a phone that is right above the bottom navigation: the shell's bars stay in the flow, and main is what scrolls.",
+			"show": "Show the page toolbar",
+			"hide": "Hide the page toolbar",
+			"label": "Page actions"
+		},
+		"authors": {
+			"lys": "Daryna Lys",
+			"zoria": "Roman Zoria",
+			"moor": "Alice Moor",
+			"hai": "Mykola Hai",
+			"ternova": "Sofiia Ternova",
+			"kalyna": "Petro Kalyna",
+			"dub": "Taras Dub",
+			"mlyn": "Andrii Mlyn",
+			"brid": "Ivan Brid",
+			"vitrova": "Olha Vitrova",
+			"sosna": "Mariia Sosna",
+			"hrim": "Serhii Hrim"
+		},
+		"books": {
+			"houseByTheRiver": "The House by the River",
+			"signalsFromOrion": "Signals from Orion",
+			"clockworkMoon": "The Clockwork Moon",
+			"islandOfWinds": "The Island of Winds",
+			"winterGate": "The Winter Gate",
+			"paperBirds": "Paper Birds",
+			"collectedStories": "Collected Stories",
+			"mountainSpring": "The Mountain Spring",
+			"andante": "Andante",
+			"songOfTheReeds": "The Song of the Reeds",
+			"neighbours": "The Neighbours",
+			"mountainPass": "The Mountain Pass",
+			"tramLine": "The Tram Line",
+			"northernRoad": "The Northern Road",
+			"balladOfTheFerry": "A Ballad of the Ferry",
+			"honeyYear": "The Honey Year",
+			"station": "The Station",
+			"longWinter": "The Long Winter"
+		}
+	},
+	"input": {
+		"lead": "A text input field. Two visual variants.",
+		"description": "A text field with a label, helper text, validation and icons.",
+		"sample": {
+			"label": "Client name",
+			"placeholder": "Enter a name",
+			"helperText": "The client's name, used when getting in touch"
+		}
+	},
+	"numberInput": {
+		"lead": "A dedicated numeric field with stepper buttons (−/+), min/max bounds, prefixes and multipleOf precision.",
+		"description": "A numeric field with decimal or integer precision, min/max bounds and stepper buttons.",
+		"sample": {
+			"label": "Service price",
+			"helperText": "The base price of the service",
+			"suffixText": "UAH"
+		}
+	},
+	"phoneInput": {
+		"lead": "A dedicated field for phone numbers: the input holds only the national number, the country code lives in the selector, and the value that goes out is E.164.",
+		"description": "Phone entry with a libphonenumber-js auto-mask and a country selector. Try typing 0977608251, +380977608251 or 977608251 — all three give the same state.",
+		"sample": {
+			"label": "Client phone number",
+			"helperText": "A contact number for reaching the client"
+		}
+	},
+	"textarea": {
+		"lead": "A multi-line input field with automatic height, minRows/maxRows bounds and a character counter.",
+		"description": "A text field that grows with its content, with limits on the minimum and maximum number of rows.",
+		"sample": {
+			"label": "Comment / Description",
+			"placeholder": "Notes about the device or specifics of the repair…",
+			"helperText": "The field grows automatically as you type"
+		},
+		"alias": {
+			"lead": "A second name of Textarea: the component kit exports the same component under both names. The height follows the text here too — from two rows up to five, then the field scrolls.",
+			"label": "Fault description",
+			"placeholder": "What the customer says is wrong with the device…"
+		}
+	},
+	"slider": {
+		"lead": "A slider for a numeric range, built on the native range input, with a dynamic gradient track and keyboard entry.",
+		"description": "A numeric slider with FormField integration, custom value formatting and an input field.",
+		"controls": {
+			"showInput": "showInput (keyboard entry)",
+			"showValue": "showValue (value next to the track)"
+		},
+		"sample": {
+			"label": "Service price multiplier",
+			"helperText": "A price multiplier for urgent repairs"
+		},
+		"examples": {
+			"title": "Examples",
+			"lead": "Different ways to use Slider",
+			"multiplier": "Price multiplier",
+			"duration": "Repair duration",
+			"minutes": "{{value}} min",
+			"error": "A value with an error",
+			"errorMessage": "The value exceeds the allowed limit",
+			"disabled": "Disabled slider"
+		}
+	},
+	"rangeSlider": {
+		"lead": "Picking a range of numbers: two handles, “from” and “to” fields, and an empty field means no bound. The scale is linear or compressed; quick buttons and a histogram are optional.",
+		"description": "A range of days since the last visit: compressed scale, quick buttons, histogram.",
+		"controls": {
+			"presets": "presets (quick buttons)",
+			"histogram": "distribution (histogram)"
+		},
+		"preset": "over {{days}}",
+		"ariaLabel": "Days since the last visit to the workshop",
+		"remaining": "Remaining: {{remaining}} of {{total}}"
+	},
+	"switch": {
+		"lead": "A toggle switch: the switch can sit on the right, start in the null state (knob in the middle) and be reset.",
+		"description": "A toggle with three states (true, false, null) and a choice of the side the switch sits on.",
+		"nullValue": "null (centered)",
+		"controls": {
+			"showDescription": "Show the second line (description)",
+			"allowNull": "allowNull (allow resetting to null)"
+		},
+		"sample": {
+			"label": "Appointment notifications",
+			"description": "Send the client a reminder 2 hours before the visit"
+		},
+		"examples": {
+			"title": "Examples",
+			"lead": "Different ways to use Switch",
+			"binary": {
+				"label": "Automatic notifications"
+			},
+			"initialNull": {
+				"label": "Initial null (allowNull=false)",
+				"description": "The knob sits in the middle. After the first click it becomes true/false and cannot be reset"
+			},
+			"clearable": {
+				"label": "Resettable (allowNull=true)",
+				"description": "Cycles through null → true → false → null"
+			},
+			"card": {
+				"label": "Settings card (variant='card')",
+				"description": "Automatic confirmation of appointments in the chat bot"
+			},
+			"error": {
+				"label": "A field with an error",
+				"message": "You need to confirm your consent"
+			}
+		},
+		"alias": {
+			"lead": "A second name of Switch: the component kit exports the same component under both names, with the same props and the same three states.",
+			"label": "Warranty repair",
+			"description": "null — not decided yet; each click moves on: null → true → false → null"
+		}
+	},
+	"formSection": {
+		"lead": "A section that groups form fields on a CSS Grid (one or two columns).",
+		"description": "A form section with a title, a description and a CSS Grid. FullWidth is a field that spans the full width.",
+		"cancel": "Cancel",
+		"controls": {
+			"showFullWidth": "FormSection.FullWidth field"
+		},
+		"sample": {
+			"title": "Contacts"
+		},
+		"fields": {
+			"phone": "Phone",
+			"email": "Email",
+			"address": "Address",
+			"addressHelper": "Full postal address",
+			"addressPlaceholder": "1 Khreshchatyk St, Kyiv"
+		},
+		"examples": {
+			"title": "Examples: FormShell + useOverlayState + FormSection",
+			"lead": "Complete forms with sections inside an adaptive container",
+			"createClient": "Create a client (FormSection demo)",
+			"editService": "Edit a service (2 sections)",
+			"serviceName": "Full diagnostics"
+		},
+		"client": {
+			"title": "New client",
+			"create": "Create",
+			"main": "Basic information",
+			"firstName": "First name",
+			"firstNamePlaceholder": "Olena",
+			"lastName": "Last name",
+			"lastNamePlaceholder": "Shevchenko",
+			"extra": "Additional",
+			"extraDescription": "Notes and extra settings for the client",
+			"vip": "VIP client",
+			"notes": "Notes",
+			"notesHelper": "Any additional information",
+			"notesPlaceholder": "For example: call only after 6 pm"
+		},
+		"service": {
+			"title": "Edit: {{name}}",
+			"save": "Save",
+			"main": "Basics",
+			"name": "Service name",
+			"price": "Price (₴)",
+			"details": "Details",
+			"description": "Service description",
+			"descriptionPlaceholder": "What the service includes…",
+			"technicianNotes": "Notes for the technician",
+			"technicianNotesPlaceholder": "Internal notes…"
+		}
+	},
+	"formField": {
+		"lead": "The frame around a control: a label, a required mark, helper text and an error — plus a context that tells the control inside which id and state to use.",
+		"description": "Kit controls put FormField around themselves, so in a form the label and the error go straight to the control. Placed by hand, it serves a control of your own — here a file input, which the component kit does not have. The value below is what that control reads from useFormField().",
+		"sample": {
+			"label": "Device photo",
+			"helperText": "JPEG or PNG, up to 5 MB"
+		},
+		"errors": {
+			"tooLarge": "The file is larger than 5 MB",
+			"wrongType": "Only JPEG and PNG are accepted"
+		},
+		"examples": {
+			"title": "Your own control inside FormField",
+			"lead": "The file input draws only itself: the label, the helper text and the error come from FormField.",
+			"required": {
+				"caption": "required puts the mark into the label — without label there is nothing to mark.",
+				"label": "Photo at intake"
+			},
+			"errors": {
+				"caption": "errorMessage as an array: the messages are joined with a comma and take the place of helperText.",
+				"label": "Warranty card"
+			},
+			"disabled": {
+				"caption": "disabled dims the label and the helper text; the control gets the flag from the context.",
+				"label": "Photo after repair",
+				"helperText": "Available once the repair is closed"
+			},
+			"bare": {
+				"caption": "The same control without FormField: the hook returns null and the control works on its own."
+			}
+		},
+		"format": {
+			"lead": "Turns errorMessage into one line; an empty string and an empty array are not an error. FormField calls it itself, and a control that draws its own error text can do the same."
+		}
+	},
+	"select": {
+		"lead": "A field for picking a value from a list. It opens in a Popover on desktop and in a BottomSheet on mobile.",
+		"description": "Single and multiple selection, both variants, and every state of the field.",
+		"sample": {
+			"label": "Device type",
+			"helperText": "Tell us what kind of device it is",
+			"action": "Add a device type"
+		},
+		"placeholder": {
+			"deviceType": "Choose a device type",
+			"service": "Choose a service",
+			"services": "Choose services",
+			"client": "Choose a client",
+			"item": "Choose an item"
+		},
+		"error": {
+			"required": "This field is required",
+			"minItems": "Choose at least 2 items"
+		},
+		"controls": {
+			"clearable": "clearable (clear button)",
+			"action": "action (plus button)",
+			"showCount": "Show counts (itemCount)"
+		},
+		"deviceTypes": {
+			"laptop": "Laptop",
+			"smartphone": "Smartphone",
+			"tablet": "Tablet",
+			"monitor": "Monitor",
+			"printer": "Printer",
+			"gameConsole": "Game console",
+			"smartwatch": "Smartwatch",
+			"eReader": "E-reader"
+		},
+		"services": {
+			"diagnostics": "Diagnostics",
+			"screenReplacement": "Screen replacement",
+			"batteryReplacement": "Battery replacement",
+			"cleaning": "Cleaning",
+			"softwareSetup": "Software setup"
+		},
+		"clients": {
+			"kovalchuk": "Olena Kovalchuk",
+			"melnyk": "Ihor Melnyk",
+			"shevchenko": "Mariia Shevchenko",
+			"bondarenko": "Andrii Bondarenko"
+		},
+		"hugeItem": {
+			"name": "Item #{{number}}",
+			"caption": "Position {{number}} of 10,000"
+		},
+		"examples": {
+			"title": "Examples",
+			"lead": "Select in different scenarios",
+			"single": "Single selection",
+			"multiple": "Multiple selection",
+			"withError": "With an error",
+			"errorList": "Array of errors",
+			"filled": "Filled variant",
+			"caption": "Second line (itemCaption)",
+			"loading": "Loading",
+			"loadingHint": "The trigger is disabled and shows a loading label",
+			"empty": "Empty list",
+			"emptyHint": "Open it — the panel says “No items”",
+			"action": "Action next to the field (append)",
+			"actionLabel": "Any action",
+			"virtualized": "Virtualization (10,000 items)",
+			"virtualizedHint": "Only the visible rows are in the DOM"
+		}
+	},
+	"segmentedControl": {
+		"lead": "A segmented switch: two to four options, or more, shown as buttons side by side.",
+		"description": "Single or multiple selection, horizontal scrolling, or wrapping onto several rows.",
+		"sample": {
+			"label": "Kind of repair",
+			"helperText": "Choose the kind of repair"
+		},
+		"controls": {
+			"showCount": "Show counts (itemCount)",
+			"clearable": "clearable (resets to null)"
+		},
+		"kinds": {
+			"warranty": "Under warranty",
+			"paid": "Paid"
+		},
+		"sizes": {
+			"small": "Small (S)",
+			"medium": "Medium (M)",
+			"large": "Large (L)",
+			"extraLarge": "Extra large (XL)"
+		},
+		"days": {
+			"mon": "Mon",
+			"tue": "Tue",
+			"wed": "Wed",
+			"thu": "Thu",
+			"fri": "Fri",
+			"sat": "Sat",
+			"sun": "Sun"
+		},
+		"repairs": {
+			"screen": "Screen replacement",
+			"battery": "Battery replacement",
+			"chargingPort": "Charging port repair",
+			"waterDamage": "Water damage cleaning",
+			"keyboard": "Keyboard replacement",
+			"camera": "Camera repair",
+			"speaker": "Speaker repair",
+			"dataRecovery": "Data recovery",
+			"softwareUpdate": "Software update"
+		},
+		"examples": {
+			"title": "Examples",
+			"lead": "SegmentedControl in different scenarios",
+			"single": "Kind of repair (single, clearable)",
+			"size": "Size (fullWidthItems)",
+			"multiple": "Working days (multiple)",
+			"nowrap": "Scrolling in one row (layout=\"nowrap\")",
+			"wrap": "Wrapping onto rows (layout=\"wrap\" + multiple)",
+			"withError": "With an error",
+			"required": "This field is required"
+		}
+	},
+	"radioGroup": {
+		"lead": "A group of radio buttons for picking a single option — vertical or horizontal, as a plain list or as cards.",
+		"description": "The selection can be reset to null, and the options can be rendered as cards.",
+		"sample": {
+			"label": "Choose a technician",
+			"helperText": "The technician who will take the repair"
+		},
+		"controls": {
+			"showDescription": "Show second line (itemDescription)",
+			"showCount": "Show counts (itemCount)",
+			"clearable": "clearable (resets to null)"
+		},
+		"technicians": {
+			"petrenko": {
+				"name": "Olena Petrenko",
+				"description": "Senior technician, 5 years of experience"
+			},
+			"sydorenko": {
+				"name": "Ivan Sydorenko",
+				"description": "Laptop specialist"
+			},
+			"kravchenko": {
+				"name": "Mariia Kravchenko",
+				"description": "Phone and tablet specialist"
+			}
+		},
+		"payment": {
+			"card": {
+				"title": "💳 Card, online",
+				"info": "Any bank card, from the phone"
+			},
+			"cash": {
+				"title": "💵 Cash at the workshop",
+				"info": "Pay after the repair"
+			},
+			"terminal": {
+				"title": "📱 Card terminal at the workshop",
+				"info": "Pay at pickup"
+			}
+		},
+		"examples": {
+			"title": "Examples",
+			"lead": "RadioGroup in different scenarios",
+			"single": "Single line (no description, clearable)",
+			"card": "Cards with a description (variant=\"card\")",
+			"horizontal": "Horizontal layout",
+			"withError": "With a validation error",
+			"required": "Please choose a technician"
+		}
+	},
+	"radio": {
+		"lead": "A single radio button. RadioGroup builds its list out of these; take Radio itself when the options need a layout of your own.",
+		"description": "Three Radio with one name, laid out by hand: label, description and disabled configure the first one, the other settings apply to all three. The component keeps no state — checked comes from outside, and the choice comes back through the input's onChange.",
+		"controls": {
+			"showCount": "count (a number after the label)"
+		},
+		"delivery": {
+			"pickup": {
+				"label": "Pickup at the workshop",
+				"description": "Free, on working days"
+			},
+			"courier": {
+				"label": "Courier delivery",
+				"description": "To the door, the next day"
+			},
+			"locker": {
+				"label": "Parcel locker",
+				"description": "Kept for three days"
+			}
+		},
+		"examples": {
+			"title": "Examples",
+			"lead": "What a set of single radios can do and the group cannot",
+			"field": {
+				"title": "A field under the chosen option",
+				"placeholder": "Delivery address"
+			},
+			"clearable": {
+				"title": "A second click clears the choice — onClick with preventDefault"
+			}
+		}
+	},
+	"checkboxGroup": {
+		"lead": "A group of checkboxes for picking several options; when nothing is picked, the value is an empty array [].",
+		"description": "Vertical or horizontal layout, as a plain list or as cards.",
+		"sample": {
+			"label": "Choose services",
+			"helperText": "You can pick several works at once"
+		},
+		"controls": {
+			"showDescription": "Show second line (itemDescription)",
+			"showCount": "Show counts (itemCount)"
+		},
+		"services": {
+			"diagnostics": {
+				"title": "Diagnostics",
+				"info": "A full check of the device"
+			},
+			"screenReplacement": {
+				"title": "Screen replacement",
+				"info": "An original part, with a warranty"
+			},
+			"cleaning": {
+				"title": "Cleaning",
+				"info": "Dust removed, the thermal paste replaced"
+			},
+			"batteryReplacement": {
+				"title": "Battery replacement",
+				"info": "A new battery, tested on the spot"
+			}
+		},
+		"extras": {
+			"protector": "🛡️ Screen protector (+₴50)",
+			"giftBox": "🎁 Gift box (free)",
+			"express": "⚡ Express repair (+₴200)"
+		},
+		"examples": {
+			"title": "Examples",
+			"lead": "CheckboxGroup in different scenarios",
+			"single": "Single line (no description)",
+			"card": "Cards (variant=\"card\")",
+			"horizontal": "Horizontal layout",
+			"withError": "With a validation error",
+			"required": "Choose at least one service"
+		}
+	},
+	"checkbox": {
+		"lead": "A single checkbox — one yes-or-no answer. A list of options to tick is the job of CheckboxGroup.",
+		"description": "A native checkbox input in the kit's look: checked and onChange are the input's own, and the other input attributes pass through to it. There is no FormField around it — no field label, hint or error text.",
+		"sample": {
+			"label": "Urgent repair",
+			"description": "The request goes to the front of the queue"
+		},
+		"controls": {
+			"showCount": "count (a number after the label)"
+		},
+		"works": {
+			"diagnostics": "Diagnostics",
+			"screen": "Screen replacement",
+			"battery": "Battery replacement"
+		},
+		"examples": {
+			"title": "Examples",
+			"lead": "Where a single checkbox is taken instead of the group",
+			"selectAll": {
+				"title": "Select all — the dash comes from indeterminate",
+				"label": "All works"
+			},
+			"card": {
+				"title": "A card with a description",
+				"label": "Notify the client by SMS",
+				"description": "A message goes out when the repair is finished"
+			},
+			"row": {
+				"title": "No label — the name goes into aria-label",
+				"ariaLabel": "Select request 1042",
+				"text": "Request 1042 · screen replacement"
+			}
+		}
+	},
+	"colorPicker": {
+		"lead": "A color field styled like Select: the trigger shows a swatch and its HEX code, and the palette opens in a Popover or a BottomSheet.",
+		"description": "A dropdown palette of 16 shades.",
+		"empty": "null (nothing selected)",
+		"sample": {
+			"label": "Calendar event color",
+			"placeholder": "Choose a color",
+			"helperText": "The color the event will be highlighted with"
+		},
+		"controls": {
+			"clearable": "clearable (clear button)"
+		},
+		"examples": {
+			"title": "Examples",
+			"lead": "ColorPicker in different cases",
+			"customTitle": "Custom palette (4 colors)",
+			"customLabel": "Custom color",
+			"errorTitle": "With an error message",
+			"errorLabel": "Required color",
+			"errorMessage": "Please choose a color for the service",
+			"disabledTitle": "Disabled",
+			"disabledLabel": "Color (disabled)"
+		}
+	}
+}

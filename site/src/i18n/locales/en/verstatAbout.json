@@ -1,1 +1,35 @@
-{}
+{
+	"about": {
+		"title": "Verstat {{version}}",
+		"lead": "A framework for agentic development: packages of code for building applications, and a method — the rules by which an agent works on a project and keeps its documentation, with the checks that hold them.",
+		"idea": {
+			"title": "Code and a method",
+			"code": "A project on Verstat gets not only packages for building its applications, but also what its agent needs to work on it: the rules of its work, the rules of keeping the documentation, a command that checks the documentation, and a gate before every push.",
+			"method": "The method is a package of its own, `@verstat/method`, versioned like an API: a changed rule reaches a project only with a release, and only when the project updates to it. A project takes the packages it needs: the method may come without the packages of code, and the packages of code without the method.",
+			"product": "The packages know no product: the brand, the languages, the time zone, the currency and the countries come from the product that uses them, and the meaning of its data stays in its own code."
+		},
+		"release": {
+			"title": "What this release holds",
+			"lead": "Verstat {{version}} is four packages, all of one version:",
+			"method": "`@verstat/method` — the agent's rules, the rules of documentation, the gate before a push, the templates, the procedures to install and update Verstat, and the command `verstat`.",
+			"values": "`@verstat/values` — the value types: dates, moments and times of day in a time zone, weeks, months and periods, durations, money, phone numbers, colors and weights, each with its zod schema, and the codes of countries, currencies and time zones.",
+			"i18n": "`@verstat/i18n` — the languages of a React application: i18next set up with the languages the product declares, the dictionaries of its namespaces, and the hooks of react-i18next.",
+			"ui": "`@verstat/ui` — the React kit: the components, the shell of an application, and the themes and tokens of its design system, on Tailwind CSS 4.",
+			"more": "What each package gives, and how it is installed"
+		},
+		"choices": {
+			"title": "What stays the project's choice",
+			"tools": "Its tools: the gate runs the project's own `check`, `test` and `build` scripts, whatever stands behind them.",
+			"language": "The language of its documentation: the checks read only keys and paths, never the words of the text.",
+			"stack": "Its language of code, where the method is concerned: the rules, the checks and the templates of the method ask nothing of it. The packages of code are written for TypeScript, and their front end is React 19."
+		},
+		"site": {
+			"title": "This site",
+			"version": "Each release has a site of its own. This one is the site of Verstat {{version}}: its commands of installation name that exact version, and the switcher at the top leads to the sites of the other versions.",
+			"live": "The site is itself an application on the kit: its frame is the shell of `@verstat/ui`, its texts are in the dictionaries of `@verstat/i18n`, and every component of the kit has its stand here, a page where it works live.",
+			"start": "Start a project — what the agent asks, and what it installs",
+			"method": "How the method works",
+			"kit": "The kit — its foundations and its components, live"
+		}
+	}
+}

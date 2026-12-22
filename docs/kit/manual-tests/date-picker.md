@@ -9,7 +9,7 @@ The component: [DatePicker](../../../packages/ui/docs/components/date-picker.md)
 
 **It stands on** the checklist of [CalendarGrid](calendar-grid.md): all the navigation of the grid, the edges and the overlay of months and years are checked there and not repeated here. Below is only its own: the trigger, the draft, and the link of the value with the panel.
 
-**The stand:** the page `/kit/choice/date-picker` of the framework's site. The cases need a field of a date of birth: a field of a date with `maxDate` today and no lower bound (case 6), inside a form in a modal (cases 7 and 8). The words of the interface are quoted as the kit writes them in Ukrainian, the language the cases were written in.
+**The stand:** the page `/kit/dates/date-picker` of the framework's site. The cases need a field of a date of birth: a field of a date with `maxDate` today and no lower bound (case 6), inside a form in a modal (cases 7 and 8). The words of the interface are quoted as the kit writes them in Ukrainian, the language the cases were written in.
 
 | # | What to do | What must happen |
 |---|---|---|

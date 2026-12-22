@@ -1,1 +1,48 @@
-{}
+{
+	"rules": {
+		"title": "Rules of text",
+		"lead": "Six rules of `@verstat/i18n` for the text of an interface and the keys of its dictionaries, which the agent of a project keeps. Here is what each asks of the agent; the name of a rule leads to its full text.",
+		"list": {
+			"title": "The six rules",
+			"items": {
+				"byKeys": {
+					"name": "Text for people only by keys",
+					"line": "Every word a person reads on the screen, a label or a hint for a screen reader included, the agent writes as a key with its text in the dictionaries; a literal stays only where no person reads it, such as an error for a developer or a key of storage."
+				},
+				"everyLanguage": {
+					"name": "A key in every language of the product's set at once",
+					"line": "The change that adds a key gives it a text in each language the product declared: `setupI18n` notices a missing dictionary, but not a missing key, which shows the fallback language or the key itself."
+				},
+				"registered": {
+					"name": "A dictionary registered before it is used",
+					"line": "Before a component reads a namespace, the agent passes its dictionaries to the application's one call of `setupI18n`, the kit's `ui` too; a namespace left out shows its keys instead of its text."
+				},
+				"camelCase": {
+					"name": "Keys in camelCase",
+					"line": "The agent writes each part of a key in camelCase, as in `select.noMatches`, so a key is found by its name and not kept twice in two spellings; the suffixes of plural forms, such as `_one`, stay as i18next writes them."
+				},
+				"common": {
+					"name": "The keys every module shares in `common`",
+					"line": "Words that every module needs, such as `close`, the agent puts in `common` once, and each module reads them from there, so they are translated once."
+				},
+				"notRepeated": {
+					"name": "A key not repeated in another namespace",
+					"line": "Before adding a key, the agent looks for its text among the keys there are, and takes that key, `t(\"common:close\")`, rather than keep a copy that would drift apart from it."
+				}
+			}
+		},
+		"project": {
+			"title": "In a project",
+			"digest": "A project that installs the package imports the short form of these rules, the digest `node_modules/@verstat/i18n/AGENTS.md`, into its own `AGENTS.md`, so every session of its agent reads them. Their full text, with the reasons, is in the document of the package.",
+			"site": "This site keeps them as a product does: its text is in dictionaries, in both its languages, under keys in camelCase, and a test of the site compares the keys of the two languages."
+		},
+		"next": {
+			"title": "Related pages",
+			"languages": "Languages — the set of a product",
+			"dictionaries": "Dictionaries — namespaces, the dictionaries of the packages, plural forms",
+			"text": "Text in components — `useTranslation` and `Trans`",
+			"method": "The rules of the method",
+			"document": "The full text of the rules, in the document of `@verstat/i18n`"
+		}
+	}
+}

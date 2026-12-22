@@ -1,1 +1,48 @@
-{}
+{
+	"install": {
+		"title": "Installing and updating",
+		"lead": "The agent of a project installs Verstat and updates it, each by a procedure of the method. No command does either: `verstat` checks the result.",
+		"install": {
+			"title": "Installing",
+			"lead": "In a new project, the agent first asks the user, in one message, everything that needs their decision, and changes nothing before the answers. Then it does the rest in one pass:",
+			"repository": "the git repository, if there is none, and a `.gitignore` that ignores `node_modules/`, before anything is installed;",
+			"package": "`package.json`, if there is none, without the defaults the user didn't choose, and the method as a development dependency, at an exact version;",
+			"entry": "the project's `AGENTS.md`, from the template: what the project is, a line that imports the digest of each installed package and one that imports the root map, the project's own rules, and the two lists of actions, each confirmed by the user whole; and `CLAUDE.md`, one line, `@AGENTS.md`;",
+			"settings": "`verstat.config.json` and the registry of item numbers, `docs/ids.md`, from the templates;",
+			"documents": "a header for every document of the project, and the maps, by `verstat map`;",
+			"gate": "the gate, which git runs before every push: a `pre-push` hook of the project's own that runs `verstat gate`, set up by the script `prepare` at every fresh install, or `verstat gate` added to the hook the project already has;",
+			"check": "then `verstat check` until it passes, `verstat gate`, the commit of the installation if the user agreed to it, and a report of what was set up.",
+			"command": "The method, at the exact version of this release:",
+			"hook": "The hook, `.githooks/pre-push`, in a project on pnpm:",
+			"after": "In a project that already exists, the agent asks each question when its step comes. The rules apply from the next session: the agent reads `AGENTS.md` when a session starts."
+		},
+		"code": {
+			"title": "The packages of code",
+			"lead": "Each package of code has a procedure of its own: the package at the exact version of the project's other `@verstat` packages, the libraries it takes from the project, the import of the digest of its rules, its setup, and how to check it.",
+			"values": "Installing `@verstat/values`",
+			"i18n": "Installing `@verstat/i18n`",
+			"ui": "Installing `@verstat/ui`"
+		},
+		"update": {
+			"title": "Updating",
+			"lead": "An update changes the rules the agent follows, so it comes only after the user's yes. When `verstat check` reports a newer version, or the user asks for an update:",
+			"propose": "the agent reads the upgrade notes of every installed package, for every version up to the target, and tells the user in short what changes in the rules, which versions are breaking, and what the notes will change in the project;",
+			"steps": "it steps through every breaking version in order, each step to the latest release of its breaking version; at each step it sets every `@verstat` package to the step's exact version, installs, and follows the note of every version the step covers at every place the note names, checking each place;",
+			"gate": "it runs `verstat gate` after each step, and stops when the gate fails;",
+			"report": "at the end it checks that `AGENTS.md` imports the digest of every installed package and of no other, and tells the user the version, what changed, and what it checked.",
+			"example": "From 0.1.2 to 0.4.1, where 0.2.0, 0.3.0 and 0.4.0 are breaking, the update takes three steps: to the latest 0.2.x, to the latest 0.3.x, and to 0.4.1. With no breaking version between the two, it is one step."
+		},
+		"notes": {
+			"title": "Versions and their notes",
+			"lead": "All `@verstat` packages share one version, which follows SemVer: while it is 0.x, a breaking change raises the middle number, as from 0.1.x to 0.2.0, and any other change the last one. A project that doesn't want a breaking version stays on its own: the exact pin keeps it there.",
+			"note": "Every version of every package has an upgrade note, `docs/upgrades/<version>.md` in the package: for each change, what changes for a project, where to find it, what to do and how to check it. The changelog gives each change one line; the note is what the agent follows.",
+			"whatsNew": "What's new in this release"
+		},
+		"documents": {
+			"title": "The procedures",
+			"install": "Installing Verstat in a project, `install.md`",
+			"update": "Updating Verstat in a project, `update.md`",
+			"template": "The template of the project's `AGENTS.md`, with its two lists of actions"
+		}
+	}
+}

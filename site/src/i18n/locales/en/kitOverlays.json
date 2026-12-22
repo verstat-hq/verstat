@@ -1,1 +1,683 @@
-{}
+{
+	"overview": {
+		"lead": "What opens over the screen, the shell of an application around it, and the two switches the shell holds. Each component has its stand, which links to its document.",
+		"popover": "A panel at its trigger, which closes on a press outside or on Escape: only a shell, its content is the caller's.",
+		"bottomSheet": "The modal container of a phone, which slides up from the bottom of the screen and closes with a swipe.",
+		"modal": "The modal dialog of a wide screen, with the focus kept inside and the page behind it locked.",
+		"confirm": "The question “sure?” before an action that can't be undone, asked straight from a handler.",
+		"dialogShell": "A dialog that isn't a form: `Modal` on a wide screen, `BottomSheet` on a phone.",
+		"formShell": "The container of a form in an overlay, which doesn't close by accident.",
+		"sideDrawer": "The panel that slides in from the right, to show a record next to the list.",
+		"previewShell": "The preview of a record: its states, its actions and their confirmation.",
+		"previewActionBar": "The actions of a preview: a row of buttons and a `…` menu for the rest.",
+		"updatePromptModal": "The window that says a new version of the application is ready, and offers to reload.",
+		"errorBoundary": "Catches an error in the tree under it and shows a screen of the error instead of a blank one.",
+		"appShell": "The shell of an application: its navigation around the screen, on a wide screen and on a phone.",
+		"desktopSidebar": "The navigation of a wide screen, which collapses into a rail of icons.",
+		"mobileTopHeader": "The header of a phone: the system menu, the label of the section, and the search.",
+		"mobileSubTabBar": "The tabs of the active module on a phone, in a strip under the header.",
+		"mobileBottomNav": "The bottom navigation of a phone: the modules of the workspace and the handle of the system menu.",
+		"systemMenuSheet": "The system menu of a phone: the profile, the theme and the language, the search and the workspaces.",
+		"themeToggle": "The switch of the theme between light and dark.",
+		"languageToggle": "The choice of the language of the interface, from the set the product declared."
+	},
+	"popover": {
+		"lead": "A panel next to its trigger: it opens beside it and closes on an outside click or Escape.",
+		"description": "Just a shell: the caller decides what goes inside and when it is open.",
+		"controls": {
+			"align": "Alignment",
+			"side": "Side"
+		},
+		"demo": {
+			"label": "Example panel",
+			"trigger": "Open panel",
+			"body": "The caller sets the panel's content, size and padding.",
+			"done": "Done"
+		},
+		"chip": {
+			"title": "A chip as the trigger",
+			"lead": "A click on the value opens the panel; the remove button leaves it alone.",
+			"label": "Status",
+			"value": "New, Paid",
+			"remove": "Remove “Status”",
+			"body": "The content of a single filter goes here."
+		}
+	},
+	"bottomSheet": {
+		"lead": "A mobile modal container that slides up from the bottom of the screen.",
+		"description": "A slide-up container with a drag handle, swipe to dismiss, a persistent mode and actions.",
+		"sample": {
+			"title": "Choose a device"
+		},
+		"preview": {
+			"open": "Open BottomSheet"
+		},
+		"actions": {
+			"save": "Save",
+			"cancel": "Cancel"
+		},
+		"devices": {
+			"laptop": "Laptop",
+			"phone": "Phone",
+			"tablet": "Tablet",
+			"monitor": "Monitor",
+			"printer": "Printer",
+			"router": "Router",
+			"smartwatch": "Smartwatch",
+			"headphones": "Headphones",
+			"camera": "Camera",
+			"gameConsole": "Game console",
+			"speaker": "Speaker",
+			"keyboard": "Keyboard",
+			"eReader": "E-reader",
+			"projector": "Projector",
+			"drone": "Drone"
+		},
+		"examples": {
+			"title": "Examples",
+			"lead": "Different ways to use BottomSheet.",
+			"basic": {
+				"button": "Basic",
+				"title": "Basic BottomSheet",
+				"body": "A plain BottomSheet with no buttons. Close it by swiping down, clicking the backdrop or pressing Escape."
+			},
+			"withButtons": {
+				"button": "With buttons",
+				"title": "New appointment",
+				"body": "A BottomSheet with a primary and a secondary button, set through the primaryAction and secondaryAction shortcut props."
+			},
+			"custom": {
+				"button": "Custom actions",
+				"title": "A complex case",
+				"draft": "Draft",
+				"schedule": "Schedule",
+				"body": "The footer is fully customized through the actions prop."
+			},
+			"longList": {
+				"button": "Long list"
+			},
+			"persistent": {
+				"title": "Persistent mode",
+				"close": "Force close",
+				"body": "This BottomSheet does not close on a swipe, a backdrop click or Escape. Only the “Force close” button calls onClose programmatically."
+			}
+		}
+	},
+	"modal": {
+		"lead": "A desktop modal container with a focus trap, scroll lock and animations.",
+		"description": "A dialog built on Radix Dialog, with a persistent mode, a shake animation, actions and stacking.",
+		"sample": {
+			"title": "Edit service"
+		},
+		"actions": {
+			"save": "Save",
+			"cancel": "Cancel",
+			"close": "Close"
+		},
+		"preview": {
+			"open": "Open Modal",
+			"body": "This Modal is interactive. Change the stand settings to see how its behavior changes.",
+			"persistentHint": "⚠️ Persistent mode is on. Press Escape or click the backdrop — the modal will shake."
+		},
+		"examples": {
+			"title": "Examples",
+			"lead": "Different ways to use Modal.",
+			"basic": {
+				"button": "Basic",
+				"title": "Basic Modal",
+				"body": "A plain Modal with no buttons. Close it by clicking the backdrop, pressing Escape or using the close button."
+			},
+			"withButtons": {
+				"button": "With buttons",
+				"title": "New appointment",
+				"body": "A Modal with a primary and a secondary button, set through the primaryAction and secondaryAction shortcut props."
+			},
+			"custom": {
+				"button": "Custom actions",
+				"title": "A complex case",
+				"draft": "Draft",
+				"schedule": "Schedule",
+				"body": "The footer is fully customized through the actions prop."
+			},
+			"persistent": {
+				"button": "Persistent + shake",
+				"title": "Persistent mode",
+				"close": "Force close",
+				"body": "This Modal does not close on a backdrop click or Escape. Try it — the modal will shake.",
+				"note": "Note that the close button is hidden automatically (showCloseButton=\"auto\" + persistent)."
+			},
+			"nested": {
+				"button": "Nested (stacking)",
+				"outerTitle": "Outer Modal",
+				"outerBody": "This is the outer Modal with a form. Press the button at the bottom to open the nested one.",
+				"open": "Open the nested Modal",
+				"innerTitle": "Nested Modal",
+				"innerBody": "This is the nested Modal. Radix Dialog supports stacking out of the box — focus returns to the outer one after closing.",
+				"form": {
+					"clientName": "Client name",
+					"clientNameValue": "Petro Petrenko",
+					"phone": "Phone",
+					"device": "Device",
+					"deviceValue": "Laptop",
+					"service": "Service",
+					"serviceValue": "Full diagnostics",
+					"servicePrice": "₴850",
+					"notes": "Notes",
+					"notesValue": "The screen is cracked. Back up the data before the repair."
+				}
+			}
+		}
+	},
+	"confirm": {
+		"lead": "An “are you sure?” question before an irreversible action. The provider holds one question for the whole app; the hook asks it straight from a handler.",
+		"description": "The question is asked from a handler and returns the decision; the provider draws the overlay.",
+		"sample": {
+			"title": "Delete the “Screen replacement” repair?",
+			"confirmLabel": "Delete"
+		},
+		"preview": {
+			"ask": "Ask for confirmation",
+			"noAnswer": "No answer yet",
+			"agreed": "true — agreed",
+			"declined": "false — declined"
+		},
+		"scenarios": {
+			"title": "Scenarios",
+			"lead": "Declining, Escape and a click outside the dialog all give the same result — false.",
+			"withDescription": {
+				"button": "With a description",
+				"title": "Delete the client card?",
+				"description": "All of its contacts will go with it. This cannot be undone.",
+				"confirmLabel": "Delete",
+				"log": "With a description → {{answer}}"
+			},
+			"neutral": {
+				"button": "Neutral tone",
+				"title": "End the shift?",
+				"confirmLabel": "End shift",
+				"log": "Neutral tone → {{answer}}"
+			},
+			"twoInRow": {
+				"button": "Two in a row",
+				"firstTitle": "First question",
+				"secondTitle": "Second question — the first one was cancelled",
+				"firstLog": "First (will be cancelled) → {{answer}}",
+				"secondLog": "Second → {{answer}}"
+			}
+		}
+	},
+	"dialogShell": {
+		"lead": "An adaptive dialog shell: picking from a list, viewing a record, confirming with details. FormShell is a special case of it.",
+		"description": "Modal on desktop, BottomSheet on mobile. persistent=false by default — the dialog closes on Esc, a backdrop click and a swipe.",
+		"sample": {
+			"title": "Who to assign",
+			"secondaryLabel": "Close"
+		},
+		"controls": {
+			"persistent": "persistent (default: false)",
+			"modalSize": "modalSize (desktop)"
+		},
+		"preview": {
+			"open": "Open DialogShell",
+			"hint": "Modal on desktop, BottomSheet on mobile. Picked: {{name}}",
+			"search": "Search"
+		},
+		"candidates": {
+			"name": "Candidate {{number}}",
+			"never": "not assigned yet",
+			"weeksAgo_one": "{{count}} week ago",
+			"weeksAgo_other": "{{count}} weeks ago"
+		}
+	},
+	"formShell": {
+		"lead": "An adaptive container for forms with a correct overlay lifecycle.",
+		"description": "A proxy component: Modal on desktop, BottomSheet on mobile. persistent=true by default.",
+		"sample": {
+			"title": "New client"
+		},
+		"controls": {
+			"persistent": "persistent (default: true)",
+			"modalSize": "modalSize (desktop)"
+		},
+		"actions": {
+			"save": "Save",
+			"cancel": "Cancel",
+			"create": "Create",
+			"close": "Close"
+		},
+		"fields": {
+			"main": "General",
+			"name": "Name",
+			"price": "Price (₴)",
+			"description": "Description",
+			"service": "Service",
+			"phone": "Phone",
+			"notes": "Notes"
+		},
+		"price": "₴{{amount}}",
+		"services": {
+			"fullDiagnostics": "Full diagnostics",
+			"screenReplacement": "Screen replacement",
+			"batteryReplacement": "Battery replacement",
+			"cleaning": "Cleaning",
+			"dataRecovery": "Data recovery"
+		},
+		"preview": {
+			"open": "Open FormShell",
+			"hint": "Modal on desktop, BottomSheet on mobile.",
+			"personal": {
+				"title": "Personal details",
+				"firstName": "First name",
+				"firstNamePlaceholder": "Ivan",
+				"lastName": "Last name",
+				"lastNamePlaceholder": "Ivanenko",
+				"email": "Email"
+			},
+			"extra": {
+				"title": "Additional",
+				"description": "Client notes and options",
+				"vip": "VIP client",
+				"notesHelper": "Any extra information",
+				"notesPlaceholder": "For example: call before the repair starts"
+			},
+			"persistentHint": "⚠️ persistent=true — try pressing Esc or clicking the backdrop."
+		},
+		"examples": {
+			"title": "Examples",
+			"lead": "Different scenarios for the FormShell + useOverlayState pair.",
+			"createService": "Create a service (FormSection)",
+			"lifecycle": "Lifecycle demo (mounts: {{mounts}})",
+			"nested": "Nested forms (3 levels)",
+			"editHint": "useOverlayState<TData> — click a service to open its edit form:"
+		},
+		"create": {
+			"title": "New service",
+			"name": "Service name",
+			"namePlaceholder": "For example: Full diagnostics",
+			"descriptionHelper": "What the service includes",
+			"descriptionPlaceholder": "A short description of the service",
+			"settings": "Settings",
+			"duration": "Duration (min)",
+			"visible": "Visible in the catalog"
+		},
+		"edit": {
+			"title": "Edit: {{name}}",
+			"descriptionPlaceholder": "What the service includes…"
+		},
+		"nested": {
+			"untitled": "Untitled",
+			"notPicked": "Not chosen yet",
+			"createdBelow": "Created from the form below",
+			"order": {
+				"title": "Order",
+				"hint": "Level 1. Fill in the comment, then create a service — the text will still be there when you come back.",
+				"client": "Client",
+				"clientValue": "Petro Petrenko",
+				"comment": "Comment",
+				"commentPlaceholder": "Type something — this is the check that state is preserved",
+				"addService": "+ New service"
+			},
+			"service": {
+				"title": "New service",
+				"hint": "Level 2. The order form underneath is still alive — its fields are not reset.",
+				"category": "Category",
+				"addCategory": "+ New category"
+			},
+			"category": {
+				"title": "New category",
+				"hint": "Level 3. Once created, the value is filled into the service form, and the service into the order.",
+				"name": "Category name",
+				"namePlaceholder": "Screen repair"
+			}
+		},
+		"lifecycle": {
+			"title": "Lifecycle demo",
+			"mounted": "Status: mounted ✅",
+			"unmounted": "Status: unmounted 💀",
+			"body": "This component counts how many times it has been mounted. After it closes (with the animation) it is fully unmounted thanks to onExited → canRender=false.",
+			"again": "Open it again — the counter goes up, confirming that the component was unmounted and mounted anew."
+		}
+	},
+	"sideDrawer": {
+		"lead": "A panel on the right — the desktop shell of a preview. The header and footer stick, the body scrolls.",
+		"description": "A modal interrupts, a panel shows: the list behind it stays visible. There is no persistent here — there is nothing to lose.",
+		"sample": {
+			"title": "Ivan Ivanenko"
+		},
+		"controls": {
+			"withHeader": "Row under the title",
+			"withFooter": "Footer",
+			"longContent": "Long content (scrolling)"
+		},
+		"preview": {
+			"open": "Open SideDrawer",
+			"hint": "The list behind stays visible — the panel does not interrupt the work, it shows a record.",
+			"edit": "Edit",
+			"link": "Link",
+			"passport": "Passport",
+			"row": "Content row {{number}}"
+		}
+	},
+	"previewShell": {
+		"lead": "The shell of an entity preview: the frame, the states, the action bar and a context for the content.",
+		"description": "Actions are data, not markup: the destructive one always sits behind “…”, the rest go in a row. The shell asks for confirmation itself.",
+		"sample": {
+			"title": "Ivan Ivanenko"
+		},
+		"controls": {
+			"state": "State",
+			"actionCount": "Number of actions (excluding the destructive one)",
+			"withPassport": "Passport button"
+		},
+		"preview": {
+			"open": "Open preview",
+			"hint": "A side panel on desktop, a bottom sheet on mobile. Changes seen outside: {{times}}×",
+			"status": "Active",
+			"loadError": "Could not load the record",
+			"general": "General",
+			"position": "Position",
+			"positionValue": "Technician",
+			"phone": "Phone",
+			"context": "Shell context"
+		},
+		"actions": {
+			"edit": "Edit",
+			"generic": "Action {{number}}",
+			"delete": "Delete",
+			"deleteConfirm": "Delete the record?"
+		},
+		"context": {
+			"changed": "changed() — called {{times}}×"
+		},
+		"checklist": {
+			"title": "What to check",
+			"overflow": "Raise the number of actions to 4 or more — the extra ones move into the “…” menu together with the destructive one.",
+			"destructive": "“Delete” is always in the menu, even when there is room in the row.",
+			"notFound": "Switch the state: notFound is a separate view with no retry button.",
+			"changed": "changed() called from the content reaches whoever opened the preview — see the counter under the button."
+		}
+	},
+	"previewActionBar": {
+		"lead": "The action bar of a preview: up to three buttons in a row and a “…” menu for everything else. PreviewShell puts it in its header.",
+		"description": "It takes two props — actions and onSelect; the settings below build the actions array. The bar only reports the choice: it neither runs the action's own onSelect nor asks for confirmation — that is up to whoever placed it.",
+		"controls": {
+			"firstLabel": "label of the first action",
+			"firstKind": "kind of the first action",
+			"actionCount": "Number of actions (excluding the destructive one)",
+			"withDestructive": "Destructive action",
+			"firstDisabled": "disabled on the first action",
+			"firstLoading": "loading on the first action"
+		},
+		"actions": {
+			"edit": "Edit",
+			"print": "Print",
+			"link": "Copy link",
+			"call": "Call the customer",
+			"note": "Add a note",
+			"assign": "Assign a technician",
+			"close": "Close the repair",
+			"delete": "Delete"
+		},
+		"confirm": {
+			"close": "Close the repair?",
+			"generic": "Confirm the action?"
+		},
+		"examples": {
+			"title": "Examples",
+			"lead": "Here onSelect does what the preview shell does: it asks first when the action is destructive or carries a confirm text, then runs the action's own onSelect. The log shows the outcome.",
+			"pair": "Two actions: nothing is hidden, so there is no menu. An action of the primary kind gets a filled button.",
+			"confirm": "The destructive action sits in the menu although the row has room; an action with a confirm text stays in the row.",
+			"overflow": "Six actions and a destructive one: three stay in the row, the rest go to the menu. In the row loading puts a spinner on the button; in the menu a loading item is simply disabled.",
+			"emptyLog": "Nothing selected yet",
+			"ran": "{{label}} → ran",
+			"declined": "{{label}} → declined"
+		}
+	},
+	"updatePromptModal": {
+		"lead": "A window that tells the user a new version of the app is ready and offers to reload the page.",
+		"description": "The window only asks: what a reload means is decided by onReload. Nothing reloads on this page — the calls are counted in the value below. A text setting left empty keeps the kit's own text; its description names the app by its brand.",
+		"controls": {
+			"withLater": "Pass onLater"
+		},
+		"preview": {
+			"open": "Show the window"
+		},
+		"examples": {
+			"title": "Examples",
+			"lead": "The window has no close button and ignores Escape and clicks outside — it disappears only when the app hides it. Once the reload button is pressed, both buttons lock; this page then hides the window after a short pause instead of reloading. On a phone the window sits at the bottom of the screen.",
+			"required": {
+				"button": "Without onLater",
+				"log": "Without onLater → {{call}}"
+			},
+			"custom": {
+				"button": "Own texts",
+				"title": "Version 2.4 is ready",
+				"description": "The repair list now opens faster. Reload the page to get the new version.",
+				"reloadLabel": "Reload",
+				"laterLabel": "Not now",
+				"log": "Own texts → {{call}}"
+			},
+			"emptyLog": "No handler has been called yet"
+		}
+	},
+	"errorBoundary": {
+		"lead": "A safety net that catches render crashes and keeps the user from seeing a blank screen.",
+		"description": "The standard error card: a button that reloads the page and, when the product gives onResetCache, a button of its reset. A text setting left empty keeps the kit's own text.",
+		"sample": {
+			"title": "Something went wrong",
+			"description": "An unexpected error occurred in the app.",
+			"reloadLabel": "Reload page",
+			"resetLabel": "Clear cache and restart"
+		},
+		"alerts": {
+			"reload": "Simulated page reload",
+			"resetCache": "Simulated cache clearing"
+		},
+		"crashTest": {
+			"title": "Interactive crash test",
+			"lead": "Press the button below to trigger a fatal render error and see ErrorBoundary at work.",
+			"trigger": "Trigger a render error",
+			"reset": "Reset the error",
+			"working": "The component is running normally, with no errors.",
+			"caughtTitle": "Caught by ErrorBoundary",
+			"caughtDescription": "The component caught the error and prevented a blank screen."
+		},
+		"notes": {
+			"title": "What the application gives",
+			"fallback": "`ErrorBoundary` passes `title`, `description`, the labels, `onReload` and `onResetCache` to its default fallback, `DefaultErrorFallback`; a custom `fallback` gets none of them.",
+			"reset": "The kit clears nothing itself. The reset button appears only with `onResetCache`, and what it clears — a service worker, caches, storage — is the product's.",
+			"reload": "Without `onReload`, the reload button calls `window.location.reload()`.",
+			"root": "The default fallback takes the height of the screen: it is meant for a boundary at the root of the application, and a boundary around a part of a page needs its own `fallback`."
+		}
+	},
+	"shell": {
+		"frame": {
+			"desktop": "Wide screen",
+			"mobile": "Phone"
+		},
+		"controls": {
+			"tenantSwitcher": "tenantSwitcher — placeholder",
+			"userTile": "userTile — placeholder",
+			"workspaceCount": "Number of workspaces"
+		},
+		"slots": {
+			"tenantName": "Workshop on Main Street",
+			"userName": "Ivan Ivanenko",
+			"userRole": "Administrator"
+		},
+		"screen": {
+			"hint": "The screen of the active tab. Only this area scrolls; the bars around it stay where they are."
+		},
+		"log": {
+			"title": "Callbacks",
+			"lead": "What the component has called and with which arguments — the newest call first.",
+			"empty": "Nothing yet: click something in the preview above."
+		},
+		"nav": {
+			"workspace": {
+				"service": "Service",
+				"finance": "Finance",
+				"workshop": "Workshop"
+			},
+			"module": {
+				"repairs": "Repairs",
+				"clients": "Clients",
+				"devices": "Devices",
+				"parts": "Parts",
+				"schedule": "Schedule",
+				"invoices": "Invoices",
+				"payments": "Payments",
+				"reports": "Reports",
+				"team": "Team",
+				"priceList": "Price list"
+			},
+			"tab": {
+				"queue": "Queue",
+				"diagnostics": "Diagnostics",
+				"inProgress": "In progress",
+				"ready": "Ready",
+				"archive": "Archive",
+				"people": "People",
+				"companies": "Companies",
+				"catalogue": "Catalogue",
+				"stock": "In stock",
+				"orders": "On order",
+				"unpaid": "Unpaid",
+				"paid": "Paid"
+			}
+		}
+	},
+	"appShell": {
+		"lead": "The application shell: the navigation around a screen. One component draws `DesktopSidebar` on a wide screen and the phone bars on a phone; the application gives it the navigation and the place the user is at.",
+		"description": "A second shell inside the page, with the made-up navigation of a repair workshop. The switch above the window changes the layout; clicks in the menu move only the nested shell — the address of the site stays the same.",
+		"controls": {
+			"userTile": "userTile + renderUserTile — placeholder",
+			"mobileHeaderAccessory": "mobileHeaderAccessory — placeholder"
+		},
+		"notes": {
+			"title": "How it behaves",
+			"layout": "The layout comes from `useLayoutMode()`. On a phone the shell is a column: `MobileTopHeader`, `MobileSubTabBar`, the screen, `MobileBottomNav`, and `SystemMenuSheet` on demand. On a wide screen it is `DesktopSidebar` next to the screen. The window above substitutes `layoutMode` in `EnvironmentContext`, so either layout can be seen at any window width.",
+			"scroll": "In both layouts only `main` scrolls: the bars stand in the flow around it and never cover the content. When the active workspace, module or tab changes, `main` returns to the top.",
+			"location": "The shell keeps no location of its own. It draws what `activeWorkspaceId`, `activeModuleId` and `activeTabId` say and reports clicks: `onSelectModule` from the sidebar, the tabs and the bottom bar, `onSelectWorkspace` from the system menu. Where to go next is the application's decision.",
+			"search": "Search exists only in the phone layout and only when asked for: `onOpenSearch` adds the magnifier to the header, `onSearch` adds the search field to the system menu. The wide layout has no search control.",
+			"slots": "`tenantSwitcher` is placed under the logo of the sidebar and inside the system menu. The profile tile goes to the footer of the sidebar and to the system menu: the sidebar prefers `renderUserTile`, which is told whether the sidebar is collapsed, the system menu takes `userTile`.",
+			"accessory": "`mobileHeaderAccessory` is a small control of the application in the header of a phone, at its right: `AppShell` passes it to `MobileTopHeader` as `accessory`. A wide screen has no header and doesn't draw it; a control there goes into `tenantSwitcher`, as this site does with its switcher of versions.",
+			"hideNavigation": "`hideNavigation` removes workspaces and modules and leaves the rest: the sidebar keeps the logo, the slots and the footer; the phone keeps the header and the system menu without the workspace switcher.",
+			"ownScroll": "A screen that needs a scroll area of its own calls `useScreenOwnsScroll()`: while it is mounted, `main` stops scrolling and gives the screen its height.",
+			"nested": "The nested shell is a real one. Its theme and language toggles switch the whole site, and its sidebar stores the collapsed state under the same `localStorage` key as the sidebar of the site."
+		}
+	},
+	"desktopSidebar": {
+		"lead": "The navigation of the wide layout: a tree of workspaces, modules and tabs that collapses into a rail of icons.",
+		"description": "The sidebar on its own, next to a placeholder of the screen. The collapse button at the bottom works: the page holds the state through collapsed and onCollapseChange.",
+		"controls": {
+			"renderUserTile": "renderUserTile — placeholder"
+		},
+		"notes": {
+			"title": "How it behaves",
+			"rail": "Collapsed, the sidebar is a rail of icons: labels, badges, tabs, the tenant switcher, the theme and language toggles and the version are hidden, and the name of a module or a workspace moves to its `title` tooltip.",
+			"collapsed": "`collapsed` together with `onCollapseChange` makes the state controlled — that is how this page holds it. Without `collapsed` the sidebar keeps the state itself and stores it in `localStorage` under a key built from the `storagePrefix` of the brand.",
+			"accordion": "With several workspaces each one is an accordion: its header only opens and closes the list of modules, and the active workspace opens by itself. In the rail the modules of every workspace are shown. With a single workspace there is no header at all — the modules stand at the top level.",
+			"select": "A click on a module calls `onSelectModule` with the workspace, the module and its first tab. The tabs of the active module are listed under it; a click on one reports that tab.",
+			"selectWorkspace": "`onSelectWorkspace` is among the props, but the sidebar does not call it: a workspace is entered by picking a module in it.",
+			"userTile": "The profile tile comes as `userTile` or as `renderUserTile`; when both are passed, the function wins. Only the function is told that the sidebar is collapsed.",
+			"hideNavigation": "`hideNavigation` empties the navigation area; the logo, the tenant switcher and the footer stay."
+		}
+	},
+	"mobileTopHeader": {
+		"lead": "The top bar of the phone layout: the menu button, the caption of the current section and, when asked for, the application's own small control and search.",
+		"description": "The header on its own, at the top of a phone-sized window. Both buttons report to the log below.",
+		"controls": {
+			"accessory": "accessory — placeholder"
+		},
+		"notes": {
+			"title": "How it behaves",
+			"caption": "`title` is a caption, not a control: it tells the user where they are and is cut with an ellipsis when it does not fit. `AppShell` puts the label of the active module there.",
+			"menu": "The menu button is always there and calls `onOpenSystemMenu` — the only required prop.",
+			"search": "The magnifier is drawn only when `onOpenSearch` is passed. Without it a spacer of the same width takes its place, so the caption stays centred.",
+			"accessory": "`accessory` is the application's small control, such as a compact switcher of versions: it stands at the right, before the magnifier, in the height of the header, and what is wider than the room left is cut. With it the spacer goes, and the caption is no longer exactly centred. `AppShell` passes it as `mobileHeaderAccessory`.",
+			"flow": "The header is an ordinary row, not a fixed bar: in `AppShell` it is the first row of the column, and the screen scrolls below it inside `main`."
+		}
+	},
+	"mobileSubTabBar": {
+		"lead": "The tabs of the active module in the phone layout: a horizontal strip under the header.",
+		"description": "The tabs of the repair module from the made-up navigation. Pick the variant and the number of tabs: with a single tab the bar disappears.",
+		"controls": {
+			"tabCount": "Number of tabs"
+		},
+		"notes": {
+			"title": "How it behaves",
+			"variants": "`variant` has two values: `segmented`, the default, is a rounded track in which the active tab is raised; `underline` is plain text tabs with an accent line under the active one.",
+			"single": "With no tabs or with a single tab the bar renders nothing: there is nothing to switch between.",
+			"scroll": "Tabs that do not fit scroll sideways, and when `activeTabId` changes the bar brings the active tab to the centre.",
+			"badge": "A tab may carry a `badge` — a number or a short string next to its label.",
+			"state": "The bar keeps no state: it highlights `activeTabId` and reports a click through `onSelectTab` with the id of the tab."
+		}
+	},
+	"mobileBottomNav": {
+		"lead": "The bottom bar of the phone layout: the modules of the active workspace and the handle of the system menu.",
+		"description": "The bar on its own, at the bottom of a phone-sized window. With seven modules only the first five are drawn.",
+		"controls": {
+			"moduleCount": "Number of modules"
+		},
+		"notes": {
+			"title": "How it behaves",
+			"limit": "The bar draws the first five modules and leaves out the rest, so a workspace is planned for five modules at most.",
+			"handle": "The handle above the modules opens the system menu: a click on it, or a swipe up over the bar by more than 40 px, calls `onOpenSystemMenu`. On a swipe the bar also asks the device for a short vibration.",
+			"select": "`onSelectModule` receives only the id of the module. `AppShell` adds the active workspace and the first tab of the module before passing the call on.",
+			"badge": "The `badge` of a module is drawn over its icon; a label longer than its cell is cut.",
+			"flow": "The bar is the last row of the column, not pinned to the window: the screen ends where the bar begins."
+		}
+	},
+	"systemMenuSheet": {
+		"lead": "The system menu of the phone layout: a bottom sheet with the profile, theme and language, search, the tenant switcher and the workspaces.",
+		"description": "The sheet opens over the whole window, the way it does in an application, so there is no window frame here — only the button that opens it.",
+		"open": "Open the system menu",
+		"notes": {
+			"title": "How it behaves",
+			"sheet": "The sheet is built on `BottomSheet`: it is drawn over the whole window, not inside the shell. It keeps no open state of its own — `open` comes from outside, and closing it ends in `onClose`.",
+			"order": "From top to bottom: the profile tile, the theme and language toggles, the search field, the tenant switcher, the workspaces, the version. Only the toggles are always there — every other block appears with its prop.",
+			"search": "The search field exists only when `onSearch` is passed; the callback receives the text on every change.",
+			"workspaces": "The workspaces are shown when there are at least two of them and `hideNavigation` is off. A click calls `onSelectWorkspace` and then `onClose`.",
+			"version": "The last line is the brand name from `configureBrand` followed by `appVersion`; without `appVersion` there is no such line.",
+			"toggles": "The theme and language toggles are the real ones: on this page they switch the theme and language of the whole site."
+		}
+	},
+	"themeToggle": {
+		"lead": "Switches the application between the light and the dark theme. The theme itself lives in ThemeProvider — the button only reads it and flips it.",
+		"description": "This is the live button: pressing it changes the theme of the whole site. It shows the current theme — a short name in the button variant, the full one in full, the icon alone in icon. Below is what useTheme returns.",
+		"controls": {
+			"collapsed": "collapsed (icon only, same as icon)"
+		},
+		"own": {
+			"title": "Your own control on the same context",
+			"lead": "useTheme gives the theme and setTheme. This control and every ThemeToggle on the page change together: the state is one, in the provider.",
+			"light": "Light",
+			"dark": "Dark"
+		},
+		"notes": {
+			"title": "What the application needs",
+			"provider": "`ThemeProvider` wraps the application; `ThemeToggle` and `useTheme` read its context.",
+			"initial": "The theme to start with is the saved one; if nothing is saved, the system setting — `prefers-color-scheme`.",
+			"apply": "The provider puts the `dark` class on the root `html` element — the colour tokens of the kit switch on it — and saves the theme in `localStorage` under the key `<prefix>_theme`, where the prefix is the `storagePrefix` given to `configureBrand`.",
+			"tabs": "A change made in another tab of the same site arrives through the `storage` event.",
+			"shell": "The application shell, `AppShell`, already has the toggle: in the footer of the expanded sidebar and in the system menu on a phone. A page rarely needs one of its own."
+		}
+	},
+	"languageToggle": {
+		"lead": "Lets the user choose the interface language from the set the application declared.",
+		"description": "This is the live control: choosing a language switches the whole site. The button shows the current language — its short label in the button variant, the full name in full, the icon alone in icon. Below: what it reads from i18next and the argument of the last onChangeLanguage call.",
+		"controls": {
+			"collapsed": "collapsed (icon only, same as icon)"
+		},
+		"notes": {
+			"title": "What the application needs",
+			"set": "The list is the `supportedLngs` the application passed to `setupI18n`: the component reads it from the i18next instance and keeps no list of its own. With fewer than two languages it renders nothing.",
+			"names": "Every language is named in itself, by `Intl` — a person who does not read the current interface language still finds their own, and every language of the set has a name.",
+			"shortLabels": "The short label on the button is the code of the language in capitals, unless the product set its own with `configureLanguageToggle`: this site shows `UA` for Ukrainian.",
+			"change": "Choosing a language calls `changeLanguage` on the instance and then `onChangeLanguage` with its code, a `LanguageCode`; choosing the current one does neither.",
+			"storage": "The choice is remembered by the i18next language detector — in `localStorage`, under the `storageKey` from `setupI18n`. The component itself stores nothing.",
+			"shell": "The application shell, `AppShell`, already has it next to the theme toggle: in the footer of the expanded sidebar and in the system menu on a phone."
+		}
+	}
+}

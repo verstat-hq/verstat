@@ -9,7 +9,7 @@ The component: [DateTimePicker](../../../packages/ui/docs/components/date-time-p
 
 **It stands on** the checklists of [CalendarGrid](calendar-grid.md) and [TimePicker](time-picker.md). Below is only the link of the date with the time, and the time zone.
 
-**The stand:** the page `/kit/choice/date-time-picker` of the framework's site. The cases need a field of the moment of an event with `minuteStep: 1`, in a form that saves the record to an API and reads it back (case 4).
+**The stand:** the page `/kit/dates/date-time-picker` of the framework's site. The cases need a field of the moment of an event with `minuteStep: 1`, in a form that saves the record to an API and reads it back (case 4).
 
 | # | What to do | What must happen |
 |---|---|---|

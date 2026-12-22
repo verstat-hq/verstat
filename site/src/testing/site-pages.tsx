@@ -46,6 +46,17 @@ export const DICTIONARY_KEYS: readonly string[] = Object.values(resources)
 /** The calls of `console.error` in a test. Clear them in the test's own `afterEach`. */
 export const consoleErrors = vi.spyOn(console, "error");
 
+/**
+ * The keys a page asked for that no dictionary has, in any language: i18next shows such a key
+ * itself, and a key that is in no dictionary is not among `DICTIONARY_KEYS` to be caught on the
+ * screen. `openPage` clears the list.
+ */
+export const missingKeys: string[] = [];
+i18n.options.saveMissing = true;
+i18n.on("missingKey", (_languages, namespace, key) => {
+	missingKeys.push(`${namespace}:${key}`);
+});
+
 /** Let the promises of reading and the re-render finish. */
 export async function settle(): Promise<void> {
 	await act(async () => {
@@ -55,6 +66,7 @@ export async function settle(): Promise<void> {
 
 /** Open an address in the frame of the application, and wait for the page. */
 export async function openPage(address: string, language: string, width = 1280): Promise<void> {
+	missingKeys.length = 0;
 	await i18n.changeLanguage(language);
 	// The width of the window decides between the frame of a phone and the wide one; only happy-dom
 	// itself changes it.
@@ -98,6 +110,7 @@ export function expectClean(): void {
 	const text = textOutsideCode();
 
 	expect(DICTIONARY_KEYS.filter((key) => text.includes(key))).toEqual([]);
+	expect(missingKeys).toEqual([]);
 	// A backtick on the screen is a string of a dictionary shown past `InlineText`: a name from code
 	// left in its quotes instead of becoming monospace.
 	expect(text).not.toContain("`");

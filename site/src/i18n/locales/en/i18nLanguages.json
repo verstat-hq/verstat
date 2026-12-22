@@ -1,1 +1,42 @@
-{}
+{
+	"languages": {
+		"title": "Languages",
+		"lead": "A product declares its languages in one call, `setupI18n`: the set, the language the application starts with, and the one that fills a gap. Any language will do, written as a language alone, with no region.",
+		"set": {
+			"title": "The set of a product",
+			"open": "The list of languages is open: a product declares any language by its code, `LanguageCode`, such as `uk` or `kk`. `AppLanguage` — `uk`, `en` and `ru` — names the languages whose dictionaries the Verstat packages ship; for another language, the product brings the dictionaries of their namespaces itself.",
+			"product": "The set is declared in one place, the call of `setupI18n`. The set, the starting language and the fallback language have no defaults: they are the product's decisions."
+		},
+		"setup": {
+			"title": "Setting up",
+			"lead": "`setupI18n` sets i18next up for the declared set and returns its instance. A product calls it once, in a module of its own such as `src/i18n/config.ts`, imported at the entry of the application before the first render:",
+			"supported": "`supportedLngs` — the set. Languages outside it are dropped, from the dictionaries of the packages too.",
+			"start": "`defaultLng` and `fallbackLng` must belong to the set. With the detector on, the application starts in the saved choice, then in the language of the browser, within the set, then in `fallbackLng`; `defaultLng` is the start when the detector is off, `useLanguageDetector: false`.",
+			"namespaces": "`namespaces` — every namespace with its dictionaries: the application's own, and those of the Verstat packages it uses.",
+			"defaultNs": "`defaultNS` — the namespace of `t(\"key\")` without a namespace. It is required, and must be registered.",
+			"storage": "`storageKey` — where the chosen language is kept in `localStorage`, `app.language` by default."
+		},
+		"codes": {
+			"title": "The code of a language",
+			"alone": "A language is written alone, with no region or script: i18next loads dictionaries by the language alone, so a dictionary under `pt-BR`, `en_US` or `sr-Latn` would never load, and the fallback language would show instead. `setupI18n` refuses such a code in the set, as the default or the fallback language, and as the language of a dictionary, and its error names the code to write instead.",
+			"runtime": "Only the declared codes are refused. A code that comes at run time is brought down to its language: the language of the device, such as `uk-UA`, which the detector reads, and a code given to `i18n.changeLanguage`, such as `en-US`. `toAppLanguage(code)` gives the primary language of a code, or `undefined` for what isn't a language.",
+			"tryTitle": "Declare a language",
+			"tryLead": "Type a code: what the checks of the setup say of a set of this one language with the kit's dictionary ui, and the language the code comes down to at run time.",
+			"code": "The code of a language"
+		},
+		"screen": {
+			"title": "The languages on the screen",
+			"supported": "`getSupportedLanguages(i18n)` gives the set as `setupI18n` declared it: the one source of the set for a component such as a switch of the language. `LanguageToggle` of the kit lists these languages, each named in itself, and isn't drawn for one.",
+			"html": "`setupI18n` keeps `<html lang>` on the current language, by which screen readers choose their pronunciation. On this site, now:"
+		},
+		"next": {
+			"title": "Related pages",
+			"dictionaries": "Dictionaries — a namespace for each module, and the dictionaries of the packages",
+			"text": "Text in components — `useTranslation` and `Trans`",
+			"rules": "Rules of text — what the package asks of the agent",
+			"languageToggle": "LanguageToggle — the switch of the language",
+			"start": "Start a project",
+			"document": "The document of `@verstat/i18n`, with every option"
+		}
+	}
+}

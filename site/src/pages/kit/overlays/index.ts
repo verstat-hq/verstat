@@ -1,28 +1,26 @@
 import { lazy } from "react";
 import type { TabPages } from "../../types";
 
-const pending = lazy(() => import("../../PendingPage"));
-
 /** The group of overlays and the shell: the feedback of the kit, its layout and two switchers. */
 export const tabs: TabPages = {
-	overview: pending,
-	popover: pending,
-	"bottom-sheet": pending,
-	modal: pending,
-	confirm: pending,
-	"dialog-shell": pending,
-	"form-shell": pending,
-	"side-drawer": pending,
-	"preview-shell": pending,
-	"preview-action-bar": pending,
-	"update-prompt-modal": pending,
-	"error-boundary": pending,
-	"app-shell": pending,
-	"desktop-sidebar": pending,
-	"mobile-top-header": pending,
-	"mobile-sub-tab-bar": pending,
-	"mobile-bottom-nav": pending,
-	"system-menu-sheet": pending,
-	"theme-toggle": pending,
-	"language-toggle": pending,
+	overview: lazy(() => import("./OverviewPage")),
+	popover: lazy(() => import("./PopoverStand")),
+	"bottom-sheet": lazy(() => import("./BottomSheetStand")),
+	modal: lazy(() => import("./ModalStand")),
+	confirm: lazy(() => import("./ConfirmStand")),
+	"dialog-shell": lazy(() => import("./DialogShellStand")),
+	"form-shell": lazy(() => import("./FormShellStand")),
+	"side-drawer": lazy(() => import("./SideDrawerStand")),
+	"preview-shell": lazy(() => import("./PreviewShellStand")),
+	"preview-action-bar": lazy(() => import("./PreviewActionBarStand")),
+	"update-prompt-modal": lazy(() => import("./UpdatePromptModalStand")),
+	"error-boundary": lazy(() => import("./ErrorBoundaryStand")),
+	"app-shell": lazy(() => import("./AppShellStand")),
+	"desktop-sidebar": lazy(() => import("./DesktopSidebarStand")),
+	"mobile-top-header": lazy(() => import("./MobileTopHeaderStand")),
+	"mobile-sub-tab-bar": lazy(() => import("./MobileSubTabBarStand")),
+	"mobile-bottom-nav": lazy(() => import("./MobileBottomNavStand")),
+	"system-menu-sheet": lazy(() => import("./SystemMenuSheetStand")),
+	"theme-toggle": lazy(() => import("./ThemeToggleStand")),
+	"language-toggle": lazy(() => import("./LanguageToggleStand")),
 };

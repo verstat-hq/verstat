@@ -9,7 +9,7 @@ The component: [DateTimeRangePicker](../../../packages/ui/docs/components/date-t
 
 **It stands on** the checklists of [CalendarGrid](calendar-grid.md) and [TimePicker](time-picker.md). Below is only what the single pickers don't have: two edges and the order between them.
 
-**The stand:** the page `/kit/choice/date-time-range-picker` of the framework's site. The words of the interface are quoted as the kit writes them in Ukrainian, the language the cases were written in.
+**The stand:** the page `/kit/dates/date-time-range-picker` of the framework's site. The words of the interface are quoted as the kit writes them in Ukrainian, the language the cases were written in.
 
 | # | What to do | What must happen |
 |---|---|---|

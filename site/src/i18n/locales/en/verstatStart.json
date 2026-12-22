@@ -1,1 +1,52 @@
-{}
+{
+	"start": {
+		"title": "Start a project",
+		"lead": "A project starts on Verstat with its agent: you give it a link to the repository of Verstat, and it installs the method first, then the packages of code the project needs.",
+		"ask": {
+			"title": "Ask the agent",
+			"lead": "Give your agent a link to the repository of Verstat, and ask it to start a project on Verstat, or to connect Verstat to your project. The agent follows the root `AGENTS.md` of the repository: there is no command that installs Verstat.",
+			"entry": "The root `AGENTS.md` at the tag of this release"
+		},
+		"talk": {
+			"title": "The conversation first",
+			"lead": "In a new project, the agent changes no file and runs nothing that has consequences before you answer. It asks, in one message, everything that needs your decision, each with its recommendation:",
+			"name": "the name of the project, and what it is, which you may skip;",
+			"language": "the language of the project's documentation;",
+			"manager": "the package manager, if the project doesn't show it;",
+			"git": "the name of the first branch and the author of commits, if there is no git repository or no author;",
+			"license": "the license of a new `package.json`, or `\"private\": true`;",
+			"lists": "the two lists of actions of the template of `AGENTS.md`, from the release it will install — what it does only on your word, and what without asking — each confirmed whole;",
+			"commit": "whether to commit the installation as one commit, locally and without a push.",
+			"after": "To recommend an answer, it may look at the repository of Verstat, at the project and at your other projects on the machine, but it takes nothing from them without your word: you decide."
+		},
+		"method": {
+			"title": "Then the method, at an exact version",
+			"lead": "With the answers, the agent sets up in one pass what is missing — the git repository, a `.gitignore` that ignores `node_modules/`, `package.json` with the package manager you chose — and adds the method as a development dependency, at an exact version:",
+			"after": "Then it follows the procedure of installation of the method: the project's `AGENTS.md` with the two lists, `CLAUDE.md`, the settings and the registry, a header for every document and the maps, and the gate before a push. In a project that already exists it does the same from the method on, and asks each question when its step comes. The rules apply from the next session, when the agent reads `AGENTS.md` at its start.",
+			"more": "What the installation does, step by step"
+		},
+		"code": {
+			"title": "Then the packages of code",
+			"lead": "Each package of code has its own procedure of installation, which the agent follows when you ask it to add the package. A package goes in at the exact version of the project's other `@verstat` packages, and the project's `AGENTS.md` imports the digest of its rules. In a front end on the kit, values and i18n go first:",
+			"values": "`@verstat/values` — into every package of the project that uses it: a domain package, a server or a front end; zod 4 comes from the project.",
+			"i18n": "`@verstat/i18n` — into a React application; i18next, react-i18next and React come from it.",
+			"ui": "`@verstat/ui` — into a React front end; React 19, Tailwind CSS 4, i18next, react-i18next and zod come from it."
+		},
+		"minimal": {
+			"title": "The smallest front end",
+			"lead": "A front end on the kit needs no backend. This site is such an application: it declares its brand, its languages and its time zone, and draws its pages in the shell of the kit.",
+			"styles": "The styles: the product's own CSS imports Tailwind first, then the kit's CSS, and its own palette after them, if it has one.",
+			"brand": "The brand, once at the start: the name in the logo, and the prefix of the keys the kit keeps in `localStorage`. Without a mark, the logo shows only the name.",
+			"languages": "The languages, in one call of `setupI18n`, with the kit's dictionary as the namespace `ui`. Here the key of the chosen language is made of the prefix of the brand, so the brand is set before this module runs.",
+			"shell": "The providers the kit asks for, and the shell. The pickers of dates and `useDateFormatter` need the time zone, and throw without it; a front end that shows money adds `MoneyFormatterProvider` with its currency, and one with a phone number to enter calls `configurePhoneInput` with its countries.",
+			"entry": "The entry: the order of the imports is the order of the setup."
+		},
+		"next": {
+			"title": "Where to look next",
+			"install": "Installing and updating — what the procedures do",
+			"packages": "Packages — what each gives, and what it depends on",
+			"shell": "`AppShell` — the shell, live",
+			"languages": "Languages — how a product declares them"
+		}
+	}
+}

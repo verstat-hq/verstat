@@ -1,22 +1,20 @@
 import { lazy } from "react";
 import type { TabPages } from "../../types";
 
-const pending = lazy(() => import("../../PendingPage"));
-
 /** The group of display: what the kit shows data with, and its tabs of navigation. */
 export const tabs: TabPages = {
-	overview: pending,
-	card: pending,
-	alert: pending,
-	badge: pending,
-	chip: pending,
-	count: pending,
-	tooltip: pending,
-	table: pending,
-	"virtual-list": pending,
-	"time-series-chart": pending,
-	"preview-section": pending,
-	logo: pending,
-	tabs: pending,
-	"tab-view": pending,
+	overview: lazy(() => import("./OverviewPage")),
+	card: lazy(() => import("./CardStand")),
+	alert: lazy(() => import("./AlertStand")),
+	badge: lazy(() => import("./BadgeStand")),
+	chip: lazy(() => import("./ChipStand")),
+	count: lazy(() => import("./CountStand")),
+	tooltip: lazy(() => import("./TooltipStand")),
+	table: lazy(() => import("./TableStand")),
+	"virtual-list": lazy(() => import("./VirtualListStand")),
+	"time-series-chart": lazy(() => import("./TimeSeriesChartStand")),
+	"preview-section": lazy(() => import("./PreviewSectionStand")),
+	logo: lazy(() => import("./LogoStand")),
+	tabs: lazy(() => import("./TabsStand")),
+	"tab-view": lazy(() => import("./TabViewStand")),
 };

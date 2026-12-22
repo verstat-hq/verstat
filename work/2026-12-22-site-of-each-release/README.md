@@ -78,7 +78,13 @@ All 56 components of the kit had a stand on the old site; the new one has a tab 
 
 ## The check after the move
 
-Not done yet.
+Done on 2026-12-22 by the same script, which counts in every old stand with the helpers it reaches and in every new tab with its own.
+
+- The 62 old tabs became 60 tabs of the kit: the stands of `Radio` and `Checkbox` share their tab with their groups. With the new — the theme and the palette, the environment, and the overviews of dates, display and overlays — the kit has 65 tabs, and each of the 56 components has its own.
+- Every stand of a component kept its header, its showcase and every setting of its props. The panels are the same; the script counted one panel less where a stand uses `StandNotes`, which moved out of the group to `site/src/showcase/`. The overview of the controls became the overview of input, with its 17 components, and the page of the type became shape and type, by the kit's CSS: the type scale of Material Design 3 left the kit with the constants of the tokens.
+- Every key of the moved stands is in the new dictionaries in both languages, but 147 in each, all on purpose: 34 of the old overview of the controls, 15 of the levels of the type scale, and 98 of demo data — the services, the breeds and the people of the old product's domain, and real authors and books — retold as a workshop, as devices and as invented people, under new keys.
+- Added for the checklists of manual testing: the cases of the dates (a field of a date of birth, a form that saves at once, a record read back, a step of one minute), the setting of the place in the header of a phone, and the reset of the cache of `ErrorBoundary`.
+- Every page opens in both languages with no raw key, no key missing from the dictionaries, no `console.error`, and links only to pages the site has; a build of a version, served as static files, opens deep links, reads `versions.json`, and its switcher and its line at the top lead to the same page of another build.
 
 ## <a id="before-deletion"></a>Before deletion
 

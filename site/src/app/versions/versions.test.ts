@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compareVersions, newerRelease, parseVersions, switcherNames } from "./versions";
+import { compareVersions, newerRelease, pageOf, parseVersions, switcherNames } from "./versions";
 
 describe("the versions of the site", () => {
 	it("reads the list of versions, and nothing else", () => {
@@ -30,6 +30,12 @@ describe("the versions of the site", () => {
 			"0.1.3",
 			"0.1.2",
 		]);
+	});
+
+	it("reads the address of a page as its list has it, without the slash a static host adds", () => {
+		expect(pageOf("/kit/dates/date-picker/")).toBe("/kit/dates/date-picker");
+		expect(pageOf("/kit/dates/date-picker")).toBe("/kit/dates/date-picker");
+		expect(pageOf("/")).toBe("/");
 	});
 
 	it("points an older release to the latest, and nothing else", () => {

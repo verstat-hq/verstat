@@ -1,1 +1,40 @@
-{}
+{
+	"dictionaries": {
+		"title": "Dictionaries",
+		"lead": "The text of an application lives in dictionaries: a namespace for each module, a dictionary for each language, and the namespaces of the Verstat packages beside the application's own.",
+		"namespaces": {
+			"title": "A namespace for each module",
+			"files": "An application keeps its dictionaries as JSON, a directory for each language and a file for each namespace in it, and sets them up in one module of its own. A module reads its own namespace, `useTranslation(\"repair\")`, and the keys every module shares live in `common`.",
+			"resource": "In `setupI18n` a namespace is a `NamespaceResource`, `{ ns, resources }`, where `resources` maps a language to its dictionary, `LanguageResources`.",
+			"site": "This site is laid out the same way: a namespace for each of its modules, such as `i18nDictionaries` for this page, with the keys of a page under its name."
+		},
+		"packages": {
+			"title": "The dictionaries of the packages",
+			"ui": "A package brings the words of its components in a namespace of its own. The kit's is `ui`: `uiLocales` of `@verstat/ui` holds its dictionaries in Ukrainian, English and Russian, a section for each component, such as `datePicker`. The product registers it in `setupI18n` beside its own namespaces; the kit reads no namespace of the application.",
+			"build": "For a language the packages don't ship, the product brings a dictionary of `ui` itself. Of the languages a package ships, only those of the product's set go into the build, as on this site:"
+		},
+		"refusal": {
+			"title": "A missing dictionary is a refusal",
+			"start": "Each namespace needs a dictionary for each language of the set. Without one, `setupI18n` throws an `Error` that names the namespace and the language when the application starts, rather than show another language on a screen that none of the developers looks at:",
+			"keys": "It checks that a dictionary is there, not the keys in it. A key missing from one dictionary shows the text of the fallback language, or the key itself where the fallback lacks it too."
+		},
+		"plural": {
+			"title": "Plural forms",
+			"suffixes": "A text that depends on a number has a key for each plural form of the language, with the suffixes of i18next: English has `_one` and `_other`, Ukrainian `_one`, `_few`, `_many` and `_other`. The call passes the number, `t(\"repairs\", { count })`, and i18next picks the form by the rules of the language, those of `Intl.PluralRules`.",
+			"kit": "The kit does the same: `formSection.hiddenCount` of `FormSection` has the forms of every language of its dictionary.",
+			"tryTitle": "A number in the current language",
+			"tryLead": "Change the number, or the language of the site: the form follows the rules of the language.",
+			"count": "The number",
+			"repairs_one": "{{count}} repair",
+			"repairs_other": "{{count}} repairs"
+		},
+		"next": {
+			"title": "Related pages",
+			"languages": "Languages — the set of a product, and the codes of languages",
+			"text": "Text in components — reading the dictionaries",
+			"rules": "Rules of text — the keys in camelCase, the shared ones in `common`",
+			"formSection": "FormSection — a plural form in the kit",
+			"document": "The document of `@verstat/i18n`, with every option"
+		}
+	}
+}

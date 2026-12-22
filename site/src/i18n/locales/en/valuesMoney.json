@@ -1,1 +1,41 @@
-{}
+{
+	"money": {
+		"title": "Money",
+		"lead": "An amount is a decimal string, never a floating-point number. `@verstat/values` gives it one type, one schema and one set of functions, the same on a server and in a browser.",
+		"value": {
+			"title": "The value",
+			"string": "`Money` is a branded string such as `\"800.50\"`. A string keeps the amount exact: it doesn't turn into a floating-point number on the way, where `0.1 + 0.2` is not `0.3`. One amount has one canonical form, so equal amounts are equal strings.",
+			"currency": "An amount carries no currency: the currency comes from its context, such as the tenant, and the code passes it to the functions. The digits after the point are the currency's own, from `Intl`: two for the hryvnia, none for the yen, three for the Kuwaiti dinar. Without a currency, the functions count in two.",
+			"transport": "In this form an amount travels between a server and a client and sits in the state of a form."
+		},
+		"schema": {
+			"title": "The schema of a price",
+			"price": "A price is checked with `zPrice`. The schema accepts `\"800\"`, `\"800.5\"` and `\"800.00\"` and returns the canonical form, `\"800.00\"`. A negative amount, a third digit after the point or any other text fails with the code `INVALID_MONEY`. The schema sets no upper limit, and carries the tag `domain: \"money\"` in its meta, so an interface built from JSON Schema tells a price from text.",
+			"currency": "`zPrice` doesn't know the currency: its form always has two digits after the point. For a currency with other digits, pass the currency to the functions below. Digits past those of the currency may then only be zeros, so `\"800.00\"` reads as 800 yen, and `\"800.50\"` is no amount of yen at all."
+		},
+		"math": {
+			"title": "Arithmetic and display",
+			"arithmetic": "`addMoney`, `subtractMoney`, `sumMoney` and `multiplyMoney` count in whole minor units and return a canonical string, or `null` when an argument is not an amount. Each takes the currency as an optional last argument. `multiplyMoney` rounds to a minor unit, half away from zero; its factor is an ordinary `number`, so the half is taken from the floating-point product. `moneyToMinor` and `minorToMoney` convert between the string and minor units.",
+			"map": "Because of that last argument, don't pass these functions to `map` as they are: the index would come as the currency, and a code that `Intl` doesn't take as a currency throws `RangeError`. Write `values.map((value) => moneyToMinor(value))`.",
+			"sample": "The sample runs here, on the code of this release: the comment after each call is what the call returned.",
+			"format": "`formatMoney(value, { currency, locale })` writes an amount for a person with `Intl.NumberFormat` and the digits of the currency; both options are required, and a value that isn't money shows as zero. In React, `useMoneyFormatter()` of `@verstat/ui` gives `formatPrice`, which takes the currency and the language from `MoneyFormatterProvider`: the application puts the provider around itself with the tenant's `currency`, which the provider requires."
+		},
+		"check": {
+			"title": "An amount, checked and shown",
+			"lead": "Type an amount and choose a currency: the schema, the minor units and the formatters of this release answer.",
+			"amount": "Amount",
+			"currency": "Currency"
+		},
+		"input": {
+			"title": "Entering an amount",
+			"control": "The kit has no control of its own for money: an amount is entered with `NumberInput`, to the cent with `multipleOf={0.01}`. The field gives a `number`, so the code turns it into `Money` once, where the value leaves the field, and counts only with the functions above."
+		},
+		"next": {
+			"title": "Related pages",
+			"numberInput": "NumberInput — the control an amount is entered with",
+			"dates": "Dates and time — the neighboring value types",
+			"other": "Other values — the codes of currencies, and the rest of the package",
+			"document": "The document of `@verstat/values`, with every function"
+		}
+	}
+}

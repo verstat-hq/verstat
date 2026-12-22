@@ -136,7 +136,7 @@ The measurement was made on a production build of the stand, in a browser on Chr
 - The text in cells and cards is clipped to a given number of lines: it is both the condition of a height known without measuring and a decision of the look.
 - The collection of the UI by model connects to the components from above: it builds the columns from its own description of fields, and calls `scrollToTop()` only when the filters that narrow what it reads are applied, not when it reads the records again after an edit or a reload.
 - The look of loading — a thin bar at the top, muted rows, and placeholder rows at the first load — came from a prototype, and the maintainer hasn't confirmed it.
-- Until the framework's site is made here, an agent that changes the table or the list says in its report which stand needs a change, and the stand is changed where the site is ([0056](0056-framework-site.md)).
+- The stands of the table and the list are pages of the framework's site in this repository, and change with the components in the same commit ([0056](0056-framework-site.md)).
 
 ## History
 

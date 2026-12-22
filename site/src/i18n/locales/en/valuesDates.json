@@ -1,1 +1,51 @@
-{}
+{
+	"dates": {
+		"title": "Dates and time",
+		"lead": "Six value types cover dates, times and durations. Each is a string in a standard notation, with a branded type, a zod schema and the functions of `@verstat/values` that count and format it.",
+		"types": {
+			"title": "The types",
+			"plainDate": "`PlainDate`, `zPlainDate` — a calendar day without time: `2026-07-23`. The schema rejects a date that doesn't exist, such as `2026-02-31`.",
+			"isoDateTime": "`IsoDateTime`, `zIsoDateTime` — a moment: `2026-07-23T11:30:00.000Z`. The schema rejects a string without `Z` or an offset.",
+			"timeString": "`TimeString`, `zTimeString` — a time of day: `14:30` or `14:30:00`.",
+			"isoDuration": "`IsoDuration`, `zIsoDuration` — a duration: `PT1H30M`. The schema accepts `PT90M` and returns the canonical form; a day counts as 24 hours.",
+			"isoWeek": "`IsoWeek`, `zIsoWeek` — an ISO week, Monday to Sunday: `2026-W38`. Week 53 passes only in a year that has one.",
+			"plainMonth": "`PlainMonth`, `zPlainMonth` — a calendar month: `2026-07`.",
+			"wire": "The same strings travel between a server and a client and sit in the state of a front end. A plain `string` doesn't fit a branded type: a value gets its brand from its schema, or from a constructor such as `toPlainDate` where the code has already checked it. The functions take a plain `string` beside the brand, so a value read from anywhere can be passed on."
+		},
+		"zone": {
+			"title": "The time zone",
+			"edges": "A moment is kept in UTC, and the calendar types have no clock. The time zone is that of whoever the dates belong to, such as the tenant, and takes part only at the edges: where a person enters a time on the wall clock, and where a value is shown. Every function that needs a zone takes it as an argument, an IANA name such as `Europe/Kyiv`; none has a default.",
+			"wallTime": "`zonedWallTimeToUtc(date, time, timeZone)` joins a day and a time on the clock of a zone into a moment, with summer time taken into account; `utcToZonedParts(moment, timeZone)` splits it back.",
+			"today": "`todayInZone(timeZone)` gives today in that zone, not on the device: at 01:00 in Kyiv, UTC still has yesterday.",
+			"range": "`dayRangeToUtc(from, to, timeZone)` turns two days into the bounds of a query: the start of the first day and the last millisecond of the second. One day: `startOfDayUtc` and `endOfDayUtc`.",
+			"period": "`SemanticPeriod` keeps a period as a key such as `this_week`; `semanticPeriodToUtc(period, timeZone)` turns it into moments when the query goes.",
+			"calendar": "Days, weeks and months are counted on the calendar, without a zone: `addDaysToPlainDate`, `addIsoWeeks`, `addMonthsToPlainMonth`, `isoWeekOfPlainDate`, `isoWeekStart`. A week starts on Monday: `WEEK_STARTS_ON`.",
+			"sample": "The sample runs here, on the code of this release: the comment after each call is what the call returned."
+		},
+		"clock": {
+			"title": "One moment on three clocks",
+			"lead": "Choose a time on the clock of a zone: the picker gives the moment in UTC, and each zone reads it on its own clock.",
+			"zone": "The zone of the clock",
+			"moment": "The moment"
+		},
+		"format": {
+			"title": "Formatting",
+			"function": "`formatDateInZone(value, { timeZone, locale, preset })` writes a date, a time of day or a moment for a person with `Intl`. The zone and the language have no defaults; the preset is `dateTime` unless another is named. The seven presets, for the moment chosen above, in its zone and in the language of this page:",
+			"duration": "`formatDurationHuman(value, locale)` writes a duration in any language with `Intl.DurationFormat`: `1 hr, 30 min` in English, `1 год і 30 хв` in Ukrainian. `isoDurationToMs` and `msToIsoDuration` convert a duration to milliseconds and back, for arithmetic.",
+			"react": "In React, `useDateFormatter()` of `@verstat/ui` gives `formatDate`, `formatTime`, `formatDateTime` and `formatRelative`, which take the zone and the language from `DateFormatterProvider`. The application puts the provider around itself with the tenant's `timeZone`, which the provider requires; the language is that of i18n.",
+			"device": "A date is never shown in the time zone of the device, which `toLocaleString`, `toLocaleDateString`, `toLocaleTimeString` and `getTimezoneOffset` take. The package gives a plugin of Biome that makes these calls an error in the code of applications."
+		},
+		"next": {
+			"title": "Pickers and related pages",
+			"datePicker": "DatePicker — a calendar day",
+			"dateTimePicker": "DateTimePicker — a moment, entered on the tenant's clock",
+			"dateTimeRangePicker": "DateTimeRangePicker — a pair of moments, or the key of a period",
+			"timePicker": "TimePicker — a time of day",
+			"durationPicker": "DurationPicker — a duration",
+			"money": "Money — the neighboring value type",
+			"other": "Other values — periods by their meaning, codes, phone numbers, colors and weights",
+			"document": "The document of `@verstat/values`, with every function",
+			"deviceTimeZone": "The plugin of Biome against the time zone of the device, and how a project turns it on"
+		}
+	}
+}

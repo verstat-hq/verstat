@@ -21,6 +21,7 @@
 				"$TURBO_DEFAULT$",
 				"$TURBO_ROOT$/packages/*/package.json",
 				"$TURBO_ROOT$/packages/*/CHANGELOG.md",
+				"$TURBO_ROOT$/packages/*/docs/upgrades/*.md",
 				"$TURBO_ROOT$/docs/kit/manual-tests/*.md"
 			],
 			"outputs": ["dist/**"]

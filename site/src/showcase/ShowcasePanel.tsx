@@ -1,9 +1,10 @@
 import { cn } from "@verstat/ui";
+import { InlineText } from "../article/InlineText";
 
 export interface ShowcasePanelProps {
 	/** The title of the block. */
 	title: string;
-	/** The explanation under the title. */
+	/** The explanation under the title. Names from code in backticks. */
 	lead?: string;
 	/** Classes of the area of the content: the layout of the examples inside the block. */
 	className?: string;
@@ -25,7 +26,11 @@ export function ShowcasePanel({
 		<div className="border border-outline-variant rounded-container overflow-hidden bg-surface">
 			<div className="px-5 py-3 border-b border-outline-variant bg-surface-container-low">
 				<h3 className="text-lg font-semibold text-on-surface">{title}</h3>
-				{lead && <p className="text-sm text-on-surface-variant">{lead}</p>}
+				{lead && (
+					<p className="text-sm text-on-surface-variant">
+						<InlineText text={lead} />
+					</p>
+				)}
 			</div>
 			<div className={cn("p-6", className)}>{children}</div>
 		</div>

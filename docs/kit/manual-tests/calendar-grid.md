@@ -11,7 +11,7 @@ The component: [CalendarGrid](../../../packages/ui/docs/components/calendar-grid
 
 **What is not here:** the arithmetic of the bounds — which month is blocked, where the active month is brought to, where a page of years starts. It can be computed, and is covered by the unit tests of [calendar-bounds.test.ts](../../../packages/ui/src/primitives/pickers/CalendarGrid/calendar-bounds.test.ts). Here is only what lives in the DOM and in the behavior of the panel.
 
-**The stand:** the page `/kit/choice/calendar-grid` of the framework's site. The cases of the edges, 9 to 13, need a field of a date with `maxDate` today and no lower bound, as a field of a date of birth has. The cases were written on August 16, 2026, with `maxDate` that day: on another day, read August 2026 as the month of today, and September to December as the months after it. The words of the interface are quoted as the kit writes them in Ukrainian, the language the cases were written in.
+**The stand:** the page `/kit/dates/calendar-grid` of the framework's site. The cases of the edges, 9 to 13, need a field of a date with `maxDate` today and no lower bound, as a field of a date of birth has. The cases were written on August 16, 2026, with `maxDate` that day: on another day, read August 2026 as the month of today, and September to December as the months after it. The words of the interface are quoted as the kit writes them in Ukrainian, the language the cases were written in.
 
 | # | What to do | What must happen |
 |---|---|---|

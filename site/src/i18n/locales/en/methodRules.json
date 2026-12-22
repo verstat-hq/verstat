@@ -1,1 +1,65 @@
-{}
+{
+	"rules": {
+		"title": "The rules of the method",
+		"lead": "What each rule of the method asks of the agent of a project, in a line. The full text of a rule, with its reasons and its examples, is in the package.",
+		"work": {
+			"title": "How the agent works"
+		},
+		"documentation": {
+			"title": "The documentation and the gate"
+		},
+		"fullText": "Full text",
+		"list": {
+			"verifiedClaims": {
+				"name": "Verified claims",
+				"line": "Before the agent says that a file is at a path, that a symbol exists, what a command does or which version is installed, it checks; what it hasn't checked, it calls an assumption. Neither its memory of past work nor a document counts as a check."
+			},
+			"taskScope": {
+				"name": "Task scope",
+				"line": "The agent does what the task asks, and nothing beside it: a problem it notices on the way — code to refactor, a name to change, a document the task doesn't touch — goes into its report, not into the change."
+			},
+			"workReport": {
+				"name": "Work report",
+				"line": "A report says which behavior changed, what was left undone and why, what wasn't checked, and which assumptions the work rests on. Unfinished work is called unfinished, and a list of the steps taken is no report."
+			},
+			"documentsForTheAgent": {
+				"name": "Documents for the agent, the conversation for the user",
+				"line": "The project's documents are the agent's memory between sessions. What the user has to know or decide, the agent tells them in the conversation — the essence first, in parts, shown where words fall short — instead of sending them to read a file."
+			},
+			"documentationFirst": {
+				"name": "Documentation first",
+				"line": "A feature, a library or a tool, a change of the architecture or a new package starts with the user's decision in the conversation, which the agent records; the code comes after."
+			},
+			"documentationWithCode": {
+				"name": "Documentation kept like code",
+				"line": "Unasked and in the same task, the agent records each decision as it is made, keeps the task as it goes, and updates every document that describes the code it changes. A document that says otherwise than the code is a broken build."
+			},
+			"similarCode": {
+				"name": "Similar code nearby is not an argument",
+				"line": "That the code next to it does so is no reason: the agent argues for a choice with a rule, a decision or a reason, since code shows what is, not what should be."
+			},
+			"fileEdits": {
+				"name": "File edits with edit tools",
+				"line": "The agent changes files with its edit tools, which show the change as a diff, not with `sed -i` or a script in the shell; a script is only for one uniform edit across many files."
+			},
+			"decisionsAndConsent": {
+				"name": "Decisions and consent",
+				"line": "The user decides what to build, which way, and when it is done; the agent decides how to carry it out. Only a direct instruction, or a direct approval of an action the agent named, is permission — not a question, not agreement with a thought, not silence — and the two lists of the project's `AGENTS.md` say which actions wait for the user's word."
+			},
+			"documentation": {
+				"name": "Documentation",
+				"line": "Every document has a header with its `type` and its `description` and stands on the map, and its links and item numbers lead to what exists; `verstat check` fails on anything less. The agent reads a document whole before it writes, moves or deletes it."
+			},
+			"gate": {
+				"name": "The gate",
+				"line": "Nothing is pushed before `verstat gate` passes, and the gate is not bypassed — no `--no-verify`, no hook turned off — unless the user says so for that one push."
+			}
+		},
+		"digest": {
+			"title": "Where the rules live",
+			"lead": "The project's `AGENTS.md` imports the digest of the method, `node_modules/@verstat/method/AGENTS.md`, so the agent reads every rule in short at the start of every session. The full text of each is in `node_modules/@verstat/method/docs/rules/`, and the agent opens it when it needs the details.",
+			"release": "A rule changes in a project only with a release of the method that the project updates to; and a rule of the project's own wins over a rule of Verstat it contradicts.",
+			"more": "How the method works"
+		}
+	}
+}

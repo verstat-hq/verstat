@@ -1,1 +1,204 @@
-{}
+{
+	"colors": {
+		"title": "Colors",
+		"lead": "The MD3 semantic palette with the framework's neutral defaults — a product overrides it with its own. Every color has a light and a dark variant.",
+		"theme": {
+			"light": "Light",
+			"dark": "Dark"
+		},
+		"textSample": "Aa",
+		"groups": {
+			"primary": {
+				"title": "Primary",
+				"lead": "The main color of the product."
+			},
+			"secondary": {
+				"title": "Secondary",
+				"lead": "A second, quieter color."
+			},
+			"tertiary": {
+				"title": "Tertiary",
+				"lead": "A third color, for an accent apart from the first two."
+			},
+			"error": {
+				"title": "Error",
+				"lead": "An error."
+			},
+			"success": {
+				"title": "Success",
+				"lead": "A success."
+			},
+			"warning": {
+				"title": "Warning",
+				"lead": "A warning, such as a deadline that is close, not something broken; the container is the background of a card."
+			},
+			"surface": {
+				"title": "Surface",
+				"lead": "The background, and its dimmer and brighter forms."
+			},
+			"surfaceContainer": {
+				"title": "Containers",
+				"lead": "The surfaces of containers on the background, from the lowest to the highest."
+			},
+			"onSurface": {
+				"title": "Text on a surface",
+				"lead": "Text and icons on a surface: the main, and the secondary."
+			},
+			"outline": {
+				"title": "Outline",
+				"lead": "`outline` is the border of a control, such as a field or a checkbox; `outline-variant` is for dividers and the other borders, the default border of the kit."
+			},
+			"scrim": {
+				"title": "Scrim",
+				"lead": "The dimming under a modal, a sheet or a panel. Its transparency is in the role, so `bg-scrim` takes no fraction."
+			},
+			"chart": {
+				"title": "Series of a chart",
+				"lead": "The series of `TimeSeriesChart`: a categorical palette in this order, whose neighbors stay apart for color-blind eyes too. The keys of the legend take the same roles."
+			},
+			"chartBand": {
+				"title": "Bands of a chart",
+				"lead": "The bands of the background of `TimeSeriesChart`: a scale from bad to above the norm, drawn half-transparent under the series."
+			},
+			"paperAndInk": {
+				"title": "Paper and ink",
+				"lead": "White and black in both themes, for what leaves the application as a picture or on paper. The palette doesn't set them."
+			}
+		},
+		"usage": {
+			"title": "How a role is used",
+			"utilities": "A role is a color of Tailwind, so every utility of color takes it: `bg-<role>`, `text-<role>`, `border-<role>`, `fill-<role>`, `stroke-<role>`, `ring-<role>`. Its value is the variable `--md-<role>`, which the palette of a product sets.",
+			"pairs": "Text and icons on a role take its `on-` role: `text-on-primary` on `bg-primary`, `text-on-primary-container` on `bg-primary-container`, `text-on-surface` on a surface and on its containers.",
+			"opacity": "A role with an opacity, such as `bg-primary/10`, is still a role.",
+			"values": "The values on this page are read from its CSS as it opens: the neutral default of the kit, since the site has no palette of its own."
+		},
+		"links": {
+			"title": "See also",
+			"palette": "How a product brings its palette, and how the dark theme is switched",
+			"chart": "The colors of a chart at work: `TimeSeriesChart`"
+		}
+	},
+	"shapeAndType": {
+		"title": "Shape and type",
+		"lead": "The radii and the shadows of the kit by their roles, its font and the sizes of its text, and the curves of its motion. Every value here is read from the CSS of the page.",
+		"radii": {
+			"title": "Radii",
+			"lead": "Four roles of the shape of a component. A product may set each of them with its variable.",
+			"control": "What is entered or pressed: `Button`, `Input`, `Select`, `Switch`, `PhoneInput`.",
+			"container": "Surfaces and containers: `Card`, `Modal`, `BottomSheet`, `Alert`, `Popover`. 12 px on a phone and 16 px from 768 px: change the width of the window, and the value follows.",
+			"compact": "Chips and tooltips: `Chip`, `Tooltip`.",
+			"pill": "Circles, dots and pills, whose ends are half-circles: `Radio`, `Switch`, `Badge`."
+		},
+		"shadows": {
+			"title": "Shadows",
+			"lead": "The five levels of elevation of Material Design 3, each set by its variable in both themes. Here they are in the theme of the site: switch it, and they change."
+		},
+		"font": {
+			"title": "Font",
+			"lead": "Nunito Sans Variable by default, then the font of the system. A product sets its own, and loads it.",
+			"variable": "The font of the kit is the variable `--font-sans`, which the utility `font-sans` and the body of the page take."
+		},
+		"scale": {
+			"title": "Sizes of text",
+			"lead": "The kit has no type scale of its own: its components take six sizes of Tailwind.",
+			"textXs": "The small size of a control, `sm`; the texts under a field, badges, tooltips and the headers of a table.",
+			"textSm": "The standard size of a control, `md`; the text of cards, alerts, dialogs, lists and tables.",
+			"textBase": "The large size of a control, `lg`; the titles of a card and of a section of a form. On a phone no field is smaller, or iOS would zoom into it.",
+			"textLg": "The titles of `Modal`, `BottomSheet` and `SideDrawer`; the small `Logo`.",
+			"textXl": "The medium `Logo`.",
+			"text2xl": "The large `Logo`."
+		},
+		"weights": {
+			"title": "Weights",
+			"lead": "The weights the components take, from the variable font: from the normal one to the extra bold."
+		},
+		"motion": {
+			"title": "Motion",
+			"lead": "The curves of easing of Material Design 3. Press the button, and every dot moves along its curve.",
+			"play": "Play",
+			"standard": "Most transitions.",
+			"standardDecelerate": "What comes onto the screen.",
+			"standardAccelerate": "What leaves the screen.",
+			"emphasized": "Large, expressive transitions.",
+			"emphasizedDecelerate": "Emphasized, slowing down at the end: `BottomSheet` comes in with it.",
+			"emphasizedAccelerate": "Emphasized, speeding up at the end: `BottomSheet` goes out with it."
+		}
+	},
+	"themeAndPalette": {
+		"title": "Theme and palette",
+		"lead": "How a product brings its palette and its font, and how the kit switches its dark theme.",
+		"sample": {
+			"title": "The palette in both themes",
+			"lead": "The main roles, as the CSS of this page sets them, in the light theme and in the dark one, whatever the theme of the site. This site has no palette of its own: it shows the neutral default of the kit."
+		},
+		"css": {
+			"title": "The CSS of a product",
+			"lead": "A product brings its palette in its own CSS, the root of the build of its styles.",
+			"order": "Tailwind comes first, `@import \"tailwindcss\";`, then the kit, `@import \"@verstat/ui/globals.css\";`, then the product's own rules: Tailwind is imported once, from the product.",
+			"light": "The palette sets the roles of the light theme on `:root`, each by its variable, such as `--md-primary`; the utilities of the role follow it, such as `bg-primary` and `text-primary`.",
+			"dark": "The roles of the dark theme go on `html.dark, .dark`. The kit keeps its own dark roles on `html.dark`, stronger than `:root`, so a product that sets only its light roles still gets the kit's dark ones; on `.dark` alone, a product's dark roles would lose to the kit's, whatever the order of the imports.",
+			"font": "A font of its own goes into `--font-sans`, and the product loads it itself, such as with `@import \"@fontsource-variable/inter\";`."
+		},
+		"dark": {
+			"title": "The dark theme",
+			"lead": "Switch the theme here, and see what changes with it.",
+			"provider": "`ThemeProvider` keeps the theme, light or dark, remembers the choice, and sets the class `dark` on `<html>`; until a choice is made, it starts from the setting of the system.",
+			"toggle": "`ThemeToggle` switches the theme, and `useTheme()` gives `theme`, `isDark`, `setTheme` and `toggleTheme`.",
+			"variant": "Under the class `dark` the roles take their dark values, and the variant `dark:` of Tailwind follows the same class, not the setting of the system."
+		},
+		"links": {
+			"title": "See also",
+			"colors": "Every role of color, with its values in both themes",
+			"shapeAndType": "The font, the radii and the shadows",
+			"toggle": "`ThemeToggle` on its stand"
+		}
+	},
+	"icons": {
+		"title": "Icons",
+		"lead": "Icons come with the component kit: `@verstat/ui/icons` re-exports the `lucide-react` set.",
+		"description": "A few of the icons the application shell and this site use. Size and colour are token classes on the icon itself.",
+		"controls": {
+			"size": "className — size",
+			"color": "className — colour"
+		},
+		"usage": {
+			"title": "How to take an icon",
+			"lead": "Import it by name and use it as a component."
+		},
+		"notes": {
+			"title": "Good to know",
+			"source": "`@verstat/ui/icons` exports every icon of `lucide-react` together with the types `LucideIcon` and `LucideProps`. The grid above is a small part of the set; the whole list is the catalogue of that library.",
+			"component": "An icon draws with `currentColor`: a text colour class paints it, and a `size-*` class sets its width and height.",
+			"props": "Most parts of the kit that take an icon in props — a module or a workspace of the navigation, a tab, `IconButton`, `Badge` — want the component itself, `Wrench`, not the element `<Wrench />`. `Button`, `Alert` and the action of `Select` take an element.",
+			"names": "Some names — `Badge`, `Table`, `Radio` — belong both to an icon and to a kit component. Imported from `@verstat/ui` they are the components; the icons with these names come only from `@verstat/ui/icons`."
+		}
+	},
+	"environment": {
+		"title": "Environment",
+		"lead": "What the kit knows of the device it runs on and of its window: `EnvironmentProvider` keeps it current, `AppShell` draws its navigation by the layout mode, and the hooks give it to a screen.",
+		"state": {
+			"title": "In this browser",
+			"lead": "What the provider and the hooks say here and now. Resize the window or turn the device, and the values change."
+		},
+		"detectors": {
+			"title": "The detectors",
+			"lead": "Plain functions without React, which run on a server and in a test too. Here they are called with the values of this browser."
+		},
+		"rule": {
+			"title": "The layout mode",
+			"description": "Set the type of a device, its orientation and the width of its window, and see the mode the navigation takes."
+		},
+		"notes": {
+			"title": "Good to know",
+			"rule": "A phone is always `mobile`; a tablet is `mobile` in portrait and `desktop` in landscape; a desktop is `desktop`, and `mobile` in a window narrower than 768 px.",
+			"hooks": "`useEnvironment()` gives the whole state, `EnvironmentState`, and `useLayoutMode()` the layout mode alone. Both throw outside an `EnvironmentProvider`.",
+			"isMobile": "`useIsMobile(breakpoint = 768)` follows the media query `(max-width: 768px)` and needs no provider: by it the kit opens `BottomSheet` in place of a popover or a modal, in `Select`, `DialogShell` and the pickers of dates.",
+			"updates": "The provider follows `resize` and `orientationchange` at most once a frame, and replaces its state only when the width, the height, the orientation or the layout mode change.",
+			"initialState": "`initialState` gives the provider a state to start with instead of the detected one: for rendering on a server, or for a test. A test can also give a state through `EnvironmentContext` itself."
+		},
+		"usage": {
+			"title": "How it is connected",
+			"lead": "The provider wraps the application, and a screen reads the layout mode or the whole state."
+		}
+	}
+}

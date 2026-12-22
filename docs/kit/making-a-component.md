@@ -15,7 +15,7 @@ Before you write a component, ask the four questions of [the boundaries](../pack
 ## The prohibitions
 
 1. **Only the roles of the kit.** No radius in pixels, such as `rounded-[10px]`; no raw radius, such as `rounded-md` or `rounded-lg`, where the element is of one of the roles; no color by its value — hex, `rgb()`, an arbitrary `bg-[#ffffff]`; no raw palette of Tailwind, such as `bg-neutral-*`, `text-slate-*` or `bg-black/50`.
-   - The radius by its role: `rounded-control` for what is entered or pressed, `rounded-container` for surfaces and containers, `rounded-compact` for chips and tooltips, `rounded-pill` for circles and dots.
+   - The radius by its role: `rounded-control` for what is entered or pressed, `rounded-container` for surfaces and containers, `rounded-compact` for chips and tooltips, `rounded-pill` for circles, dots and pills.
    - The colors by the roles of Material Design 3: `bg-surface-container` with `text-on-surface`, `bg-primary` with `text-on-primary`, `border-outline` for the border of a control, `border-outline-variant` for a divider. `bg-scrim` takes no fraction: its transparency is in the role, set once for each theme.
    - Every role: "The tokens" in `packages/ui/docs/ui.md`. Why: [0045](../decisions/0045-design-system.md).
 2. **No text in the code.** A text a person sees — a label, a placeholder, a message, the name of a button for a screen reader — comes from the props, or from the kit's own dictionary, `packages/ui/src/locales/`, in a section of the component, with a key in every language it ships ([0034](../decisions/0034-strings-of-the-kit.md)). The kit reads no namespace of an application. The one text written in the code is the English fallback of `DefaultErrorFallback`, the screen that may have come because the dictionary failed ([0039](../decisions/0039-languages.md)); a message to a developer, such as `throw new Error(…)`, is not text for a person.
@@ -68,7 +68,7 @@ A component's directory holds the component, `<Component>.tsx`, its export, `ind
 5. Give its texts: the props, or a section of the kit's dictionary in every language it ships.
 6. Write its description, `packages/ui/docs/components/<name>.md`, `type: component`, by the template of the method, `packages/method/templates/documents/component.md`: its purpose, its examples, its properties, its variants; then run `verstat map`.
 7. Write its checklist of manual testing, `docs/kit/manual-tests/<component>.md`, if a test in code can't hold its behavior: the keyboard of a phone, gestures, the scrolling of a page.
-8. Its stand is a page of the framework's site, which is outside this repository until the site of the nearest release is made here, before the first publication of the kit: until then, say in the report which stand has to be made or changed ([the stands](stands.md)).
+8. Its stand is its tab in its group on the framework's site, `site/src/pages/kit/<group>/`, made or changed in the same commit as the component: a header with `component` that links to its document, its showcase, and the cases its checklist needs ([the stands](stands.md)).
 9. Run `pnpm verify`.
 
 ## A sample component

@@ -1,1 +1,39 @@
-{}
+{
+	"text": {
+		"title": "Text in components",
+		"lead": "A component shows text by the keys of a dictionary, with `useTranslation` and `Trans` of `@verstat/i18n`, and the compiler checks every key.",
+		"hook": {
+			"title": "Keys in a component",
+			"what": "`useTranslation` and `Trans` of `@verstat/i18n` are those of react-i18next. `useTranslation()` reads the default namespace, `defaultNS`, and `useTranslation(\"repair\")` the namespace of a module. With several, `useTranslation([\"common\", \"repair\"])`, `t` reads the first, and a key of another names its namespace before a colon, `t(\"repair:title\")`.",
+			"values": "A value goes into the text by its name, which the dictionary writes between double braces; a number passed as `count` also picks the plural form of the text.",
+			"live": "Here, on this page: a key of its own namespace with two values, and a key of the kit's `ui`, in the current language:",
+			"done": "{{done}} of {{total}} tasks are done"
+		},
+		"trans": {
+			"title": "Markup inside a phrase",
+			"what": "`Trans` translates a phrase with markup inside, such as a word in bold, as a whole: the dictionary keeps the phrase with named tags, and `components` gives the elements that take their places.",
+			"live": "The string of the dictionary, and what `Trans` draws of it:",
+			"sample": "Your repair is <strong>ready</strong>: take it from the <em>front desk</em>."
+		},
+		"types": {
+			"title": "Keys checked by their types",
+			"how": "Give i18next the type of the English dictionaries in `i18next.d.ts`, and `t()` checks every key at compile time, with its namespace: a key that isn't in the dictionary doesn't compile. This site does so:",
+			"error": "A misspelled key is then found by the compiler, not on the screen. The values of a text are not checked this way: a value left out shows its name in braces."
+		},
+		"site": {
+			"title": "Names from code in the text of this site",
+			"how": "A string of this site's dictionaries writes a name from code between backticks, and the site's block `InlineText` draws what stands between them in a monospace font. The string holds no markup: a translator edits the phrase whole, and a name stays visibly a name. The smoke test of the site fails on a backtick left on the screen.",
+			"raw": "A string, as the dictionary has it:",
+			"drawn": "And as the page draws it:",
+			"sample": "Call `setupI18n` once, and read the set of languages with `getSupportedLanguages(i18n)`."
+		},
+		"next": {
+			"title": "Related pages",
+			"dictionaries": "Dictionaries — where the keys live",
+			"languages": "Languages — the set of a product",
+			"rules": "Rules of text — text for people only by keys",
+			"document": "The document of `@verstat/i18n`, with every option",
+			"inlineText": "The block `InlineText` of this site"
+		}
+	}
+}

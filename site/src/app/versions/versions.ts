@@ -86,11 +86,20 @@ export function useVersions(): SiteVersions | null {
  */
 export async function addressIn(build: string, path: string): Promise<string> {
 	const start = `${siteRoot()}${build}/`;
+	const page = pageOf(path);
 	try {
 		const response = await fetch(`${start}routes.json`);
 		const routes: unknown = response.ok ? await response.json() : null;
-		return Array.isArray(routes) && routes.includes(path) ? `${siteRoot()}${build}${path}` : start;
+		return Array.isArray(routes) && routes.includes(page) ? `${siteRoot()}${build}${page}` : start;
 	} catch {
 		return start;
 	}
+}
+
+/**
+ * The address of a page as `routes.json` lists it. A static host answers the address of a directory
+ * with a redirect that adds a slash, `/kit/dates/date-picker/`; the list has none.
+ */
+export function pageOf(path: string): string {
+	return path.replace(/\/+$/, "") || "/";
 }

@@ -1,21 +1,20 @@
 ---
 type: guide
-description: Where the stands of the kit's components are — pages of the framework's site, still in the repository the framework came from at /kit/<module>/<component>, until the site of the nearest release is made here, before the first publication of the kit, with a site for each release from then on — and what an agent of the framework does until then when it changes a component that has a stand or a checklist. Read before changing a component of the kit, or when a checklist sends you to its stand.
-related: [docs/kit/README.md, docs/decisions/0056-framework-site.md]
+description: Where the stands of the kit's components are — the tabs of the groups of the kit on the framework's site, in site/ at /kit/<group>/<component>, built for each release and as next from main — how to open one, and that a component and its stand change in one commit. Read before changing a component of the kit, or when a checklist sends you to its stand.
+related: [docs/kit/README.md, docs/decisions/0056-framework-site.md, site/README.md]
 ---
 
 # The stands of the components
 
-A stand is the page of a component on the framework's site: the component in its states, where a person tries it and runs its checklist of manual testing, `docs/kit/manual-tests/<component>.md`.
+A stand is the page of a component on the framework's site, `/kit/<group>/<component>`, such as `/kit/dates/date-time-picker`: the component in its states, where a person tries it and runs its checklist of manual testing, `docs/kit/manual-tests/<component>.md`.
 
 ## Where they are
 
-The framework's site, with the stands, is still in the repository the framework came from; its sources are not in this repository. There the stand of a component is the page `/kit/<module>/<component>`, such as `/kit/choice/date-time-picker`, as the checklists name it.
+The site is in this repository, `site/` ([the site](../../site/README.md)). The stand of a component is its tab in a group of the kit, `site/src/pages/kit/<group>/`: the foundations — colors, shape and type, the theme and the palette, icons, the environment — then input, dates and time, display, and overlays and the shell, each starting with the overview of its group. A stand links to the document of its component and to its checklist, as the build it is in has them.
 
-The site is made anew here, before the first publication of the kit, and from then on each release has a site of its own, built from its tag at the address `/<version>/` and never changed after the release; the root opens the latest release. The first site is that of the nearest release: the whole kit, values, i18n and the method, and nothing of the releases to come. Its stands of the kit are those of the old site, moved under the new structure: the foundations — colors, shape and type, the theme and the palette, icons and the environment — and four groups of components, input, dates and time, display, and overlays and the shell. A group is a module whose first tab is the overview of the group, and each component is a tab with its stand, which links to the document of the component and to its checklist at the tag of the release. The keys of the site are compared once, in every language of the site, and the site connects to the check of translations of `@verstat/i18n` as soon as it comes out. Why, and what else was considered: [0056](../decisions/0056-framework-site.md).
+Each release has a site of its own, built from its tag and never changed after it; `next` is the build of `main`. Until the first site is published, a stand runs in development, `pnpm --filter verstat-site dev`; once it is, a stand of the code not released yet is on `next`. Why, and what else was considered: [0056](../decisions/0056-framework-site.md).
 
-## When you change a component, until the site is here
+## When you change a component
 
-- A component of the kit is changed here; its stand is changed where the site is.
-- When you change a component that has a stand or a checklist, say in the report which stand needs a change, and what in it: a new property or state to show, a changed behavior or layout, a case of the checklist that the stand can't show yet.
+- A component and its stand change in the same commit: a new property or state is shown on the stand, a changed behavior or layout is changed there too, and a case of the checklist gets what it needs.
 - Run its checklist on the stand once the stand shows the change, as the section says: [the kit, for its developers](README.md).

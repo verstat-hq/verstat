@@ -1,5 +1,6 @@
 import { useTranslation } from "@verstat/i18n";
 import { useState } from "react";
+import { InlineText } from "../article/InlineText";
 import { ControlRenderer } from "./ControlRenderer";
 import type { ShowcaseControl } from "./types";
 import { ValueDisplay } from "./ValueDisplay";
@@ -9,7 +10,7 @@ export type { ShowcaseControl } from "./types";
 export interface ComponentShowcaseProps {
 	/** The name of the component. */
 	title: string;
-	/** A short description. */
+	/** A short description. Names from code in backticks. */
 	description: string;
 	/** The settings of the props. */
 	controls: ShowcaseControl[];
@@ -52,7 +53,9 @@ export function ComponentShowcase({
 		<div className="border border-outline-variant rounded-container overflow-hidden bg-surface">
 			<div className="px-5 py-3 border-b border-outline-variant bg-surface-container-low">
 				<h3 className="text-lg font-semibold text-on-surface">{title}</h3>
-				<p className="text-sm text-on-surface-variant">{description}</p>
+				<p className="text-sm text-on-surface-variant">
+					<InlineText text={description} />
+				</p>
 			</div>
 
 			<div className="p-6 flex items-center justify-center min-h-[120px] bg-surface-container-lowest">

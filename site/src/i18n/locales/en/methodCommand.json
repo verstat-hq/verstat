@@ -1,1 +1,64 @@
-{}
+{
+	"command": {
+		"title": "The command verstat",
+		"lead": "`verstat` comes with `@verstat/method`. It checks the documentation and how Verstat is connected to the project, builds the maps of the documents, and runs the gate before a push. It installs and updates nothing: the agent does that, by the procedures of the method.",
+		"run": {
+			"title": "Running it",
+			"lead": "Run it through the project's package manager, which finds the command among the installed packages, such as `pnpm exec verstat check` or `npx verstat check`. It takes one command, and nothing after it:",
+			"check": "`verstat check` — checks the documentation and how Verstat is connected to the project;",
+			"map": "`verstat map` — builds the maps of the documents from their headers;",
+			"gate": "`verstat gate` — the gate before a push: `verstat check`, then the project's scripts and commands;",
+			"help": "`verstat --help`, `-h` or `help` — prints how to run it;",
+			"version": "`verstat --version` or `-v` — prints the version of the installed `@verstat/method`.",
+			"project": "The project is the git repository the command runs in, from its top, wherever in it the command is run; outside a git repository, the current directory. The command reads the files that git tracks and the new ones it doesn't ignore, and writes nothing but the maps, which only `verstat map` writes. It needs Node.js 24 or newer."
+		},
+		"check": {
+			"title": "verstat check",
+			"lead": "Runs every check, and prints what it found. The first line counts the files it read, and the characters the agent reads at the start of a session against their limit; then comes a line for each problem — `✗` an error, `⚠` a warning, `ℹ` a notice — with the file and its line, what is wrong and what to do, and in brackets the check that found it; the last line says whether the check passed.",
+			"checks": "The checks, by their names in brackets. A warning and a notice don't fail the check; every other problem is an error.",
+			"headers": "`headers` — the header of every document, and the paths in it;",
+			"map": "`map` — the maps: built from the current headers, and only by `verstat map`;",
+			"links": "`links` — links and anchors, and the paths to documents in comments of code;",
+			"numbers": "`numbers` — item numbers, their prefixes and the words of relations, against the registry;",
+			"domain": "`domain` — the form of domain cards;",
+			"tasks": "`tasks` — the checklist of a task directory before its deletion;",
+			"outdated": "`outdated` — the markers of outdated and superseded documents;",
+			"rulePaths": "`rule-paths` — the paths in `AGENTS.md`, `CLAUDE.md` and the rules;",
+			"startup": "`startup` — what the agent reads at the start of a session, against its limit;",
+			"imports": "`imports` — the import lines of `AGENTS.md` and `CLAUDE.md`;",
+			"versionPin": "`version-pin` — one exact version of the `@verstat` packages, the installed one;",
+			"config": "`config` — the settings, `verstat.config.json`;",
+			"packages": "`packages` — what a Verstat package whose source is in the repository ships, which only the repository of Verstat has;",
+			"freshness": "`freshness`, a warning only — the code a document lists in its `code` field changed after the document;",
+			"placeholders": "`placeholders`, a warning only — a placeholder of the template, such as `<Project name>`, left in the project's `AGENTS.md` outside code;",
+			"versionUpdate": "`version-update`, a notice only — a newer version of Verstat is out. The command asks the npm registry about `@verstat/method`, and waits for its answer 3 seconds at most."
+		},
+		"map": {
+			"title": "verstat map",
+			"lead": "Builds the maps from the headers of the documents: the root map, `docs/MAP.md`, and the map of each section. It writes only the maps that differ from what it built, removes the map of a section that has no documents left, and leaves as it is a file at the place of a map that is not a map, saying so. It checks nothing else: run `verstat check` after it."
+		},
+		"gate": {
+			"title": "verstat gate",
+			"lead": "The gate before a push, which git runs as the `pre-push` hook. At the project root it runs, in order, and stops at the first that fails:",
+			"check": "`verstat check`, whose errors alone stop the gate;",
+			"scripts": "the `check`, `test` and `build` scripts of the root `package.json`, those that exist, as `<package manager> run <script>`;",
+			"commands": "each command of `gate.commands`, through the shell.",
+			"manager": "The package manager is the one named in the `packageManager` field of the root `package.json`; without it, the one whose lock file is at the root, and npm when there is none. Before each step the gate prints `▸` and the step, and the output of the step follows."
+		},
+		"codes": {
+			"title": "Exit codes",
+			"ok": "`0` — the check or the gate passed, warnings and notices included; the maps were built; the help or the version was printed;",
+			"failed": "`1` — `verstat check` found an error, or a step of `verstat gate` failed;",
+			"usage": "`2` — wrong usage: no command, an unknown one, or anything after it; how to run the command goes to the error output."
+		},
+		"settings": {
+			"title": "Settings",
+			"lead": "The settings are in `verstat.config.json` at the project root; the file, and each setting in it, may be absent. A file with every setting:",
+			"exclude": "`map.exclude` — the Markdown files that are not documents of the project, such as a changelog that a tool writes: paths and patterns from the project root; none by default;",
+			"maxCharacters": "`startup.maxCharacters` — the limit on what the agent reads at the start of a session, in characters; 40,000 by default;",
+			"commands": "`gate.commands` — the project's own commands of the gate, run through the shell after the scripts; none by default.",
+			"wrong": "A wrong setting — one the command doesn't know, a value of the wrong kind, a file that is not valid JSON — fails `verstat check`, and the commands go on with the default in place of the wrong value.",
+			"reference": "The reference of the command, `command.md`, at the tag of this release"
+		}
+	}
+}

@@ -1,1 +1,40 @@
-{}
+{
+	"packages": {
+		"title": "Packages",
+		"lead": "The four packages of Verstat {{version}}: what each gives, where it stands among the others, and the command that adds it to a project at its exact version.",
+		"method": {
+			"title": "The method",
+			"gives": "`@verstat/method` — the rules by which the agent of a project works and keeps the project's documentation, the gate before a push, the templates, the procedures to install and update Verstat, and the command `verstat` with its checks. It holds no code of an application.",
+			"level": "It stands apart from the levels: it depends on no package of the framework, and no package depends on it. A project adds it as a development dependency."
+		},
+		"values": {
+			"title": "Values",
+			"gives": "`@verstat/values` — the values of any application, written the same everywhere: dates, moments and times of day in a time zone, ISO weeks and months, semantic periods, durations, money, phone numbers, colors and weights, each with its zod schema and the functions that count, check and format it; and the codes of countries, currencies and time zones. The same code runs on a server and in a browser.",
+			"level": "Level 1: it depends on no package of the framework. zod 4 comes from the project."
+		},
+		"i18n": {
+			"title": "Languages",
+			"gives": "`@verstat/i18n` — the languages of a React application: `setupI18n` with the product's set of languages, its default and its fallback, the dictionaries of every namespace and the refusal of a missing one, and the hooks of react-i18next.",
+			"level": "Level 1: it depends on no package of the framework. i18next, react-i18next and React come from the application."
+		},
+		"ui": {
+			"title": "The kit",
+			"gives": "`@verstat/ui` — the shell of an application and every basic component, the complex ones included, such as the pickers of dates, the table and the chart; a light and a dark theme of semantic tokens on Tailwind CSS 4, the kit's own dictionary, and the formatters of dates and money on screen. It gets its data through props, and gives events out.",
+			"level": "Level 2: it depends on `@verstat/values` and `@verstat/i18n`, which a front end installs first, by their own procedures. React 19, Tailwind CSS 4, i18next, react-i18next and zod come from the front end."
+		},
+		"documents": "The documents of `@verstat/{{name}}` at the tag of this release",
+		"pages": "Its pages on this site",
+		"levels": {
+			"title": "Levels",
+			"lead": "A package depends only on the packages below it, and the packages of one level know nothing of each other. So a package goes into a project without those above it:",
+			"values": "`@verstat/values` alone, in a server or a domain package;",
+			"i18n": "`@verstat/i18n` alone, in a React application;",
+			"ui": "the kit, with the two packages below it;",
+			"method": "the method, with any of them or with none."
+		},
+		"version": {
+			"title": "One exact version",
+			"lead": "All the packages share one version, and a project pins every `@verstat` package to that exact version, without `^` or `~`, so that Verstat changes in a project only by a deliberate update; where the method is installed, `verstat check` fails otherwise. The commands on this page name version {{version}}."
+		}
+	}
+}

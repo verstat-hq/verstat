@@ -1,1 +1,377 @@
-{}
+{
+	"overview": {
+		"lead": "What the kit shows data with: containers and messages, states and numbers, a table, a list and a chart, the logo of the product, and tabs.",
+		"card": "A container that groups related information: a header, the content, a footer and media.",
+		"alert": "A block with an important message or a warning for the user.",
+		"badge": "A value that reads as a state rather than as text: a status, a kind, a state of payment.",
+		"chip": "A chosen value as one plate with a cross, and a row of such plates in one line.",
+		"count": "The quiet number by a label: how many records an option has.",
+		"tooltip": "A short hint on hover and on focus from the keyboard, for a disabled button too.",
+		"table": "A table on the virtualization of rows and columns: tens of thousands of rows in one scroll area.",
+		"virtualList": "A virtual list of cards the consumer draws, with groups, sticky headers and going to a record.",
+		"timeSeriesChart": "A chart of values over time, with several scales, bands, a tooltip, zoom and a shared cursor.",
+		"previewSection": "A section of a preview, a title and the content, which isn't drawn when it has no content.",
+		"logo": "The logo of the product: the mark and the name it sets with `configureBrand`.",
+		"tabs": "A strip of tab buttons that switches a value and renders no content.",
+		"tabView": "Tabs together with their panels, all mounted at once or rendered lazily."
+	},
+	"card": {
+		"lead": "A container that groups related information. A compound component.",
+		"description": "A container with Header, Content, Footer and Media parts. Three variants, as in Material Design 3.",
+		"sample": {
+			"title": "Lumen Book 14",
+			"subtitle": "Laptop, battery replacement",
+			"content": "Ready for pickup: July 25, 2:00 PM",
+			"details": "Details",
+			"notify": "Notify the customer"
+		},
+		"variants": {
+			"title": "All variants",
+			"elevated": "With a shadow",
+			"filled": "With a fill",
+			"outlined": "With a border"
+		}
+	},
+	"alert": {
+		"lead": "A component for showing messages.",
+		"description": "Three variants — default, primary and error — with or without an icon.",
+		"default": {
+			"title": "Regular message",
+			"text": "This is a standard alert for general information. It uses the surface-container-low colors."
+		},
+		"primary": {
+			"title": "Heads up",
+			"text": "Important information that needs the user's attention but isn't critical."
+		},
+		"error": {
+			"title": "Server error",
+			"text": "Couldn't connect to the database. Try again later or contact support."
+		}
+	},
+	"badge": {
+		"lead": "A value that reads as a state: a status, a kind, a payment state.",
+		"description": "The label, icon and color come from the dictionary of the enumeration's values — the badge itself knows nothing about domains.",
+		"sample": "Active",
+		"controls": {
+			"color": "Color (token)",
+			"withIcon": "With icon"
+		},
+		"examples": {
+			"title": "Examples from dictionaries",
+			"lead": "This is how the values of enumerations look as their dictionaries give them: the statuses of an employee and of an order.",
+			"active": "Active",
+			"dismissed": "Dismissed",
+			"fresh": "New",
+			"inProgress": "In progress",
+			"cancelled": "Cancelled"
+		}
+	},
+	"chip": {
+		"lead": "A selected value as a single pill, and a row of such pills on one line.",
+		"description": "Two buttons in one pill: the value opens whatever edits it, the cross removes it.",
+		"remove": "Remove “{{label}}”",
+		"controls": {
+			"shape": "Shape",
+			"removable": "With a cross"
+		},
+		"row": {
+			"lead": "The row doesn't wrap — it scrolls sideways, with the mouse wheel too. An edge that hides something fades out. The cross removes the chip.",
+			"ariaLabel": "Selected filters",
+			"chips": {
+				"status": {
+					"label": "Status",
+					"value": "New, Paid"
+				},
+				"client": {
+					"label": "Client",
+					"value": "Emma Carter"
+				},
+				"master": {
+					"label": "Technician",
+					"value": "Anna +2"
+				},
+				"service": {
+					"label": "Service",
+					"value": "Battery replacement"
+				},
+				"paid": {
+					"label": "Paid",
+					"value": "Yes"
+				},
+				"paymentMethod": {
+					"label": "Payment method",
+					"value": "Card"
+				},
+				"source": {
+					"label": "Source",
+					"value": "Website, Referral"
+				},
+				"tag": {
+					"label": "Tag",
+					"value": "VIP"
+				}
+			}
+		}
+	},
+	"count": {
+		"lead": "A number next to a label — a quiet figure: how many records an option has.",
+		"description": "Muted color, regular weight; digit grouping follows the interface language.",
+		"inChoice": {
+			"title": "The number in choice components",
+			"lead": "One part for all of them: a component is told which field holds the number — itemCount — and the number itself is always drawn by Count. The selected option turns bold and colored; the number doesn't."
+		},
+		"statusPlaceholder": "Status",
+		"statuses": {
+			"new": "New",
+			"paid": "Paid",
+			"done": "Repair completed, with a very long status name",
+			"canceled": "Cancelled"
+		},
+		"answers": {
+			"yes": "Yes",
+			"no": "No"
+		}
+	},
+	"tooltip": {
+		"lead": "A short hint on hover and focus. The main case is a disabled button: the hint explains why the action is unavailable.",
+		"sample": "This feature is in development",
+		"controls": {
+			"tooltip": "Tooltip text",
+			"disabled": "Button disabled",
+			"fullWidth": "Full width",
+			"side": "Side (Tooltip only)"
+		},
+		"button": {
+			"title": "A hint on a button — the tooltip prop",
+			"description": "Plain text in the button's prop. Hover over the button, reach it with Tab, or press it while it is disabled.",
+			"label": "Replace"
+		},
+		"primitive": {
+			"title": "Tooltip around any element",
+			"description": "The primitive used directly — for elements that have no such prop of their own.",
+			"label": "Hover over me"
+		}
+	},
+	"table": {
+		"lead": "A table and a card list built on row virtualization, tried out on made-up repair orders: up to 20,000 rows and 80 columns. The switches and buttons stand in for a collection: they search, sort, group and replace the rows.",
+		"tableLabel": "Table of repair orders",
+		"listLabel": "List of repair orders",
+		"controls": {
+			"component": "Component",
+			"rows": "Rows",
+			"columns": "Columns",
+			"grouping": "Grouping",
+			"pinStart": "Pin at the start",
+			"pinEnd": "Pin at the end",
+			"area": "Area width",
+			"areaFull": "full",
+			"cover": "Chips and toolbar on top",
+			"search": "Search"
+		},
+		"grouping": {
+			"none": "none",
+			"status": "by status",
+			"statusMaster": "by status and technician",
+			"servicesEach": "by service — a record in each of its groups",
+			"servicesCombined": "by set of services"
+		},
+		"actions": {
+			"newList": "New list",
+			"refresh": "Reload the same",
+			"editOne": "Edit one record",
+			"load": "Load for 1.5 s",
+			"loadingOn": "loading: on",
+			"loadingOff": "loading: off",
+			"scrollToRandom": "scrollToKey: random record",
+			"keyPlaceholder": "Record key",
+			"go": "Go"
+		},
+		"counters": "Rows: {{rows}} · groups: {{groups}} · rows in the DOM: {{mountedRows}} · cells in the DOM: {{cells}}",
+		"cover": {
+			"chipA": "Chip A",
+			"chipB": "Chip B",
+			"toolbar": "Floating toolbar"
+		},
+		"log": {
+			"newList": "new list → scrollToTop()",
+			"loading": "loading…",
+			"refresh": "reload: same keys, new objects",
+			"edit": "record {{key}} edited",
+			"retry": "retry → {{result}}",
+			"scroll": "scroll: {{direction}}",
+			"scrollAtStart": "scroll: {{direction}} (at the start)",
+			"row": "row {{key}}",
+			"toggle": "group {{key}}: collapse or expand",
+			"sort": "sort: {{column}}",
+			"sortAdditive": "sort: {{column}} + Shift"
+		},
+		"columns": {
+			"number": "No.",
+			"date": "Date",
+			"client": "Client",
+			"services": "Services",
+			"total": "Total",
+			"status": "Status",
+			"phone": "Phone",
+			"master": "Technician",
+			"paid": "Paid",
+			"comment": "Comment",
+			"extra": "Field {{number}}",
+			"actions": "Actions"
+		},
+		"paid": {
+			"yes": "Yes",
+			"no": "No"
+		},
+		"status": {
+			"new": "New",
+			"confirmed": "Confirmed",
+			"done": "Done",
+			"cancelled": "Cancelled",
+			"noShow": "No-show"
+		}
+	},
+	"virtualList": {
+		"lead": "A virtual list of cards the consumer draws: tens of thousands of rows in one scroll area.",
+		"listLabel": "Repair tickets",
+		"keyLabel": "Record key",
+		"emptyText": "No tickets yet",
+		"counters": "Rows: {{rows}} · groups: {{groups}} · list elements in the DOM: {{mounted}}",
+		"controls": {
+			"rows": "Rows",
+			"groupLevels": "Group levels (groups)",
+			"collapsible": "Groups collapse (onGroupToggle)"
+		},
+		"volume": {
+			"title": "Volume and groups",
+			"lead": "The list takes ready rows and groups, draws each row with the renderRow slot and keeps only the visible window in the DOM — the counter under the list shows it. Row height is promised up front by rowHeight — here a function: a card with a note is taller. With loading on, an empty set shows placeholders instead of the empty text."
+		},
+		"jump": {
+			"title": "Jumping to a record",
+			"lead": "The buttons call the handleRef methods; the log shows what the list gave back. scrollToKey answers shown, absent (no such record in rows) or collapsed, with the keys of the collapsed groups above the record — collapse a group and try a key from it. onScrollStateChange fires when the scroll direction changes or the scroll reaches or leaves the start — not on every frame."
+		},
+		"covered": {
+			"title": "A bar on top of the list",
+			"lead": "insets.top leaves room for the bar before the first row. onScrollStateChange tells the consumer when to hide it: here the bar leaves on the way down and returns on the way up and at the start. While isTopCovered is true, sticky group headers stand below the bar.",
+			"bar": "Filter bar"
+		}
+	},
+	"timeSeriesChart": {
+		"lead": "A chart of a time series: lines over time with a tooltip, zoom and a cursor shared between charts.",
+		"description": "The consumer passes moments in Unix seconds, the series and the background bands. Move over the plot for the tooltip, drag to zoom in, double-click to return to the whole series. A series with min and max gets a band of its spread; null in the values breaks the line. The legend is not part of the chart — the stand draws it.",
+		"ariaLabel": "Temperature over a day: workshop and storage",
+		"noCanvas": "The chart draws on a canvas, and this environment has none.",
+		"controls": {
+			"spread": "Spread band (min, max)",
+			"gaps": "Gaps (null)"
+		},
+		"lines": {
+			"workshop": "Workshop, °C",
+			"storage": "Storage, °C",
+			"temperature": "Temperature",
+			"humidity": "Humidity",
+			"power": "Power draw, W"
+		},
+		"bands": {
+			"hot": "Hottest hours",
+			"offline": "Sensor offline",
+			"open": "Working hours"
+		},
+		"scales": {
+			"title": "Series of different units",
+			"lead": "A scale is declared per unit, and a series points to it by key. Each scale has its own axis: the axes stand side by side on the left, the first one next to the plot, and the grid comes from it. An axis whose scale has one series takes that series' color; the unit is written above the axis and added to the value in the tooltip. The humidity scale is fixed by range, 0 to 100.",
+			"ariaLabel": "Workshop over a day: temperature and humidity"
+		},
+		"sync": {
+			"title": "A shared cursor",
+			"lead": "Charts with the same syncKey show the cursor at the same moment. The upper chart also passes tooltipRows — its own rows go first in the tooltip — and keeps zero on the scale with includeZero.",
+			"powerLabel": "Power draw over a day",
+			"temperatureLabel": "Workshop temperature over a day",
+			"open": "Open",
+			"closed": "Closed",
+			"state": "workshop"
+		}
+	},
+	"previewSection": {
+		"lead": "A section of a preview: a heading and the content under it.",
+		"description": "The section gives the heading; the content is a block of its own that doesn't know where it stands. A section whose content rendered no element isn't drawn at all — the heading goes with it: switch the content off. Without a title only the content is rendered.",
+		"sample": {
+			"title": "General"
+		},
+		"controls": {
+			"withContent": "With content"
+		},
+		"facts": {
+			"device": "Device",
+			"deviceValue": "Lumen Book 14",
+			"customer": "Customer",
+			"customerValue": "Emma Carter",
+			"technician": "Technician",
+			"technicianValue": "Ada Novak"
+		},
+		"examples": {
+			"title": "Sections in a preview",
+			"lead": "The same markup for two tickets: three sections in a column. The second ticket has no notes — the notes block renders nothing, and its section disappears together with the heading; there is no condition around the section.",
+			"withNotes": "Ticket with notes",
+			"withoutNotes": "Ticket without notes",
+			"general": "General",
+			"notes": "Notes",
+			"work": "Work",
+			"workValue": "Battery replacement, keyboard cleaning",
+			"noteCall": "Call before any paid work",
+			"noteCharger": "Came without a charger"
+		}
+	},
+	"logo": {
+		"lead": "The product logo: a mark and the name next to it, both taken from the brand the application declares.",
+		"description": "With no props the logo shows the brand set with configureBrand at application start. The name and suffix props replace the brand's text for this one logo; collapsed leaves only the mark.",
+		"controls": {
+			"name": "name (empty — from the brand)",
+			"suffix": "suffix (empty — from the brand)"
+		},
+		"sizes": {
+			"title": "Sizes and the collapsed state",
+			"lead": "size scales the mark and the name together. collapsed hides the name — for a narrow side menu."
+		},
+		"source": {
+			"title": "Where the name and the mark come from",
+			"lead": "The first logo has no props: its name, suffix and mark are the brand's. The second one gets name and suffix as props; the suffix is drawn in the primary color. The mark has no prop — it always comes from the brand, and the kit has no mark of its own: a brand without a mark gets the name alone, and a collapsed logo draws nothing. An empty name leaves the mark alone."
+		},
+		"sample": {
+			"name": "Acme",
+			"suffix": ".io"
+		}
+	},
+	"tabs": {
+		"lead": "A navigation primitive: a horizontal strip for switching between sections and content.",
+		"description": "Tabs with the underline and segmented variants, icons and badges.",
+		"items": {
+			"all": "All appointments",
+			"active": "Active",
+			"completed": "Completed",
+			"cancelled": "Cancelled"
+		},
+		"activeTab": "Active tab id:"
+	},
+	"tabView": {
+		"lead": "A tab strip together with its panels. All panels are mounted at once — a hidden panel still takes part in the form.",
+		"description": "The fields are deliberately uncontrolled: their values live in the DOM. Type something, switch tabs, come back — the value is still there, because the panel was never unmounted. The third tab is declared with mount=\"lazy\": its list appears only when the tab is first opened, yet the instance label never changes after that — coming back doesn't reload it.",
+		"items": {
+			"main": "General",
+			"contacts": "Contacts",
+			"devices": "Devices"
+		},
+		"fields": {
+			"firstName": "First name",
+			"firstNamePlaceholder": "Olena",
+			"lastName": "Last name",
+			"lastNamePlaceholder": "Koval",
+			"email": "Email"
+		},
+		"lazy": {
+			"title": "Device list",
+			"instance": "Instance",
+			"note": "Mounted when the tab was first opened and has stayed the same ever since."
+		}
+	}
+}
