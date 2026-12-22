@@ -9,6 +9,11 @@ export interface MobileTopHeaderProps {
 	onOpenSystemMenu: () => void;
 	/** Opens the search; without it, the button is not drawn. */
 	onOpenSearch?: () => void;
+	/**
+	 * A small control of the application at the right of the header, before the button of the search,
+	 * such as a compact switcher of versions. It gets the height of the header and no more.
+	 */
+	accessory?: React.ReactNode;
 	/** Additional CSS classes. */
 	className?: string;
 }
@@ -18,7 +23,7 @@ export interface MobileTopHeaderProps {
  * It stands in the flow, as the first row of the column of `AppShell`; what scrolls is not the page
  * but `main` under it, so the header has nothing to stick to.
  * It holds the button of the menu `☰`, the label of the current section and the button of the
- * quick search.
+ * quick search, and before that button the application's own control, when it gives one.
  *
  * There is no switcher of workspaces here: it lives in the system sheet, and only there. The search
  * is drawn only when the application gave a handler: a button that looks working and opens the
@@ -28,9 +33,21 @@ export function MobileTopHeader({
 	title,
 	onOpenSystemMenu,
 	onOpenSearch,
+	accessory,
 	className,
 }: MobileTopHeaderProps) {
 	const { t } = useTranslation("ui");
+
+	const searchButton = onOpenSearch ? (
+		<button
+			type="button"
+			onClick={onOpenSearch}
+			aria-label={t("nav.quickSearch")}
+			className="flex h-10 w-10 items-center justify-center rounded-control text-on-surface-variant hover:bg-surface-container-high active:scale-95 transition-transform"
+		>
+			<Search className="h-5 w-5 stroke-[2.2]" />
+		</button>
+	) : null;
 
 	return (
 		<header
@@ -54,19 +71,17 @@ export function MobileTopHeader({
 				<span className="truncate px-2 text-sm font-semibold text-on-surface">{title}</span>
 			)}
 
-			{/* On the right: the button of the quick search */}
-			{onOpenSearch ? (
-				<button
-					type="button"
-					onClick={onOpenSearch}
-					aria-label={t("nav.quickSearch")}
-					className="flex h-10 w-10 items-center justify-center rounded-control text-on-surface-variant hover:bg-surface-container-high active:scale-95 transition-transform"
-				>
-					<Search className="h-5 w-5 stroke-[2.2]" />
-				</button>
+			{/* On the right: the application's control, then the button of the quick search */}
+			{accessory ? (
+				<div className="flex h-10 shrink-0 items-center gap-1">
+					<div className="flex h-10 items-center overflow-hidden">{accessory}</div>
+					{searchButton}
+				</div>
 			) : (
-				/* A spacer as wide as the button: the label of the section stays in the middle */
-				<span aria-hidden className="h-10 w-10 shrink-0" />
+				(searchButton ?? (
+					/* A spacer as wide as the button: the label of the section stays in the middle */
+					<span aria-hidden className="h-10 w-10 shrink-0" />
+				))
 			)}
 		</header>
 	);

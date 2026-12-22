@@ -26,6 +26,12 @@ export interface AppShellProps {
 
 	/** The slot of the switcher of tenants. */
 	tenantSwitcher?: ReactNode;
+	/**
+	 * A small control in the header of a phone, at its right, such as a compact switcher of versions.
+	 * A wide screen has no header, so the shell draws it only on a phone; there, `tenantSwitcher`
+	 * stays in the system menu.
+	 */
+	mobileHeaderAccessory?: ReactNode;
 	/** Hides the tenant's workspaces and modules. */
 	hideNavigation?: boolean;
 
@@ -71,6 +77,7 @@ export function AppShell({
 	onSelectWorkspace,
 	onSelectModule,
 	tenantSwitcher,
+	mobileHeaderAccessory,
 	hideNavigation,
 	userTile,
 	renderUserTile,
@@ -149,6 +156,7 @@ export function AppShell({
 					title={activeModule?.label}
 					onOpenSystemMenu={() => setIsSystemMenuOpen(true)}
 					onOpenSearch={onOpenSearch}
+					accessory={mobileHeaderAccessory}
 				/>
 
 				{/* The bar of the tabs of the active module, on a phone */}

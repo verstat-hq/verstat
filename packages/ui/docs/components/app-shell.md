@@ -68,6 +68,7 @@ The items of the navigation, `NavWorkspaceItem`, `NavModuleItem` and `NavTabItem
 | `onSelectWorkspace` | `(workspaceId: string) => void` | — | Called when the user chooses a workspace in the system menu of a phone. The side panel of a wide screen doesn't call it: it shows every workspace, and a module is chosen with its workspace through `onSelectModule` |
 | `onSelectModule` | `(workspaceId: string, moduleId: string, tabId?: string) => void` | — | Called when the user chooses a module, with its first tab, or a tab |
 | `tenantSwitcher` | `ReactNode` | — | The switcher of tenants: under the logo of the side panel, and in the system menu |
+| `mobileHeaderAccessory` | `ReactNode` | — | A small control in the header of a phone, at its right, such as a compact switcher of versions: `accessory` of `MobileTopHeader`. A wide screen has no header, and doesn't draw it; put the control there into `tenantSwitcher` |
 | `hideNavigation` | `boolean` | — | Hides the workspaces, the modules and the tabs: for a user with no tenant yet, or while one is being created |
 | `userTile` | `ReactNode` | — | The tile of the user's profile: in the footer of the side panel, and at the top of the system menu |
 | `renderUserTile` | `(collapsed: boolean) => ReactNode` | — | Draws the tile by whether the side panel is collapsed; on a wide screen it takes the place of `userTile` |
