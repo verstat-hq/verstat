@@ -1,0 +1,116 @@
+---
+type: guide
+description: How a component of the kit, @verstat/ui, is made in this repository — the boundary by the four questions first; the prohibitions, from the roles of the kit instead of raw colors and radii, texts from the props or the kit's dictionary, no outer margin, semantics and a touch area of 44 px, native attributes and forwardRef, one component to a file, to the portal of a panel inside a modal; the folders, the steps, a sample component, and its document, checklist and stand. Read before adding a component to the kit or changing one.
+related: [docs/kit/README.md, docs/kit/stands.md, docs/package-boundaries.md, docs/decisions/0034-strings-of-the-kit.md, docs/decisions/0043-package-boundaries.md, docs/decisions/0045-design-system.md]
+---
+
+# Making a component of the kit
+
+How a component of `@verstat/ui` is made. Projects don't get this document: what a project follows with the kit is in the kit's digest and documents.
+
+## First, the boundary
+
+Before you write a component, ask the four questions of [the boundaries](../package-boundaries.md), in order. A component that carries the meaning of a product, goes to a server, holds the session or the tenant, or works from the description of a model is not a component of the kit, whatever its size. The kit takes values and gives events through its props, and knows no data ([0043](../decisions/0043-package-boundaries.md)).
+
+## The prohibitions
+
+1. **Only the roles of the kit.** No radius in pixels, such as `rounded-[10px]`; no raw radius, such as `rounded-md` or `rounded-lg`, where the element is of one of the roles; no color by its value — hex, `rgb()`, an arbitrary `bg-[#ffffff]`; no raw palette of Tailwind, such as `bg-neutral-*`, `text-slate-*` or `bg-black/50`.
+   - The radius by its role: `rounded-control` for what is entered or pressed, `rounded-container` for surfaces and containers, `rounded-compact` for chips and tooltips, `rounded-pill` for circles and dots.
+   - The colors by the roles of Material Design 3: `bg-surface-container` with `text-on-surface`, `bg-primary` with `text-on-primary`, `border-outline` for the border of a control, `border-outline-variant` for a divider. `bg-scrim` takes no fraction: its transparency is in the role, set once for each theme.
+   - Every role: "The tokens" in `packages/ui/docs/ui.md`. Why: [0045](../decisions/0045-design-system.md).
+2. **No text in the code.** A text a person sees — a label, a placeholder, a message, the name of a button for a screen reader — comes from the props, or from the kit's own dictionary, `packages/ui/src/locales/`, in a section of the component, with a key in every language it ships ([0034](../decisions/0034-strings-of-the-kit.md)). The kit reads no namespace of an application. The one text written in the code is the English fallback of `DefaultErrorFallback`, the screen that may have come because the dictionary failed ([0039](../decisions/0039-languages.md)); a message to a developer, such as `throw new Error(…)`, is not text for a person.
+3. **No outer margin on the root.** A component sets its inner paddings and its own size, never `m-4` or `mt-2` on its root element: where it stands is its parent's business, and a margin of its own makes it unpredictable in a grid.
+4. **Semantics and access.**
+   - Nothing is pressed without its role: a button is a `<button>`; a `div` that is pressed needs a `role`, `tabIndex` and the keys Enter and Space.
+   - The ring of the focus is always visible from the keyboard: `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`.
+   - A field has its label bound by `id` and `htmlFor`, and its hint or error by `aria-describedby`, as `FormField` does.
+   - A button without text has an accessible name, and that name is text too: from the props or the dictionary. `IconButton` requires its `label`.
+   - The area of a touch is at least 44 × 44 px, without making the element bigger than its design: a pseudo-element outside the flow adds the area, as `IconButton` does with `before:size-11`, centered on the button. Where pressable elements stand close, check that the area doesn't cover a neighbor.
+5. **No `any`; the native attributes, and `forwardRef`.** The props extend the native attributes of the element, such as `React.ButtonHTMLAttributes<HTMLButtonElement>`, and the component passes the rest of them to it, with its `ref`; variants come from `cva`. The one exception is a component without a root element, such as a fragment of cells in someone else's grid: there is nothing to pass `ref` and the attributes to, a wrapper would break the grid, and a comment in the code says so.
+6. **One public component to a file,** and each component in a directory of its own.
+7. **A panel inside a modal goes there by `usePortalContainer`.** A modal of Radix locks the scroll of the page everywhere but in its own content, so a panel — a popover, a menu, a picker — portaled into `body` from inside a modal stops scrolling by the wheel, silently. Take the container of the portal from `usePortalContainer(anchor)`, `packages/ui/src/utils/use-portal-container.ts`: it gives the nearest dialog around the anchor, and `undefined` outside one, where the portal goes to `body` as usual. Keep the anchor in the state, not in a `ref`: the portal mounts in a commit of its own, and needs the render that brings it the container. The content of a modal doesn't clip the panel, so it may still go past the edges of the window.
+
+   ```tsx
+   const [anchor, setAnchor] = useState<HTMLDivElement | null>(null);
+   const portalContainer = usePortalContainer(anchor);
+
+   <div ref={setAnchor}>{trigger}</div>
+   <Popover.Portal container={portalContainer}>…</Popover.Portal>
+   ```
+
+## The folders
+
+```
+packages/ui/src/
+├── primitives/          # one directory per component, by its category
+│   ├── actions/         # Button, IconButton
+│   ├── controls/        # Input, NumberInput, PhoneInput, Switch, Textarea, FormField
+│   ├── selectors/       # Checkbox, Radio, SegmentedControl, Select
+│   ├── pickers/         # DatePicker, TimePicker, DurationPicker and the others
+│   ├── display/         # Card, Alert, Logo, Table, VirtualList, TimeSeriesChart
+│   ├── feedback/        # BottomSheet, Modal, ErrorBoundary, UpdatePromptModal
+│   └── navigation/      # Tabs, TabView
+├── components/          # what joins primitives with the settings of the kit: LanguageToggle, ThemeToggle
+├── layout/              # the shell of an application: AppShell and its panels
+├── locales/             # the kit's dictionary, a file per language, a section per component
+├── utils/, types/       # the shared helpers and types: cn, cva, usePortalContainer, ControlSize
+└── theme/, brand/, environment/, icons/, tokens/
+```
+
+A component's directory holds the component, `<Component>.tsx`, its export, `index.ts`, and its tests, `<Component>.test.tsx`. Its description is not next to it: it is a document of the package, `packages/ui/docs/components/<name>.md`, which projects read.
+
+## The steps
+
+1. Ask the four questions, and choose the place: a primitive in its category of `primitives/`, a component that joins primitives with the settings of the kit in `components/`, a part of the shell in `layout/`.
+2. Choose its roles: its radius by what it is, its colors.
+3. Write the component with `forwardRef`, `cva` and the roles; its `index.ts`, which exports it with its types; and its tests.
+4. Export it from the root of the kit, `packages/ui/src/index.ts`, with its types. Icons stay in their own entry, `@verstat/ui/icons`.
+5. Give its texts: the props, or a section of the kit's dictionary in every language it ships.
+6. Write its description, `packages/ui/docs/components/<name>.md`, `type: component`, by the template of the method, `packages/method/templates/documents/component.md`: its purpose, its examples, its properties, its variants; then run `verstat map`.
+7. Write its checklist of manual testing, `docs/kit/manual-tests/<component>.md`, if a test in code can't hold its behavior: the keyboard of a phone, gestures, the scrolling of a page.
+8. Its stand is a page of the framework's site, which is outside this repository until it moves here, right after the first release of the kit: until then, say in the report which stand has to be made or changed ([the stands](stands.md)).
+9. Run `pnpm verify`.
+
+## A sample component
+
+```tsx
+import { forwardRef } from "react";
+import type { ControlSize } from "../../../types/size.js";
+import { cn } from "../../../utils/cn.js";
+import { cva, type VariantProps } from "../../../utils/variants.js";
+
+const exampleVariants = cva(
+	// The radius by its role: rounded-control, not rounded-md or rounded-full.
+	"inline-flex items-center justify-center font-semibold rounded-control transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-40 disabled:pointer-events-none",
+	{
+		variants: {
+			variant: {
+				filled: "bg-primary text-on-primary hover:bg-primary/90",
+				outlined: "border border-outline text-on-surface hover:bg-surface-container",
+			},
+			size: {
+				sm: "h-8 px-3 text-xs",
+				md: "h-10 px-4 text-sm",
+				lg: "h-12 px-5 text-base",
+			},
+		},
+		defaultVariants: { variant: "filled", size: "md" },
+	},
+);
+
+export interface ExampleProps
+	extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "size">,
+		VariantProps<typeof exampleVariants> {
+	size?: ControlSize;
+}
+
+export const Example = forwardRef<HTMLButtonElement, ExampleProps>(
+	({ className, variant, size, children, ...props }, ref) => (
+		<button ref={ref} className={cn(exampleVariants({ variant, size }), className)} {...props}>
+			{children}
+		</button>
+	),
+);
+
+Example.displayName = "Example";
+```

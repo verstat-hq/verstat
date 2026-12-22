@@ -63,7 +63,7 @@ The test reads the table by its form: a row per package, its name in a code span
 
 - **For:** the shell of an application and every basic component, the complex ones included, such as the pickers of dates, the table and the chart.
 - **Holds:** the components and the shell, the themes and the semantic tokens, the kit's dictionary, the formatters of dates and money on screen, and the detectors of the environment.
-- **Never:** models, entities, a backend, a session, a tenant or permissions: it gets its data through props and gives events out. Nor a value of a product: the product declares its brand, time zone, currency and countries ([0042](decisions/0042-the-kit-in-a-product.md)).
+- **Never:** models, entities, a backend, a session, a tenant or permissions: it gets its data through props and gives events out. Nor a value of a product: the product declares its brand, time zone, currency and countries ([0042](decisions/0042-the-kit-in-a-product.md)), and brings its palette in its own CSS ([0051](decisions/0051-palette-of-a-product.md)).
 - **Depends on:** `@verstat/values` and `@verstat/i18n`.
 - **The question:** the fourth — it takes values and gives events through its props.
 
