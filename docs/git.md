@@ -1,6 +1,6 @@
 ---
 type: guide
-description: How this repository uses git — one long branch with a linear history, commits in Conventional Commits, tags and GitHub releases that only the release makes, what never changes once released, and the settings of GitHub, which change only on the user's word. Read before you commit, branch, tag, or touch the history.
+description: How this repository uses git — one long branch of code with a linear history and one branch of the built site, commits in Conventional Commits, tags and GitHub releases that only the release makes, what never changes once released, and the settings of GitHub, which change only on the user's word. Read before you commit, branch, tag, or touch the history.
 related: [docs/releasing.md, docs/packaging.md, docs/decisions/0024-git.md]
 ---
 
@@ -11,6 +11,7 @@ The rules of git of the framework itself; projects on Verstat don't get them. Wh
 ## Branches
 
 - One long branch, `main`. Releases go from it: it is `baseBranch` in `.changeset/config.json`.
+- One more long branch, `site-builds`, holds only the built site of the framework: a directory for each release, and the files of the root of the site. The workflow that publishes the site adds to it, and nothing else does. Nothing is developed in it, it is never merged into `main`, and its history is never rewritten. The builds don't know their address, so if the branch grows heavy, they move to a repository of their own: [0056](decisions/0056-framework-site.md).
 - A short branch only on the user's word, as the lists of actions in `AGENTS.md` say. It joins `main` without a merge commit, so the history stays linear.
 - The branch of the release pull request is made by the release workflow, not by hand.
 - While the version is 0.x, an old version is not fixed: a fix goes out as a new version, so there are no branches that keep old versions alive.
@@ -42,7 +43,7 @@ The rules of git of the framework itself; projects on Verstat don't get them. Wh
 
 - The working tree holds only the current state, with no copies of old versions. Every released version has its tag, which shows its sources.
 - The changelogs and the upgrade notes are only added to, and every release carries them all. npm keeps the archives of all versions.
-- The history of `main` is never rewritten: no force push, and no change to a commit that was pushed. Your own commits that are not pushed yet may be changed.
+- The history of `main`, and of `site-builds`, is never rewritten: no force push, and no change to a commit that was pushed. Your own commits that are not pushed yet may be changed.
 
 ## GitHub settings, on the user's word
 
@@ -58,5 +59,10 @@ Each is a setting of the repository or of the organization `verstat-hq`, which `
 - Dependabot alerts. Its security updates are off, and there is no configuration of version updates, so it opens no pull requests;
 - private vulnerability reporting;
 - the organization requires two-factor authentication of its members. Allowing only the secure methods of it is not enabled.
+
+Enabled on the user's word before the first site of the framework goes out ([0056](decisions/0056-framework-site.md)), and not yet:
+
+- GitHub Pages, published by a workflow, with the source "GitHub Actions";
+- the ruleset `site-builds`, on `refs/heads/site-builds`: no deleting the branch, and no force push. The workflow that publishes the site makes the branch at its first run.
 
 Not decided yet: which checks are required before a merge, and who merges.
