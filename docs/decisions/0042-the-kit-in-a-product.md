@@ -65,10 +65,15 @@ Not chosen: the import of Tailwind in the kit, which an extra import by a projec
 - A project or a package with `exactOptionalPropertyTypes` on gets an error when it passes an explicit `undefined` to an optional prop of the kit. The base `tsconfig` of this repository turns that flag on, so the question returns when the packages that use the kit move here; Radix and Mantine keep their types compatible with such projects.
 - `Intl` writes some names otherwise than `date-fns` did, such as "грудень 2026 р." for a month with its year in Ukrainian, where `date-fns` wrote "грудень 2026". The products that move onto the kit check their calendars by eye.
 - The words "Today" and "selected" in the label of a day's button stay English in every language, as they were: an old debt, outside this decision.
-- Where the decision leaves the shape of the API open, the move chose it and put it to the maintainer on 2026-12-21, unconfirmed yet:
+- Where the decision leaves the shape of the API open, the move chose it, and the maintainer accepted it on 2026-12-22:
   - `useDateFormatter` and `useMoneyFormatter` without their provider throw an error that names it, rather than fall back to a default;
   - `MoneyFormatterProvider` takes the language from i18n, as the provider of dates does, and its `locale` stays optional;
+  - with no language from i18n and no `locale`, both providers write in the language of the runtime, as `Intl` does when it is given none, rather than throw;
   - a product declares its countries of a phone number at the start of the application, by `configurePhoneInput({ countries })`, as it declares its brand; without a country `PhoneInput` throws;
   - `ErrorBoundary` takes `onReload` and `onResetCache` instead of its own recovery; without them it reloads the page, and shows no button to reset;
   - a product sets its own short labels of languages by `configureLanguageToggle({ shortLabels })`;
   - `Logo` without a mark shows only the name, and nothing when collapsed.
+
+## History
+
+- 2026-12-22: the maintainer accepted the six shapes of the API that the move had chosen; from 2026-12-21 until then, this record named them unconfirmed. The same day they decided that the providers of dates and of money, given no language, keep the language of the runtime rather than throw, as the move had left them; the record names that among the shapes of the API.
