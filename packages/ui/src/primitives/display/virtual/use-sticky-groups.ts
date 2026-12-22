@@ -27,6 +27,9 @@ const EMPTY: number[] = [];
  * on every scroll event — by a binary search over the positions — and the state
  * changes only when the stack changed: at the border of groups, not on every
  * frame.
+ *
+ * Every number of the stack is a group of the current `groups`, so a component
+ * takes `groups[number]` without a check.
  */
 export function useStickyGroups({
 	scrollRef,
@@ -69,7 +72,11 @@ export function useStickyGroups({
 		return () => element.removeEventListener("scroll", update);
 	}, [scrollRef, sequence, groups, layoutVersion]);
 
-	return groups && groups.length > 0 ? chain : EMPTY;
+	if (!groups || groups.length === 0) return EMPTY;
+	// The stack is counted after a render, in the effect, so in the render where the groups
+	// shrank it can still hold numbers past their end. Such a stack is not given out: there is
+	// none until the effect counts it anew, right after this render.
+	return chain.every((group) => group < groups.length) ? chain : EMPTY;
 }
 
 function sameChain(a: readonly number[], b: readonly number[]): boolean {

@@ -373,9 +373,6 @@ export function Table<TRow, THeader = unknown>({
 						    the rows of the body are positioned absolutely and don't notice it. */}
 						{groups &&
 							stack.map((groupIndex, depth) => {
-								// The stack is state, counted after a render: in the render where the
-								// groups shrank, it may still hold a number past the new groups, and this
-								// line then throws, as it did before the move. A known defect, kept.
 								const group = groups[groupIndex]!;
 								return (
 									<TableGroupRow
