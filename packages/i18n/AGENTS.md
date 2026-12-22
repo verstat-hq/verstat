@@ -1,6 +1,6 @@
 # @verstat/i18n
 
-The rules of `@verstat/i18n` in short. The full text is in the package, at the path given from the project root; read it when you need the details. All documents of the package: `node_modules/@verstat/i18n/docs/MAP.md`.
+The rules of `@verstat/i18n` in short; read the full text, at the path after each rule, when you need the details.
 
 ## Text through the dictionary
 

@@ -1,6 +1,6 @@
 ---
 type: guide
-description: How to write a rule of the Verstat method and its short form in the digest. Read before adding or changing a rule in packages/method/docs/rules/.
+description: How to write a rule of the Verstat method and its short form in the digest, and what the digest of any package holds — only what the agent of a project does or doesn't do in its product. Read before adding or changing a rule in packages/method/docs/rules/, or the digest of a package.
 related: [docs/packaging.md, docs/releasing.md, docs/decisions/0011-checks-and-the-gate-in-the-method.md, docs/decisions/0014-languages.md, docs/decisions/0016-decisions-and-consent.md, docs/decisions/0029-documentation-for-the-agent.md]
 ---
 
@@ -37,6 +37,7 @@ A project gets only what it follows or uses. Don't put into a rule:
 
 - In `packages/method/AGENTS.md`, a rule takes one to three lines, followed by a line `Full text: ` with the path to its file.
 - The digest is loaded into every session of every project. Every line costs in all of them and counts toward the limit on what the agent reads at the start of a session, so keep it short and leave the details to the full text.
+- A digest — the method's, or that of any package with rules — holds only what the agent of a project does or doesn't do in the code and the documents of its product: the rules of working with the package. A product never edits the package, so nothing about the package itself goes into it: how it is built and developed, its decisions and their reasons, its build, its release and its own checks, its history, links to the internal documents of the framework. The reasons stay in the decisions, connecting the package in its `install.md`, and the details in its documents. Read every line of a digest against this before you change it.
 - Write paths from the project root: `node_modules/@verstat/method/docs/rules/<file>.md`. Never a relative link: in a file read through a symlinked directory it resolves to the wrong place, and the agent's search skips `node_modules`, so a path that names the file is the only reliable way to it.
 
 ## Changing a rule

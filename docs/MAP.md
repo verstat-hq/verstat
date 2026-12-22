@@ -16,7 +16,7 @@ Built by `verstat map` from the headers of the documents. Don't edit it by hand:
 - `docs/package-boundaries.md` — The boundaries of the framework's packages — the four questions that decide where a part of code goes, the levels by which a package depends only on the packages below it, and a card of each package in the repository, with what it is for, what goes into it, what never goes into it, what it depends on and which question leads to it. Read before adding a package, a component or a dependency between packages, or moving code between them.
 - `docs/packaging.md` — What goes into a published @verstat package and what stays in this repository, what every package must have, and how a package is added. Read before adding a package or changing what a package publishes.
 - `docs/releasing.md` — How the @verstat packages are released — one version for all packages, a changeset with an upgrade note for every change, breaking changes, what the release does with the notes and who reads them before it, the workflows and trusted publishing, the check after a publication — and who decides when. Read before writing a changeset, preparing a release or checking one.
-- `docs/writing-rules.md` — How to write a rule of the Verstat method and its short form in the digest. Read before adding or changing a rule in packages/method/docs/rules/.
+- `docs/writing-rules.md` — How to write a rule of the Verstat method and its short form in the digest, and what the digest of any package holds — only what the agent of a project does or doesn't do in its product. Read before adding or changing a rule in packages/method/docs/rules/, or the digest of a package.
 
 ## Sections
 

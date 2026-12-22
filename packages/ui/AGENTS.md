@@ -1,6 +1,6 @@
 # @verstat/ui
 
-The rules of `@verstat/ui` in short. The full text is in the package, at the path given from the project root; read it when you need the details. All documents of the package: `node_modules/@verstat/ui/docs/MAP.md`.
+The rules of `@verstat/ui` in short; read the full text, at the path after each rule, when you need the details.
 
 ## Colors and radii by the roles of the kit
 
