@@ -49,12 +49,12 @@ It takes every property of `DayPickerProps` of `react-day-picker` 9 — `mode`, 
 
 The names of the months and the weekdays, the caption of a month, the months of the overlay and the labels for screen readers — the full date of a day, the weekdays, the month of the grid — are written by `Intl.DateTimeFormat` in the language of the grid. Any language code works: `Intl` writes every language the platform has data for, and the grid keeps no table of languages. A malformed code throws the `RangeError` of `Intl`. The words of the kit on the grid — the arrows, "Today", "Back to calendar" — come from its dictionary `ui`.
 
-`Intl` writes some things otherwise than the locales of date-fns the grid used before:
+What `Intl` writes, for example:
 
-- the caption of a month has the mark of the year in some languages: «грудень 2026 р.» in Ukrainian, «декабрь 2026 г.» in Russian, "December 2026" in English;
-- the weekdays of the header are the short names of `Intl`: "Mon Tue Wed" in English, where they were "Mo Tu We"; «пн вт ср» in Ukrainian, as before;
-- the short months of the overlay are the ones of `Intl`: «бер.», «вер.», «лист.» in Ukrainian, where they were «берез.», «верес.», «листоп.»;
-- the label of a day has no ordinal: "Monday, December 21, 2026", «понеділок, 21 грудня 2026 р.».
+- the caption of a month, with the mark of the year in some languages: «грудень 2026 р.» in Ukrainian, «декабрь 2026 г.» in Russian, "December 2026" in English;
+- the weekdays of the header, by their short names: "Mon Tue Wed" in English, «пн вт ср» in Ukrainian;
+- the short months of the overlay: «бер.», «вер.», «лист.» in Ukrainian;
+- the label of a day, the full date: "Monday, December 21, 2026", «понеділок, 21 грудня 2026 р.».
 
 The words "Today" and "selected" in the label of a day are the library's own and stay in English in every language: "Today, Monday, December 21, 2026, selected".
 
