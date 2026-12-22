@@ -59,6 +59,76 @@ const manifest = readManifest(join(packageDir, "package.json"));
 const documents = markdownFiles(join(packageDir, "docs")).map((path) => relative(packageDir, path));
 // The rules of the kit's CSS, without its comments, which show the product's own lines.
 const globalsCss = read(join(packageDir, "src", "globals.css")).replace(/\/\*[\s\S]*?\*\//g, "");
+// What the agent of a project reads: the digest at the start of every session, the documents when
+// it needs them.
+const agentFacing = ["AGENTS.md", ...documents];
+
+/** A rule of the digest: its heading, and its lines up to the next heading. */
+interface Section {
+	title: string;
+	lines: string[];
+}
+
+function sections(markdown: string): Section[] {
+	const result: Section[] = [];
+	for (const line of markdown.split("\n")) {
+		if (line.startsWith("## ")) result.push({ title: line.slice(3), lines: [] });
+		else result.at(-1)?.lines.push(line);
+	}
+	return result;
+}
+
+const FULL_TEXT = /^Full text: `([^`]+)`$/;
+// The digest is read in every session of every project: a rule takes one to three lines there,
+// and its reasons and examples stay in its full text.
+const MAX_SHORT_LINES = 3;
+const DIGEST_IMPORT = "@node_modules/@verstat/ui/AGENTS.md";
+const rules = sections(read(join(packageDir, "AGENTS.md")));
+
+describe("AGENTS.md, the digest of its rules", () => {
+	it("has rules", () => {
+		expect(rules.length).toBeGreaterThan(0);
+	});
+
+	it.each(rules)(
+		"gives the rule '$title' in one to three lines, then the path of its full text",
+		({ lines }) => {
+			const end = lines.findIndex((line) => FULL_TEXT.test(line));
+			const short = lines.slice(0, end).filter((line) => line.trim() !== "");
+			expect(end).toBeGreaterThan(0);
+			expect(short.length).toBeGreaterThan(0);
+			expect(short.length).toBeLessThanOrEqual(MAX_SHORT_LINES);
+		},
+	);
+
+	it("is imported by the root AGENTS.md of this repository, as a project imports it", () => {
+		expect(read(join(repoRoot, "AGENTS.md")).split("\n")).toContain(DIGEST_IMPORT);
+	});
+
+	it("is imported by the step of install.md", () => {
+		expect(read(join(packageDir, "docs", "install.md"))).toContain(`\`${DIGEST_IMPORT}\``);
+	});
+});
+
+describe("the reference of the tokens in ui.md", () => {
+	const ui = read(join(packageDir, "docs", "ui.md"));
+	// Every role a product's palette sets, `--md-<role>` in the light theme of the kit's CSS.
+	const roles = [...globalsCss.matchAll(/^\s*--md-([a-z0-9-]+):/gm)].map((match) => match[1] ?? "");
+
+	it("reads the roles of the kit's CSS", () => {
+		// 35 of color, 12 of charts, 5 shadows and 4 radii; the dark theme sets all but the radii.
+		expect(new Set(roles).size).toBe(56);
+	});
+
+	it.each([...new Set(roles)])("names the role %s", (role) => {
+		const named = role.startsWith("radius-")
+			? `rounded-${role.slice("radius-".length)}`
+			: role.startsWith("shadow-")
+				? role
+				: `\`${role}\``;
+		expect(ui).toContain(named);
+	});
+});
 
 describe("package.json", () => {
 	it("is publishable as a public MIT package of this repository", () => {
@@ -73,8 +143,15 @@ describe("package.json", () => {
 		});
 	});
 
-	it("publishes the built code, the docs, the readme, the license and the changelog", () => {
-		expect(manifest.files).toEqual(["dist", "docs", "README.md", "LICENSE", "CHANGELOG.md"]);
+	it("publishes the digest, the built code, the docs, the readme, the license and the changelog", () => {
+		expect(manifest.files).toEqual([
+			"AGENTS.md",
+			"dist",
+			"docs",
+			"README.md",
+			"LICENSE",
+			"CHANGELOG.md",
+		]);
 	});
 
 	it("has three entries: the root, the icons and the styles, each with its types", () => {
@@ -165,7 +242,7 @@ describe("documents", () => {
 		expect(documents).toContain(join("docs", "install.md"));
 	});
 
-	it.each(documents)("%s mentions only package files that exist and are published", (file) => {
+	it.each(agentFacing)("%s mentions only package files that exist and are published", (file) => {
 		for (const path of projectPaths(read(join(packageDir, file)))) {
 			const inPackage = path.slice(PROJECT_PREFIX.length);
 			expect(existsSync(join(packageDir, inPackage)), path).toBe(true);
@@ -173,7 +250,7 @@ describe("documents", () => {
 		}
 	});
 
-	it.each(documents)(
+	it.each(agentFacing)(
 		"%s has no relative links: they break when read through node_modules",
 		(file) => {
 			const relativeLinks = withoutCode(read(join(packageDir, file))).match(

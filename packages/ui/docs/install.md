@@ -1,6 +1,6 @@
 ---
 type: guide
-description: How the agent adds @verstat/ui to a React front end — the kit with @verstat/i18n and @verstat/values at one exact version, the libraries it takes from the project, the styles under the product's Tailwind, the kit's dictionary in setupI18n, what the product declares itself — its brand, time zone, currency and countries — and how to check it. Read when the user asks to add the kit of Verstat to a front end.
+description: How the agent adds @verstat/ui to a React front end — the kit with @verstat/i18n and @verstat/values at one exact version, the libraries it takes from the project, the import of the digest of its rules, the styles under the product's Tailwind, the kit's dictionary in setupI18n, what the product declares itself — its brand, time zone, currency and countries — and how to check it. Read when the user asks to add the kit of Verstat to a front end.
 related: [node_modules/@verstat/ui/docs/ui.md, node_modules/@verstat/i18n/docs/install.md, node_modules/@verstat/values/docs/install.md]
 ---
 
@@ -14,8 +14,7 @@ related: [node_modules/@verstat/ui/docs/ui.md, node_modules/@verstat/i18n/docs/i
 2. Install the other two by their own procedures first: `node_modules/@verstat/i18n/docs/install.md` and `node_modules/@verstat/values/docs/install.md`.
 3. React 19, Tailwind CSS 4, i18next, react-i18next and zod come from the front end: they are peer dependencies, because a front end must have one copy of each, which the kit shares with it. Add those it doesn't have, such as `pnpm add tailwindcss @tailwindcss/vite`.
 4. The package is made of ES modules with their types. TypeScript finds them with `"moduleResolution": "bundler"` or `"nodenext"` in the project's `tsconfig.json`.
-
-The package has no digest of rules, so the project's `AGENTS.md` imports nothing for it.
+5. Import the digest of its rules into the project's `AGENTS.md`: the line `@node_modules/@verstat/ui/AGENTS.md`, on a line of its own, outside code spans and code blocks, next to the import of the digest of `@verstat/method`. Every session of the project then reads the rules of styling; where `@verstat/method` is installed, `verstat check` fails without the line. The digests of `@verstat/i18n` and `@verstat/values` come with their own procedures.
 
 ## 2. The styles
 

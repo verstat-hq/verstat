@@ -24,6 +24,7 @@ Where a rule of this repository contradicts a rule of Verstat, the rule of this 
 
 @node_modules/@verstat/method/AGENTS.md
 @node_modules/@verstat/i18n/AGENTS.md
+@node_modules/@verstat/ui/AGENTS.md
 @node_modules/@verstat/values/AGENTS.md
 @docs/MAP.md
 

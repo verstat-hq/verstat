@@ -1,6 +1,6 @@
 ---
 type: module
-description: What @verstat/ui gives and how a front end uses it — the components and the shell of an application, the themes and semantic tokens on Tailwind CSS 4, the kit's dictionary, the formatters of dates and money, and what the product declares for the kit, such as its brand, time zone, currency, countries and labels of languages. Read before you build a screen on the kit, or style one.
+description: What @verstat/ui gives and how a front end uses it — the components and the shell of an application, the themes and semantic tokens on Tailwind CSS 4, with the rules of styling a product by the roles and the reference of every role, the kit's dictionary, the formatters of dates and money, and what the product declares for the kit, such as its brand, time zone, currency, countries and labels of languages. Read before you build a screen on the kit, or style one.
 related: [node_modules/@verstat/ui/docs/install.md, node_modules/@verstat/ui/docs/pickers.md, node_modules/@verstat/ui/docs/icons.md, node_modules/@verstat/ui/docs/environment.md]
 ---
 
@@ -53,6 +53,16 @@ Every component is styled by semantic tokens, never by raw colors or pixel sizes
 - **Radii** are roles too: `rounded-control` for what is entered or pressed (`Button`, `Input`, `Select`, `Switch`, `PhoneInput`), `rounded-container` for surfaces and containers (`Card`, `Modal`, `BottomSheet`, `Alert`, `Popover`), `rounded-compact` for badges, chips and tooltips (`Badge`, `Chip`, `Tooltip`), `rounded-pill` for circles and dots. The kit sets them for a phone and a desktop in its CSS.
 - **Shadows** are `shadow-elevation-1` to `shadow-elevation-5`; **motion** takes the curves `ease-standard` and `ease-emphasized` with their variants.
 
+### The rules of styling
+
+Every session of a project that installs the kit reads the short form of these rules, its digest, `node_modules/@verstat/ui/AGENTS.md`. Here they are in full.
+
+- **Colors only by roles.** A component or a screen of a product writes a color by a role of the kit — `bg-primary`, `text-on-surface`, `border-outline-variant`, `fill-chart-1` — never by its value: no hex such as `#1a73e8`, no `rgb()` or `hsl()`, no raw palette of Tailwind such as `bg-blue-500` or `text-gray-700`, no arbitrary value such as `bg-[#1a73e8]`, and no value in a `style`. A color written by its value stays the same in the dark theme, and doesn't follow the product's palette. A role with an opacity, such as `bg-primary/10`, is a role.
+- **The values of colors live only in the product's palette:** its own CSS, imported after the kit's, where they set the roles, such as `--md-primary: #8a5100;`, in both themes.
+- **Radii only by roles:** `rounded-control`, `rounded-container`, `rounded-compact` and `rounded-pill`, never a size — no `rounded-md` or `rounded-lg` of the scale beneath them, and no `rounded-[6px]`. A role changes between a phone and a desktop, and a product may set it.
+
+The roles, and what each is for, are below, in the tokens.
+
 ### The palette and the font of a product
 
 The kit's values are a neutral default, blue and grey, in which no product is recognized. A product overrides the roles in its own CSS, after the kit's, in both themes, and its font with `--font-sans`:
@@ -76,6 +86,47 @@ A font of its own is the product's to load, such as `@import "@fontsource-variab
 ### The dark theme
 
 `ThemeProvider` keeps the theme, light or dark, and sets the class `dark` on `<html>`; `ThemeToggle` switches it. The roles take their dark values under that class, and the variant `dark:` of Tailwind follows the same class, not the setting of the system.
+
+### The tokens
+
+Every role of the kit's CSS, and what a product's palette may set. A role of color is a color of Tailwind, so every utility of color takes it — `bg-<role>`, `text-<role>`, `border-<role>`, `fill-<role>`, `stroke-<role>`, `ring-<role>` — and its value comes from the variable `--md-<role>`, which the kit sets in both themes and a product overrides.
+
+**Colors, 35 roles.** The pairs of Material Design 3: a role, and its `on-` role, the color of text and icons on it; a container is a quieter surface of the same hue, with its own `on-` role.
+
+| Roles | For |
+|---|---|
+| `primary`, `on-primary`, `primary-container`, `on-primary-container` | The main color of the product |
+| `secondary`, `on-secondary`, `secondary-container`, `on-secondary-container` | A second, quieter color |
+| `tertiary`, `on-tertiary`, `tertiary-container`, `on-tertiary-container` | A third color, for an accent apart from the first two |
+| `error`, `on-error`, `error-container`, `on-error-container` | An error |
+| `success`, `on-success` | A success |
+| `warning`, `on-warning`, `warning-container`, `on-warning-container` | A warning, such as a deadline that is close, not something broken; the container is the background of a card |
+| `surface`, `surface-dim`, `surface-bright` | The background, and its dimmer and brighter forms |
+| `surface-container-lowest`, `surface-container-low`, `surface-container`, `surface-container-high`, `surface-container-highest` | The surfaces of containers on the background, from the lowest to the highest |
+| `on-surface`, `on-surface-variant` | Text and icons on a surface: the main, and the secondary |
+| `outline`, `outline-variant` | The border of a control, such as a field or a checkbox; dividers and the other borders, the default border of the kit |
+| `scrim` | The dimming under a modal, a sheet or a panel. Its transparency is in the role, so `bg-scrim` takes no fraction |
+
+**Charts, 12 roles.** The series of `TimeSeriesChart`, `chart-1`, `chart-2`, `chart-3`, `chart-4`, `chart-5` and `chart-6`: a categorical palette in this order, whose neighbors stay apart for color-blind eyes too. The bands of its background, `chart-band-critical`, `chart-band-serious`, `chart-band-warning`, `chart-band-good`, `chart-band-info` and `chart-band-muted`: a scale from bad to above the norm, drawn half-transparent under the series. The keys of the legend take the same roles.
+
+**The paper and the ink,** `paper` and `ink`: white and black in both themes, for what leaves the application as a picture or on paper. The palette doesn't set them.
+
+**Radii, 4 roles,** set by `--md-radius-control`, `--md-radius-container`, `--md-radius-compact` and `--md-radius-pill`:
+
+| Class | By default | For |
+|---|---|---|
+| `rounded-control` | 8 px | What is entered or pressed |
+| `rounded-container` | 12 px on a phone, 16 px from 768 px | Surfaces and containers |
+| `rounded-compact` | 4 px | Badges, chips and tooltips |
+| `rounded-pill` | 9999 px | Circles and dots |
+
+Beneath them lies the scale they take their defaults from — `--radius-xs` 4 px, `sm` 8, `md` 12, `lg` 16, `xl` 28 and `full` — which the code of a product doesn't use.
+
+**Shadows, 5 roles:** `shadow-elevation-1`, `shadow-elevation-2`, `shadow-elevation-3`, `shadow-elevation-4` and `shadow-elevation-5`, the five levels of elevation of Material Design 3, each set by its `--md-` variable, such as `--md-shadow-elevation-1`, in both themes.
+
+**Motion, 6 curves:** `ease-standard`, `ease-standard-decelerate`, `ease-standard-accelerate`, `ease-emphasized`, `ease-emphasized-decelerate` and `ease-emphasized-accelerate`, the curves of Material Design 3. They are the kit's, not a part of the palette.
+
+**The font,** `--font-sans`: Nunito Sans Variable by default, then the font of the system. A product sets its own, and loads it.
 
 ## Dates
 
