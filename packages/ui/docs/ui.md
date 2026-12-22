@@ -26,7 +26,7 @@ Installing the kit, with its styles and its dictionary: `node_modules/@verstat/u
 | its short labels of languages | `configureLanguageToggle({ shortLabels: { uk: "UA" } })`, optional | `LanguageToggle`: without them, the code in capitals, such as `UK` |
 | its palette and font | the roles `--md-*` and `--font-sans` in its own CSS, after the kit's | every component |
 
-The language comes from i18n: the providers of dates and money take the language of the interface when they are given no `locale`. The kit has no default of any of these values: a value of one market by default would be wrong for every other one, and an error that names what to declare is found at once.
+The kit has no default of any of these values: a value of one market by default would be wrong for every other one, and an error that names what to declare is found at once. The language comes from i18n: the providers of dates and money take the language of the interface when they are given no `locale`. With no language from i18n either, they write in the language of the runtime, as `Intl` does when it is given none, rather than throw.
 
 Other providers, for the components that need them: `ThemeProvider` for the themes and `ThemeToggle`, `EnvironmentProvider` for `AppShell` and the hooks of the environment, `ConfirmProvider` for `useConfirm`.
 
