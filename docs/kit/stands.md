@@ -1,6 +1,6 @@
 ---
 type: guide
-description: Where the stands of the kit's components are — the pages /kit/<module>/<component> of the framework's site, which is still in the repository the framework came from and moves here right after the first release of the kit, all but two sections — and what an agent of the framework does until then when it changes a component that has a stand or a checklist. Read before changing a component of the kit, or when a checklist sends you to its stand.
+description: Where the stands of the kit's components are — the pages /kit/<module>/<component> of the framework's site, which is still in the repository the framework came from and moves here right after the first release of the kit, all but the workspaces of the collection and of entities, with the live form — and what an agent of the framework does until then when it changes a component that has a stand or a checklist. Read before changing a component of the kit, or when a checklist sends you to its stand.
 related: [docs/kit/README.md, docs/decisions/0056-framework-site.md]
 ---
 
@@ -10,7 +10,7 @@ A stand is the page of a component on the framework's site, `/kit/<module>/<comp
 
 ## Where they are
 
-The framework's site, with the stands, is still in the repository the framework came from; its sources are not in this repository. It moves here right after the first release of the kit: the stands of the kit, its foundations, the overview, the pages of text, the pages about the server, and its shell. Two sections stay there and move later, together with the packages of screens and of the UI by model, on which they stand: the workspace of the collection and the live form. How the site is deployed from here is decided at the move. Why, and what else was considered: [0056](../decisions/0056-framework-site.md).
+The framework's site, with the stands, is still in the repository the framework came from; its sources are not in this repository. It moves here right after the first release of the kit: the stands of the kit, the foundations, the overview, the pages about the server, and its shell. Two workspaces stay there, each whole, and move later, with the packages of screens and of the UI by model, on which they stand: the collection, and the workspace of entities — the screens of a tenant, the pages of forms and of selects with the live form, and the pages of the data layer and of the preview. On the moved site each of the two is marked once as moving later. The move doesn't wait for the check of translations: at the move the keys of the site are compared once, in every language of the site, and the site connects to the check of `@verstat/i18n` as soon as it comes out. How the site is deployed from here is decided at the move. Why, and what else was considered: [0056](../decisions/0056-framework-site.md).
 
 ## When you change a component, until the site moves
 

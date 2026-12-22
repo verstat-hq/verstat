@@ -3,7 +3,7 @@ type: decision
 description: How the code of values and i18n moves into the framework — a duration written by Intl.DurationFormat in every language; the check of translations in the release of @verstat/i18n after its first; and a public API that loses nothing beyond the decided changes, held by a comparison of the .d.ts and a count of the tests. Read before changing what the move decided, or moving another package of code.
 status: accepted
 date: 2026-12-18
-related: [docs/decisions/0031-code-in-layers.md, docs/decisions/0032-open-markets-and-languages.md, docs/decisions/0033-checks-as-parts.md, docs/decisions/0034-strings-of-the-kit.md, docs/decisions/0036-dates-and-times.md, docs/decisions/0037-money.md, docs/decisions/0038-react-i18next.md, docs/decisions/0039-languages.md, docs/decisions/0041-packages-built-by-tsc.md, docs/decisions/0044-rules-a-package-brings.md]
+related: [docs/decisions/0031-code-in-layers.md, docs/decisions/0032-open-markets-and-languages.md, docs/decisions/0033-checks-as-parts.md, docs/decisions/0034-strings-of-the-kit.md, docs/decisions/0036-dates-and-times.md, docs/decisions/0037-money.md, docs/decisions/0038-react-i18next.md, docs/decisions/0039-languages.md, docs/decisions/0041-packages-built-by-tsc.md, docs/decisions/0044-rules-a-package-brings.md, docs/decisions/0056-framework-site.md]
 ---
 
 # 0040. Values and i18n move with durations by Intl, the check of translations a release later, and nothing of their API lost
@@ -48,7 +48,7 @@ The table of abbreviations, `DURATION_UNIT_LABELS`, doesn't move: what is standa
 
 ### The check of translations comes with the next release
 
-The first release of `@verstat/i18n` goes out without the check of translations. The next release brings it, before the front end of a new product starts on the kit: the rule against text in the markup is assembled for the project from the parts the package gives ([0033](0033-checks-as-parts.md)).
+The first release of `@verstat/i18n` goes out without the check of translations. The next release brings it, before the front end of a new product starts on the kit: the rule against text in the markup is assembled for the project from the parts the package gives ([0033](0033-checks-as-parts.md)). The framework's site, once it has moved here, is the first to connect to it ([0056](0056-framework-site.md)).
 
 The rules of translations go out with the first release, as the digest of the package, `AGENTS.md` ([0044](0044-rules-a-package-brings.md)): text for people only by the keys of a dictionary, a key in every language of the product's set at once, and a dictionary registered before it is used. With them go the rules of keys ([0038](0038-react-i18next.md)): keys in camelCase, the keys every module shares in the namespace `common`, and a key not repeated in another namespace (the maintainer, 2026-12-22).
 
@@ -84,3 +84,4 @@ Two checks hold it:
 
 - 2026-12-22: the rules of translations came forward to the first release of `@verstat/i18n`, as the digest of the package, with three rules ([0044](0044-rules-a-package-brings.md)). Until then this record put them into the release after the first, together with the check, as four: a key in every language at once, no text in the markup, keys in camelCase, and the shared keys in a common namespace.
 - 2026-12-22: the maintainer added the three rules of keys to the digest, as the agent recommended: they say how the agent of a project writes keys in its product, and hold in any project. Until then this record left them out of the digest.
+- 2026-12-22: the maintainer decided that the framework's site moves here without waiting for the check of translations, and connects to it first, as soon as it comes out ([0056](0056-framework-site.md)).
