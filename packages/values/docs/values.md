@@ -10,6 +10,11 @@ The value types of Verstat. A value has one representation on every path — in 
 
 The package knows no market: the time zone, the language and the currency always come from the caller, from the tenant or the user the values belong to.
 
+## The boundary of the package
+
+- It gives the values of any application: a type, its schema, and the functions that count, check and format it.
+- It never holds the meaning of a product, such as its statuses or its own list of countries, nor a tenant, a session, a request to a server or anything of an interface. The product keeps those in its own code, and passes the time zone, the language and the currency to the functions.
+
 ## Running
 
 There is nothing to run: a project imports the package, `import { … } from "@verstat/values"`. It is installed by `node_modules/@verstat/values/docs/install.md`.

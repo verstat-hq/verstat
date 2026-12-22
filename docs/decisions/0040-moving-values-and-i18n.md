@@ -1,9 +1,9 @@
 ---
 type: decision
-description: How the code of values and i18n moves into the framework — a duration written by Intl.DurationFormat in every language; the check and the rules of translations in the release of @verstat/i18n after its first; and a public API that loses nothing beyond the decided changes, held by a comparison of the .d.ts and a count of the tests. Read before changing what the move decided, or moving another package of code.
+description: How the code of values and i18n moves into the framework — a duration written by Intl.DurationFormat in every language; the check of translations in the release of @verstat/i18n after its first; and a public API that loses nothing beyond the decided changes, held by a comparison of the .d.ts and a count of the tests. Read before changing what the move decided, or moving another package of code.
 status: accepted
 date: 2026-12-18
-related: [docs/decisions/0031-code-in-layers.md, docs/decisions/0032-open-markets-and-languages.md, docs/decisions/0033-checks-as-parts.md, docs/decisions/0034-strings-of-the-kit.md, docs/decisions/0036-dates-and-times.md, docs/decisions/0037-money.md, docs/decisions/0038-react-i18next.md, docs/decisions/0039-languages.md, docs/decisions/0041-packages-built-by-tsc.md]
+related: [docs/decisions/0031-code-in-layers.md, docs/decisions/0032-open-markets-and-languages.md, docs/decisions/0033-checks-as-parts.md, docs/decisions/0034-strings-of-the-kit.md, docs/decisions/0036-dates-and-times.md, docs/decisions/0037-money.md, docs/decisions/0038-react-i18next.md, docs/decisions/0039-languages.md, docs/decisions/0041-packages-built-by-tsc.md, docs/decisions/0044-rules-a-package-brings.md]
 ---
 
 # 0040. Values and i18n move with durations by Intl, the check of translations a release later, and nothing of their API lost
@@ -46,16 +46,13 @@ The rest of the description repeated what had been decided before. The maintaine
 
 The table of abbreviations, `DURATION_UNIT_LABELS`, doesn't move: what is standardized is not made up again ([0032](0032-open-markets-and-languages.md)). `formatDurationHuman` writes a duration by `Intl.DurationFormat`, and `durationUnitLabels` keeps its signature and takes its labels from `Intl` for any language, where it refused every language outside the table ([0036](0036-dates-and-times.md)). It writes in the short style, so the Ukrainian text changes, "1 год і 30 хв" instead of "1 г 30 хв", and the English one, "1 hr, 30 min" instead of "1 h 30 m"; the Russian stays "1 ч 30 мин". The other table of three languages, the locales of `date-fns` for the calendar of the kit, opens when the kit is prepared; it went to `Intl` too ([0042](0042-the-kit-in-a-product.md)).
 
-### The check and the rules of translations come with the next release
+### The check of translations comes with the next release
 
-The first release of `@verstat/i18n` goes out without the check of translations. The next release brings it, before the front end of a new product starts on the kit, and with it the rules of translations, which the package then gets as its digest, `AGENTS.md`:
+The first release of `@verstat/i18n` goes out without the check of translations. The next release brings it, before the front end of a new product starts on the kit: the rule against text in the markup is assembled for the project from the parts the package gives ([0033](0033-checks-as-parts.md)).
 
-- a key is added in every language of the product's set at once;
-- no text in the markup: the rule is assembled for the project from the parts the package gives ([0033](0033-checks-as-parts.md));
-- keys are in camelCase;
-- the keys every module shares sit in a common namespace ([0038](0038-react-i18next.md)).
+The rules of translations go out with the first release, as the digest of the package, `AGENTS.md` ([0044](0044-rules-a-package-brings.md)): text for people only by the keys of a dictionary, a key in every language of the product's set at once, and a dictionary registered before it is used. The conventions of the keys — camelCase, and the keys every module shares in a common namespace ([0038](0038-react-i18next.md)) — are not in the digest.
 
-Until that release the package has no rules, and the rules of translations live only in the products. Where the settings of the check live is decided when it is prepared: `verstat.config.json` of the method rejects keys it doesn't know. The repository the framework came from runs its own check until it connects the packages.
+Until the next release the rules have no check. Where the settings of the check live is decided when it is prepared: `verstat.config.json` of the method rejects keys it doesn't know. The repository the framework came from runs its own check until it connects the packages.
 
 ### Nothing of the public API is lost
 
@@ -80,5 +77,9 @@ Two checks hold it:
 ## Consequences
 
 - The Ukrainian and the English text of a duration change in every product that connects the packages and shows durations, and so do the labels that the duration picker of the kit takes from `durationUnitLabels`.
-- A project on the first release of `@verstat/i18n` gets neither a check of translations nor rules of the package. From the next release, a project imports the digest of the package, as it imports the digest of every package that has one ([packaging](../packaging.md)).
+- A project on the first release of `@verstat/i18n` imports the digest of its rules, as it imports the digest of every package that has one ([packaging](../packaging.md)), and gets no check of translations: the check comes with the next release.
 - A product that moves from the old code to the packages meets only the decided changes; anything else that differs is a defect of the move.
+
+## History
+
+- 2026-12-22: the rules of translations came forward to the first release of `@verstat/i18n`, as the digest of the package, with three rules ([0044](0044-rules-a-package-brings.md)). Until then this record put them into the release after the first, together with the check, as four: a key in every language at once, no text in the markup, keys in camelCase, and the shared keys in a common namespace.

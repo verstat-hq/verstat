@@ -1,0 +1,53 @@
+---
+type: decision
+description: A package that requires a way of working brings it into a project in four parts — the digest of its rules, AGENTS.md, which every session of the project imports; the full text of the rules in its documents; the details of a check where a machine can hold a rule; and the steps of installation that import the digest and turn the check on — with only what holds in any project in the digest; and what the digests of i18n, ui and values say. Read before giving a package rules, or changing the digest of i18n, ui or values.
+status: accepted
+date: 2026-12-22
+related: [docs/decisions/0007-connecting-a-project.md, docs/decisions/0011-checks-and-the-gate-in-the-method.md, docs/decisions/0033-checks-as-parts.md, docs/decisions/0040-moving-values-and-i18n.md, docs/decisions/0043-package-boundaries.md, docs/packaging.md, docs/writing-rules.md]
+---
+
+# 0044. A package brings its rules: a digest, their full text, a check, and the steps that connect them
+
+## Context
+
+The maintainer said on 2026-12-22, in their own words retold: if a project connects i18n, a rule has to appear in it — only keys, no strings — and the check before a push has to check the keys; such rules have to come from the package itself.
+
+The method already brings its rules so: a digest, `AGENTS.md`, which a project imports into every session by a line of its own, and the full text of each rule in the package ([0007](0007-connecting-a-project.md), [0011](0011-checks-and-the-gate-in-the-method.md)). `verstat check` requires the import of the digest of every installed package that has one. The packages of code had no digest. The rules of translations were planned for the release of i18n after its first, together with their check ([0040](0040-moving-values-and-i18n.md)); the kit had no rule for a project, though its styles reach a product only through its roles; and values gives a check against the time zone of the device without a rule beside it.
+
+## Options
+
+### The installation copies the rules into the project's own rules
+
+- A project sees its rules in one place.
+- The copy doesn't follow the updates of the package: each project keeps a version of its own, which drifts.
+
+### The package brings its rules, and the project imports them
+
+- An update of the package brings its new rules to every project that imports them.
+- The digest counts toward what the agent reads at the start of every session, so it has to stay short.
+
+## Decision
+
+The agent proposed, and the maintainer accepted on 2026-12-22: a package that requires a way of working brings four things —
+
+1. the digest of its rules, `AGENTS.md`, in the short form of the rules of the method ([writing rules](../writing-rules.md));
+2. the full text of its rules, in its documents;
+3. the details of a check, where a machine can hold a rule;
+4. the steps of installation that import the digest and turn the check on.
+
+The digest holds only what holds in any project. What depends on the language and the market of a project, its agent assembles at installation ([0033](0033-checks-as-parts.md)).
+
+What the digests say:
+
+- **i18n:** text for people is written only by the keys of a dictionary; a key is added in every language of the product's set at once; a dictionary is registered before it is used. The check — text in the markup, the same keys in every language, a dictionary that is not registered — comes, as decided, with the release after the first, and is not written now.
+- **ui:** colors are written only by the semantic roles of the kit, with no hex, no `rgb()` and no raw palette of Tailwind; radii only by their roles. The full text is in the document of the kit, `ui.md`, with every role of its CSS — the 35 roles of color, the 12 colors of charts, the 4 radii, the 5 shadows, the curves of motion and the font — which is also the reference a product needs for its palette. The icons need no rule: the root of the kit doesn't export them.
+- **values:** a date for a person is shown in the tenant's time zone, not the device's; the check is the plugin of Biome that the package already gives.
+
+Not chosen: an installation that copies the rules into the project's own rules.
+
+## Consequences
+
+- A project that installs i18n, ui or values imports their digests, and `verstat check` requires the imports; the agent reads them at the start of every session, within `startup.maxCharacters`.
+- This repository installs its packages from the workspace, so its root `AGENTS.md` imports the three digests too.
+- Until the check of translations comes, the digest of i18n is a rule without a check.
+- The rule of the kit has no check: none was decided.

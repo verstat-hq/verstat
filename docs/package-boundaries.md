@@ -1,0 +1,67 @@
+---
+type: guide
+description: The boundaries of the framework's packages — the four questions that decide where a part of code goes, the levels by which a package depends only on the packages below it, and a card of each package in the repository, with what it is for, what goes into it, what never goes into it, what it depends on and which question leads to it. Read before adding a package, a component or a dependency between packages, or moving code between them.
+related: [docs/decisions/0043-package-boundaries.md, docs/decisions/0031-code-in-layers.md, docs/packaging.md]
+---
+
+# The boundaries of the packages
+
+Every package of the framework has a boundary: what goes into it, and what never does. Why the boundaries are drawn so: `docs/decisions/0043-package-boundaries.md`. Projects don't get this document; each package tells a project its own boundary, in a short section of the description of its module.
+
+## Where a part of code goes
+
+Ask the four questions in order; the first "yes" decides.
+
+1. **Does it carry the meaning of a product** — its statuses, its services, its countries? Then into the project: its domain package or an application.
+2. **Does it go to a server, or hold the session or the tenant?** Then into the data layer and tenancy.
+3. **Does it work from the description of a model** — its fields, types and constraints? Then into the UI by model.
+4. **Otherwise it takes values and gives events through its props:** then into the kit, `@verstat/ui`. It may be complex, such as a picker of dates or a table; it may not know of data.
+
+Beside them stand `@verstat/values`, the values without the meaning of a product, such as a duration or an amount of money, and `@verstat/i18n`, the languages. The method, `@verstat/method`, holds no code of an application: its question is whether something is a rule of the agent's work or a check of the documentation and the gate.
+
+The data layer, tenancy and the UI by model are places, not packages of the framework yet: their code is still in the repository the framework came from. Each gets its card here when it moves; the decision on the layers of code names two of them, `contract` and `tenancy` ([0031](decisions/0031-code-in-layers.md)), and the package of the UI by model gets its name then, by what it knows.
+
+## The levels
+
+A package depends only on the packages below it, and the packages of one level know nothing of each other. The method stands apart from the levels: it depends on no package of the framework, and no package depends on it.
+
+| Package | Level |
+|---|---|
+| `@verstat/values` | 1 |
+| `@verstat/i18n` | 1 |
+| `@verstat/ui` | 2 |
+| `@verstat/method` | apart |
+
+## The cards
+
+### `@verstat/values`
+
+- **For:** the values of any application, written the same everywhere: a type, its schema, and the functions that count, check and format it.
+- **Holds:** dates, moments and times of day in a time zone, ISO weeks and months, semantic periods, durations, money, phone numbers, colors and weights; the codes of countries, currencies and time zones; the codes of the errors of checking values; the check against the time zone of the device.
+- **Never:** the meaning of a product, such as its statuses or its own list of countries; a tenant, a session or a request to a server; React, or anything else of an interface.
+- **Depends on:** no package of the framework; zod comes from the project.
+- **The question:** a value without the meaning of a product.
+
+### `@verstat/i18n`
+
+- **For:** the languages of a React application.
+- **Holds:** `setupI18n`, with the product's set of languages, its default and its fallback, the dictionaries of every namespace and the refusal of a missing one; reading the set; the types of the codes of languages; the hooks of react-i18next.
+- **Never:** the words of a product or of another package, which each brings as the dictionaries of its namespace; values; components.
+- **Depends on:** no package of the framework; i18next, react-i18next and React come from the project.
+- **The question:** languages and their dictionaries.
+
+### `@verstat/ui`
+
+- **For:** the shell of an application and every basic component, the complex ones included, such as the pickers of dates, the table and the chart.
+- **Holds:** the components and the shell, the themes and the semantic tokens, the kit's dictionary, the formatters of dates and money on screen, and the detectors of the environment.
+- **Never:** models, entities, a backend, a session, a tenant or permissions: it gets its data through props and gives events out. Nor a value of a product: the product declares its brand, time zone, currency and countries ([0042](decisions/0042-the-kit-in-a-product.md)).
+- **Depends on:** `@verstat/values` and `@verstat/i18n`.
+- **The question:** the fourth — it takes values and gives events through its props.
+
+### `@verstat/method`
+
+- **For:** the rules by which the agent of a project works and keeps its documentation, the gate before a push, and the command `verstat`.
+- **Holds:** the rules and their digest, the templates, the procedures to install and to update, and the command with its checks.
+- **Never:** code of an application, or code that an application imports.
+- **Depends on:** no package of the framework.
+- **The question:** a rule of the agent's work, or a check of the documentation and the gate.

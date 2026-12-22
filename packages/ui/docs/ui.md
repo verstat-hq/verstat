@@ -15,6 +15,11 @@ import { Phone } from "@verstat/ui/icons";
 
 Installing the kit, with its styles and its dictionary: `node_modules/@verstat/ui/docs/install.md`.
 
+## The boundary of the kit
+
+- It gives the shell of an application and every basic component, the complex ones included, such as the pickers of dates, the table and the chart.
+- It never knows models, entities, a backend, a session, a tenant or permissions: it gets its data through props, and gives events out. A component that loads its data or knows a model lives above the kit, in the code that passes the data in.
+
 ## What the product declares
 
 | What | How | Who needs it |

@@ -3,7 +3,7 @@ type: decision
 description: The code of the framework comes as packages by layer — values, contract, tenancy — each relying only on those below, with no package of a kernel; the core of a project is its own domain package, which doesn't re-export the layers; each package keeps its own error codes; and the order in which the layers are released. Read before adding a package of code, moving code between packages, or planning a release of code.
 status: accepted
 date: 2026-12-17
-related: [docs/decisions/0001-code-and-method.md, docs/decisions/0002-repository-of-its-own.md, docs/decisions/0032-open-markets-and-languages.md, docs/decisions/0035-kit-before-its-first-release.md, docs/decisions/0036-dates-and-times.md, docs/decisions/0037-money.md, docs/decisions/0040-moving-values-and-i18n.md, docs/decisions/0041-packages-built-by-tsc.md, docs/packaging.md]
+related: [docs/decisions/0001-code-and-method.md, docs/decisions/0002-repository-of-its-own.md, docs/decisions/0032-open-markets-and-languages.md, docs/decisions/0035-kit-before-its-first-release.md, docs/decisions/0036-dates-and-times.md, docs/decisions/0037-money.md, docs/decisions/0040-moving-values-and-i18n.md, docs/decisions/0041-packages-built-by-tsc.md, docs/decisions/0043-package-boundaries.md, docs/packaging.md]
 ---
 
 # 0031. The code comes in layers, and there is no package of a kernel
