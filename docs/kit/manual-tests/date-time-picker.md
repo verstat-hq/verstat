@@ -17,7 +17,7 @@ The component: [DateTimePicker](../../../packages/ui/docs/components/date-time-p
 | 2 | Open the list of the minutes | The minutes go **one by one** (00, 01, 02…), not by five |
 | 3 | Choose a date and a time, apply | The field shows the date and the time; opening it again shows **the same month and the same time** |
 | 4 | Save the record and read it back from the API | The same moment came back: the time entered is taken in the tenant's zone, not in UTC |
-| 5 | Choose only a date, leaving the time alone | The time is set by itself (the current one or midnight), and the field applies without an error |
+| 5 | Choose only a date, leaving the time alone | The time is set by itself to 09:00, and the field applies without an error |
 
 ## Where the cases came from
 
