@@ -3,7 +3,7 @@ type: decision
 description: Interfaces are translated with react-i18next, on i18next and its detector of the browser's language; keys are in camelCase, the keys that every module shares sit in a common namespace, and a key isn't repeated across namespaces. Read before choosing how an interface is translated, or adding a key or a namespace.
 status: accepted
 date: 2026-07-19
-related: [docs/decisions/0039-languages.md, docs/decisions/0034-strings-of-the-kit.md, docs/decisions/0040-moving-values-and-i18n.md]
+related: [docs/decisions/0039-languages.md, docs/decisions/0034-strings-of-the-kit.md, docs/decisions/0040-moving-values-and-i18n.md, docs/decisions/0044-rules-a-package-brings.md]
 ---
 
 # 0038. Interfaces are translated with react-i18next
@@ -63,7 +63,7 @@ The languages, the main and the fallback one, and the namespaces of an applicati
 - A mature library: namespaces for modules, fallback languages out of the box, and keys checked by their types.
 - About 40 KB in the bundle of an application, acceptable for a single-page application.
 - The files of translations, in JSON, are easy to keep by hand and to process by tools.
-- The rules of keys reach a project as rules of `@verstat/i18n` in its release after the first; until then they live in the products ([0040](0040-moving-values-and-i18n.md)).
+- The rules of keys reach a project with the first release of `@verstat/i18n`, in the digest of its rules: in camelCase, the shared keys in `common`, and a key not repeated in another namespace ([0044](0044-rules-a-package-brings.md)).
 
 ## History
 
@@ -71,3 +71,4 @@ The languages, the main and the fallback one, and the namespaces of an applicati
 - 2026-08-22: marked there: the pair of languages and the set of namespaces are parameters of that product, not an obligation of the framework, and another product sets its own.
 - 2026-09-17: the languages were decided on their own ([0039](0039-languages.md)), and this record kept the library and the rules of keys.
 - 2026-12-18: moved to the framework with the code of i18n ([0040](0040-moving-values-and-i18n.md)).
+- 2026-12-22: the maintainer put the rules of keys into the digest of `@verstat/i18n`, which comes with its first release ([0044](0044-rules-a-package-brings.md)). Until then this record had them reach a project in the release after the first.

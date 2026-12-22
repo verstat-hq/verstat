@@ -50,7 +50,7 @@ The table of abbreviations, `DURATION_UNIT_LABELS`, doesn't move: what is standa
 
 The first release of `@verstat/i18n` goes out without the check of translations. The next release brings it, before the front end of a new product starts on the kit: the rule against text in the markup is assembled for the project from the parts the package gives ([0033](0033-checks-as-parts.md)).
 
-The rules of translations go out with the first release, as the digest of the package, `AGENTS.md` ([0044](0044-rules-a-package-brings.md)): text for people only by the keys of a dictionary, a key in every language of the product's set at once, and a dictionary registered before it is used. The conventions of the keys — camelCase, and the keys every module shares in a common namespace ([0038](0038-react-i18next.md)) — are not in the digest.
+The rules of translations go out with the first release, as the digest of the package, `AGENTS.md` ([0044](0044-rules-a-package-brings.md)): text for people only by the keys of a dictionary, a key in every language of the product's set at once, and a dictionary registered before it is used. With them go the rules of keys ([0038](0038-react-i18next.md)): keys in camelCase, the keys every module shares in the namespace `common`, and a key not repeated in another namespace (the maintainer, 2026-12-22).
 
 Until the next release the rules have no check. Where the settings of the check live is decided when it is prepared: `verstat.config.json` of the method rejects keys it doesn't know. The repository the framework came from runs its own check until it connects the packages.
 
@@ -83,3 +83,4 @@ Two checks hold it:
 ## History
 
 - 2026-12-22: the rules of translations came forward to the first release of `@verstat/i18n`, as the digest of the package, with three rules ([0044](0044-rules-a-package-brings.md)). Until then this record put them into the release after the first, together with the check, as four: a key in every language at once, no text in the markup, keys in camelCase, and the shared keys in a common namespace.
+- 2026-12-22: the maintainer added the three rules of keys to the digest, as the agent recommended: they say how the agent of a project writes keys in its product, and hold in any project. Until then this record left them out of the digest.

@@ -3,7 +3,7 @@ type: decision
 description: A package that requires a way of working brings it into a project in four parts — the digest of its rules, AGENTS.md, which every session of the project imports; the full text of the rules in its documents; the details of a check where a machine can hold a rule; and the steps of installation that import the digest and turn the check on — with only what the agent of a project does or doesn't do in its product, and what holds in any project, in the digest; and what the digests of i18n, ui and values say. Read before giving a package rules, or changing the digest of i18n, ui or values.
 status: accepted
 date: 2026-12-22
-related: [docs/decisions/0007-connecting-a-project.md, docs/decisions/0011-checks-and-the-gate-in-the-method.md, docs/decisions/0033-checks-as-parts.md, docs/decisions/0040-moving-values-and-i18n.md, docs/decisions/0043-package-boundaries.md, docs/packaging.md, docs/writing-rules.md]
+related: [docs/decisions/0007-connecting-a-project.md, docs/decisions/0011-checks-and-the-gate-in-the-method.md, docs/decisions/0033-checks-as-parts.md, docs/decisions/0038-react-i18next.md, docs/decisions/0040-moving-values-and-i18n.md, docs/decisions/0043-package-boundaries.md, docs/packaging.md, docs/writing-rules.md]
 ---
 
 # 0044. A package brings its rules: a digest, their full text, a check, and the steps that connect them
@@ -39,7 +39,7 @@ The digest holds only what the agent of a project does or doesn't do in the code
 
 What the digests say:
 
-- **i18n:** text for people is written only by the keys of a dictionary; a key is added in every language of the product's set at once; a dictionary is registered before it is used. The check — text in the markup, the same keys in every language, a dictionary that is not registered — comes, as decided, with the release after the first, and is not written now.
+- **i18n:** text for people is written only by the keys of a dictionary; a key is added in every language of the product's set at once; a dictionary is registered before it is used. And the rules of keys ([0038](0038-react-i18next.md)): a key is written in camelCase; a key that every module shares goes into the namespace `common`; a key isn't repeated in another namespace. The check — text in the markup, the same keys in every language, a dictionary that is not registered — comes, as decided, with the release after the first, and is not written now.
 - **ui:** colors are written only by the semantic roles of the kit, with no hex, no `rgb()` and no raw palette of Tailwind; radii only by their roles. The full text is in the document of the kit, `ui.md`, with every role of its CSS — the 35 roles of color, the 12 colors of charts, the 4 radii, the 5 shadows, the curves of motion and the font — which is also the reference a product needs for its palette. The icons need no rule: the root of the kit doesn't export them.
 - **values:** a date for a person is shown in the tenant's time zone, not the device's. Its check is the plugin of Biome that the package already gives, described in the full text; the digest doesn't name it, since the message of the plugin says what to write instead.
 
@@ -51,3 +51,7 @@ Not chosen: an installation that copies the rules into the project's own rules.
 - This repository installs its packages from the workspace, so its root `AGENTS.md` imports the three digests too.
 - Until the check of translations comes, the digest of i18n is a rule without a check.
 - The rule of the kit has no check: none was decided.
+
+## History
+
+- 2026-12-22: the maintainer added the rules of keys to the digest of i18n, as the agent recommended: they say how the agent of a project writes keys in its product, and hold in any project. Until then the digest of i18n had the three rules of text alone.
