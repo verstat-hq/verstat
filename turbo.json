@@ -11,6 +11,9 @@
 		},
 		"test": {
 			"dependsOn": ["^build"]
+		},
+		"package-boundaries#test": {
+			"cache": false
 		}
 	}
 }

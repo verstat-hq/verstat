@@ -400,6 +400,21 @@ importers:
         specifier: ^7.0.2
         version: 7.0.2
 
+  tools/package-boundaries:
+    devDependencies:
+      '@types/node':
+        specifier: ^24.19.5
+        version: 24.19.5
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+      vite:
+        specifier: ^8.4.2
+        version: 8.4.2(@types/node@24.19.5)(yaml@2.9.1)
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@24.19.5)(happy-dom@15.11.7)(vite@8.4.2(@types/node@24.19.5)(yaml@2.9.1))
+
   tools/release-notes:
     devDependencies:
       '@types/node':

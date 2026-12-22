@@ -32,6 +32,15 @@ A package depends only on the packages below it, and the packages of one level k
 | `@verstat/ui` | 2 |
 | `@verstat/method` | apart |
 
+The test of the boundaries, `tools/package-boundaries`, reads this table, and fails in the gate when a `@verstat` package of `packages/`:
+
+- declares in its `package.json` — in any kind of dependency — a `@verstat` package that is not below it, or one the table doesn't place;
+- imports one in its code or its CSS, its tests included, whether its `package.json` declares it or not;
+- reaches a file outside its own directory by a relative path, such as `../../values/src` in an import or in a `@source` of CSS;
+- has no row in the table, or the table has a row for a package that doesn't exist.
+
+The test reads the table by its form: a row per package, its name in a code span, and its level, a number or `apart`. Lines of comments are not read, since a comment names a path where it explains why the code doesn't take it. The test reads every package, so its task runs without the cache of Turborepo.
+
 ## The cards
 
 ### `@verstat/values`

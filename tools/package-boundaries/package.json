@@ -1,0 +1,17 @@
+{
+	"name": "package-boundaries",
+	"version": "0.0.0",
+	"private": true,
+	"description": "The test of this repository that holds the boundaries of the packages: every @verstat package of packages/ declares and imports only the packages below it, by the levels of docs/package-boundaries.md, and reaches no file outside itself by a relative path.",
+	"type": "module",
+	"scripts": {
+		"check": "tsc",
+		"test": "vitest run"
+	},
+	"devDependencies": {
+		"@types/node": "^24.19.5",
+		"typescript": "^7.0.2",
+		"vite": "^8.4.2",
+		"vitest": "^5.1.2"
+	}
+}
