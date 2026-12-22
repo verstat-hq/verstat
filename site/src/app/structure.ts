@@ -1,0 +1,161 @@
+/**
+ * The structure of the site: its workspaces, their modules and, in the kit, their tabs, by
+ * identifier. It is the one source of the addresses: the navigation takes its items from here, the
+ * registry of pages its keys, and the build of a version its copies of `index.html`.
+ *
+ * Plain data with no imports: the build of a version reads it outside the application.
+ *
+ * The rules, held by `nav.test.ts`: a workspace has three to five modules, since the bottom
+ * navigation of a phone shows five and one or two buttons there look bare; only the modules of the
+ * kit have tabs; a group of components starts with its overview.
+ */
+
+export interface ModuleShape {
+	readonly id: string;
+	/** The tabs of a module of the kit; a module elsewhere is a page itself. */
+	readonly tabs?: readonly string[];
+}
+
+export interface WorkspaceShape {
+	readonly id: string;
+	readonly modules: readonly ModuleShape[];
+}
+
+/** The workspace of the kit, the only one whose modules have tabs. */
+export const KIT_WORKSPACE = "kit";
+
+/** The first tab of every group of components of the kit: the grid of the group. */
+export const OVERVIEW_TAB = "overview";
+
+/** The modules of the kit that are groups of its components, each starting with its overview. */
+export const COMPONENT_GROUPS = ["input", "dates", "display", "overlays"] as const;
+
+export const STRUCTURE: readonly WorkspaceShape[] = [
+	{
+		id: "verstat",
+		modules: [{ id: "about" }, { id: "start" }, { id: "packages" }, { id: "whats-new" }],
+	},
+	{
+		id: "method",
+		modules: [{ id: "how-it-works" }, { id: "rules" }, { id: "command" }, { id: "install" }],
+	},
+	{
+		id: "values",
+		modules: [{ id: "dates" }, { id: "money" }, { id: "other" }],
+	},
+	{
+		id: "i18n",
+		modules: [{ id: "languages" }, { id: "dictionaries" }, { id: "text" }, { id: "rules" }],
+	},
+	{
+		id: KIT_WORKSPACE,
+		modules: [
+			{
+				id: "foundations",
+				tabs: ["colors", "shape-and-type", "theme-and-palette", "icons", "environment"],
+			},
+			{
+				id: "input",
+				tabs: [
+					OVERVIEW_TAB,
+					"button",
+					"icon-button",
+					"floating-toolbar",
+					"input",
+					"number-input",
+					"phone-input",
+					"textarea",
+					"slider",
+					"range-slider",
+					"switch",
+					"form-section",
+					"form-field",
+					"select",
+					"segmented-control",
+					"radio",
+					"checkbox",
+					"color-picker",
+				],
+			},
+			{
+				id: "dates",
+				tabs: [
+					OVERVIEW_TAB,
+					"date-picker",
+					"date-time-picker",
+					"date-time-range-picker",
+					"time-picker",
+					"duration-picker",
+					"calendar-grid",
+					"picker-wrapper",
+				],
+			},
+			{
+				id: "display",
+				tabs: [
+					OVERVIEW_TAB,
+					"card",
+					"alert",
+					"badge",
+					"chip",
+					"count",
+					"tooltip",
+					"table",
+					"virtual-list",
+					"time-series-chart",
+					"preview-section",
+					"logo",
+					"tabs",
+					"tab-view",
+				],
+			},
+			{
+				id: "overlays",
+				tabs: [
+					OVERVIEW_TAB,
+					"popover",
+					"bottom-sheet",
+					"modal",
+					"confirm",
+					"dialog-shell",
+					"form-shell",
+					"side-drawer",
+					"preview-shell",
+					"preview-action-bar",
+					"update-prompt-modal",
+					"error-boundary",
+					"app-shell",
+					"desktop-sidebar",
+					"mobile-top-header",
+					"mobile-sub-tab-bar",
+					"mobile-bottom-nav",
+					"system-menu-sheet",
+					"theme-toggle",
+					"language-toggle",
+				],
+			},
+		],
+	},
+];
+
+/** Where the first page of the site and every unknown address lead. */
+export const DEFAULT_PATH = "/verstat/about";
+
+/** Every address of the site, such as `/verstat/about` and `/kit/input/button`. */
+export function sitePaths(structure: readonly WorkspaceShape[] = STRUCTURE): string[] {
+	return structure.flatMap((workspace) =>
+		workspace.modules.flatMap((module) =>
+			module.tabs
+				? module.tabs.map((tab) => `/${workspace.id}/${module.id}/${tab}`)
+				: [`/${workspace.id}/${module.id}`],
+		),
+	);
+}
+
+/** The components of the kit, by the tab of each in its group: `date-picker`. */
+export function kitComponents(structure: readonly WorkspaceShape[] = STRUCTURE): string[] {
+	const kit = structure.find((workspace) => workspace.id === KIT_WORKSPACE);
+	return (kit?.modules ?? [])
+		.filter((module) => (COMPONENT_GROUPS as readonly string[]).includes(module.id))
+		.flatMap((module) => (module.tabs ?? []).filter((tab) => tab !== OVERVIEW_TAB));
+}

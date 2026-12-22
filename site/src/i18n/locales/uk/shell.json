@@ -1,0 +1,10 @@
+{
+	"versions": "Версії сайту",
+	"versionOf": "Версія {{name}}",
+	"next": "next",
+	"latest": "остання",
+	"notRelease": "Ця збірка — не випуск: вона показує стан `main`.",
+	"notReleaseAt": "Ця збірка — не випуск: вона показує `main` на `{{commit}}`.",
+	"newerRelease": "Вийшов новіший випуск: {{version}}.",
+	"openNewer": "Відкрити його"
+}

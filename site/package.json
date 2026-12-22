@@ -1,0 +1,38 @@
+{
+	"name": "verstat-site",
+	"version": "0.0.0",
+	"private": true,
+	"description": "The framework's site: the stands of the kit and the pages of the packages of a release, built for each release.",
+	"type": "module",
+	"scripts": {
+		"dev": "vite",
+		"check": "tsc --noEmit -p tsconfig.json",
+		"test": "vitest run",
+		"build": "vite build && node scripts/build-version.ts"
+	},
+	"dependencies": {
+		"@verstat/i18n": "workspace:*",
+		"@verstat/ui": "workspace:*",
+		"@verstat/values": "workspace:*",
+		"i18next": "^26.3.6",
+		"react": "^19.2.7",
+		"react-dom": "^19.2.7",
+		"react-i18next": "^17.0.10",
+		"react-router": "^7.18.8",
+		"zod": "^4.4.3"
+	},
+	"devDependencies": {
+		"@tailwindcss/vite": "^4.3.5",
+		"@testing-library/dom": "^10.4.1",
+		"@testing-library/react": "^16.3.2",
+		"@types/node": "^24.19.5",
+		"@types/react": "^19.2.17",
+		"@types/react-dom": "^19.2.3",
+		"@vitejs/plugin-react": "~6.3.1",
+		"happy-dom": "^15.11.7",
+		"tailwindcss": "^4.3.5",
+		"typescript": "^7.0.2",
+		"vite": "^8.4.2",
+		"vitest": "^5.1.2"
+	}
+}

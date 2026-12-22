@@ -1,0 +1,99 @@
+import { useTranslation } from "@verstat/i18n";
+import type { NavWorkspaceItem } from "@verstat/ui";
+import {
+	BookA,
+	BookOpen,
+	Boxes,
+	CalendarDays,
+	Coins,
+	Compass,
+	Download,
+	Hash,
+	Languages,
+	LayoutGrid,
+	ListChecks,
+	type LucideIcon,
+	Palette,
+	Play,
+	ScrollText,
+	Shapes,
+	Sparkles,
+	SquareStack,
+	Terminal,
+	TextCursorInput,
+	Workflow,
+} from "@verstat/ui/icons";
+import { useMemo } from "react";
+import { STRUCTURE } from "./structure";
+
+const WORKSPACE_ICONS: Readonly<Record<string, LucideIcon>> = {
+	verstat: Compass,
+	method: ListChecks,
+	values: Coins,
+	i18n: Languages,
+	kit: Shapes,
+};
+
+const MODULE_ICONS: Readonly<Record<string, LucideIcon>> = {
+	"verstat/about": BookOpen,
+	"verstat/start": Play,
+	"verstat/packages": Boxes,
+	"verstat/whats-new": Sparkles,
+	"method/how-it-works": Workflow,
+	"method/rules": ScrollText,
+	"method/command": Terminal,
+	"method/install": Download,
+	"values/dates": CalendarDays,
+	"values/money": Coins,
+	"values/other": Hash,
+	"i18n/languages": Languages,
+	"i18n/dictionaries": BookA,
+	"i18n/text": TextCursorInput,
+	"i18n/rules": ListChecks,
+	"kit/foundations": Palette,
+	"kit/input": TextCursorInput,
+	"kit/dates": CalendarDays,
+	"kit/display": LayoutGrid,
+	"kit/overlays": SquareStack,
+};
+
+/** The key of an identifier in a dictionary, in camelCase: `whats-new` → `whatsNew`. */
+export function keyOf(id: string): string {
+	return id.replace(/-([a-z0-9])/g, (_, letter: string) => letter.toUpperCase());
+}
+
+/** The keys of the labels of an item of the navigation in the dictionary `nav`. */
+export const navKeys = {
+	workspace: (workspace: string): string => `workspace.${keyOf(workspace)}`,
+	module: (workspace: string, module: string): string =>
+		`module.${keyOf(workspace)}.${keyOf(module)}`,
+	tab: (tab: string): string => `tab.${keyOf(tab)}`,
+};
+
+/**
+ * The navigation of the site, built from its structure: a workspace is the framework or a package
+ * of the release, a module a part of it, and, in the kit only, a tab a page. Its labels are keys
+ * of the dictionary `nav`, the names of the components among them.
+ */
+export function buildNav(label: (key: string) => string): NavWorkspaceItem[] {
+	return STRUCTURE.map((workspace) => ({
+		id: workspace.id,
+		label: label(navKeys.workspace(workspace.id)),
+		icon: WORKSPACE_ICONS[workspace.id],
+		modules: workspace.modules.map((module) => ({
+			id: module.id,
+			label: label(navKeys.module(workspace.id, module.id)),
+			icon: MODULE_ICONS[`${workspace.id}/${module.id}`] ?? Shapes,
+			...(module.tabs
+				? { tabs: module.tabs.map((tab) => ({ id: tab, label: label(navKeys.tab(tab)) })) }
+				: {}),
+		})),
+	}));
+}
+
+/** The navigation in the current language: built again when the language changes. */
+export function useNav(): NavWorkspaceItem[] {
+	const { t } = useTranslation("nav");
+
+	return useMemo(() => buildNav((key) => t(key as never)), [t]);
+}

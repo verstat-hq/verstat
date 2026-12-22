@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@import "@verstat/ui/globals.css";
+
+/* The site has no palette of its own: it shows the kit on its neutral default, as a product gets it
+   before it brings its own palette (docs/decisions/0056-framework-site.md). */

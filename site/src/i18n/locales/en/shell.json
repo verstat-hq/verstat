@@ -1,0 +1,10 @@
+{
+	"versions": "Versions of the site",
+	"versionOf": "Version {{name}}",
+	"next": "next",
+	"latest": "latest",
+	"notRelease": "This build is not a release: it shows the state of `main`.",
+	"notReleaseAt": "This build is not a release: it shows `main` at `{{commit}}`.",
+	"newerRelease": "A newer release is out: {{version}}.",
+	"openNewer": "Open it"
+}

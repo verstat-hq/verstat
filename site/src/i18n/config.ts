@@ -1,0 +1,113 @@
+import { AppLanguage, setupI18n } from "@verstat/i18n";
+import { brandStorageKey, uiLocales } from "@verstat/ui";
+import enCommon from "./locales/en/common.json";
+import enI18nDictionaries from "./locales/en/i18nDictionaries.json";
+import enI18nLanguages from "./locales/en/i18nLanguages.json";
+import enI18nRules from "./locales/en/i18nRules.json";
+import enI18nText from "./locales/en/i18nText.json";
+import enKitDates from "./locales/en/kitDates.json";
+import enKitDisplay from "./locales/en/kitDisplay.json";
+import enKitFoundations from "./locales/en/kitFoundations.json";
+import enKitInput from "./locales/en/kitInput.json";
+import enKitOverlays from "./locales/en/kitOverlays.json";
+import enMethodCommand from "./locales/en/methodCommand.json";
+import enMethodHowItWorks from "./locales/en/methodHowItWorks.json";
+import enMethodInstall from "./locales/en/methodInstall.json";
+import enMethodRules from "./locales/en/methodRules.json";
+import enNav from "./locales/en/nav.json";
+import enShell from "./locales/en/shell.json";
+import enShowcase from "./locales/en/showcase.json";
+import enValuesDates from "./locales/en/valuesDates.json";
+import enValuesMoney from "./locales/en/valuesMoney.json";
+import enValuesOther from "./locales/en/valuesOther.json";
+import enVerstatAbout from "./locales/en/verstatAbout.json";
+import enVerstatPackages from "./locales/en/verstatPackages.json";
+import enVerstatStart from "./locales/en/verstatStart.json";
+import enVerstatWhatsNew from "./locales/en/verstatWhatsNew.json";
+import ukCommon from "./locales/uk/common.json";
+import ukI18nDictionaries from "./locales/uk/i18nDictionaries.json";
+import ukI18nLanguages from "./locales/uk/i18nLanguages.json";
+import ukI18nRules from "./locales/uk/i18nRules.json";
+import ukI18nText from "./locales/uk/i18nText.json";
+import ukKitDates from "./locales/uk/kitDates.json";
+import ukKitDisplay from "./locales/uk/kitDisplay.json";
+import ukKitFoundations from "./locales/uk/kitFoundations.json";
+import ukKitInput from "./locales/uk/kitInput.json";
+import ukKitOverlays from "./locales/uk/kitOverlays.json";
+import ukMethodCommand from "./locales/uk/methodCommand.json";
+import ukMethodHowItWorks from "./locales/uk/methodHowItWorks.json";
+import ukMethodInstall from "./locales/uk/methodInstall.json";
+import ukMethodRules from "./locales/uk/methodRules.json";
+import ukNav from "./locales/uk/nav.json";
+import ukShell from "./locales/uk/shell.json";
+import ukShowcase from "./locales/uk/showcase.json";
+import ukValuesDates from "./locales/uk/valuesDates.json";
+import ukValuesMoney from "./locales/uk/valuesMoney.json";
+import ukValuesOther from "./locales/uk/valuesOther.json";
+import ukVerstatAbout from "./locales/uk/verstatAbout.json";
+import ukVerstatPackages from "./locales/uk/verstatPackages.json";
+import ukVerstatStart from "./locales/uk/verstatStart.json";
+import ukVerstatWhatsNew from "./locales/uk/verstatWhatsNew.json";
+
+/**
+ * English is the default and the fallback language, Ukrainian the second: the site is for
+ * developers, whatever the languages of the products (docs/decisions/0056-framework-site.md).
+ */
+export const SUPPORTED_LANGUAGES = [AppLanguage.En, AppLanguage.Uk] as const;
+export const DEFAULT_LANGUAGE = AppLanguage.En;
+
+/** The namespace of `t("key")` without a namespace: the keys every module shares. */
+export const DEFAULT_NAMESPACE = "common";
+
+/**
+ * The dictionaries of the site, a namespace for each module, the keys of a page under its name:
+ * `kitInput` → `button.lead`. And the kit's own dictionary, `ui`. An object, not an array: it serves
+ * the setup below and the types of `i18next.d.ts`.
+ */
+export const resources = {
+	ui: uiLocales,
+	common: { en: enCommon, uk: ukCommon },
+	nav: { en: enNav, uk: ukNav },
+	shell: { en: enShell, uk: ukShell },
+	showcase: { en: enShowcase, uk: ukShowcase },
+	verstatAbout: { en: enVerstatAbout, uk: ukVerstatAbout },
+	verstatStart: { en: enVerstatStart, uk: ukVerstatStart },
+	verstatPackages: { en: enVerstatPackages, uk: ukVerstatPackages },
+	verstatWhatsNew: { en: enVerstatWhatsNew, uk: ukVerstatWhatsNew },
+	methodHowItWorks: { en: enMethodHowItWorks, uk: ukMethodHowItWorks },
+	methodRules: { en: enMethodRules, uk: ukMethodRules },
+	methodCommand: { en: enMethodCommand, uk: ukMethodCommand },
+	methodInstall: { en: enMethodInstall, uk: ukMethodInstall },
+	valuesDates: { en: enValuesDates, uk: ukValuesDates },
+	valuesMoney: { en: enValuesMoney, uk: ukValuesMoney },
+	valuesOther: { en: enValuesOther, uk: ukValuesOther },
+	i18nLanguages: { en: enI18nLanguages, uk: ukI18nLanguages },
+	i18nDictionaries: { en: enI18nDictionaries, uk: ukI18nDictionaries },
+	i18nText: { en: enI18nText, uk: ukI18nText },
+	i18nRules: { en: enI18nRules, uk: ukI18nRules },
+	kitFoundations: { en: enKitFoundations, uk: ukKitFoundations },
+	kitInput: { en: enKitInput, uk: ukKitInput },
+	kitDates: { en: enKitDates, uk: ukKitDates },
+	kitDisplay: { en: enKitDisplay, uk: ukKitDisplay },
+	kitOverlays: { en: enKitOverlays, uk: ukKitOverlays },
+} as const;
+
+/** The form of the resources for i18next: English, the default language, holds the full set of keys. */
+export type AppResources = {
+	[Namespace in keyof typeof resources]: (typeof resources)[Namespace]["en"];
+};
+
+const i18n = setupI18n({
+	supportedLngs: [...SUPPORTED_LANGUAGES],
+	defaultLng: DEFAULT_LANGUAGE,
+	fallbackLng: DEFAULT_LANGUAGE,
+	// Made of the prefix of the brand, so `app/configure` is imported before this module.
+	storageKey: brandStorageKey("language"),
+	namespaces: Object.entries(resources).map(([ns, nsResources]) => ({
+		ns,
+		resources: nsResources,
+	})),
+	defaultNS: DEFAULT_NAMESPACE,
+});
+
+export default i18n;

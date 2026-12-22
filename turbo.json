@@ -14,6 +14,24 @@
 		},
 		"package-boundaries#test": {
 			"cache": false
+		},
+		"verstat-site#build": {
+			"dependsOn": ["^build"],
+			"inputs": [
+				"$TURBO_DEFAULT$",
+				"$TURBO_ROOT$/packages/*/package.json",
+				"$TURBO_ROOT$/packages/*/CHANGELOG.md",
+				"$TURBO_ROOT$/docs/kit/manual-tests/*.md"
+			],
+			"outputs": ["dist/**"]
+		},
+		"verstat-site#check": {
+			"dependsOn": ["^build"],
+			"inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/packages/*/package.json"]
+		},
+		"verstat-site#test": {
+			"dependsOn": ["^build"],
+			"cache": false
 		}
 	}
 }
