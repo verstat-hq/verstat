@@ -23,6 +23,7 @@ If `node_modules/@verstat/method/AGENTS.md` does not exist, run `pnpm install` f
 Where a rule of this repository contradicts a rule of Verstat, the rule of this repository wins.
 
 @node_modules/@verstat/method/AGENTS.md
+@node_modules/@verstat/values/AGENTS.md
 @docs/MAP.md
 
 ### Only on the user's word

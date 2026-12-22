@@ -1,6 +1,6 @@
 ---
 type: guide
-description: How the agent adds @verstat/values to a project — the package at the exact version of the project's other Verstat packages, zod from the project, the check against the time zone of the device in a project that lints with Biome, and how to check that it works. Read when the user asks to add the value types of Verstat to a project.
+description: How the agent adds @verstat/values to a project — the package at the exact version of the project's other Verstat packages, zod from the project, the import of the digest of its rules, the check against the time zone of the device in a project that lints with Biome, and how to check that it works. Read when the user asks to add the value types of Verstat to a project.
 related: [node_modules/@verstat/values/docs/values.md]
 ---
 
@@ -13,8 +13,7 @@ related: [node_modules/@verstat/values/docs/values.md]
 1. Add it to every package of the project that uses it, such as a domain package, a server or a front end. Add it as a dependency, not a development dependency, at the exact version of the project's other `@verstat` packages, without `^` or `~`: `pnpm add --save-exact @verstat/values@<version>`, or the same with the project's package manager. All `@verstat` packages of a project stay at one exact version, so that the framework changes only through a deliberate update; where `@verstat/method` is installed, `verstat check` fails otherwise.
 2. zod comes from the project: it is a peer dependency, so that the project's schemas and the package's are of one copy of zod. If a package that uses `@verstat/values` doesn't have zod 4, add it: `pnpm add zod`.
 3. The package is an ES module with its types. TypeScript finds them with `"moduleResolution": "bundler"` or `"nodenext"` in the project's `tsconfig.json`.
-
-The package has no digest of rules, so the project's `AGENTS.md` imports nothing for it.
+4. Import the digest of its rules into the project's `AGENTS.md`: the line `@node_modules/@verstat/values/AGENTS.md`, on a line of its own, outside code spans and code blocks, next to the import of the digest of `@verstat/method`. Every session of the project then reads the rule of dates; where `@verstat/method` is installed, `verstat check` fails without the line.
 
 ## 2. The check against the time zone of the device
 

@@ -10,6 +10,8 @@ A moment is kept in UTC and shown in the time zone it belongs to, such as the ti
 
 `@verstat/values` gives a plugin of Biome that makes a call of any of the four an error: `node_modules/@verstat/values/biome/no-device-timezone.grit`. The framework gives the plugin, and the agent of a project turns it on where the project needs it; the project's lint runs it, and the gate runs the lint.
 
+This is the full text of the rule in the digest of the package, `node_modules/@verstat/values/AGENTS.md`, which every session of a project reads: a date or a time for a person is shown in the time zone it belongs to, not the device's.
+
 ## Turning it on
 
 In the project's `biome.json`, add an override for the code of applications, the code that shows dates to people:
