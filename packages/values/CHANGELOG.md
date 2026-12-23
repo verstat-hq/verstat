@@ -1,0 +1,7 @@
+# @verstat/values
+
+## 0.1.2
+
+### Patch Changes
+
+- 6053083: The first release: dates and time, durations, money, phone numbers, colors, weights and the codes of countries, currencies and time zones, each with its zod schema and the functions that count and format it.

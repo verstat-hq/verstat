@@ -1,5 +1,14 @@
 # @verstat/method
 
+## 0.1.2
+
+### Patch Changes
+
+- a81738d: The digest of the method no longer points to the map of the package and to the procedures to install and to update Verstat: the root map, the template and the check lead there.
+- d20aff6: The installation makes git ignore `node_modules/` before anything is installed: it creates `.gitignore` in a project without one, and checks the one a project has.
+- d20aff6: The installation asks for the name of the project, and whether to commit the installation as one commit.
+- d20aff6: The rule of documentation says that the text of the maps stays in English, while their descriptions come from the headers in the language of the documentation.
+
 ## 0.1.1
 
 ### Patch Changes
