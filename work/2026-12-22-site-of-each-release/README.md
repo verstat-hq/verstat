@@ -30,7 +30,7 @@ The work went on the same day, in a new session, and its commits are on top of t
 - `7ccfe2b` to `8d9a837`, seven commits: the findings of the check before the release, fixed, each named in [0035](../../docs/decisions/0035-kit-before-its-first-release.md).
 - After them, step 6: the workflow that publishes the site, `.github/workflows/site.yml`, with `site/scripts/publishing.ts` and its tests: [the site](../../site/README.md#the-publishing). It was run on 2026-12-23 against a repository in a temporary directory, by the same commands: with no release and no branch; with a release 0.1.2 of the four packages, made by `version-packages`; the same again; and with 0.1.3 beside it. What came out was opened in the browser under a subdirectory, as on Pages. A release adds about 0.6 MB to the branch. Pages and the ruleset `site-builds` were enabled on the same day: `docs/git.md`. The first run on GitHub followed the push of `e1b82e5` and passed: with no release to build, it made the branch with the three files of the root, and deployed `next`. On the site at the address of Pages, the root, a deep link, an address without a version, a page that isn't there and the switcher of versions were checked in the browser, the stand of `PhoneInput` at the width of a phone too. The sites of releases followed the same day: that of 0.1.2 by a run by hand, as the tag of the kit was pushed by hand, and that of 0.1.3 by itself.
 
-Steps 1 to 7 and 9 of the plan are done; 8 is not. The three items of "Before deletion" are done in substance — `site/README.md`, `docs/kit/stands.md` and the checklists hold them, read on 2026-12-23 — and stay open on purpose: when every item is ticked, the check requires the directory to be deleted, so they are ticked in the change that deletes it.
+Steps 1 to 7 and 9 of the plan are done; 8 is not. The first three items of "Before deletion" are done in substance — `site/README.md`, `docs/kit/stands.md` and the checklists hold them, read on 2026-12-23 — and stay open on purpose: when every item is ticked, the check requires the directory to be deleted, so they are ticked in the change that deletes it.
 
 ### The checks
 
@@ -43,8 +43,8 @@ Steps 1 to 7 and 9 of the plan are done; 8 is not. The three items of "Before de
 The five of the report of 2026-12-22, with the recommendations of this session:
 
 1. **The deletion of `packages/ui/src/utils/use-is-mobile.ts`**, a file this task didn't create, by the maintainer's decision that `useIsMobile` leaves the kit and its root. Recommended: keep it deleted; the agent of the extraction holds that the decision covers it.
-2. **The columns of `FormSection`.** `columns={2}` lays out by `md:`, a width of 768 px, so a tablet in portrait of that width gets two columns under the navigation of a phone. Recommended: give its columns the layout mode, and keep the other 30 variants of width — `sm:` and `xl:`, in six components, listed in 0047 — which lay out by the room there is, not by what a phone is.
-3. **An empty menu.** With no `systemMenuContent` and fewer than two workspaces, ☰ and the handle of the bottom navigation open an empty sheet. Recommended: hide them then, as 0052 hides a degenerate level.
+2. **The columns of `FormSection`.** `columns={2}` lays out by `md:`, a width of 768 px, so a tablet in portrait of that width gets two columns under the navigation of a phone. Recommended: give its columns the layout mode, and keep the other 30 variants of width — `sm:` and `xl:`, in six components, listed in 0047 — which lay out by the room there is, not by what a phone is. Put off on 2026-12-23 until after the release.
+3. **An empty menu.** With no `systemMenuContent` and fewer than two workspaces, ☰ and the handle of the bottom navigation open an empty sheet. Recommended: hide them then, as 0052 hides a degenerate level. Closed on 2026-12-23: the maintainer leaves it as it is, not to bother with it until a product meets a menu that for some reason was left empty.
 4. **`configureLanguageToggle`** stays a setting of the module, or its short labels become a prop. Recommended: keep the setting; a product puts the switch into two places, and declares its labels once.
 5. **`close` in the slot of the menu**, which a subagent added beyond the decision. Recommended: keep it; without it, an item that leads away can't close the menu.
 
@@ -52,7 +52,7 @@ One more, of 2026-12-23, with step 6:
 
 6. **The root of the site while no release has a site.** 0056 says that the root opens the latest release, and nothing of the time before the first one. The workflow leads it to `next`, whose every page says at the top that it is not a release. Recommended: keep it so; the first release takes the root over by itself. It did, at 0.1.2 on 2026-12-23, so the question is only of a site started anew.
 
-The ten findings of the work; those not marked as decided wait for the maintainer:
+The ten findings of the work; those not marked as decided or put off wait for the maintainer. Findings 1, 2, 3 and 7 were put off on 2026-12-23 until after the release, with question 2: each can be added later without breaking anything. These answers of the maintainer, and the one to question 3, came through the agent of the extraction.
 
 1. A class `.dark` on an element doesn't recolor the utilities of Tailwind: the roles in `@theme` resolve on `:root`, and a part of a page in another theme needs `@theme inline`.
 2. Shadows written by size in the kit: `shadow-xs` five times, `shadow-sm` once.
@@ -189,3 +189,4 @@ Done on 2026-12-22 by the same script, which counts in every old stand with the 
 - [ ] How the site is built, how a version is made and how a page is added: `site/README.md`.
 - [ ] Why the builds don't know their address, and what `versions.json` and `routes.json` hold: `site/README.md` and [0056](../../docs/decisions/0056-framework-site.md).
 - [ ] The new addresses of the stands: `docs/kit/stands.md` and the checklists of `docs/kit/manual-tests/`.
+- [ ] What was put off, question 2 and findings 1, 2, 3 and 7, and why an empty menu is left as it is, question 3: no home yet, the decisions of the kit or a task of their own.
