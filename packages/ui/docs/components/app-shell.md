@@ -114,6 +114,7 @@ A workspace has at most five modules. The bottom navigation of a phone shows the
 - **On a phone**, the root is a column exactly as high as the screen, `h-dvh`: the header, the tabs of the module, `main`, the bottom navigation. Only `main` scrolls; the header, the tabs and the navigation are rows of the column, with no `sticky` and no `fixed`.
 - **On a wide screen**, the side panel and `main` stand side by side in a root of `h-screen`, and `main` scrolls too.
 - **A change of the workspace, the module or the tab** scrolls `main` back to the top.
+- **A change of the layout keeps the screen.** When a tablet is turned or a window is narrowed, the panels change around `main`, and `main` stays the same with all that is in it: the text typed, the state of the components, the focus, the scroll. A screen has nothing to save for it. What a screen draws as another tree for a phone, by `useLayoutMode()` of its own, is made anew, as by any condition in React: keep its state above the condition.
 
 ## Behavior
 

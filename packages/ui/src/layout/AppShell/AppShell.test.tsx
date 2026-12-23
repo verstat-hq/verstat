@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { AppLanguage, setupI18n } from "@verstat/i18n";
+import { useState } from "react";
 import { afterEach, beforeAll, describe, expect, it, type MockInstance, vi } from "vitest";
 import {
 	detectEnvironmentState,
@@ -24,6 +25,7 @@ beforeAll(() => {
 
 afterEach(() => {
 	cleanup();
+	vi.useRealTimers();
 	vi.restoreAllMocks();
 	vi.unstubAllEnvs();
 });
@@ -42,15 +44,28 @@ function workspace(id: string, moduleCount: number): NavWorkspaceItem {
 	return { id, label: id, modules };
 }
 
+/** A screen with a field whose text only the DOM holds, and with a state of its own. */
+function Draft(): React.ReactElement {
+	const [count, setCount] = useState(0);
+	return (
+		<>
+			<input aria-label="a note" />
+			<button type="button" onClick={() => setCount(count + 1)}>
+				pressed {count}
+			</button>
+		</>
+	);
+}
+
 /** The shell in a layout mode, with the props of the test. */
 function inShell(
 	layoutMode: LayoutMode,
-	props: Partial<Omit<AppShellProps, "children">> = {},
+	{ children = <div>a screen</div>, ...props }: Partial<AppShellProps> = {},
 ): React.ReactElement {
 	return (
 		<EnvironmentContext.Provider value={{ ...detectEnvironmentState(), layoutMode }}>
 			<AppShell workspaces={[]} activeWorkspaceId="" activeModuleId="" {...props}>
-				<div>a screen</div>
+				{children}
 			</AppShell>
 		</EnvironmentContext.Provider>
 	);
@@ -121,6 +136,58 @@ describe("AppShell — the slots on a phone", () => {
 
 		expect(screen.queryByText("the top of the panel")).toBeNull();
 		expect(screen.queryByText("the bottom of the panel")).toBeNull();
+	});
+});
+
+describe("AppShell — a change of the layout, as when a tablet is turned", () => {
+	// With tabs, a phone draws a row more above the working area than a wide screen does.
+	const withTabs = workspace("service", 2);
+	withTabs.modules[0]!.tabs = [
+		{ id: "open", label: "Open" },
+		{ id: "done", label: "Done" },
+	];
+	const NAVIGATION = {
+		workspaces: [withTabs],
+		activeWorkspaceId: "service",
+		activeModuleId: "service-1",
+		activeTabId: "open",
+	} satisfies Partial<AppShellProps>;
+
+	it.each([
+		["desktop", "mobile"],
+		["mobile", "desktop"],
+	] as const)("keeps the screen and what was typed in it, from %s to %s and back", (from, to) => {
+		const props = { ...NAVIGATION, children: <Draft /> };
+		const { rerender } = render(inShell(from, props));
+		const main = screen.getByRole("main");
+		const note = screen.getByLabelText<HTMLInputElement>("a note");
+		fireEvent.click(screen.getByRole("button", { name: "pressed 0" }));
+		note.focus();
+		note.value = "half a sentence";
+
+		for (const layoutMode of [to, from]) {
+			rerender(inShell(layoutMode, props));
+
+			expect(screen.getByRole("main")).toBe(main);
+			expect(screen.getByLabelText("a note")).toBe(note);
+			expect(note.value).toBe("half a sentence");
+			expect(document.activeElement).toBe(note);
+			expect(screen.getByRole("button", { name: "pressed 1" })).toBeTruthy();
+		}
+	});
+
+	it("keeps the place in the scroll, which a change of the section takes to the top", () => {
+		vi.useFakeTimers();
+		const { rerender } = render(inShell("desktop", NAVIGATION));
+		vi.runAllTimers();
+		screen.getByRole("main").scrollTop = 300;
+
+		rerender(inShell("mobile", NAVIGATION));
+		vi.runAllTimers();
+		expect(screen.getByRole("main").scrollTop).toBe(300);
+
+		rerender(inShell("mobile", { ...NAVIGATION, activeTabId: "done" }));
+		expect(screen.getByRole("main").scrollTop).toBe(0);
 	});
 });
 

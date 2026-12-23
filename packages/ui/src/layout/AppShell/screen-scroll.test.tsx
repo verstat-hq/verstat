@@ -72,6 +72,28 @@ describe.each(["desktop", "mobile"] as const)("useScreenOwnsScroll — %s", (lay
 	});
 });
 
+describe("useScreenOwnsScroll — a change of the layout", () => {
+	it("keeps the mode, the padding asked for and the place in the scroll of the screen", () => {
+		const ownScreen = <OwnScrollScreen bottom="edge" />;
+		const { rerender } = render(inShell("desktop", ownScreen));
+		const area = screen.getByText("a table");
+		area.scrollTop = 300;
+
+		for (const layoutMode of ["mobile", "desktop"] as const) {
+			rerender(inShell(layoutMode, ownScreen));
+
+			const { className } = screen.getByRole("main");
+			expect(className).toContain("overflow-hidden");
+			expect(className).toContain("pb-0");
+			expect(screen.getByText("a table")).toBe(area);
+			expect(area.scrollTop).toBe(300);
+		}
+
+		rerender(inShell("mobile", <div>an ordinary screen</div>));
+		expect(screen.getByRole("main").className).toContain("overflow-y-auto");
+	});
+});
+
 describe("useScreenOwnsScroll outside the shell", () => {
 	it("does nothing and doesn't fail", () => {
 		render(<OwnScrollScreen />);

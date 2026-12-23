@@ -78,6 +78,10 @@ export interface AppShellProps {
  * the tabs, `main`, the bottom navigation. So what sticks to the bottom of `main`, such as a
  * floating toolbar, sits above the navigation by itself, with no manual padding for it.
  *
+ * **A change of the layout keeps the screen**: when a tablet is turned, or a window is narrowed, the
+ * panels change around `main`, and what is in it — the text typed, the state, the focus, the scroll —
+ * stays.
+ *
  * **A screen may scroll itself**, with `useScreenOwnsScroll()`: then `main` doesn't scroll, and
  * gives the screen its height. With `{ bottom: "edge" }`, the shell also removes the bottom padding
  * of `main`.
@@ -126,9 +130,6 @@ export function AppShell({
 	// Only in the mode of the screen's own scroll: a `main` that scrolls needs its bottom padding
 	// under the last row.
 	const bottomToEdge = screenOwnsScroll && bottomEdgeClaims > 0;
-	const content = (
-		<ScreenScrollContext.Provider value={screenScroll}>{children}</ScreenScrollContext.Provider>
-	);
 
 	// An empty string means "no active workspace": that is how the screens outside the workspaces
 	// look (the settings of a tenant, the profile). The navigation stays in place: `hideNavigation`
@@ -154,63 +155,88 @@ export function AppShell({
 		return () => clearTimeout(timer);
 	}, [activeWorkspaceId, activeModuleId, activeTabId]);
 
-	// The layout of a phone
-	if (layoutMode === "mobile") {
-		return (
-			// A column exactly as high as the screen: `dvh`, not `vh` — on iOS `100vh` is higher than
-			// the visible area while the bars of Safari are expanded, and the navigation at the bottom
-			// of the column would go past the edge.
-			<div
-				className={cn("flex h-dvh flex-col overflow-hidden bg-surface text-on-surface", className)}
-			>
-				{/* The header of a phone: the label of the current section, no switcher of workspaces */}
+	const isPhone = layoutMode === "mobile";
+
+	// One tree for both layouts: the panels come and go around `main`, which keeps its place among
+	// them. Two trees, one for each layout, made `main` anew when a tablet was turned, and what was
+	// typed on the screen was lost.
+	return (
+		<div
+			className={cn(
+				"flex overflow-hidden bg-surface text-on-surface",
+				// On a phone, a column exactly as high as the screen: `dvh`, not `vh` — on iOS `100vh` is
+				// higher than the visible area while the bars of Safari are expanded, and the navigation
+				// at the bottom of the column would go past the edge.
+				isPhone ? "h-dvh flex-col" : "h-screen w-full",
+				className,
+			)}
+		>
+			{/* The side panel of a wide screen */}
+			{!isPhone && (
+				<DesktopSidebar
+					workspaces={workspaces}
+					activeWorkspaceId={activeWorkspaceId}
+					activeModuleId={activeModuleId}
+					activeTabId={activeTabId}
+					onSelectWorkspace={onSelectWorkspace}
+					onSelectModule={onSelectModule}
+					hideNavigation={hideNavigation}
+					top={sidebarTop}
+					bottom={sidebarBottom}
+				/>
+			)}
+
+			{/* The header of a phone: the label of the current section, no switcher of workspaces */}
+			{isPhone && (
 				<MobileTopHeader
 					title={activeModule?.label}
 					onOpenSystemMenu={() => setIsSystemMenuOpen(true)}
 					trailing={mobileHeaderTrailing}
 				/>
+			)}
 
-				{/* The bar of the tabs of the active module, on a phone */}
-				{!hideNavigation && activeModule?.tabs && (
-					<MobileSubTabBar
-						tabs={activeModule.tabs}
-						activeTabId={activeTabId}
-						variant={mobileTabVariant}
-						onSelectTab={(tabId: string) =>
-							onSelectModule?.(activeWorkspaceId, activeModuleId, tabId)
-						}
-					/>
+			{/* The bar of the tabs of the active module, on a phone */}
+			{isPhone && !hideNavigation && activeModule?.tabs && (
+				<MobileSubTabBar
+					tabs={activeModule.tabs}
+					activeTabId={activeTabId}
+					variant={mobileTabVariant}
+					onSelectTab={(tabId: string) =>
+						onSelectModule?.(activeWorkspaceId, activeModuleId, tabId)
+					}
+				/>
+			)}
+
+			{/* The working area is the only thing that scrolls: the panels stand in the flow around
+			    it, so it needs no padding for the bottom navigation. A screen that scrolls itself
+			    gets its height. */}
+			<main
+				ref={mainRef}
+				className={cn(
+					isPhone ? "min-h-0 flex-1 p-4" : "relative flex-1 p-6",
+					screenOwnsScroll ? "flex min-w-0 flex-col overflow-hidden" : "overflow-y-auto",
+					bottomToEdge && "pb-0",
 				)}
+			>
+				<ScreenScrollContext.Provider value={screenScroll}>{children}</ScreenScrollContext.Provider>
+			</main>
 
-				{/* The working area is the only thing that scrolls: the panels stand in the flow
-				    around it, so it needs no padding for the bottom navigation. A screen that
-				    scrolls itself gets its height. */}
-				<main
-					ref={mainRef}
-					className={cn(
-						"min-h-0 flex-1 p-4",
-						screenOwnsScroll ? "flex min-w-0 flex-col overflow-hidden" : "overflow-y-auto",
-						bottomToEdge && "pb-0",
-					)}
-				>
-					{content}
-				</main>
+			{/* The bottom navigation of a phone: hidden when the user has no tenants, or with
+			    hideNavigation */}
+			{isPhone && !hideNavigation && activeWorkspace && (
+				<MobileBottomNav
+					modules={activeWorkspace.modules}
+					activeModuleId={activeModuleId}
+					onSelectModule={(modId) => {
+						const mod = activeWorkspace.modules.find((m) => m.id === modId);
+						onSelectModule?.(activeWorkspaceId, modId, mod?.tabs?.[0]?.id);
+					}}
+					onOpenSystemMenu={() => setIsSystemMenuOpen(true)}
+				/>
+			)}
 
-				{/* The bottom navigation of a phone: hidden when the user has no tenants, or with
-				    hideNavigation */}
-				{!hideNavigation && activeWorkspace && (
-					<MobileBottomNav
-						modules={activeWorkspace.modules}
-						activeModuleId={activeModuleId}
-						onSelectModule={(modId) => {
-							const mod = activeWorkspace.modules.find((m) => m.id === modId);
-							onSelectModule?.(activeWorkspaceId, modId, mod?.tabs?.[0]?.id);
-						}}
-						onOpenSystemMenu={() => setIsSystemMenuOpen(true)}
-					/>
-				)}
-
-				{/* The one system menu */}
+			{/* The one system menu, on a phone */}
+			{isPhone && (
 				<SystemMenuSheet
 					open={isSystemMenuOpen}
 					onClose={() => setIsSystemMenuOpen(false)}
@@ -221,40 +247,7 @@ export function AppShell({
 				>
 					{systemMenuContent}
 				</SystemMenuSheet>
-			</div>
-		);
-	}
-
-	// The layout of a wide screen
-	return (
-		<div
-			className={cn("flex h-screen w-full overflow-hidden bg-surface text-on-surface", className)}
-		>
-			{/* The side panel */}
-			<DesktopSidebar
-				workspaces={workspaces}
-				activeWorkspaceId={activeWorkspaceId}
-				activeModuleId={activeModuleId}
-				activeTabId={activeTabId}
-				onSelectWorkspace={onSelectWorkspace}
-				onSelectModule={onSelectModule}
-				hideNavigation={hideNavigation}
-				top={sidebarTop}
-				bottom={sidebarBottom}
-			/>
-
-			{/* The working area of a wide screen. A screen that scrolls itself gets its
-			    height. */}
-			<main
-				ref={mainRef}
-				className={cn(
-					"relative flex-1 p-6",
-					screenOwnsScroll ? "flex min-w-0 flex-col overflow-hidden" : "overflow-y-auto",
-					bottomToEdge && "pb-0",
-				)}
-			>
-				{content}
-			</main>
+			)}
 		</div>
 	);
 }
