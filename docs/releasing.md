@@ -117,8 +117,9 @@ The user's npm account needs two-factor authentication before the publication: w
    gh release create "@verstat/<name>@<version>" --verify-tag --title "@verstat/<name>@<version>" --notes-file <the entry>
    ```
 
-7. Check the publication, and report to the user: [checking a publication](#checking-a-publication).
-8. Attach the trusted publisher on npmjs.com when the next release is ready, as above. From then on the workflow publishes the package, and makes its tags and releases.
+7. When the package is the kit, `@verstat/ui`, publish the site of the release: its tag was pushed by hand, after the workflow of the site had run, so run it again, `gh workflow run site.yml`.
+8. Check the publication, and report to the user: [checking a publication](#checking-a-publication).
+9. Attach the trusted publisher on npmjs.com when the next release is ready, as above. From then on the workflow publishes the package, and makes its tags and releases.
 
 ## Checking a publication
 
@@ -127,6 +128,7 @@ After every publication — by the release workflow, or the first publication of
 - **npm has the version:** `npm view @verstat/<name>@<version> version` prints the version of each package published. For a version that npm doesn't have, it fails with `E404`. A new version may wait a few minutes for npm's review: until `npm view` prints it, wait and ask again, and don't call the check failed.
 - **A new project installs it:** in a temporary directory outside this repository, so that the packages come from npm as they do to a project, start a git repository and install the version by its own `node_modules/@verstat/method/docs/install.md`, and each other package published by its own `install.md`; then `verstat check` passes there. Nobody works in that project, so the questions the procedure asks the user don't apply: take pnpm, the lists of the template as they are, and English.
 - **The tag and the GitHub release are there:** `git ls-remote --tags origin "@verstat/<name>@<version>"` names the tag, and `gh release view "@verstat/<name>@<version>"` shows the release named by it.
+- **The site of the release is there,** when the release has the kit: the last run of the workflow of the site passed, `gh run list --workflow site.yml`, and the root of the site opens the site of the new version. The address of the site: `gh api repos/{owner}/{repo}/pages --jq .html_url`.
 
 When a check fails, tell the user, and change nothing that was published without their word. A version on npm can't be replaced: a wrong release is fixed by a new version, a broken version is marked with `npm deprecate`, and a version is unpublished only within 72 hours of its publication, and only on the user's word ([what doesn't change once released](git.md#what-doesnt-change-once-released)).
 
@@ -138,5 +140,6 @@ When a check fails, tell the user, and change nothing that was published without
   2. version runs `pnpm run version-packages`, and opens or updates the release pull request;
   3. pack builds the packages and packs them;
   4. publish publishes the archives that pack made, and pushes the tags of the versions and the GitHub releases. Only this job may ask for the OIDC token of trusted publishing, and it builds nothing.
+- `.github/workflows/site.yml` runs when the release workflow has succeeded on `main`, and by hand. It publishes the site on GitHub Pages: the site of every release that has none yet, built from its tag, and the build of `main` at `/next/`: [the site](../site/README.md#the-publishing). It isn't a part of the release workflow, so that no job there but the one that publishes to npm may ask for an OIDC token, which Pages needs too.
 - The version job opens the release pull request with the workflow's own token, and GitHub lets that token open pull requests only when the organization and the repository allow it: Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests", in the organization `verstat-hq` and then in the repository. Both are allowed, on the user's word on 2026-12-17, and the default token of a workflow stays read-only: [the settings of GitHub](git.md#github-settings-on-the-users-word).
-- Each job declares the permissions it needs. The actions are pinned to full commit SHAs, with the release in a comment, and the repository requires it. The release jobs use no cache of dependencies, so that a poisoned cache can't reach a release.
+- Each job declares the permissions it needs. The actions are pinned to full commit SHAs, with the release in a comment, and the repository requires it. The jobs of the release and of the site use no cache of dependencies, so that a poisoned cache can't reach a release or its site.

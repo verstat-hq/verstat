@@ -1,0 +1,175 @@
+name: Site
+
+# The framework's site on GitHub Pages: the build of every release at /<version>/, and the build of
+# main at /next/. How it is laid out: site/README.md.
+#
+# It runs after the release workflow, which runs on every push to main: by then the gate has passed,
+# and a release has its tags. The tags alone couldn't start it: GitHub starts no workflow for what
+# the token of another workflow pushes. By hand it is run for a release whose tags were pushed by
+# hand. Every run does all there is to do, so a run that failed is made up for by the next one.
+#
+# The builds are made in jobs that may only read. The job that writes the branch site-builds builds
+# nothing and installs nothing, and only the last job may deploy to Pages. No job uses a cache of
+# dependencies, so that a poisoned cache cannot reach a build that is kept for good.
+
+on:
+  # Safe with the rights below: the release workflow runs only on a push to main, and this one takes
+  # its code from main, never from the run that started it.
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+# Each job declares the permissions it needs.
+permissions: {}
+
+jobs:
+  plan:
+    name: Find the releases without a site
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      releases: ${{ steps.plan.outputs.releases }}
+    steps:
+      # Actions are pinned to commit SHAs; the comment names the release.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - id: plan
+        run: |
+          releases=$(node site/scripts/publish.ts missing "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY")
+          echo "releases=$releases" | tee -a "$GITHUB_OUTPUT"
+
+  next:
+    name: Build main
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec turbo run build --filter=verstat-site
+        env:
+          VITE_SITE_COMMIT: ${{ github.sha }}
+      # The name of a build is a directory inside its artifact: download-artifact makes one by the
+      # name of an artifact only when it downloads several.
+      - run: mkdir builds && mv site/dist builds/next
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: build-next
+          path: builds
+          if-no-files-found: error
+          retention-days: 1
+
+  release:
+    name: Build ${{ matrix.version }}
+    needs: plan
+    if: needs.plan.outputs.releases != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ${{ fromJSON(needs.plan.outputs.releases) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/@verstat/ui@${{ matrix.version }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec turbo run build --filter=verstat-site
+        env:
+          VITE_SITE_CHANNEL: release
+      - run: mkdir builds && mv site/dist "builds/$VERSION"
+        env:
+          VERSION: ${{ matrix.version }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: build-${{ matrix.version }}
+          path: builds
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    name: Add the builds to site-builds
+    needs: [next, release]
+    # `release` is skipped when no release waits for its site, and its failure must not hold back
+    # `next`: a tag never changes, so a release that can't be built would hold it back for good.
+    if: ${{ !cancelled() && needs.next.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # push the branch site-builds
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: build-*
+          path: ${{ runner.temp }}/builds
+          merge-multiple: true
+      # The token reaches git through gh, which reads it from the environment of this step alone.
+      - run: |
+          gh auth setup-git
+          node site/scripts/publish.ts publish "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$RUNNER_TEMP/builds" "$RUNNER_TEMP/site"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    name: Deploy to Pages
+    needs: publish
+    # Said in full: without a condition, a job is skipped when any job before it was, `release` too.
+    if: ${{ !cancelled() && needs.publish.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write # deploy to Pages
+      id-token: write # Pages checks by it which run the deployment comes from
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

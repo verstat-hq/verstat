@@ -11,7 +11,7 @@ The rules of git of the framework itself; projects on Verstat don't get them. Wh
 ## Branches
 
 - One long branch, `main`. Releases go from it: it is `baseBranch` in `.changeset/config.json`.
-- One more long branch, `site-builds`, holds only the built site of the framework: a directory for each release, and the files of the root of the site. The workflow that publishes the site adds to it, and nothing else does. Nothing is developed in it, it is never merged into `main`, and its history is never rewritten. The builds don't know their address, so if the branch grows heavy, they move to a repository of their own: [0056](decisions/0056-framework-site.md).
+- One more long branch, `site-builds`, holds only the built site of the framework: a directory for each release, and the files of the root of the site. The workflow that publishes the site, `.github/workflows/site.yml`, adds to it, and nothing else does. Nothing is developed in it, it is never merged into `main`, and its history is never rewritten. The builds don't know their address, so if the branch grows heavy, they move to a repository of their own: [0056](decisions/0056-framework-site.md).
 - A short branch only on the user's word, as the lists of actions in `AGENTS.md` say. It joins `main` without a merge commit, so the history stays linear.
 - The branch of the release pull request is made by the release workflow, not by hand.
 - While the version is 0.x, an old version is not fixed: a fix goes out as a new version, so there are no branches that keep old versions alive.
@@ -62,7 +62,7 @@ Each is a setting of the repository or of the organization `verstat-hq`, which `
 
 Enabled on the user's word before the first site of the framework goes out ([0056](decisions/0056-framework-site.md)), and not yet:
 
-- GitHub Pages, published by a workflow, with the source "GitHub Actions";
-- the ruleset `site-builds`, on `refs/heads/site-builds`: no deleting the branch, and no force push. The workflow that publishes the site makes the branch at its first run.
+- GitHub Pages, published by a workflow, with the source "GitHub Actions". Enable it before the push that brings `.github/workflows/site.yml`: until then its last job, the deployment, fails. From then on, every push to `main` publishes the site at `/next/`;
+- the ruleset `site-builds`, on `refs/heads/site-builds`: no deleting the branch, and no force push. The workflow that publishes the site makes the branch at its first run, and the ruleset may be there before it: it doesn't restrict creating the branch.
 
 Not decided yet: which checks are required before a merge, and who merges.

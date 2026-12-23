@@ -1,7 +1,7 @@
 ---
 type: module
-description: The framework's site, verstat-site — the stands of the kit and the pages of the packages of a release, built for each release at an address of its own — how to run it, how its pages and its navigation are laid out, how a page is added, how a build of a version is made and why it doesn't know its address, and what its tests hold. Read before adding or changing a page of the site, or building it.
-related: [docs/decisions/0056-framework-site.md, docs/kit/stands.md]
+description: The framework's site, verstat-site — the stands of the kit and the pages of the packages of a release, built for each release at an address of its own — how to run it, how its pages and its navigation are laid out, how a page is added, how a build of a version is made and why it doesn't know its address, how the site is published on GitHub Pages and what lies at its root, and what its tests hold. Read before adding or changing a page of the site, building it, or changing how it is published.
+related: [docs/decisions/0056-framework-site.md, docs/kit/stands.md, docs/releasing.md, docs/git.md]
 ---
 
 # The framework's site
@@ -21,7 +21,8 @@ An application of its own, on the shell of the kit, with no backend: the stands 
 - `src/pages/<workspace>/<module>/` — the pages: `index.ts` of a module exports its `page`, or, in the kit, its `tabs`; `src/pages/registry.ts` gathers them.
 - `src/article/` — the blocks of a page of text; `src/showcase/` — the frame of a stand: its header, which links to the document of the component and to its checklist, its showcase of props and its panels of examples.
 - `src/i18n/` — the setup of the languages and the dictionaries, a namespace for each module, with the keys of a page under its name.
-- `src/app/versions/` — the switcher of versions and the line at the top of a build that isn't the latest release.
+- `src/app/versions/` — the switcher of versions and the line at the top of a build that isn't the latest release; `list.ts` is the form of `versions.json`, which the publishing uses too.
+- `scripts/` — what runs after the build of a version, and the publishing; `root/` — the page the publishing copies to the root of the site.
 
 ## Adding a page
 
@@ -34,9 +35,22 @@ An application of its own, on the shell of the kit, with no backend: the stands 
 ## A build of a version
 
 - Its version is that of the packages, from `packages/method/package.json`.
-- A build doesn't know its address: `vite build` writes its paths relative to each other, and the application finds its directory when it starts, from the address of its code. `scripts/build-version.ts` then gives every address its own copy of `index.html`, with its paths relative to its depth, so a link deep into a build opens on any static host, and writes `routes.json`, the list of the addresses of the build. A build can so move to another address without being built again.
-- The root of the site, outside every build, holds `versions.json` — `{ "latest": "0.1.2", "releases": ["0.1.2"], "next": true }`, the releases the newest first — which every build reads when it starts. Its form is kept for good: old builds read it.
+- A build doesn't know its address: `vite build` writes its paths relative to each other, and the application finds its directory when it starts, from the address of its code. `scripts/build-version.ts` then gives every address its own copy of `index.html`, with its paths relative to its depth, so a link deep into a build opens on any static host, and writes `routes.json`, the list of the addresses of the build, and `build.json`, its name: the version, or `next`. A build can so move to another address without being built again.
 - What's new reads the changelogs of the packages of the repository; a stand links to the files of the repository at the tag of its release, or at `main` in `next`.
+
+## The publishing
+
+`.github/workflows/site.yml` publishes the site on GitHub Pages. What it does beyond GitHub itself is in `scripts/publishing.ts`, run by `scripts/publish.ts` with Node alone, and tested against a repository in a temporary directory.
+
+- **When.** After the release workflow, which runs on every push to `main`, if it succeeded: the gate has passed by then, and the tags of a release are there. By hand — Actions → Site → Run workflow, or `gh workflow run site.yml` — for a release whose tags were pushed by hand. Every run builds `main`, and every release that has a tag and no site yet, so a run makes up for one that failed.
+- **Which releases.** Those with the kit: a release has a site when it has the tag `@verstat/ui@<version>`. The build is made from that tag.
+- **Where the builds lie.** The build of a release goes into the branch `site-builds`, at `/<version>/`, once: the same build of it passes, and another one is refused, as is a build whose `build.json` names another version. The build of `main` isn't in the branch: it is made at every run, and joins the rest at `/next/` on the way to Pages.
+- **The root of the site**, outside every build, is written anew at every run:
+  - `versions.json` — `{ "latest": "0.1.2", "releases": ["0.1.2"], "next": true }`, the releases the newest first — which every build reads when it starts. Its form is kept for good: old builds read it. While no release has a site, `latest` is `null`, and `next` stands alone in the switcher;
+  - `index.html` leads to the latest release, or to `next` while there is none;
+  - `404.html`, from `root/404.html`, is what Pages gives for every address without a file. An address without a version leads to the same page of the latest release; anything else gets a line on what is missing and a link. It finds the root of the site by `versions.json`, so it knows no address either. It is in English, the default of the site.
+- **When a run fails.** A release that can't be built leaves the run red and doesn't hold back `next`. Run the workflow again once the cause is gone.
+- To see it whole without GitHub, run the commands of the workflow against a bare clone in a temporary directory, given as a `file://` address, and serve `<out>` under a subdirectory, as Pages does.
 
 ## The tests
 
@@ -44,3 +58,5 @@ An application of its own, on the shell of the kit, with no backend: the stands 
 - `src/i18n/keys.test.ts` — the same keys in every language, in camelCase.
 - `src/app/links.test.ts` — a tab for every component of the kit, and a document for every tab.
 - `src/pages/text-pages.test.tsx`, `src/pages/kit/kit-pages.test.tsx` — every page opens in both languages, in the frame of the application.
+- `scripts/publishing.test.ts` — what gets into the branch of builds and what goes out to Pages: the first run without the branch, the same release again, another build of it, and the next release beside the first.
+- `scripts/not-found.test.ts` — where `404.html` leads, and what it says.

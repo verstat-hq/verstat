@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { compareVersions, newerRelease, pageOf, parseVersions, switcherNames } from "./versions";
+import { compareVersions, parseVersions } from "./list";
+import { newerRelease, pageOf, switcherNames } from "./versions";
 
 describe("the versions of the site", () => {
 	it("reads the list of versions, and nothing else", () => {
