@@ -60,9 +60,10 @@ Each is a setting of the repository or of the organization `verstat-hq`, which `
 - private vulnerability reporting;
 - the organization requires two-factor authentication of its members. Allowing only the secure methods of it is not enabled.
 
-Enabled on the user's word before the first site of the framework goes out ([0056](decisions/0056-framework-site.md)), and not yet:
+Enabled the same way on 2026-12-23, for the site of the framework ([0056](decisions/0056-framework-site.md)):
 
-- GitHub Pages, published by a workflow, with the source "GitHub Actions". Enable it before the push that brings `.github/workflows/site.yml`: until then its last job, the deployment, fails. From then on, every push to `main` publishes the site at `/next/`;
-- the ruleset `site-builds`, on `refs/heads/site-builds`: no deleting the branch, and no force push. The workflow that publishes the site makes the branch at its first run, and the ruleset may be there before it: it doesn't restrict creating the branch.
+- GitHub Pages, published by a workflow, with the source "GitHub Actions", and over HTTPS only. Every push to `main` publishes the site at `/next/`, once the release workflow has succeeded;
+- the environment `github-pages`, which GitHub made with it: only `main` may deploy to Pages;
+- the ruleset `site-builds`, on `refs/heads/site-builds`: no deleting the branch, and no force push. Creating it and adding to it are not restricted: the workflow that publishes the site does both.
 
 Not decided yet: which checks are required before a merge, and who merges.

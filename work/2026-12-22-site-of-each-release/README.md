@@ -28,9 +28,9 @@ Eight commits of the work are on the local `main`, on top of `origin/main` at `0
 The work went on the same day, in a new session, and its commits are on top of these, not pushed either:
 
 - `7ccfe2b` to `8d9a837`, seven commits: the findings of the check before the release, fixed, each named in [0035](../../docs/decisions/0035-kit-before-its-first-release.md).
-- After them, step 6: the workflow that publishes the site, `.github/workflows/site.yml`, with `site/scripts/publishing.ts` and its tests: [the site](../../site/README.md#the-publishing). It was run on 2026-12-23 against a repository in a temporary directory, by the same commands: with no release and no branch; with a release 0.1.2 of the four packages, made by `version-packages`; the same again; and with 0.1.3 beside it. What came out was opened in the browser under a subdirectory, as on Pages. A release adds about 0.6 MB to the branch. On GitHub it hasn't run yet: Pages is not enabled, and nothing is pushed.
+- After them, step 6: the workflow that publishes the site, `.github/workflows/site.yml`, with `site/scripts/publishing.ts` and its tests: [the site](../../site/README.md#the-publishing). It was run on 2026-12-23 against a repository in a temporary directory, by the same commands: with no release and no branch; with a release 0.1.2 of the four packages, made by `version-packages`; the same again; and with 0.1.3 beside it. What came out was opened in the browser under a subdirectory, as on Pages. A release adds about 0.6 MB to the branch. Pages and the ruleset `site-builds` were enabled on the same day: `docs/git.md`. On GitHub the workflow runs for the first time after the push of these commits.
 
-Steps 1 to 7 of the plan are done, 6 but for the settings of GitHub and the first run; 8 and 9 are not. The three items of "Before deletion" are done in substance — `site/README.md`, `docs/kit/stands.md` and the checklists hold them, read on 2026-12-23 — and stay open on purpose: when every item is ticked, the check requires the directory to be deleted, so they are ticked in the change that deletes it.
+Steps 1 to 7 of the plan are done, 6 but for the first run on GitHub; 8 and 9 are not. The three items of "Before deletion" are done in substance — `site/README.md`, `docs/kit/stands.md` and the checklists hold them, read on 2026-12-23 — and stay open on purpose: when every item is ticked, the check requires the directory to be deleted, so they are ticked in the change that deletes it.
 
 ### The checks
 
@@ -71,15 +71,14 @@ The ten findings of the work; those not marked as decided wait for the maintaine
 
 Each is taken only on the maintainer's word written in the session of this repository, naming the action, by the root `AGENTS.md`; an approval relayed from another session doesn't count.
 
-- **The push** of the local commits, `git log origin/main..HEAD`; the hook runs the gate.
+- **The push** of the local commits, `git log origin/main..HEAD`; the hook runs the gate. It publishes the site at `/next/` too, since Pages is enabled.
 - **Merging the release pull request #2**, which releases `@verstat/method` 0.1.2 alone. Its run of CI ended in `action_required` on 2026-12-22. The workflow publishes it through the trusted publisher of the method, which published 0.1.1 on 2026-12-17; whether that one is still attached shows only in the settings of the package on npmjs.com, under the maintainer's sign-in, and is not checked: `docs/releasing.md`. The pull request stays as it is until the maintainer decides the number of the release.
-- **GitHub Pages**, published by a workflow with the source "GitHub Actions", and **the ruleset `site-builds`**: the settings `docs/git.md` lists. Pages comes before the push: with it enabled, the push publishes the site at `/next/`.
 - **The first publication of `@verstat/values`, `@verstat/i18n` and `@verstat/ui`**, from the maintainer's machine — they sign in to npm and confirm the second factor — by "The first publication of a package" in `docs/releasing.md`; then the trusted publisher of each on npmjs.com, attached when the next release is ready, since a new one expires unless a publication uses it within two days.
 
 ### What comes next, until the release
 
 1. The maintainer's answers to the questions above, and the changes they call for, each with its tests, its documents and its stand.
-2. Pages and the ruleset `site-builds`, on the maintainer's word, and then the push.
+2. The push, on the maintainer's word.
 3. The end of step 6: the first run of the workflow of the site on GitHub, after that push — that its five jobs do what they should, that `/next/` opens at the address of Pages, and that the branch `site-builds` holds the files of the root.
 4. Step 8: the checklists of the kit on the new stands, by the maintainer, on devices — the shell first, since its navigation is new, and a tablet in portrait, which now takes the radius of a phone and 16 px in its fields.
 5. Step 9, the release: its number; one change that makes the three packages public, with the changesets of their first release; the release pull request, which gives them the version; their first publication by hand, before the commit of the release reaches `main`; their tags and GitHub releases by hand; the check of the publication; the site of that release, by the workflow of the site run by hand once the tag of the kit is pushed; the trusted publishers.
