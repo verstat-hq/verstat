@@ -1,4 +1,5 @@
 import { type RefObject, useEffect, useRef } from "react";
+import type { ScrollArea } from "./scroll-area.js";
 import type { ScrollState } from "./types.js";
 
 /** How far to travel one way for the direction to change, px. */
@@ -14,7 +15,7 @@ const DIRECTION_THRESHOLD = 8;
  * direction: a position outside the range of the scroll is cut off.
  */
 export function useScrollState(
-	scrollRef: RefObject<HTMLElement | null>,
+	scrollRef: RefObject<ScrollArea | null>,
 	onChange: ((state: ScrollState) => void) | undefined,
 ): void {
 	const onChangeRef = useRef(onChange);
@@ -28,6 +29,14 @@ export function useScrollState(
 		let travel = 0;
 		let state: ScrollState = { direction: "down", atStart: last <= 0 };
 
+		const report = (direction: ScrollState["direction"]): void => {
+			const atStart = last <= 0;
+			if (direction !== state.direction || atStart !== state.atStart) {
+				state = { direction, atStart };
+				onChangeRef.current?.(state);
+			}
+		};
+
 		const handle = (): void => {
 			const offset = clamp(element);
 			const delta = offset - last;
@@ -39,21 +48,25 @@ export function useScrollState(
 			let direction = state.direction;
 			if (travel >= DIRECTION_THRESHOLD) direction = "down";
 			else if (travel <= -DIRECTION_THRESHOLD) direction = "up";
-			const atStart = offset <= 0;
-
-			if (direction !== state.direction || atStart !== state.atStart) {
-				state = { direction, atStart };
-				onChangeRef.current?.(state);
-			}
+			report(direction);
+		};
+		// Nobody scrolled: the way traveled counts on from the new place.
+		const shifted = (): void => {
+			last = clamp(element);
+			report(state.direction);
 		};
 
 		element.addEventListener("scroll", handle, { passive: true });
-		return () => element.removeEventListener("scroll", handle);
+		element.addEventListener("shift", shifted);
+		return () => {
+			element.removeEventListener("scroll", handle);
+			element.removeEventListener("shift", shifted);
+		};
 	}, [scrollRef]);
 }
 
 /** The scroll position within its range: the bounce of iOS gives values past the edges. */
-function clamp(element: HTMLElement): number {
+function clamp(element: ScrollArea): number {
 	const max = element.scrollHeight - element.clientHeight;
 	return Math.min(Math.max(element.scrollTop, 0), Math.max(max, 0));
 }

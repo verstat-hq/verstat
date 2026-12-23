@@ -20,9 +20,9 @@ The component: [AppShell](../../../packages/ui/docs/components/app-shell.md).
 | 5 | iOS Safari, a page scrolled down: a form in a bottom sheet, with fields down to the bottom of the sheet; put the cursor into the lowest field, then close the sheet | The sheet is above the keyboard; the field and the buttons are visible; the page under the sheet is where it was |
 | 6 | An iPad, or a window of a desktop narrowed below 768 px and widened again: on a page with fields (the framework's site, `/kit/input/input`), scroll down, type into a field, turn the tablet and turn it back | The navigation changes from the bottom to the side; the text stays in the field with the cursor in it, and the page doesn't jump to the top |
 | 7 | iOS Safari: scroll a long page down, pull it down from the middle, then tap the status bar, twice if the bars are collapsed | The bars of Safari collapse; the pull scrolls the page up and doesn't refresh it; the tap takes the page to the top |
-| 8 | Scroll a page down, open another section from it, and press "back" of the browser | The other section opens from the top, and "back" returns to the place where the first one was left |
+| 8 | Scroll a page down, open another section from it, and press "back" of the browser. Again from a long page to a short one, and to a screen that scrolls itself | The other section opens from the top, and "back" returns to the place where the first one was left |
 | 9 | iOS Safari, a screen that calls `useScreenOwnsScroll()` and shows a `VirtualList` or a `Table`: at the top of the list, pull it down | The table stays, and the page isn't refreshed; the header and the navigation don't move |
-| 10 | An iPhone: add the site to the home screen, open it from there, and swipe up over the bottom navigation | The system menu opens, and the application isn't minimized; the labels of the navigation stand above the line of the system gesture |
+| 10 | An iPhone: add the site to the home screen, open it from there, and swipe up over the bottom navigation, with the page at rest: while it moves by inertia, the swipe scrolls it further, as Safari gives no touch then | The system menu opens, and the application isn't minimized; the labels of the navigation stand above the line of the system gesture |
 | 11 | An iPhone turned sideways, with the camera on the left | ☰, the content and the first item of the navigation stand beside the camera, not under it |
 
 ## Where the cases came from
@@ -36,6 +36,6 @@ Cases 1 to 5 were first passed on 2026-10-07, when the shell of a phone began to
 - **Case 5:** the sheet keeps itself above the keyboard by measuring it, and undoes the scroll of `window` that Safari adds; a change of what scrolls could break that.
 - **Case 6:** the shell made `main` anew at every change of the layout, and a tablet turned in the middle of typing erased the text. The unit tests hold that `main` stays; the keyboard of a real tablet, which is open while it is turned, they don't see. The place is carried from the page to `main` and back, since another element scrolls.
 - **Cases 7 and 10** are what the maintainer found on their own phone, and why the page scrolls now. Case 10 needs `viewport-fit=cover` in the page: without it the safe areas are zero.
-- **Case 8:** the browser puts the page back itself, after the shell has opened the section from the top; the order of the two can't be seen in a unit test.
+- **Case 8:** the browser puts the page back itself, after the shell has opened the section from the top. The shell did so twice, the second time by a timer, and whether the timer came before the browser or after it depended on the sections: between two pages of the site the place was kept, and in an application with sections drawn at once it was lost. It does it once now.
 - **Case 9:** the pull at the top of an area that scrolls goes on to the page, and refreshes it.
 - **Case 11:** before 2026-12-23 the camera covered ☰ and the beginning of the lines.

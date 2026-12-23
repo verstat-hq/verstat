@@ -1,10 +1,11 @@
 import { type RefObject, useEffect, useRef, useState } from "react";
+import type { ScrollArea } from "./scroll-area.js";
 import type { Sequence } from "./sequence.js";
 import { stickyChain } from "./sticky-groups.js";
 import type { RowGroup } from "./types.js";
 
 export interface StickyGroupsOptions {
-	scrollRef: RefObject<HTMLElement | null>;
+	scrollRef: RefObject<ScrollArea | null>;
 	sequence: Sequence;
 	groups: readonly RowGroup[] | undefined;
 	parents: Int32Array;
@@ -45,7 +46,9 @@ export function useStickyGroups({
 	const latest = useRef({ sequence, groups, parents, indexAt, coverTop, groupHeight });
 	latest.current = { sequence, groups, parents, indexAt, coverTop, groupHeight };
 
-	// biome-ignore lint/correctness/useExhaustiveDependencies: a change of the positions needs a recount too, through layoutVersion
+	// Counted anew without a scroll too, when the positions changed, through `layoutVersion`, and when
+	// something on top came or went, through `coverTop`: a bar hides after the scroll that hid it.
+	// biome-ignore lint/correctness/useExhaustiveDependencies: a recount is needed at these changes
 	useEffect(() => {
 		const element = scrollRef.current;
 		if (!element) return;
@@ -69,8 +72,12 @@ export function useStickyGroups({
 
 		update();
 		element.addEventListener("scroll", update, { passive: true });
-		return () => element.removeEventListener("scroll", update);
-	}, [scrollRef, sequence, groups, layoutVersion]);
+		element.addEventListener("shift", update);
+		return () => {
+			element.removeEventListener("scroll", update);
+			element.removeEventListener("shift", update);
+		};
+	}, [scrollRef, sequence, groups, layoutVersion, coverTop]);
 
 	if (!groups || groups.length === 0) return EMPTY;
 	// The stack is counted after a render, in the effect, so in the render where the groups

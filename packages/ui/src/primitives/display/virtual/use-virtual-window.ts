@@ -1,5 +1,10 @@
-import { defaultRangeExtractor, useVirtualizer } from "@tanstack/react-virtual";
+import {
+	defaultRangeExtractor,
+	useVirtualizer,
+	type VirtualizerOptions,
+} from "@tanstack/react-virtual";
 import { type RefObject, useCallback } from "react";
+import type { PageScrollArea } from "./scroll-area.js";
 
 /** An item of the window: which one it is, where it starts and how much it takes, px. */
 export interface WindowItem {
@@ -12,8 +17,10 @@ export interface WindowItem {
 export interface VirtualWindowOptions {
 	/** How many items in all. */
 	count: number;
-	/** The scroll area. */
+	/** The element that scrolls, unless `page` is given. */
 	scrollRef: RefObject<HTMLElement | null>;
+	/** The area of a list that scrolls with the page. */
+	page?: PageScrollArea | null;
 	/** The height of an item, px. Known before rendering: nothing is measured. */
 	sizeOf: (index: number) => number;
 	/** The key of an item. A new function recounts the positions. */
@@ -55,6 +62,43 @@ export interface VirtualWindow {
 /** How many items to draw beyond the visible ones on each side. */
 const OVERSCAN = 10;
 
+type Observers = Pick<
+	VirtualizerOptions<HTMLElement, Element>,
+	"observeElementRect" | "observeElementOffset" | "scrollToFn"
+>;
+
+/**
+ * How the library sees a list that scrolls with the page: the place and the height come from the
+ * area, in its own coordinates.
+ *
+ * The library never moves the page. By itself it would, when it is mounted: it sets the scroll it
+ * remembers, zero, and the page would go to the start of the list. The moves are `useVirtualWindow`'s.
+ */
+function pageObservers(page: PageScrollArea): Observers {
+	return {
+		observeElementRect: (_, report) => {
+			// Only the height: the list has no window sideways.
+			const measure = (): void => report({ width: 0, height: page.clientHeight });
+			measure();
+			page.addEventListener("shift", measure);
+			return () => page.removeEventListener("shift", measure);
+		},
+		observeElementOffset: (_, report) => {
+			const scrolled = (): void => report(page.scrollTop, true);
+			const shifted = (): void => report(page.scrollTop, false);
+			// The page may be scrolled already, and the list may begin in the middle of the screen.
+			shifted();
+			page.addEventListener("scroll", scrolled, { passive: true });
+			page.addEventListener("shift", shifted);
+			return () => {
+				page.removeEventListener("scroll", scrolled);
+				page.removeEventListener("shift", shifted);
+			};
+		},
+		scrollToFn: () => {},
+	};
+}
+
 /**
  * The window of visible items: a narrow interface over `@tanstack/react-virtual`.
  *
@@ -67,6 +111,7 @@ const OVERSCAN = 10;
 export function useVirtualWindow({
 	count,
 	scrollRef,
+	page = null,
 	sizeOf,
 	keyOf,
 	startOffset,
@@ -88,7 +133,9 @@ export function useVirtualWindow({
 
 	const virtualizer = useVirtualizer({
 		count,
-		getScrollElement: () => scrollRef.current,
+		// The library takes a window too; only the type of its hook for elements doesn't.
+		getScrollElement: () => (page ? (page.scroller as HTMLElement) : scrollRef.current),
+		...(page && pageObservers(page)),
 		estimateSize: sizeOf,
 		getItemKey,
 		overscan: OVERSCAN,
@@ -110,6 +157,11 @@ export function useVirtualWindow({
 		size: item.size,
 	}));
 
+	const scrollToOffset = (offset: number): void => {
+		if (page) page.scrollTop = offset;
+		else virtualizer.scrollToOffset(offset);
+	};
+
 	const scrollToIndex = (index: number): void => {
 		const item = virtualizer.measurementsCache[index];
 		const viewport = virtualizer.scrollRect?.height ?? 0;
@@ -123,14 +175,14 @@ export function useVirtualWindow({
 
 		const visibleHeight = viewport - coverTop - coverBottom;
 		const target = item.start - coverTop - Math.max(0, (visibleHeight - item.size) / 2);
-		virtualizer.scrollToOffset(Math.max(0, target));
+		scrollToOffset(Math.max(0, target));
 	};
 
 	return {
 		items,
 		// The library already subtracts what stands before the body, and adds the space after it.
 		totalSize: virtualizer.getTotalSize(),
-		scrollToOffset: (offset) => virtualizer.scrollToOffset(offset),
+		scrollToOffset,
 		scrollToIndex,
 		indexAt: (offset) => virtualizer.getVirtualItemForOffset(offset)?.index ?? -1,
 		boundsOf: (index) => {

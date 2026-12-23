@@ -10,10 +10,16 @@ export interface ScreenScrollOptions {
 	bottom?: "edge";
 }
 
-/** How a screen asks the shell to scroll neither the page nor `main`. */
+/** What a screen asks of the shell, all in all. */
+export interface ScreenRequest extends ScreenScrollOptions {
+	/** The screen scrolls itself: neither the page nor `main` does. */
+	ownsScroll: boolean;
+}
+
+/** How a screen asks the shell for the way it is laid out. */
 export interface ScreenScrollClaim {
-	/** The screen scrolls itself. Returns the release, called when the screen unmounts. */
-	claim: (options: ScreenScrollOptions) => () => void;
+	/** Returns the release, called when the screen unmounts. */
+	claim: (request: ScreenRequest) => () => void;
 }
 
 export const ScreenScrollContext = createContext<ScreenScrollClaim | null>(null);
@@ -39,5 +45,21 @@ export const ScreenScrollContext = createContext<ScreenScrollClaim | null>(null)
 export function useScreenOwnsScroll(options: ScreenScrollOptions = {}): void {
 	const context = useContext(ScreenScrollContext);
 	const { bottom } = options;
-	useEffect(() => context?.claim({ bottom }), [context, bottom]);
+	useEffect(() => context?.claim({ ownsScroll: true, bottom }), [context, bottom]);
+}
+
+/**
+ * The screen reaches the bottom of the shell and is still scrolled by it: for a list that scrolls
+ * with the page, `VirtualList` with `scroll="page"`, under a floating toolbar of its own.
+ *
+ * While the component that called the hook is mounted, `main` has no bottom padding, and is a column
+ * at least as high as the screen: the root of the screen stretches to its bottom with `flex-1`, even
+ * when it holds little. On a phone the content still ends above the bottom navigation.
+ *
+ * Outside the shell the hook does nothing. A screen that scrolls itself asks for the same by
+ * `useScreenOwnsScroll({ bottom: "edge" })`.
+ */
+export function useScreenReachesBottom(): void {
+	const context = useContext(ScreenScrollContext);
+	useEffect(() => context?.claim({ ownsScroll: false, bottom: "edge" }), [context]);
 }

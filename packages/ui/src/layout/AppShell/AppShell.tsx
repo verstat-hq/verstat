@@ -98,7 +98,8 @@ export interface AppShellProps {
  *
  * **A screen may scroll itself**, with `useScreenOwnsScroll()`: then neither the page nor `main`
  * scrolls, the shell is a column as high as the screen, and `main` gives the screen its height. With
- * `{ bottom: "edge" }`, the shell also removes the bottom padding of `main`.
+ * `{ bottom: "edge" }`, the shell also removes the bottom padding of `main`. A screen that is scrolled
+ * by the shell asks for that by `useScreenReachesBottom()`.
  */
 export function AppShell({
 	workspaces,
@@ -121,19 +122,19 @@ export function AppShell({
 	const mainRef = useRef<HTMLElement>(null);
 	useModuleLimit(workspaces);
 
-	// How many mounted screens scroll themselves, and how many of them ask for a bottom without
-	// padding. Counters, not flags: when the screen changes, the new one may claim the mode before
-	// the old one releases it.
+	// How many mounted screens scroll themselves, and how many ask for a bottom without padding.
+	// Counters, not flags: when the screen changes, the new one may claim the mode before the old one
+	// releases it.
 	const [screenScrollClaims, setScreenScrollClaims] = useState(0);
 	const [bottomEdgeClaims, setBottomEdgeClaims] = useState(0);
 	const screenScroll = useMemo<ScreenScrollClaim>(
 		() => ({
-			claim: ({ bottom }) => {
+			claim: ({ ownsScroll, bottom }) => {
 				const toEdge = bottom === "edge";
-				setScreenScrollClaims((count) => count + 1);
+				if (ownsScroll) setScreenScrollClaims((count) => count + 1);
 				if (toEdge) setBottomEdgeClaims((count) => count + 1);
 				return () => {
-					setScreenScrollClaims((count) => count - 1);
+					if (ownsScroll) setScreenScrollClaims((count) => count - 1);
 					if (toEdge) setBottomEdgeClaims((count) => count - 1);
 				};
 			},
@@ -141,9 +142,7 @@ export function AppShell({
 		[],
 	);
 	const screenOwnsScroll = screenScrollClaims > 0;
-	// Only in the mode of the screen's own scroll: a `main` that scrolls needs its bottom padding
-	// under the last row.
-	const bottomToEdge = screenOwnsScroll && bottomEdgeClaims > 0;
+	const bottomToEdge = bottomEdgeClaims > 0;
 
 	// An empty string means "no active workspace": that is how the screens outside the workspaces
 	// look (the settings of a tenant, the profile). The navigation stays in place: `hideNavigation`
@@ -250,7 +249,9 @@ export function AppShell({
 					isPhone
 						? "min-h-0 flex-1 py-4 pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))]"
 						: "relative flex-1 p-6",
-					scroller === "screen" && "flex min-w-0 flex-col overflow-hidden",
+					// A column, for the screen to stretch in.
+					(scroller === "screen" || bottomToEdge) && "flex min-w-0 flex-col",
+					scroller === "screen" && "overflow-hidden",
 					scroller === "main" && "overflow-y-auto",
 					bottomToEdge && "pb-0",
 				)}
@@ -258,7 +259,7 @@ export function AppShell({
 					pageScrolls
 						? {
 								paddingTop: `calc(${topHeight}px + 1rem)`,
-								paddingBottom: `calc(${bottomHeight}px + 1rem)`,
+								paddingBottom: bottomToEdge ? bottomHeight : `calc(${bottomHeight}px + 1rem)`,
 							}
 						: undefined
 				}

@@ -1,4 +1,5 @@
 import { type RefObject, useLayoutEffect, useRef } from "react";
+import type { ScrollArea } from "./scroll-area.js";
 
 /**
  * The inset at the top (`insets.top`) changed: the rows on the screen don't jump.
@@ -8,7 +9,7 @@ import { type RefObject, useLayoutEffect, useRef } from "react";
  * the scroll position moves by the same amount, and the rows stay in place.
  */
 export function useKeepRowsOnInsetChange(
-	scrollRef: RefObject<HTMLElement | null>,
+	scrollRef: RefObject<ScrollArea | null>,
 	insetTop: number,
 ): void {
 	const previous = useRef(insetTop);

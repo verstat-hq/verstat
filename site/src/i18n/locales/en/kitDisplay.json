@@ -232,7 +232,7 @@
 		}
 	},
 	"virtualList": {
-		"lead": "A virtual list of cards the consumer draws: tens of thousands of rows in one scroll area.",
+		"lead": "A virtual list of cards the consumer draws: tens of thousands of rows in one scroll area, its own or the page's.",
 		"listLabel": "Repair tickets",
 		"keyLabel": "Record key",
 		"emptyText": "No tickets yet",
@@ -254,6 +254,12 @@
 			"title": "A bar on top of the list",
 			"lead": "insets.top leaves room for the bar before the first row. onScrollStateChange tells the consumer when to hide it: here the bar leaves on the way down and returns on the way up and at the start. While isTopCovered is true, sticky group headers stand below the bar.",
 			"bar": "Filter bar"
+		},
+		"page": {
+			"title": "Scrolling with the page",
+			"lead": "With `scroll=\"page\"` the list has no scroll area of its own: on a phone the page scrolls, and the browser's bars collapse. The list below is the last thing on this page. The bar above it is stuck by the stand, and `pinnedTop` tells the list its height; the heights of the header and the navigation the list takes from `AppShell` itself. On a wide screen the list scrolls with `main`.",
+			"show": "Show the list on the page",
+			"hide": "Hide the list"
 		}
 	},
 	"timeSeriesChart": {

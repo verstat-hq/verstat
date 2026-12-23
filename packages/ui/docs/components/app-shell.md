@@ -1,6 +1,6 @@
 ---
 type: component
-description: AppShell — the shell of an application, one frame of navigation in six parts — a side panel on a wide screen; a header, tabs, a bottom navigation and a system menu on a phone — around the working area; what scrolls, the page on a phone and the working area on a wide screen, and what a screen that sticks to an edge takes for its offset; the safe areas of the screen and the keyboard; what the frame draws itself, the tree of workspaces, modules and tabs, and the four slots, named by their places, which the application fills; the limit of five modules; and the mode in which a screen scrolls itself. Read before you lay out the screens of an application, put a control into its navigation, or give a screen a scroll of its own.
+description: AppShell — the shell of an application, one frame of navigation in six parts — a side panel on a wide screen; a header, tabs, a bottom navigation and a system menu on a phone — around the working area; what scrolls, the page on a phone and the working area on a wide screen, and what a screen that sticks to an edge takes for its offset; the safe areas of the screen and the keyboard; what the frame draws itself, the tree of workspaces, modules and tabs, and the four slots, named by their places, which the application fills; the limit of five modules; the mode in which a screen scrolls itself, and the screen that reaches the bottom. Read before you lay out the screens of an application, put a control into its navigation, or give a screen a scroll of its own.
 ---
 
 # AppShell
@@ -145,6 +145,7 @@ On a phone the panels lie over the edges of the page. Whatever a screen sticks t
 - **The shell draws no search.** An application that searches puts the button of its search into `mobileHeaderTrailing`, and its line into `systemMenuContent`. A control of the frame that looks working and searches nothing would promise a function that isn't there.
 - **The panels are the shell's own, not a registry as in Vuetify.** Vuetify computes the padding of `main` from the sizes of the panels registered with it (`--v-layout-*`), since its panels are any components anywhere in the tree. Here the shell draws both panels itself and measures them; an application adds no panels of its own, only the content of the slots.
 - **Content wider than the screen of a phone moves the whole page sideways.** Give a wide block a scroll of its own, `overflow-x-auto`.
+- **While the page still moves by inertia, a swipe up over the bottom navigation scrolls the page further instead of opening the system menu;** once it has stopped, the swipe opens the menu. Safari on iOS gives the page no touch event during the inertia, so the navigation doesn't learn of the gesture.
 
 ## A screen with its own scroll
 
@@ -169,4 +170,14 @@ function RecordsScreen() {
 - **A bottom without padding, at the screen's request:** with `useScreenOwnsScroll({ bottom: "edge" })`, the shell removes the bottom padding of `main` while the screen is there. So a list on a phone reaches down to the navigation under its floating toolbar. The screen doesn't measure the padding or undo it itself: the padding of `main` is the shell's business.
 - **The mode is set by the screen that needs it,** not by the application: the shell scrolls the screens that don't call the hook. It is not a flag of a route either: the kit doesn't know the router of the application.
 - **Several claims are counted:** when the screen changes, the new one may claim the mode before the old one releases it. Outside the shell, the hook does nothing.
-- Its users today: a wide screen with a `Table`, and a list of a phone with a `VirtualList` under its floating toolbar, which asks for `{ bottom: "edge" }`.
+- Its user is a screen with a `Table`. A list of a phone doesn't need it: `VirtualList` scrolls with the page, and the bars of the browser collapse.
+
+## A screen that reaches the bottom
+
+A screen that the shell scrolls may still need the bottom of `main` without its padding: a list that scrolls with the page goes under its floating toolbar down to the navigation. It asks for that with `useScreenReachesBottom()`:
+
+- while the component that called the hook is mounted, `main` has no bottom padding and is a column at least as high as the screen, so the root of the screen stretches to the bottom with `flex-1`, even when it holds little, and a toolbar stands at the bottom of the screen under an empty list too;
+- the content still ends above the bottom navigation of a phone;
+- what scrolls doesn't change. Outside the shell, the hook does nothing.
+
+The whole layout of such a screen: `node_modules/@verstat/ui/docs/components/virtual-list.md`, Scrolling with the page.

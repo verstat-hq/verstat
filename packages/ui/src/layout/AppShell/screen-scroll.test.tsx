@@ -9,7 +9,7 @@ import {
 } from "../../environment/index.js";
 import { uiLocales } from "../../locales/index.js";
 import { AppShell } from "./AppShell.js";
-import { useScreenOwnsScroll } from "./screen-scroll.js";
+import { useScreenOwnsScroll, useScreenReachesBottom } from "./screen-scroll.js";
 
 // The side panel of the wide layout asks for the set of languages, as in an application.
 beforeAll(() => {
@@ -80,6 +80,31 @@ describe.each(["desktop", "mobile"] as const)("useScreenOwnsScroll — %s", (lay
 	});
 });
 
+/** A screen that scrolls with the shell and reaches its bottom, as one with a list of the page does. */
+function BottomScreen(): React.ReactElement {
+	useScreenReachesBottom();
+	return <div>a list</div>;
+}
+
+describe.each(["desktop", "mobile"] as const)("useScreenReachesBottom — %s", (layoutMode) => {
+	it("`main` has no bottom padding and is a column to stretch in, and the shell scrolls as before", () => {
+		const { rerender } = render(inShell(layoutMode, <BottomScreen />));
+		const main = screen.getByRole("main");
+
+		expectOrdinaryScroll(layoutMode);
+		expect(main.className).toContain("flex-col");
+		expect(main.className).toContain("pb-0");
+		// Only the navigation of a phone is kept clear of; there is none in this shell.
+		expect(main.style.paddingBottom).toBe(layoutMode === "mobile" ? "0px" : "");
+
+		rerender(inShell(layoutMode, <div>an ordinary screen</div>));
+		expectOrdinaryScroll(layoutMode);
+		expect(main.className).not.toContain("flex-col");
+		expect(main.className).not.toContain("pb-0");
+		expect(main.style.paddingBottom).toBe(layoutMode === "mobile" ? "calc(0px + 1rem)" : "");
+	});
+});
+
 describe("useScreenOwnsScroll — a change of the layout", () => {
 	it("keeps the mode, the padding asked for and the place in the scroll of the screen", () => {
 		const ownScreen = <OwnScrollScreen bottom="edge" />;
@@ -102,10 +127,16 @@ describe("useScreenOwnsScroll — a change of the layout", () => {
 	});
 });
 
-describe("useScreenOwnsScroll outside the shell", () => {
-	it("does nothing and doesn't fail", () => {
-		render(<OwnScrollScreen />);
+describe("the requests of a screen outside the shell", () => {
+	it("do nothing and don't fail", () => {
+		render(
+			<>
+				<OwnScrollScreen />
+				<BottomScreen />
+			</>,
+		);
 
 		expect(screen.getByText("a table")).toBeTruthy();
+		expect(screen.getByText("a list")).toBeTruthy();
 	});
 });

@@ -28,6 +28,18 @@ export interface VirtualListProps<TRow, THeader = unknown>
 	/** The distance between the rows, px. 0 by default. */
 	gap?: number;
 
+	/**
+	 * What scrolls. `"own"`, the default: the list itself, in the height its parent gives it — in a
+	 * card, a sheet or a dialog. `"page"`: the page the list stands in, on a phone the page itself, so
+	 * the bars of the browser collapse; the list is as tall as all its rows. The heights of the panels
+	 * of `AppShell` it takes from the shell.
+	 */
+	scroll?: "own" | "page";
+	/**
+	 * With `scroll="page"`: the height of what the consumer has stuck to the top of the page above
+	 * the list, under the header of the shell, px. 0 by default.
+	 */
+	pinnedTop?: number;
 	/** How much of the area the consumer covers with its own elements on top of it. */
 	insets?: ContentInsets;
 	/** Whether the top is covered right now. By default, yes if `insets.top` is set. */
@@ -50,6 +62,6 @@ export interface VirtualListProps<TRow, THeader = unknown>
 	emptyText?: string;
 	/** The methods the consumer calls itself. */
 	handleRef?: React.Ref<VirtualListHandle>;
-	/** The root of the list, which is also its scroll area. As a prop, as in `Table`. */
+	/** The root of the list; with `scroll="own"`, also its scroll area. As a prop, as in `Table`. */
 	ref?: React.Ref<HTMLDivElement>;
 }

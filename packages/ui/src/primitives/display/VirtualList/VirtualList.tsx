@@ -3,6 +3,7 @@ import { useCallback, useImperativeHandle, useMemo, useRef } from "react";
 import { cn } from "../../../utils/cn.js";
 import { OWN_SCREEN_SCROLL } from "../virtual/own-screen-scroll.js";
 import { useRowHighlight } from "../virtual/row-highlight.js";
+import { useListScroll } from "../virtual/scroll-area.js";
 import { buildSequence, ItemKind, itemKey, locateKey } from "../virtual/sequence.js";
 import { groupParents, groupPositions } from "../virtual/sticky-groups.js";
 import type { ScrollToKeyOptions, ScrollToKeyResult } from "../virtual/types.js";
@@ -34,6 +35,9 @@ const SKELETON_HEIGHT = 72;
  * the sticky stack of headers, the insets for what lies on top, the event of the
  * direction of scrolling. The height of a row is known before rendering,
  * `rowHeight`; measuring an unknown height is a second iteration.
+ *
+ * It scrolls in an area of its own, or, with `scroll="page"`, with the page it stands in. The core is
+ * the same: only the area it asks about the place in the scroll is another one (`useListScroll`).
  */
 export function VirtualList<TRow, THeader = unknown>({
 	rows,
@@ -41,6 +45,8 @@ export function VirtualList<TRow, THeader = unknown>({
 	renderRow,
 	rowHeight,
 	gap = 0,
+	scroll = "own",
+	pinnedTop = 0,
 	insets,
 	isTopCovered,
 	onScrollStateChange,
@@ -56,8 +62,9 @@ export function VirtualList<TRow, THeader = unknown>({
 	...props
 }: VirtualListProps<TRow, THeader>): React.ReactElement {
 	const { t } = useTranslation("ui");
-	const scrollRef = useRef<HTMLDivElement>(null);
-	useImperativeHandle(ref, () => scrollRef.current as HTMLDivElement);
+	const rootRef = useRef<HTMLDivElement>(null);
+	useImperativeHandle(ref, () => rootRef.current as HTMLDivElement);
+	const { scrollRef, page, coveredTop } = useListScroll(rootRef, scroll === "page", pinnedTop);
 
 	const sequence = useMemo(
 		() => buildSequence(rows.length, groups, collapsedGroupKeys),
@@ -107,7 +114,8 @@ export function VirtualList<TRow, THeader = unknown>({
 
 	const view = useVirtualWindow({
 		count: sequence.length,
-		scrollRef,
+		scrollRef: rootRef,
+		page,
 		sizeOf,
 		keyOf,
 		startOffset: insetTop,
@@ -127,7 +135,10 @@ export function VirtualList<TRow, THeader = unknown>({
 	useImperativeHandle(
 		handleRef,
 		() => ({
-			scrollToTop: () => view.scrollToOffset(0),
+			scrollToTop: () => {
+				// The page isn't pulled down to a list that begins lower: its start is seen already.
+				if (!page || page.scrollTop > 0) view.scrollToOffset(0);
+			},
 			scrollToKey: (key: string, options?: ScrollToKeyOptions): ScrollToKeyResult => {
 				const found = locateKey(key, rows.length, keyOfRow, sequence, groups, collapsedGroupKeys);
 				if (!("index" in found)) return found;
@@ -136,7 +147,7 @@ export function VirtualList<TRow, THeader = unknown>({
 				return { status: "shown" };
 			},
 		}),
-		[view, rows.length, keyOfRow, sequence, groups, collapsedGroupKeys, highlight],
+		[view, page, rows.length, keyOfRow, sequence, groups, collapsedGroupKeys, highlight],
 	);
 
 	// The consumer's handler is read as the latest one, and the headers of groups get
@@ -151,22 +162,34 @@ export function VirtualList<TRow, THeader = unknown>({
 
 	return (
 		<div
-			ref={scrollRef}
+			ref={rootRef}
 			aria-busy={loading || undefined}
 			className={cn(
-				"relative h-full w-full overflow-x-hidden overflow-y-auto bg-surface",
-				OWN_SCREEN_SCROLL,
+				"relative w-full bg-surface",
+				page
+					? // Nothing is clipped here, and the rows clip themselves. `hidden` would make the root a
+						// scroll container, and what sticks would hold to it, not to the page; and in a `clip`
+						// taller than about a million pixels Safari on iOS doesn't draw what sticks.
+						"flex flex-col"
+					: cn("h-full overflow-x-hidden overflow-y-auto", OWN_SCREEN_SCROLL),
 				className,
 			)}
 			{...props}
 		>
 			{loading && (
-				<div aria-hidden className="pointer-events-none sticky top-0 left-0 z-30 h-0 w-full">
+				<div
+					aria-hidden
+					className="pointer-events-none sticky left-0 z-30 h-0 w-full"
+					style={{ top: coveredTop }}
+				>
 					<div className="h-0.5 w-2/5 animate-pulse bg-primary" />
 				</div>
 			)}
 
-			<div className="flex min-h-full flex-col" style={{ paddingTop: insetTop }}>
+			<div
+				className={cn("flex flex-col", page ? "flex-1" : "min-h-full")}
+				style={{ paddingTop: insetTop }}
+			>
 				{isEmpty ? (
 					loading ? (
 						<ListSkeleton height={skeletonHeight} gap={gap} />
@@ -196,7 +219,7 @@ export function VirtualList<TRow, THeader = unknown>({
 										collapsed={collapsedGroupKeys?.has(group.key) ?? false}
 										onToggle={onToggle}
 										content={renderGroupHeader?.(group)}
-										stickyTop={coverTop + depth * GROUP_HEADER_HEIGHT}
+										stickyTop={coveredTop + coverTop + depth * GROUP_HEADER_HEIGHT}
 									/>
 								);
 							})}

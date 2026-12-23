@@ -1,2 +1,2 @@
 export * from "./AppShell.js";
-export { useScreenOwnsScroll } from "./screen-scroll.js";
+export { useScreenOwnsScroll, useScreenReachesBottom } from "./screen-scroll.js";

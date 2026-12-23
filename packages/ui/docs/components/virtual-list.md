@@ -1,11 +1,11 @@
 ---
 type: component
-description: VirtualList, a virtual list of cards that the consumer draws — tens of thousands of rows in one scroll area, with groups, sticky headers, insets and going to a record — on the same core as Table. Read before showing records as a list of cards, such as on a phone.
+description: VirtualList, a virtual list of cards that the consumer draws — tens of thousands of rows that scroll in an area of the list's own or with the page, with groups, sticky headers, insets and going to a record — on the same core as Table; and the layout of a screen of a phone whose list scrolls with the page. Read before showing records as a list of cards, such as on a phone.
 ---
 
 # VirtualList
 
-A virtual list of cards that the consumer draws: tens of thousands of rows in one scroll area. A dumb primitive that **knows nothing of the collection**: it gets ready rows and groups, draws them with a slot, and reports the scroll. It doesn't filter, sort or group, and doesn't keep a selection. A collection can show its records with it on a phone, and with `Table` on a desktop: `node_modules/@verstat/ui/docs/components/table.md`.
+A virtual list of cards that the consumer draws: tens of thousands of rows in one scroll area, its own or that of the page. A dumb primitive that **knows nothing of the collection**: it gets ready rows and groups, draws them with a slot, and reports the scroll. It doesn't filter, sort or group, and doesn't keep a selection. A collection can show its records with it on a phone, and with `Table` on a desktop: `node_modules/@verstat/ui/docs/components/table.md`.
 
 ## Examples
 
@@ -43,7 +43,64 @@ const cardHeight = (row: Order): number => (row.items.length > 3 ? 96 : 76);
 />
 ```
 
-The list takes the whole rectangle it is given and scrolls inside it: the parent gives it its height.
+By default the list takes the whole rectangle it is given and scrolls inside it: the parent gives it its height.
+
+## Scrolling with the page
+
+With `scroll="page"` the list has no scroll area: it is as tall as all its rows, and the page scrolls. On a phone the bars of the browser then collapse while a person reads the records, and a tap on the status bar goes to the top. A screen of `AppShell` with such a list:
+
+```tsx
+import { cn, FloatingToolbar, useScreenReachesBottom, VirtualList } from "@verstat/ui";
+
+function OrdersScreen() {
+	useScreenReachesBottom(); // `main` is a column without its bottom padding, and the page still scrolls
+	return (
+		<div className="flex flex-1 flex-col">
+			{/* Stuck under the header of the shell: its height is `pinnedTop` */}
+			<div ref={summaryRef} className="sticky top-[var(--app-shell-top,0px)] z-20 bg-surface">
+				<FilterSummary />
+			</div>
+			{/* On top of the list: sticks as well, and takes no room. Its height is `insets.top`, and
+			    stays the same while it is hidden */}
+			<div
+				className="sticky z-20 h-0"
+				style={{ top: `calc(var(--app-shell-top, 0px) + ${summaryHeight}px)` }}
+			>
+				<div ref={chipsRef} className={cn("absolute inset-x-0 top-0", !chipsShown && "invisible")}>
+					<Chips />
+				</div>
+			</div>
+			<VirtualList
+				scroll="page"
+				className="flex-1"
+				pinnedTop={summaryHeight}
+				insets={{ top: chipsHeight, bottom: toolbarHeight }}
+				isTopCovered={chipsShown}
+				onScrollStateChange={(state) => setChipsShown(state.atStart || state.direction === "up")}
+				rows={visible}
+				rowKey="id"
+				renderRow={renderOrder}
+				rowHeight={cardHeight}
+			/>
+			{/* Over the bottom of the list, above the navigation. Its height is `insets.bottom` */}
+			<div className="pointer-events-none sticky bottom-[var(--app-shell-bottom,0px)] z-30 h-0">
+				<div ref={toolbarRef} className="absolute inset-x-0 bottom-0">
+					<FloatingToolbar onSearch={setQuery} searchValue={query} />
+				</div>
+			</div>
+		</div>
+	);
+}
+```
+
+- **The consumer names only what it has stuck itself:** `pinnedTop`, the height of what sticks above the list under the header. The heights of the header and of the navigation the list takes from `AppShell`; without a shell they are zero.
+- **Everything else means the same:** `insets`, `isTopCovered`, `onScrollStateChange`, the groups and the methods. The start of the list is where its top meets what is stuck above it, so `atStart` is true while something of the screen is still seen above the list.
+- **The list doesn't move the page by itself.** Mounted in the middle of a scrolled page, as on the way back, it draws the rows of that place. `scrollToTop()` goes to the start of the list, and doesn't pull the page down to a list that begins lower on the screen.
+- **What stands above the list may change its height** without a scroll, such as a block that unfolds: the list counts its place anew.
+- **On a wide screen the list scrolls with `main`,** since that is what scrolls there; when a tablet is turned, the list goes over to it.
+- **Nothing between the list and the page may clip it.** An `overflow-hidden` on a box around it makes that box the scroll container: what sticks holds to it, and the list hears no scroll. `overflow-x-clip` doesn't, but in a box taller than about a million pixels Safari on iOS stops drawing what sticks. The list clips nothing itself, except each row.
+- **A list in a card, a sheet or a dialog keeps the default,** `scroll="own"`: the page doesn't scroll there. `Table` has no such mode, since it scrolls sideways too.
+- `onScroll` of the root says nothing in this mode: the root doesn't scroll. Listen to `onScrollStateChange`.
 
 ## Properties
 
@@ -54,6 +111,8 @@ The list takes the whole rectangle it is given and scrolls inside it: the parent
 | `renderRow` | `(row: TRow) => ReactNode` | — | **Required.** The slot: what draws a row. Presses are the slot's business. The root of the slot has no outer margins |
 | `rowHeight` | `number \| (row: TRow) => number` | — | **Required.** The height of a row, px. A promise: nothing is measured, and what doesn't fit is clipped. A function as a stable reference |
 | `gap` | `number` | `0` | The distance between the rows, px |
+| `scroll` | `"own"` · `"page"` | `"own"` | What scrolls: the list itself, in the height its parent gives it, or the page it stands in. The section Scrolling with the page |
+| `pinnedTop` | `number` | `0` | With `scroll="page"`: the height of what the consumer has stuck above the list, under the header of the shell, px |
 | `insets` | `{ top?, bottom? }` | — | How much of the area the consumer covers with its own elements on top of it, px: chips at the top, a toolbar at the bottom. The space is left before the first row and after the last one |
 | `isTopCovered` | `boolean` | `insets.top > 0` | Whether the top is covered now. The sticky headers of groups stand under the covered top |
 | `onScrollStateChange` | `(state: ScrollState) => void` | — | The direction of scrolling changed, or the scroll came to the start or left it. Not on every frame |
@@ -64,7 +123,7 @@ The list takes the whole rectangle it is given and scrolls inside it: the parent
 | `loading` | `boolean` | `false` | The data is being read. A thin bar at the top and muting; without rows, placeholder cards |
 | `emptyText` | `string` | `t("records.empty")` | The text of an empty set. The consumer knows why it is empty |
 | `handleRef` | `Ref<VirtualListHandle>` | — | The methods `scrollToTop` and `scrollToKey`: the same as the table's, described in its section Methods |
-| `ref` | `Ref<HTMLDivElement>` | — | The root of the list, which is also its scroll area. A prop, as in `Table` |
+| `ref` | `Ref<HTMLDivElement>` | — | The root of the list; with `scroll="own"`, also its scroll area. A prop, as in `Table` |
 
 The other props are the native attributes of the root. The name of the list is `aria-label`. The types of the input (`RowGroup`, `ScrollState`, `ContentInsets`, `ScrollToKeyResult`) are shared with the table and described in its section Types of the input.
 
@@ -88,11 +147,13 @@ Its own:
 
 **Why the height of the header of a group comes from the kit.** The table takes it from its preset of density; the list has no density. It is 40 px now: a provisional number, as the look of the header is settled on a prototype.
 
-**Speed.** Measured on a production build of a stand, with 20,000 cards, a width of 390 px and a 120 Hz screen: scrolling by 100 and by 500 px a frame, and jumping to a random place every frame, gave not one slow frame, up to 2.8 ms of work per scroll event, and 31 elements in the markup.
+**Speed.** Measured on a production build of a stand, with 20,000 cards, a width of 390 px and a 120 Hz screen: scrolling by 100 and by 500 px a frame, and jumping to a random place every frame, gave not one slow frame, up to 2.8 ms of work per scroll event, and 31 elements in the markup. Both modes were compared in Chrome on 20,000 and on 100,000 cards in groups of two levels, at 60 Hz: the same 31 elements, and no place without a row at jumps and at 100 and 500 px a frame.
+
+**How many rows.** A browser limits the height of a box: in Chrome, 33,554,432 px in either mode, about 430,000 cards of 70 px with their gaps, and the rows after that can't be reached. A hundred thousand such cards, 7.8 million pixels, were scrolled to the last one in Chrome and in Safari on iOS, in both modes.
 
 ## Not verified
 
-- A real phone, Safari and Firefox.
+- A real phone, Android and Firefox. The list that scrolls with the page was checked in the simulator of an iPhone 17 with iOS 26.5.
 - A screen reader.
 
 ## What there is not yet
