@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
  * `node tools/pack-check/src/cli.ts` — packs every package of `packages/` with `pnpm pack`, as the
  * release publishes it, and checks each archive: publint in its strict mode, and, for a package
  * with types, arethetypeswrong in its profile `esm-only`, since the packages are ES modules only.
+ * It also fails on a built file whose source is gone.
  * `pnpm verify` runs it, and so does the gate, from `gate.commands` of verstat.config.json.
  * Run at the repository root. Exit codes: 0 — every archive passed, 1 — a check failed.
  */
@@ -41,6 +42,25 @@ function hasTypes(manifest: Manifest): boolean {
 		manifest.typings !== undefined ||
 		JSON.stringify(manifest.exports ?? null).includes('"types"')
 	);
+}
+
+/**
+ * The built files of an archive that no source of the package gives. `tsc` never deletes what it
+ * built before, so a module deleted from `src/` stays in the `dist/` of the machine, and a package
+ * published from there would carry it.
+ */
+function builtWithoutSource(dir: string, archive: string): string[] {
+	const { status, stdout, stderr } = spawnSync("tar", ["-tzf", archive], { encoding: "utf8" });
+	if (status !== 0) throw new Error(`${archive} can't be listed: ${stderr}`);
+	return stdout
+		.split("\n")
+		.filter((path) => path.startsWith("package/dist/"))
+		.map((path) => path.slice("package/dist/".length))
+		.filter((path) => {
+			const module = path.replace(/(\.d\.ts|\.js)$/, "");
+			const sources = [path, `${module}.ts`, `${module}.tsx`];
+			return !sources.some((source) => existsSync(join(dir, "src", source)));
+		});
 }
 
 const publint = script("publint", "publint");
@@ -78,6 +98,13 @@ try {
 			);
 			passed = false;
 			break;
+		}
+		const stale = passed ? builtWithoutSource(dir, archive) : [];
+		if (stale.length > 0) {
+			process.stdout.write(
+				`✗ ${manifest.name}: the archive holds built files without a source, left from an earlier build: ${stale.join(", ")}; delete packages/${entry}/dist and build again\n`,
+			);
+			passed = false;
 		}
 		if (passed) checked.push(`${manifest.name}${typed ? " (with types)" : ""}`);
 		else failed++;
