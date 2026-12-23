@@ -1,0 +1,1 @@
+import{On as e,wn as t,y as n}from"./index-D5vQYZHG.js";var r=e(t(),1);function i(){let e=(0,r.useContext)(n);if(!e)throw Error(`useConfirm requires a <ConfirmProvider> above the component tree`);return e}export{i as t};

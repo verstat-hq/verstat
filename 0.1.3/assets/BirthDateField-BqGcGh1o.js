@@ -1,0 +1,1 @@
+import{t as e}from"./DatePicker-ChL_88j8.js";import{Tn as t,h as n}from"./index-D5vQYZHG.js";import{y as r}from"./Select-BaudRrb9.js";var i=t();function a({label:t,helperText:a,value:o,onChange:s}){let{timeZone:c}=n();return(0,i.jsx)(e,{label:t,helperText:a,value:o,onChange:s,maxDate:r(c),clearable:!0})}export{a as t};
