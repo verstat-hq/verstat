@@ -60,8 +60,7 @@ const workspaces: NavWorkspaceItem[] = [
 | `activeWorkspaceId` | `string` | required | The active workspace: it is highlighted, and its accordion is open |
 | `activeModuleId` | `string` | required | The active module of the active workspace |
 | `activeTabId` | `string` | — | The active tab of the active module |
-| `onSelectModule` | `(workspaceId: string, moduleId: string, tabId?: string) => void` | — | Called when the user chooses a module, with its first tab, or a tab of the active module |
-| `onSelectWorkspace` | `(workspaceId: string) => void` | — | Accepted and not called: the side panel chooses a workspace only together with a module of it, through `onSelectModule` |
+| `onSelectModule` | `(workspaceId: string, moduleId: string, tabId?: string) => void` | — | Called when the user chooses a module, with its first tab, or a tab of the active module. A workspace is chosen only so, together with a module of it |
 | `hideNavigation` | `boolean` | — | Hides the workspaces entirely: for a user with no tenant yet, or while one is being created. The logo, the slots and the collapse stay |
 | `collapsed` | `boolean` | — | The collapsed state, given from outside. Without it, the panel keeps the state itself, in `localStorage` |
 | `onCollapseChange` | `(collapsed: boolean) => void` | — | Called with the new state when the button at the bottom is pressed |

@@ -590,7 +590,7 @@
 			"collapsed": "`collapsed` together with `onCollapseChange` makes the state controlled — that is how this page holds it. Without `collapsed` the sidebar keeps the state itself and stores it in `localStorage` under a key built from the `storagePrefix` of the brand.",
 			"accordion": "With several workspaces each one is an accordion: its header only opens and closes the list of modules, and the active workspace opens by itself. In the rail the modules of every workspace are shown. With a single workspace there is no header at all — the modules stand at the top level.",
 			"select": "A click on a module calls `onSelectModule` with the workspace, the module and its first tab. The tabs of the active module are listed under it; a click on one reports that tab.",
-			"selectWorkspace": "`onSelectWorkspace` is among the props, but the sidebar does not call it: a workspace is entered by picking a module in it.",
+			"selectWorkspace": "The sidebar has no callback for a workspace alone: a workspace is entered by picking a module in it. `onSelectWorkspace` of `AppShell` is called by the system menu of a phone.",
 			"slots": "The sidebar has two slots of the application: `top`, under the logo, and `bottom`, above the collapse button. A slot takes a node, drawn as it is in both states, or a function of `{ collapsed }`, which draws a form for the rail or nothing: here the switcher becomes an icon, the tile an avatar, the toggles stand in a column and the version hides. Turn the function off and leave the node on to see a node in the rail.",
 			"hideNavigation": "`hideNavigation` empties the navigation area; the logo, the slots and the collapse button stay."
 		}

@@ -134,7 +134,6 @@ export default function DesktopSidebarStand(): React.ReactElement {
 									activeWorkspaceId={location.workspaceId}
 									activeModuleId={location.moduleId}
 									activeTabId={location.tabId}
-									onSelectWorkspace={(workspaceId) => record("onSelectWorkspace", workspaceId)}
 									onSelectModule={(workspaceId, moduleId, tabId) => {
 										record("onSelectModule", workspaceId, moduleId, tabId);
 										selectModule(workspaceId, moduleId, tabId);

@@ -27,7 +27,7 @@ export interface AppShellProps {
 	activeTabId?: string;
 	/** How the tabs look on a phone: 'segmented' (the default) or 'underline'. */
 	mobileTabVariant?: "segmented" | "underline";
-	/** Called when a workspace is chosen. */
+	/** Called when a workspace is chosen, which only the system menu of a phone offers. */
 	onSelectWorkspace?: (workspaceId: string) => void;
 	/** Called when a module or a tab is chosen. */
 	onSelectModule?: (workspaceId: string, moduleId: string, tabId?: string) => void;
@@ -178,7 +178,6 @@ export function AppShell({
 					activeWorkspaceId={activeWorkspaceId}
 					activeModuleId={activeModuleId}
 					activeTabId={activeTabId}
-					onSelectWorkspace={onSelectWorkspace}
 					onSelectModule={onSelectModule}
 					hideNavigation={hideNavigation}
 					top={sidebarTop}

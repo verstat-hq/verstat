@@ -49,9 +49,10 @@ export interface DesktopSidebarProps {
 	activeModuleId: string;
 	/** The active tab. */
 	activeTabId?: string;
-	/** Called when the workspace changes. */
-	onSelectWorkspace?: (workspaceId: string) => void;
-	/** Called when the module or the tab changes. */
+	/**
+	 * Called when the user chooses a module or a tab. A workspace is chosen only with a module of it:
+	 * its header folds the accordion and navigates nowhere.
+	 */
 	onSelectModule?: (workspaceId: string, moduleId: string, tabId?: string) => void;
 	/**
 	 * Hides the navigation of the tenant's workspaces entirely: when there is no tenant yet, or while
@@ -95,7 +96,6 @@ export function DesktopSidebar({
 	activeWorkspaceId,
 	activeModuleId,
 	activeTabId,
-	onSelectWorkspace: _onSelectWorkspace,
 	onSelectModule,
 	hideNavigation,
 	collapsed: controlledCollapsed,
