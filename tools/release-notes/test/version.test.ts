@@ -80,6 +80,29 @@ describe("the changelog", () => {
 			"- Fail on a document without a description.",
 		);
 	});
+
+	it("names a commit of the updated dependencies once, though it added several changesets", async () => {
+		const dependencies = [
+			{ name: "@verstat/i18n", newVersion: "0.1.2" },
+			{ name: "@verstat/values", newVersion: "0.1.2" },
+		];
+		const line = await changelog.getDependencyReleaseLine(
+			[
+				{ summary: "The first release of i18n.", commit: "0123456789abcdef" },
+				{ summary: "The first release of values.", commit: "0123456789abcdef" },
+				{ summary: "A fix of values.", commit: "fedcba9876543210" },
+			],
+			dependencies,
+		);
+		expect(line).toBe(
+			[
+				"- Updated dependencies [0123456]",
+				"- Updated dependencies [fedcba9]",
+				"  - @verstat/i18n@0.1.2",
+				"  - @verstat/values@0.1.2",
+			].join("\n"),
+		);
+	});
 });
 
 describe("versioning the packages", () => {

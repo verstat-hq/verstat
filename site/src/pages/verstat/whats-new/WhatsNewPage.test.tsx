@@ -6,7 +6,8 @@ import { consoleErrors, expectClean, openPage } from "../../../testing/site-page
 
 /**
  * What's new without the changelogs of this repository: the page says so when no package has an
- * entry of the version, and when a package has an entry with no change listed in it.
+ * entry of the version, and when a package has an entry with no change listed in it. It takes the
+ * lines of an entry as they are, the same line twice too.
  */
 
 vi.setConfig({ testTimeout: 30_000 });
@@ -40,5 +41,13 @@ describe("what's new", () => {
 		expect(document.querySelector("main")?.textContent).toContain(
 			"The changelog of this package lists no change in this version.",
 		);
+	});
+
+	it("shows an entry with the same line twice, as a changelog may have", async () => {
+		changes.value = [{ packageName: "ui", items: ["The same line.", "The same line."] }];
+		await openPage("/verstat/whats-new", "en");
+
+		expectClean();
+		expect(document.querySelectorAll("main article section li").length).toBe(2);
 	});
 });

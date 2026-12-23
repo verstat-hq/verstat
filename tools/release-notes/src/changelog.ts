@@ -23,17 +23,22 @@ async function getReleaseLine(changeset: ChangesetLike): Promise<string> {
 	return `- ${commit ? `${commit}: ` : ""}${first.trim()}`;
 }
 
-/** As changesets writes it by default: the packages of the repository a package depends on. */
+/**
+ * As changesets writes it by default, the packages of the repository a package depends on, but with
+ * a line for each commit, not for each changeset: a commit that adds changesets of several packages
+ * would repeat the same line.
+ */
 async function getDependencyReleaseLine(
 	changesets: readonly ChangesetLike[],
 	dependencies: readonly Dependency[],
 ): Promise<string> {
 	if (dependencies.length === 0) return "";
+	const lines = changesets.map((changeset) => {
+		const commit = short(changeset.commit);
+		return `- Updated dependencies${commit ? ` [${commit}]` : ""}`;
+	});
 	return [
-		...changesets.map((changeset) => {
-			const commit = short(changeset.commit);
-			return `- Updated dependencies${commit ? ` [${commit}]` : ""}`;
-		}),
+		...new Set(lines),
 		...dependencies.map((dependency) => `  - ${dependency.name}@${dependency.newVersion}`),
 	].join("\n");
 }
