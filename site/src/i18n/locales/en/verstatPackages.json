@@ -20,7 +20,7 @@
 		"ui": {
 			"title": "The kit",
 			"gives": "`@verstat/ui` — the shell of an application and every basic component, the complex ones included, such as the pickers of dates, the table and the chart; a light and a dark theme of semantic tokens on Tailwind CSS 4, the kit's own dictionary, and the formatters of dates and money on screen. It gets its data through props, and gives events out.",
-			"level": "Level 2: it depends on `@verstat/values` and `@verstat/i18n`, which a front end installs first, by their own procedures. React 19, Tailwind CSS 4, i18next, react-i18next and zod come from the front end."
+			"level": "Level 2: it depends on `@verstat/values` and `@verstat/i18n`, which a front end installs first, by their own procedures. React 19, Tailwind CSS 4.1 or a later 4, i18next, react-i18next and zod come from the front end."
 		},
 		"documents": "The documents of `@verstat/{{name}}` at the tag of this release",
 		"pages": "Its pages on this site",

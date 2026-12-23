@@ -131,6 +131,13 @@ describe("the reference of the tokens in ui.md", () => {
 });
 
 describe("package.json", () => {
+	it("asks for a Tailwind that has every class of the kit", () => {
+		// The variant `pointer-coarse:` of `RangeSlider` and the color of a `drop-shadow-*` of
+		// `ColorPicker` came in Tailwind 4.1. An older one builds without an error, and leaves those
+		// styles out without a word.
+		expect(manifest.peerDependencies?.tailwindcss).toBe("^4.1.0");
+	});
+
 	it("is publishable as a public MIT package of this repository", () => {
 		expect(manifest.name).toBe("@verstat/ui");
 		expect(manifest.license).toBe("MIT");
