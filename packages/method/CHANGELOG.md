@@ -1,5 +1,11 @@
 # @verstat/method
 
+## 0.1.3
+
+### Patch Changes
+
+- 9f19ba1: The installation reads the template of `AGENTS.md` at the tag `v<version>`, which a release now has instead of a tag for each package.
+
 ## 0.1.2
 
 ### Patch Changes
