@@ -175,12 +175,13 @@ export function useScrollPlace(
 		return () => area.removeEventListener("scroll", remember);
 	}, [scroller, mainRef]);
 
-	// Once more, for the content that was drawn after the first time.
+	// Once more, for the content that was drawn after the first time. Not to the top: there is nothing
+	// to wait for there, and on the way back the browser has already put the page where it was left.
 	// biome-ignore lint/correctness/useExhaustiveDependencies: the scroll is put again at the same changes as above
 	useEffect(() => {
 		const y = put.current;
 		put.current = null;
-		if (y === null) return;
+		if (!y) return;
 		const timer = setTimeout(() => scrollTo(y), 0);
 		return () => clearTimeout(timer);
 	}, [scroller, section, scrollTo]);

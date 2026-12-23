@@ -229,6 +229,18 @@ describe("AppShell on a phone — the place in the page", () => {
 		expect(window.scrollY).toBe(0);
 	});
 
+	it("leaves the place to which the browser takes the page on the way back", () => {
+		vi.useFakeTimers();
+		const { rerender } = render(inShell("mobile", { activeModuleId: "notes" }));
+
+		// The section changes, and right after that the browser puts the page where it was left.
+		rerender(inShell("mobile"));
+		scrollPage(700);
+		act(() => vi.runAllTimers());
+
+		expect(window.scrollY).toBe(700);
+	});
+
 	it("on a wide screen, a change of the section takes `main` to the top", () => {
 		const { rerender } = render(inShell("desktop"));
 		main().scrollTop = 600;
