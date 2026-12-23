@@ -8,7 +8,7 @@ The internationalization of the [Verstat](https://github.com/verstat-hq/verstat)
 
 ## How a project gets it
 
-Give your agent a link to the Verstat repository and ask it to add the internationalization of Verstat to your application. The agent installs this package at an exact version and follows `docs/install.md`. It needs React 19, i18next and react-i18next in the application.
+Give your agent a link to the Verstat repository and ask it to add the internationalization of Verstat to your application. The agent installs this package at an exact version and follows `docs/install.md`. It needs React 19, i18next 26 and react-i18next 17 in the application.
 
 ## Contents
 

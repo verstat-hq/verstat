@@ -11,7 +11,7 @@ The kit knows no product: the time zone, the currency, the countries and the bra
 
 ## How a project gets it
 
-Give your agent a link to the Verstat repository and ask it to add the kit of Verstat to your project. The agent installs this package at an exact version and follows `docs/install.md`. It needs React 19, Tailwind CSS 4.1 or a later 4, i18next with react-i18next, and zod, from the project.
+Give your agent a link to the Verstat repository and ask it to add the kit of Verstat to your project. The agent installs this package at an exact version and follows `docs/install.md`. It needs React 19, Tailwind CSS 4.1 or a later 4, i18next 26 with react-i18next 17, and zod 4, from the project.
 
 ## Contents
 

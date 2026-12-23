@@ -15,12 +15,12 @@
 		"i18n": {
 			"title": "Languages",
 			"gives": "`@verstat/i18n` — the languages of a React application: `setupI18n` with the product's set of languages, its default and its fallback, the dictionaries of every namespace and the refusal of a missing one, and the hooks of react-i18next.",
-			"level": "Level 1: it depends on no package of the framework. i18next, react-i18next and React come from the application."
+			"level": "Level 1: it depends on no package of the framework. i18next 26, react-i18next 17 and React 19 come from the application."
 		},
 		"ui": {
 			"title": "The kit",
 			"gives": "`@verstat/ui` — the shell of an application and every basic component, the complex ones included, such as the pickers of dates, the table and the chart; a light and a dark theme of semantic tokens on Tailwind CSS 4, the kit's own dictionary, and the formatters of dates and money on screen. It gets its data through props, and gives events out.",
-			"level": "Level 2: it depends on `@verstat/values` and `@verstat/i18n`, which a front end installs first, by their own procedures. React 19, Tailwind CSS 4.1 or a later 4, i18next, react-i18next and zod come from the front end."
+			"level": "Level 2: it depends on `@verstat/values` and `@verstat/i18n`, which a front end installs first, by their own procedures. React 19, Tailwind CSS 4.1 or a later 4, i18next 26, react-i18next 17 and zod 4 come from the front end."
 		},
 		"documents": "The documents of `@verstat/{{name}}` at the tag of this release",
 		"pages": "Its pages on this site",

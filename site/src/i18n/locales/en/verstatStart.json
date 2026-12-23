@@ -29,8 +29,8 @@
 			"title": "Then the packages of code",
 			"lead": "Each package of code has its own procedure of installation, which the agent follows when you ask it to add the package. A package goes in at the exact version of the project's other `@verstat` packages, and the project's `AGENTS.md` imports the digest of its rules. In a front end on the kit, values and i18n go first:",
 			"values": "`@verstat/values` — into every package of the project that uses it: a domain package, a server or a front end; zod 4 comes from the project.",
-			"i18n": "`@verstat/i18n` — into a React application; i18next, react-i18next and React come from it.",
-			"ui": "`@verstat/ui` — into a React front end; React 19, Tailwind CSS 4.1 or a later 4, i18next, react-i18next and zod come from it."
+			"i18n": "`@verstat/i18n` — into a React application; i18next 26, react-i18next 17 and React 19 come from it.",
+			"ui": "`@verstat/ui` — into a React front end; React 19, Tailwind CSS 4.1 or a later 4, i18next 26, react-i18next 17 and zod 4 come from it."
 		},
 		"minimal": {
 			"title": "The smallest front end",

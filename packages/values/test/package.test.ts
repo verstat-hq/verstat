@@ -152,6 +152,22 @@ describe("package.json", () => {
 });
 
 describe("documents", () => {
+	it("tells to add the libraries of the project at the majors the package takes", () => {
+		// Without a major, a package manager installs the newest one. i18next 27 came out while the
+		// package took 26: npm and pnpm only warn, and pnpm installs a second copy of the library.
+		const { peerDependencies = {} } = readManifest(join(packageDir, "package.json"));
+		const commands = read(join(packageDir, "docs", "install.md")).matchAll(/`pnpm add ([^`]+)`/g);
+		const added = [...commands].flatMap(([, words = ""]) => words.split(" "));
+		const expected = Object.entries(peerDependencies).map(
+			([name, range]) => [name, `${name}@${/\d+/.exec(range)?.[0]}`] as const,
+		);
+		const wrong = added.filter((word) =>
+			expected.some(([name, right]) => word.replace(/(?<=.)@.*$/, "") === name && word !== right),
+		);
+		expect(wrong).toEqual([]);
+		expect(added.filter((word) => expected.some(([, right]) => word === right))).not.toEqual([]);
+	});
+
 	it("has documents, among them install.md", () => {
 		expect(documents).toContain(join("docs", "install.md"));
 	});
