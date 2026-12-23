@@ -12,7 +12,7 @@ A stand is the page of a component on the framework's site, `/kit/<group>/<compo
 
 The site is in this repository, `site/` ([the site](../../site/README.md)). The stand of a component is its tab in a group of the kit, `site/src/pages/kit/<group>/`: the foundations — colors, shape and type, the theme and the palette, icons, the environment — then input, dates and time, display, and overlays and the shell, each starting with the overview of its group. A stand links to the document of its component and to its checklist, as the build it is in has them.
 
-Each release has a site of its own, built from its tag and never changed after it; `next` is the build of `main`. Until the first site is published, a stand runs in development, `pnpm --filter verstat-site dev`; once it is, a stand of the code not released yet is on `next`. Why, and what else was considered: [0056](../decisions/0056-framework-site.md).
+Each release has a site of its own, built from its tag and never changed after it; `next` is the build of `main`. A stand of the code not released yet is on `next`, once the code is pushed; before that, a stand runs in development, `pnpm --filter verstat-site dev`. Why, and what else was considered: [0056](../decisions/0056-framework-site.md).
 
 ## When you change a component
 
