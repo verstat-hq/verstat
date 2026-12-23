@@ -26,13 +26,15 @@ async function getReleaseLine(changeset: ChangesetLike): Promise<string> {
 /**
  * As changesets writes it by default, the packages of the repository a package depends on, but with
  * a line for each commit, not for each changeset: a commit that adds changesets of several packages
- * would repeat the same line.
+ * would repeat the same line. Dependencies that no changeset names rose only with the version all
+ * packages share: nothing changed in them, and with nothing here changesets writes for a package
+ * without changes of its own that it has none.
  */
 async function getDependencyReleaseLine(
 	changesets: readonly ChangesetLike[],
 	dependencies: readonly Dependency[],
 ): Promise<string> {
-	if (dependencies.length === 0) return "";
+	if (changesets.length === 0) return "";
 	const lines = changesets.map((changeset) => {
 		const commit = short(changeset.commit);
 		return `- Updated dependencies${commit ? ` [${commit}]` : ""}`;

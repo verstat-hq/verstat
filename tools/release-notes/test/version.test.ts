@@ -1,11 +1,14 @@
+import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { afterAll, describe, expect, it } from "vitest";
 import changelog from "../src/changelog.ts";
 import type { Changeset } from "../src/changesets.ts";
 import { upgradeNote } from "../src/notes.ts";
-import { versionPackages } from "../src/version.ts";
+import { releaseText } from "../src/release-text.ts";
+import { publishedPackages, versionPackages } from "../src/version.ts";
 
 const roots: string[] = [];
 afterAll(() => {
@@ -101,6 +104,69 @@ describe("the changelog", () => {
 				"  - @verstat/i18n@0.1.2",
 				"  - @verstat/values@0.1.2",
 			].join("\n"),
+		);
+	});
+});
+
+describe("the changelogs that changesets writes with it", () => {
+	const at = (path: string) => fileURLToPath(new URL(path, import.meta.url));
+
+	/** Runs `changeset version` itself on packages in one fixed group, where ui depends on values. */
+	function release(...changed: string[]) {
+		const root = mkdtempSync(join(tmpdir(), "release-notes-"));
+		roots.push(root);
+		const config = { changelog: at("../src/changelog.ts"), fixed: [["@verstat/*"]], format: false };
+		write(root, {
+			"package.json": manifest("monorepo", "0.0.0", { private: true }),
+			"pnpm-workspace.yaml": "packages:\n  - packages/*\n",
+			".changeset/config.json": JSON.stringify({ baseBranch: "main", access: "public", ...config }),
+			"packages/method/package.json": manifest("@verstat/method", "0.1.2"),
+			"packages/values/package.json": manifest("@verstat/values", "0.1.2"),
+			"packages/ui/package.json": manifest("@verstat/ui", "0.1.2", {
+				dependencies: { "@verstat/values": "workspace:*" },
+			}),
+		});
+		for (const name of changed) {
+			write(root, {
+				[`.changeset/${name}.md`]: `---\n"@verstat/${name}": patch\n---\n\nA change of ${name}.\n`,
+			});
+		}
+		// Without the variables git gives to a hook, as the tests run in one: see src/tag.ts.
+		const env = Object.fromEntries(
+			Object.entries(process.env).filter(([name]) => !name.startsWith("GIT_")),
+		);
+		const result = spawnSync(at("../../../node_modules/.bin/changeset"), ["version"], {
+			cwd: root,
+			env,
+			encoding: "utf8",
+		});
+		expect(result.status, result.stdout + result.stderr).toBe(0);
+		return {
+			changelog: (name: string) =>
+				readFileSync(join(root, `packages/${name}/CHANGELOG.md`), "utf8"),
+			text: releaseText(root, publishedPackages(root), "0.1.3"),
+		};
+	}
+
+	const UNCHANGED = "## 0.1.3\n\nNo changes in this release.\n";
+
+	it("say that nothing changed in a package whose dependencies only rose with it", () => {
+		const { changelog, text } = release("method");
+
+		expect(changelog("ui")).toBe(`# @verstat/ui\n\n${UNCHANGED}`);
+		expect(changelog("values")).toBe(`# @verstat/values\n\n${UNCHANGED}`);
+		expect(text).toBe(
+			"## @verstat/method\n\n### Patch Changes\n\n- A change of method.\n\nNo changes in `@verstat/ui`, `@verstat/values`.\n",
+		);
+	});
+
+	it("name the dependencies that did change, which the GitHub release leaves out", () => {
+		const { changelog, text } = release("values");
+
+		expect(changelog("ui")).toContain("- Updated dependencies\n  - @verstat/values@0.1.3\n");
+		expect(changelog("method")).toBe(`# @verstat/method\n\n${UNCHANGED}`);
+		expect(text).toBe(
+			"## @verstat/values\n\n### Patch Changes\n\n- A change of values.\n\nNo changes in `@verstat/method`, `@verstat/ui`.\n",
 		);
 	});
 });
