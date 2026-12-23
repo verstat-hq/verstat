@@ -65,21 +65,30 @@ The ten findings of the work; those not marked as decided wait for the maintaine
 9. The real authors and books of the demo data of the old site were replaced with invented ones, as "The check after the move" says; the maintainer hasn't answered on it.
 10. On `next`, the commands that install the kit, values and i18n name the version of the method, 0.1.1 — `installCommand` in `site/src/app/site.ts` — at which these packages were never published. It lasts until their first release.
 
-**The number of the nearest release.** The release pull request #2 releases `@verstat/method` 0.1.2 alone. Merged first, it publishes the method without the kit, a release with no site by 0056, and the kit, values and i18n go out with the method as 0.1.3, with the first site. Held, the four go out together as 0.1.2. Recommended: hold it — one release instead of two, and no release of the method without a change of its own: all packages share one version, so a release of the kit after #2 would raise the method to 0.1.3 with "No changes in this release." The cost is that the four changes of the method wait for the kit. Merging #2 would need no work on npm from the maintainer: the method's trusted publisher published 0.1.1, below.
+**The number of the nearest release** is decided: the four packages go out together as 0.1.2 (the maintainer, 2026-12-23), so the release pull request #2 waits until it holds all four. It takes them in after the push of the change that makes the three public.
+
+**The release was rehearsed on 2026-12-23,** in temporary directories, with nothing published:
+
+- `version-packages` on the change that makes the three public gives 0.1.2 to all four, and the gate passes on it; the site of 0.1.2 builds, with the commands, the links and the page of what's new of that version.
+- A new project was set up by the four `install.md` from the archives of 0.1.2, given by a registry on the machine, with pnpm 10, pnpm 12 and npm 11: the types, the build, a test of a component, `verstat check` and the gate pass, and a screen with `AppShell`, `PhoneInput` and `DateTimePicker` works in a browser, wide and as a phone, in both themes and two languages. It found that the documents led to i18next 27 and react-i18next 18, which the packages don't take; now they name the majors, and a test holds it.
+- With the three on the registry and the method at 0.1.1, `changeset publish-plan`, which the release workflow follows, holds `@verstat/method` alone.
+- The `dist/` of the kit on the machine still held a module deleted on 2026-12-22, which a publication from there would have carried: the check of the archives fails on such a file now.
+
+The packages work on i18next 27 and react-i18next 18 on that one screen; taking them is a decision of its own, after the release.
 
 ### What waits for the maintainer's word
 
 Each is taken only on the maintainer's word written in the session of this repository, naming the action, by the root `AGENTS.md`; an approval relayed from another session doesn't count.
 
 - **Every push** of local commits, `git log origin/main..HEAD`; the hook runs the gate. It publishes the site at `/next/` too.
-- **Merging the release pull request #2**, which releases `@verstat/method` 0.1.2 alone. Its run of CI ended in `action_required` on 2026-12-22. The workflow publishes it through the trusted publisher of the method, which published 0.1.1 on 2026-12-17; whether that one is still attached shows only in the settings of the package on npmjs.com, under the maintainer's sign-in, and is not checked: `docs/releasing.md`. The pull request stays as it is until the maintainer decides the number of the release.
+- **Merging the release pull request #2**, once it holds the four packages and the three new ones are on npm. Its runs of CI wait for an approval, `action_required`, as GitHub asks for a pull request that a workflow opened. The workflow publishes `@verstat/method` through the trusted publisher of the method, which published 0.1.1 on 2026-12-17; whether that one is still attached shows only in the settings of the package on npmjs.com, under the maintainer's sign-in, and is not checked: `docs/releasing.md`.
 - **The first publication of `@verstat/values`, `@verstat/i18n` and `@verstat/ui`**, from the maintainer's machine — they sign in to npm and confirm the second factor — by "The first publication of a package" in `docs/releasing.md`; then the trusted publisher of each on npmjs.com, attached when the next release is ready, since a new one expires unless a publication uses it within two days.
 
 ### What comes next, until the release
 
 1. The maintainer's answers to the questions above, and the changes they call for, each with its tests, its documents and its stand.
 2. Step 8: the checklists of the kit on the new stands, on `next`, by the maintainer, on devices — the shell first, since its navigation is new, and a tablet in portrait, which now takes the radius of a phone and 16 px in its fields.
-3. Step 9, the release: its number; one change that makes the three packages public, with the changesets of their first release; the release pull request, which gives them the version; their first publication by hand, before the commit of the release reaches `main`; their tags and GitHub releases by hand; the check of the publication; the site of that release, by the workflow of the site run by hand once the tag of the kit is pushed; the trusted publishers.
+3. Step 9, the release, by `docs/releasing.md`: the push of the change that makes the three packages public, with the changesets of their first release, which is made; the release pull request, which gives them the version; their first publication by hand, before the commit of the release reaches `main`; their tags and GitHub releases by hand; the check of the publication; the site of that release, by the workflow of the site run by hand once the tag of the kit is pushed; the trusted publishers.
 4. After the release, outside this task: a rehearsal in a trial project that installs the packages from the registry, and the connection of the repository the framework came from, by its own task there.
 
 ### What to read first

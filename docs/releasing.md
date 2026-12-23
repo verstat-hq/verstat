@@ -73,7 +73,7 @@ A change is breaking when existing projects have to change something after it: t
 
 ## The first publication of a package
 
-A new package waits for its first publication as private: `"private": true` in its `package.json`, at the version all packages shared when it was added, whose upgrade note says that it is not published. The user decides when it is first published, and the releases of the other packages must not publish it before that. `@verstat/values`, `@verstat/i18n` and `@verstat/ui` wait so, to go out together.
+A new package waits for its first publication as private: `"private": true` in its `package.json`, at the version all packages shared when it was added, whose upgrade note says that it is not published. The user decides when it is first published, and the releases of the other packages must not publish it before that. `@verstat/values`, `@verstat/i18n` and `@verstat/ui` waited so for 0.1.2, to go out together.
 
 - Changesets 3 neither raises the version of a private package, though the `fixed` group names it, nor publishes it, and `tools/release-notes` writes no upgrade notes for it.
 - No changeset names a waiting package: it would stop the releases of the others, as the steps of [adding a package](packaging.md#adding-a-package) say. The workflow's `select-mode` opens the release pull request whenever a pending changeset names a package, and `changeset version` never consumes a changeset that names only private ones.
@@ -83,12 +83,14 @@ The user signs in to npm and confirms the second factor; the agent prepares and 
 
 The user's npm account needs two-factor authentication before the publication: without it npm refuses to publish, with `E403` and "Two-factor authentication or granular access token with bypass 2fa enabled is required to publish packages". When 0.1.0 was published, on 2026-12-17, npmjs.com offered a security key as the only second factor; with it the publication opens the browser to confirm, and asks for no one-time code.
 
-1. Have the version ready: the commit whose `package.json` gives the package its first version, with the entry of that version in its `CHANGELOG.md` and its upgrade note, with the gate passed on it. For the first package of the repository, it is the release commit on `main`. For a package that comes later, it is the release pull request that gives the package its version: check its branch out before it is merged.
+1. Have the version ready: the commit whose `package.json` gives the package its first version, with the entry of that version in its `CHANGELOG.md` and its upgrade note, with the gate passed on it. For the first package of the repository, it is the release commit on `main`. For a package that comes later, it is the release pull request that gives the package its version. Take its branch before it is merged, in a new clone outside the working copy: `git clone --branch changeset-release/main <the repository> <a temporary directory>`, then `pnpm install --frozen-lockfile` and the gate, `./.githooks/pre-push < /dev/null`. A new clone has no `dist/` left from code that is gone, and the working copy stays on its branch.
+
+   From here until the pull request is merged, push nothing to `main`: a push makes the workflow write the branch of the pull request anew, and what is merged would no longer be what was published.
 
    A change to the first package of the repository after that commit and before the publication goes into this version without a changeset: a changeset would announce the change again in the next version. When a project sees the change, the entry of the version in `CHANGELOG.md` and its upgrade note are changed to say so, on the user's word. A later package needs no such exception: its release pull request takes in the changesets that come before it is merged.
 
 2. Check what the package will publish, as [before a release](packaging.md#before-a-release) says: run `pnpm pack` in its directory, and read the list of the archive against [what goes into a package](packaging.md#what-goes-into-a-package-and-what-stays-here). Git ignores the archive. Compare the files, not the checksum: at 0.1.0 the archive of `pnpm pack` and the one npm received had different checksums, with the same 63 files.
-3. Publish the package before that commit reaches `main` on GitHub. Otherwise the release workflow finds a version that npm doesn't have, tries to publish it without a trusted publisher, and fails. `prepack` builds the package first; `--no-git-checks` lets pnpm publish from a commit that is not on the remote `main` yet:
+3. Publish the package before that commit reaches `main` on GitHub. Otherwise the release workflow finds a version that npm doesn't have, tries to publish it without a trusted publisher, and fails. Of several packages, publish first those the others depend on: `@verstat/values` and `@verstat/i18n`, then `@verstat/ui`. Run the command in a terminal where the user can answer it, as it asks for the second factor of each package. `prepack` builds the package first; `--no-git-checks` lets pnpm publish from a commit that is not on the remote `main` yet:
 
    ```sh
    pnpm --filter @verstat/<name> publish --access public --no-git-checks
@@ -96,8 +98,8 @@ The user's npm account needs two-factor authentication before the publication: w
 
    npm makes a new package with a placeholder version first, `0.0.0-stage`, as its [staged publishing](https://docs.npmjs.com/staged-publishing) does for a package that doesn't exist yet, though this is a plain publication. The placeholder stays in the list of versions. The version itself becomes available only when npm's automated review is done — "Your package is being processed and may take a few minutes to become available" — and until then `latest` points to the placeholder.
 
-4. Push the commit, or merge the release pull request. The workflow publishes the other packages, and skips a version that npm already has.
-5. Make the tag of the package on the commit it was published from, and push it. `changeset git-tag` puts its tags on `HEAD`, and makes only the tags of the current versions that don't exist yet, so fetch the tags first; its old name, `changeset tag`, still works but is deprecated:
+4. Wait until `npm view @verstat/<name>@<version> version` prints the version of every package published by hand: the workflow asks npm the same, and tries to publish by itself what npm doesn't show yet. Then push the commit, or merge the release pull request. The workflow publishes the other packages, and skips a version that npm already has: it makes no tag and no GitHub release for it.
+5. Make the tag of the package on the commit it was published from, and push it. A pull request is merged by rebase, so on `main` its commit is a new one with the same files: fetch `main`, check that `git diff <the published commit> <the commit on main>` prints nothing, and tag the commit on `main`, where the workflow puts the tags of the other packages. Check the commit before you push: a pushed tag can't be moved or deleted. `changeset git-tag` puts its tags on `HEAD`, and makes only the tags of the current versions that don't exist yet, so fetch the tags first; its old name, `changeset tag`, still works but is deprecated:
 
    ```sh
    git fetch --tags
@@ -121,12 +123,22 @@ The user's npm account needs two-factor authentication before the publication: w
 8. Check the publication, and report to the user: [checking a publication](#checking-a-publication).
 9. Attach the trusted publisher on npmjs.com when the next release is ready, as above. From then on the workflow publishes the package, and makes its tags and releases.
 
+### When it stops halfway
+
+A version on npm, a pushed tag and a published GitHub release can't be taken back; every other step can be done again or later.
+
+- **Some of the packages are published, and the rest are not.** Publish the rest from the same clone, the same day or later, with nothing pushed to `main` in between. Nobody is hurt by the wait: a project takes all `@verstat` packages at one version, and `@verstat/method` doesn't have it yet.
+- **A defect is found in what is not published yet.** Fix it on `main`: the workflow writes the release pull request anew, at the same version, and the packages that are left go out from it. Their files must be the only ones that changed: compare the archives of the packages already out with those on npm. When the fix has to change a package that is out, its version can't be used again: finish this release as it is, and release the fix as the next version.
+- **The pull request was merged before the first publication.** The publish job fails on the new packages, while it may have published the others. Publish the new ones by hand from the commit of the release on `main`, then go on from the tags.
+- **The publish job failed on a package it should publish,** as when its trusted publisher is gone. Mend the cause on npmjs.com, and run the failed job again, `gh run rerun <the run> --failed`: it publishes the archives already packed.
+- **The tags, the GitHub releases or the site are not made.** The packages work without them. Make them when you can, on the same commit.
+
 ## Checking a publication
 
 After every publication — by the release workflow, or the first publication of a package by hand — the agent checks it, and reports to the user what it checked and what it found:
 
 - **npm has the version:** `npm view @verstat/<name>@<version> version` prints the version of each package published. For a version that npm doesn't have, it fails with `E404`. A new version may wait a few minutes for npm's review: until `npm view` prints it, wait and ask again, and don't call the check failed.
-- **A new project installs it:** in a temporary directory outside this repository, so that the packages come from npm as they do to a project, start a git repository and install the version by its own `node_modules/@verstat/method/docs/install.md`, and each other package published by its own `install.md`; then `verstat check` passes there. Nobody works in that project, so the questions the procedure asks the user don't apply: take pnpm, the lists of the template as they are, and English.
+- **A new project installs it:** in a temporary directory outside this repository, so that the packages come from npm as they do to a project, start a git repository and install the version by its own `node_modules/@verstat/method/docs/install.md`, and each other package published by its own `install.md`; then `verstat check` passes there. Nobody works in that project, so the questions the procedure asks the user don't apply: take pnpm, the lists of the template as they are, and English. pnpm 12 writes a version younger than a day into `minimumReleaseAgeExclude` of `pnpm-workspace.yaml` by itself, and installs it.
 - **The tag and the GitHub release are there:** `git ls-remote --tags origin "@verstat/<name>@<version>"` names the tag, and `gh release view "@verstat/<name>@<version>"` shows the release named by it.
 - **The site of the release is there,** when the release has the kit: the last run of the workflow of the site passed, `gh run list --workflow site.yml`, and the root of the site opens the site of the new version. The address of the site: `gh api repos/{owner}/{repo}/pages --jq .html_url`.
 
