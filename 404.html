@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>No such page · Verstat</title>
+		<style>
+			:root {
+				color-scheme: light dark;
+				font: 1rem/1.5 system-ui, sans-serif;
+			}
+			body {
+				max-width: 36rem;
+				margin: 20vh auto 0;
+				padding: 0 1.5rem;
+			}
+			h1 {
+				font-size: 1.5rem;
+			}
+		</style>
+	</head>
+	<body>
+		<main hidden>
+			<h1>No such page</h1>
+			<p>The site has no page at this address.</p>
+		</main>
+		<noscript>The site has no page at this address.</noscript>
+		<script>
+			(async () => {
+				// A static host gives this page for every address without a file, at any depth, so it
+				// finds the root of the site itself: the first directory from the top with versions.json.
+				// An address without a version leads to the same page of the latest release, or of next
+				// while there is none; anything else gets a line on what is missing, and a link.
+				const read = async (address) => {
+					try {
+						const response = await fetch(address);
+						return response.ok ? await response.json() : null;
+					} catch {
+						return null;
+					}
+				};
+				const say = (text, build, address) => {
+					const main = document.querySelector("main");
+					if (build) {
+						main.querySelector("p").textContent = text;
+						const link = document.createElement("a");
+						link.textContent = `Open Verstat ${build}`;
+						link.href = address;
+						main.append(link);
+					}
+					main.hidden = false;
+				};
+
+				const parts = location.pathname.split("/").filter(Boolean);
+				let root = "/";
+				let versions = await read(`${root}versions.json`);
+				while (!versions?.releases && parts.length > 0) {
+					root += `${parts.shift()}/`;
+					versions = await read(`${root}versions.json`);
+				}
+				if (!versions?.releases) return say();
+
+				const main = versions.latest ?? "next";
+				const [first] = parts;
+				if (first === "next" || versions.releases.includes(first)) {
+					return say(`Verstat ${first} has no page at this address.`, first, `${root}${first}/`);
+				}
+				if (/^\d+\.\d+\.\d+$/.test(first)) {
+					return say(`Verstat ${first} has no site.`, main, `${root}${main}/`);
+				}
+				const page = `/${parts.join("/")}`;
+				const pages = await read(`${root}${main}/routes.json`);
+				if (pages?.includes(page)) {
+					location.replace(`${root}${main}${page}/${location.search}${location.hash}`);
+				} else {
+					say(`Verstat ${main} has no page at this address.`, main, `${root}${main}/`);
+				}
+			})();
+		</script>
+	</body>
+</html>
