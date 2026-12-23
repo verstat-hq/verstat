@@ -215,8 +215,8 @@ export default function FloatingToolbarStand(): React.ReactElement {
 				</Button>
 			</ShowcasePanel>
 
-			{/* The last child of a long page inside `main`, the very case of a screen with a list: a
-			    check that the shell puts the stuck toolbar above the navigation. */}
+			{/* The last child of a long page, the very case of a screen with a list: a check that the
+			    toolbar holds above the navigation of the shell. */}
 			{pageToolbar && (
 				<FloatingToolbar
 					label={t("floatingToolbar.page.label")}

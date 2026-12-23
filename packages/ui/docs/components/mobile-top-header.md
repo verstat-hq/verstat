@@ -5,7 +5,7 @@ description: MobileTopHeader — the header of an application on a phone, a part
 
 # MobileTopHeader
 
-The header of navigation on a phone, `layoutMode === "mobile"`. It stands in the flow of the layout (`shrink-0`), with no `position: fixed`: the column of `AppShell`, as high as the screen, holds it at the top. `AppShell` draws it, with the label of the active module: `node_modules/@verstat/ui/docs/components/app-shell.md`.
+The header of navigation on a phone, `layoutMode === "mobile"`. It stands in the flow of its parent (`shrink-0`), with no `position: fixed` of its own: `AppShell` fixes it to the top of the window, with the tabs under it. It keeps clear of the camera at the side of a phone turned sideways. `AppShell` draws it, with the label of the active module: `node_modules/@verstat/ui/docs/components/app-shell.md`.
 
 ## In the frame of the navigation
 

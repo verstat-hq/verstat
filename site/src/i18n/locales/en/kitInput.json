@@ -157,7 +157,7 @@
 		},
 		"page": {
 			"title": "Full page",
-			"lead": "The toolbar is the last descendant of the page, so it sticks to the bottom of main. On a phone that is right above the bottom navigation: the shell's bars stay in the flow, and main is what scrolls.",
+			"lead": "The toolbar is the last descendant of the page, so it sticks to the bottom of the screen. On a phone that is right above the bottom navigation: the page scrolls under it, and the shell gives the toolbar its height.",
 			"show": "Show the page toolbar",
 			"hide": "Hide the page toolbar",
 			"label": "Page actions"

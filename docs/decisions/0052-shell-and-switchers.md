@@ -1,12 +1,12 @@
 ---
 type: decision
-description: The shell of an application, AppShell, draws no level with a single item, so that one workspace has neither a switcher nor a header; it switches workspaces on a phone only in its system menu, with the label of the section in the header, draws no search and no switcher of a context of its own, which an application puts into the slots of the shell, and draws the items of navigation it is given, which no role or permission adds or removes; on a phone it is a column as high as the screen in which only main scrolls, and a screen may scroll itself and ask for a bottom without padding. Read before changing the shell, its panels, its switchers, its slots or a search in it, or giving a screen a scroll of its own.
+description: The shell of an application, AppShell, draws no level with a single item, so that one workspace has neither a switcher nor a header; it switches workspaces on a phone only in its system menu, with the label of the section in the header, draws no search and no switcher of a context of its own, which an application puts into the slots of the shell, and draws the items of navigation it is given, which no role or permission adds or removes; on a phone the page scrolls, under a header and a navigation fixed to the window, which hides while the keyboard is open, and keeps clear of the safe areas; and a screen may scroll itself, in a column as high as the screen, and ask for a bottom without padding. Read before changing the shell, its panels, its switchers, its slots or a search in it, or giving a screen a scroll of its own.
 status: accepted
 date: 2026-09-19
 related: [docs/decisions/0043-package-boundaries.md, docs/decisions/0046-navigation.md, docs/decisions/0047-environment-and-device.md, docs/decisions/0048-input-and-gestures.md, docs/decisions/0053-floating-toolbar.md, docs/decisions/0054-table-and-virtual-list.md, docs/decisions/0056-framework-site.md, docs/kit/manual-tests/app-shell.md, packages/ui/docs/components/app-shell.md]
 ---
 
-# 0052. The shell: no level with a single item, the switcher of workspaces only in the system menu, a search only from the application, and only the working area scrolls
+# 0052. The shell: no level with a single item, the switcher of workspaces only in the system menu, a search only from the application, and the page scrolls on a phone
 
 ## Context
 
@@ -24,6 +24,8 @@ Later, the layout raised three more questions.
 - **A table needs an area of its own that scrolls on both axes:** its header, its first column and the headers of its groups stick only inside it ([0054](0054-table-and-virtual-list.md)). Inside a `main` that scrolls, a wrapper that scrolls sideways takes the sticking over, and the sideways scrollbar ends up under the last of hundreds of rows. A decision on collections in the repository the framework came from required the shell, not a screen, to give such a mode.
 - **The list of a collection on a phone had to reach the navigation** through the bottom padding of `main`, since its floating toolbar lies over the bottom of the list. Its frame measured the computed padding of its parent and undid it by a negative `margin-bottom`: a screen knew the inner layout of `AppShell` and corrected it from outside.
 
+From 2026-10-07 the shell of a phone was a column as high as the screen, in which only `main` scrolled. On 2026-12-23, before the first release of the kit, the maintainer tried the site of the framework on their own phone, and found what that costs: "in Safari, when I begin to scroll, the bottom bar of the browser doesn't go away", "at some moment I want to scroll the page up, and a refresh of the page opens instead", and "we should look at how the big ones do it right; I like, for example, how the frame of an application is made in Vuetify". And of an application installed on the home screen: "we don't use the safe area: I try to open the menu by a swipe over the bottom navigation, and the application begins to minimize".
+
 ## Options
 
 ### The level of a workspace, its switcher, the search, a workstation
@@ -35,8 +37,9 @@ Later, the layout raised three more questions.
 
 ### What scrolls on a phone
 
-- **The document, with the panels fixed to the window,** as it was. Whatever sticks to the bottom of the screen goes under the navigation, and the keyboard of iOS lifts the navigation into the middle of the screen.
-- **A registry of panels, with the padding of `main` in variables,** as in Vuetify (`--v-layout-*`). Vuetify needs it because its panels are any components anywhere in the tree. Here the shell draws every panel itself, and the flow does the same work without a registry.
+- **The document, with the panels fixed to the window and a padding written by hand,** as it was until 2026-10-07. Whatever sticks to the bottom of the screen goes under the navigation, and the keyboard of iOS lifts the navigation into the middle of the screen.
+- **The document, with the panels fixed to the window and their measured heights given to whoever needs them.** Both defects have a cure: the shell measures its panels, pads `main` by them and gives their heights in variables, which what sticks to the page takes for its offset; and while the keyboard is open the navigation hides, as the bar of tabs of Ionic does. Everything that a browser does only with the scroll of the document works. The cost is that what sticks to the page has to know of the variables, where in a column it stood right by itself.
+- **A registry of panels, with the padding of `main` in variables,** as in Vuetify (`--v-layout-*`). Vuetify needs it because its panels are any components anywhere in the tree. Here the shell draws every panel itself, and measures them without a registry.
 - **A column as high as the screen, in which only `main` scrolls.** Whatever sticks to the bottom of `main` stands above the navigation by itself. What works only when the document scrolls is lost: a tap on the status bar of iOS, the collapse of the bars of Safari, and, by the known behavior of Chrome, a pull to refresh on Android.
 
 ### How a screen gets a scroll of its own
@@ -54,7 +57,7 @@ Later, the layout raised three more questions.
 
 ## Decision
 
-The maintainer decided the level of a workspace, its switcher, the search and the workstations on 2026-09-19, and the layout of a phone on 2026-10-07. The agent proposed a screen's own scroll, which the maintainer accepted on 2026-10-15, and recommended its bottom without padding, which the maintainer accepted on 2026-10-18. On 2026-11-25 the maintainer decided that navigation is not built dynamically, and on 2026-12-22 that the search and the switchers of a context are the application's, in the slots of the shell.
+The maintainer decided the level of a workspace, its switcher, the search and the workstations on 2026-09-19, and the layout of a phone on 2026-10-07. The agent proposed a screen's own scroll, which the maintainer accepted on 2026-10-15, and recommended its bottom without padding, which the maintainer accepted on 2026-10-18. On 2026-11-25 the maintainer decided that navigation is not built dynamically, on 2026-12-22 that the search and the switchers of a context are the application's, in the slots of the shell, and on 2026-12-23 that the page scrolls on a phone.
 
 ### The level of a workspace
 
@@ -82,20 +85,25 @@ The kit knows no roles and no permissions: it draws the workspaces, modules and 
 
 ### The layout
 
-- **On a phone the shell is a column exactly as high as the screen,** `h-dvh`: the header, the tabs of the module, `main` and the bottom navigation. `dvh`, not `vh`: on iOS, `100vh` is higher than the visible area while the bars of Safari are expanded.
-- **The panels stand in the flow,** with no `sticky` and no `fixed`. The bottom navigation keeps the safe area of the screen, and its swipe up that opens the system menu ([0046](0046-navigation.md), [0048](0048-input-and-gestures.md)).
-- **Only `main` scrolls,** as on a wide screen, whose layout was already so and didn't change. Whatever sticks to the bottom of `main` stands above the navigation by itself; no padding for the panels is written by hand.
-- **A change of the section scrolls back only `main`.**
-- **A change of the layout keeps the screen** (the maintainer, 2026-12-23). The two layouts are one tree, in which the panels come and go around the same `main`, so what a person typed stays when they turn a tablet, with the state of the screen, its focus and its scroll. The shell returned a tree of its own for each layout, and React made `main` anew with everything in it.
+- **On a phone the page scrolls** (the maintainer, 2026-12-23), as any site does: the bars of Safari collapse, a tap on the status bar takes the page to the top, and a pull refreshes it at its very top only.
+- **The header with the tabs, and the bottom navigation, are `fixed` to the window.** The shell measures them, and `main` keeps the content clear of them by those heights. `fixed` rather than `sticky`, so that they stay in the window whatever happens to the page under them, such as a library that fixes the `body` while its dialog is open. The kit's own sheets don't: vaul fixes the `body` only for a sheet opened by its own trigger, and the kit opens its sheets by `open`.
+- **What sticks to the page takes the heights of the panels from the shell,** in `--app-shell-top` and `--app-shell-bottom`, which are zero wherever nothing covers the page: on a wide screen, under the open keyboard, for a screen that scrolls itself and in a shell inside another one. `FloatingToolbar` does so ([0053](0053-floating-toolbar.md)). The browser gets the heights too, as the `scroll-padding` of the page, so that a field it brings into view isn't left under a panel, and `useDragOrder` reads them there.
+- **While the on-screen keyboard is open, the navigation hides,** and what stood above it goes down to its place; the room for it in `main` stays, so that the content doesn't jump. The keyboard is open when a field has the focus and the visible area is lower than `clientHeight` of the document by more than 120 px. Not than `innerHeight`, which Safari on iOS may make lower with the keyboard; and not by the height alone: a phone turned while the keyboard closes leaves Safari with its height until the next one, and the navigation would be lost.
+- **A change of the section opens it from the top; "back" of the browser returns to the place** where the section was left, as the browser puts the page back itself. The first draw moves nothing, for the same reason: a page loaded again opens where it was.
+- **On a wide screen `main` scrolls,** beside the side panel, as before. So it does in a shell inside another shell, such as its own stand: that one is a column in its frame, with nothing fixed to the window.
+- **The safe areas of the screen are the shell's business:** the bottom navigation stays above the line of the system gesture, so that its swipe up opens the system menu ([0046](0046-navigation.md), [0048](0048-input-and-gestures.md)) instead of minimizing the application, and the panels and `main` keep clear of the camera at the side of a phone turned sideways. The browser gives those areas only to a page with `viewport-fit=cover` in its `<meta name="viewport">`, which is the product's: the installation of the kit asks for it.
+- **A change of the layout keeps the screen** (the maintainer, 2026-12-23). The two layouts are one tree, in which the panels come and go around the same `main`, so what a person typed stays when they turn a tablet, with the state of the screen, its focus and its place: the shell carries the place from the page to `main` and back, since another element scrolls. The shell returned a tree of its own for each layout, and React made `main` anew with everything in it.
 - **The panels don't react to the scroll:** the header and the navigation are always in their places, as the toolbar is.
 - **The shell takes no floating toolbar:** `AppShell` has no prop for one, and the component that needs a toolbar draws it ([0053](0053-floating-toolbar.md)).
 
-What was taken from Vuetify is the idea of its mode `v-main scrollable`, not its mechanism.
+What was taken from Vuetify is its layout: a page that scrolls under fixed panels, whose sizes are given in variables. Its registry of panels wasn't: the shell knows its two.
 
 ### A screen that scrolls itself
 
-- **`AppShell` gives the hook `useScreenOwnsScroll()`.** While the component that called it is mounted, `main` doesn't scroll: it becomes a column with the same padding and gives the screen its height, and the screen stretches to it and scrolls its own areas.
-- **The other screens don't change:** without the call, `main` scrolls, as before.
+- **`AppShell` gives the hook `useScreenOwnsScroll()`.** While the component that called it is mounted, neither the page nor `main` scrolls: `main` becomes a column with the same padding and gives the screen its height, and the screen stretches to it and scrolls its own areas.
+- **On a phone the shell is then a column exactly as high as the screen,** `h-dvh`, with its panels in the flow, as it was for every screen before 2026-12-23. `dvh`, not `vh`: on iOS, `100vh` is higher than the visible area while the bars of Safari are expanded. The bars don't collapse there, and a tap on the status bar does nothing.
+- **A pull at the top of an area of such a screen doesn't refresh the page:** `VirtualList` and `Table` keep it in themselves there, by `overscroll-behavior: contain`. An area of a product does the same for itself.
+- **The other screens don't change:** without the call, the shell scrolls them.
 - **The mode is set by the screen that needs it,** such as the frame of a collection, and every collection gets it with no change in the application. Outside the shell, the hook does nothing.
 - **A bottom without padding is asked for by the screen and removed by the shell.** With `useScreenOwnsScroll({ bottom: "edge" })`, `AppShell` removes the bottom padding of `main` while such a screen is mounted. Without the request the padding stays: the screen of a table on a wide screen doesn't ask, and its frame doesn't reach the edge.
 
@@ -109,16 +117,20 @@ How the components behave, with their props: [AppShell](../../packages/ui/docs/c
 - The two workstations of a product came with no new level of the shell and no change of the scheme of addresses.
 - On a phone, an application with several workspaces switches them only in the system menu, two taps more than from the header. One product had two then, the second of them the sandbox of the kit, and has had one since 2026-12-01, when the sandbox moved to the framework's site ([0056](0056-framework-site.md)); the site itself has several.
 - The header of a phone is nearly empty: until an application puts something into its right part, it holds the button of the menu and the label of the section, and a spacer as wide as the button of the menu stands on the right, so that the label stays in the middle.
-- The layout of a phone was checked on 2026-10-07 in the simulator of an iPhone 17 with iOS 26.5, and in four front ends at a width of 375 px, by the checklist of the shell, [AppShell](../kit/manual-tests/app-shell.md):
-  - the toolbar of a long list holds above the bottom navigation, and the limit that the decision on the toolbar had written down is lifted ([0053](0053-floating-toolbar.md));
-  - with the keyboard of iOS open, the navigation goes behind the keyboard instead of rising into the middle of the screen. To show a field, Safari moves the page for that time, and the header goes up; when the keyboard closes, everything is back in its place;
-  - a bottom sheet with a field stays above the keyboard: the fix that made it do so still holds;
-  - a tap on the status bar of iOS no longer brings a screen of the shell to the top, since it scrolls only the document. A control page that scrolls the document showed it: there it works, in the shell it doesn't;
-  - the bars of Safari don't collapse when a screen of the shell scrolls: only the scroll of the document collapses them. An installed PWA has no bars of Safari.
-- A pull to refresh in Chrome on Android starts from the scroll of the document, by the known behavior of Chrome, and so stops working with a `main` that scrolls. It was not checked: there was no Android device at hand.
+- The scroll of the page was checked on 2026-12-23 in the simulators of an iPhone 17 and of an iPad (A16) with iOS 26.5, by the checklist of the shell, [AppShell](../kit/manual-tests/app-shell.md), on the site and on an application made for the check:
+  - in Safari the bars collapse; a tap on the status bar takes the page to the top, and where the bars are collapsed, the first tap expands them; a pull refreshes the page at its very top, not in the middle, and not at the top of a list that scrolls itself;
+  - with the keyboard open the navigation is hidden, and the field is visible, that of a floating toolbar at the bottom of the page too. To show a field, Safari moves the page for that time, and the header goes up; when the keyboard closes, everything is back in its place;
+  - a sheet with a field on a scrolled page stays above the keyboard, and the page under it keeps its place;
+  - in an application on the home screen, the swipe up over the navigation opens the system menu;
+  - a phone turned sideways shows ☰ and the content beside the camera, which covered them before;
+  - an iPad turned with the keyboard open, in the middle of typing, keeps the text, the focus and the place, both ways.
+- What sticks to the page of a phone has to take its offset from the shell: `sticky top-0` in a screen goes under the header, and `bottom-0` under the navigation. In a column both stood right by themselves.
+- Code that scrolled `main` on a phone, or read its scroll, has nothing to do there: the page scrolls.
+- Content wider than the screen of a phone moves the page sideways, where `main` hid it in a scroll of its own.
+- A pull to refresh in Chrome on Android, and its bar, follow the scroll of the document, by the known behavior of Chrome, and so work with the page again. It was not checked: there was no Android device at hand.
 - On a screen that scrolls itself, the reset of the scroll on a change of the section does nothing: there is nothing to scroll in `main`, and the screen keeps its own areas.
 - The users of the mode are in the UI by model of the repository the framework came from: the screen of a collection on a wide screen, with its table, and on a phone, with its virtual list under the floating toolbar, which asks for the bottom without padding.
-- No test holds the hidden level of a single workspace, so a regression of it is caught only by eye. The tests of the shell hold the mode of a screen's own scroll, the labels of the side panel, the counters of zero in the navigation, the slots in either layout, the error for a workspace of more than five modules, that a change of the layout keeps the screen, and that the frame draws no search and no switch of its own.
+- No test holds the hidden level of a single workspace, so a regression of it is caught only by eye. The tests of the shell hold what scrolls in each layout and what the panels cover, the place in the page, the keyboard, the mode of a screen's own scroll, the labels of the side panel, the counters of zero in the navigation, the slots in either layout, the error for a workspace of more than five modules, that a change of the layout keeps the screen, and that the frame draws no search and no switch of its own.
 - The kit has no notion of a workstation: a workstation is a workspace of the top level, and "workstation" is the product's word.
 - The labels of the search, `nav.quickSearch` and `systemMenu.searchPlaceholder`, left the kit's dictionary with the search on 2026-12-22, and so did the headings of the menu, `systemMenu.account` and `systemMenu.settings`: the menu holds the application's content under no heading of the kit.
 
@@ -133,3 +145,4 @@ How the components behave, with their props: [AppShell](../../packages/ui/docs/c
 - 2026-12-22: moved to the framework with the kit. The kit knows no tenants, roles or permissions, and gets the items of navigation through its props ([0043](0043-package-boundaries.md)), so what the record says of workstations and permissions is how a product composes those items, not what the kit knows. What the record said of the documents that were to follow it, and of a warning of the check of translations on the labels of the search, is left out.
 - 2026-12-22: the search and the switchers of a context left the shell for the slots of the application ([0046](0046-navigation.md)). The shell draws no magnifier in the header of a phone and no search line in its system menu, and its props `onOpenSearch` and `onSearch` are gone, with the code that waited for a product to search.
 - 2026-12-23: a change of the layout keeps the screen, with the findings fixed before the first release of the kit ([0035](0035-kit-before-its-first-release.md)).
+- 2026-12-23: the maintainer, having tried the site on their phone, decided to make the scroll of a phone anew: the page scrolls, not `main`. Until then the shell of a phone was a column as high as the screen for every screen, since 2026-10-07, for two defects of a page that scrolled before it: a toolbar under the navigation, and the navigation lifted by the keyboard. The first is cured by the measured heights of the panels, the second by hiding the navigation while the keyboard is open; the column stays for a screen that scrolls itself. The same day the shell began to keep clear of the camera at the side of a phone, and the installation of the kit to ask for `viewport-fit=cover`.

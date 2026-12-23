@@ -1,10 +1,5 @@
 import { type RefObject, useEffect } from "react";
-
-/**
- * How much lower than the window the visible area must become for the keyboard to count as
- * open. Small changes of the height (the browser's bar collapsing) are not the keyboard.
- */
-const KEYBOARD_MIN_HEIGHT = 120;
+import { isKeyboardOpen } from "../../../utils/on-screen-keyboard.js";
 
 /** The gap between the top of the sheet and the top of the visible area while the keyboard is open. */
 const TOP_GAP = 16;
@@ -61,8 +56,7 @@ export function useKeyboardAvoidance(
 			const sheet = sheetRef.current;
 			if (!sheet) return;
 
-			const keyboardOpen = window.innerHeight - viewport.height > KEYBOARD_MIN_HEIGHT;
-			if (!keyboardOpen) {
+			if (!isKeyboardOpen(viewport)) {
 				reset(sheet);
 				return;
 			}

@@ -1,6 +1,7 @@
 import { useTranslation } from "@verstat/i18n";
 import { useCallback, useImperativeHandle, useMemo, useRef } from "react";
 import { cn } from "../../../utils/cn.js";
+import { OWN_SCREEN_SCROLL } from "../virtual/own-screen-scroll.js";
 import { useRowHighlight } from "../virtual/row-highlight.js";
 import { buildSequence, ItemKind, itemKey, locateKey } from "../virtual/sequence.js";
 import { groupParents, groupPositions } from "../virtual/sticky-groups.js";
@@ -154,6 +155,7 @@ export function VirtualList<TRow, THeader = unknown>({
 			aria-busy={loading || undefined}
 			className={cn(
 				"relative h-full w-full overflow-x-hidden overflow-y-auto bg-surface",
+				OWN_SCREEN_SCROLL,
 				className,
 			)}
 			{...props}

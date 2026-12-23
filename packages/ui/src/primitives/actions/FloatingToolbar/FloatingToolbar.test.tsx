@@ -25,6 +25,51 @@ function toolbarButtons(): HTMLElement[] {
 	return within(screen.getByRole("toolbar")).getAllByRole("button");
 }
 
+describe("FloatingToolbar — the bottom it sticks to", () => {
+	const PROPS = { primaryAction: { label: "Книга", onClick: vi.fn() } };
+	/** The outer layer, which holds the place. */
+	const layer = () => screen.getByRole("toolbar").parentElement as HTMLElement;
+
+	it("that of the page is the top of the shell's navigation, whose height the shell gives", () => {
+		render(
+			<main>
+				<FloatingToolbar {...PROPS} />
+			</main>,
+		);
+
+		expect(layer().className).toContain("bottom-[var(--app-shell-bottom,0px)]");
+	});
+
+	it.each(["auto", "scroll", "hidden"] as const)(
+		"that of a container with overflow-y: %s is its own edge: the navigation doesn't cover it",
+		(overflowY) => {
+			render(
+				<main>
+					<div style={{ overflowY }}>
+						<FloatingToolbar {...PROPS} />
+					</div>
+				</main>,
+			);
+
+			expect(layer().className).toContain("bottom-0");
+			expect(layer().className).not.toContain("--app-shell-bottom");
+		},
+	);
+
+	it("follows a container that begins to scroll", () => {
+		const list = (scrolls: boolean) => (
+			<div style={scrolls ? { overflowY: "auto" } : undefined}>
+				<FloatingToolbar {...PROPS} />
+			</div>
+		);
+		const { rerender } = render(list(false));
+		expect(layer().className).toContain("--app-shell-bottom");
+
+		rerender(list(true));
+		expect(layer().className).not.toContain("--app-shell-bottom");
+	});
+});
+
 describe("FloatingToolbar — what is drawn", () => {
 	it("nothing given — nothing drawn", () => {
 		const { container } = render(<FloatingToolbar />);

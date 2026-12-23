@@ -5,7 +5,7 @@ description: MobileBottomNav — the bottom navigation of a phone, a part of the
 
 # MobileBottomNav
 
-The bottom navigation of a phone, `layoutMode === "mobile"`: the modules of the current workspace. It stands in the flow of the layout (`shrink-0`), with no `position: fixed`: the column of `AppShell`, as high as the screen, holds it at the bottom. `AppShell` draws it: `node_modules/@verstat/ui/docs/components/app-shell.md`. Its modules are the items of `DesktopSidebar`: `node_modules/@verstat/ui/docs/components/desktop-sidebar.md`.
+The bottom navigation of a phone, `layoutMode === "mobile"`: the modules of the current workspace. It stands in the flow of its parent (`shrink-0`), with no `position: fixed` of its own: `AppShell` fixes it to the bottom of the window. It keeps clear of the safe areas of the screen, at the bottom and at the sides. `AppShell` draws it: `node_modules/@verstat/ui/docs/components/app-shell.md`. Its modules are the items of `DesktopSidebar`: `node_modules/@verstat/ui/docs/components/desktop-sidebar.md`.
 
 ## In the frame of the navigation
 

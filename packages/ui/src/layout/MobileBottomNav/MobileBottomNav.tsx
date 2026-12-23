@@ -19,8 +19,8 @@ export interface MobileBottomNavProps {
 
 /**
  * MobileBottomNav — the bottom navigation of a phone, up to 5 modules.
- * It stands in the flow, as the last row of the column of `AppShell`, not fixed to the window: the
- * content scrolls in `main` above it and doesn't go under it.
+ * It stands in the flow of its parent: `AppShell` fixes it to the bottom of the window. It keeps
+ * clear of the safe areas of the screen itself.
  * It has a visible handle `—`, and a swipe up opens the system menu (`SystemMenuSheet`).
  */
 export function MobileBottomNav({
@@ -82,7 +82,7 @@ export function MobileBottomNav({
 			</button>
 
 			{/* The buttons of the modules */}
-			<div className="flex w-full items-center justify-around px-2 pt-0.5 pb-1">
+			<div className="flex w-full items-center justify-around pt-0.5 pr-[max(0.5rem,env(safe-area-inset-right))] pb-1 pl-[max(0.5rem,env(safe-area-inset-left))]">
 				{displayModules.map((module) => {
 					const Icon = module.icon;
 					const isActive = module.id === activeModuleId;

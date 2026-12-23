@@ -41,11 +41,19 @@ function inShell(layoutMode: LayoutMode, screenNode: React.ReactNode): React.Rea
 
 afterEach(cleanup);
 
+/** An ordinary screen scrolls in `main` on a wide screen, and with the page on a phone. */
+function expectOrdinaryScroll(layoutMode: LayoutMode): void {
+	const main = screen.getByRole("main");
+	expect(main.className.includes("overflow-y-auto")).toBe(layoutMode === "desktop");
+	expect(main.className).not.toContain("overflow-hidden");
+	expect(main.parentElement?.className.includes("overflow-hidden")).toBe(layoutMode === "desktop");
+}
+
 describe.each(["desktop", "mobile"] as const)("useScreenOwnsScroll — %s", (layoutMode) => {
-	it("without the call, `main` scrolls itself, as before", () => {
+	it("without the call, the shell scrolls the screen itself", () => {
 		render(inShell(layoutMode, <div>an ordinary screen</div>));
 
-		expect(screen.getByRole("main").className).toContain("overflow-y-auto");
+		expectOrdinaryScroll(layoutMode);
 	});
 
 	it("a screen with the call gets the height of `main`; when the screen leaves, the scroll comes back", () => {
@@ -57,7 +65,7 @@ describe.each(["desktop", "mobile"] as const)("useScreenOwnsScroll — %s", (lay
 		expect(main.className).not.toContain("overflow-y-auto");
 
 		rerender(inShell(layoutMode, <div>an ordinary screen</div>));
-		expect(screen.getByRole("main").className).toContain("overflow-y-auto");
+		expectOrdinaryScroll(layoutMode);
 	});
 
 	it("the bottom padding of `main` goes only at the screen's request, and comes back when it leaves", () => {
@@ -90,7 +98,7 @@ describe("useScreenOwnsScroll — a change of the layout", () => {
 		}
 
 		rerender(inShell("mobile", <div>an ordinary screen</div>));
-		expect(screen.getByRole("main").className).toContain("overflow-y-auto");
+		expectOrdinaryScroll("mobile");
 	});
 });
 

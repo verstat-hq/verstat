@@ -39,6 +39,14 @@ html.dark,
 - The dark theme follows the class `dark` on `<html>`, which `ThemeProvider` sets. The product writes its dark roles on `html.dark, .dark`, the kit's own selector of the dark theme: on `.dark` alone they lose to the kit's, whatever the order of the imports.
 - The roles of the palette and the font: `node_modules/@verstat/ui/docs/ui.md`.
 
+The page itself, `index.html`, takes the whole screen of a phone, its safe areas included:
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+```
+
+Without `viewport-fit=cover` the browser gives `env(safe-area-inset-*)` as zero, and no error says so: in an application on the home screen of an iPhone, the bottom navigation of `AppShell` stands on the line of the system gesture, and the swipe up that opens its menu minimizes the application. `AppShell` keeps clear of these areas; a screen the front end draws outside it, such as a sign-in, keeps clear itself.
+
 ## 3. The words of the kit
 
 Register the kit's dictionary as the namespace `ui` in the front end's call of `setupI18n`: `{ ns: "ui", resources: uiLocales }`, with `uiLocales` from `@verstat/ui`. The kit ships it for Ukrainian, English and Russian; for another language of the product, bring a dictionary of `ui` for it, translated from `uiLocales.en`. The names of languages, countries, months and days come from `Intl` in any language.
@@ -58,5 +66,5 @@ How each of them is used: `node_modules/@verstat/ui/docs/ui.md`.
 
 ## 5. Check
 
-1. Build the front end and open it: a screen with a component of the kit has its styles, in the light and the dark theme, and its words come in the language of the interface.
+1. Build the front end and open it: a screen with a component of the kit has its styles, in the light and the dark theme, and its words come in the language of the interface. With `AppShell`, look at it at the width of a phone too: the page scrolls under the header and the bottom navigation, and nothing a screen sticks to its top or bottom goes under them, `node_modules/@verstat/ui/docs/components/app-shell.md`.
 2. Run the project's type check, its lint and its tests. A test of a component of the kit needs a DOM, such as `happy-dom` or `jsdom`, and the providers the component asks for: one that takes another form on a phone needs an `EnvironmentProvider` above it, or a state given through `EnvironmentContext`, `node_modules/@verstat/ui/docs/environment.md`.

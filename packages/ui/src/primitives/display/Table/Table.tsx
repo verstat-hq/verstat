@@ -1,6 +1,7 @@
 import { useTranslation } from "@verstat/i18n";
 import { type CSSProperties, useCallback, useImperativeHandle, useMemo, useRef } from "react";
 import { cn } from "../../../utils/cn.js";
+import { OWN_SCREEN_SCROLL } from "../virtual/own-screen-scroll.js";
 import { useRowHighlight } from "../virtual/row-highlight.js";
 import { buildSequence, ItemKind, itemKey, locateKey } from "../virtual/sequence.js";
 import { groupParents, groupPositions } from "../virtual/sticky-groups.js";
@@ -322,7 +323,11 @@ export function Table<TRow, THeader = unknown>({
 			aria-colcount={ordered.length}
 			aria-busy={loading || undefined}
 			onKeyDown={keyboard.onKeyDown}
-			className={cn("relative h-full w-full overflow-auto bg-surface", className)}
+			className={cn(
+				"relative h-full w-full overflow-auto bg-surface",
+				OWN_SCREEN_SCROLL,
+				className,
+			)}
 			style={rootStyle}
 			{...props}
 		>

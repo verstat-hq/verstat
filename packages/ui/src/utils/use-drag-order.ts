@@ -114,11 +114,10 @@ export function useDragOrder<T extends { id: string }>(
 			return;
 		}
 		const scroller = scrollParent(rows.current.get(dragged) ?? null);
-		const top = scroller === document.scrollingElement ? 0 : scroller.getBoundingClientRect().top;
-		const bottom =
+		const { top, bottom } =
 			scroller === document.scrollingElement
-				? window.innerHeight
-				: scroller.getBoundingClientRect().bottom;
+				? visiblePage(scroller)
+				: scroller.getBoundingClientRect();
 		const delta = y < top + EDGE ? -STEP : y > bottom - EDGE ? STEP : 0;
 		if (delta !== 0) {
 			scroller.scrollBy(0, delta);
@@ -213,6 +212,18 @@ export function useDragOrder<T extends { id: string }>(
 	);
 
 	return { items: shown, draggingId, rowRef, handleProps };
+}
+
+/**
+ * The part of the window in which the page is seen: without what lies over its edges, such as the
+ * header and the navigation of `AppShell` on a phone, which the page names in its `scroll-padding`.
+ */
+function visiblePage(page: Element): { top: number; bottom: number } {
+	const { scrollPaddingTop, scrollPaddingBottom } = getComputedStyle(page);
+	// `auto`, the initial value, is no number.
+	const top = Number.parseFloat(scrollPaddingTop) || 0;
+	const bottom = Number.parseFloat(scrollPaddingBottom) || 0;
+	return { top, bottom: window.innerHeight - bottom };
 }
 
 /** The nearest scrollable parent; if there is none, the document scrolls. */

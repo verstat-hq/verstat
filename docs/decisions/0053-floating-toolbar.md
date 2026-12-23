@@ -23,7 +23,7 @@ The decision was made question by question: for each, what was considered, and w
 ### Where the toolbar lives
 
 - **One for a screen, at the shell:** a prop of `AppShell`, or a portal into a place that the shell holds. Only the shell knows the geometry: the height of the navigation, the safe area, the width of the side menu. But a component deep in a route would have to lift its toolbar up to the shell, and the toolbar of a card, a sheet or a form doesn't fit the model of one toolbar for a screen.
-- **The component that needs it plugs it in, and it stands at the bottom of that component.** It has no tie to the shell: it is plugged in where it is needed, and works the same in a list, a card, a sheet and a form. It needs a shell in which what sticks to the bottom of the working area stands above the navigation, as it does in the kit's shell, which scrolls `main` rather than the page ([0052](0052-shell-and-switchers.md)).
+- **The component that needs it plugs it in, and it stands at the bottom of that component.** It has no tie to the shell: it is plugged in where it is needed, and works the same in a list, a card, a sheet and a form. It needs a shell that keeps what sticks to the bottom of the page above its navigation: the kit's shell gives the height of the navigation in a variable, and the toolbar takes it for its offset ([0052](0052-shell-and-switchers.md)).
 
 ### Who decides what is on the panel
 
@@ -71,7 +71,7 @@ Material 3 Expressive lets a floating toolbar stay, slide away, or collapse to i
 
 ## Decision
 
-1. **The toolbar stands at the bottom of the component that plugged it in,** by sticking, `position: sticky`. It is put as the last child of its container. In a short container it stands at the container's end; in a long one it holds to the bottom edge of the area that scrolls, and at the end it stands after the last row without covering it (WCAG 2.4.11). Across the width it stands at the center of the container, not of the window. The gap to the edge is the inner padding of its outer layer, not `bottom`: with `bottom`, the browser lifts the panel at the end of a list too, over the last row, by exactly the gap. If the content is shorter than the container, only the caller can press the toolbar to the bottom, with a column and `mt-auto`: the outer margins are the caller's business, not the component's.
+1. **The toolbar stands at the bottom of the component that plugged it in,** by sticking, `position: sticky`. It is put as the last child of its container. In a short container it stands at the container's end; in a long one it holds to the bottom edge of the area that scrolls, and at the end it stands after the last row without covering it (WCAG 2.4.11). On a phone the page scrolls, and the navigation of the shell covers the bottom of the window: there the toolbar holds to the top of the navigation, by `--app-shell-bottom`, the height that the shell gives and that is zero while the keyboard hides the navigation. Inside a container that scrolls itself, a card, a sheet or a dialog, the navigation covers nothing, and the toolbar holds to the edge of the container: it looks for such a container above it itself. Across the width it stands at the center of the container, not of the window. The gap to the edge is the inner padding of its outer layer, not `bottom`: with `bottom`, the browser lifts the panel at the end of a list too, over the last row, by exactly the gap. If the content is shorter than the container, only the caller can press the toolbar to the bottom, with a column and `mt-auto`: the outer margins are the caller's business, not the component's.
 2. **The toolbar decides nothing.** It draws what it is given and calls the callbacks:
 
    ```ts
@@ -100,7 +100,8 @@ Not chosen: a toolbar at the shell; modes inside the toolbar; a flag of the prim
 
 ## Consequences
 
-- The toolbar is not tied to the shell: one component serves a list, multi-selection, the page of a record, a card and a sheet.
+- The toolbar reads one variable of the shell, and works without it: outside a shell the variable is zero. It was so tied on 2026-12-23, when the page began to scroll on a phone; before that, the column of the shell put it above the navigation with no tie at all.
+- The toolbar is not tied to the shell in anything else: one component serves a list, multi-selection, the page of a record, a card and a sheet.
 - Its logic is all in props, and is checked by unit tests, 22 on 2026-10-07 and 23 since 2026-10-12; what depends on the layout and on the neighbors is in its [checklist of manual testing](../kit/manual-tests/floating-toolbar.md).
 - The requirements of WCAG and of the APG are met by the component itself, not by the discipline of its callers.
 - The caller has to fit into the width. Measured on 2026-10-07: a container inside the `main` of a phone 360 px wide gives the panel 312 px, while the page of a record — "back", its position, two arrows, ⋯ and a primary action with a label — takes 330; at 390 px the panel gets 342, and the same set fits.
@@ -116,3 +117,4 @@ Not chosen: a toolbar at the shell; modes inside the toolbar; a flag of the prim
 - 2026-10-07: the same day the mobile shell began to scroll `main`, with its panels in the flow ([0052](0052-shell-and-switchers.md)): the toolbar holds above the bottom navigation, the navigation no longer rises above the keyboard of iOS, and the prop `floatingToolbar` of `AppShell` was removed.
 - 2026-10-12: the toolbar got `searchPlaceholder`, since whoever plugs it in knows what is searched there; without it, the field keeps the common placeholder of the kit's dictionary.
 - 2026-12-22: moved to the framework with the kit. The research it rested on stayed in the repository the framework came from.
+- 2026-12-23: the page began to scroll on a phone, under a navigation fixed to the window ([0052](0052-shell-and-switchers.md)), so the toolbar takes the height of the navigation from the shell for its offset. In October this record turned down teaching it that height; the shell now measures it and gives it in a variable, which the toolbar needs only where it sticks to the page.

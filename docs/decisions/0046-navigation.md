@@ -88,7 +88,7 @@ A slot takes a node, or a function of what it gets, for content that changes wit
 
 ### On a phone
 
-`AppShell` draws a column exactly as high as the screen, in which only the working area, `main`, scrolls, or a screen in it that scrolls itself: the panels stand in the flow around it and cover nothing ([AppShell](../../packages/ui/docs/components/app-shell.md), [0052](0052-shell-and-switchers.md)). From the top:
+The page scrolls, or a screen in it that scrolls itself. The header with the tabs, and the bottom navigation, are fixed to the window, and `AppShell` keeps the content of the working area, `main`, clear of them ([AppShell](../../packages/ui/docs/components/app-shell.md), [0052](0052-shell-and-switchers.md)). From the top:
 
 | Row | Component | What it holds |
 |---|---|---|
@@ -108,11 +108,11 @@ The kit draws no item of the menu of its own besides the workspaces: the account
 
 ### On a wide screen
 
-`DesktopSidebar`, a side panel, stands next to `main`, which scrolls too. It holds the logo of the brand, with the slot `sidebarTop` under it; every workspace as an accordion of its modules, with the tabs of the active module under that module; and at its bottom the slot `sidebarBottom`, above the button that collapses the panel. It collapses into a rail of icons, about 72 px wide instead of 256, keeps that state in `localStorage` unless the application controls it, and gives the state to both slots. The header of a workspace only folds and unfolds its modules: a module is chosen together with its workspace, so a wide screen needs no switcher of workspaces.
+`DesktopSidebar`, a side panel, stands next to `main`, which scrolls. It holds the logo of the brand, with the slot `sidebarTop` under it; every workspace as an accordion of its modules, with the tabs of the active module under that module; and at its bottom the slot `sidebarBottom`, above the button that collapses the panel. It collapses into a rail of icons, about 72 px wide instead of 256, keeps that state in `localStorage` unless the application controls it, and gives the state to both slots. The header of a workspace only folds and unfolds its modules: a module is chosen together with its workspace, so a wide screen needs no switcher of workspaces.
 
 ### The actions of a screen
 
-The navigation holds no action: no central "+", and no "More". The actions of a screen are in a floating toolbar, which the component that needs it — a list, a card, a sheet, a form — plugs in at its own bottom, with what it gives the toolbar ([0053](0053-floating-toolbar.md)). The shell takes no toolbar: since the panels stand in the flow around `main`, a toolbar stuck to the bottom of `main`, or of a screen in it, stands above the bottom navigation by itself.
+The navigation holds no action: no central "+", and no "More". The actions of a screen are in a floating toolbar, which the component that needs it — a list, a card, a sheet, a form — plugs in at its own bottom, with what it gives the toolbar ([0053](0053-floating-toolbar.md)). The shell takes no toolbar: it gives the height of its bottom navigation in a variable, and a toolbar stuck to the bottom of the page stands above the navigation by it.
 
 ### The views of records
 
@@ -135,7 +135,7 @@ The words of the fourth level, one vocabulary for the code and for the design:
 - The shell draws no search: an application that searches puts its control into a slot, and a slot left empty draws nothing, so the shell can't show a control that searches nothing ([0052](0052-shell-and-switchers.md)).
 - A product draws what it puts into the slots, and so draws a control twice where it wants it in both layouts: once for the side panel, once for the system menu.
 - The swipe up has a visible handle, a hint of the gesture, and a tap on the handle opens the menu too.
-- Since `main` scrolls and the document doesn't, a tap on the status bar of iOS doesn't bring a screen of the shell back to the top, and the bars of Safari don't collapse; an installed PWA has no bars of Safari ([0052](0052-shell-and-switchers.md)).
+- On a phone the page scrolls, so the bars of Safari collapse, and a tap on the status bar of iOS brings a screen back to the top; a screen that scrolls itself has neither ([0052](0052-shell-and-switchers.md)).
 - Open: whether the toolbar of a nested screen, such as the page of a record, takes the place of the bottom navigation ([0053](0053-floating-toolbar.md)).
 - What a test in code can't hold — a toolbar above the bottom navigation, the reset of the scroll, the keyboard of iOS — the checklist of the shell holds, run on its stand ([the checklist of AppShell](../kit/manual-tests/app-shell.md)).
 
@@ -152,3 +152,4 @@ The words of the fourth level, one vocabulary for the code and for the design:
 - 2026-12-22: moved to the framework with the kit, the day the boundaries of the packages were drawn: the kit draws the tree it is given, and knows no permission ([0043](0043-package-boundaries.md)). The record describes the system menu as the kit has drawn it since 2026-07-22: the account first, then the settings of the interface, the search, the tenants, and the workspaces at the bottom, within reach of the thumb, with no items for the settings of a tenant, help or the exit. It describes the side panel of a wide screen too, which it hadn't. The scheme of a phone is left out, as it showed the model replaced on 2026-10-07, and so are the examples of the first toolbar and the workspaces and the modules of one product.
 - 2026-12-22: the maintainer decided that the kit draws the frame of the navigation and the application what stands in it, in four slots named by their places — the top and the bottom of the side panel, the content of the system menu, and the right part of the header of a phone — with the state of the side panel given to its slots. The switches of the theme and of the language, the search of the header and of the menu, the switcher of tenants, the tile of the user and the version left the frame, and the system menu kept of its own only the switcher of workspaces. Five modules became a rule of the kit for a project, with an error in development for more, and `PreviewShell` chooses its frame by the layout mode, where it went by a width of the window of its own ([0047](0047-environment-and-device.md)).
 - 2026-12-23: the maintainer decided that the navigation shows the language by its name, as the prototype did, and only the theme by an icon alone. When the navigation was made anew, the site and the typical assembly of the kit had put both there as icons.
+- 2026-12-23: the maintainer decided that the page scrolls on a phone, not `main`, under a header and a navigation fixed to the window; the navigation hides while the keyboard is open ([0052](0052-shell-and-switchers.md)).

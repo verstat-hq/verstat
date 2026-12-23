@@ -82,6 +82,35 @@ describe("useDragOrder", () => {
 		);
 	});
 
+	it("on a scrolled page, begins to scroll at the panels that lie over its edges, not under them", () => {
+		vi.useFakeTimers();
+		vi.stubGlobal("innerHeight", 700);
+		const root = document.documentElement;
+		root.style.scrollPaddingTop = "100px";
+		root.style.scrollPaddingBottom = "80px";
+		const scrollBy = vi.spyOn(root, "scrollBy").mockImplementation(() => {});
+		render(<List onCommit={vi.fn()} />);
+		const handle = screen.getByRole("button", { name: "Drag a" });
+		const dragTo = (clientY: number): unknown[] => {
+			scrollBy.mockClear();
+			fireEvent.pointerMove(handle, { pointerId: 1, clientY });
+			act(() => vi.advanceTimersToNextFrame());
+			return scrollBy.mock.calls[0] ?? [];
+		};
+
+		fireEvent.pointerDown(handle, { button: 0, pointerId: 1, clientY: 300 });
+		expect(dragTo(300)).toEqual([]);
+		// 72 px from the bottom edge of the header, and from the top edge of the navigation.
+		expect(dragTo(160)[1]).toBeLessThan(0);
+		expect(dragTo(560)[1]).toBeGreaterThan(0);
+
+		fireEvent.pointerCancel(handle, { pointerId: 1 });
+		root.removeAttribute("style");
+		vi.useRealTimers();
+		vi.unstubAllGlobals();
+		vi.restoreAllMocks();
+	});
+
 	it("a cancelled drag reports no order", () => {
 		const onCommit = vi.fn();
 		render(<List onCommit={onCommit} />);

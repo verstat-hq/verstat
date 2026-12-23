@@ -562,15 +562,15 @@
 		},
 		"notes": {
 			"title": "How it behaves",
-			"layout": "The layout comes from `useLayoutMode()`. On a phone the shell is a column: `MobileTopHeader`, `MobileSubTabBar`, the screen, `MobileBottomNav`, and `SystemMenuSheet` on demand. On a wide screen it is `DesktopSidebar` next to the screen. The window above substitutes `layoutMode` in `EnvironmentContext`, so either layout can be seen at any window width.",
-			"scroll": "In both layouts only `main` scrolls: the bars stand in the flow around it and never cover the content. When the active workspace, module or tab changes, `main` returns to the top. When the layout changes, as when a tablet is turned, `main` stays with everything in it: the text typed, the focus, the scroll.",
+			"layout": "The layout comes from `useLayoutMode()`. On a phone it is `MobileTopHeader` with `MobileSubTabBar` at the top, the screen, `MobileBottomNav` at the bottom, and `SystemMenuSheet` on demand. On a wide screen it is `DesktopSidebar` next to the screen. The window above substitutes `layoutMode` in `EnvironmentContext`, so either layout can be seen at any window width.",
+			"scroll": "On a phone the page scrolls, so the browser's bars collapse; the header and the navigation are fixed to the window, and `main` keeps the content clear of them. While the keyboard is open, the navigation hides. On a wide screen `main` scrolls. A section opens from the top. When the layout changes, as when a tablet is turned, `main` stays with everything in it: the text typed, the focus, the place in the scroll. The shell in the window above is nested in the site's, so its own `main` scrolls in both layouts.",
 			"location": "The shell keeps no location of its own. It draws what `activeWorkspaceId`, `activeModuleId` and `activeTabId` say and reports clicks: `onSelectModule` from the sidebar, the tabs and the bottom bar, `onSelectWorkspace` from the system menu. Where to go next is the application's decision.",
 			"search": "The shell draws no search: an application that searches puts its magnifier into `mobileHeaderTrailing` and its line into `systemMenuContent`, as the placeholders above do.",
 			"slots": "The frame is the kit's, and four slots, named by their places, are the application's: `sidebarTop` under the logo of the sidebar, `sidebarBottom` above its collapse button, `systemMenuContent` in the system menu above the workspaces, and `mobileHeaderTrailing` at the right of the header of a phone. A slot of the sidebar takes a node or a function of `{ collapsed }`; the content of the menu, a node or a function of `{ close }`.",
 			"trailing": "`mobileHeaderTrailing` is the right part of the header of a phone: `AppShell` passes it to `MobileTopHeader` as `trailing`, in the height of the header. A wide screen has no header and doesn't draw it; this site puts its switcher of versions there on a phone, and into `sidebarTop` on a wide screen.",
 			"modules": "A workspace has at most five modules, as many as the bottom bar of a phone shows: in development the shell writes an error to the console for a workspace with more, on either layout.",
 			"hideNavigation": "`hideNavigation` removes workspaces and modules and leaves the rest: the sidebar keeps the logo, its slots and the collapse button; the phone keeps the header and the system menu, with its content and without the workspace switcher.",
-			"ownScroll": "A screen that needs a scroll area of its own calls `useScreenOwnsScroll()`: while it is mounted, `main` stops scrolling and gives the screen its height.",
+			"ownScroll": "A screen that needs a scroll area of its own calls `useScreenOwnsScroll()`: while it is mounted, neither the page nor `main` scrolls, and `main` gives the screen its height.",
 			"nested": "The nested shell is a real one. The theme and language toggles in its slots switch the whole site, and its sidebar stores the collapsed state under the same `localStorage` key as the sidebar of the site."
 		}
 	},
@@ -608,7 +608,7 @@
 			"menu": "The menu button is always there and calls `onOpenSystemMenu` — the only required prop.",
 			"search": "The header draws no search: an application that searches puts its magnifier into `trailing`, as the placeholder here does. With nothing in `trailing`, a spacer as wide as the menu button takes its place, so the caption stays centred.",
 			"trailing": "`trailing` is the right part of the header, a slot of the application, such as a compact switcher of versions or a magnifier: it gets the height of the header, and what is wider than the room left is cut. With it the spacer goes, and the caption is no longer exactly centred. `AppShell` passes it as `mobileHeaderTrailing`.",
-			"flow": "The header is an ordinary row, not a fixed bar: in `AppShell` it is the first row of the column, and the screen scrolls below it inside `main`."
+			"flow": "The header is an ordinary row: `AppShell` fixes it to the top of the window, and the page scrolls under it."
 		}
 	},
 	"mobileSubTabBar": {

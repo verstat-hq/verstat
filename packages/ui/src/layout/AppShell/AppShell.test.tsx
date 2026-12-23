@@ -175,20 +175,6 @@ describe("AppShell — a change of the layout, as when a tablet is turned", () =
 			expect(screen.getByRole("button", { name: "pressed 1" })).toBeTruthy();
 		}
 	});
-
-	it("keeps the place in the scroll, which a change of the section takes to the top", () => {
-		vi.useFakeTimers();
-		const { rerender } = render(inShell("desktop", NAVIGATION));
-		vi.runAllTimers();
-		screen.getByRole("main").scrollTop = 300;
-
-		rerender(inShell("mobile", NAVIGATION));
-		vi.runAllTimers();
-		expect(screen.getByRole("main").scrollTop).toBe(300);
-
-		rerender(inShell("mobile", { ...NAVIGATION, activeTabId: "done" }));
-		expect(screen.getByRole("main").scrollTop).toBe(0);
-	});
 });
 
 describe("AppShell — five modules in a workspace", () => {

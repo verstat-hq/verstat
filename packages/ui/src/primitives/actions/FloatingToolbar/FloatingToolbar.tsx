@@ -1,7 +1,8 @@
 import { useTranslation } from "@verstat/i18n";
 import { Search } from "lucide-react";
-import { forwardRef, useEffect, useRef, useState } from "react";
+import { forwardRef, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { cn } from "../../../utils/cn.js";
+import { isInScrollContainer } from "../../../utils/scroll-container.js";
 import { usePortalContainer } from "../../../utils/use-portal-container.js";
 import { Button } from "../Button/index.js";
 import { IconButton } from "../IconButton/index.js";
@@ -51,6 +52,11 @@ const BADGE_MAX = 99;
  * without covering it (WCAG 2.4.11). Put it as the last child of the container it must
  * stay inside.
  *
+ * On a phone `AppShell` scrolls the page, and its navigation covers the bottom of the window:
+ * there the toolbar sticks to the top of the navigation, by the height the shell gives in
+ * `--app-shell-bottom`. In a container that scrolls itself, in a sheet and in a dialog the
+ * navigation covers nothing, and the toolbar holds to the edge of the container.
+ *
  * The gap to the edge is the inner padding of the layer, not `bottom` of the sticky
  * position: with `bottom`, the browser lifts the toolbar even where it already stands in
  * its place, and at the end of a list it overlapped the last row by exactly the gap.
@@ -87,6 +93,13 @@ export const FloatingToolbar = forwardRef<HTMLDivElement, FloatingToolbarProps>(
 		const [searchOpen, setSearchOpen] = useState(false);
 		const [anchor, setAnchor] = useState<HTMLDivElement | null>(null);
 		const portalContainer = usePortalContainer(anchor);
+
+		// Looked up at every render, not once: a container may begin to scroll later, such as at
+		// another width.
+		const [sticksToPage, setSticksToPage] = useState(true);
+		useLayoutEffect(() => {
+			if (anchor) setSticksToPage(!isInScrollContainer(anchor));
+		});
 
 		const hasSearch = onSearch !== undefined;
 		const showField = searchOpen && hasSearch;
@@ -222,7 +235,8 @@ export const FloatingToolbar = forwardRef<HTMLDivElement, FloatingToolbarProps>(
 			<div
 				ref={ref}
 				className={cn(
-					"pointer-events-none sticky bottom-0 z-30 flex justify-center px-2 pt-2 pb-4",
+					"pointer-events-none sticky z-30 flex justify-center px-2 pt-2 pb-4",
+					sticksToPage ? "bottom-[var(--app-shell-bottom,0px)]" : "bottom-0",
 					className,
 				)}
 				{...props}

@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { type CSSProperties, type ReactNode, useContext, useMemo, useRef, useState } from "react";
 import { useLayoutMode } from "../../environment/index.js";
 import { cn } from "../../utils/cn.js";
 import {
@@ -11,6 +11,13 @@ import { MobileSubTabBar } from "../MobileSubTabBar/index.js";
 import { MobileTopHeader } from "../MobileTopHeader/index.js";
 import { useModuleLimit } from "../module-limit.js";
 import { SystemMenuSheet, type SystemMenuSlot } from "../SystemMenuSheet/index.js";
+import {
+	type ShellScroller,
+	useKeyboardOpen,
+	usePageScrollPadding,
+	usePanelHeight,
+	useScrollPlace,
+} from "./page-scroll.js";
 import { type ScreenScrollClaim, ScreenScrollContext } from "./screen-scroll.js";
 
 export interface AppShellProps {
@@ -73,18 +80,23 @@ export interface AppShellProps {
  * the application puts into four slots, named by their places: `sidebarTop`, `sidebarBottom`,
  * `systemMenuContent` and `mobileHeaderTrailing`.
  *
- * **In both layouts `main` scrolls, not the page.** The panels stand in the flow around it and
- * don't cover the content: on a phone it is a column exactly as high as the screen — the header,
- * the tabs, `main`, the bottom navigation. So what sticks to the bottom of `main`, such as a
- * floating toolbar, sits above the navigation by itself, with no manual padding for it.
+ * **On a phone the page scrolls**, as in any site: so the bars of Safari collapse, a tap on the status
+ * bar takes the page to the top, and a pull refreshes it at its very top only. The header with the
+ * tabs and the bottom navigation are fixed to the window; `main` keeps the content clear of them by
+ * their measured heights, and what sticks to the edges of the page takes the heights from
+ * `--app-shell-top` and `--app-shell-bottom`, as `FloatingToolbar` does. While the on-screen keyboard
+ * is open, the navigation hides.
+ *
+ * **On a wide screen `main` scrolls**, beside the side panel, and so it does in a shell inside
+ * another shell, such as a stand: there it is a column of its own height, with nothing fixed.
  *
  * **A change of the layout keeps the screen**: when a tablet is turned, or a window is narrowed, the
  * panels change around `main`, and what is in it — the text typed, the state, the focus, the scroll —
  * stays.
  *
- * **A screen may scroll itself**, with `useScreenOwnsScroll()`: then `main` doesn't scroll, and
- * gives the screen its height. With `{ bottom: "edge" }`, the shell also removes the bottom padding
- * of `main`.
+ * **A screen may scroll itself**, with `useScreenOwnsScroll()`: then neither the page nor `main`
+ * scrolls, the shell is a column as high as the screen, and `main` gives the screen its height. With
+ * `{ bottom: "edge" }`, the shell also removes the bottom padding of `main`.
  */
 export function AppShell({
 	workspaces,
@@ -139,23 +151,25 @@ export function AppShell({
 		: undefined;
 	const activeModule = activeWorkspace?.modules.find((m) => m.id === activeModuleId);
 
-	// A change of the section scrolls back to the top. Only `main` scrolls: the document is exactly
-	// as high as the screen and has no scroll. The second reset catches the content that was drawn
-	// after the first one.
-	// biome-ignore lint/correctness/useExhaustiveDependencies: reset vertical scroll position whenever active route tab/module changes
-	useEffect(() => {
-		if (mainRef.current) {
-			mainRef.current.scrollTop = 0;
-		}
-		const timer = setTimeout(() => {
-			if (mainRef.current) {
-				mainRef.current.scrollTop = 0;
-			}
-		}, 0);
-		return () => clearTimeout(timer);
-	}, [activeWorkspaceId, activeModuleId, activeTabId]);
-
 	const isPhone = layoutMode === "mobile";
+	// A shell inside another one is a part of its page, such as a stand: it doesn't scroll the page
+	// and fixes nothing to the window.
+	const isNested = useContext(ScreenScrollContext) !== null;
+	const scroller: ShellScroller = screenOwnsScroll
+		? "screen"
+		: isPhone && !isNested
+			? "page"
+			: "main";
+	const pageScrolls = scroller === "page";
+
+	const [topRef, topHeight] = usePanelHeight();
+	const [bottomRef, bottomHeight] = usePanelHeight();
+	const keyboardOpen = useKeyboardOpen(pageScrolls);
+	// What the fixed panels cover at this moment.
+	const coveredTop = pageScrolls ? topHeight : 0;
+	const coveredBottom = pageScrolls && !keyboardOpen ? bottomHeight : 0;
+	usePageScrollPadding(pageScrolls, coveredTop, coveredBottom);
+	useScrollPlace(scroller, [activeWorkspaceId, activeModuleId, activeTabId].join("/"), mainRef);
 
 	// One tree for both layouts: the panels come and go around `main`, which keeps its place among
 	// them. Two trees, one for each layout, made `main` anew when a tablet was turned, and what was
@@ -163,13 +177,21 @@ export function AppShell({
 	return (
 		<div
 			className={cn(
-				"flex overflow-hidden bg-surface text-on-surface",
-				// On a phone, a column exactly as high as the screen: `dvh`, not `vh` — on iOS `100vh` is
-				// higher than the visible area while the bars of Safari are expanded, and the navigation
-				// at the bottom of the column would go past the edge.
-				isPhone ? "h-dvh flex-col" : "h-screen w-full",
+				"flex bg-surface text-on-surface",
+				// A column exactly as high as the screen, where the page doesn't scroll on a phone: `dvh`,
+				// not `vh` — on iOS `100vh` is higher than the visible area while the bars of Safari are
+				// expanded, and the navigation at the bottom of the column would go past the edge.
+				isPhone && (pageScrolls ? "min-h-dvh flex-col" : "h-dvh flex-col overflow-hidden"),
+				!isPhone && "h-screen w-full overflow-hidden",
 				className,
 			)}
+			// Always set, zero included: a shell inside another one must not take the outer one's.
+			style={
+				{
+					"--app-shell-top": `${coveredTop}px`,
+					"--app-shell-bottom": `${coveredBottom}px`,
+				} as CSSProperties
+			}
 		>
 			{/* The side panel of a wide screen */}
 			{!isPhone && (
@@ -185,37 +207,54 @@ export function AppShell({
 				/>
 			)}
 
-			{/* The header of a phone: the label of the current section, no switcher of workspaces */}
+			{/* The top of a phone, over the page. `fixed`, as the navigation is: it stays in the window
+			    whatever happens to the page under it, such as a library of dialogs that fixes the
+			    `body` while a dialog is open. */}
 			{isPhone && (
-				<MobileTopHeader
-					title={activeModule?.label}
-					onOpenSystemMenu={() => setIsSystemMenuOpen(true)}
-					trailing={mobileHeaderTrailing}
-				/>
+				<div ref={topRef} className={pageScrolls ? "fixed inset-x-0 top-0 z-40" : "shrink-0"}>
+					{/* The label of the current section, no switcher of workspaces */}
+					<MobileTopHeader
+						title={activeModule?.label}
+						onOpenSystemMenu={() => setIsSystemMenuOpen(true)}
+						trailing={mobileHeaderTrailing}
+					/>
+					{/* The bar of the tabs of the active module */}
+					{!hideNavigation && activeModule?.tabs && (
+						<MobileSubTabBar
+							tabs={activeModule.tabs}
+							activeTabId={activeTabId}
+							variant={mobileTabVariant}
+							onSelectTab={(tabId: string) =>
+								onSelectModule?.(activeWorkspaceId, activeModuleId, tabId)
+							}
+						/>
+					)}
+				</div>
 			)}
 
-			{/* The bar of the tabs of the active module, on a phone */}
-			{isPhone && !hideNavigation && activeModule?.tabs && (
-				<MobileSubTabBar
-					tabs={activeModule.tabs}
-					activeTabId={activeTabId}
-					variant={mobileTabVariant}
-					onSelectTab={(tabId: string) =>
-						onSelectModule?.(activeWorkspaceId, activeModuleId, tabId)
-					}
-				/>
-			)}
-
-			{/* The working area is the only thing that scrolls: the panels stand in the flow around
-			    it, so it needs no padding for the bottom navigation. A screen that scrolls itself
-			    gets its height. */}
+			{/* The working area. Where the page scrolls, it only keeps the content clear of the fixed
+			    panels: by the height of the navigation even while the keyboard hides it, so that the
+			    content doesn't jump. A screen that scrolls itself gets its height. */}
 			<main
 				ref={mainRef}
+				data-own-scroll={(isPhone && screenOwnsScroll) || undefined}
 				className={cn(
-					isPhone ? "min-h-0 flex-1 p-4" : "relative flex-1 p-6",
-					screenOwnsScroll ? "flex min-w-0 flex-col overflow-hidden" : "overflow-y-auto",
+					// The sides keep clear of the camera of a phone turned sideways.
+					isPhone
+						? "min-h-0 flex-1 py-4 pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))]"
+						: "relative flex-1 p-6",
+					scroller === "screen" && "flex min-w-0 flex-col overflow-hidden",
+					scroller === "main" && "overflow-y-auto",
 					bottomToEdge && "pb-0",
 				)}
+				style={
+					pageScrolls
+						? {
+								paddingTop: `calc(${topHeight}px + 1rem)`,
+								paddingBottom: `calc(${bottomHeight}px + 1rem)`,
+							}
+						: undefined
+				}
 			>
 				<ScreenScrollContext.Provider value={screenScroll}>{children}</ScreenScrollContext.Provider>
 			</main>
@@ -223,15 +262,24 @@ export function AppShell({
 			{/* The bottom navigation of a phone: hidden when the user has no tenants, or with
 			    hideNavigation */}
 			{isPhone && !hideNavigation && activeWorkspace && (
-				<MobileBottomNav
-					modules={activeWorkspace.modules}
-					activeModuleId={activeModuleId}
-					onSelectModule={(modId) => {
-						const mod = activeWorkspace.modules.find((m) => m.id === modId);
-						onSelectModule?.(activeWorkspaceId, modId, mod?.tabs?.[0]?.id);
-					}}
-					onOpenSystemMenu={() => setIsSystemMenuOpen(true)}
-				/>
+				<div
+					ref={bottomRef}
+					className={
+						pageScrolls
+							? cn("fixed inset-x-0 bottom-0 z-40", keyboardOpen && "invisible")
+							: "shrink-0"
+					}
+				>
+					<MobileBottomNav
+						modules={activeWorkspace.modules}
+						activeModuleId={activeModuleId}
+						onSelectModule={(modId) => {
+							const mod = activeWorkspace.modules.find((m) => m.id === modId);
+							onSelectModule?.(activeWorkspaceId, modId, mod?.tabs?.[0]?.id);
+						}}
+						onOpenSystemMenu={() => setIsSystemMenuOpen(true)}
+					/>
+				</div>
 			)}
 
 			{/* The one system menu, on a phone */}

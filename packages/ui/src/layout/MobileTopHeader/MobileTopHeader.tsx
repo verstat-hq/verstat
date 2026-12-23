@@ -20,8 +20,8 @@ export interface MobileTopHeaderProps {
 
 /**
  * MobileTopHeader — the header of an application on a phone (`layoutMode === 'mobile'`).
- * It stands in the flow, as the first row of the column of `AppShell`; what scrolls is not the page
- * but `main` under it, so the header has nothing to stick to.
+ * It stands in the flow of its parent: `AppShell` fixes it to the top of the window, with the tabs
+ * under it.
  * The frame is the button of the menu `☰` and the label of the current section; its right part is
  * a slot of the application.
  *
@@ -39,7 +39,7 @@ export function MobileTopHeader({
 	return (
 		<header
 			className={cn(
-				"flex h-14 w-full shrink-0 items-center justify-between border-b border-outline-variant/40 bg-surface/90 px-3 backdrop-blur-md text-on-surface select-none touch-none",
+				"flex h-14 w-full shrink-0 items-center justify-between border-b border-outline-variant/40 bg-surface/90 pr-[max(0.75rem,env(safe-area-inset-right))] pl-[max(0.75rem,env(safe-area-inset-left))] backdrop-blur-md text-on-surface select-none touch-none",
 				className,
 			)}
 		>
