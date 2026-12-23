@@ -28,9 +28,9 @@ Eight commits of the work are on `main`, on top of `06e2e42`, pushed on 2026-12-
 The work went on the same day, in a new session, and its commits are on top of these, pushed with them:
 
 - `7ccfe2b` to `8d9a837`, seven commits: the findings of the check before the release, fixed, each named in [0035](../../docs/decisions/0035-kit-before-its-first-release.md).
-- After them, step 6: the workflow that publishes the site, `.github/workflows/site.yml`, with `site/scripts/publishing.ts` and its tests: [the site](../../site/README.md#the-publishing). It was run on 2026-12-23 against a repository in a temporary directory, by the same commands: with no release and no branch; with a release 0.1.2 of the four packages, made by `version-packages`; the same again; and with 0.1.3 beside it. What came out was opened in the browser under a subdirectory, as on Pages. A release adds about 0.6 MB to the branch. Pages and the ruleset `site-builds` were enabled on the same day: `docs/git.md`. The first run on GitHub followed the push of `e1b82e5` and passed: with no release to build, it made the branch with the three files of the root, and deployed `next`. On the site at the address of Pages, the root, a deep link, an address without a version, a page that isn't there and the switcher of versions were checked in the browser, the stand of `PhoneInput` at the width of a phone too. A release on GitHub is not seen yet: that job was skipped.
+- After them, step 6: the workflow that publishes the site, `.github/workflows/site.yml`, with `site/scripts/publishing.ts` and its tests: [the site](../../site/README.md#the-publishing). It was run on 2026-12-23 against a repository in a temporary directory, by the same commands: with no release and no branch; with a release 0.1.2 of the four packages, made by `version-packages`; the same again; and with 0.1.3 beside it. What came out was opened in the browser under a subdirectory, as on Pages. A release adds about 0.6 MB to the branch. Pages and the ruleset `site-builds` were enabled on the same day: `docs/git.md`. The first run on GitHub followed the push of `e1b82e5` and passed: with no release to build, it made the branch with the three files of the root, and deployed `next`. On the site at the address of Pages, the root, a deep link, an address without a version, a page that isn't there and the switcher of versions were checked in the browser, the stand of `PhoneInput` at the width of a phone too. The sites of releases followed the same day: that of 0.1.2 by a run by hand, as the tag of the kit was pushed by hand, and that of 0.1.3 by itself.
 
-Steps 1 to 7 of the plan are done; 8 and 9 are not. The three items of "Before deletion" are done in substance — `site/README.md`, `docs/kit/stands.md` and the checklists hold them, read on 2026-12-23 — and stay open on purpose: when every item is ticked, the check requires the directory to be deleted, so they are ticked in the change that deletes it.
+Steps 1 to 7 and 9 of the plan are done; 8 is not. The three items of "Before deletion" are done in substance — `site/README.md`, `docs/kit/stands.md` and the checklists hold them, read on 2026-12-23 — and stay open on purpose: when every item is ticked, the check requires the directory to be deleted, so they are ticked in the change that deletes it.
 
 ### The checks
 
@@ -50,7 +50,7 @@ The five of the report of 2026-12-22, with the recommendations of this session:
 
 One more, of 2026-12-23, with step 6:
 
-6. **The root of the site while no release has a site.** 0056 says that the root opens the latest release, and nothing of the time before the first one. The workflow leads it to `next`, whose every page says at the top that it is not a release. Recommended: keep it so; the first release takes the root over by itself.
+6. **The root of the site while no release has a site.** 0056 says that the root opens the latest release, and nothing of the time before the first one. The workflow leads it to `next`, whose every page says at the top that it is not a release. Recommended: keep it so; the first release takes the root over by itself. It did, at 0.1.2 on 2026-12-23, so the question is only of a site started anew.
 
 The ten findings of the work; those not marked as decided wait for the maintainer:
 
@@ -63,11 +63,11 @@ The ten findings of the work; those not marked as decided wait for the maintaine
 7. The canvas of `TimeSeriesChart` doesn't draw the roles of charts written as `light-dark()` or `color-mix()`.
 8. `paper` and `ink` are documented narrower than `ColorPicker` uses them.
 9. The real authors and books of the demo data of the old site were replaced with invented ones, as "The check after the move" says; the maintainer hasn't answered on it.
-10. On `next`, the commands that install the kit, values and i18n name the version of the method, 0.1.1 — `installCommand` in `site/src/app/site.ts` — at which these packages were never published. It lasts until their first release.
+10. On `next`, the commands that install the kit, values and i18n name the version of the method, 0.1.1 — `installCommand` in `site/src/app/site.ts` — at which these packages were never published. Over since 0.1.2, their first release.
 
-**The number of the nearest release** is decided: the four packages go out together as 0.1.2 (the maintainer, 2026-12-23), so the release pull request #2 waits until it holds all four. It takes them in after the push of the change that makes the three public.
+**The number of the nearest release:** the four packages went out together as 0.1.2 (the maintainer, 2026-12-23).
 
-**The release was rehearsed on 2026-12-23,** in temporary directories, with nothing published:
+**The release was rehearsed on 2026-12-23,** before it, in temporary directories, with nothing published:
 
 - `version-packages` on the change that makes the three public gives 0.1.2 to all four, and the gate passes on it; the site of 0.1.2 builds, with the commands, the links and the page of what's new of that version.
 - A new project was set up by the four `install.md` from the archives of 0.1.2, given by a registry on the machine, with pnpm 10, pnpm 12 and npm 11: the types, the build, a test of a component, `verstat check` and the gate pass, and a screen with `AppShell`, `PhoneInput` and `DateTimePicker` works in a browser, wide and as a phone, in both themes and two languages. It found that the documents led to i18next 27 and react-i18next 18, which the packages don't take; now they name the majors, and a test holds it.
@@ -76,24 +76,22 @@ The ten findings of the work; those not marked as decided wait for the maintaine
 
 The packages work on i18next 27 and react-i18next 18 on that one screen; taking them is a decision of its own, after the release.
 
-### What waits for the maintainer's word
+### The releases, 2026-12-23
 
-Each is taken only on the maintainer's word written in the session of this repository, naming the action, by the root `AGENTS.md`; an approval relayed from another session doesn't count.
+- **0.1.2:** the workflow published `@verstat/method`, and `@verstat/values`, `@verstat/i18n` and `@verstat/ui` had their first publication by hand, before the release pull request #2 was merged; their tags and GitHub releases were made by hand too.
+- **0.1.3:** the three got their trusted publishers, and the workflow published all four packages, made the one tag, `v0.1.3`, and the one GitHub release ([0024](../../docs/decisions/0024-git.md)), and the site followed. Nothing waits for the maintainer's word any more but the questions above.
 
-- **Merging the release pull request #2**, once it holds the four packages and the three new ones are on npm. Its runs of CI wait for an approval, `action_required`, as GitHub asks for a pull request that a workflow opened. The workflow publishes `@verstat/method` through the trusted publisher of the method, which published 0.1.1 on 2026-12-17; whether that one is still attached shows only in the settings of the package on npmjs.com, under the maintainer's sign-in, and is not checked: `docs/releasing.md`.
-- **The first publication of `@verstat/values`, `@verstat/i18n` and `@verstat/ui`**, from the maintainer's machine — they sign in to npm and confirm the second factor — by "The first publication of a package" in `docs/releasing.md`; then the trusted publisher of each on npmjs.com, attached when the next release is ready, since a new one expires unless a publication uses it within two days.
-
-### What comes next, until the release
+### What comes next
 
 1. The maintainer's answers to the questions above, and the changes they call for, each with its tests, its documents and its stand.
 2. Step 8: the checklists of the kit on the new stands, on `next`, by the maintainer, on devices — the shell first, since its navigation is new, and a tablet in portrait, which now takes the radius of a phone and 16 px in its fields.
-3. Step 9, the release, by `docs/releasing.md`: the push of the change that makes the three packages public, with the changesets of their first release, which is made; the release pull request, which gives them the version; their first publication by hand, before the commit of the release reaches `main`; their tags and GitHub releases by hand; the check of the publication; the site of that release, by the workflow of the site run by hand once the tag of the kit is pushed; the trusted publishers.
-4. After the release, outside this task: a rehearsal in a trial project that installs the packages from the registry, and the connection of the repository the framework came from, by its own task there.
+3. Then this directory is deleted, by "Before deletion" below.
+4. Outside this task: the connection of the repository the framework came from, by its own task there.
 
 ### What to read first
 
-1. This section, then "The plan" below, for steps 6 and 9.
-2. Before the push, `docs/git.md`; before the release, "The first publication of a package" and "Checking a publication" in `docs/releasing.md`.
+1. This section, then "The plan" below, for step 8.
+2. Before a push, `docs/git.md`; before a release, `docs/releasing.md`.
 3. The site: `site/README.md` and [0056](../../docs/decisions/0056-framework-site.md). The navigation of the kit: [0046](../../docs/decisions/0046-navigation.md), [0052](../../docs/decisions/0052-shell-and-switchers.md) and "The navigation of an application" in `packages/ui/docs/ui.md`. The layout mode: [0047](../../docs/decisions/0047-environment-and-device.md) and `packages/ui/docs/environment.md`.
 4. To check the site in the browser of the app: an iPad is a tablet by `maxTouchPoints` above 1 under the user agent of a Mac, so it is emulated by overriding `Navigator.prototype.maxTouchPoints` and sending `resize`. After a rebuild of the kit's `dist`, the hot reload of Vite makes the module of the context anew, and the console shows "useEnvironment must be called inside an <EnvironmentProvider>" from the earlier load; a fresh load is clean.
 
