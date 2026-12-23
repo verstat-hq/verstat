@@ -697,7 +697,7 @@
 			"shortLabels": "The short label on the button is the code of the language in capitals, unless the product set its own with `configureLanguageToggle`: this site shows `UA` for Ukrainian.",
 			"change": "Choosing a language calls `changeLanguage` on the instance and then `onChangeLanguage` with its code, a `LanguageCode`; choosing the current one does neither.",
 			"storage": "The choice is remembered by the i18next language detector — in `localStorage`, under the `storageKey` from `setupI18n`. The component itself stores nothing.",
-			"shell": "The application shell, `AppShell`, draws no switch of the language: a product puts `LanguageToggle` into the slots of the shell, as this site does — `variant=\"icon\"` next to the theme, at the bottom of the sidebar and in the system menu."
+			"shell": "The application shell, `AppShell`, draws no switch of the language: a product puts `LanguageToggle` into the slots of the shell, as this site does, at the bottom of the sidebar and in the system menu — `variant=\"full\"`, stretched by `className` over the free width before the theme, and `variant=\"icon\"` in the rail."
 		}
 	}
 }

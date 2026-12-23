@@ -7,7 +7,7 @@ description: ThemeToggle — the switch of the theme between light and dark, thr
 
 The switch of the theme, light or dark. It switches the theme of `ThemeProvider`, which sets the class `dark` on `<html>` and keeps the theme in `localStorage` under `<storagePrefix>_theme`, with the prefix that `configureBrand` sets; outside a `ThemeProvider`, it switches the class and the record itself.
 
-The shell of an application draws no switch of the theme: not every product has a light and a dark theme. A product that has puts `ThemeToggle` into the slots of `AppShell`, usually `variant="icon"` at the bottom of the side panel and in the system menu: "The navigation of an application" in `node_modules/@verstat/ui/docs/ui.md`.
+The shell of an application draws no switch of the theme: not every product has a light and a dark theme. A product that has puts `ThemeToggle` into the slots of `AppShell`, usually `variant="icon"` after the switch of the language, at the bottom of the side panel and in the system menu: "The navigation of an application" in `node_modules/@verstat/ui/docs/ui.md`.
 
 ## Examples
 

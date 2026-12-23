@@ -7,7 +7,7 @@ description: LanguageToggle — the choice of the language of the interface from
 
 The choice of the language of the interface. It knows no particular language: it lists the set that the product declared in `setupI18n`, which it reads from the instance of i18next. The button shows the current language, and its list the whole set; with a set of one language there is nothing to choose, and nothing is drawn.
 
-The shell of an application draws no switch of the language: a product puts `LanguageToggle` into the slots of `AppShell`, usually `variant="icon"` next to the switch of the theme, at the bottom of the side panel and in the system menu: "The navigation of an application" in `node_modules/@verstat/ui/docs/ui.md`.
+The shell of an application draws no switch of the language: a product puts `LanguageToggle` into the slots of `AppShell`, at the bottom of the side panel and in the system menu, usually `variant="full"` with `className="flex-1 justify-start"`, so that the name of the language takes the free width before the icon of the theme, and `variant="icon"` in the rail of a collapsed panel: "The navigation of an application" in `node_modules/@verstat/ui/docs/ui.md`.
 
 ## Examples
 

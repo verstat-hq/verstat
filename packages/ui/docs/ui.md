@@ -52,7 +52,7 @@ Everything else is the product's, in four slots, named by their places: `sidebar
 
 ### A typical assembly
 
-A switcher of a tenant at the top of the side panel and in the menu; the tile of the user, with its exit, and the switches of the theme and the language at the bottom of the side panel and in the menu, in their compact forms when the panel is collapsed; the button of a search in the right part of the header of a phone:
+A switcher of a tenant at the top of the side panel and in the menu; the tile of the user, with its exit, and the switches of the language and the theme at the bottom of the side panel and in the menu, in their compact forms when the panel is collapsed; the button of a search in the right part of the header of a phone:
 
 ```tsx
 import { AppShell, cn, LanguageToggle, ThemeToggle } from "@verstat/ui";
@@ -61,9 +61,12 @@ import { SearchButton, TenantSwitcher, UserTile } from "./navigation";
 
 function InterfaceSwitches({ column = false }: { column?: boolean }) {
   return (
-    <div className={cn("flex gap-1.5", column ? "flex-col items-center" : "items-center")}>
+    <div className={cn("flex gap-1.5", column && "flex-col items-center")}>
+      <LanguageToggle
+        variant={column ? "icon" : "full"}
+        className={column ? undefined : "flex-1 justify-start"}
+      />
       <ThemeToggle variant="icon" />
-      <LanguageToggle variant="icon" />
     </div>
   );
 }
@@ -97,6 +100,7 @@ function InterfaceSwitches({ column = false }: { column?: boolean }) {
 
 - **A slot of the side panel that is a function** gets `{ collapsed }`: in the rail, about 72 px wide, it draws a compact form, an icon in place of a name, or `null`. A node is drawn as it is in both states, the rail too.
 - **The content of the menu that is a function** gets `{ close }`: an item that leads elsewhere, such as the tile to the profile, closes the menu by it. The menu doesn't close by itself when its content is pressed.
+- **The language by its name, the theme by its icon.** In a row, `LanguageToggle` shows the name of the current language and takes the free width, and `ThemeToggle` stands after it as an icon: a globe alone doesn't say which language is on, while a sun or a moon says which theme is. In the rail, both are icons, one under the other.
 - **Only what the product has.** A product with one theme puts no `ThemeToggle`, and `LanguageToggle` draws nothing with one language; a product that searches nothing puts no button of a search.
 - **The frame isn't built twice:** no logo, no list of modules, no button of a collapse and no switcher of workspaces in a slot — the frame draws them.
 
