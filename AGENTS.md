@@ -14,7 +14,7 @@ In a project that already exists, add the method at an exact version as in step 
 
 To update Verstat in a project, follow `node_modules/@verstat/method/docs/update.md` in that project.
 
-Published: `@verstat/method` — the agent's rules, the rules of documentation, the gate before a push, templates, the procedures to install and update Verstat, and the command `verstat`, which checks the documentation, builds its maps and runs the gate. In this repository, not published yet: `@verstat/values` (value types), `@verstat/i18n` (internationalization) and `@verstat/ui` (the React kit), which go out together. Later: `@verstat/contract` (the contract of data) and `@verstat/tenancy` (tenants and access).
+Published: `@verstat/method` — the agent's rules, the rules of documentation, the gate before a push, templates, the procedures to install and update Verstat, and the command `verstat`, which checks the documentation, builds its maps and runs the gate; from 0.1.2, `@verstat/values` (value types), `@verstat/i18n` (internationalization) and `@verstat/ui` (the React kit). Later: `@verstat/contract` (the contract of data) and `@verstat/tenancy` (tenants and access).
 
 ## Working on Verstat
 
