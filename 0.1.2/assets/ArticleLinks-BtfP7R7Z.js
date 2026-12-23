@@ -1,0 +1,1 @@
+import{Tn as e,i as t}from"./index-K5cjVqDv.js";import{t as n}from"./PageLink-DZ6gETD2.js";var r=e();function i({links:e}){return(0,r.jsx)(`ul`,{className:`list-disc space-y-1.5 pl-5 text-on-surface leading-relaxed`,children:e.map(e=>(0,r.jsx)(`li`,{children:(0,r.jsx)(n,{to:e.to,children:(0,r.jsx)(t,{text:e.label})})},e.to))})}export{i as t};

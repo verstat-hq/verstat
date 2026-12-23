@@ -1,0 +1,1 @@
+import{t as e}from"./CodeBlock-Bp-FTh8N.js";import{t}from"./ProseList-C9cJeaMN.js";import{t as n}from"./ShowcasePanel-CcwNt17Z.js";import{Tn as r}from"./index-K5cjVqDv.js";var i=r();function a({title:r,lead:a,notes:o,code:s}){return(0,i.jsxs)(n,{title:r,lead:a,className:`space-y-4`,children:[(0,i.jsx)(t,{items:o}),s&&(0,i.jsx)(e,{code:s})]})}export{a as t};

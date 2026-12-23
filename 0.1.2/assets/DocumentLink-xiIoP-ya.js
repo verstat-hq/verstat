@@ -1,0 +1,1 @@
+import{Tn as e,on as t,r as n}from"./index-K5cjVqDv.js";import{n as r}from"./StandHeader-BI-X-jm7.js";var i=e();function a({document:e}){let{t:a}=t(`showcase`);return(0,i.jsx)(`p`,{className:`mt-2 text-sm`,children:(0,i.jsx)(r,{href:n(`packages/ui/docs/${e}`,`ui`),children:a(`document`)})})}export{a as t};
