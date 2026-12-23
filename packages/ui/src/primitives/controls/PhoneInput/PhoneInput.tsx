@@ -85,6 +85,7 @@ const SELECTOR_OFFSET = 12;
  * The field holds **only the national significant number**: the selector on the left shows the
  * calling code, and the trunk zero is stripped. So `0501234567`, `+380501234567`, `380501234567`
  * and `501234567` give one and the same state, not different representations of one number.
+ * A calling code typed on a keyboard stands in the field until the first national digit.
  *
  * The selector lists every country libphonenumber-js knows, with their names in the language of
  * the interface: the product's countries first (`configurePhoneInput`), then the others by name.
@@ -127,10 +128,15 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
 		// input (a change of the country, a value that came from outside).
 		const pendingCaret = useRef<number | null>(null);
 
-		// The national significant number — the only thing of the input that the component keeps.
+		// The national significant number: the value, together with the country of the selector.
 		const [national, setNational] = useState<string>(
 			() => parsePhoneInput(value, defaultCountry, fieldCountries).national,
 		);
+
+		// The plus and the calling code the number was begun with, empty for a national input: the
+		// field shows it until the first national digit, and then it moves to the selector, but
+		// the digits go on telling the country (`applyInput`).
+		const [typedCode, setTypedCode] = useState("");
 
 		const [selectedCountry, setSelectedCountry] = useState<SelectedCountry>(() => {
 			const { detectedCountry } = parsePhoneInput(value, defaultCountry, fieldCountries);
@@ -178,6 +184,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
 					preferredCountries,
 				);
 				setNational(next);
+				setTypedCode("");
 				pendingCaret.current = null;
 
 				if (!value) {
@@ -189,7 +196,9 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
 			}
 		}
 
-		const displayed = formatNational(national, selectedCountry.code, selectedCountry.dialCode);
+		const displayed = national
+			? formatNational(national, selectedCountry.code, selectedCountry.dialCode)
+			: typedCode;
 
 		/* --------------------------------
 		 * The caret
@@ -247,14 +256,17 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
 			const {
 				national: next,
 				detectedCountry,
+				typedCode: nextCode,
 				digitsLeft,
-			} = applyInput(raw, caret, displayed, selectedCountry.code, preferredCountries);
+			} = applyInput(raw, caret, displayed, selectedCountry.code, preferredCountries, typedCode);
 
-			// The field went empty: back to the default country, otherwise the country sticks, and
-			// the next national number is parsed by somebody else's country.
+			// The field was cleared: back to the default country, otherwise the country sticks, and
+			// the next national number is parsed by somebody else's country. After a trunk prefix,
+			// `0` or `8`, the field is empty too, but it isn't cleared: a number was begun in it,
+			// and the country chosen by hand is the country of that number.
 			// The country changes only by international input (see parsePhoneInput).
 			let country = selectedCountry;
-			if (!next) {
+			if (!raw || (!next && !nextCode && !selectedCountry.chosenByHand)) {
 				country = countryInfo(defaultCountry);
 			} else if (detectedCountry && detectedCountry !== selectedCountry.code) {
 				country = countryInfo(detectedCountry);
@@ -262,12 +274,13 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
 
 			if (country.code !== selectedCountry.code) setSelectedCountry(country);
 			setNational(next);
+			setTypedCode(nextCode);
 			setSeenValue(toE164(next, country.dialCode));
 
-			pendingCaret.current = caretAfterDigits(
-				formatNational(next, country.code, country.dialCode),
-				digitsLeft,
-			);
+			// The caret stands after its digit, and in the code no further left than after the plus.
+			pendingCaret.current = next
+				? caretAfterDigits(formatNational(next, country.code, country.dialCode), digitsLeft)
+				: caretAfterDigits(nextCode, digitsLeft) || nextCode.slice(0, 1).length;
 
 			emit(next, country);
 		};
@@ -278,6 +291,8 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
 
 		const handleCountrySelect = (country: CountryInfo) => {
 			setSelectedCountry({ ...country, chosenByHand: true });
+			// The code of the chosen country takes the place of the typed one.
+			setTypedCode("");
 			setIsCountryOpen(false);
 			setSearchQuery("");
 
@@ -431,7 +446,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
 		);
 
 		// There is no placeholder by default, on purpose. The former one (`+380 (67) 123-45-67`)
-		// showed a calling code that is never in the field any more, and there is nothing to
+		// showed a calling code together with the number, which the field never does, and there is nothing to
 		// generate an example for the chosen country with: libphonenumber formats only the digits
 		// that fall into its numbering plan — arbitrary ones come back ungrouped, and the hint
 		// turns into a made-up number. If a hint is needed, pass `placeholder` explicitly.

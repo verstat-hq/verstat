@@ -217,7 +217,7 @@
 	},
 	"phoneInput": {
 		"lead": "A dedicated field for phone numbers: the input holds only the national number, the country code lives in the selector, and the value that goes out is E.164.",
-		"description": "Phone entry with a libphonenumber-js auto-mask and a country selector. Try typing 0501234567, +380501234567 or 501234567 — all three give the same state.",
+		"description": "Phone entry with a libphonenumber-js auto-mask and a country selector. Try typing 0501234567, +380501234567 or 501234567 — all three give the same state. Type +48 to see the code move to the selector and the country change.",
 		"sample": {
 			"label": "Client phone number",
 			"helperText": "A contact number for reaching the client"

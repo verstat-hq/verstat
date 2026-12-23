@@ -43,13 +43,13 @@ The five of the report of 2026-12-22, with the recommendations of this session:
 4. **`configureLanguageToggle`** stays a setting of the module, or its short labels become a prop. Recommended: keep the setting; a product puts the switch into two places, and declares its labels once.
 5. **`close` in the slot of the menu**, which a subagent added beyond the decision. Recommended: keep it; without it, an item that leads away can't close the menu.
 
-The ten findings of the work, reported and not decided:
+The ten findings of the work; those not marked as decided wait for the maintainer:
 
 1. A class `.dark` on an element doesn't recolor the utilities of Tailwind: the roles in `@theme` resolve on `:root`, and a part of a page in another theme needs `@theme inline`.
 2. Shadows written by size in the kit: `shadow-xs` five times, `shadow-sm` once.
 3. Radii written by size: `rounded-lg` in `FormSection`, `rounded-md` in `CalendarGrid`.
 4. The text of the field of `DateTimePicker` is written in the time zone of the provider, not in that of the picker.
-5. In `PhoneInput`, `8` or `+` typed first resets the country chosen by hand.
+5. In `PhoneInput`, `8` or `+` typed first resets the country chosen by hand. Decided on 2026-12-23: fixed before the first release. The check of that day found it wider than this line says — `0` did the same, a `+` typed on a keyboard was lost, and the field gave out a valid number of another country: [0035](../../docs/decisions/0035-kit-before-its-first-release.md).
 6. "Today" in `CalendarGrid` is the day of the device.
 7. The canvas of `TimeSeriesChart` doesn't draw the roles of charts written as `light-dark()` or `color-mix()`.
 8. `paper` and `ink` are documented narrower than `ColorPicker` uses them.

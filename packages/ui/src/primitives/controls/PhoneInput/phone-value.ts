@@ -1,4 +1,9 @@
-import { AsYouType, type CountryCode, isValidPhoneNumber } from "libphonenumber-js/min";
+import {
+	AsYouType,
+	type CountryCode,
+	getCountryCallingCode,
+	isValidPhoneNumber,
+} from "libphonenumber-js/min";
 import { countryOfCallingCode } from "./country-list.js";
 
 /**
@@ -12,6 +17,10 @@ import { countryOfCallingCode } from "./country-list.js";
  * code nor the trunk zero: the selector on the left shows the calling code. Thanks to this,
  * `0501234567`, `+380501234567`, `380501234567` and `501234567` reach one and the same state,
  * not three different ones, as they once did.
+ *
+ * The one exception is a number being typed with its calling code: until its first national
+ * digit there is nothing to show but the code, so the plus and the code stand in the field, and
+ * move to the selector with that digit (`typedCode` of `applyInput`).
  *
  * Out of the component goes E.164, the only form that `zPhoneNumber` of `@verstat/values`
  * accepts, and so the back end.
@@ -36,6 +45,15 @@ function digitsOf(value: string): string {
 }
 
 /**
+ * An international input from its plus on; `undefined` for a national one. A plus is that of a
+ * calling code when no digit stands before it, whatever else does: a space, a bracket, `tel:`,
+ * or the invisible mark of direction that a system puts before a number copied from its contacts.
+ */
+function fromPlus(raw: string): string | undefined {
+	return /^\D*(\+.*)$/s.exec(raw)?.[1];
+}
+
+/**
  * The national significant number from arbitrary input.
  *
  * `AsYouType.getNationalNumber()` does all the dirty work: it strips the trunk zero, the calling
@@ -43,7 +61,7 @@ function digitsOf(value: string): string {
  * tables of libphonenumber by country, and they differ: Ukraine has the prefix `0`, Italy has
  * none at all.
  *
- * `detectedCountry` comes only when the input started with `+`: a set of national digits doesn't
+ * `detectedCountry` comes only from international input, `+…`: a set of national digits doesn't
  * determine the country, and the selector must not be switched by them silently. The country is
  * the one libphonenumber-js parses the number into; where the calling code is shared by several
  * countries and the digits don't tell yet, it is the first of `preferredCountries` with that code,
@@ -55,14 +73,19 @@ export function parsePhoneInput(
 	preferredCountries: readonly CountryCode[] = [],
 ): { national: string; detectedCountry?: CountryCode } {
 	const formatter = new AsYouType(fallbackCountry) as AsYouTypeWithNational;
-	formatter.input(raw);
+	const international = fromPlus(raw);
+	formatter.input(international ?? raw);
 
 	const national = formatter.getNationalNumber() ?? "";
-	const detected = raw.trim().startsWith("+")
-		? detectCountry(formatter, preferredCountries)
-		: undefined;
+	if (international !== undefined) {
+		return { national, detectedCountry: detectCountry(formatter, preferredCountries) };
+	}
 
-	return { national, detectedCountry: detected };
+	// In a country with one area code, such as Barbados, libphonenumber takes any national digits
+	// for a local number, and puts the area code before them: `2` becomes `2462`, and the number
+	// being typed is spoiled with its first digit. Only the digits that were typed are the number.
+	const typed = digitsOf(raw);
+	return { national: national.length > typed.length ? typed : national };
 }
 
 /** The country of an international input: see `parsePhoneInput`. */
@@ -148,6 +171,12 @@ export function caretAfterDigits(formatted: string, count: number): number {
  * @param previous   what was shown before the input — needed to tell a deletion from typing
  * @param preferredCountries  the countries for a calling code that several countries share, in
  *                   order: the one chosen by hand, the field's own, then the product's
+ * @param typedCode  the calling code the number was begun with, as this function returned it. The
+ *                   digits after it go on telling the country, as `+7 701…` tells Kazakhstan,
+ *                   though the code itself has moved to the selector
+ * @returns          `typedCode` is the plus and the calling code of an international input, empty
+ *                   for a national one. While `national` is empty, it is what the field shows,
+ *                   and `digitsLeft` counts its digits
  */
 export function applyInput(
 	raw: string,
@@ -155,7 +184,11 @@ export function applyInput(
 	previous: string,
 	fallbackCountry: CountryCode,
 	preferredCountries: readonly CountryCode[] = [],
-): { national: string; detectedCountry?: CountryCode; digitsLeft: number } {
+	typedCode = "",
+): { national: string; detectedCountry?: CountryCode; typedCode: string; digitsLeft: number } {
+	// A cleared field: a new number, with nothing left of the previous one.
+	if (!raw) return { national: "", typedCode: "", digitsLeft: 0 };
+
 	const isDeletion = raw.length < previous.length;
 	const digitsUnchanged = digitsOf(raw) === digitsOf(previous);
 
@@ -168,12 +201,31 @@ export function applyInput(
 		digitsLeft--;
 	}
 
+	// The code stands in the input itself, or moved to the selector before it.
+	const isCodeInField = previous.startsWith("+");
+	const ownPlus = fromPlus(effective);
+	const code = ownPlus === undefined && !isCodeInField ? typedCode : "";
+
 	const digitsInInput = digitsOf(effective).length;
 	const { national, detectedCountry } = parsePhoneInput(
-		effective,
+		code + effective,
 		fallbackCountry,
 		preferredCountries,
 	);
+
+	// No national digit yet, or a code of no country, such as the non-geographic `+800`: the
+	// digits after it would go to the country of the selector, whose number it is not.
+	if (ownPlus !== undefined && (!national || !detectedCountry)) {
+		return {
+			national: "",
+			detectedCountry,
+			typedCode: `+${digitsOf(effective)}`,
+			digitsLeft,
+		};
+	}
+
+	// A number begun anew without a plus: `0` or `8` typed over the whole of the previous one.
+	if (!national) return { national: "", typedCode: "", digitsLeft: 0 };
 
 	// The zero and the calling code are stripped from the start of the string, so the caret moves
 	// left by exactly as many digits. Without this, pasting `+380…` would leave the caret three
@@ -183,6 +235,7 @@ export function applyInput(
 	return {
 		national,
 		detectedCountry,
+		typedCode: detectedCountry ? `+${getCountryCallingCode(detectedCountry)}` : "",
 		digitsLeft: Math.max(0, digitsLeft - stripped),
 	};
 }

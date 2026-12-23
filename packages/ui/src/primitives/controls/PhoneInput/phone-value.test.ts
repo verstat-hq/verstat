@@ -1,3 +1,11 @@
+import examples from "libphonenumber-js/examples.mobile.json";
+import {
+	type CountryCode,
+	getCountries,
+	getCountryCallingCode,
+	getExampleNumber,
+	type PhoneNumber,
+} from "libphonenumber-js/min";
 import { describe, expect, it } from "vitest";
 import {
 	applyInput,
@@ -244,5 +252,57 @@ describe("end to end: every way of input gives one display", () => {
 		// The zero is the trunk prefix, not a part of the significant number.
 		const { national } = applyInput("0", 1, "", "UA");
 		expect(formatNational(national, "UA", UA)).toBe("");
+	});
+});
+
+/** Types a number on a keyboard into an empty field of a country; gives E.164 of what it holds. */
+function typeByKeys(text: string, start: CountryCode): string {
+	let country = start;
+	let shown = "";
+	let typedCode = "";
+	let national = "";
+
+	for (const char of text) {
+		const raw = shown + char;
+		const result = applyInput(raw, raw.length, shown, country, [], typedCode);
+		country = result.detectedCountry ?? country;
+		({ national, typedCode } = result);
+		shown = national ? formatNational(national, country, dialCodeOf(country)) : typedCode;
+	}
+
+	return toE164(national, dialCodeOf(country));
+}
+
+function dialCodeOf(country: CountryCode): string {
+	return `+${getCountryCallingCode(country)}`;
+}
+
+// What the library makes of a half-typed number differs by country: its trunk prefix, a calling
+// code shared by several countries, the only area code of a country, which it puts in by itself.
+describe("a number typed a character at a time, in every country of libphonenumber-js", () => {
+	const numbers = getCountries().map((country) => {
+		const number = getExampleNumber(country, examples);
+		if (!number) throw new Error(`libphonenumber-js has no example number of ${country}`);
+		return { country, number };
+	});
+
+	/** The countries whose number doesn't come out as it was typed, with what came out. */
+	function spoiled(typeNumber: (country: CountryCode, number: PhoneNumber) => string): string[] {
+		return numbers
+			.map(({ country, number }) => ({ country, number, typed: typeNumber(country, number) }))
+			.filter(({ number, typed }) => typed !== number.number)
+			.map(({ country, number, typed }) => `${country}: ${number.number} → ${typed}`);
+	}
+
+	it("with its calling code, into a field of another country", () => {
+		expect(spoiled((_country, number) => typeByKeys(number.number, "UA"))).toEqual([]);
+	});
+
+	it("as it is written inside the country, with its trunk prefix, into a field of the country", () => {
+		expect(spoiled((country, number) => typeByKeys(number.formatNational(), country))).toEqual([]);
+	});
+
+	it("without the trunk prefix, into a field of the country", () => {
+		expect(spoiled((country, number) => typeByKeys(number.nationalNumber, country))).toEqual([]);
 	});
 });
