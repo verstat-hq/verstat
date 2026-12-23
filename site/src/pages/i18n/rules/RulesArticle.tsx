@@ -23,7 +23,7 @@ const RULES = [
 ] as const;
 
 /** The section of the rules in the document of the package, at the sources of this build. */
-const RULES_TEXT = `${sourceUrl("packages/i18n/docs/i18n.md", "i18n")}#the-rules-of-text`;
+const RULES_TEXT = `${sourceUrl("packages/i18n/docs/i18n.md")}#the-rules-of-text`;
 
 export default function RulesArticle(): React.ReactElement {
 	const { t } = useTranslation("i18nRules");

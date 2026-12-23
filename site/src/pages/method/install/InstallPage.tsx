@@ -18,8 +18,6 @@ exec pnpm exec verstat gate`;
 interface SourceLink {
 	/** A file of the repository, from its root. */
 	path: string;
-	/** The package whose tag the link leads to. */
-	packageName?: string;
 	/** The label, a string of a dictionary; names from code in backticks. */
 	label: string;
 }
@@ -30,7 +28,7 @@ function SourceLinks({ links }: { links: readonly SourceLink[] }): React.ReactEl
 		<ul className="list-disc space-y-1.5 pl-5 text-on-surface leading-relaxed">
 			{links.map((link) => (
 				<li key={link.path}>
-					<ExternalLink href={sourceUrl(link.path, link.packageName)}>
+					<ExternalLink href={sourceUrl(link.path)}>
 						<InlineText text={link.label} />
 					</ExternalLink>
 				</li>
@@ -70,17 +68,9 @@ export default function InstallPage(): React.ReactElement {
 				<Prose text={t("install.code.lead")} />
 				<SourceLinks
 					links={[
-						{
-							path: "packages/values/docs/install.md",
-							packageName: "values",
-							label: t("install.code.values"),
-						},
-						{
-							path: "packages/i18n/docs/install.md",
-							packageName: "i18n",
-							label: t("install.code.i18n"),
-						},
-						{ path: "packages/ui/docs/install.md", packageName: "ui", label: t("install.code.ui") },
+						{ path: "packages/values/docs/install.md", label: t("install.code.values") },
+						{ path: "packages/i18n/docs/install.md", label: t("install.code.i18n") },
+						{ path: "packages/ui/docs/install.md", label: t("install.code.ui") },
 					]}
 				/>
 			</ArticleSection>

@@ -91,7 +91,7 @@ This repository installs its packages from the workspace: `node_modules/@verstat
 6. When the user decides to publish it, remove `"private": true`, and write a changeset that names it, with the upgrade note of its first release: what the package gives a project, and that it is installed by its `install.md`. Not before, while the package is private:
    - a changeset that names it together with a public package is refused by changesets as a "mixed changeset";
    - a changeset that names only private packages stays in `.changeset/`: `changeset version` keeps it. While it is there, the release workflow always opens the release pull request and never publishes, so no release of the other packages would reach npm.
-7. Its first release goes from the user's machine, from the branch of the release pull request before it is merged, with its tag and its GitHub release made by hand; the trusted publisher is attached after it: `docs/releasing.md`.
+7. Its first release goes from the user's machine, from the branch of the release pull request before it is merged; the tag and the GitHub release of the version come from the workflow after the merge, and the trusted publisher is attached later: `docs/releasing.md`.
 
 ## Before a release
 

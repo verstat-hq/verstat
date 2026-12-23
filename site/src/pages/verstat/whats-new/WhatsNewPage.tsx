@@ -43,7 +43,7 @@ export default function WhatsNewPage(): React.ReactElement {
 						)}
 						{note && (
 							<p className="text-on-surface leading-relaxed">
-								<ExternalLink href={sourceUrl(note, change.packageName)}>
+								<ExternalLink href={sourceUrl(note)}>
 									<InlineText text={t("whatsNew.note", { name: change.packageName, ...version })} />
 								</ExternalLink>
 							</p>

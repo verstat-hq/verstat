@@ -126,7 +126,7 @@ export default function MoneyArticle(): React.ReactElement {
 				/>
 				<ul className="list-disc space-y-1.5 pl-5 text-on-surface leading-relaxed">
 					<li>
-						<ExternalLink href={sourceUrl("packages/values/docs/values.md", "values")}>
+						<ExternalLink href={sourceUrl("packages/values/docs/values.md")}>
 							<InlineText text={t("money.next.document")} />
 						</ExternalLink>
 					</li>

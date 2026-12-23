@@ -136,7 +136,7 @@ export default function DictionariesArticle(): React.ReactElement {
 				/>
 				<ul className="list-disc space-y-1.5 pl-5 text-on-surface leading-relaxed">
 					<li>
-						<ExternalLink href={sourceUrl("packages/i18n/docs/i18n.md", "i18n")}>
+						<ExternalLink href={sourceUrl("packages/i18n/docs/i18n.md")}>
 							<InlineText text={t("dictionaries.next.document")} />
 						</ExternalLink>
 					</li>

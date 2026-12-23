@@ -99,7 +99,7 @@ export default function TextArticle(): React.ReactElement {
 				/>
 				<ul className="list-disc space-y-1.5 pl-5 text-on-surface leading-relaxed">
 					<li>
-						<ExternalLink href={sourceUrl("packages/i18n/docs/i18n.md", "i18n")}>
+						<ExternalLink href={sourceUrl("packages/i18n/docs/i18n.md")}>
 							<InlineText text={t("text.next.document")} />
 						</ExternalLink>
 					</li>

@@ -33,7 +33,7 @@ export default function PackagesPage(): React.ReactElement {
 					<Prose text={t(`packages.${pkg.name}.level`)} />
 					<CodeBlock code={installCommand(pkg.name, pkg.dev)} />
 					<p className="flex flex-wrap gap-x-4 gap-y-1 text-on-surface leading-relaxed">
-						<ExternalLink href={sourceUrl(`packages/${pkg.name}/docs/MAP.md`, pkg.name)}>
+						<ExternalLink href={sourceUrl(`packages/${pkg.name}/docs/MAP.md`)}>
 							<InlineText text={t("packages.documents", { name: pkg.name })} />
 						</ExternalLink>
 						<PageLink to={pkg.page}>{t("packages.pages")}</PageLink>

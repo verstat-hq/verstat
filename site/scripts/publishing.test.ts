@@ -204,16 +204,16 @@ describe("the releases that wait for their site", () => {
 		git(work, "push", "--quiet", "--tags", "origin", "HEAD:refs/heads/main");
 	}
 
-	it("are those with the kit that have a tag and no directory in the branch", () => {
-		tag("@verstat/method@0.1.1", "@verstat/method@0.1.2", "@verstat/ui@0.1.2", "@verstat/ui@0.1.3");
-		expect(missingReleases(remote)).toEqual(["0.1.3", "0.1.2"]);
+	it("are those that have a tag and no directory in the branch", () => {
+		tag("v0.1.3", "v0.1.4");
+		expect(missingReleases(remote)).toEqual(["0.1.4", "0.1.3"]);
 
-		publishBuilds(NEXT, { name: "0.1.2" });
-		expect(missingReleases(remote)).toEqual(["0.1.3"]);
+		publishBuilds(NEXT, { name: "0.1.3" });
+		expect(missingReleases(remote)).toEqual(["0.1.4"]);
 	});
 
-	it("are none before the first release of the kit", () => {
-		tag("@verstat/method@0.1.0", "@verstat/method@0.1.1");
+	it("are none among the releases with a tag for each package, nor among other tags", () => {
+		tag("@verstat/method@0.1.1", "@verstat/method@0.1.2", "@verstat/ui@0.1.2", "v1", "old/v0.1.3");
 		expect(missingReleases(remote)).toEqual([]);
 	});
 

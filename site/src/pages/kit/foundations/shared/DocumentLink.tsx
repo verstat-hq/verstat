@@ -17,9 +17,7 @@ export function DocumentLink({ document }: DocumentLinkProps): React.ReactElemen
 
 	return (
 		<p className="mt-2 text-sm">
-			<ExternalLink href={sourceUrl(`packages/ui/docs/${document}`, "ui")}>
-				{t("document")}
-			</ExternalLink>
+			<ExternalLink href={sourceUrl(`packages/ui/docs/${document}`)}>{t("document")}</ExternalLink>
 		</p>
 	);
 }

@@ -25,10 +25,10 @@ const NEXT = "next";
 const RELEASE = /^\d+\.\d+\.\d+$/;
 
 /**
- * The tags of the releases that have a site: those with the kit. The releases before it hold only
- * the method, and have none.
+ * What the tag of a release starts with. The releases before 0.1.3 have a tag for each package
+ * instead: 0.1.2, the first with the kit, has its site already, and those before it have none.
  */
-const RELEASE_TAG = "@verstat/ui@";
+const RELEASE_TAG = "refs/tags/v";
 
 /** The branch as it is on the remote, checked out into a directory, or an empty one to start it. */
 interface Builds {
@@ -90,7 +90,7 @@ export function missingReleases(remote: string): string[] {
 	const tags = git(tmpdir(), "ls-remote", "--tags", "--refs", remote, `${RELEASE_TAG}*`);
 	const tagged = tags
 		.split("\n")
-		.map((line) => line.split(`refs/tags/${RELEASE_TAG}`)[1] ?? "")
+		.map((line) => line.split(RELEASE_TAG)[1] ?? "")
 		.filter((version) => RELEASE.test(version))
 		.sort((a, b) => compareVersions(b, a));
 	return withBuilds(remote, ({ dir }) => {

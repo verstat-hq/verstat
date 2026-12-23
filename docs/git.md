@@ -1,6 +1,6 @@
 ---
 type: guide
-description: How this repository uses git — one long branch of code with a linear history and one branch of the built site, commits in Conventional Commits, tags and GitHub releases that only the release makes, what never changes once released, and the settings of GitHub, which change only on the user's word. Read before you commit, branch, tag, or touch the history.
+description: How this repository uses git — one long branch of code with a linear history and one branch of the built site, commits in Conventional Commits, one tag and one GitHub release for a version, which only the release makes, what never changes once released, and the settings of GitHub, which change only on the user's word. Read before you commit, branch, tag, or touch the history.
 related: [docs/releasing.md, docs/packaging.md, docs/decisions/0024-git.md]
 ---
 
@@ -28,10 +28,9 @@ The rules of git of the framework itself; projects on Verstat don't get them. Wh
 
 ## Tags and GitHub releases
 
-- Only the publish job of the release workflow makes them. For each package it publishes: the tag `@verstat/<name>@<version>`, in the format of the changesets command, and a GitHub release named by the tag, whose text is the entry of that version in the changelog of the package.
-- All packages share one version, so all the tags of a release stand on one commit.
-- There is no common tag `v<version>`.
-- The first publication of a package goes from the user's machine, so its tag and its GitHub release are made by hand, once: `docs/releasing.md`.
+- All packages share one version, and a version has one tag, `v<version>`, and one GitHub release named by the tag. The text of the release is the entries of that version in the changelogs, package by package, and at the end a line that names the packages without changes.
+- Only the release workflow makes them, once npm has every package of the version, also when the packages were published by hand: `docs/releasing.md`.
+- The versions before 0.1.3 have a tag `@verstat/<name>@<version>` and a GitHub release for each package instead. They stay as they are, and get no common tag.
 
 ## What doesn't change once released
 
@@ -51,7 +50,7 @@ Each is a setting of the repository or of the organization `verstat-hq`, which `
 
 - pull requests are merged only by rebase: merge commits and squashing are off;
 - the ruleset `main`, on `refs/heads/main`: no deleting the branch, and no force push;
-- the ruleset `release tags`, on `refs/tags/@verstat/*`: no deleting a tag, and no moving it. Creating one is not restricted: the release workflow creates them;
+- the ruleset `release tags`, on `refs/tags/@verstat/*`, the tags of the versions before 0.1.3: no deleting a tag, and no moving it. Creating one is not restricted;
 - immutable releases: once a release is published, its tag can't be moved or deleted, and its name can't be used again. This holds for the releases published after the setting was enabled;
 - GitHub Actions may create and approve pull requests, which the release pull request needs ([the workflows](releasing.md#the-workflows)): allowed in the organization and in the repository, while the default token of a workflow stays read-only;
 - every action of a workflow is pinned to a full commit SHA, and the repository requires it;
@@ -65,5 +64,7 @@ Enabled the same way on 2026-12-23, for the site of the framework ([0056](decisi
 - GitHub Pages, published by a workflow, with the source "GitHub Actions", and over HTTPS only. Every push to `main` publishes the site at `/next/`, once the release workflow has succeeded;
 - the environment `github-pages`, which GitHub made with it: only `main` may deploy to Pages;
 - the ruleset `site-builds`, on `refs/heads/site-builds`: no deleting the branch, and no force push. Creating it and adding to it are not restricted: the workflow that publishes the site does both.
+
+Not enabled yet: a ruleset for the common tags, on `refs/tags/v*`, with the same rules as `release tags`. It is needed before the release of 0.1.3, the first with such a tag.
 
 Not decided yet: which checks are required before a merge, and who merges.

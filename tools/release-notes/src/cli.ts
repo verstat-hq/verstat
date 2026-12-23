@@ -1,5 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { readChangesets } from "./changesets.ts";
+import { outside } from "./outside.ts";
+import { tagRelease } from "./tag.ts";
 import { versionPackages } from "./version.ts";
 
 /**
@@ -7,12 +9,25 @@ import { versionPackages } from "./version.ts";
  * it, from `gate.commands` of verstat.config.json.
  * `node tools/release-notes/src/cli.ts version` — versions the packages and writes the upgrade notes
  * of the new versions; the release workflow runs it as `pnpm run version-packages`.
- * Both run at the repository root. Exit codes: 0 — done, 1 — failed, 2 — wrong usage.
+ * `node tools/release-notes/src/cli.ts tag [--published]` — makes the tag and the GitHub release of
+ * the version the packages have, if they are missing and npm has every package; the release workflow
+ * runs it at the end of every run, with `--published` when that run published the packages.
+ * All run at the repository root. Exit codes: 0 — done, 1 — failed, 2 — wrong usage.
  */
 
-const USAGE = "Usage: node tools/release-notes/src/cli.ts check | version\n";
+const USAGE = "Usage: node tools/release-notes/src/cli.ts check | version | tag [--published]\n";
 const root = process.cwd();
 const [command, ...rest] = process.argv.slice(2);
+
+/** Runs a command to its last line, or to the reason it failed. */
+async function report(run: () => string | Promise<string>): Promise<void> {
+	try {
+		process.stdout.write(`✓ ${await run()}\n`);
+	} catch (error) {
+		process.stderr.write(`✗ ${error instanceof Error ? error.message : String(error)}\n`);
+		process.exitCode = 1;
+	}
+}
 
 if (command === "check" && rest.length === 0) {
 	const { changesets, problems } = readChangesets(root);
@@ -26,17 +41,16 @@ if (command === "check" && rest.length === 0) {
 	);
 	process.exitCode = problems.length === 0 ? 0 : 1;
 } else if (command === "version" && rest.length === 0) {
-	try {
+	await report(() => {
 		const written = versionPackages(root, (name, args) => {
 			const result = spawnSync(name, args, { cwd: root, stdio: "inherit" });
 			if (result.status !== 0) throw new Error(`\`${[name, ...args].join(" ")}\` failed`);
 		});
 		for (const path of written) process.stdout.write(`wrote ${path}\n`);
-		process.stdout.write(`✓ the packages are versioned, with ${written.length} upgrade notes\n`);
-	} catch (error) {
-		process.stderr.write(`✗ ${error instanceof Error ? error.message : String(error)}\n`);
-		process.exitCode = 1;
-	}
+		return `the packages are versioned, with ${written.length} upgrade notes`;
+	});
+} else if (command === "tag" && (rest.length === 0 || rest.join(" ") === "--published")) {
+	await report(() => tagRelease(root, { published: rest.length > 0, outside: outside(root) }));
 } else {
 	process.stderr.write(USAGE);
 	process.exitCode = 2;

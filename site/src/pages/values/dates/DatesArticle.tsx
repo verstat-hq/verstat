@@ -170,12 +170,12 @@ export default function DatesArticle(): React.ReactElement {
 				/>
 				<ul className="list-disc space-y-1.5 pl-5 text-on-surface leading-relaxed">
 					<li>
-						<ExternalLink href={sourceUrl("packages/values/docs/values.md", "values")}>
+						<ExternalLink href={sourceUrl("packages/values/docs/values.md")}>
 							<InlineText text={t("dates.next.document")} />
 						</ExternalLink>
 					</li>
 					<li>
-						<ExternalLink href={sourceUrl("packages/values/docs/device-time-zone.md", "values")}>
+						<ExternalLink href={sourceUrl("packages/values/docs/device-time-zone.md")}>
 							<InlineText text={t("dates.next.deviceTimeZone")} />
 						</ExternalLink>
 					</li>

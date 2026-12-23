@@ -4,9 +4,10 @@ name: Site
 # main at /next/. How it is laid out: site/README.md.
 #
 # It runs after the release workflow, which runs on every push to main: by then the gate has passed,
-# and a release has its tags. The tags alone couldn't start it: GitHub starts no workflow for what
-# the token of another workflow pushes. By hand it is run for a release whose tags were pushed by
-# hand. Every run does all there is to do, so a run that failed is made up for by the next one.
+# and a release has its tag. The tag alone couldn't start it: GitHub starts no workflow for what the
+# token of another workflow pushes. By hand it is run after a run that failed, and for a release
+# whose tag was pushed by hand. Every run does all there is to do, so the next push makes up for a
+# run that failed too.
 #
 # The builds are made in jobs that may only read. The job that writes the branch site-builds builds
 # nothing and installs nothing, and only the last job may deploy to Pages. No job uses a cache of
@@ -99,7 +100,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: refs/tags/@verstat/ui@${{ matrix.version }}
+          ref: refs/tags/v${{ matrix.version }}
           persist-credentials: false
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0

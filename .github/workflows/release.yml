@@ -2,12 +2,14 @@ name: Release
 
 # Pending changesets on main: open or update the release pull request.
 # Merged release pull request: publish the new versions to npm.
+# Once npm has every package of the version: one tag and one GitHub release for all of them.
 #
 # Publishing uses npm trusted publishing (OIDC): no npm token is stored anywhere. Each package's
 # trusted publisher on npmjs.com names this file, release.yml, and must allow "npm publish".
 # Only the publish job may request an OIDC token, and it publishes the tarballs that the pack
-# job built, so the job with publishing rights runs no build. Release jobs skip dependency
-# caches, so that a poisoned cache cannot reach a release.
+# job built, so the job with publishing rights runs no build. It may only read the repository: the
+# tag is pushed by a job of its own, which installs nothing. Release jobs skip dependency caches,
+# so that a poisoned cache cannot reach a release.
 
 on:
   push:
@@ -106,7 +108,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
-      contents: write # push the release tags and create the GitHub releases
+      contents: read
       id-token: write # npm trusted publishing; provenance is attached for a public repository
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -121,3 +123,32 @@ jobs:
       - uses: changesets/action/publish@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
           pack-dir-artifact-id: ${{ needs.pack.outputs.pack-dir-artifact-id }}
+          # A tag and a GitHub release for each package: the next job makes one for all of them.
+          create-github-releases: false
+          push-git-tags: false
+
+  tag:
+    name: Tag the release
+    needs: [select-mode, publish]
+    # Runs when nothing was published too: the packages may have been published by hand, or an
+    # earlier run may have stopped before the tag. It goes by what npm and GitHub have, and in a
+    # version that has its tag and its GitHub release it changes nothing.
+    if: ${{ !cancelled() && needs.select-mode.result == 'success' && needs.publish.result != 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write # push the tag and create the GitHub release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      # The token reaches git through gh, which reads it from the environment of this step alone.
+      - run: |
+          gh auth setup-git
+          node tools/release-notes/src/cli.ts tag ${{ needs.publish.result == 'success' && '--published' || '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}

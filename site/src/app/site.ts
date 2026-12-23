@@ -32,8 +32,8 @@ export function siteRoot(): string {
 const REPOSITORY = "https://github.com/verstat-hq/verstat";
 
 /** A file of the framework's repository as this build has it: at the tag of its release, or `main`. */
-export function sourceUrl(path: string, packageName = "method"): string {
-	const ref = SITE_CHANNEL === "release" ? `@verstat/${packageName}@${SITE_VERSION}` : "main";
+export function sourceUrl(path: string): string {
+	const ref = SITE_CHANNEL === "release" ? `v${SITE_VERSION}` : "main";
 	return `${REPOSITORY}/blob/${ref}/${path}`;
 }
 
