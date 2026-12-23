@@ -18,10 +18,10 @@ export function LabChoice<T extends string | number>({
 	onChange: (value: T) => void;
 }): React.ReactElement {
 	return (
-		<label className="flex items-center gap-1">
+		<label className="flex min-w-0 items-center gap-1">
 			<span className="text-on-surface-variant">{label}</span>
 			<select
-				className="rounded-control border border-outline-variant bg-surface px-1 py-1"
+				className="min-w-0 rounded-control border border-outline-variant bg-surface px-1 py-1"
 				value={value}
 				onChange={(event) => {
 					// The list gives a string: the option is found by it, so a value of its own type goes out.
