@@ -137,7 +137,7 @@ On a phone the panels lie over the edges of the page. Whatever a screen sticks t
 ### The safe areas and the keyboard
 
 - **The shell keeps clear of the safe areas of the screen:** the navigation stays above the line of the system gesture at the bottom, and the panels and `main` beside the camera of a phone turned sideways. The browser gives these areas only to a page with `viewport-fit=cover` in its `<meta name="viewport">`: `node_modules/@verstat/ui/docs/install.md`. Without it, in an application on the home screen of an iPhone, the swipe up that opens the system menu minimizes the application.
-- **While the on-screen keyboard is open, the navigation hides,** and what sticks above it goes down to its place. The keyboard counts as open when a field has the focus and the visible area is much lower than the document's `clientHeight`.
+- **While the on-screen keyboard is open, the navigation hides,** and what sticks above it goes down to its place. The keyboard counts as open when a field has the focus and the visible area is much lower than the document's `clientHeight`. When it closes, the shell moves the page by a pixel and back: Safari on iOS otherwise leaves what is `sticky` drawn where it stood over the keyboard, such as a toolbar in the middle of the screen, until the next scroll.
 
 ## Behavior
 
@@ -169,4 +169,4 @@ function RecordsScreen() {
 - **A bottom without padding, at the screen's request:** with `useScreenOwnsScroll({ bottom: "edge" })`, the shell removes the bottom padding of `main` while the screen is there. So a list on a phone reaches down to the navigation under its floating toolbar. The screen doesn't measure the padding or undo it itself: the padding of `main` is the shell's business.
 - **The mode is set by the screen that needs it,** not by the application: the shell scrolls the screens that don't call the hook. It is not a flag of a route either: the kit doesn't know the router of the application.
 - **Several claims are counted:** when the screen changes, the new one may claim the mode before the old one releases it. Outside the shell, the hook does nothing.
-- Its users: a wide screen with a `Table`, and a list of a phone with a `VirtualList` under its floating toolbar, which asks for `{ bottom: "edge" }`.
+- Its users today: a wide screen with a `Table`, and a list of a phone with a `VirtualList` under its floating toolbar, which asks for `{ bottom: "edge" }`.

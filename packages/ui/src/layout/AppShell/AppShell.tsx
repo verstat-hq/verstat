@@ -1,6 +1,7 @@
 import { type CSSProperties, type ReactNode, useContext, useMemo, useRef, useState } from "react";
 import { useLayoutMode } from "../../environment/index.js";
 import { cn } from "../../utils/cn.js";
+import { PageInsetsContext } from "../../utils/page-insets.js";
 import {
 	DesktopSidebar,
 	type NavWorkspaceItem,
@@ -17,6 +18,7 @@ import {
 	usePageScrollPadding,
 	usePanelHeight,
 	useScrollPlace,
+	useStickyAfterKeyboard,
 } from "./page-scroll.js";
 import { type ScreenScrollClaim, ScreenScrollContext } from "./screen-scroll.js";
 
@@ -165,9 +167,14 @@ export function AppShell({
 	const [topRef, topHeight] = usePanelHeight();
 	const [bottomRef, bottomHeight] = usePanelHeight();
 	const keyboardOpen = useKeyboardOpen(pageScrolls);
+	useStickyAfterKeyboard(keyboardOpen);
 	// What the fixed panels cover at this moment.
 	const coveredTop = pageScrolls ? topHeight : 0;
 	const coveredBottom = pageScrolls && !keyboardOpen ? bottomHeight : 0;
+	const pageInsets = useMemo(
+		() => ({ top: coveredTop, bottom: coveredBottom }),
+		[coveredTop, coveredBottom],
+	);
 	usePageScrollPadding(pageScrolls, coveredTop, coveredBottom);
 	useScrollPlace(scroller, [activeWorkspaceId, activeModuleId, activeTabId].join("/"), mainRef);
 
@@ -256,7 +263,9 @@ export function AppShell({
 						: undefined
 				}
 			>
-				<ScreenScrollContext.Provider value={screenScroll}>{children}</ScreenScrollContext.Provider>
+				<ScreenScrollContext.Provider value={screenScroll}>
+					<PageInsetsContext.Provider value={pageInsets}>{children}</PageInsetsContext.Provider>
+				</ScreenScrollContext.Provider>
 			</main>
 
 			{/* The bottom navigation of a phone: hidden when the user has no tenants, or with

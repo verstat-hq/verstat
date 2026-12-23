@@ -79,6 +79,38 @@ export function useKeyboardOpen(active: boolean): boolean {
 }
 
 /**
+ * When the page is moved after the keyboard began to close, ms. In the simulator either one is
+ * enough; the second is for a keyboard that closes slower than there.
+ */
+const AFTER_KEYBOARD = [50, 350];
+
+/** Moves the page by a pixel and back, so that the browser places anew what sticks to its edges. */
+function placeStickyAnew(): void {
+	const y = window.scrollY;
+	const scrollTo = (top: number) => window.scrollTo({ top, behavior: "instant" });
+	scrollTo(y + 1);
+	// At its end the page goes no further.
+	if (window.scrollY === y) scrollTo(y - 1);
+	scrollTo(y);
+}
+
+/**
+ * Puts what is `sticky` in the page back in its place after the keyboard. Where the page scrolls,
+ * Safari on iOS leaves it drawn where it stood over the keyboard, such as a toolbar in the middle of
+ * the screen, until the next scroll; what is `fixed` stands right.
+ */
+export function useStickyAfterKeyboard(keyboardOpen: boolean): void {
+	const wasOpen = useRef(false);
+	useEffect(() => {
+		const closed = wasOpen.current && !keyboardOpen;
+		wasOpen.current = keyboardOpen;
+		if (!closed) return;
+		const timers = AFTER_KEYBOARD.map((delay) => window.setTimeout(placeStickyAnew, delay));
+		return () => timers.forEach(window.clearTimeout);
+	}, [keyboardOpen]);
+}
+
+/**
  * Tells the browser what the fixed panels cover, while `active`: what it brings into view itself —
  * a field in focus, an anchor — then stops beside them, not under them.
  */

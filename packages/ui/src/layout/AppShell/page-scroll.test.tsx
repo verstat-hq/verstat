@@ -8,6 +8,7 @@ import {
 	type LayoutMode,
 } from "../../environment/index.js";
 import { uiLocales } from "../../locales/index.js";
+import { type PageInsets, usePageInsets } from "../../utils/page-insets.js";
 import type { NavWorkspaceItem } from "../DesktopSidebar/index.js";
 import { AppShell, type AppShellProps } from "./AppShell.js";
 import { useScreenOwnsScroll } from "./screen-scroll.js";
@@ -77,6 +78,11 @@ function inShell(
 function OwnScroll(): React.ReactElement {
 	useScreenOwnsScroll();
 	return <p>a table</p>;
+}
+
+/** Shows what the shell says it covers of the page. */
+function Insets(): React.ReactElement {
+	return <output data-testid="insets">{JSON.stringify(usePageInsets())}</output>;
 }
 
 const main = () => screen.getByRole("main");
@@ -181,6 +187,35 @@ describe("AppShell on a phone — the page scrolls", () => {
 		expect(innerShell.querySelector(".fixed")).toBeNull();
 		// The variables of the outer shell don't reach what sticks inside the inner one.
 		expect(innerShell.style.getPropertyValue("--app-shell-bottom")).toBe("0px");
+	});
+});
+
+describe("AppShell — what the panels cover, as numbers", () => {
+	const now = () => JSON.parse(screen.getByTestId("insets").textContent ?? "") as PageInsets;
+
+	it("gives a screen the heights that the variables hold", () => {
+		render(inShell("mobile", { children: <Insets /> }));
+
+		expect(now()).toEqual({ top: HEADER, bottom: NAVIGATION });
+		expect(variable("--app-shell-top")).toBe(`${now().top}px`);
+		expect(variable("--app-shell-bottom")).toBe(`${now().bottom}px`);
+	});
+
+	it.each([
+		["on a wide screen", inShell("desktop", { children: <Insets /> })],
+		[
+			"for a screen that scrolls itself",
+			inShell("mobile", { children: [<OwnScroll key="table" />, <Insets key="insets" />] }),
+		],
+		[
+			"in a shell inside another one",
+			inShell("mobile", { children: inShell("mobile", { children: <Insets /> }) }),
+		],
+		["without a shell", <Insets key="alone" />],
+	])("gives zero where nothing covers the page: %s", (_where, tree) => {
+		render(tree);
+
+		expect(now()).toEqual({ top: 0, bottom: 0 });
 	});
 });
 
@@ -317,6 +352,58 @@ describe("AppShell on a phone — the on-screen keyboard", () => {
 		observer();
 
 		expect(seen).toEqual([true, true, true]);
+	});
+
+	/** The page scrolls down to `end` and no further; returns the places it was put at. */
+	function stubPage(start: number, end: number): number[] {
+		const places: number[] = [];
+		let y = start;
+		vi.spyOn(window, "scrollY", "get").mockImplementation(() => y);
+		vi.spyOn(window, "scrollTo").mockImplementation(((to: ScrollToOptions) => {
+			const next = Math.min(Math.max(to.top ?? 0, 0), end);
+			if (next === y) return;
+			y = next;
+			places.push(y);
+		}) as typeof window.scrollTo);
+		return places;
+	}
+
+	it.each([
+		["in the middle of the page", 600, 601],
+		["at its end", 2000, 1999],
+	])(
+		"moves the page by a pixel and back once the keyboard is closed, %s: Safari then puts what sticks in its place",
+		(_where, start, aside) => {
+			vi.useFakeTimers();
+			const resize = stubViewport(754);
+			render(inShell("mobile", { children: FIELDS }));
+			const places = stubPage(start, 2000);
+			focus("a name");
+			resize(377);
+			act(() => vi.runAllTimers());
+			expect(places).toEqual([]);
+
+			act(() => screen.getByLabelText("a name").blur());
+			resize(754);
+			act(() => vi.runAllTimers());
+
+			expect(places.length).toBeGreaterThan(0);
+			expect(new Set(places)).toEqual(new Set([aside, start]));
+			expect(window.scrollY).toBe(start);
+		},
+	);
+
+	it("doesn't move the page when the focus goes from one field to the next", () => {
+		vi.useFakeTimers();
+		const resize = stubViewport(754);
+		render(inShell("mobile", { children: FIELDS }));
+		const places = stubPage(600, 2000);
+		focus("a name");
+		resize(377);
+		focus("a note");
+		act(() => vi.runAllTimers());
+
+		expect(places).toEqual([]);
 	});
 
 	it("takes neither the bars of the browser nor a page zoomed by the fingers for a keyboard", () => {
