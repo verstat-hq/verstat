@@ -14,7 +14,7 @@ The maintainer stopped the work on 2026-12-23, to go on in new sessions. This se
 
 ### The commits
 
-Eight commits of the work are on the local `main`, on top of `origin/main` at `06e2e42`, and are not pushed; a ninth, of documents, adds this section. Nothing is left uncommitted.
+Eight commits of the work are on the local `main`, on top of `origin/main` at `06e2e42`, and are not pushed. After them come commits of documents only: this section, and the correction of what `docs/releasing.md` said of the trusted publisher of the method. Nothing is left uncommitted.
 
 1. `eee557d` — the site is published on GitHub Pages from the branch `site-builds`, with the build of `main` at `/next/`: `docs/git.md`, 0024 and 0056.
 2. `eb4df4d` — a place in the header of a phone for a control of the application, for the switcher of versions; `9328d2d` turned it into the slot `mobileHeaderTrailing`.
@@ -56,14 +56,14 @@ The ten findings of the work, reported and not decided:
 9. The real authors and books of the demo data of the old site were replaced with invented ones, as "The check after the move" says; the maintainer hasn't answered on it.
 10. On `next`, the commands that install the kit, values and i18n name the version of the method, 0.1.1 — `installCommand` in `site/src/app/site.ts` — at which these packages were never published. It lasts until their first release.
 
-**The number of the nearest release.** The release pull request #2 releases `@verstat/method` 0.1.2 alone. Merged first, it publishes the method without the kit, a release with no site by 0056, and the kit, values and i18n go out with the method as 0.1.3, with the first site. Held, the four go out together as 0.1.2. Recommended: hold it — one release instead of two, and one round of work on npm for the maintainer, the trusted publisher of the method and the first publication of the three; the cost is that the four changes of the method wait for the kit.
+**The number of the nearest release.** The release pull request #2 releases `@verstat/method` 0.1.2 alone. Merged first, it publishes the method without the kit, a release with no site by 0056, and the kit, values and i18n go out with the method as 0.1.3, with the first site. Held, the four go out together as 0.1.2. Recommended: hold it — one release instead of two, and no release of the method without a change of its own: all packages share one version, so a release of the kit after #2 would raise the method to 0.1.3 with "No changes in this release." The cost is that the four changes of the method wait for the kit. Merging #2 would need no work on npm from the maintainer: the method's trusted publisher published 0.1.1, below.
 
 ### What waits for the maintainer's word
 
 Each is taken only on the maintainer's word written in the session of this repository, naming the action, by the root `AGENTS.md`; an approval relayed from another session doesn't count.
 
-- **The push** of the nine local commits; the hook runs the gate.
-- **Merging the release pull request #2**, which releases `@verstat/method` 0.1.2 alone. Its run of CI ended in `action_required` on 2026-12-22. The trusted publisher of the method on npm is not attached yet, and its release through the workflow needs it: `docs/releasing.md`. The pull request stays as it is until the maintainer decides the number of the release.
+- **The push** of the local commits, `git log origin/main..HEAD`; the hook runs the gate.
+- **Merging the release pull request #2**, which releases `@verstat/method` 0.1.2 alone. Its run of CI ended in `action_required` on 2026-12-22. The workflow publishes it through the trusted publisher of the method, which published 0.1.1 on 2026-12-17; whether that one is still attached shows only in the settings of the package on npmjs.com, under the maintainer's sign-in, and is not checked: `docs/releasing.md`. The pull request stays as it is until the maintainer decides the number of the release.
 - **GitHub Pages**, published by a workflow with the source "GitHub Actions", and **the ruleset `site-builds`**: the settings `docs/git.md` lists. The workflow that publishes the site makes the branch at its first run.
 - **The first publication of `@verstat/values`, `@verstat/i18n` and `@verstat/ui`**, from the maintainer's machine — they sign in to npm and confirm the second factor — by "The first publication of a package" in `docs/releasing.md`; then the trusted publisher of each on npmjs.com, attached when the next release is ready, since a new one expires unless a publication uses it within two days.
 
