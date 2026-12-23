@@ -1,12 +1,98 @@
 ---
 type: task
-description: The site of the nearest release of the framework — the whole kit, values, i18n and the method — made in this repository before its tag, by the plan the maintainer accepted on 2026-12-22 — where it lives, what comes from the old site and what is written anew, how a version is built, its languages, the steps until the first publication — with the inventory of the stands of the kit before the move and the check after it. Read before working on the site, or checking that no stand was lost.
+description: The site of the nearest release of the framework — the whole kit, values, i18n and the method — made in this repository before its tag, by the plan the maintainer accepted on 2026-12-22 — where the work stood when it stopped on 2026-12-23, what waits for the maintainer and what comes next; where the site lives, what comes from the old site and what is written anew, how a version is built, its languages, the steps until the first publication; the inventory of the stands of the kit before the move and the check after it. Read its first section first when you continue the task, and the rest before working on the site or checking that no stand was lost.
 branch: main
 snapshot: main@06e2e42 2026-12-22
 related: [docs/decisions/0056-framework-site.md, docs/kit/stands.md, docs/git.md]
 ---
 
 # The site of the nearest release
+
+## Where the work stands, 2026-12-23
+
+The maintainer stopped the work on 2026-12-23, to go on in new sessions. This section is for the session that continues it, and is enough to start from: what is done and checked, what is open, what waits for the maintainer's word, and what comes next. The rest of this README is the plan of 2026-12-22 and the check of the move.
+
+### The commits
+
+Eight commits of the work are on the local `main`, on top of `origin/main` at `06e2e42`, and are not pushed; a ninth, of documents, adds this section. Nothing is left uncommitted.
+
+1. `eee557d` — the site is published on GitHub Pages from the branch `site-builds`, with the build of `main` at `/next/`: `docs/git.md`, 0024 and 0056.
+2. `eb4df4d` — a place in the header of a phone for a control of the application, for the switcher of versions; `9328d2d` turned it into the slot `mobileHeaderTrailing`.
+3. `32c4c12` — the frame of `site/`: the private package `verstat-site`, the shell, the version and its switcher, both languages, `site/scripts/build-version.ts`, the site in the gate; and this directory.
+4. `ecc8466` — the findings of the move, fixed before the first release: the constants of the tokens out of the kit, `DurationPreset` exported, eleven fixes in place, and a `cn` that knows the roles of the kit; 0035, 0042, 0045, 0048, 0050, 0051 and 0055.
+5. `937f40d` — the stands of the kit, moved from the old site under the new structure, and the pages of text of the release, in English and Ukrainian: "The check after the move", below.
+6. `9328d2d` — the navigation of the shell made anew. The frame is the kit's, and what stands in it is the application's, in four slots: `sidebarTop` and `sidebarBottom`, given `{ collapsed }`; `systemMenuContent`, given `{ close }`; and `mobileHeaderTrailing`. The shell draws no theme, language, search, version, tenant or user. The eight components that take another form on a phone choose it by `useLayoutMode()`, and throw without an `EnvironmentProvider` above them; `useIsMobile` is gone. Five modules in a workspace is a rule of the digest of the kit, with an error in the console in development. The site puts its switcher of versions into `sidebarTop` and `mobileHeaderTrailing`, and the theme and the language into `sidebarBottom` and the menu. 0035, 0046, 0047, 0048, 0050, 0052 and 0056.
+7. `c767bc4` — the example phone number of `PhoneInput` is the one of `libphonenumber-js`.
+8. `2332617` — the styles of the kit take the layout mode. `EnvironmentProvider` puts `data-layout-mode` on `<html>` before the first paint; only the outermost provider writes it, and of two side by side the first one holds it. Without a provider, and before the application starts, the styles keep the values of a phone. 0045, 0047, `packages/ui/docs/environment.md` and `packages/ui/docs/install.md`.
+
+Steps 1 to 5 and 7 of the plan are done; 6, 8 and 9 are not. The three items of "Before deletion" are done in substance — `site/README.md`, `docs/kit/stands.md` and the checklists hold them, read on 2026-12-23 — and stay open on purpose: when every item is ticked, the check requires the directory to be deleted, so they are ticked in the change that deletes it.
+
+### The checks
+
+- **This session**, before each commit: `pnpm verify`; on `2332617`, the gate without the cache, `TURBO_FORCE=true ./.githooks/pre-push`. In the browser of the app, on the site: the side panel at 1280 px, the header of a phone at 390 px and the system menu; a desktop window at 768 px keeps the layout of a desktop, with a radius of 16 px and a field of 14 px, and an iPad in portrait at 820 × 1180 takes that of a phone, with 12 px and 16 px, each on the page and in a modal, which is in a portal. The frame of a phone on the stand of `AppShell` leaves the root a desktop.
+- **The agent of the extraction**, in the repository the framework came from, on a clean copy of `2332617`, on 2026-12-23, by its report: `pnpm verify` without the cache, 20 tasks of 20, with the tests of `ui` 673, the site 228, `values` 212, `method` 150, `i18n` 39, the guard of the boundaries 21 and the notes of a release 14; the archives pass publint and attw; the gate passes, with 19,204 characters of 40,000 read at the start. The public API of `@verstat/ui` went from 266 names to 258, by the maintainer's decisions: the 12 constants of the tokens with their types, and `useIsMobile`, left; `DurationPreset` and the four types of the slots came. `values` and `i18n` are unchanged. The added lines hold no trace of products, of personal mail or of addresses of servers.
+- **Not checked:** a real iPhone, iPad or Android device — the iPad was emulated, and the zoom of a field on iOS was not seen; the checklists of the shell on a device; rendering on a server, where no provider writes the root, so the styles keep the values of a phone until the application starts; whether the 34 tests a subagent wrote for the navigation failed before its change, known by its word only. The tests of the styles and of the provider were seen to fail first.
+
+### Open questions to the maintainer
+
+The five of the report of 2026-12-22, with the recommendations of this session:
+
+1. **The deletion of `packages/ui/src/utils/use-is-mobile.ts`**, a file this task didn't create, by the maintainer's decision that `useIsMobile` leaves the kit and its root. Recommended: keep it deleted; the agent of the extraction holds that the decision covers it.
+2. **The columns of `FormSection`.** `columns={2}` lays out by `md:`, a width of 768 px, so a tablet in portrait of that width gets two columns under the navigation of a phone. Recommended: give its columns the layout mode, and keep the other 30 variants of width — `sm:` and `xl:`, in six components, listed in 0047 — which lay out by the room there is, not by what a phone is.
+3. **An empty menu.** With no `systemMenuContent` and fewer than two workspaces, ☰ and the handle of the bottom navigation open an empty sheet. Recommended: hide them then, as 0052 hides a degenerate level.
+4. **`configureLanguageToggle`** stays a setting of the module, or its short labels become a prop. Recommended: keep the setting; a product puts the switch into two places, and declares its labels once.
+5. **`close` in the slot of the menu**, which a subagent added beyond the decision. Recommended: keep it; without it, an item that leads away can't close the menu.
+
+The ten findings of the work, reported and not decided:
+
+1. A class `.dark` on an element doesn't recolor the utilities of Tailwind: the roles in `@theme` resolve on `:root`, and a part of a page in another theme needs `@theme inline`.
+2. Shadows written by size in the kit: `shadow-xs` five times, `shadow-sm` once.
+3. Radii written by size: `rounded-lg` in `FormSection`, `rounded-md` in `CalendarGrid`.
+4. The text of the field of `DateTimePicker` is written in the time zone of the provider, not in that of the picker.
+5. In `PhoneInput`, `8` or `+` typed first resets the country chosen by hand.
+6. "Today" in `CalendarGrid` is the day of the device.
+7. The canvas of `TimeSeriesChart` doesn't draw the roles of charts written as `light-dark()` or `color-mix()`.
+8. `paper` and `ink` are documented narrower than `ColorPicker` uses them.
+9. The real authors and books of the demo data of the old site were replaced with invented ones, as "The check after the move" says; the maintainer hasn't answered on it.
+10. On `next`, the commands that install the kit, values and i18n name the version of the method, 0.1.1 — `installCommand` in `site/src/app/site.ts` — at which these packages were never published. It lasts until their first release.
+
+**The number of the nearest release.** The release pull request #2 releases `@verstat/method` 0.1.2 alone. Merged first, it publishes the method without the kit, a release with no site by 0056, and the kit, values and i18n go out with the method as 0.1.3, with the first site. Held, the four go out together as 0.1.2. Recommended: hold it — one release instead of two, and one round of work on npm for the maintainer, the trusted publisher of the method and the first publication of the three; the cost is that the four changes of the method wait for the kit.
+
+### What waits for the maintainer's word
+
+Each is taken only on the maintainer's word written in the session of this repository, naming the action, by the root `AGENTS.md`; an approval relayed from another session doesn't count.
+
+- **The push** of the nine local commits; the hook runs the gate.
+- **Merging the release pull request #2**, which releases `@verstat/method` 0.1.2 alone. Its run of CI ended in `action_required` on 2026-12-22. The trusted publisher of the method on npm is not attached yet, and its release through the workflow needs it: `docs/releasing.md`. The pull request stays as it is until the maintainer decides the number of the release.
+- **GitHub Pages**, published by a workflow with the source "GitHub Actions", and **the ruleset `site-builds`**: the settings `docs/git.md` lists. The workflow that publishes the site makes the branch at its first run.
+- **The first publication of `@verstat/values`, `@verstat/i18n` and `@verstat/ui`**, from the maintainer's machine — they sign in to npm and confirm the second factor — by "The first publication of a package" in `docs/releasing.md`; then the trusted publisher of each on npmjs.com, attached when the next release is ready, since a new one expires unless a publication uses it within two days.
+
+### What comes next, until the release
+
+1. The maintainer's answers to the questions above, and the changes they call for, each with its tests, its documents and its stand.
+2. The push.
+3. Step 6: the workflow that publishes the site. It adds `/<version>/` to `site-builds` and refuses to change one that is there, writes `versions.json`, the root `index.html` and `404.html`, and builds `main` at `/next/` at every push to `main`, as "How a version is built" says. It is not written yet: `.github/workflows/` has only `ci.yml` and `release.yml`. Then Pages and the ruleset, on the maintainer's word.
+4. Step 8: the checklists of the kit on the new stands, by the maintainer, on devices — the shell first, since its navigation is new, and a tablet in portrait, which now takes the radius of a phone and 16 px in its fields.
+5. Step 9, the release: its number; one change that makes the three packages public, with the changesets of their first release; the release pull request, which gives them the version; their first publication by hand, before the commit of the release reaches `main`; their tags and GitHub releases by hand; the check of the publication; the trusted publishers; then the site of that release, built from its tag, by hand.
+6. After the release, outside this task: a rehearsal in a trial project that installs the packages from the registry, and the connection of the repository the framework came from, by its own task there.
+
+### What to read first
+
+1. This section, then "The plan" below, for steps 6 and 9.
+2. Before the push, `docs/git.md`; before the release, "The first publication of a package" and "Checking a publication" in `docs/releasing.md`.
+3. The site: `site/README.md` and [0056](../../docs/decisions/0056-framework-site.md). The navigation of the kit: [0046](../../docs/decisions/0046-navigation.md), [0052](../../docs/decisions/0052-shell-and-switchers.md) and "The navigation of an application" in `packages/ui/docs/ui.md`. The layout mode: [0047](../../docs/decisions/0047-environment-and-device.md) and `packages/ui/docs/environment.md`.
+4. To check the site in the browser of the app: an iPad is a tablet by `maxTouchPoints` above 1 under the user agent of a Mac, so it is emulated by overriding `Navigator.prototype.maxTouchPoints` and sending `resize`. After a rebuild of the kit's `dist`, the hot reload of Vite makes the module of the context anew, and the console shows "useEnvironment must be called inside an <EnvironmentProvider>" from the earlier load; a fresh load is clean.
+
+### The maintainer's decisions on this work
+
+They came through the agent of the extraction of the framework, in the repository the framework came from, which relays the maintainer's words and checks the commits here; there they are numbered 71 to 76, all of 2026-12-22. Where each is recorded here:
+
+- **71**, the plan of the site and its six answers: "The answers of the maintainer", below; [0056](../../docs/decisions/0056-framework-site.md); the branch of builds in [0024](../../docs/decisions/0024-git.md) and `docs/git.md`.
+- **72**, the findings of the kit in three blocks, all before the first release: [0035](../../docs/decisions/0035-kit-before-its-first-release.md); the constants of the tokens, [0045](../../docs/decisions/0045-design-system.md) and [0051](../../docs/decisions/0051-palette-of-a-product.md); the fixes in place, [0042](../../docs/decisions/0042-the-kit-in-a-product.md), [0048](../../docs/decisions/0048-input-and-gestures.md), [0050](../../docs/decisions/0050-update-of-an-application.md) and [0055](../../docs/decisions/0055-time-series-chart.md); one rule of a phone for the eight components, [0047](../../docs/decisions/0047-environment-and-device.md).
+- **73**, slots in place of switchers, a kit that knows no tenant and no user, the theme as an icon and the language as in the prototype: [0046](../../docs/decisions/0046-navigation.md) and [0052](../../docs/decisions/0052-shell-and-switchers.md); `variant="icon"` in `packages/ui/docs/components/theme-toggle.md`, and `packages/ui/docs/components/language-toggle.md`. Its point on the place in the header of a phone was changed by 74.
+- **74**, the frame, the behavior and the tree of the navigation the kit's, and the rest slots that the application fills: [0046](../../docs/decisions/0046-navigation.md), with the table of the slots, and [0052](../../docs/decisions/0052-shell-and-switchers.md); [0035](../../docs/decisions/0035-kit-before-its-first-release.md), [0047](../../docs/decisions/0047-environment-and-device.md), [0048](../../docs/decisions/0048-input-and-gestures.md) and [0050](../../docs/decisions/0050-update-of-an-application.md); [0056](../../docs/decisions/0056-framework-site.md), where the switcher of versions stands in `mobileHeaderTrailing` on a phone, by answer 3 of 71, and in `sidebarTop` on a wide screen; "The navigation of an application" in `packages/ui/docs/ui.md`; the five modules in the digest of the kit, `packages/ui/AGENTS.md`; the provider above the eight components, in `packages/ui/docs/install.md`, `packages/ui/docs/environment.md` and the descriptions of the eight.
+- **75**, the example phone number: `c767bc4`. By the decision, it goes into no decision of the framework, and the history stays as it is.
+- **76**, the styles by the layout mode: [0047](../../docs/decisions/0047-environment-and-device.md) and [0045](../../docs/decisions/0045-design-system.md); "In the styles" in `packages/ui/docs/environment.md`; step 6 of `packages/ui/docs/install.md`; the radii in `packages/ui/docs/ui.md`; the comments of `packages/ui/src/globals.css`; the test `packages/ui/src/environment/EnvironmentContext.test.tsx`.
 
 ## The statement
 
