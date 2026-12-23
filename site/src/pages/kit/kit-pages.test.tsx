@@ -1,4 +1,7 @@
 // @vitest-environment happy-dom
+// The pages of the palette compute the values of both themes in a frame, which happy-dom doesn't
+// load unless told to: it guards against addresses in untrusted HTML, and here there is none.
+// @vitest-environment-options { "settings": { "enableIframePageLoading": true } }
 import { cleanup, fireEvent, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { BUILD_NAME } from "../../app/site";

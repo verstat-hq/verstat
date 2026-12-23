@@ -10,13 +10,26 @@ import { Radio } from "./Radio.js";
  * `<input>`, the forwarded click bubbles back, and the handler was called twice.
  *
  * Here a second `click` on the input itself, in the same task, plays the forwarding: that
- * is how the handler on the label sees it. The test DOM doesn't forward a click by itself.
+ * is how the handler on the label sees it. The forwarding of happy-dom itself comes in another
+ * order than a browser's, so `clickLabel` does without it.
  */
 
 afterEach(() => {
 	cleanup();
 	vi.useRealTimers();
 });
+
+/**
+ * A click on the text of the label, which happy-dom doesn't forward to the input.
+ *
+ * A browser forwards a click after its dispatch is over, so the handler gets the click on the
+ * label first. happy-dom forwards it while it still bubbles, before it reaches the root, where
+ * React listens: the handler would get the forwarded click first, and too late to cancel it.
+ * happy-dom forwards only a `MouseEvent`, so this click is a plain `Event`.
+ */
+function clickLabel(): void {
+	fireEvent(screen.getByText("Так"), new Event("click", { bubbles: true, cancelable: true }));
+}
 
 describe("Radio — a disabled option", () => {
 	// The defect: the circle got its opacity twice — its own and the label's.
@@ -36,7 +49,7 @@ describe("Radio — onClick", () => {
 		const onClick = vi.fn();
 		render(<Radio label="Так" onClick={onClick} onChange={() => {}} />);
 
-		fireEvent.click(screen.getByText("Так"));
+		clickLabel();
 		fireEvent.click(screen.getByRole("radio"));
 
 		expect(onClick).toHaveBeenCalledTimes(1);
@@ -55,7 +68,7 @@ describe("Radio — onClick", () => {
 		const onClick = vi.fn((event: React.MouseEvent) => event.preventDefault());
 		render(<Radio label="Так" onClick={onClick} onChange={() => {}} />);
 
-		fireEvent.click(screen.getByText("Так"));
+		clickLabel();
 		fireEvent.click(screen.getByRole("radio"));
 
 		expect(onClick).toHaveBeenCalledTimes(2);
@@ -66,7 +79,7 @@ describe("Radio — onClick", () => {
 		const onClick = vi.fn();
 		render(<Radio label="Так" onClick={onClick} onChange={() => {}} />);
 
-		fireEvent.click(screen.getByText("Так"));
+		clickLabel();
 		vi.runAllTimers();
 		fireEvent.click(screen.getByRole("radio"));
 

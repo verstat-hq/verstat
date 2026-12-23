@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { useDragOrder } from "./use-drag-order.js";
 
 interface Row {
@@ -31,13 +31,6 @@ function placeRows(): void {
 		row.getBoundingClientRect = () => ({ top, bottom: top + 40 }) as DOMRect;
 	}
 }
-
-beforeEach(() => {
-	// happy-dom has no capture of the pointer: empty stubs are enough for the test.
-	HTMLElement.prototype.setPointerCapture = vi.fn();
-	HTMLElement.prototype.hasPointerCapture = vi.fn(() => true);
-	HTMLElement.prototype.releasePointerCapture = vi.fn();
-});
 
 afterEach(cleanup);
 
