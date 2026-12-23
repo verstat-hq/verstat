@@ -10,8 +10,11 @@ A framework for agentic development: code and a method. A project on Verstat get
 ## Packages
 
 - [`@verstat/method`](packages/method) — the method: the agent's rules, the rules of documentation, the gate, templates, the procedures to install and update Verstat in a project, and the command `verstat` that checks the documentation, builds its maps and runs the gate.
+- [`@verstat/values`](packages/values), from 0.1.2 — the value types: dates and time, durations, money, phone numbers and the codes of markets, with their zod schemas.
+- [`@verstat/i18n`](packages/i18n), from 0.1.2 — the internationalization of a React application, on i18next.
+- [`@verstat/ui`](packages/ui), from 0.1.2 — the React kit: the components, the shell of an application and its themes, on Tailwind CSS 4.
 
-In this repository, not published yet: `@verstat/values` (value types), `@verstat/i18n` (internationalization) and `@verstat/ui` (the React kit), which go out together. Later, `@verstat/contract` (the contract of data) and `@verstat/tenancy` (tenants and access), with the packages of the server and of the screens. Why the code comes in these layers: [docs/decisions/0031-code-in-layers.md](docs/decisions/0031-code-in-layers.md).
+A project takes all of them at one version. Later, `@verstat/contract` (the contract of data) and `@verstat/tenancy` (tenants and access), with the packages of the server and of the screens. Why the code comes in these layers: [docs/decisions/0031-code-in-layers.md](docs/decisions/0031-code-in-layers.md).
 
 ## Using Verstat
 

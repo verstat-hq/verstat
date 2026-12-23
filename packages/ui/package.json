@@ -1,7 +1,6 @@
 {
 	"name": "@verstat/ui",
 	"version": "0.1.1",
-	"private": true,
 	"description": "The React kit of Verstat: the components, the shell of an application, the themes and the tokens of its design system, with Tailwind CSS 4, its own dictionaries and the formatters of dates and money.",
 	"license": "MIT",
 	"homepage": "https://github.com/verstat-hq/verstat/tree/main/packages/ui#readme",
