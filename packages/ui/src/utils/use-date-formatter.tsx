@@ -17,45 +17,59 @@ export interface DateFormatterContextValue {
 const DateFormatterContext = createContext<DateFormatterContextValue | undefined>(undefined);
 
 export interface DateFormatterProviderProps {
-	/** The IANA time zone of the active tenant, such as "Europe/Kyiv" */
-	timeZone: string;
+	/**
+	 * The IANA time zone the dates are in, such as "Europe/Kyiv", the zone of the active tenant. By
+	 * default, the one of the provider above, and without one, the zone of the device
+	 */
+	timeZone?: string;
 	/** The language of the interface, such as "uk" or "en". By default, the language of i18n */
 	locale?: string;
 	children: React.ReactNode;
+}
+
+/** The time zone of the device, where nothing sets another. */
+function deviceTimeZone(): string {
+	return new Intl.DateTimeFormat().resolvedOptions().timeZone;
+}
+
+/** The language of the interface, as i18n has it now. */
+function useInterfaceLanguage(): string {
+	const { i18n } = useTranslation();
+	return i18n.resolvedLanguage ?? i18n.language;
 }
 
 /**
  * The context of formatting dates for the kit: gives every component under it the time zone of the
  * tenant and the language of the interface.
  *
- * The time zone is required: a moment is shown in the zone it belongs to, and the kit has no zone
- * of its own — a default would show the hours of one place to everyone. The language is the one of
- * i18n, and follows its change, unless `locale` names another.
+ * A zone set here is the one every date under it is shown, chosen and counted in, whatever the
+ * device is. An application that sets none works in the zone of the device. The language is the one
+ * of i18n, and follows its change, unless `locale` names another.
  */
 export function DateFormatterProvider({ timeZone, locale, children }: DateFormatterProviderProps) {
-	const { i18n } = useTranslation();
-	const activeLocale = locale ?? i18n.resolvedLanguage ?? i18n.language;
-	const value = useMemo(() => ({ timeZone, locale: activeLocale }), [timeZone, activeLocale]);
+	const interfaceLanguage = useInterfaceLanguage();
+	const outer = useContext(DateFormatterContext);
+	const activeLocale = locale ?? interfaceLanguage;
+	// A provider placed inside another for its language must not drop the zone the application set.
+	const activeTimeZone = timeZone ?? outer?.timeZone ?? deviceTimeZone();
+	const value = useMemo(
+		() => ({ timeZone: activeTimeZone, locale: activeLocale }),
+		[activeTimeZone, activeLocale],
+	);
 
 	return <DateFormatterContext.Provider value={value}>{children}</DateFormatterContext.Provider>;
 }
 
 /**
  * The hook of formatting dates in the interface: the time zone of the tenant and the language of
- * the interface come from `DateFormatterProvider`.
- *
- * Outside the provider it throws: the kit has no default time zone, and a silent one would show the
- * hours of one place to everyone.
+ * the interface come from `DateFormatterProvider`. Without the provider, the zone is the device's
+ * and the language is the one of i18n.
  */
 export function useDateFormatter() {
+	const interfaceLanguage = useInterfaceLanguage();
 	const ctx = useContext(DateFormatterContext);
-	if (ctx === undefined) {
-		throw new Error(
-			"useDateFormatter must be used inside DateFormatterProvider: the kit has no default time zone",
-		);
-	}
-	const effectiveTimeZone = ctx.timeZone;
-	const effectiveLocale = ctx.locale;
+	const effectiveTimeZone = ctx?.timeZone ?? deviceTimeZone();
+	const effectiveLocale = ctx?.locale ?? interfaceLanguage;
 
 	return useMemo(() => {
 		return {

@@ -1,13 +1,13 @@
 ---
 type: component
-description: CalendarGrid — the grid of a calendar on react-day-picker 9, styled by the kit's tokens, with its own caption, the "Today" button, a quick choice of the month and the year, the edges of a range and swipes; its words written by Intl in any language, and the week from Monday. Read before you show a calendar, or change how the pickers of dates draw theirs.
+description: CalendarGrid — the grid of a calendar on react-day-picker 9, styled by the kit's tokens, with its own caption, the "Today" button, whose day is the one in the tenant's time zone, a quick choice of the month and the year, the edges of a range and swipes; its words written by Intl in any language, and the week from Monday. Read before you show a calendar, or change how the pickers of dates draw theirs.
 ---
 
 # CalendarGrid
 
 The grid of a calendar: a wrapper over `react-day-picker` 9, styled by the tokens of the kit. `DatePicker`, `DateTimePicker` and `DateTimeRangePicker` draw their calendars with it.
 
-It needs `DateFormatterProvider` above it, and throws without it, even when `locale` is given. The provider: `node_modules/@verstat/ui/docs/ui.md`.
+It takes its language and the time zone of its today from `DateFormatterProvider`; without the provider, the language is that of i18n, and the zone the device's. The provider: "Dates" in `node_modules/@verstat/ui/docs/ui.md`.
 
 ## Examples
 
@@ -16,7 +16,7 @@ import { CalendarGrid } from "@verstat/ui";
 import { useState } from "react";
 
 export function SimpleCalendar() {
-  const [selected, setSelected] = useState<Date | undefined>(new Date());
+  const [selected, setSelected] = useState<Date | undefined>();
 
   return <CalendarGrid mode="single" selected={selected} onSelect={setSelected} />;
 }
@@ -39,6 +39,8 @@ It takes every property of `DayPickerProps` of `react-day-picker` 9 — `mode`, 
 | `endMonth` | `Date` | — | The last month of the range: the overlay greys what is after it, and the arrows stop at it |
 | `month` | `Date` | — | The month on display, controlled; kept inside the range |
 | `onMonthChange` | `(month: Date) => void` | — | Called when the month on display changes |
+| `today` | `Date` | today in the zone of `DateFormatterProvider` | The day the grid takes as today: marks, opens on and selects by the "Today" button |
+| `timeZone` | `string` | — | The zone in which `react-day-picker` counts the cells: "Today, and the time zone", below |
 | `numberOfMonths` | `number` | `1` | How many months are shown side by side |
 | `showOutsideDays` | `boolean` | `true` | Shows the days of the neighboring months in the first and the last week |
 | `weekStartsOn` | `0`–`6` | `1`, Monday | The first day of the week; a value given wins over the grid's |
@@ -60,11 +62,17 @@ The label of today and of a selected day wraps its full date in the words of the
 
 **The week starts on Monday in every language:** `WEEK_STARTS_ON` of `@verstat/values`. The first day of the week is a property of the country, not of the language: the semantic periods count the weeks by the same constant, and "this week" in their list matches the week of the grid. Taken from the language, the week of English would start on Sunday, and switching the language would shift the layout by a day.
 
-A cell of the grid is a calendar day, not a moment: a `Date` at midnight in the time zone of the device, as `react-day-picker` counts, or in its `timeZone` when one is given. The grid writes the name of a day in the same zone.
+## Today, and the time zone
+
+**Today is the day in the zone of `DateFormatterProvider`,** not on the device: near midnight, where the two are on different days, the device's day hasn't come yet for the tenant, or is over. By that day the grid marks today, chooses the month it opens on when neither `month` nor `defaultMonth` is given, and works its "Today" button. Inside `DateTimePicker` and `DateTimeRangePicker`, it is the day in the zone of the picker. Where no zone is set, it is the day of the device. The property `today` of `react-day-picker` sets another day for all three.
+
+**A cell of the grid is a calendar day, not a moment:** a `Date` at midnight in the time zone of the device, as `react-day-picker` counts, whose year, month and day are the ones on the cell. So a day goes to the grid and comes from it by its numbers, not as a moment, and the zone of the tenant doesn't move it. For the same reason, don't compare a cell with `new Date()` in `disabled`: compare the days, with today from `todayInZone(timeZone)` of `@verstat/values`.
+
+**The property `timeZone` is `react-day-picker`'s,** for a consumer that keeps the days of the grid as moments of a zone: the cells are then midnights of that zone, and today, the edges, the arrows and the button are counted in it. The pickers of the kit don't use it, and a grid needs it for neither its today nor its words: the provider is enough. The grid writes the name of a day in the zone of its cells.
 
 ## The "Today" button
 
-It turns to the current month, and in the mode `single` it also selects today — as the start of the day, the same value a cell of the grid gives. `showTodayButton={false}` hides it.
+It turns to the current month, and in the mode `single` it also selects today — as the start of the day, the same value a cell of the grid gives. Which day that is: "Today, and the time zone", above. `showTodayButton={false}` hides it.
 
 **In the mode `single` the button obeys the edges of the range and the disabled days, as a cell does.** When today is closed by the matcher `disabled`, or its month is beyond `startMonth` / `endMonth`, the button is off. It used to select the day past the grid and ask neither: in a field with edges, the day was selected past them, and where a choice is saved at once, it was saved. In the modes `range` and `multiple` the button only turns the months, and the disabled days don't concern it.
 

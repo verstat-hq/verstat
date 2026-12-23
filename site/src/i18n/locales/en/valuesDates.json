@@ -32,8 +32,8 @@
 			"title": "Formatting",
 			"function": "`formatDateInZone(value, { timeZone, locale, preset })` writes a date, a time of day or a moment for a person with `Intl`. The zone and the language have no defaults; the preset is `dateTime` unless another is named. The seven presets, for the moment chosen above, in its zone and in the language of this page:",
 			"duration": "`formatDurationHuman(value, locale)` writes a duration in any language with `Intl.DurationFormat`: `1 hr, 30 min` in English, `1 год і 30 хв` in Ukrainian. `isoDurationToMs` and `msToIsoDuration` convert a duration to milliseconds and back, for arithmetic.",
-			"react": "In React, `useDateFormatter()` of `@verstat/ui` gives `formatDate`, `formatTime`, `formatDateTime` and `formatRelative`, which take the zone and the language from `DateFormatterProvider`. The application puts the provider around itself with the tenant's `timeZone`, which the provider requires; the language is that of i18n.",
-			"device": "A date is never shown in the time zone of the device, which `toLocaleString`, `toLocaleDateString`, `toLocaleTimeString` and `getTimezoneOffset` take. The package gives a plugin of Biome that makes these calls an error in the code of applications."
+			"react": "In React, `useDateFormatter()` of `@verstat/ui` gives `formatDate`, `formatTime`, `formatDateTime` and `formatRelative`, which take the zone and the language from `DateFormatterProvider`. The application puts the provider around itself with the tenant's `timeZone`; where none is set, the zone is the device's. The language is that of i18n.",
+			"device": "`toLocaleString`, `toLocaleDateString`, `toLocaleTimeString` and `getTimezoneOffset` take the time zone of the device whatever zone the application sets, so a date is never shown by them. The package gives a plugin of Biome that makes these calls an error in the code of applications."
 		},
 		"next": {
 			"title": "Pickers and related pages",

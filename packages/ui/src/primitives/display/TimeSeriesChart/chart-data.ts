@@ -1,3 +1,5 @@
+import { utcToZonedParts } from "@verstat/values";
+
 /** The color of a line: a place in the categorical palette of charts (`--md-chart-1…6`). */
 export type ChartSeriesColor = 1 | 2 | 3 | 4 | 5 | 6;
 
@@ -78,6 +80,23 @@ export function chartData(
 		if (line.min && line.max) data.push(line.max, line.min);
 	}
 	return data;
+}
+
+/**
+ * The label of a tick of the time axis, a moment in Unix seconds, in the zone of the tenant:
+ * midnight is "14.11", any other time "13:05". The 24-hour format, and the day before the month,
+ * as in the whole interface.
+ *
+ * Not by `uPlot.tzDate`, which gives the wall clock as a `Date` of the device: an hour the clocks
+ * of the device skip has no such `Date`, and its label named the hour next to it.
+ */
+export function axisTime(seconds: number, timeZone: string): string {
+	const parts = utcToZonedParts(new Date(seconds * 1000).toISOString(), timeZone);
+	if (!parts) return "";
+	const time = parts.time.slice(0, 5);
+	if (time !== "00:00") return time;
+	const [, month, day] = parts.date.split("-");
+	return `${day}.${month}`;
 }
 
 /**

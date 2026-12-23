@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import uPlot from "uplot";
 import { cn } from "../../../utils/cn.js";
 import {
+	axisTime,
 	type ChartBandTone,
 	type ChartSeriesColor,
 	chartData,
@@ -108,20 +109,6 @@ const AXIS_SIZE = 56;
 const UNIT_ROW = 22;
 /** The scale of a chart without `scales`. */
 const DEFAULT_SCALE = "y";
-
-const pad = (n: number): string => String(n).padStart(2, "0");
-
-/**
- * The label of a tick of the time axis in the zone of the tenant: midnight is
- * "14.11", any other time "13:05". The 24-hour format, and the day before the
- * month, as in the whole interface.
- */
-function axisTime(seconds: number, timeZone: string): string {
-	const d = uPlot.tzDate(new Date(seconds * 1000), timeZone);
-	if (d.getHours() === 0 && d.getMinutes() === 0)
-		return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}`;
-	return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
-}
 
 /** The value of a token of the theme on an element: a canvas doesn't read CSS variables by itself. */
 function token(el: Element, name: string): string {

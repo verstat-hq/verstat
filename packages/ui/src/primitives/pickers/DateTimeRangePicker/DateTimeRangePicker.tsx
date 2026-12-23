@@ -16,7 +16,7 @@ import { useEffect, useId, useMemo, useState } from "react";
 import { useLayoutMode } from "../../../environment/useLayoutMode.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
-import { useDateFormatter } from "../../../utils/use-date-formatter.js";
+import { DateFormatterProvider, useDateFormatter } from "../../../utils/use-date-formatter.js";
 import { FormField, type FormFieldProps } from "../../controls/FormField/index.js";
 import { Input } from "../../controls/Input/index.js";
 import { CalendarGrid } from "../CalendarGrid/index.js";
@@ -45,13 +45,16 @@ export type { DateTimeRange } from "../internal/range-draft.js";
 export type DateTimeRangeValue = RangeValue;
 
 interface DateTimeRangePickerBaseProps extends FormFieldProps {
-	/** The time zone of the tenant (by default, the one of DateFormatterProvider) */
+	/**
+	 * The time zone of the picker: of its text, its wall clock, its periods and its today. By
+	 * default, the one of DateFormatterProvider, and where none is set, the device's
+	 */
 	timeZone?: string;
 	/** The lower bound of the choice (brought to the start of its day in the tenant's zone) */
 	minDate?: IsoDateTime | null;
 	/** The upper bound of the choice (brought to the end of its day in the tenant's zone) */
 	maxDate?: IsoDateTime | null;
-	/** Days disabled by a function of its own; the Date comes in the tenant's zone */
+	/** Days disabled by a function of its own; the Date is a cell of the calendar, not a moment */
 	disabledDates?: (date: Date) => boolean;
 	/** The greatest width of a period, in calendar days; 0 is no limit (the default) */
 	maxRangeDays?: number;
@@ -121,16 +124,17 @@ export type DateTimeRangePickerProps =
 /**
  * The first month of the grid on opening.
  *
- * A pair of dates opens on the month of its start. A period opens on the month of today, if today
- * is inside the period, and otherwise on the month of its end: "this year" shows the current
- * month, not January. With two months in the grid, that month stands on the right if the period
- * began earlier, so that both the start and today are seen.
+ * An empty value opens on the month of today, in the zone of the picker, and a pair of dates on the
+ * month of its start. A period opens on the month of today, if today is inside the period, and
+ * otherwise on the month of its end: "this year" shows the current month, not January. With two
+ * months in the grid, that month stands on the right if the period began earlier, so that both the
+ * start and today are seen.
  */
 function firstVisibleMonth(draft: RangeDraft, today: PlainDate, months: number): Date {
+	const todayCell = plainDateToJsDate(today);
 	if (!draft.period || !draft.startDate || !draft.endDate) {
-		return startOfMonth(draft.startDate ?? new Date());
+		return startOfMonth(draft.startDate ?? todayCell);
 	}
-	const todayCell = plainDateToJsDate(today) ?? new Date();
 	const focus =
 		todayCell >= draft.startDate && todayCell <= draft.endDate ? todayCell : draft.endDate;
 	const focusMonth = startOfMonth(focus);
@@ -438,8 +442,16 @@ export function DateTimeRangePicker(props: DateTimeRangePickerProps): React.Reac
 		);
 	}
 
+	// The panel is in the zone of the picker: the calendars inside, those of the two date fields too,
+	// take their today from the provider, and the one of the application may be in another zone.
+	const panel = (
+		<DateFormatterProvider timeZone={activeTimeZone} locale={formatter.locale}>
+			{content}
+		</DateFormatterProvider>
+	);
+
 	if (variant === "inline") {
-		return content;
+		return panel;
 	}
 
 	const hasWrapper = Boolean(label || errorMessage || helperText || containerClassName);
@@ -486,7 +498,7 @@ export function DateTimeRangePicker(props: DateTimeRangePickerProps): React.Reac
 			applyDisabled={!isComplete}
 			disabled={disabled}
 		>
-			{content}
+			{panel}
 		</PickerWrapper>
 	);
 

@@ -25,13 +25,13 @@ Installing the kit, with its styles and its dictionary: `node_modules/@verstat/u
 | What | How | Who needs it |
 |---|---|---|
 | its brand | `configureBrand({ name, suffix?, mark?, storagePrefix })`, once at the start | `Logo`, the sidebar, the prompt of an update; the keys of `localStorage` |
-| its time zone | `<DateFormatterProvider timeZone="Europe/Kyiv">` around the application | the pickers of dates and times, `CalendarGrid`, `useDateFormatter`; they throw without it |
+| its time zone | `<DateFormatterProvider timeZone="Europe/Kyiv">` around the application | the pickers of dates and times, `CalendarGrid`, `useDateFormatter`; without it they work in the time zone of the device: "Dates", below |
 | its currency | `<MoneyFormatterProvider currency="UAH">` | `useMoneyFormatter`; it throws without it |
 | its countries of a phone number | `configurePhoneInput({ countries: ["UA", "PL"] })`, once at the start | `PhoneInput`: these countries come first, and the first is the default; without a country it throws |
 | its short labels of languages | `configureLanguageToggle({ shortLabels: { uk: "UA" } })`, optional | `LanguageToggle`: without them, the code in capitals, such as `UK` |
 | its palette and font | the roles `--md-*` and `--font-sans` in its own CSS, after the kit's | every component |
 
-The kit has no default of any of these values: a value of one market by default would be wrong for every other one, and an error that names what to declare is found at once. The language comes from i18n: the providers of dates and money take the language of the interface when they are given no `locale`. With no language from i18n either, they write in the language of the runtime, as `Intl` does when it is given none, rather than throw.
+The kit has no value of a market by default: it would be wrong for every other market. Without a currency or a country, an error names what to declare. Without a time zone, there is no error: the kit takes the zone of the device. The language comes from i18n: the providers of dates and money take the language of the interface when they are given no `locale`. With no language from i18n either, they write in the language of the runtime, as `Intl` does when it is given none, rather than throw.
 
 Other providers, for the components that need them:
 
@@ -226,6 +226,18 @@ function RecordCard({ record }: { record: { startsAt: IsoDateTime; createdAt: Is
   );
 }
 ```
+
+**The time zone that is set holds everywhere under it:** the texts, the today of a calendar and the month it opens on, whatever zone the device is in. The nearest one counts:
+
+1. the `timeZone` of the picker, for its field and everything in its panel;
+2. the `timeZone` of the nearest `DateFormatterProvider` that has one: a provider inside another, put there for its `locale` alone, keeps the zone of the outer one;
+3. the time zone of the device, where nothing sets another, with a provider or without one.
+
+- **A product whose dates belong to somebody — a tenant, a business, a place — sets their zone.** Nothing reminds it to: without `timeZone` everything works, and each person sees the hours of their own device.
+- **A zone that loads with the data** is `undefined` until it comes, and the screen shows the hours of the device in the meantime. Don't draw dates before the zone is there.
+- **On a server that draws the pages**, the device is the server: without `timeZone`, the server writes the hours of its own zone, and the browser those of another.
+
+`useDateFormatter().timeZone` is the zone in force, for the functions that take one, such as `todayInZone(timeZone)`.
 
 The types of dates and the functions behind the formatter: `node_modules/@verstat/values/docs/values.md`. The pickers: `node_modules/@verstat/ui/docs/pickers.md`.
 

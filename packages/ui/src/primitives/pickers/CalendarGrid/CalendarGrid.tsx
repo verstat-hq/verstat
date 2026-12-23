@@ -1,5 +1,5 @@
 import { useTranslation } from "@verstat/i18n";
-import { WEEK_STARTS_ON } from "@verstat/values";
+import { todayInZone, WEEK_STARTS_ON } from "@verstat/values";
 import { addMonths, setMonth, setYear, startOfDay, subMonths } from "date-fns";
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import type React from "react";
@@ -10,10 +10,12 @@ import {
 	type DayPickerProps,
 	dateMatchModifiers,
 	type MonthCaptionProps,
+	TZDate,
 } from "react-day-picker";
 import { cn } from "../../../utils/cn.js";
 import { useDateFormatter } from "../../../utils/use-date-formatter.js";
 import { IconButton } from "../../actions/IconButton/index.js";
+import { plainDateToJsDate } from "../internal/range-draft.js";
 import {
 	yearsPage as buildYearsPage,
 	canStepSelector,
@@ -99,18 +101,32 @@ export function CalendarGrid({
 	 * The arithmetic itself is in `calendar-bounds.ts`, covered by tests; what stays here is passing
 	 * the edges and drawing the result.
 	 */
-	const { startMonth, endMonth } = props;
-	const bounds = monthBounds(startMonth, endMonth);
+	const { startMonth, endMonth, timeZone: cellZone } = props;
+	const bounds = monthBounds(inCellZone(startMonth, cellZone), inCellZone(endMonth, cellZone));
 
-	const clampMonth = (candidate: Date): Date => clampToBounds(candidate, startMonth, endMonth);
+	const clampMonth = (candidate: Date): Date =>
+		clampInCellZone(candidate, startMonth, endMonth, cellZone);
 	const isMonthDisabled = (year: number, monthIndex: number): boolean =>
 		isMonthOutOfBounds(bounds, year, monthIndex);
 	const isYearDisabled = (year: number): boolean => isYearOutOfBounds(bounds, year);
 
+	/**
+	 * Today, as the start of the day, as a cell of the grid gives it.
+	 *
+	 * The day is the one of the time zone the grid is in — of the provider, or of the picker around
+	 * it — not of the clock of the device: near midnight the two are on different days. The day
+	 * highlighted, the first month and the "Today" button all take it from here.
+	 *
+	 * With the current time it differed from the cell twice: `onSelect` got a moment, not a day,
+	 * and the rule "later than the upper bound" refused today when it was the bound itself — the
+	 * bound comes at midnight.
+	 */
+	const today = todayCell(props.today, cellZone, formatter.timeZone);
+
 	// The active month on display is always inside the range, from the first frame: the initial
 	// value comes from outside too, and can be beyond an edge too.
 	const [activeMonth, setActiveMonth] = useState<Date>(() =>
-		clampMonth(propMonth ?? props.defaultMonth ?? new Date()),
+		clampMonth(propMonth ?? props.defaultMonth ?? today),
 	);
 
 	// The direction of the animation ("next" | "prev" | null)
@@ -152,7 +168,7 @@ export function CalendarGrid({
 	useEffect(() => {
 		if (!propMonth) return;
 
-		const clamped = clampToBounds(propMonth, startMonth, endMonth);
+		const clamped = clampInCellZone(propMonth, startMonth, endMonth, cellZone);
 		if (clamped.getTime() === activeMonth.getTime()) return;
 
 		if (propMonth > activeMonth) {
@@ -162,7 +178,7 @@ export function CalendarGrid({
 		}
 		setActiveMonth(clamped);
 		setSelectorYear(clamped.getFullYear());
-	}, [propMonth, activeMonth, startMonth, endMonth]);
+	}, [propMonth, activeMonth, startMonth, endMonth, cellZone]);
 
 	const handleMonthChange = (requestedMonth: Date) => {
 		const newMonth = clampMonth(requestedMonth);
@@ -176,15 +192,6 @@ export function CalendarGrid({
 		setSelectorYear(newMonth.getFullYear());
 		propOnMonthChange?.(newMonth);
 	};
-
-	/**
-	 * Today as the start of the day, as a cell of the grid gives it.
-	 *
-	 * With the current time it differed from the cell twice: `onSelect` got a moment, not a day,
-	 * and the rule "later than the upper bound" refused today when it was the bound itself — the
-	 * bound comes at midnight.
-	 */
-	const today = startOfDay(new Date());
 
 	/**
 	 * In the single mode "Today" selects a day, so it obeys the same bounds and disabled days as a
@@ -268,7 +275,7 @@ export function CalendarGrid({
 		isSelectorOpen,
 		// The date of a caption is in the zone the grid counts in: the `timeZone` of DayPicker, or
 		// the device's.
-		monthYear: (month) => text.monthYear(month, props.timeZone),
+		monthYear: (month) => text.monthYear(month, cellZone),
 		isMonthDisabled,
 		onMonthChange: handleMonthChange,
 		onToggleSelector: (year) => {
@@ -310,6 +317,8 @@ export function CalendarGrid({
 						labels={labels}
 						showOutsideDays={showOutsideDays}
 						numberOfMonths={numberOfMonths}
+						// Without it the library highlights today by the clock of the device.
+						today={today}
 						month={activeMonth}
 						onMonthChange={handleMonthChange}
 						components={GRID_COMPONENTS}
@@ -497,6 +506,47 @@ export function CalendarGrid({
 			)}
 		</div>
 	);
+}
+
+/* --------------------------------
+ * The zone of the cells
+ * -------------------------------- */
+
+/**
+ * A date in the zone the cells of the grid are in: the `timeZone` of `DayPicker`, which makes every
+ * cell a midnight of that zone, or the device's, where a `Date` is left as it is.
+ *
+ * The library converts the dates it is given itself; the arithmetic of the months here has to read
+ * the same year and month, or the caption parts with the month drawn under it.
+ */
+function inCellZone<T extends Date | undefined>(date: T, cellZone: string | undefined): T {
+	return date && cellZone ? (new TZDate(date, cellZone) as Date as T) : date;
+}
+
+/** Brings a month within the edges of the range, all three read in the zone of the cells. */
+function clampInCellZone(
+	candidate: Date,
+	startMonth: Date | undefined,
+	endMonth: Date | undefined,
+	cellZone: string | undefined,
+): Date {
+	const clamped = clampToBounds(
+		inCellZone(candidate, cellZone),
+		inCellZone(startMonth, cellZone),
+		inCellZone(endMonth, cellZone),
+	);
+	// An edge comes back as a plain `Date`.
+	return inCellZone(clamped, cellZone);
+}
+
+/**
+ * The cell of today: the day the consumer names, or today in the zone of the cells when they have
+ * one of their own, or today in the zone the dates are shown in.
+ */
+function todayCell(given: Date | undefined, cellZone: string | undefined, timeZone: string): Date {
+	if (given) return startOfDay(inCellZone(given, cellZone));
+	if (cellZone) return startOfDay(new TZDate(Date.now(), cellZone));
+	return plainDateToJsDate(todayInZone(timeZone));
 }
 
 /* --------------------------------

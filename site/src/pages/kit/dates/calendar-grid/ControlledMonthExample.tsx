@@ -1,8 +1,9 @@
 import { useTranslation } from "@verstat/i18n";
-import { Button, CalendarGrid } from "@verstat/ui";
+import { Button, CalendarGrid, useDateFormatter } from "@verstat/ui";
+import { todayInZone } from "@verstat/values";
 import { useState } from "react";
 import { ExampleValue } from "../../../../showcase/ExampleValue";
-import { shiftMonth, toDayString, toMonthString } from "./calendar-days";
+import { monthFrom, shiftMonth, toDayString, toMonthString } from "./calendar-days";
 
 /**
  * The month of the grid is driven from outside: the buttons move it through `month`, and the grid
@@ -10,7 +11,8 @@ import { shiftMonth, toDayString, toMonthString } from "./calendar-days";
  */
 export function ControlledMonthExample(): React.ReactElement {
 	const { t } = useTranslation("kitDates");
-	const [month, setMonth] = useState<Date>(() => shiftMonth(new Date(), 0));
+	const { timeZone } = useDateFormatter();
+	const [month, setMonth] = useState<Date>(() => monthFrom(todayInZone(timeZone), 0));
 	const [selected, setSelected] = useState<Date | undefined>(undefined);
 
 	return (
@@ -22,7 +24,11 @@ export function ControlledMonthExample(): React.ReactElement {
 				<Button variant="outlined" size="sm" onClick={() => setMonth(shiftMonth(month, 12))}>
 					{t("calendarGrid.month.yearForward")}
 				</Button>
-				<Button variant="text" size="sm" onClick={() => setMonth(shiftMonth(new Date(), 0))}>
+				<Button
+					variant="text"
+					size="sm"
+					onClick={() => setMonth(monthFrom(todayInZone(timeZone), 0))}
+				>
 					{t("calendarGrid.month.current")}
 				</Button>
 			</div>

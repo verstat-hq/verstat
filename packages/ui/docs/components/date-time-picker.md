@@ -8,7 +8,7 @@ description: DateTimePicker — the field of an exact moment, an IsoDateTime, ch
 The field of an exact moment: an `IsoDateTime`. A person chooses a date and a time of day on the wall clock of the tenant's time zone; the field gives out the moment in UTC.
 
 - **It takes any form of the record of a moment** — UTC or with an offset, which are one moment — and gives out the canonical UTC form, such as `"2026-07-23T11:30:00.000Z"`. The time zone takes part in computing the moment from the wall clock chosen, not in the way it is written; showing the moment in the tenant's hours is the formatter's work.
-- **The time zone** is the one of `DateFormatterProvider`, or the property `timeZone`, such as `"Europe/Kyiv"`. It needs the provider above it in any case, and throws without it.
+- **The time zone** is the property `timeZone`, such as `"Europe/Kyiv"`, or the one of `DateFormatterProvider`; where neither is set, the device's. The whole field is in it: its text, the hours of its panel, the day its calendar marks as today and the month it opens on.
 - In the layout of a desktop the panel opens in a Radix `Popover`, in that of a phone in a `BottomSheet`, by the layout mode of the environment, so the field needs an `EnvironmentProvider` above it: `node_modules/@verstat/ui/docs/components/picker-wrapper.md`.
 - The choice of the date and the time lives in a draft until "Apply".
 
@@ -44,7 +44,7 @@ It takes the properties of `FormField` — `label`, `helperText`, `errorMessage`
 |---|---|---|---|
 | `value` | `IsoDateTime \| null` | — | The selected moment |
 | `onChange` | `(value: IsoDateTime \| null) => void` | — | Called on "Apply" with the moment, `null` if no date is chosen, and on the cross with `null`; in the variant `"inline"`, on each choice of a date or a time once a date is chosen |
-| `timeZone` | `string` | the zone of `DateFormatterProvider` | The IANA time zone of the wall clock |
+| `timeZone` | `string` | the zone of `DateFormatterProvider` | The IANA time zone of the wall clock, of the text of the field and of the calendar's today |
 | `minDate` | `IsoDateTime \| null` | — | The earliest moment: its day in the zone of the field and the days after it can be chosen |
 | `maxDate` | `IsoDateTime \| null` | — | The latest moment: its day in the zone of the field and the days before it can be chosen |
 | `disabledDates` | `(date: Date) => boolean` | — | Disables more days by a function of its own |
@@ -61,6 +61,6 @@ It takes the properties of `FormField` — `label`, `helperText`, `errorMessage`
 ## Behavior
 
 - The panel holds the calendar of the date and the columns of the time side by side from the width `sm`, 640 px, and one under the other below it. The columns are `TimePicker` in its variant `"inline"`: `node_modules/@verstat/ui/docs/components/time-picker.md`.
-- The calendar opens on the month of the selected moment, not on today's: the panel mounts anew on every opening.
+- The calendar opens on the month of the selected moment, not on today's: the panel mounts anew on every opening. With no value, it opens on the month of today in the time zone of the field.
 - With no value, the draft of the time is 09:00.
 - `minDate` and `maxDate` limit the days, not the time within a day: a day is the calendar day of the moment in the time zone of the field — `timeZone`, or the zone of `DateFormatterProvider` — as the day of its value is, and goes to the calendar as a disabled day and as an edge of its range. It used to be taken in the time zone of the device: near midnight, where the two zones are on different days, the field disabled the day its bound allows, or allowed the day after it.

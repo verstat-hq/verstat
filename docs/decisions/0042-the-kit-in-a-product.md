@@ -1,9 +1,9 @@
 ---
 type: decision
-description: How the kit, @verstat/ui, enters a product — Tailwind from the product's CSS, the kit's CSS with the styles of its chart and a source of its own classes, an entry of CSS with its types and sideEffects on CSS; the strict checks of TypeScript as Radix has them; the names of the calendar by Intl; and no values of a product in the kit. Read before changing the CSS of the kit, its entries, its tsconfig, its calendar, or what a product has to declare for it.
+description: How the kit, @verstat/ui, enters a product — Tailwind from the product's CSS, the kit's CSS with the styles of its chart and a source of its own classes, an entry of CSS with its types and sideEffects on CSS; the strict checks of TypeScript as Radix has them; the names of the calendar by Intl; and no values of a product in the kit, which takes the time zone of the device where a product sets none. Read before changing the CSS of the kit, its entries, its tsconfig, its calendar, or what a product has to declare for it.
 status: accepted
 date: 2026-12-21
-related: [docs/decisions/0031-code-in-layers.md, docs/decisions/0032-open-markets-and-languages.md, docs/decisions/0034-strings-of-the-kit.md, docs/decisions/0035-kit-before-its-first-release.md, docs/decisions/0039-languages.md, docs/decisions/0041-packages-built-by-tsc.md, docs/packaging.md]
+related: [docs/decisions/0031-code-in-layers.md, docs/decisions/0032-open-markets-and-languages.md, docs/decisions/0034-strings-of-the-kit.md, docs/decisions/0035-kit-before-its-first-release.md, docs/decisions/0036-dates-and-times.md, docs/decisions/0039-languages.md, docs/decisions/0041-packages-built-by-tsc.md, docs/packaging.md]
 ---
 
 # 0042. The kit in a product: Tailwind from the product, strict checks as Radix has them, the calendar by Intl, no values of a product
@@ -54,8 +54,10 @@ The maintainer chose the proposed option of every question, and the six details 
   2. The kit tells Tailwind where its classes are by `@source "."`, everything next to its CSS, instead of a list of folders.
   3. The entry `./globals.css` has `types`, `style` and `default`, with an empty `globals.css.d.ts`, as react-day-picker has: the check of the archives passes.
   4. `sideEffects: ["**/*.css"]`, as react-day-picker and Nuxt UI have.
-  5. The values of a product leave the kit: the time zone of `DateFormatterProvider` and the currency of `MoneyFormatterProvider` are required, and the provider of dates takes the language from i18n; the kit has no mark of its own, and the mark that its logo drew by default goes back to the product it belonged to; the default country of a phone number is the first that the product declares.
+  5. The values of a product leave the kit: it has no time zone and no currency of its own. The currency of `MoneyFormatterProvider` is required; the time zone of `DateFormatterProvider` is set by the product, and where none is set, it is the device's (the maintainer, 2026-12-23, below); the provider of dates takes the language from i18n; the kit has no mark of its own, and the mark that its logo drew by default goes back to the product it belonged to; the default country of a phone number is the first that the product declares.
   6. Biome parses the directives of Tailwind: `css.parser.tailwindDirectives` in `biome.json`.
+
+**The time zone, where a product sets none** (the maintainer, 2026-12-23): the kit works in the zone of the device. `timeZone` of `DateFormatterProvider` is optional, and the provider itself is needed only to set a zone or a language: without it `useDateFormatter`, and the pickers with it, take the zone of the device and the language of i18n. A provider without `timeZone` inside another keeps the zone of the outer one: put there for its language, it must not drop the zone the application set. The other way, a zone required and an error without it, was the rule until that day: the kit refused to run in an application that has no zone to name. What it gave is lost knowingly — a product that forgets its zone gets no error, and shows the hours of each person's device — so the kit's documents tell a product with a zone to set it before it shows a date. The currency stays required: a device has none to give.
 
 Not chosen: the import of Tailwind in the kit, which an extra import by a project's agent would hide; fixing both flags, and turning both off; the locales of the library of dates from the product, and their loading by the kit.
 
@@ -66,7 +68,7 @@ Not chosen: the import of Tailwind in the kit, which an extra import by a projec
 - `Intl` writes some names otherwise than `date-fns` did, such as "грудень 2026 р." for a month with its year in Ukrainian, where `date-fns` wrote "грудень 2026". The products that move onto the kit check their calendars by eye.
 - The words "Today" and "selected" in the label of a day's button come from the kit's dictionary, in every language of the set, around the date that `Intl` writes ([0035](0035-kit-before-its-first-release.md)).
 - Where the decision leaves the shape of the API open, the move chose it, and the maintainer accepted it on 2026-12-22:
-  - `useDateFormatter` and `useMoneyFormatter` without their provider throw an error that names it, rather than fall back to a default;
+  - `useMoneyFormatter` without its provider throws an error that names it, rather than fall back to a default; `useDateFormatter` did so too until 2026-12-23;
   - `MoneyFormatterProvider` takes the language from i18n, as the provider of dates does, and its `locale` stays optional;
   - with no language from i18n and no `locale`, both providers write in the language of the runtime, as `Intl` does when it is given none, rather than throw;
   - a product declares its countries of a phone number at the start of the application, by `configurePhoneInput({ countries })`, as it declares its brand; without a country `PhoneInput` throws;
@@ -78,3 +80,4 @@ Not chosen: the import of Tailwind in the kit, which an extra import by a projec
 
 - 2026-12-22: the maintainer accepted the six shapes of the API that the move had chosen; from 2026-12-21 until then, this record named them unconfirmed. The same day they decided that the providers of dates and of money, given no language, keep the language of the runtime rather than throw, as the move had left them; the record names that among the shapes of the API.
 - 2026-12-22: the words "Today" and "selected" in the label of a day came into the kit's dictionary, with the findings fixed before the first release ([0035](0035-kit-before-its-first-release.md)). Until then this record said they stayed English in every language, an old debt outside it.
+- 2026-12-23: the maintainer decided that where no time zone is set, the kit takes the device's: the time zone of `DateFormatterProvider` became optional, and `useDateFormatter` works without the provider ([0036](0036-dates-and-times.md)). Until then the zone was required, and the hook threw.

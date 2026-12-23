@@ -1,6 +1,6 @@
 {
 	"overview": {
-		"lead": "The fields of a date, a moment, a period, a time of day and a duration, and the two parts they are built of: the grid of a calendar and the panel they open. Each field takes and gives the types of `@verstat/values`, not a `Date`, and needs `DateFormatterProvider` above it.",
+		"lead": "The fields of a date, a moment, a period, a time of day and a duration, and the two parts they are built of: the grid of a calendar and the panel they open. Each field takes and gives the types of `@verstat/values`, not a `Date`, and works in the time zone of `DateFormatterProvider`, or of the device where none is set.",
 		"datePicker": "The field of a calendar date without a time, a `PlainDate`, such as a date of birth.",
 		"dateTimePicker": "The field of an exact moment, an `IsoDateTime`: chosen on the wall clock of the tenant's time zone, given out in UTC.",
 		"dateTimeRangePicker": "The field of a period with the exact time of both bounds, or the key of a semantic period such as “this week”, for a form or a filter.",
@@ -173,7 +173,7 @@
 			"value": "`selected` and `onSelect` carry a JS `Date`: one day in `single` mode, an array in `multiple`, a `{ from, to }` pair in `range`. Turning it into a `PlainDate` is the job of the picker around the grid.",
 			"overlay": "The month name in the header is a button: it opens an overlay with the twelve months. The year in the overlay is a button too and opens a grid of twelve years.",
 			"bounds": "`startMonth` and `endMonth` are the edges of the calendar: arrows, months and years beyond them are switched off. The `disabled` matcher only closes days — the edges cannot be worked out from it, so they are passed separately.",
-			"today": "Today jumps to the current month; in `single` mode it also selects the day. When today is closed by `disabled` or lies beyond the edges, the button is switched off in that mode.",
+			"today": "Today is the day in the time zone of `DateFormatterProvider`, not on the device. The button jumps to its month; in `single` mode it also selects the day. When today is closed by `disabled` or lies beyond the edges, the button is switched off in that mode.",
 			"swipe": "On a touch screen a horizontal swipe turns the month."
 		}
 	},

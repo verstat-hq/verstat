@@ -63,6 +63,8 @@ export function jsDateToPlainDate(date: Date): PlainDate {
 }
 
 /** A PlainDate → a JS Date (midnight in the device's zone: a calendar cell, not a moment) */
+export function plainDateToJsDate(plainDate: PlainDate): Date;
+export function plainDateToJsDate(plainDate: PlainDate | string): Date | undefined;
 export function plainDateToJsDate(plainDate: PlainDate | string): Date | undefined {
 	const [y, m, d] = plainDate.split("-").map((s) => Number.parseInt(s, 10));
 	if (Number.isNaN(y) || Number.isNaN(m) || Number.isNaN(d)) {

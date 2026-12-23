@@ -1,3 +1,5 @@
+import type { PlainDate } from "@verstat/values";
+
 /** The mode of selection of the grid: the values of the prop `mode`. */
 export type CalendarMode = "single" | "multiple" | "range";
 
@@ -43,29 +45,33 @@ export function shiftMonth(date: Date, months: number): Date {
 	return new Date(date.getFullYear(), date.getMonth() + months, 1);
 }
 
+/**
+ * The first day of the month `months` months away from the month of a calendar day: of today in the
+ * time zone of the page, as `todayInZone` gives it, not of the clock of the device.
+ */
+export function monthFrom(day: PlainDate, months: number): Date {
+	const [year, month] = day.split("-").map(Number) as [number, number];
+	return new Date(year, month - 1 + months, 1);
+}
+
 /** Saturday or Sunday: a matcher for the prop `disabled`. */
 export function isWeekend(date: Date): boolean {
 	const day = date.getDay();
 	return day === 0 || day === 6;
 }
 
-/** Today or later: the matcher "only the past is open" for the prop `disabled`. */
-export function isTodayOrLater(date: Date): boolean {
-	const now = new Date();
-	return date >= new Date(now.getFullYear(), now.getMonth(), now.getDate());
-}
-
 /**
- * The matcher for the prop `disabled` from the settings of the showcase; with none of them,
- * `undefined`, so that the grid gets "nothing is disabled" rather than a function that always
- * answers "no".
+ * The matcher for the prop `disabled` from the settings of the showcase: the weekends, and `today`
+ * with the days after it. With none of them, `undefined`, so that the grid gets "nothing is
+ * disabled" rather than a function that always answers "no".
  */
 export function disabledDays(
 	weekends: boolean,
 	pastOnly: boolean,
+	today: PlainDate,
 ): ((date: Date) => boolean) | undefined {
 	if (!weekends && !pastOnly) return undefined;
-	return (date) => (weekends && isWeekend(date)) || (pastOnly && isTodayOrLater(date));
+	return (date) => (weekends && isWeekend(date)) || (pastOnly && toDayString(date) >= today);
 }
 
 /** The selection of the current mode, as the block of the value shows it. */

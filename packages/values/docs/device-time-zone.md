@@ -8,9 +8,11 @@ related: [node_modules/@verstat/values/docs/values.md, node_modules/@verstat/val
 
 A moment is kept in UTC and shown in the time zone it belongs to, such as the time zone of a business, which the code passes explicitly. Four methods of JavaScript take the time zone of the device instead: `toLocaleString`, `toLocaleDateString`, `toLocaleTimeString` and `getTimezoneOffset`. With them a person sees the time of their own device, even when the data is right: a client in Berlin sees the hours of a business in Kyiv in the time of Berlin.
 
+The time zone of the device is right only where the application sets no other, as in a tool one person uses for themselves. The four methods are wrong there too, for they would stay with the device after the application sets a zone: `useDateFormatter` of `@verstat/ui` takes the zone that is set, and the device's when none is. The functions of `@verstat/values` choose no zone themselves: the caller passes it.
+
 `@verstat/values` gives a plugin of Biome that makes a call of any of the four an error: `node_modules/@verstat/values/biome/no-device-timezone.grit`. The framework gives the plugin, and the agent of a project turns it on where the project needs it; the project's lint runs it, and the gate runs the lint.
 
-This is the full text of the rule in the digest of the package, `node_modules/@verstat/values/AGENTS.md`, which every session of a project reads: a date or a time for a person is shown in the time zone it belongs to, not the device's.
+This is the full text of the rule in the digest of the package, `node_modules/@verstat/values/AGENTS.md`, which every session of a project reads: a date or a time for a person is shown in the time zone it belongs to, and in the device's only where the application sets none.
 
 ## Turning it on
 

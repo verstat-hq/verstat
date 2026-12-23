@@ -11,7 +11,7 @@ The field of a duration: an `IsoDuration`, an ISO 8601 duration such as `"PT1H30
 - **The minutes are the control's own business:** both columns of the choice are marked in minutes, but they don't go out of it.
 - **Quick chips of presets:** 30 and 45 minutes, 1, 1.5, 2 and 3 hours, labeled with the units of the language of the interface, such as «30 хв» and «1.5 год» in Ukrainian, "30 min" and "1.5 hr" in English.
 - **Two columns:** the hours, from 0 to the whole hours of `maxMinutes` and no more than 12, and the minutes, from 0 by `minuteStep`.
-- **The text of the field** is written by `formatDurationHuman` of `@verstat/values`, by `Intl.DurationFormat` in the language of the interface: «1 год і 30 хв» in Ukrainian, "1 hr, 30 min" in English. It needs `DateFormatterProvider` above it, which gives the language, and throws without it.
+- **The text of the field** is written by `formatDurationHuman` of `@verstat/values`, by `Intl.DurationFormat` in the language of the interface: «1 год і 30 хв» in Ukrainian, "1 hr, 30 min" in English. The language is that of `DateFormatterProvider`, or of i18n without it.
 - In the layout of a desktop the panel opens in a Radix `Popover`, in that of a phone in a `BottomSheet`, by the layout mode of the environment, so the field needs an `EnvironmentProvider` above it: `node_modules/@verstat/ui/docs/components/picker-wrapper.md`.
 
 ## Examples

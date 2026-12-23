@@ -1,6 +1,6 @@
 ---
 type: guide
-description: The checklist of manual testing of CalendarGrid on its stand — the overlay of months and years, the edges of a range, the "Today" button, the language and the first day of the week, swipes. Read before changing CalendarGrid, or when checking it by hand.
+description: The checklist of manual testing of CalendarGrid on its stand — the overlay of months and years, the edges of a range, the "Today" button, the language and the first day of the week, swipes, the day of today on a device in another time zone. Read before changing CalendarGrid, or when checking it by hand.
 ---
 
 # CalendarGrid — the checklist of manual testing
@@ -30,10 +30,13 @@ The component: [CalendarGrid](../../../packages/ui/docs/components/calendar-grid
 | 13 | Open the grid of years on the page 2016–2027 | 2027 greyed, 2026 available, the arrow "forward" of the page greyed |
 | 14 | Switch the language to English and open the calendar | The names of the months and the weekdays in English, but **the week still starts on Monday** (`Mon Tue Wed…`) |
 | 15 | On a narrow screen (the viewport of a phone), swipe the grid left and right | The month turns (left: the next, right: the previous), the swipe doesn't select the day under the finger, at an edge of the range the turning stops |
+| 16 | Set the time zone of the device to one where it is another day than in Kyiv, the zone of the site, reload the page and open the calendar | Today's number is the day **in Kyiv**, not on the device, and «Сьогодні» selects the same day |
 
 > ⚠️ **How to check case 11.** Open the panel and the overlay with a **real click**, not with `element.click()` from the console. A synthetic click doesn't move the focus the way a mouse does: the panel stays without the focus, the modal of the form keeps it, and the first click on something unfocusable inside the panel — a disabled button has `pointer-events: none`, so the grid under it becomes the target — looks to the popover like the focus leaving it, and the panel closes. This is the behavior **of the tool, not of the product**: with the same scenario on a real mouse the panel stays open. Checked by three runs in a row after a false alarm in a report.
 
 > ⚠️ **How to check case 15.** A tool of dragging **doesn't finish** the gesture: only `touchstart` reaches the page, and `touchend` doesn't come at all — hence a timeout and a false "the swipe doesn't work" in the first run. Send the gesture by events, and aim at **the root of the calendar**, not at the wrapper of the sheet: `data-vaul-no-drag` is on both, and the handler only on the inner one (`[data-vaul-no-drag].select-none`). The threshold is 40 px across, with `|dx| > |dy|`.
+
+> **How to check case 16.** There is no need to wait for midnight: in the afternoon by Kyiv it is already tomorrow in `Pacific/Kiritimati`, and in the morning it is still yesterday in `Pacific/Pago_Pago`. A browser on a Chromium engine sets the zone of the device for one tab, in the panel Sensors of its tools for developers.
 
 ## Where the cases came from
 
@@ -43,3 +46,4 @@ The component: [CalendarGrid](../../../packages/ui/docs/components/calendar-grid
 - **Cases 9 and 13** — the arrows led into a range where everything is grey.
 - **Case 8** — found when the stand moved to the framework's site: «Сьогодні» selected the day past the edges and the disabled days; in a form that saves a choice at once, such a value went to the server.
 - **Case 14** — found by the very first run: the week of the English locale of date-fns starts on Sunday, and switching the language shifted the layout. The first day of the week is a property of the country, not of the language; the rule can be computed, and a unit test repeats it in [CalendarGrid.test.tsx](../../../packages/ui/src/primitives/pickers/CalendarGrid/CalendarGrid.test.tsx).
+- **Case 16** — the grid took today from the device: near midnight it marked and selected a day that hadn't come yet for the tenant, or one that was over. The unit tests are in [calendar-today.test.tsx](../../../packages/ui/src/primitives/pickers/CalendarGrid/calendar-today.test.tsx).

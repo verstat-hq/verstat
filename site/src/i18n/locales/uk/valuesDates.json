@@ -32,8 +32,8 @@
 			"title": "Форматування",
 			"function": "`formatDateInZone(value, { timeZone, locale, preset })` записує для людини дату, час доби або момент через `Intl`. Пояс і мова не мають значень за замовчуванням; пресет — `dateTime`, якщо не названо інший. Сім пресетів для моменту, обраного вище, у його поясі та мовою цієї сторінки:",
 			"duration": "`formatDurationHuman(value, locale)` записує тривалість будь-якою мовою через `Intl.DurationFormat`: `1 hr, 30 min` англійською, `1 год і 30 хв` українською. `isoDurationToMs` і `msToIsoDuration` переводять тривалість у мілісекунди й назад — для арифметики.",
-			"react": "У React хук `useDateFormatter()` з `@verstat/ui` дає `formatDate`, `formatTime`, `formatDateTime` і `formatRelative`, які беруть пояс і мову з `DateFormatterProvider`. Застосунок ставить провайдер навколо себе з `timeZone` тенанта, обов'язковим для провайдера; мова — та, що в i18n.",
-			"device": "Дату ніколи не показують у часовому поясі пристрою, а саме його беруть `toLocaleString`, `toLocaleDateString`, `toLocaleTimeString` і `getTimezoneOffset`. Пакет дає плагін Biome, який робить ці виклики помилкою в коді застосунків."
+			"react": "У React хук `useDateFormatter()` з `@verstat/ui` дає `formatDate`, `formatTime`, `formatDateTime` і `formatRelative`, які беруть пояс і мову з `DateFormatterProvider`. Застосунок ставить провайдер навколо себе з `timeZone` тенанта; де пояс не задано, діє пояс пристрою. Мова — та, що в i18n.",
+			"device": "`toLocaleString`, `toLocaleDateString`, `toLocaleTimeString` і `getTimezoneOffset` беруть часовий пояс пристрою, хоч би який пояс задав застосунок, тому дату ними ніколи не показують. Пакет дає плагін Biome, який робить ці виклики помилкою в коді застосунків."
 		},
 		"next": {
 			"title": "Компоненти вибору та суміжні сторінки",

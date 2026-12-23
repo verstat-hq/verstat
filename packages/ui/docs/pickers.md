@@ -1,6 +1,6 @@
 ---
 type: layer
-description: The pickers of @verstat/ui — CalendarGrid, DatePicker, DateTimePicker, DateTimeRangePicker, TimePicker, DurationPicker and PickerWrapper, the container they share — what each one chooses and gives, the providers of dates and of the environment they need, the draft that changes the value only on "Apply", and why a picker takes and gives only its own branded type. Read before you choose a picker for a field of a date, a time, a duration or a period, or before you change one.
+description: The pickers of @verstat/ui — CalendarGrid, DatePicker, DateTimePicker, DateTimeRangePicker, TimePicker, DurationPicker and PickerWrapper, the container they share — what each one chooses and gives, the time zone they work in, the provider of the environment they need, the draft that changes the value only on "Apply", and why a picker takes and gives only its own branded type. Read before you choose a picker for a field of a date, a time, a duration or a period, or before you change one.
 ---
 
 # The pickers
@@ -19,7 +19,7 @@ The pickers choose values of time: a calendar date, an exact moment, a period be
 
 ## Use
 
-- **Under `DateFormatterProvider`.** Every picker but `PickerWrapper` takes the time zone of the tenant and the language of the interface from it, and throws without it: the kit has no default time zone, and a silent one would show the hours of one place to everyone. A picker that takes `timeZone` as a prop still needs the provider. The provider: `node_modules/@verstat/ui/docs/ui.md`.
+- **The time zone.** Every picker but `PickerWrapper` takes the time zone of the tenant and the language of the interface from `DateFormatterProvider`; where none is set, the zone is the device's, and the language is that of i18n. `DateTimePicker` and `DateTimeRangePicker` take a zone of their own too, `timeZone`. Everything in a picker is in the one zone that holds for it: the text of its field, the hours in its panel, the day its calendar marks as today and the month it opens on. The provider, and which zone counts: "Dates" in `node_modules/@verstat/ui/docs/ui.md`.
 - **Under `EnvironmentProvider`.** `PickerWrapper`, and every picker in the variant `"input"`, which opens its panel through it, takes its form by the layout mode of the environment, `useLayoutMode()` — a popover in the layout of a desktop, a bottom sheet in that of a phone — and throws without the provider, as `AppShell` does; so does `DateTimeRangePicker` in either variant, which counts the months of its grid by the same mode. The provider: `node_modules/@verstat/ui/docs/environment.md`.
 - **The language.** The names of the months and the weekdays, the dates in the fields and the units of a duration are written by `Intl` in the language of the provider, which is the language of i18n when the provider is given no `locale`; any language code works. The words of the kit — the placeholders, the buttons, the labels for screen readers — come from its dictionary `ui`. The week starts on Monday in every language.
 - **A draft, then "Apply".** In the variant `"input"` a picker shows a read-only field, and its panel works on a draft: the value changes only on "Apply", "Reset" brings the draft back to the value the panel was opened with, and closing the panel past the buttons leaves the value as it was. The cross of `clearable` clears the value at once. The variant `"inline"` of `DatePicker`, `DateTimePicker`, `DateTimeRangePicker` and `TimePicker` is the bare panel without buttons: each choice is given out at once.
@@ -37,7 +37,7 @@ A value comes from a source without types, such as the input of a stand, `localS
 
 ### A moment is computed in the tenant's zone, and given out in UTC
 
-`DateTimePicker` and `DateTimeRangePicker` show a moment on the wall clock of the tenant's time zone and build the moment back from the wall clock chosen, in the same zone. The zone takes part in the computation, not in the record: they give out the canonical form `...Z`, because `...Z` and `...+03:00` are one moment, and one form of the record makes equal values compare equal. The formatter shows the moment in the tenant's hours.
+`DateTimePicker` and `DateTimeRangePicker` show a moment on the wall clock of the tenant's time zone, or of the zone that holds in its place, and build the moment back from the wall clock chosen, in the same zone. The zone takes part in the computation, not in the record: they give out the canonical form `...Z`, because `...Z` and `...+03:00` are one moment, and one form of the record makes equal values compare equal. The formatter shows the moment in the tenant's hours.
 
 ### One container for every panel
 

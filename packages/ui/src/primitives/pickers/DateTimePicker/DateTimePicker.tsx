@@ -1,5 +1,6 @@
 import { useTranslation } from "@verstat/i18n";
 import {
+	formatDateInZone,
 	type IsoDateTime,
 	type TimeString,
 	toPlainDate,
@@ -13,7 +14,7 @@ import type React from "react";
 import { useId, useMemo, useState } from "react";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
-import { useDateFormatter } from "../../../utils/use-date-formatter.js";
+import { DateFormatterProvider, useDateFormatter } from "../../../utils/use-date-formatter.js";
 import { FormField, type FormFieldProps } from "../../controls/FormField/index.js";
 import { Input } from "../../controls/Input/index.js";
 import { CalendarGrid } from "../CalendarGrid/index.js";
@@ -26,7 +27,10 @@ export interface DateTimePickerProps extends FormFieldProps {
 	value?: IsoDateTime | null;
 	/** Called when the moment changes */
 	onChange?: (value: IsoDateTime | null) => void;
-	/** The time zone of the tenant (by default, the one of DateFormatterProvider) */
+	/**
+	 * The time zone of the field: of its text, its wall clock and its today. By default, the one of
+	 * DateFormatterProvider, and where none is set, the device's
+	 */
 	timeZone?: string;
 	/** The earliest moment allowed: its day in the zone of the field and the days after it */
 	minDate?: IsoDateTime | null;
@@ -142,11 +146,12 @@ export function DateTimePicker({
 		setIsOpen(open);
 	};
 
-	// The value written for the field
-	const formattedText = useMemo(() => {
-		if (!value) return "";
-		return formatter.formatDateTime(value);
-	}, [value, formatter]);
+	// The value written for the field, in the zone its panel counts in. The formatter of the provider
+	// writes in the provider's zone, and the field and the panel would name different hours.
+	const formattedText = useMemo(
+		() => formatDateInZone(value, { timeZone: activeTimeZone, locale: formatter.locale }),
+		[value, activeTimeZone, formatter.locale],
+	);
 
 	// Applies the choice
 	const handleApply = () => {
@@ -232,8 +237,16 @@ export function DateTimePicker({
 		</div>
 	);
 
+	// The panel is in the zone of the field: the calendar inside takes its today from the provider,
+	// and the one of the application may be in another zone.
+	const panel = (
+		<DateFormatterProvider timeZone={activeTimeZone} locale={formatter.locale}>
+			{renderContent()}
+		</DateFormatterProvider>
+	);
+
 	if (variant === "inline") {
-		return renderContent();
+		return panel;
 	}
 
 	const hasWrapper = Boolean(label || errorMessage || helperText || containerClassName);
@@ -277,7 +290,7 @@ export function DateTimePicker({
 			onApply={handleApply}
 			onRevert={handleRevert}
 		>
-			{renderContent()}
+			{panel}
 		</PickerWrapper>
 	);
 

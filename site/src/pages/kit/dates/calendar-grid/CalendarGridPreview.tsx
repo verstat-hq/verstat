@@ -1,10 +1,11 @@
-import { CalendarGrid } from "@verstat/ui";
+import { CalendarGrid, useDateFormatter } from "@verstat/ui";
+import { todayInZone } from "@verstat/values";
 import { useMemo } from "react";
 import {
 	type CalendarMode,
 	type CalendarSelection,
 	disabledDays,
-	shiftMonth,
+	monthFrom,
 } from "./calendar-days";
 
 export interface CalendarGridPreviewProps {
@@ -27,11 +28,14 @@ export function CalendarGridPreview({
 	const mode = settings.mode as CalendarMode;
 	const bounded = Boolean(settings.bounded);
 
+	// Today where the grid counts it: in the zone of DateFormatterProvider, not on the device.
+	const today = todayInZone(useDateFormatter().timeZone);
+
 	// The edges of the range: two months each way from the current one.
-	const bounds = useMemo(() => {
-		const today = new Date();
-		return { startMonth: shiftMonth(today, -2), endMonth: shiftMonth(today, 2) };
-	}, []);
+	const bounds = useMemo(
+		() => ({ startMonth: monthFrom(today, -2), endMonth: monthFrom(today, 2) }),
+		[today],
+	);
 
 	const shared = {
 		numberOfMonths: Number(settings.numberOfMonths) || 1,
@@ -39,7 +43,7 @@ export function CalendarGridPreview({
 		showTodayButton: Boolean(settings.showTodayButton),
 		startMonth: bounded ? bounds.startMonth : undefined,
 		endMonth: bounded ? bounds.endMonth : undefined,
-		disabled: disabledDays(Boolean(settings.weekends), Boolean(settings.pastOnly)),
+		disabled: disabledDays(Boolean(settings.weekends), Boolean(settings.pastOnly), today),
 	};
 
 	// The grid brings its month within the edges when it mounts, while here the edges are turned on

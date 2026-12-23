@@ -1,10 +1,12 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { AppLanguage, setupI18n } from "@verstat/i18n";
+import { addDaysToPlainDate, todayInZone } from "@verstat/values";
 import type React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { uiLocales } from "../../../locales/index.js";
 import { DateFormatterProvider } from "../../../utils/use-date-formatter.js";
+import { plainDateToJsDate } from "../internal/range-draft.js";
 import { CalendarGrid } from "./CalendarGrid.js";
 
 /**
@@ -15,7 +17,9 @@ import { CalendarGrid } from "./CalendarGrid.js";
  * where a choice is saved at once, it was saved.
  *
  * The edges are set from the real today, not by faking the clock: what is checked is the relation
- * of the day to the bound, and it is the same on any day of a run.
+ * of the day to the bound, and it is the same on any day of a run. Today is the one of the zone of
+ * the provider, as the grid's is: which day that is, near midnight too, `calendar-today.test.tsx`
+ * checks.
  */
 
 beforeEach(() => {
@@ -31,12 +35,11 @@ beforeEach(() => {
 
 afterEach(cleanup);
 
-/**
- * The provider the grid needs: the time zone the kit used to take by default, and the language of
- * i18n, Ukrainian.
- */
+const TIME_ZONE = "Europe/Kyiv";
+
+/** The provider of the grid: its time zone, and the language of i18n, Ukrainian. */
 function Providers({ children }: { children: React.ReactNode }): React.ReactElement {
-	return <DateFormatterProvider timeZone="Europe/Kyiv">{children}</DateFormatterProvider>;
+	return <DateFormatterProvider timeZone={TIME_ZONE}>{children}</DateFormatterProvider>;
 }
 
 /** A caption of a consumer's own, which the grid must not take. */
@@ -44,10 +47,9 @@ function ForeignCaption(): React.ReactElement {
 	return <span>a foreign caption</span>;
 }
 
-/** Midnight of the day `shift` days away from today. */
+/** The cell of the day `shift` days away from today in the zone of the provider. */
 function midnight(shift = 0): Date {
-	const now = new Date();
-	return new Date(now.getFullYear(), now.getMonth(), now.getDate() + shift);
+	return plainDateToJsDate(addDaysToPlainDate(todayInZone(TIME_ZONE), shift));
 }
 
 function todayButton(): HTMLButtonElement {
@@ -330,8 +332,8 @@ describe("CalendarGrid — the “Today” button", () => {
 	});
 
 	it("the month of today beyond the edge of the range: the button is off even without disabled days", () => {
-		const now = new Date();
-		const monthAgo = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+		const today = midnight();
+		const monthAgo = new Date(today.getFullYear(), today.getMonth() - 1, 1);
 		render(
 			<CalendarGrid mode="single" selected={undefined} onSelect={vi.fn()} endMonth={monthAgo} />,
 			{ wrapper: Providers },

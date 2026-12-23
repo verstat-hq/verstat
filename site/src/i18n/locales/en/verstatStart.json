@@ -38,7 +38,7 @@
 			"styles": "The styles: the product's own CSS imports Tailwind first, then the kit's CSS, and its own palette after them, if it has one.",
 			"brand": "The brand, once at the start: the name in the logo, and the prefix of the keys the kit keeps in `localStorage`. Without a mark, the logo shows only the name.",
 			"languages": "The languages, in one call of `setupI18n`, with the kit's dictionary as the namespace `ui`. Here the key of the chosen language is made of the prefix of the brand, so the brand is set before this module runs.",
-			"shell": "The providers the kit asks for, and the shell. The pickers of dates and `useDateFormatter` need the time zone, and throw without it; a front end that shows money adds `MoneyFormatterProvider` with its currency, and one with a phone number to enter calls `configurePhoneInput` with its countries.",
+			"shell": "The providers the kit asks for, and the shell. The pickers of dates and `useDateFormatter` work in the time zone given here; without it, they take the zone of the device. A front end that shows money adds `MoneyFormatterProvider` with its currency, and one with a phone number to enter calls `configurePhoneInput` with its countries.",
 			"entry": "The entry: the order of the imports is the order of the setup."
 		},
 		"next": {

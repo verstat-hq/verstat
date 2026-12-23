@@ -18,7 +18,7 @@ The field of **a period with the exact time of both bounds**: a pair of `IsoDate
 - **The moment of `onChange`:** only on "Apply" of the panel of the period, and `null` on the cross. The button is off until both bounds are chosen.
 - **Semantic periods** (the property `periods`): «Сьогодні», «Цей тиждень», «Останні 30 днів», «Минулий рік» in Ukrainian — the value becomes the key of a period, which means the same tomorrow.
 
-It needs `DateFormatterProvider` above it, and throws without it.
+**The time zone** is the property `timeZone`, or the one of `DateFormatterProvider`; where neither is set, the device's. The whole picker is in it: the text of its field, the hours and the calendars of its panel with the day they mark as today, and the semantic periods. This document calls it the tenant's zone.
 
 ## Examples
 
@@ -71,10 +71,10 @@ It takes the properties of `FormField` — `label`, `helperText`, `errorMessage`
 | `periods` | `true \| readonly SemanticPeriod[]` | — | The semantic periods in the panel: `true` is the whole list, an array is a list of one's own in its order. Without it the picker works with a pair of dates only |
 | `value` | without `periods`, `DateTimeRange \| null`; with `periods`, `DateTimeRangeValue \| null` | — | The pair `[IsoDateTime, IsoDateTime]`, or with `periods` also the key of a `SemanticPeriod`. Strings are not taken: brand them with `toIsoDateTime` |
 | `onChange` | `(value) => void` | — | The type of the value is the one of `value`. A period chosen comes as its key; if a date or a time was corrected after the choice, as a pair |
-| `timeZone` | `string` | the zone of `DateFormatterProvider` | The IANA time zone of the wall clock, and of the text of the field |
+| `timeZone` | `string` | the zone of `DateFormatterProvider` | The IANA time zone of the wall clock, of the text of the field, of the today of the calendars and of the semantic periods |
 | `minDate` | `IsoDateTime \| null` | — | The earliest day: compared as the calendar day of the moment in the tenant's zone |
 | `maxDate` | `IsoDateTime \| null` | — | The latest day: compared as the calendar day of the moment in the tenant's zone |
-| `disabledDates` | `(date: Date) => boolean` | — | Disables more days; the `Date` is a calendar day in the tenant's zone |
+| `disabledDates` | `(date: Date) => boolean` | — | Disables more days; the `Date` is a cell of the calendar, whose year, month and day are the ones on it, not a moment: `node_modules/@verstat/ui/docs/components/calendar-grid.md` |
 | `maxRangeDays` | `number` | `0` | The greatest width of a period in calendar days; `0` is no limit |
 | `minuteStep` | `1 \| 5 \| 10 \| 15 \| 30` | `15` | The step of the minutes in both fields of the time. `1` is any minute, for a time recorded as it happened |
 | `defaultStartTime` | `TimeString` | `"00:00"` | The time of the start for an empty value |
