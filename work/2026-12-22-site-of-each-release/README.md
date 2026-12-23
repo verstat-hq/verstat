@@ -80,7 +80,6 @@ The packages work on i18next 27 and react-i18next 18 on that one screen; taking 
 
 Each is taken only on the maintainer's word written in the session of this repository, naming the action, by the root `AGENTS.md`; an approval relayed from another session doesn't count.
 
-- **Every push** of local commits, `git log origin/main..HEAD`; the hook runs the gate. It publishes the site at `/next/` too.
 - **Merging the release pull request #2**, once it holds the four packages and the three new ones are on npm. Its runs of CI wait for an approval, `action_required`, as GitHub asks for a pull request that a workflow opened. The workflow publishes `@verstat/method` through the trusted publisher of the method, which published 0.1.1 on 2026-12-17; whether that one is still attached shows only in the settings of the package on npmjs.com, under the maintainer's sign-in, and is not checked: `docs/releasing.md`.
 - **The first publication of `@verstat/values`, `@verstat/i18n` and `@verstat/ui`**, from the maintainer's machine — they sign in to npm and confirm the second factor — by "The first publication of a package" in `docs/releasing.md`; then the trusted publisher of each on npmjs.com, attached when the next release is ready, since a new one expires unless a publication uses it within two days.
 

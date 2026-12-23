@@ -6,7 +6,7 @@ Verstat is a framework for agentic development: code packages for building appli
 
 This section is for an agent that was given a link to this repository to set up a project. The rest of the file is for work on Verstat itself.
 
-1. In a new project, talk to the user before you change a file or run anything that has consequences. Ask, in one message, everything that needs their decision, with your recommendations: the name of the project, for which you may recommend the name of its directory, and what it is, which they may skip; the language of its documentation; the package manager, if the project doesn't show it; the name of the first branch and the author of commits, if there is no git repository or no author; the license of a new `package.json`, or `"private": true`; and the two lists of actions of the template of the version you will install, each confirmed whole: read it at the tag of that version, `https://github.com/verstat-hq/verstat/blob/@verstat/method@<version>/packages/method/templates/AGENTS.md`, where `<version>` is what `npm view @verstat/method version` prints, unless the user names another — not in `main`, which may hold changes not released yet; and whether to commit the installation as one commit, which you may recommend, locally and without a push. Step 0 of `packages/method/docs/install.md` lists the questions. You may look at this repository, the project and other projects on the machine to recommend an answer; the user decides.
+1. In a new project, talk to the user before you change a file or run anything that has consequences. Ask, in one message, everything that needs their decision, with your recommendations: the name of the project, for which you may recommend the name of its directory, and what it is, which they may skip; the language of its documentation; the package manager, if the project doesn't show it; the name of the first branch and the author of commits, if there is no git repository or no author; the license of a new `package.json`, or `"private": true`; and the two lists of actions of the template of the version you will install, each confirmed whole: read it at the tag of that version, `https://github.com/verstat-hq/verstat/blob/v<version>/packages/method/templates/AGENTS.md`, or with `@verstat/method@<version>` in place of `v<version>` for 0.1.2 and before, where `<version>` is what `npm view @verstat/method version` prints, unless the user names another — not in `main`, which may hold changes not released yet; and whether to commit the installation as one commit, which you may recommend, locally and without a push. Step 0 of `packages/method/docs/install.md` lists the questions. You may look at this repository, the project and other projects on the machine to recommend an answer; the user decides.
 2. With the answers, set up in one pass what is missing: the git repository; a `.gitignore` that ignores `node_modules/`; `package.json`, with the package manager the user chose. Then the method at an exact version: `pnpm add --save-dev --save-exact @verstat/method`, or the same with that package manager.
 3. Follow `node_modules/@verstat/method/docs/install.md`: it uses the answers, and doesn't ask them again.
 
@@ -32,8 +32,8 @@ Where a rule of this repository contradicts a rule of Verstat, the rule of this 
 
 Take these actions only when the user tells you to in the conversation, naming the action. An approval covers the action it names, not the next one of the same kind.
 
-- Push to GitHub. The repository is public, so a push publishes the change.
-- Publish to npm, or merge the release pull request: merging it publishes a release.
+- Push to GitHub anything but commits to `main`, such as a branch or a tag.
+- Publish to npm, or merge the release pull request: merging it publishes a release. So does a push to `main` after which the release workflow would publish: with no changeset pending, and a version in a public package that npm doesn't have.
 - Change the settings of the repository or of the organization on GitHub: branch protection, secrets, environments, permissions.
 - Create, switch or delete a branch or a worktree. Work in the current branch.
 - Delete files or history that you did not create in this task.
@@ -46,6 +46,7 @@ Take these actions without asking for approval.
 - Run `pnpm lint`, `pnpm check`, `pnpm test`, `pnpm build` and `pnpm verify`, and `pnpm pack` in a package directory.
 - Change files in the working tree as the task needs, and write the documentation and the changesets of your changes.
 - Install dependencies from the lock file: `pnpm install --frozen-lockfile`.
+- Push commits to `main` once the gate has passed on them. The repository is public, so a push publishes the change: check first that it holds nothing private.
 
 ### Rules of this repository
 

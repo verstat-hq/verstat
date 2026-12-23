@@ -25,6 +25,7 @@ The rules of git of the framework itself; projects on Verstat don't get them. Wh
 - One commit, one part of the work that makes sense on its own: the code together with its documents and its tests. The maps that `verstat map` rebuilt go into the same commit.
 - The body says why, when the title doesn't show it. A commit of an agent ends with the trailer `Co-Authored-By`.
 - Commits don't set the version: the changeset does, `docs/releasing.md`. The format is there to read the history by.
+- Commits go to `main` without asking the user, once the gate has passed on them; any other push, and a push that would publish to npm, only on the user's word, as the lists of actions in `AGENTS.md` say.
 
 ## Tags and GitHub releases
 
@@ -65,6 +66,8 @@ Enabled the same way on 2026-12-23, for the site of the framework ([0056](decisi
 - the environment `github-pages`, which GitHub made with it: only `main` may deploy to Pages;
 - the ruleset `site-builds`, on `refs/heads/site-builds`: no deleting the branch, and no force push. Creating it and adding to it are not restricted: the workflow that publishes the site does both.
 
-Not enabled yet: a ruleset for the common tags, on `refs/tags/v*`, with the same rules as `release tags`. It is needed before the release of 0.1.3, the first with such a tag.
+Enabled the same way on 2026-12-23, for the one tag of a release ([0024](decisions/0024-git.md)):
+
+- the ruleset `common release tags`, on `refs/tags/v*`: no deleting a tag, and no moving it. Creating one is not restricted: the release workflow creates them.
 
 Not decided yet: which checks are required before a merge, and who merges.
