@@ -56,8 +56,8 @@ import { FileText, MoreHorizontal } from "@verstat/ui/icons";
 
 | Property | Type | Default | Meaning |
 |---|---|---|---|
-| `title` | `string` | — | The title |
-| `subtitle` | `string` | — | The subtitle |
+| `title` | `string` | — | The title, in one line: a longer one ends in an ellipsis |
+| `subtitle` | `string` | — | The subtitle, in one line too |
 | `avatar` | `ReactNode` | — | An avatar or an icon on the left |
 | `action` | `ReactNode` | — | An action on the right |
 
@@ -81,6 +81,8 @@ Takes the standard `HTMLAttributes<HTMLDivElement>`.
 | `position` | `"top" \| "inline"` | `"top"` | The position |
 
 With `position="top"`, the media goes full-bleed to the edges of the card and compensates the card's current `padding` by itself, through a context: the image is flush with the edges at any `padding`.
+
+`Card.Media` is for photos, and cuts them: the image takes the whole width of its place and the `height` given, keeps its proportions, and what doesn't fit is cut off evenly on both sides, as `object-fit: cover` does. A picture that has to be seen whole, such as a logo, a diagram or a scan of a document, goes into `Card.Content` as an `<img>` of your own.
 
 `cardVariants` gives the classes of the variants and the paddings.
 

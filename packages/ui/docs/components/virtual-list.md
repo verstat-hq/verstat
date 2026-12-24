@@ -136,7 +136,7 @@ Its own:
 - **The height is in pixels, not in lines of text:** a card doesn't stand on a grid, and the density doesn't apply to the list.
 - **The slot draws everything itself**, the areas to press included; the list has no events of rows. A row is a frame of the height `rowHeight` that clips: a card taller than promised doesn't run over the next one.
 - **The highlight of a row by `scrollToKey(key, { highlight: true })`** is as in the table: the primary color, transparent, over the row holds and fades in 1.8 s. The slot draws the card, so the layer is rounded like a container.
-- **The header of a group:** the list gives the frame (the indent by level, the arrow), the consumer gives the content. A header that collapses is a button with `aria-expanded`: the list has no keyboard by rows of its own, and a group can be expanded by tabbing.
+- **The header of a group:** the list gives the frame (the indent by level, the arrow), the consumer gives the content, in one line: a longer text ends in an ellipsis. A header that collapses is a button with `aria-expanded`: the list has no keyboard by rows of its own, and a group can be expanded by tabbing.
 - **The markup is `ul` and `li`**, with `aria-setsize` and `aria-posinset` for the whole set: the markup holds only the visible window.
 
 ## Decisions the code doesn't show

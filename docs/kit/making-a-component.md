@@ -1,7 +1,7 @@
 ---
 type: guide
-description: How a component of the kit, @verstat/ui, is made in this repository — the boundary by the four questions first; the anatomy, for which one looks in Vuetify first, the parts of a component, their names and their paddings, with the three parts of the windows and where they depart from it; the prohibitions, from the roles of the kit instead of raw colors and radii, texts from the props or the kit's dictionary, no outer margin, semantics and a touch area of 44 px, native attributes and forwardRef, one component to a file, to the portal of a panel inside a modal; the folders, the steps, a sample component, and its document, checklist and stand. Read before adding a component to the kit or changing one.
-related: [docs/kit/README.md, docs/kit/stands.md, docs/package-boundaries.md, docs/decisions/0034-strings-of-the-kit.md, docs/decisions/0043-package-boundaries.md, docs/decisions/0045-design-system.md]
+description: How a component of the kit, @verstat/ui, is made in this repository — the boundary by the four questions first; the anatomy, for which one looks in Vuetify first, the parts of a component, their names and their paddings, with the three parts of the windows and where they depart from it; the prohibitions, from the roles of the kit instead of raw colors and radii, texts from the props or the kit's dictionary, no outer margin, semantics and a touch area of 44 px, native attributes and forwardRef, one component to a file, the portal of a panel inside a modal, to the content of a product shown as it is; the folders, the steps, with a check on content that isn't yours, a sample component, and its document, checklist and stand. Read before adding a component to the kit or changing one.
+related: [docs/kit/README.md, docs/kit/stands.md, docs/finishing-a-task.md, docs/package-boundaries.md, docs/decisions/0034-strings-of-the-kit.md, docs/decisions/0043-package-boundaries.md, docs/decisions/0045-design-system.md, docs/decisions/0058-own-logo-of-a-product.md]
 ---
 
 # Making a component of the kit
@@ -66,6 +66,10 @@ Where the windows depart from Vuetify:
    <div ref={setAnchor}>{trigger}</div>
    <Popover.Portal container={portalContainer}>…</Popover.Portal>
    ```
+8. **What a product gives is shown as it is.** A picture, a logo, an icon or a text that a product passes in is not distorted, not recolored and not cut. The kit sets its size and its place, and fits it into them whole. When something doesn't fit, the component is mended: its document doesn't ask the product for a picture of another format or with other margins, or for a shorter text. The maintainer, of a logo, on 2026-12-24: "a project may give any icon, logo, picture. Your task is to put it in its place right, without changing it" ([0058](../decisions/0058-own-logo-of-a-product.md)). An exception is made on purpose, and the document of the component says what it does to the content. The exceptions there are:
+   - the one-color `mark` of `Logo`, which the kit colors: it is asked for as such;
+   - `Card.Media`, which cuts a photo to its height;
+   - a name in a place of one line, such as a title of `Card.Header`, an item of the navigation, an option and the value of `Select`, a cell of `Table` or the value of `Chip`, which ends in an ellipsis when it is too long.
 
 ## The folders
 
@@ -98,7 +102,8 @@ A component's directory holds the component, `<Component>.tsx`, its export, `ind
 6. Write its description, `packages/ui/docs/components/<name>.md`, `type: component`, by the template of the method, `packages/method/templates/documents/component.md`: its purpose, its examples, its properties, its variants; then run `verstat map`.
 7. Write its checklist of manual testing, `docs/kit/manual-tests/<component>.md`, if a test in code can't hold its behavior: the keyboard of a phone, gestures, the scrolling of a page.
 8. Its stand is its tab in its group on the framework's site, `site/src/pages/kit/<group>/`, made or changed in the same commit as the component: a header with `component` that links to its document, its showcase, and the cases its checklist needs ([the stands](stands.md)).
-9. Run `pnpm verify`.
+9. If it takes content of a product — a picture, an icon, a text — check it on content that isn't yours, not only on what the stand shows. The pictures: other proportions and formats, a tiny one and a huge one, an SVG without a `viewBox`, one that doesn't load. The text: a very long one, with a word that has no place to break. And nothing given at all. In both themes, in every state and layout of the component, in Chrome and in WebKit. What it has to stand goes into its checklist, as case 7 of [Logo](manual-tests/logo.md).
+10. Run `pnpm verify`, and finish the task as [finishing a task](../finishing-a-task.md) says.
 
 ## A sample component
 

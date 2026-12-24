@@ -40,7 +40,7 @@ import { MobileTopHeader } from "@verstat/ui";
 ## Behavior
 
 - **The button `☰`** opens the system menu at once.
-- **The label of the current section** stands in the middle, as text, with no dropdown. There is no switcher of workspaces here: it lives in the system menu, and only there.
+- **The label of the current section** stands in the middle, as text, with no dropdown; one too long for the room left ends in an ellipsis. There is no switcher of workspaces here: it lives in the system menu, and only there.
 - **The right part**, `trailing`, stands at the right, in the height of the header; what is wider than the room left is cut. Without it, a spacer as wide as `☰` stands in its place and keeps the label in the middle; with it, the spacer goes, and the label is no longer exactly in the middle.
 - **No search of the frame.** An application that searches puts the button of its search into `trailing`: a button that looks working and searches nothing promises a function that isn't there.
 - The button `☰` is labeled for a screen reader by `nav.openSystemMenu` of the kit's dictionary.

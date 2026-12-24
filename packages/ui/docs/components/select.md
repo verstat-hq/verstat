@@ -146,7 +146,9 @@ The action is **nameless in its meaning**: the component doesn't know whether it
 
 ## Virtualization
 
-The list is rendered by `@tanstack/react-virtual`: only the visible rows are in the DOM. No pagination on the server is needed: the size of the list is limited by the data, not by the rendering. The height of a row is measured as it is, so a second line (`itemCaption`) and wrapped text don't break the positions.
+The list is rendered by `@tanstack/react-virtual`: only the visible rows are in the DOM. No pagination on the server is needed: the size of the list is limited by the data, not by the rendering. The height of a row is measured as it is, so a second line (`itemCaption`) doesn't break the positions.
+
+The label of an option and its second line take one line each, and so does the chosen value in the field: a longer text ends in an ellipsis.
 
 ## The keyboard
 

@@ -85,6 +85,8 @@ const workspaces: NavWorkspaceItem[] = [
 
 An icon is a component, such as an icon of `@verstat/ui/icons`: `icon: CalendarDays`.
 
+A name takes one line, and one too long for its place ends in an ellipsis: in the side panel, in the header, the bottom navigation and the system menu of a phone. The narrowest place is the bottom navigation, 64 px.
+
 ## Variants
 
 - **Expanded**, about 256 px wide: the full logo, the top slot, the workspaces, their modules and the tabs of the active module, the bottom slot, and the button that collapses the panel.

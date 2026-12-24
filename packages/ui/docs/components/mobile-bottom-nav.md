@@ -49,5 +49,6 @@ const modules = [
 - **Up to five modules** of the current workspace, with no central button of an action; the modules after the fifth are not shown. A workspace has at most five modules: in development, `AppShell` writes an error to the console for a workspace with more, `node_modules/@verstat/ui/docs/components/app-shell.md`.
 - **The handle `—`** at the top tells the user that the panel can be swiped up. A swipe up of more than 40 px, or a tap on the handle, opens the system menu, `SystemMenuSheet`.
 - **A short vibration** confirms the swipe on a phone that supports it, `navigator.vibrate(15)`.
+- **The name of a module** takes one line of 64 px, and a longer one ends in an ellipsis.
 - **A counter** of `0` is not drawn.
 - The handle is labeled for a screen reader by `nav.openSystemMenuSwipe` of the kit's dictionary.
