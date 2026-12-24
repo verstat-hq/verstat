@@ -12,6 +12,7 @@ import {
 	type MonthCaptionProps,
 	TZDate,
 } from "react-day-picker";
+import { capitalizeFirst } from "../../../utils/capitalize-first.js";
 import { cn } from "../../../utils/cn.js";
 import { useDateFormatter } from "../../../utils/use-date-formatter.js";
 import { IconButton } from "../../actions/IconButton/index.js";
@@ -83,11 +84,15 @@ export function CalendarGrid({
 	);
 
 	// The words of the grid by `Intl`; the consumer's formatters and labels go over them, as they
-	// went over the library's own.
-	const formatters = useMemo(
-		() => ({ ...text.formatters, ...props.formatters }),
-		[text, props.formatters],
-	);
+	// went over the library's own. What is seen on the grid begins with a capital: the weekdays here,
+	// the caption and the months of the overlay below. Not by the class `capitalize`, which raises
+	// every word: «Листопад 2026 Р.».
+	const formatters = useMemo(() => {
+		const merged = { ...text.formatters, ...props.formatters };
+		const formatWeekdayName: typeof merged.formatWeekdayName = (...args) =>
+			capitalizeFirst(merged.formatWeekdayName(...args), activeLocale);
+		return { ...merged, formatWeekdayName };
+	}, [text, props.formatters, activeLocale]);
 	const labels = useMemo(() => ({ ...text.labels, ...props.labels }), [text, props.labels]);
 
 	/* --------------------------------
@@ -255,7 +260,7 @@ export function CalendarGrid({
 		const dummyDate = setMonth(new Date(2026, 0, 1), i);
 		return {
 			index: i,
-			label: text.monthShort(dummyDate),
+			label: capitalizeFirst(text.monthShort(dummyDate), activeLocale),
 		};
 	});
 
@@ -275,7 +280,7 @@ export function CalendarGrid({
 		isSelectorOpen,
 		// The date of a caption is in the zone the grid counts in: the `timeZone` of DayPicker, or
 		// the device's.
-		monthYear: (month) => text.monthYear(month, cellZone),
+		monthYear: (month) => capitalizeFirst(text.monthYear(month, cellZone), activeLocale),
 		isMonthDisabled,
 		onMonthChange: handleMonthChange,
 		onToggleSelector: (year) => {
@@ -329,7 +334,7 @@ export function CalendarGrid({
 							month_grid: "w-full border-collapse space-y-1",
 							weekdays: "flex w-full justify-between mb-1 border-b border-outline-variant/30 pb-1",
 							weekday:
-								"text-on-surface-variant/70 rounded-md w-9 h-7 font-semibold text-[0.75rem] text-center flex items-center justify-center capitalize",
+								"text-on-surface-variant/70 rounded-md w-9 h-7 font-semibold text-[0.75rem] text-center flex items-center justify-center",
 							week: "flex w-full justify-between mt-1",
 							day: cn(
 								"h-9 w-9 text-center text-sm p-0 relative flex items-center justify-center focus-within:relative focus-within:z-20",
@@ -475,7 +480,7 @@ export function CalendarGrid({
 										disabled={isMonthDisabled(selectorYear, index)}
 										onClick={() => handleSelectMonthYear(index)}
 										className={cn(
-											"h-10 rounded-control text-xs font-semibold capitalize transition-colors cursor-pointer flex items-center justify-center",
+											"h-10 rounded-control text-xs font-semibold transition-colors cursor-pointer flex items-center justify-center",
 											"disabled:opacity-[0.38] disabled:pointer-events-none",
 											isCurrentSelectedMonth
 												? "bg-primary text-on-primary shadow-elevation-1"
@@ -561,7 +566,7 @@ interface GridCaption {
 	numberOfMonths: number;
 	/** Whether the overlay of the month and the year is open */
 	isSelectorOpen: boolean;
-	/** The month and the year of a caption, in the language of the grid */
+	/** The month and the year of a caption, in the language of the grid, with a capital at the start */
 	monthYear: (month: Date) => string;
 	/** Whether a whole month is beyond the range */
 	isMonthDisabled: (year: number, monthIndex: number) => boolean;
@@ -631,7 +636,7 @@ function GridMonthCaption({ calendarMonth }: MonthCaptionProps): React.ReactElem
 				<button
 					type="button"
 					onClick={() => caption.onToggleSelector(calendarMonth.date.getFullYear())}
-					className="h-8 px-3 rounded-pill inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-on-surface capitalize cursor-pointer transition-colors hover:bg-on-surface/8 active:bg-on-surface/12"
+					className="h-8 px-3 rounded-pill inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-on-surface cursor-pointer transition-colors hover:bg-on-surface/8 active:bg-on-surface/12"
 				>
 					<span>{monthLabel}</span>
 					<ChevronDown
@@ -642,7 +647,7 @@ function GridMonthCaption({ calendarMonth }: MonthCaptionProps): React.ReactElem
 					/>
 				</button>
 			) : (
-				<span className="h-8 px-3 inline-flex items-center text-sm font-semibold text-on-surface capitalize">
+				<span className="h-8 px-3 inline-flex items-center text-sm font-semibold text-on-surface">
 					{monthLabel}
 				</span>
 			)}

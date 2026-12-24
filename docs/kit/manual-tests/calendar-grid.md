@@ -16,7 +16,7 @@ The component: [CalendarGrid](../../../packages/ui/docs/components/calendar-grid
 | # | What to do | What must happen |
 |---|---|---|
 | 1 | Open an empty field of a date | The calendar on the current month, today's number circled |
-| 2 | Press the caption «Серпень 2026 р.» | The overlay with a grid of 12 months opens, the current one highlighted |
+| 2 | Press the caption «Серпень 2026 р.», its «р.» written small | The overlay with a grid of 12 months opens, the current one highlighted |
 | 3 | In the overlay, press the year | A grid of 12 years opens, the page labeled with its range («2016–2027») |
 | 4 | Turn the grid of years back to 1992–2003 and choose 1993 | Back to the grid of months, the caption «1993» |
 | 5 | Choose a month in the overlay | The overlay closes, the calendar shows the month chosen, the caption with its arrows in place |
@@ -25,8 +25,8 @@ The component: [CalendarGrid](../../../packages/ui/docs/components/calendar-grid
 | 8 | On the page of `CalendarGrid`, turn on «disabled (сьогодні й пізніше закрито)» and press «Сьогодні» | The button is off, today's number is grey, the value doesn't change |
 | 9 | Go with the arrow «›» to August 2026 | The arrow "forward" goes out, "back" is active |
 | 10 | Open the overlay of months on 2026 | вересень–грудень greyed, січень–серпень available, the arrow "forward" of the year greyed |
-| 11 | Press the greyed «вер.» | **Nothing happens:** the overlay stays open, the month doesn't change |
-| 12 | After case 11, choose an available month («трав.») | The month changes, **the caption keeps both arrows and the button of choosing the month** |
+| 11 | Press the greyed «Вер.» | **Nothing happens:** the overlay stays open, the month doesn't change |
+| 12 | After case 11, choose an available month («Трав.») | The month changes, **the caption keeps both arrows and the button of choosing the month** |
 | 13 | Open the grid of years on the page 2016–2027 | 2027 greyed, 2026 available, the arrow "forward" of the page greyed |
 | 14 | Switch the language to English and open the calendar | The names of the months and the weekdays in English, but **the week still starts on Monday** (`Mon Tue Wed…`) |
 | 15 | On a narrow screen (the viewport of a phone), swipe the grid left and right | The month turns (left: the next, right: the previous), the swipe doesn't select the day under the finger, at an edge of the range the turning stops |
@@ -40,6 +40,7 @@ The component: [CalendarGrid](../../../packages/ui/docs/components/calendar-grid
 
 ## Where the cases came from
 
+- **Case 2** — the caption read «Серпень 2026 Р.»: a class of CSS raised the first letter of every word. The words of the grid are written by a function now, held by a unit test in several languages.
 - **Cases 3 and 4** — there was no grid of years at all: a date of birth in 1990 took 36 presses of the arrow.
 - **Cases 10 to 12** — three breakages in a row: the months weren't blocked; a click on a forbidden month led the active month to a September that isn't drawn, and the caption lost all its controls.
 - **Case 6** — the view of the grid of years stayed on at the next opening.

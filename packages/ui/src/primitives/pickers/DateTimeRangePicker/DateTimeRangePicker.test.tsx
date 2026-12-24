@@ -106,7 +106,7 @@ describe("DateTimeRangePicker — today in the zone of the picker", () => {
 			{ wrapper: InKyiv },
 		);
 
-		expect(screen.getByText("липень 2026 р.")).toBeDefined();
+		expect(screen.getByText("Липень 2026 р.")).toBeDefined();
 		expect(markedDays(container)).toEqual(["2026-07-31"]);
 	});
 
@@ -136,6 +136,6 @@ describe("DateTimeRangePicker — today in the zone of the picker", () => {
 			</EnvironmentContext.Provider>,
 		);
 
-		expect(screen.getByText("серпень 2026 р.")).toBeDefined();
+		expect(screen.getByText("Серпень 2026 р.")).toBeDefined();
 	});
 });

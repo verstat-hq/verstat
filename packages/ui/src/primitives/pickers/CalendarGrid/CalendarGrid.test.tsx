@@ -147,9 +147,9 @@ describe("CalendarGrid — the words of the grid in its language", () => {
 		expect(weekdayLabels(container)[0]).toBe("понеділок");
 		expect(screen.getByRole("button", { name: "вівторок, 15 липня 2025 р." })).toBeDefined();
 
-		fireEvent.click(screen.getByText("липень 2025 р."));
+		fireEvent.click(screen.getByText("Липень 2025 р."));
 
-		expect(screen.getByRole("button", { name: "січ." })).toBeDefined();
+		expect(screen.getByRole("button", { name: "Січ." })).toBeDefined();
 	});
 
 	it("a language outside the kit's dictionaries, such as kk, works", () => {
@@ -256,6 +256,66 @@ describe("CalendarGrid — the words of the label of a day in the language of th
 		expect(container.querySelector('td[data-day="2025-07-16"]')?.getAttribute("aria-label")).toBe(
 			"Сьогодні, середа, 16 липня 2025 р.",
 		);
+	});
+});
+
+/**
+ * The capital at the start of the caption, of a weekday and of a month of the overlay.
+ *
+ * Written after a defect: the class `capitalize` raised the first letter of every word, and the
+ * caption read «Листопад 2026 Р.» in Ukrainian and "Noviembre De 2026" in Spanish.
+ */
+describe("CalendarGrid — a capital only at the start of its text", () => {
+	const NOVEMBER_2026 = new Date(2026, 10, 1);
+
+	const renderIn = (locale: string, numberOfMonths = 1) =>
+		render(
+			<CalendarGrid
+				mode="single"
+				selected={undefined}
+				onSelect={vi.fn()}
+				locale={locale}
+				numberOfMonths={numberOfMonths}
+				defaultMonth={NOVEMBER_2026}
+			/>,
+			{ wrapper: Providers },
+		);
+
+	it.each([
+		["uk", "Листопад 2026 р.", "Грудень 2026 р."],
+		["ru", "Ноябрь 2026 г.", "Декабрь 2026 г."],
+		["es", "Noviembre de 2026", "Diciembre de 2026"],
+		["en", "November 2026", "December 2026"],
+		// The text begins with the year, and the month inside it is written small.
+		["kk", "2026 ж. қараша", "2026 ж. желтоқсан"],
+		// Georgian writes no capital at the start of a word.
+		["ka", "ნოემბერი, 2026", "დეკემბერი, 2026"],
+	])("the captions of two months in %s", (locale, first, second) => {
+		renderIn(locale, 2);
+
+		// The first is the button of the overlay, the second is only a text.
+		expect(screen.getByRole("button", { name: first })).toBeDefined();
+		expect(screen.getByText(second)).toBeDefined();
+	});
+
+	it("the weekdays, and the months of the overlay", () => {
+		// Mongolian writes a short month in two words, "11-р сар".
+		const { unmount } = renderIn("mn");
+		fireEvent.click(screen.getByText("2026 оны арван нэгдүгээр сар"));
+		expect(screen.getByRole("button", { name: "11-р сар" })).toBeDefined();
+		unmount();
+
+		const { container } = renderIn("uk");
+		expect(container.querySelector("thead th")?.textContent).toBe("Пн");
+		fireEvent.click(screen.getByRole("button", { name: "Листопад 2026 р." }));
+		expect(screen.getByRole("button", { name: "Лист." })).toBeDefined();
+	});
+
+	it("no class raises the letters of the grid", () => {
+		const { container } = renderIn("uk", 2);
+		fireEvent.click(screen.getByRole("button", { name: "Листопад 2026 р." }));
+
+		expect(container.innerHTML).not.toMatch(/\bcapitalize\b/);
 	});
 });
 

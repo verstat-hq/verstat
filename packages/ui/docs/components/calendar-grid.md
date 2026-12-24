@@ -53,10 +53,12 @@ The names of the months and the weekdays, the caption of a month, the months of 
 
 What `Intl` writes, for example:
 
-- the caption of a month, with the mark of the year in some languages: «грудень 2026 р.» in Ukrainian, «декабрь 2026 г.» in Russian, "December 2026" in English;
-- the weekdays of the header, by their short names: "Mon Tue Wed" in English, «пн вт ср» in Ukrainian;
-- the short months of the overlay: «бер.», «вер.», «лист.» in Ukrainian;
+- the caption of a month, with the mark of the year in some languages: «Грудень 2026 р.» in Ukrainian, «Декабрь 2026 г.» in Russian, "December 2026" in English;
+- the weekdays of the header, by their short names: "Mon Tue Wed" in English, «Пн Вт Ср» in Ukrainian;
+- the short months of the overlay: «Бер.», «Вер.», «Лист.» in Ukrainian;
 - the label of a day, the full date: "Monday, December 21, 2026", «понеділок, 21 грудня 2026 р.».
+
+The first three begin with a capital, by the rules of the language: only the first letter of the text, so the mark of the year stays small, and a text that begins with a digit, such as «2026 ж. желтоқсан» in Kazakh, stays as `Intl` gives it. The labels for screen readers are as `Intl` gives them.
 
 The label of today and of a selected day wraps its full date in the words of the kit, `ui:calendar.todayDate` and `ui:calendar.selectedDate`: "Today, Monday, December 21, 2026, selected", «Сьогодні, понеділок, 21 грудня 2026 р., обрано». In a grid without a mode, whose days are not buttons, the label of the cell of today has the first of them. The words of `react-day-picker` itself are English in every language, so the grid doesn't take them.
 
