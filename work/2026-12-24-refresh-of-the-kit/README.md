@@ -17,6 +17,7 @@ The maintainer's words of 2026-12-24, retold:
 - Record the research first. Then look, as a separate step, at what the kit has now, which approaches are written down, whether a project that builds on the kit needs guidance, and what in the kit has to be refreshed.
 - This is not a decision to make everything anew, though large changes are possible: that is to be seen.
 - The first thing they don't like is the answer to a press. They like the ripple of Vuetify: at every press it is clear what was pressed, at once. The kit has nothing like it. It is one example; the analysis has to go deep.
+- After trying the answers to a press by hand: each of them has a right to exist. And a card has to be among what is tried, since it matters much: with a picture, a text and buttons of its own, such as three dots and actions below, while the whole card is clickable too and leads somewhere, to a passport or a preview.
 
 Out of this task until the maintainer decides: any change of the code of the kit.
 
@@ -27,12 +28,13 @@ The research and the audit are done, and the maintainer hasn't chosen yet. In fo
 - The research: [design systems](../../docs/research/design-systems/README.md), with the trial of three looks, and [the answer to a press](../../docs/research/press-feedback.md), with the measurements of the kit.
 - The state of the kit, element by element: [the audit](../../docs/research/kit-audit.md).
 
-**The trial of the answer to a press,** made on 2026-12-24 for the maintainer to press on a phone: one screen, with buttons, rows, chips, switches, a calendar and a bottom navigation, that answers in four ways, each in three strengths, 10, 17 and 25 % of `currentColor`. The ways are the kit as it is, a wave from the finger, an even layer, and the layer with separate buttons shrinking to .97. The page is outside the repository, and nothing is chosen yet. What its mechanism showed, in Chrome with the emulation of a phone and in Safari of iOS 27.0 on the simulator:
+**The trial of the answer to a press,** made on 2026-12-24 for the maintainer to press on a phone: one screen, with buttons, rows, chips, switches, a calendar, a bottom navigation and clickable cards with buttons of their own, that answers in four ways, each in three strengths, 10, 17 and 25 % of `currentColor`. The ways are the kit as it is, a wave from the finger, an even layer, and the layer with separate buttons shrinking to .97. The page is outside the repository, and nothing is chosen yet. What its mechanism showed, in Chrome with the emulation of a phone and in Safari of iOS 27.0 on the simulator:
 
 - One set of listeners on the document serves every pressed element, by a `data-` attribute; the element draws nothing itself.
 - On a button the answer starts with the finger down. A row or a chip waits 80 ms, so a scroll that starts on it lights nothing; a touch shorter than that is answered when the finger leaves.
 - However short the touch, the answer stays 200 to 320 ms and then fades. At the middle strength a filled button reaches a ΔE of 17 to 22 and is seen for about 0.3 to 0.5 s; the kit's own was never seen.
 - A scroll event can cancel the wait of a touch that still ends in a click, and then the answer is lost: the click has to bring it back.
+- A clickable card with buttons on it works when the card is not a button around buttons: its title is the button, stretched over the card by a pseudo-element, and the other buttons lie above it. A press then answers on the innermost pressed element alone, the card's layer lies under its buttons, and Enter on a button of the card does only what the button says. The price is that the text of the card can't be selected.
 
 ## Findings
 
@@ -40,7 +42,7 @@ The research and the audit are done, and the maintainer hasn't chosen yet. In fo
 
 1. **The answer to a press is missing, as the maintainer says.** 55 of 95 measured elements don't change when pressed on a phone: the bottom navigation, the side panel, tabs, choices, groups, columns of time. The main button changes only its shadow. Where there is a change, it takes 200 ms to come, longer than a short touch. Decision 0045 promises layers of states for a press; the code gives them to the outlined and text buttons and a few others.
 2. **There is no place to add it once.** 63 `<button>` in 32 files each draw their own states. The windows and `PickerWrapper` draw their buttons by hand, beside `Button`.
-3. **Defects of behavior, whatever the look.** Checked in a browser: the focus is lost after `Modal`, `SideDrawer` and `Confirm` close; the pickers of a date, a time and a duration don't open from the keyboard, nor by a click on their icons on a desktop; two quick touches on a `Button` select its text on an iPhone. Read in the code: a disabled picker can be cleared; `FormShell` with only a primary action has no way out but saving; a click on a button in a cell also opens the row; `required` doesn't reach the field; `BottomSheet` reports the end of its exit at its start.
+3. **Defects of behavior, whatever the look.** Checked in a browser: the focus is lost after `Modal`, `SideDrawer` and `Confirm` close; the pickers of a date, a time and a duration don't open from the keyboard, nor by a click on their icons on a desktop; two quick touches on a `Button` select its text on an iPhone. Checked by a test in a simulated DOM: in a `Card` with `interactive`, a click on a button inside also fires the click of the card, and Enter on that button fires only the card's, while the button does nothing; the document of `Card` shows such a card as its example. Read in the code: a disabled picker can be cleared; `FormShell` with only a primary action has no way out but saving; a click on a button in a cell also opens the row; `required` doesn't reach the field; `BottomSheet` reports the end of its exit at its start.
 4. **A phone gets the sizes of a desktop.** `Button`, the fields and the buttons of windows are 40 px, the days of the calendar 36, the rows of choices about 30, the columns of time 32. No control changes its height by the layout.
 5. **The same thing is drawn in several ways:** 12 sizes of text with no scale, five looks of the focus, three opacities of a disabled element, five looks of a floating panel, three of a segmented control, six of a counter. The curves of motion are declared, and no component takes them. Nothing follows the setting of reduced motion.
 6. **The look the maintainer leaned away from is the kit's:** thin borders around everything, grey containers darker than the ground. The third look of the trial has the reverse, white panels on a tinted ground. Rows of 36 px are there already, as `density="compact"` of `Table`.
@@ -49,7 +51,7 @@ The research and the audit are done, and the maintainer hasn't chosen yet. In fo
 
 ## The parts of the work, in the proposed order
 
-1. **The answer to a press.** One shared mechanism for everything that is pressed, by which each component stops drawing its own states: it answers in the frame of the touch, stays seen for about 250 ms however short the touch, doesn't light a row while the page scrolls, and is quieter under reduced motion. The shape of it, a wave from the finger or an even layer with a slight shrink, is chosen by feel on a phone. The hand-made buttons of the windows become `Button`.
+1. **The answer to a press.** One shared mechanism for everything that is pressed, by which each component stops drawing its own states: it answers in the frame of the touch, stays seen for about 250 ms however short the touch, doesn't light a row while the page scrolls, answers on the innermost pressed element alone, as on a button of a clickable card, and is quieter under reduced motion. The shape of it, a wave from the finger or an even layer with a slight shrink, is chosen by feel on a phone. The hand-made buttons of the windows become `Button`.
 2. **The defects** of finding 3. They need no choice of a look, and can go beside the first part.
 3. **The foundation of the look:** the tokens of the ground and the panels, `success` with its container, a scale of text, one focus, one opacity of a disabled element, durations, sizes that grow on a phone. Then the components take them, a group at a time. It needs the maintainer's choice of the look, and a decision that changes 0045.
 4. **The missing components,** by what a screen needs first: a toast with an undo, a menu, an item of a list, a status with a name, an empty state, a skeleton, an avatar, a header of a page, a selection of rows.
@@ -58,7 +60,7 @@ The research and the audit are done, and the maintainer hasn't chosen yet. In fo
 
 ## Questions for the maintainer
 
-- The shape of the answer to a press: a wave, an even layer, or both, tried by hand on a phone.
+- The shape of the answer to a press: one for the kit, or a setting by which a product chooses a wave, an even layer or the layer with a shrink, and which of them is the default.
 - Whether the third look of the trial becomes the direction of the kit.
 - Whether the defects are fixed now, apart from the refresh.
 
