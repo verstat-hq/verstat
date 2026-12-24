@@ -1,0 +1,1 @@
+import{Nn as e,i as t,wt as n}from"./index-DNhkuvmf.js";var r=e();function i({items:e,ordered:i=!1}){return(0,r.jsx)(i?`ol`:`ul`,{className:n(`space-y-1.5 pl-5 text-on-surface leading-relaxed`,i?`list-decimal`:`list-disc`),children:e.map((e,n)=>(0,r.jsx)(`li`,{children:(0,r.jsx)(t,{text:e})},n))})}export{i as t};

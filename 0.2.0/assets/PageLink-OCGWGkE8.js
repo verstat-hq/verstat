@@ -1,0 +1,1 @@
+import{Nn as e,u as t}from"./index-DNhkuvmf.js";var n=e();function r({to:e,children:r}){return(0,n.jsx)(t,{to:e,className:`font-semibold text-primary underline-offset-4 hover:underline focus-visible:underline`,children:r})}export{r as t};

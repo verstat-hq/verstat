@@ -1,0 +1,1 @@
+var e;(function(e){e.InvalidDuration=`INVALID_DURATION`,e.InvalidWeek=`INVALID_WEEK`,e.InvalidMoney=`INVALID_MONEY`})(e||={});export{e as t};
