@@ -3,6 +3,7 @@ import { Button, Card } from "@verstat/ui";
 import { ComponentShowcase, type ShowcaseControl } from "../../../showcase/ComponentShowcase";
 import { ShowcasePanel } from "../../../showcase/ShowcasePanel";
 import { StandHeader } from "../../../showcase/StandHeader";
+import { CardListExample } from "./card/CardListExample";
 
 // The labels of the settings are the names of the props: they aren't translated, and the set
 // doesn't depend on the language.
@@ -88,6 +89,10 @@ export default function CardStand(): React.ReactElement {
 						<p>border outline-variant</p>
 					</Card.Content>
 				</Card>
+			</ShowcasePanel>
+
+			<ShowcasePanel title={t("card.list.title")} lead={t("card.list.lead")}>
+				<CardListExample />
 			</ShowcasePanel>
 		</div>
 	);

@@ -30,6 +30,12 @@
 			"elevated": "With a shadow",
 			"filled": "With a fill",
 			"outlined": "With a border"
+		},
+		"list": {
+			"title": "Clickable cards in a list",
+			"lead": "`Card` with `interactive` as a row of `VirtualList`. Go over the cards by `Tab`: the ring of the focus is seen whole, though the list cuts what goes past the edges of a row.",
+			"label": "Tickets",
+			"last": "Pressed last"
 		}
 	},
 	"alert": {

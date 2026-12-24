@@ -99,7 +99,7 @@ With `position="top"`, the media goes full-bleed to the edges of the card and co
 
 With `interactive`, a press anywhere on the card calls its `onClick`, and the card answers it (`node_modules/@verstat/ui/docs/press.md`). The controls on it — buttons, links, fields — work by themselves: a press on one of them is not a press on the card, with no `stopPropagation`, and neither is a press in a menu that one of them has opened.
 
-- **The card is not a button around its content.** It holds a button of its own, which lies over it without a look and lets the pointer through: the keyboard and a screen reader get it, first in the card, and the controls after it. `Enter` and `Space` press the card, and the ring of the focus goes around the whole of it.
+- **The card is not a button around its content.** It holds a button of its own, which lies over it without a look and lets the pointer through: the keyboard and a screen reader get it, first in the card, and the controls after it. `Enter` and `Space` press the card, and the ring of the focus goes around the whole of it, inside its edges and over its content: a list or an area that scrolls, which cuts what goes past the card, doesn't cut the ring.
 - **Its text can be selected with a mouse,** and selecting it doesn't press the card. On a phone, a finger that is held on the card selects nothing; give `select-text` to what has to be copied there.
 - **Its name** is the title of `Card.Header`, or the text of the whole card without one. With no title, give `aria-label`.
 - **`aria-*`, `role` and `tabIndex` go to that button:** `role="link"` where the press leads to a page, `aria-haspopup="dialog"` where it opens a window. The other attributes and `ref` are the card's: `ref.current.focus()` doesn't focus it.

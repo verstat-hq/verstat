@@ -58,6 +58,21 @@ interface CardProps
 	asChild?: boolean;
 }
 
+/**
+ * The ring of the focus of a clickable card, when the card itself takes it, as a link does.
+ *
+ * It goes along the edges inside the card, not around it: a row of `VirtualList`, or whatever else
+ * the card fills to the edges and that cuts what goes past them, would leave only its corners. And it
+ * is a layer over the content, not an outline of the card: a positioned picture at the edge, such as
+ * one with `absolute inset-0`, would cover an outline.
+ */
+const FOCUS_RING =
+	"focus-visible:outline-none focus-visible:after:pointer-events-none focus-visible:after:absolute focus-visible:after:inset-0 focus-visible:after:rounded-[inherit] focus-visible:after:border-2 focus-visible:after:border-primary";
+
+/** The same ring on the card while its own button has the focus: positioned content would cover one on the button. */
+const COVER_FOCUS_RING =
+	"has-[>[data-press-cover]:focus-visible]:after:pointer-events-none has-[>[data-press-cover]:focus-visible]:after:absolute has-[>[data-press-cover]:focus-visible]:after:inset-0 has-[>[data-press-cover]:focus-visible]:after:rounded-[inherit] has-[>[data-press-cover]:focus-visible]:after:border-2 has-[>[data-press-cover]:focus-visible]:after:border-primary";
+
 /** The attributes that say what a clickable card is and does: they belong to its button, not to the box. */
 function splitAccess(
 	props: React.HTMLAttributes<HTMLDivElement>,
@@ -95,11 +110,7 @@ const ClickableCard = forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivEle
 				<div
 					ref={ref}
 					id={boxId}
-					className={cn(
-						// The ring stands on the box: the box cuts off what goes past its edges.
-						"has-[>[data-press-cover]:focus-visible]:outline-2 has-[>[data-press-cover]:focus-visible]:outline-offset-2 has-[>[data-press-cover]:focus-visible]:outline-primary",
-						className,
-					)}
+					className={cn(COVER_FOCUS_RING, className)}
 					onClick={(event) => {
 						const card = event.currentTarget;
 						if (isOwnControl(event.target, card)) return;
@@ -136,8 +147,7 @@ const CardRoot = forwardRef<HTMLDivElement, CardProps>(
 					{...(interactive && pressable("card"))}
 					className={cn(
 						cardVariants({ variant, padding }),
-						interactive &&
-							"cursor-pointer hover:shadow-elevation-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+						interactive && ["cursor-pointer hover:shadow-elevation-2", FOCUS_RING],
 						className,
 					)}
 					{...props}

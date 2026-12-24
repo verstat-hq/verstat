@@ -52,7 +52,7 @@ Where the windows depart from Vuetify:
 4. **Semantics and access.**
    - Nothing is pressed without its role: a button is a `<button>`; a `div` that is pressed needs a `role`, `tabIndex` and the keys Enter and Space.
    - A button doesn't hold other buttons: a screen reader takes what is inside a button for its text. A surface that is pressed whole and has controls on it is a box with a button of its own over it, as `Card` with `interactive` is.
-   - The ring of the focus is always visible from the keyboard: `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`.
+   - The ring of the focus is always visible from the keyboard: `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`. What fills a list or an area that scrolls to its edges has the ring inside, `focus-visible:-outline-offset-2`, or its container cuts it: a row, the header of a group. Where a product's content reaches the edges too, as in `Card`, the ring is a layer over it, a pseudo-element: positioned content covers an outline.
    - A field has its label bound by `id` and `htmlFor`, and its hint or error by `aria-describedby`, as `FormField` does.
    - A required field has `aria-required`, from its own `required` or from the `FormField` around it: the asterisk is hidden from a screen reader.
    - A field that opens a panel opens it by `Enter`, `Space` and the arrow down, and by a press anywhere on it, its icons included, as `PickerWrapper` does.
