@@ -1,6 +1,6 @@
 import { useTranslation } from "@verstat/i18n";
 import { type CSSProperties, useCallback, useImperativeHandle, useMemo, useRef } from "react";
-import { isTextSelected } from "../../../press/controls.js";
+import { isOwnControl, isTextSelected } from "../../../press/controls.js";
 import { cn } from "../../../utils/cn.js";
 import { OWN_SCREEN_SCROLL } from "../virtual/own-screen-scroll.js";
 import { useRowHighlight } from "../virtual/row-highlight.js";
@@ -296,6 +296,8 @@ export function Table<TRow, THeader = unknown>({
 		if (!target) return;
 		const index = Number(target.dataset.vtIndex);
 		keyboard.focusAt(index);
+		// A button, a link or a field in a cell was pressed, not the row it stands in.
+		if (isOwnControl(event.target, target)) return;
 		// The person was selecting text with the mouse, not pressing the row.
 		if (sequence.kinds[index] === ItemKind.Row && isTextSelected(target)) return;
 		activate(index);

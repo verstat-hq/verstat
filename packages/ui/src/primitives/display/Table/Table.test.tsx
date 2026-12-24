@@ -133,6 +133,71 @@ describe("Table — a click on a row", () => {
 		document.getSelection()?.removeAllRanges();
 	});
 
+	it("isn't a press on a button, a link or a field in its cell", () => {
+		giveHeight();
+		const onRowClick = vi.fn();
+		const onDelete = vi.fn();
+		render(
+			<Table
+				rows={[{ id: "r0", name: "Row 0" }]}
+				rowKey="id"
+				columns={[
+					...columns,
+					{
+						key: "actions",
+						header: "",
+						width: 200,
+						render: () => (
+							<>
+								<button type="button" onClick={onDelete}>
+									<span>Delete</span>
+								</button>
+								<a href="#passport">Passport</a>
+								<input type="checkbox" aria-label="Choose" />
+							</>
+						),
+					},
+				]}
+				onRowClick={onRowClick}
+			/>,
+		);
+
+		fireEvent.click(screen.getByText("Delete"));
+		fireEvent.click(screen.getByRole("link"));
+		fireEvent.click(screen.getByRole("checkbox"));
+		expect(onDelete).toHaveBeenCalledOnce();
+		expect(onRowClick).not.toHaveBeenCalled();
+
+		fireEvent.click(screen.getByText("Row 0"));
+		expect(onRowClick).toHaveBeenCalledOnce();
+	});
+
+	it("isn't a press on a button in the header of a group, which folds the group", () => {
+		giveHeight();
+		const onGroupToggle = vi.fn();
+		const { rows, groups } = grouped(1);
+		render(
+			<Table
+				rows={rows}
+				rowKey="id"
+				columns={columns}
+				groups={groups}
+				renderGroupHeader={(group) => (
+					<>
+						<span>{group.header}</span>
+						<button type="button">Add</button>
+					</>
+				)}
+				onGroupToggle={onGroupToggle}
+			/>,
+		);
+
+		fireEvent.click(screen.getAllByText("Add")[0]!);
+		expect(onGroupToggle).not.toHaveBeenCalled();
+		fireEvent.click(screen.getAllByText("Group 0")[0]!);
+		expect(onGroupToggle).toHaveBeenCalledOnce();
+	});
+
 	it("isn't the end of a selection that began in another row", () => {
 		giveHeight();
 		const onRowClick = vi.fn();

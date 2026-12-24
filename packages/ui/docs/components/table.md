@@ -75,7 +75,7 @@ The table takes the whole rectangle it is given and scrolls inside it on both ax
 | `density` | `"standard"` · `"compact"` | `"standard"` | The preset of density: the paddings and the heights; the font doesn't change. A change keeps the place: the first record under the header |
 | `sort` | `readonly TableSort[]` | — | What the arrows in the header show; the order is the priority of the keys. The number of the priority shows when there is more than one key |
 | `onSortRequest` | `(column, { additive }) => void` | — | A press on the header of a column with `sortable`; `additive`: the press was with Shift. The consumer counts the next state |
-| `onRowClick` | `(row: TRow) => void` | — | A click on a row, or Enter on it. It doesn't fire for the click that ends a selection of text with the mouse; a click on text selected before does. A button in a cell stops the event itself |
+| `onRowClick` | `(row: TRow) => void` | — | A click on a row, or Enter on it. It doesn't fire for the click that ends a selection of text with the mouse; a click on text selected before does. A press on a button, a link or a field in a cell is theirs alone: they need no `stopPropagation` |
 | `activeKey` | `string \| null` | — | The key of the record to highlight, such as the one whose preview is open. All its rows are highlighted |
 | `insets` | `{ top?, bottom? }` | — | How much of the area the consumer covers with its own elements on top of it, px: chips at the top, a toolbar at the bottom. The space is left before the first row and after the last one |
 | `isTopCovered` | `boolean` | `insets.top > 0` | Whether the top is covered now. The header and the sticky headers of groups stand under the covered top |
@@ -83,7 +83,7 @@ The table takes the whole rectangle it is given and scrolls inside it on both ax
 | `groups` | `readonly RowGroup<THeader>[]` | — | The groups in the order they appear, a parent before the nested ones. Without the prop, there is no grouping |
 | `renderGroupHeader` | `(group) => ReactNode` | — | The content of the header of a group. Required together with `groups` |
 | `collapsedGroupKeys` | `ReadonlySet<string>` | — | The collapsed groups: their rows and nested groups are not drawn |
-| `onGroupToggle` | `(key: string) => void` | — | A press on the header of a group, Enter or the arrows on it. Without the prop, the groups don't collapse, and the header has no arrow |
+| `onGroupToggle` | `(key: string) => void` | — | A press on the header of a group, Enter or the arrows on it; a press on a button in the header is the button's alone. Without the prop, the groups don't collapse, and the header has no arrow |
 | `groupDisplay` | `"rows"` · `"column"` | `"rows"` | Where the label of a group stands when there are totals. `"rows"`: a header of two floors — the label across the whole width, and under it the row of totals on the grid of the columns (without `groupTotals`, one floor). `"column"`: a column of the group of its own, the first, stuck to the left — the label in it, the totals in the same row; in the rows of data the column is empty, and it exists only with groups. Both are regular: the consumer chooses which one to show |
 | `groupColumnHeader` | `string` | — | The header of the column of the group with `"column"` |
 | `groupColumnWidth` | `number` | `280` | The width of the column of the group with `"column"`, px |

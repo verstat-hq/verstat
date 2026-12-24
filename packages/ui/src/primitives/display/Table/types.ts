@@ -104,7 +104,10 @@ export interface TableProps<TRow, THeader = unknown>
 	 */
 	onSortRequest?: (column: string, options: { additive: boolean }) => void;
 
-	/** A click on a row, or Enter on the focused one: the table reports which row. */
+	/**
+	 * A click on a row, or Enter on the focused one: the table reports which row. A press on a button,
+	 * a link or a field in a cell is theirs alone.
+	 */
 	onRowClick?: (row: TRow) => void;
 	/**
 	 * The key of the record to show as active, such as the one whose preview is open.
