@@ -47,7 +47,7 @@ It takes the properties of `FormField` — `label`, `helperText`, `errorMessage`
 | `minDate` | `PlainDate \| null` | — | The earliest date: the days before it are disabled, and the overlay of months and years greys what is wholly before it |
 | `maxDate` | `PlainDate \| null` | — | The latest date: the days after it are disabled, and the overlay greys what is wholly after it |
 | `disabledDates` | `(date: Date) => boolean` | — | Disables more days by a function of its own |
-| `clearable` | `boolean` | `false` | A cross in the field, while there is a value, that clears it to `null` |
+| `clearable` | `boolean` | `false` | A cross in the field, while there is a value and the field isn't disabled, that clears it to `null` |
 | `placeholder` | `string` | `ui:datePicker.placeholder` | The text of the empty field |
 | `variant` | `"input" \| "inline"` | `"input"` | `"input"` is a field that opens the calendar; `"inline"` is the bare calendar, which gives out each choice at once |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | The size of the field |

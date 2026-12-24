@@ -16,7 +16,7 @@ import { pressable } from "../../../press/index.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
 import { DateFormatterProvider, useDateFormatter } from "../../../utils/use-date-formatter.js";
-import { FormField, type FormFieldProps } from "../../controls/FormField/index.js";
+import { FormField, type FormFieldProps, useFormField } from "../../controls/FormField/index.js";
 import { Input } from "../../controls/Input/index.js";
 import { CalendarGrid } from "../CalendarGrid/index.js";
 import { plainDateToJsDate } from "../internal/range-draft.js";
@@ -85,12 +85,15 @@ export function DateTimePicker({
 	label,
 	helperText,
 	errorMessage,
-	disabled,
+	disabled: ownDisabled,
 	required,
 	fullWidth,
 	containerClassName,
 	id,
 }: DateTimePickerProps): React.ReactElement {
+	// A field is disabled by the `FormField` around it too.
+	const formField = useFormField();
+	const disabled = ownDisabled || formField?.disabled;
 	const generatedId = useId();
 	// The id given goes to the field, so that a label of the form points at it.
 	const fieldId = id ?? generatedId;
@@ -265,7 +268,8 @@ export function DateTimePicker({
 			onClick={() => !disabled && handleOpenChange(true)}
 			leadingIcon={<CalendarClock className="w-4 h-4 text-on-surface-variant" />}
 			trailingIcon={
-				clearable && value ? (
+				// A button inside the field answers by itself: the field being disabled doesn't stop it.
+				clearable && value && !disabled ? (
 					<button
 						type="button"
 						{...pressable("button")}
@@ -291,6 +295,7 @@ export function DateTimePicker({
 			title={t("dateTimePicker.placeholder")}
 			onApply={handleApply}
 			onRevert={handleRevert}
+			disabled={disabled}
 		>
 			{panel}
 		</PickerWrapper>

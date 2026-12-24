@@ -18,7 +18,7 @@ import { pressable } from "../../../press/index.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
 import { DateFormatterProvider, useDateFormatter } from "../../../utils/use-date-formatter.js";
-import { FormField, type FormFieldProps } from "../../controls/FormField/index.js";
+import { FormField, type FormFieldProps, useFormField } from "../../controls/FormField/index.js";
 import { Input } from "../../controls/Input/index.js";
 import { CalendarGrid } from "../CalendarGrid/index.js";
 import { DatePicker } from "../DatePicker/index.js";
@@ -191,7 +191,7 @@ export function DateTimeRangePicker(props: DateTimeRangePickerProps): React.Reac
 		label,
 		helperText,
 		errorMessage,
-		disabled,
+		disabled: ownDisabled,
 		required,
 		fullWidth,
 		containerClassName,
@@ -201,6 +201,9 @@ export function DateTimeRangePicker(props: DateTimeRangePickerProps): React.Reac
 	// a pair: the type narrows the props, not this call.
 	const emit = onChange as ((next: DateTimeRangeValue | null) => void) | undefined;
 
+	// A field is disabled by the `FormField` around it too.
+	const formField = useFormField();
+	const disabled = ownDisabled || formField?.disabled;
 	const generatedId = useId();
 	// The id given goes to the field, so that a label of the form points at it.
 	const fieldId = id ?? generatedId;

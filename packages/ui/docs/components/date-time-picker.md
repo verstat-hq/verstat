@@ -49,7 +49,7 @@ It takes the properties of `FormField` — `label`, `helperText`, `errorMessage`
 | `maxDate` | `IsoDateTime \| null` | — | The latest moment: its day in the zone of the field and the days before it can be chosen |
 | `disabledDates` | `(date: Date) => boolean` | — | Disables more days by a function of its own |
 | `minuteStep` | `1 \| 5 \| 10 \| 15 \| 30` | `15` | The step of the minutes. `1` means any minute, for a time recorded as it happened rather than scheduled: rounding an event at 14:37 to five minutes already distorts the record |
-| `clearable` | `boolean` | `false` | A cross in the field, while there is a value, that clears it to `null` |
+| `clearable` | `boolean` | `false` | A cross in the field, while there is a value and the field isn't disabled, that clears it to `null` |
 | `placeholder` | `string` | `ui:dateTimePicker.placeholder` | The text of the empty field |
 | `timePickerLabel` | `string` | `ui:dateTimePicker.time` | The title of the block of the time |
 | `variant` | `"input" \| "inline"` | `"input"` | `"input"` is a field that opens the panel; `"inline"` is the bare panel, which gives out each choice at once |

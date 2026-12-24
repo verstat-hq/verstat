@@ -79,7 +79,7 @@ It takes the properties of `FormField` — `label`, `helperText`, `errorMessage`
 | `minuteStep` | `1 \| 5 \| 10 \| 15 \| 30` | `15` | The step of the minutes in both fields of the time. `1` is any minute, for a time recorded as it happened |
 | `defaultStartTime` | `TimeString` | `"00:00"` | The time of the start for an empty value |
 | `defaultEndTime` | `TimeString` | `"23:59"` | The time of the end for an empty value |
-| `clearable` | `boolean` | `false` | A cross in the field, while there is a value, that clears it to `null` |
+| `clearable` | `boolean` | `false` | A cross in the field, while there is a value and the field isn't disabled, that clears it to `null` |
 | `placeholder` | `string` | `ui:dateTimeRangePicker.placeholder` | The text of the empty field |
 | `dateFieldPlaceholder` | `string` | `ui:datePicker.placeholder` | The placeholder of the fields of the date in the head of the panel |
 | `startLabel` | `string` | `ui:dateTimeRangePicker.start` | The label of the start |

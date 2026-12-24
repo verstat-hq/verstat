@@ -43,7 +43,7 @@ It takes the properties of `FormField` — `label`, `helperText`, `errorMessage`
 | `value` | `TimeString \| null` | — | The selected time |
 | `onChange` | `(value: TimeString \| null) => void` | — | Called on "Apply" with the time, and on the cross with `null`; in the variant `"inline"`, on each tap |
 | `minuteStep` | `1 \| 5 \| 10 \| 15 \| 30` | `5` | The step of the minutes in their column. `1` is any minute, for a time recorded as it happened rather than scheduled |
-| `clearable` | `boolean` | `false` | A cross in the field, while there is a value, that clears it to `null` |
+| `clearable` | `boolean` | `false` | A cross in the field, while there is a value and the field isn't disabled, that clears it to `null` |
 | `placeholder` | `string` | `"00:00"` | The text of the empty field |
 | `variant` | `"input" \| "inline"` | `"input"` | `"input"` is a field that opens the panel; `"inline"` is the bare grid, which gives out each tap at once |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | The size of the field |

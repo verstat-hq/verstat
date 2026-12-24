@@ -14,7 +14,7 @@ import { pressable } from "../../../press/index.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
 import { useDateFormatter } from "../../../utils/use-date-formatter.js";
-import { FormField, type FormFieldProps } from "../../controls/FormField/index.js";
+import { FormField, type FormFieldProps, useFormField } from "../../controls/FormField/index.js";
 import { Input } from "../../controls/Input/index.js";
 import { PickerWrapper } from "../PickerWrapper/index.js";
 
@@ -86,13 +86,16 @@ export function DurationPicker({
 	label,
 	helperText,
 	errorMessage,
-	disabled,
+	disabled: ownDisabled,
 	required,
 	fullWidth,
 	containerClassName,
 	id,
 	size = "md",
 }: DurationPickerProps) {
+	// A field is disabled by the `FormField` around it too.
+	const formField = useFormField();
+	const disabled = ownDisabled || formField?.disabled;
 	const generatedId = useId();
 	// The id given goes to the field, so that a label of the form points at it.
 	const fieldId = id ?? generatedId;
@@ -243,7 +246,8 @@ export function DurationPicker({
 			onClick={() => !disabled && handleOpenChange(true)}
 			leadingIcon={<Clock className="w-4 h-4 text-on-surface-variant" />}
 			trailingIcon={
-				clearable && value ? (
+				// A button inside the field answers by itself: the field being disabled doesn't stop it.
+				clearable && value && !disabled ? (
 					<button
 						type="button"
 						{...pressable("button")}
@@ -269,6 +273,7 @@ export function DurationPicker({
 			title={t("durationPicker.placeholder")}
 			onApply={handleApply}
 			onRevert={handleRevert}
+			disabled={disabled}
 		>
 			<div className="flex flex-col gap-4 min-w-[280px]">
 				{/* The quick chips of presets */}

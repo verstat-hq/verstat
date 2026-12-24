@@ -49,7 +49,7 @@ It takes the properties of `FormField` — `label`, `helperText`, `errorMessage`
 | `maxMinutes` | `number` | `480` | The longest duration, in minutes, 8 hours: a choice in the columns doesn't go above it, and the column of the hours ends at it |
 | `minuteStep` | `1 \| 5 \| 10 \| 15 \| 30` | `15` | The step of the column of the minutes |
 | `presets` | `{ label: string; minutes: number }[]` | 30, 45, 60, 90, 120 and 180 minutes | The quick chips; an empty array shows none |
-| `clearable` | `boolean` | `false` | A cross in the field, while there is a value, that clears it to `null` |
+| `clearable` | `boolean` | `false` | A cross in the field, while there is a value and the field isn't disabled, that clears it to `null` |
 | `placeholder` | `string` | `ui:durationPicker.placeholder` | The text of the empty field |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | The size of the field |
 | `className` | `string` | — | More classes of the field |

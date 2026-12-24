@@ -1,12 +1,13 @@
 // @vitest-environment happy-dom
 import { cleanup, render, screen } from "@testing-library/react";
 import { AppLanguage, setupI18n } from "@verstat/i18n";
+import { toIsoDateTime, toIsoDuration, toPlainDate, toTimeString } from "@verstat/values";
 import type React from "react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { detectEnvironmentState, EnvironmentContext } from "../../environment/index.js";
 import { uiLocales } from "../../locales/index.js";
 import { DateFormatterProvider } from "../../utils/use-date-formatter.js";
-import type { FormFieldProps } from "../controls/FormField/index.js";
+import { FormField, type FormFieldProps } from "../controls/FormField/index.js";
 import { DatePicker } from "./DatePicker/index.js";
 import { DateTimePicker } from "./DateTimePicker/index.js";
 import { DateTimeRangePicker } from "./DateTimeRangePicker/index.js";
@@ -91,5 +92,59 @@ describe.each(PICKERS)("%s — the properties of FormField", (_, Picker) => {
 		const { container } = render(<Picker fullWidth={false} />, { wrapper: InKyiv });
 
 		expect(container.querySelector("input")?.parentElement?.classList.contains("w-fit")).toBe(true);
+	});
+});
+
+/**
+ * A disabled field keeps its value: the cross stands inside the field but is a button of its own, so
+ * a disabled `<input>` doesn't stop it. The test was written after a defect: it cleared the value.
+ */
+const CLEARABLE: [string, (disabled?: boolean) => React.ReactElement][] = [
+	[
+		"DatePicker",
+		(disabled) => <DatePicker clearable disabled={disabled} value={toPlainDate("2026-05-04")} />,
+	],
+	[
+		"DateTimePicker",
+		(disabled) => (
+			<DateTimePicker clearable disabled={disabled} value={toIsoDateTime("2026-05-04T10:00:00Z")} />
+		),
+	],
+	[
+		"DateTimeRangePicker",
+		(disabled) => (
+			<DateTimeRangePicker
+				clearable
+				disabled={disabled}
+				value={[toIsoDateTime("2026-05-04T10:00:00Z"), toIsoDateTime("2026-05-05T10:00:00Z")]}
+			/>
+		),
+	],
+	[
+		"TimePicker",
+		(disabled) => <TimePicker clearable disabled={disabled} value={toTimeString("10:30")} />,
+	],
+	[
+		"DurationPicker",
+		(disabled) => <DurationPicker clearable disabled={disabled} value={toIsoDuration("PT1H30M")} />,
+	],
+];
+
+describe.each(CLEARABLE)("%s — a disabled field", (_, draw) => {
+	it("has no cross, whether it is disabled itself or by the FormField around it", () => {
+		const { rerender } = render(<InKyiv>{draw()}</InKyiv>);
+		expect(screen.queryByRole("button")).not.toBeNull();
+
+		rerender(<InKyiv>{draw(true)}</InKyiv>);
+		expect(screen.queryByRole("button")).toBeNull();
+
+		rerender(
+			<InKyiv>
+				<FormField label="Field" disabled>
+					{draw()}
+				</FormField>
+			</InKyiv>,
+		);
+		expect(screen.queryByRole("button")).toBeNull();
 	});
 });
