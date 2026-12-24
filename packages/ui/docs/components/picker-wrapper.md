@@ -10,7 +10,8 @@ The adaptive container of every picker of a date, a time and a period. The kit's
 - **It adapts by itself,** by the layout mode of the environment, `useLayoutMode()`, by which `AppShell` draws its navigation too: in the layout of a desktop it draws a Radix `Popover` by the trigger; in that of a phone, a `BottomSheet`: `node_modules/@verstat/ui/docs/components/bottom-sheet.md`. So the wrapper, and every picker on it, needs an `EnvironmentProvider` above it, and throws without one: `node_modules/@verstat/ui/docs/environment.md`.
 - **One bar of actions:** "Reset" brings the draft back to the value the panel was opened with and closes the panel; "Apply" calls `onApply` and closes the panel. A button is drawn only when its handler is given.
 - **Closing by a click outside:** a click on the backdrop or outside the popover closes the panel, `onOpenChange(false)`.
-- **The trigger opens it:** the wrapper opens the panel itself on a press on the trigger, so the trigger needs no `onClick` of its own.
+- **The trigger opens it:** the wrapper opens the panel itself on a press on the trigger, so the trigger needs no `onClick` of its own. A field is pressed anywhere: on its text, on its icon and on its arrow; a button inside it, such as a cross that clears it, stays a button of its own.
+- **The keyboard opens it:** on a read-only field, `Enter`, `Space` and the arrow down open the panel, and `Enter` doesn't send the form around it. A trigger that is a button is pressed by its own keys, and a field that is typed into keeps them for its text.
 
 ## Examples
 
@@ -59,6 +60,6 @@ export function CustomPicker() {
 
 ## Behavior
 
-- `disabled` acts in both branches, the sheet and the popover: a press on the trigger doesn't open the panel. A panel opened before the wrapper was disabled can still be closed. How a disabled trigger looks is the trigger's own business: give `disabled` to it as well.
+- `disabled` acts in both branches, the sheet and the popover: neither a press on the trigger nor a key opens the panel. A panel opened before the wrapper was disabled can still be closed. How a disabled trigger looks is the trigger's own business: give `disabled` to it as well.
 - **`Esc` closes the panel, and only the panel.** A picker lives inside a form, and `FormShell` is `persistent` on purpose: the form swallows `Esc`, so as not to close by accident with what was entered. The popover closes on `Esc` itself and stops the event, so that the form doesn't answer with its shake animation an attempt to close a nested layer.
 - On a desktop the popover is drawn next to its trigger, not in a portal: inside a modal dialog the panel stays inside the dialog, and scrolls with the wheel.
