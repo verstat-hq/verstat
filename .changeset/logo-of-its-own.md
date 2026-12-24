@@ -16,7 +16,7 @@ In the side panel:
 **What to do.** Nothing is required. To show the product's own logo:
 
 1. Ask the user for its files: the full logo and the compact one, each for a light and for a dark background. If there is one file for both, it is given twice; if there is no compact one, ask which part of the logo stands for it.
-2. Make a component of each file, one that puts `className` on its root, and give them to `configureBrand` in `logo`, as `node_modules/@verstat/ui/docs/components/logo.md` shows. Cut the empty margins off the drawings: they would move the logo off its line.
+2. Make a component of each file, one that puts `className` on its root, and give them to `configureBrand` in `logo`, as `node_modules/@verstat/ui/docs/components/logo.md` shows. Cut the empty margins off the drawings: they would move the logo off its line. Where the mark is a part of the word, cut the compact form out of the full one at the same scale, with the same height of the `viewBox`: a mark of other proportions looks stretched when the panel collapses.
 3. Remove `mark`, unless the application draws `<Logo name="…">` with a name of its own, and remove the way around.
 
 **How to check.** In the browser, on a wide screen, look at the side panel expanded and collapsed, in the light and in the dark theme: the right drawing in each of the four, and in the collapsed panel its center on the line of the icons.

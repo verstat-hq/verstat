@@ -75,6 +75,7 @@ The other props are the native attributes of the root `<div>`.
 ## Behavior
 
 - **A drawn logo is shown as it is:** with no plate, no color and no text of the kit. The kit sets its height by `size`, and the width follows from its proportions, so the drawing has no empty margins: they would move it off the line it stands on.
+- **Both forms are drawn at one height,** and one takes the place of the other when the side panel collapses. So where the mark is a part of the word, the compact form is cut out of the full one, at the same scale and with the same height of the `viewBox`: a mark of other proportions looks stretched there.
 - **The theme is chosen by the class `dark`** on `<html>`, as for the roles. Both drawings of a form are in the document, and one is hidden, so the ids inside them — of a gradient, a mask, a clip — have to differ between the two.
 - **A drawing wider than its place** is kept within it: an SVG gets smaller and keeps its proportions. An image of another format is squeezed, unless the drawing adds `object-contain` to its classes. In the side panel there are 223 px for the full form, eight times its height, and 47 px for the compact one.
 - **The name of a drawn logo** for a screen reader is `name` with `suffix` of `configureBrand`: the letters of a drawing are not text, and the `alt` of an `<img>` in it stays empty.
