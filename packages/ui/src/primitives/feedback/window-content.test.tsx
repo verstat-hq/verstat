@@ -8,6 +8,7 @@ import {
 	EnvironmentContext,
 	type LayoutMode,
 } from "../../environment/index.js";
+import { SystemMenuSheet } from "../../layout/SystemMenuSheet/index.js";
 import { uiLocales } from "../../locales/index.js";
 import { PickerWrapper } from "../pickers/PickerWrapper/index.js";
 import { BottomSheet } from "./BottomSheet/index.js";
@@ -234,6 +235,23 @@ describe("the kit's own content adds nothing to the padding of the window", () =
 		);
 
 		expect(pathTo(screen.getByText("Panel")).flatMap((at) => padding(at, "pb"))).toEqual([]);
+	});
+
+	it("SystemMenuSheet, with the content of the application", () => {
+		render(
+			<SystemMenuSheet
+				open
+				onClose={noop}
+				workspaces={[]}
+				activeWorkspaceId=""
+				onSelectWorkspace={noop}
+			>
+				<p>Profile</p>
+			</SystemMenuSheet>,
+			"mobile",
+		);
+
+		expect(pathTo(screen.getByText("Profile")).flatMap((at) => padding(at, "pb"))).toEqual([]);
 	});
 
 	it("FormShell shows a failed submission as the last of the content", () => {

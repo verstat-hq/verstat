@@ -58,7 +58,7 @@ export function SystemMenuSheet({
 
 	return (
 		<BottomSheet open={open} onClose={onClose} title={t("systemMenu.title")}>
-			<div className="space-y-5 pb-4 select-none">
+			<div className="space-y-5 select-none">
 				{/* 1. The content of the application */}
 				{isFilled(content) && <div>{content}</div>}
 
