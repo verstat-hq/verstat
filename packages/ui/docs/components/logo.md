@@ -35,7 +35,7 @@ configureBrand({
 <Logo collapsed />
 ```
 
-Give the pictures as the product has them: any format, any proportions. A picture is the address of an image, or a component that draws an `<img>` or an inline `<svg>`.
+Give the pictures as the product has them: any format, any proportions. A picture is the address of an image, or a component. A component is for an inline `<svg>`, such as one that follows the theme by `currentColor`; it needs a `viewBox`, as any inline SVG that changes its size.
 
 ### A mark and the name
 

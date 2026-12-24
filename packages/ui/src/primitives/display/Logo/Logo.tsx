@@ -18,48 +18,79 @@ export interface LogoProps extends ComponentPropsWithoutRef<"div"> {
 	suffix?: string;
 }
 
-/**
- * How a picture of the product is fitted into its place: whole, in its own proportions, whatever they
- * are. The height comes from the size of the logo and the width follows; one that is too wide for its
- * place gets smaller. The kit sets this itself and asks nothing of the picture.
- *
- * An SVG fits itself into its box by its `viewBox`; any other image needs `object-contain`, or it is
- * squeezed. An SVG in an `<img>` must not have it: Safari rounds down the size it is fitted to, and
- * draws the logo a few pixels narrower than its box, off the line of what stands under it.
- */
-const FIT =
-	"[&_img]:w-auto [&_img]:max-w-full [&_img:not([src*='.svg'],[src^='data:image/svg'])]:object-contain [&_svg:not(svg_*)]:w-auto [&_svg:not(svg_*)]:max-w-full";
-
 // A logo of the product's own stands in a box as high as the plate of the mark, `box`: a head that
 // holds either has one height.
 const sizeVariants = {
 	sm: {
 		box: "h-9",
-		picture: "[&_img]:h-5 [&_svg:not(svg_*)]:h-5",
+		image: "h-5",
+		drawn: "[&_img]:h-5 [&_svg:not(svg_*)]:h-5",
 		icon: "w-6 h-6",
 		text: "text-lg",
 		gap: "gap-2",
 	},
 	md: {
 		box: "h-11",
-		picture: "[&_img]:h-7 [&_svg:not(svg_*)]:h-7",
+		image: "h-7",
+		drawn: "[&_img]:h-7 [&_svg:not(svg_*)]:h-7",
 		icon: "w-8 h-8",
 		text: "text-xl",
 		gap: "gap-2.5",
 	},
 	lg: {
 		box: "h-13",
-		picture: "[&_img]:h-9 [&_svg:not(svg_*)]:h-9",
+		image: "h-9",
+		drawn: "[&_img]:h-9 [&_svg:not(svg_*)]:h-9",
 		icon: "w-10 h-10",
 		text: "text-2xl",
 		gap: "gap-3",
 	},
 };
 
-/** One picture of the logo: an image by its address, or the component of the product. */
-function Drawing({ drawing: Picture }: { drawing: BrandDrawing }) {
-	// The alt is empty: the name of the product is on the root of the logo.
-	return typeof Picture === "string" ? <img src={Picture} alt="" draggable={false} /> : <Picture />;
+/**
+ * One picture of the logo, fitted into its place: whole, in its own proportions, whatever they are. The
+ * height comes from the size of the logo and the width follows; one that is too wide for its place gets
+ * smaller. The kit sets this itself and asks nothing of the picture.
+ */
+function Drawing({
+	drawing: Picture,
+	variants,
+}: {
+	drawing: BrandDrawing;
+	variants: { image: string; drawn: string };
+}) {
+	// The first image isn't seen: it takes the place, as wide as the height and the limit of the width
+	// make it. The second fills that width, and its height follows from its proportions. One image
+	// can't do both: with its height set and its width limited it is squeezed. The second is laid out
+	// eight times larger and scaled down: Safari drops the fraction of the height it draws an SVG at, and
+	// at the size of a logo that makes it a few pixels narrower than its place, off the line of what
+	// stands under it. The alt is empty: the name of the product is on the root of the logo.
+	if (typeof Picture === "string") {
+		return (
+			<span className="relative inline-flex max-w-full">
+				<img src={Picture} alt="" className={cn("invisible w-auto max-w-full", variants.image)} />
+				<img
+					src={Picture}
+					alt=""
+					draggable={false}
+					className="absolute top-1/2 left-0 h-auto w-[800%] max-w-none origin-top-left -translate-y-[6.25%] scale-[0.125]"
+				/>
+			</span>
+		);
+	}
+
+	// What the component of a product draws is there once, as its ids are: an inline `<svg>` fits itself
+	// into its box by its `viewBox`, and an `<img>` is fitted by `object-contain`, but for an SVG.
+	return (
+		<span
+			className={cn(
+				"contents [&_img]:w-auto [&_img]:max-w-full [&_img:not([src*='.svg'],[src^='data:image/svg'])]:object-contain [&_svg:not(svg_*)]:w-auto [&_svg:not(svg_*)]:max-w-full",
+				variants.drawn,
+			)}
+		>
+			<Picture />
+		</span>
+	);
 }
 
 /**
@@ -97,22 +128,16 @@ export function Logo({
 		return (
 			<div
 				{...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
-				className={cn(
-					"inline-flex max-w-full items-center select-none",
-					FIT,
-					variants.box,
-					variants.picture,
-					className,
-				)}
+				className={cn("inline-flex max-w-full items-center select-none", variants.box, className)}
 				{...props}
 			>
 				{/* The class `dark` chooses, as it does for the roles, and not `useTheme`: outside
 				    `ThemeProvider` the hook doesn't follow a switch. */}
 				<span className="contents dark:hidden">
-					<Drawing drawing={light} />
+					<Drawing drawing={light} variants={variants} />
 				</span>
 				<span className="hidden dark:contents">
-					<Drawing drawing={dark} />
+					<Drawing drawing={dark} variants={variants} />
 				</span>
 			</div>
 		);

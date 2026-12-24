@@ -102,8 +102,10 @@ describe("Logo of a product's own", () => {
 			configureBrand({ name: "Acme", logo: drawnLogo, storagePrefix: "test" });
 			render(<Logo collapsed={collapsed} />);
 
-			expect(screen.getByTestId(/ light$/).parentElement?.className).toBe("contents dark:hidden");
-			expect(screen.getByTestId(/ dark$/).parentElement?.className).toBe("hidden dark:contents");
+			expect(screen.getByTestId(/ light$/).closest(".dark\\:hidden")).toBeTruthy();
+			expect(screen.getByTestId(/ light$/).closest(".dark\\:contents")).toBeNull();
+			expect(screen.getByTestId(/ dark$/).closest(".hidden.dark\\:contents")).toBeTruthy();
+			expect(screen.getByTestId(/ dark$/).closest(".dark\\:hidden")).toBeNull();
 		},
 	);
 
@@ -117,11 +119,12 @@ describe("Logo of a product's own", () => {
 			storagePrefix: "test",
 		});
 		const { container, rerender } = render(<Logo />);
+		// The images that are seen; the others, of the same addresses, only take the place.
 		const sources = () =>
-			[...container.querySelectorAll("img")].map((img) => img.getAttribute("src"));
+			[...container.querySelectorAll("img:not(.invisible)")].map((img) => img.getAttribute("src"));
 		expect(sources()).toEqual(["/acme.png", "/acme-dark.svg"]);
 		// The name is on the root, once.
-		expect([...container.querySelectorAll("img")].map((img) => img.alt)).toEqual(["", ""]);
+		expect([...container.querySelectorAll("img")].every((img) => img.alt === "")).toBe(true);
 		expect(screen.getByRole("img", { name: "Acme" })).toBeTruthy();
 
 		rerender(<Logo collapsed />);

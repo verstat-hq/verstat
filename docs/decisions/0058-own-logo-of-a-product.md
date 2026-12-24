@@ -55,7 +55,8 @@ A product gives its logo to `configureBrand` whole, and `Logo` shows it as it is
 - Both drawings of a form are in the document, one of them hidden, so drawings with gradients or masks need ids that differ between the two: an id repeated in a hidden `<svg>` leaves the visible one without its fill.
 - The site of the framework gives the kit both a logo and a mark: the mark only for the stand of `Logo`, which shows the composed form too ([0057](0057-logo.md)).
 - Vuetify has no component of a logo, so the names `full` and `compact` are the kit's own.
-- A raster image is fitted by `object-fit: contain`, and an SVG by its own `viewBox`: with `contain`, WebKit rounds down the size an SVG is fitted to and draws it a few pixels narrower than its box. The kit tells an SVG by its address.
+- An image given by its address is in the document twice: one, not seen, takes the place, and the other fills the width of it with a height of its own, so the browser itself keeps the proportions, of any format, and of an SVG without a `viewBox` too. With one image, a set height and a limited width squeeze it. `object-fit: contain` isn't enough: WebKit drops the fraction of the height it draws an SVG at, and the logo comes out a few pixels narrower than its place; so the image that is seen is laid out eight times larger and scaled down.
+- What a component draws is there once, as its ids are, so it is fitted by simpler means: an inline `<svg>` by its `viewBox`, and an `<img>` by `object-fit: contain`, but for an SVG, which the kit tells by its address. An SVG without a `viewBox` keeps its proportions only when it is given by its address.
 
 ## History
 
