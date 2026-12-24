@@ -19,8 +19,10 @@ related: [node_modules/@verstat/i18n/docs/i18n.md]
 1. Ask the user which languages the product has, and which of them is the default and which the fallback, unless the project already says so. Any language will do; the Verstat packages ship dictionaries for Ukrainian, English and Russian (`uk`, `en`, `ru`), and for another language the product brings the dictionaries of their namespaces itself.
 2. Write the application's configuration of i18n in one module, such as `src/i18n/config.ts`, that calls `setupI18n` once: the set of languages, the default and the fallback language, the namespaces with their dictionaries — the application's own and those of the Verstat packages it uses — and the namespace of `t("key")` without a namespace. The options: `node_modules/@verstat/i18n/docs/i18n.md`.
 3. Import that module once at the entry of the application, before the first render.
+4. In an application in TypeScript, give i18next the type of the dictionaries, so that a misspelled key doesn't compile: "Keys checked by their types" in `node_modules/@verstat/i18n/docs/i18n.md`.
 
 ## 3. Check
 
 1. Start the application: `setupI18n` throws when a namespace has no dictionary for a language of the set, or when the default or the fallback language is not in the set.
 2. Look at a screen in each language of the set: its text comes from the dictionaries, and `<html lang>` follows the language.
+3. With the type of the dictionaries given, misspell a key of each namespace and run the type check of the project: it fails on each. Then put the keys back.
