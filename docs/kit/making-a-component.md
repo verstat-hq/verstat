@@ -1,6 +1,6 @@
 ---
 type: guide
-description: How a component of the kit, @verstat/ui, is made in this repository — the boundary by the four questions first; the prohibitions, from the roles of the kit instead of raw colors and radii, texts from the props or the kit's dictionary, no outer margin, semantics and a touch area of 44 px, native attributes and forwardRef, one component to a file, to the portal of a panel inside a modal; the folders, the steps, a sample component, and its document, checklist and stand. Read before adding a component to the kit or changing one.
+description: How a component of the kit, @verstat/ui, is made in this repository — the boundary by the four questions first; the anatomy, for which one looks in Vuetify first, the parts of a component, their names and their paddings, with the three parts of the windows and where they depart from it; the prohibitions, from the roles of the kit instead of raw colors and radii, texts from the props or the kit's dictionary, no outer margin, semantics and a touch area of 44 px, native attributes and forwardRef, one component to a file, to the portal of a panel inside a modal; the folders, the steps, a sample component, and its document, checklist and stand. Read before adding a component to the kit or changing one.
 related: [docs/kit/README.md, docs/kit/stands.md, docs/package-boundaries.md, docs/decisions/0034-strings-of-the-kit.md, docs/decisions/0043-package-boundaries.md, docs/decisions/0045-design-system.md]
 ---
 
@@ -11,6 +11,35 @@ How a component of `@verstat/ui` is made. Projects don't get this document: what
 ## First, the boundary
 
 Before you write a component, ask the four questions of [the boundaries](../package-boundaries.md), in order. A component that carries the meaning of a product, goes to a server, holds the session or the tenant, or works from the description of a model is not a component of the kit, whatever its size. The kit takes values and gives events through its props, and knows no data ([0043](../decisions/0043-package-boundaries.md)).
+
+## The anatomy, after Vuetify
+
+What parts a component has, what they are called and how they are padded is looked up in Vuetify first, by the maintainer's word of 2026-12-24: "If there are questions somewhere about how to set the paddings, how to make it, what it is called… The anatomy of a component. Look in Vuetify" ([0045](../decisions/0045-design-system.md)).
+
+1. Before you name a part of a component or set its padding, find the component in Vuetify. Its parts are in the section "Anatomy" of its page, `https://vuetifyjs.com/en/components/<name>/`. Its paddings are in its source, `packages/vuetify/src/components/V<Name>/_variables.scss` and `V<Name>.sass` of `https://github.com/vuetifyjs/vuetify`. A part may belong to another component: a dialog there is a container, and its parts are those of the card in it, while `VDialog.sass` pads that card.
+2. Take from it the parts, their names and how their paddings relate, not its code: the sizes stay on the grid of 4 px, and the look on the roles of the kit.
+3. Where the kit departs from it, say how and why: in a comment, or here when it concerns several components.
+4. Call a part by one name in the comments, in the document of the component and in its new props.
+
+The paddings and the names set before that day haven't been compared with Vuetify, but for those of the windows.
+
+### The windows
+
+`Modal`, `SideDrawer` and `BottomSheet` are containers of the same three parts. A part that isn't given takes no place.
+
+| Part | In Vuetify | In the kit |
+|---|---|---|
+| Title | `v-card-item` with `v-card-title` | `title`, with the ✕ in its row; in `SideDrawer`, `header` under it |
+| Content | `v-card-text` | `children` |
+| Actions | `v-card-actions` | `primaryAction` and `secondaryAction`, or `actions`; in `SideDrawer`, `footer` |
+
+The padding of the content is its own, whether there are actions or not: nothing above, where the title has its own, and below as much as at the sides. In Vuetify it is `16px 24px 24px`, with 0 above after a title. The content scrolls, and its padding with it.
+
+Where the windows depart from Vuetify:
+
+- **The title wraps, and breaks a long word,** rather than ending in an ellipsis on one line. The title of a confirmation is the question itself, with the name of a record in it, and has to be read whole.
+- **The content of a sheet has 16 px at the sides and below,** not 24, which `v-bottom-sheet` has as a dialog: 16 px are the sides of a screen in the layout of a phone in `AppShell`, as 24 are in that of a desktop. Without actions, the padding below is no less than the safe area of the screen.
+- **`header` and `footer` of `SideDrawer`** keep their names: another name of a prop would break the products that use it.
 
 ## The prohibitions
 
