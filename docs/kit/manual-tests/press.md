@@ -25,6 +25,9 @@ The document: [the answer to a press](../../../packages/ui/docs/press.md). Why i
 | 12 | On the stand of `Table`, with a mouse and columns pinned at both ends, press a row, then a button in its cell, then drag across the text of a row | The answer lies over the whole row, the pinned cells too; the button answers alone; a drag selects the text and the answer goes |
 | 13 | On the stand of `AppShell`, press the tabs and the modules of the bottom navigation, and swipe up from it | Each answers; the swipe leaves no light behind |
 | 14 | Double-tap a button quickly | Two answers one after another; the page isn't zoomed, and no text is selected |
+| 15 | With a mouse, double-click a button, a segment, the label of a field, the value of `Select` and the head of a column of `Table`; then drag from a heading of the page across the buttons under it | No word of theirs is marked, and the drag marks the text around them only |
+| 16 | With a mouse, double-click a word on the card, then drag across it, then click on the marked text | The word is marked, the drag doesn't press the card, and the click does |
+| 17 | Hold a finger on the card, on a button of the card and on a row for two seconds | Nothing is marked, and no menu of the system comes |
 
 What a test in code holds — when the answer comes and goes, which element gives it, the setting — is in `packages/ui/src/press/press.test.tsx`, and that every button of the kit has it, in `packages/ui/test/press.test.ts`.
 
@@ -38,8 +41,8 @@ What a test in code holds — when the answer comes and goes, which element give
 
 Passed on 2026-12-24 on the build of the site, not yet on a phone in a hand:
 
-- in Safari of iOS 27.0 on the simulator: cases 4, 5 and 7, case 1 on a button, case 8 on the three dots and one more button, all with the wave;
-- in Chrome with the emulation of a phone and of a mouse: cases 1, 2 on a button, 4, 5, 7–9, 11 and 12, the button in a cell of case 12 left out, and the tabs and the modules of case 13;
+- in Safari of iOS 27.0 on the simulator: cases 4, 5, 7 and 17, case 1 on a button, case 8 on the three dots and one more button, all with the wave;
+- in Chrome with the emulation of a phone and of a mouse: cases 1, 2 on a button, 4, 5, 7–9, 11, 12, 15 and 16, the button in a cell of case 12 left out, and the tabs and the modules of case 13;
 - not run: cases 3, 6, 10 and 14, and the swipe of case 13; the strengths of case 3 are held by a test in code.
 
 In the same emulation every kind of pressed element on the stands was pressed and compared with itself at rest: 85 of 98 changed visibly within 50 to 100 ms, against 33 of 95 within 200 ms before. The other 13 are fields, labels of fields, plain links, and options whose panel had closed before their turn.

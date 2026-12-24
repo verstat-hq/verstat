@@ -18,7 +18,7 @@ export function LabChoice<T extends string | number>({
 	onChange: (value: T) => void;
 }): React.ReactElement {
 	return (
-		<label className="flex min-w-0 items-center gap-1">
+		<label className="flex min-w-0 select-none items-center gap-1">
 			<span className="text-on-surface-variant">{label}</span>
 			<select
 				className="min-w-0 rounded-control border border-outline-variant bg-surface px-1 py-1"

@@ -145,7 +145,9 @@ export function PickerWrapper({
 					className,
 				)}
 			>
-				{title && <h3 className="text-base font-semibold text-on-surface mb-3">{title}</h3>}
+				{title && (
+					<h3 className="text-base font-semibold text-on-surface mb-3 select-none">{title}</h3>
+				)}
 				<div>{children}</div>
 				{(onApply || onRevert) && (
 					<div className="mt-4 pt-3 flex items-center justify-end gap-2 border-t border-outline-variant/50">

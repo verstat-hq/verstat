@@ -115,7 +115,7 @@ export function FormField({
 					<label
 						htmlFor={fieldId}
 						className={cn(
-							"text-sm font-semibold transition-colors flex items-center gap-1",
+							"text-sm font-semibold transition-colors flex items-center gap-1 select-none",
 							hasError ? "text-error" : "text-on-surface-variant",
 							disabled && "opacity-40 cursor-not-allowed",
 						)}

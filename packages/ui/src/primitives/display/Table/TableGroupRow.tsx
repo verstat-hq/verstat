@@ -171,7 +171,11 @@ function TableGroupRowInner<TRow, THeader>({
 				}
 			>
 				<div
-					className="sticky left-0 flex min-w-0 items-center gap-1 font-semibold text-on-surface text-sm"
+					className={cn(
+						"sticky left-0 flex min-w-0 items-center gap-1 font-semibold text-on-surface text-sm",
+						// The caption is what is pressed to fold the group; the totals beside it are data.
+						toggleable && "select-none",
+					)}
 					style={{
 						paddingLeft: `calc(var(--vt-px) + ${group.depth * INDENT}px)`,
 						paddingRight: "var(--vt-px)",

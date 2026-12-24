@@ -72,6 +72,7 @@ Where the windows depart from Vuetify:
    - `Card.Media`, which cuts a photo to its height;
    - a name in a place of one line, such as a title of `Card.Header`, an item of the navigation, an option and the value of `Select`, a cell of `Table` or the value of `Chip`, which ends in an ellipsis when it is too long.
 9. **What is pressed answers by `pressable(kind)`,** of `packages/ui/src/press/`, and draws no pressed state of its own, no `active:` class ([0060](../decisions/0060-answer-to-a-press.md)). The kinds are in [the document of the package](../../packages/ui/docs/press.md#the-kinds): `"button"` for what stands by itself, `"cell"` for one of several side by side, `"item"` for one of those in what scrolls, `"card"` for a clickable card. It stands before `{...props}`. A field that opens a panel or takes text doesn't answer: its focus and its panel do. `packages/ui/test/press.test.ts` fails on a `<button>` without it; a pressed element that is no `<button>`, such as a label or a row, it can't see.
+10. **A caption can't be selected, data can.** What names a part of the interface — the label of a field, the head of a column, the caption of a panel, the value of a field that is chosen from a list — has `select-none`; what `pressable()` marks has it from the kit's CSS. What a person copies stays selectable: a value, a text, a title of a record, a hint, an error. The border, with its reasons: [0048](../decisions/0048-input-and-gestures.md).
 
 ## The folders
 

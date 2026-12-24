@@ -191,7 +191,7 @@ export function TimePicker({
 	// The bare grid of the hours and the minutes (inline)
 	const renderGrid = () => (
 		<div className="flex flex-col gap-3 min-w-[280px]">
-			<div className="grid grid-cols-2 gap-2 text-center text-xs font-semibold text-on-surface-variant">
+			<div className="grid grid-cols-2 gap-2 text-center text-xs font-semibold text-on-surface-variant select-none">
 				<span>{t("picker.hours")}</span>
 				<span>{t("picker.minutes")}</span>
 			</div>

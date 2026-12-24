@@ -88,7 +88,7 @@ function TableHeaderInner<TRow>({
 				) : (
 					<div
 						className={cn(
-							"flex min-w-0 flex-1 items-center gap-1 font-semibold text-on-surface-variant text-xs",
+							"flex min-w-0 flex-1 select-none items-center gap-1 font-semibold text-on-surface-variant text-xs",
 							align,
 						)}
 						style={{ paddingInline: "var(--vt-px)" }}

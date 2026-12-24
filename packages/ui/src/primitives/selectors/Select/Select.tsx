@@ -132,7 +132,7 @@ export interface SelectProps<T extends Record<string, unknown>> extends SelectBa
  * ================================ */
 
 const triggerVariants = cva(
-	"w-full text-left text-on-surface font-sans transition-colors duration-200 focus:outline-none disabled:opacity-[0.38] disabled:pointer-events-none cursor-pointer flex items-center justify-between gap-2",
+	"w-full text-left text-on-surface font-sans transition-colors duration-200 focus:outline-none disabled:opacity-[0.38] disabled:pointer-events-none cursor-pointer select-none flex items-center justify-between gap-2",
 	{
 		variants: {
 			variant: {

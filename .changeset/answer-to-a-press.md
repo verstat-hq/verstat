@@ -8,7 +8,7 @@ Everything that is pressed answers at once, by one mechanism: a wave, a fill or 
 
 - By default a wave of medium strength spreads from the place of the press. `configurePress({ effect, strength })` chooses `"wave"`, `"fill"` or `"squeeze"`, and `"soft"`, `"medium"` or `"strong"`, for the whole product.
 - `pressable(kind)`, new, gives the same answer to an element of the product's own.
-- The kit has no `active:` classes any more, in the classes of `buttonVariants`, `iconButtonVariants`, `cardVariants` and `ACCENT_VARIANTS` too. An element that is pressed has the attribute `data-press`, is `position: relative` unless a utility says otherwise, and, if it is a button, its text is not selected by quick touches.
+- The kit has no `active:` classes any more, in the classes of `buttonVariants`, `iconButtonVariants`, `cardVariants` and `ACCENT_VARIANTS` too. An element that is pressed has the attribute `data-press`, and is `position: relative` unless a utility says otherwise.
 - `Card` with `interactive` was a button around its content: a press on a button inside pressed the card too, and `Enter` on that button pressed only the card. Now a control on the card works by itself, and the card has a button of its own, named by its title. The card itself is a plain `div`: `role`, `tabIndex` and `aria-*` go to that button, and `ref.current.focus()` doesn't focus the card.
 
 **Where to find it.** In an application with the kit:

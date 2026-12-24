@@ -127,7 +127,7 @@ export function SemanticPeriodList({
 			aria-label={title}
 			className="w-full h-full overflow-y-auto flex flex-col pr-3 border-r"
 		>
-			<span className="px-2.5 pb-1.5 text-[0.6875rem] font-semibold uppercase tracking-wide text-on-surface-variant">
+			<span className="px-2.5 pb-1.5 text-[0.6875rem] font-semibold uppercase tracking-wide text-on-surface-variant select-none">
 				{title}
 			</span>
 			{groupByUnit(periods).map((group, index) => (

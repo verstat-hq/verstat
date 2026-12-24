@@ -265,7 +265,7 @@ export function RangeSlider({
 					htmlFor={`${id}-from`}
 					className="flex min-w-0 flex-col gap-1 text-on-surface-variant text-xs"
 				>
-					{t("rangeSlider.from")}
+					<span className="select-none">{t("rangeSlider.from")}</span>
 					<NumberInput
 						id={`${id}-from`}
 						value={from}
@@ -285,7 +285,7 @@ export function RangeSlider({
 					htmlFor={`${id}-to`}
 					className="flex min-w-0 flex-col gap-1 text-on-surface-variant text-xs"
 				>
-					{t("rangeSlider.to")}
+					<span className="select-none">{t("rangeSlider.to")}</span>
 					<NumberInput
 						id={`${id}-to`}
 						value={to}

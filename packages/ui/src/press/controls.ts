@@ -30,6 +30,32 @@ const CONTROL = [
  */
 export const COVER_ATTRIBUTE = "data-press-cover";
 
+/** The ends of the selection as the pointer went down. */
+let selectedBefore: ReturnType<typeof endsOfSelection>;
+
+function endsOfSelection() {
+	const selection = document.getSelection();
+	if (!selection || selection.isCollapsed) return undefined;
+	const { anchorNode, anchorOffset, focusNode, focusOffset } = selection;
+	return [anchorNode, anchorOffset, focusNode, focusOffset] as const;
+}
+
+/** To be called when the pointer goes down, so that `isTextSelected` knows what was selected by then. */
+export function rememberSelection(): void {
+	selectedBefore = endsOfSelection();
+}
+
+/**
+ * Whether the person was selecting the text of `surface` with the mouse, rather than pressing it.
+ *
+ * Text selected before doesn't count: a browser drops the selection only after the click on it.
+ */
+export function isTextSelected(surface: Element): boolean {
+	const selected = endsOfSelection();
+	if (!selected || !surface.contains(selected[0])) return false;
+	return selected.some((end, index) => end !== selectedBefore?.[index]);
+}
+
 /**
  * Whether `node` belongs to a control of its own inside `surface`, such as a button on a clickable
  * card, or stands outside `surface` altogether, such as an item of a menu that a button on the card

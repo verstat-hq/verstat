@@ -399,12 +399,33 @@ html.dark,
 		touch-action: manipulation;
 	}
 
-	/* Quick touches on a button select its text on an iPhone. A row of a table keeps its selection. */
-	button[data-press],
+	/*
+	 * The text of what is pressed isn't selected: two quick clicks, or a finger that is held, would
+	 * mark the words of a button. A row and a card hold data, which is copied: a mouse selects their
+	 * text, while a finger that is held on them is on its way to press.
+	 */
+	:is(a, button, label, summary)[data-press],
 	[data-press="button"],
 	[data-press="cell"] {
 		-webkit-user-select: none;
 		user-select: none;
+	}
+
+	@media (pointer: coarse) {
+		[data-press] {
+			-webkit-user-select: none;
+			user-select: none;
+		}
+	}
+
+	/* A field inside, such as one in a label, keeps the text a person types. */
+	[data-press] :is(input, textarea, [contenteditable]) {
+		-webkit-user-select: text;
+		user-select: text;
+	}
+
+	/* No menu of the system over a button that is held. A link keeps its own, to open in a new tab. */
+	button[data-press] {
 		-webkit-touch-callout: none;
 	}
 

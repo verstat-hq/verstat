@@ -1,5 +1,5 @@
 import { getPressConfig, type PressEffect } from "./config.js";
-import { isOwnControl } from "./controls.js";
+import { isOwnControl, rememberSelection } from "./controls.js";
 
 /**
  * What the pressed element is. The kinds differ in when they answer a finger, and in whether they
@@ -118,6 +118,7 @@ function targetOf(node: EventTarget | null): HTMLElement | undefined {
 function onPointerDown(event: PointerEvent): void {
 	giveUp();
 	givenUp = undefined;
+	rememberSelection();
 	if (event.button !== 0) return;
 	const target = targetOf(event.target);
 	if (!target) return;

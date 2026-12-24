@@ -1,6 +1,6 @@
 import { Slot } from "@radix-ui/react-slot";
 import { createContext, forwardRef, useContext, useEffect, useId, useState } from "react";
-import { COVER_ATTRIBUTE, isOwnControl } from "../../../press/controls.js";
+import { COVER_ATTRIBUTE, isOwnControl, isTextSelected } from "../../../press/controls.js";
 import { pressable } from "../../../press/index.js";
 import { cn } from "../../../utils/cn.js";
 import { cva, type VariantProps } from "../../../utils/variants.js";
@@ -101,7 +101,11 @@ const ClickableCard = forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivEle
 						className,
 					)}
 					onClick={(event) => {
-						if (!isOwnControl(event.target, event.currentTarget)) onClick?.(event);
+						const card = event.currentTarget;
+						if (isOwnControl(event.target, card)) return;
+						// From the keyboard the click comes from the button, whatever is selected.
+						if (event.target instanceof HTMLButtonElement || !isTextSelected(card))
+							onClick?.(event);
 					}}
 					{...rest}
 				>

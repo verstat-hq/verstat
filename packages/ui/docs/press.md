@@ -1,6 +1,6 @@
 ---
 type: layer
-description: The answer to a press in the kit — one mechanism for everything that is pressed, by a finger, a mouse or the keyboard; its look, a wave, a fill or a fill with a slight shrink, and its strength, which a product chooses once by configurePress; and pressable(kind), by which an element of the product's own answers as the kit does, with the four kinds and when each fits. Read before you make an element of your own that is pressed, a clickable row or card above all, give anything a pressed state by the variant active of Tailwind, or choose how a product answers a press.
+description: The answer to a press in the kit — one mechanism for everything that is pressed, by a finger, a mouse or the keyboard; its look, a wave, a fill or a fill with a slight shrink, and its strength, which a product chooses once by configurePress; and pressable(kind), by which an element of the product's own answers as the kit does, with the four kinds and when each fits; and which text can be selected. Read before you make an element of your own that is pressed, a clickable row or card above all, give anything a pressed state by the variant active of Tailwind, or choose how a product answers a press.
 ---
 
 # The answer to a press
@@ -78,6 +78,16 @@ A mouse and the keyboard are answered at once in every kind.
 - **Not the fields.** `Input`, `Textarea`, `Select` and the others show a press by their focus, or by the panel they open; the small buttons inside them answer.
 
 With reduced motion in the settings of the system, nothing spreads and nothing shrinks: every effect is the fill.
+
+## The text of what is pressed
+
+Text that names a control can't be selected, and data can:
+
+- **Never:** the text of a button, a link with `pressable()`, an option, a tab, a chip, a day, the label of a checkbox, a radio or a switch, and any element of the kinds `"button"` and `"cell"`. Two quick clicks on a button would otherwise mark its words, and a drag across a screen would pick them up with the data. The kit does the same for its captions: the label of a field, the value in `Select`, `ColorPicker` and the pickers, the heads of the columns and the captions of the foldable groups of `Table`, the heads of the panels of the pickers.
+- **By a mouse only:** the text of a clickable row and of a clickable card, `"item"` and `"card"` on an element such as a `div`: it is data, which a person copies. Selecting it is not a press on `Card` and on a row of `Table`. A finger that is held on them selects nothing.
+- **Always:** the rest — text, the values of `PreviewSection`, titles, hints and errors.
+
+In an element of your own, the utility `select-text` lets one part of it be selected, such as a number a person copies from a card on a phone, and `select-none` forbids it for a caption of yours.
 
 ## How it works
 

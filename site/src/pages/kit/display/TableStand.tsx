@@ -266,7 +266,9 @@ export default function TableStand(): React.ReactElement {
 					/>
 					<LabToggle label={t("table.controls.cover")} value={overlay} onChange={setOverlay} />
 					<label className="flex items-center gap-1">
-						<span className="text-on-surface-variant">{t("table.controls.search")}</span>
+						<span className="select-none text-on-surface-variant">
+							{t("table.controls.search")}
+						</span>
 						<input
 							className="w-36 rounded-control border border-outline-variant bg-surface px-2 py-1"
 							value={search}

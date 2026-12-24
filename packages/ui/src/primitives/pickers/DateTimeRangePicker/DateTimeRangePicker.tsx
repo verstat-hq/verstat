@@ -348,7 +348,7 @@ export function DateTimeRangePicker(props: DateTimeRangePickerProps): React.Reac
 
 		return (
 			<div className="flex flex-col gap-1 min-w-0">
-				<span className="text-[0.6875rem] font-semibold uppercase tracking-wide text-on-surface-variant">
+				<span className="text-[0.6875rem] font-semibold uppercase tracking-wide text-on-surface-variant select-none">
 					{target === "start" ? startLabel : endLabel}
 				</span>
 				<div className="flex items-start gap-2">

@@ -62,6 +62,23 @@ describe("a clickable card", () => {
 		expect(onOpen).not.toHaveBeenCalled();
 	});
 
+	it("isn't pressed by selecting its text with the mouse, and is by its button all the same", () => {
+		const { onOpen } = setup();
+		const text = screen.getByText("Next review in July");
+		document.getSelection()?.selectAllChildren(text);
+
+		fireEvent.click(text);
+		expect(onOpen).not.toHaveBeenCalled();
+		fireEvent.click(screen.getByRole("button", { name: "Quarterly report" }));
+		expect(onOpen).toHaveBeenCalledOnce();
+
+		// The text is still selected when it is clicked again: that is a press.
+		fireEvent.pointerDown(text);
+		fireEvent.click(text);
+		expect(onOpen).toHaveBeenCalledTimes(2);
+		document.getSelection()?.removeAllRanges();
+	});
+
 	it("has a button of its own, named by the title, beside the ones inside and not around them", () => {
 		const { onOpen } = setup();
 		const button = screen.getByRole("button", { name: "Quarterly report" });
