@@ -44,7 +44,7 @@
 			},
 			"decisionsAndConsent": {
 				"name": "Decisions and consent",
-				"line": "The user decides what to build, which way, and when it is done; the agent decides how to carry it out. Only a direct instruction, or a direct approval of an action the agent named, is permission — not a question, not agreement with a thought, not silence — and the two lists of the project's `AGENTS.md` say which actions wait for the user's word."
+				"line": "The user decides what to build, which way, and when it is done; the agent decides how to carry it out. Only a direct instruction, or a direct approval of an action the agent named, is permission — not a question, not agreement with a thought, not silence — and the two lists of the project's `AGENTS.md` say which actions wait for the user's word. What the user approved — a look, a text, a plan — is carried out as approved: the agent speaks of a departure before it makes one."
 			},
 			"documentation": {
 				"name": "Documentation",

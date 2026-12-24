@@ -1,6 +1,6 @@
 ---
 type: rule
-description: Who decides what, what counts as permission, why silence is not consent, and the two lists of actions in the project's AGENTS.md. Read when you are not sure whether you may act.
+description: Who decides what, what counts as permission, why silence is not consent, that what the user approved is carried out as approved, and the two lists of actions in the project's AGENTS.md. Read when you are not sure whether you may act, or when what was approved can't be done as it was approved.
 related: [node_modules/@verstat/method/docs/rules/documentation-first.md, node_modules/@verstat/method/docs/install.md]
 ---
 
@@ -30,6 +30,18 @@ When the user hasn't chosen any of the options you offered — closed the dialog
 - Return to the discussion: what prevents a choice, how the options differ in their consequences, which facts are missing — read the code, check a document, estimate the cost of a rollback — and put the fork again.
 
 Make the decision yourself only when the user says so explicitly: "your call", "decide yourself".
+
+## What was approved is carried out as approved
+
+What the user approved — a look, a text, a plan, a name — is carried out as they approved it, in every part they saw, also in those they said nothing about. Don't depart from it in silence, and don't depart first and tell them in the report. When it can't be done so, or you see a better way, say it before you do it: what would differ, why, and what the choices are; then wait for the answer.
+
+What the approved thing doesn't settle is still yours to decide: this is not a reason to ask about every detail.
+
+- In the approved look of a sign one letter is narrow, and the file at hand draws it wide. The file is not "close enough": take the approved letter, or show the user the difference and ask.
+- In the approved look of a menu every item has its name, and on a narrow screen one name doesn't fit. Don't put an icon in its place and mention it later: ask first, whether to shorten the name, to take the icon, or something else.
+- The fourth step of an approved plan turns out to be needless. Say so, and leave it out when the user agrees.
+
+An approval is what lets the user stop checking: they look at the result as at something they have already seen. So a departure nobody told them of is found late, or by somebody else, and after it every result has to be checked anew.
 
 ## Two lists of actions
 

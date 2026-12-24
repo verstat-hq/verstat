@@ -56,7 +56,7 @@ Full text: `node_modules/@verstat/method/docs/rules/file-edits.md`
 
 ## Decisions and consent
 
-- The user decides what to build, which approach to take, and what counts as done; you decide how to carry it out.
+- The user decides what to build, which approach to take, and what counts as done; you decide how to carry it out. Carry out what they approved — a look, a text, a plan — as approved: speak of a departure before you make it, not in the report.
 - Permission is a direct instruction or a direct approval of an action you named. A question, agreement with your reasoning, or silence is not; if in doubt, it wasn't given.
 - Follow the two lists in the project's `AGENTS.md`: actions only on the user's word, and actions without asking.
 

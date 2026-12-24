@@ -1,6 +1,6 @@
 ---
 type: decision
-description: The agent is given no role; the method instead has a rule of decisions and consent — who decides what, what counts as permission, silence is not consent — and two lists of actions in the project's AGENTS.md. Read before changing that rule, the lists in the template of AGENTS.md, or how the rules address the agent and the user.
+description: The agent is given no role; the method instead has a rule of decisions and consent — who decides what, what counts as permission, silence is not consent, what was approved is carried out as approved — and two lists of actions in the project's AGENTS.md. Read before changing that rule, the lists in the template of AGENTS.md, or how the rules address the agent and the user.
 status: accepted
 date: 2026-12-14
 related: [packages/method/docs/rules/decisions-and-consent.md, docs/writing-rules.md, docs/decisions/0011-checks-and-the-gate-in-the-method.md, docs/research/agent-roles-and-consent.md]
@@ -33,6 +33,7 @@ The agent is given no role: neither in the rules of the method, nor in the templ
 - **Who decides.** The user decides what to build, which approach to take, and what counts as done; the agent proposes. How to carry it out, the agent decides.
 - **What counts as permission:** a direct instruction to do or to fix something, or a direct approval of an action the agent named. A question, agreement with the reasoning and a discussion are not permission; when in doubt, there is none. The closest to this is the classifier of the auto mode of Claude Code: whatever the agent chose by itself is not permitted until the user says otherwise.
 - **Silence is not consent.** When the user chose no option, the agent doesn't start on the one it recommended: it returns to the discussion and puts the fork again. The research found no such norm for agents; it is the method's own position.
+- **What was approved is carried out as approved** (the maintainer, 2026-12-24). A look, a text or a plan that the user approved is carried out in every part they saw; the agent speaks of a departure before it makes one, not in the report and not by silence. What the approved thing doesn't settle stays the agent's to decide.
 - **Two lists in the project:** what the agent does only on the user's word, and what it does without asking. The method gives a template with typical items; when it installs Verstat, the agent asks the user and fits the lists to the project, and after that the project changes them itself. The second list holds back the build-up of caution: Anthropic observed that cautious instructions pile up, and the agent starts asking for approvals nobody needs. The first list of the template took the prohibitions that the repository the framework came from already had: deploying, deleting data, branches and worktrees, large commits and pushes, merging a release.
 - The lists live in the project's `AGENTS.md`, the only file that is always in context. That place was the agent's assumption, and was not discussed separately.
 
@@ -46,3 +47,7 @@ How the rules are written is a rule of this repository, not given to projects ([
 
 - Decisions and consent became the eighth rule of the agent: [decisions and consent](../../packages/method/docs/rules/decisions-and-consent.md). How many there are now: [0011](0011-checks-and-the-gate-in-the-method.md).
 - Installing Verstat includes setting up the two lists with the user ([install](../../packages/method/docs/install.md)), and the template carries the typical items.
+
+## History
+
+- 2026-12-24: the rule got its fourth part, that what was approved is carried out as approved. Twice something approved had come out otherwise, and the maintainer found it by looking: the site got a drawing of the logo with another letter V than the approved one ([0057](0057-logo.md)), and in the navigation the switch of the language became an icon, where the approved prototype had the name of the language ([0046](0046-navigation.md)).
