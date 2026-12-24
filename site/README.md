@@ -21,7 +21,7 @@ An application of its own, on the shell of the kit, with no backend: the stands 
 - `src/pages/<workspace>/<module>/` — the pages: `index.ts` of a module exports its `page`, or, in the kit, its `tabs`; `src/pages/registry.ts` gathers them.
 - `src/article/` — the blocks of a page of text; `src/showcase/` — the frame of a stand: its header, which links to the document of the component and to its checklist, its showcase of props and its panels of examples.
 - `src/i18n/` — the setup of the languages and the dictionaries, a namespace for each module, with the keys of a page under its name.
-- `src/app/VerstatLogo.tsx` — the logo of Verstat, full and compact, for each theme, from the files of `docs/logo/`; `src/app/configure.ts` gives it to the kit as the logo of the brand. `src/app/VerstatMark.tsx` is the mark in one color, for the composed logo on the stand of `Logo`; `public/favicon.svg` is the same mark in color, on a dark tile, and the two change together: [0057](../docs/decisions/0057-logo.md).
+- `src/app/VerstatLogo.ts` — the logo of Verstat, full and compact, for each theme, from the files of `docs/logo/`; `src/app/configure.ts` gives it to the kit as the logo of the brand. `src/app/VerstatMark.tsx` is the mark in one color, for the composed logo on the stand of `Logo`; `public/favicon.svg` is the same mark in color, on a dark tile, and the two change together: [0057](../docs/decisions/0057-logo.md).
 - `src/app/versions/` — the switcher of versions and the line at the top of a build that isn't the latest release; `list.ts` is the form of `versions.json`, which the publishing uses too.
 - `scripts/` — what runs after the build of a version, and the publishing; `root/` — the page the publishing copies to the root of the site.
 

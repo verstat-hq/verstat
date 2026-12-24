@@ -7,11 +7,11 @@ import type { ComponentType, SVGProps } from "react";
 export type BrandMark = ComponentType<SVGProps<SVGSVGElement>>;
 
 /**
- * One drawing of a product's own logo: an inline `<svg>` or an `<img>`. It is shown as it is. It
- * puts `className` on its root: the kit sets the height by it, and hides the drawing of the other
- * theme.
+ * One picture of a product's own logo, of any format and any proportions: the address of an image,
+ * or a component that draws an `<img>` or an inline `<svg>`. `Logo` fits it into its place whole and
+ * changes nothing in it.
  */
-export type BrandDrawing = ComponentType<{ className?: string }>;
+export type BrandDrawing = string | ComponentType;
 
 /**
  * A drawing for each theme. A logo that is the same in both, or follows the theme by the roles or
@@ -24,7 +24,7 @@ export interface BrandDrawings {
 	dark: BrandDrawing;
 }
 
-/** The product's own logo, in its two forms. Both are drawn at the same height. */
+/** The product's own logo, in its two forms. */
 export interface BrandLogo {
 	/** The full form, with the name of the product in it. */
 	full: BrandDrawings;

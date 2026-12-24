@@ -41,9 +41,9 @@ Two defects of the side panel showed with it:
 
 A product gives its logo to `configureBrand` whole, and `Logo` shows it as it is (the maintainer, 2026-12-24: "remember that we have the logo in different sizes, the short and the full one, and one of its own for each theme, the light and the dark").
 
-- **`configureBrand({ logo })`** takes two forms, `full` and `compact`, and each of them has two drawings, `light` and `dark`. All four are required: the collapsed panel has no room for the full one, and a forgotten dark drawing shows only in the dark theme.
-- **A drawing is a component that takes `className`** and puts it on its root: an inline `<svg>` or an `<img>`. The kit sets its height by `size`, and the width follows from its proportions; it adds no plate, no color and no text.
-- **Both forms have the same height,** so when the panel collapses, a mark that is a part of the word keeps its size.
+- **`configureBrand({ logo })`** takes two forms, `full` and `compact`, and each of them has two drawings, `light` and `dark`. All four are required: the collapsed panel has no room for the full one, and a forgotten dark picture shows only in the dark theme.
+- **The kit fits a picture and changes nothing in it** (the maintainer, 2026-12-24: "a project may give any icon, logo, picture. Your task is to put it in its place right, without changing it"). A picture is the address of an image or a component, of any format and any proportions; it is shown whole, in its own proportions and colors, and one too wide for its place gets smaller. The kit asks nothing of it: no class to take, no margins to cut, no scale to keep.
+- **Both forms are fitted into one height,** by `size`, so the head of the panel keeps its height when the form changes.
 - **The one-color mark stays,** for a product that has a mark and no logo: `mark`, on the plate, with the name in the font of the interface. With `logo`, `Logo` draws the logo; given a `name` or a `suffix` of its own in its props, it composes the mark and that text, as the letters of a drawing can't change.
 - **The name reaches a screen reader** from `name` and `suffix`: a drawing has no text.
 - **The CSS chooses the theme,** by the class `dark` on `<html>`, as it does for the roles.
@@ -55,3 +55,8 @@ A product gives its logo to `configureBrand` whole, and `Logo` shows it as it is
 - Both drawings of a form are in the document, one of them hidden, so drawings with gradients or masks need ids that differ between the two: an id repeated in a hidden `<svg>` leaves the visible one without its fill.
 - The site of the framework gives the kit both a logo and a mark: the mark only for the stand of `Logo`, which shows the composed form too ([0057](0057-logo.md)).
 - Vuetify has no component of a logo, so the names `full` and `compact` are the kit's own.
+- A raster image is fitted by `object-fit: contain`, and an SVG by its own `viewBox`: with `contain`, WebKit rounds down the size an SVG is fitted to and draws it a few pixels narrower than its box. The kit tells an SVG by its address.
+
+## History
+
+- 2026-12-24: at first a picture was only a component that took `className`, and a raster image too wide for its place was squeezed; the document of `Logo` left both to the product. The maintainer ruled that fitting a picture is the kit's work, and the shape of the API changed before its first release.

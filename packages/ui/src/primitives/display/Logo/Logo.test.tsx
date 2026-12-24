@@ -9,19 +9,16 @@ function Mark(props: SVGProps<SVGSVGElement>): React.ReactElement {
 	return <svg data-testid="mark" {...props} />;
 }
 
-/** A drawing of a product's own logo, named by its form and its theme. */
-function Drawing({ name, className }: { name: string; className?: string }): React.ReactElement {
-	return <svg data-testid={name} className={className} />;
+/** A picture of a product's own logo, named by its form and its theme. */
+function Drawing({ name }: { name: string }): React.ReactElement {
+	return <svg data-testid={name} />;
 }
 
 const drawnLogo: BrandLogo = {
-	full: {
-		light: (props) => <Drawing name="full light" {...props} />,
-		dark: (props) => <Drawing name="full dark" {...props} />,
-	},
+	full: { light: () => <Drawing name="full light" />, dark: () => <Drawing name="full dark" /> },
 	compact: {
-		light: (props) => <Drawing name="compact light" {...props} />,
-		dark: (props) => <Drawing name="compact dark" {...props} />,
+		light: () => <Drawing name="compact light" />,
+		dark: () => <Drawing name="compact dark" />,
 	},
 };
 
@@ -100,23 +97,42 @@ describe("Logo of a product's own", () => {
 	});
 
 	it.each([false, true])(
-		"shows the drawing of the theme by the class dark, collapsed: %s",
+		"shows the picture of the theme by the class dark, collapsed: %s",
 		(collapsed) => {
 			configureBrand({ name: "Acme", logo: drawnLogo, storagePrefix: "test" });
 			render(<Logo collapsed={collapsed} />);
 
-			const light = screen.getByTestId(/ light$/).classList;
-			const dark = screen.getByTestId(/ dark$/).classList;
-			expect([light.contains("block"), light.contains("dark:hidden")]).toEqual([true, true]);
-			expect([dark.contains("hidden"), dark.contains("dark:block")]).toEqual([true, true]);
+			expect(screen.getByTestId(/ light$/).parentElement?.className).toBe("contents dark:hidden");
+			expect(screen.getByTestId(/ dark$/).parentElement?.className).toBe("hidden dark:contents");
 		},
 	);
 
+	it("takes the address of an image, and shows the image unchanged", () => {
+		configureBrand({
+			name: "Acme",
+			logo: {
+				full: { light: "/acme.png", dark: "/acme-dark.svg" },
+				compact: { light: "/icon.webp", dark: "/icon.webp" },
+			},
+			storagePrefix: "test",
+		});
+		const { container, rerender } = render(<Logo />);
+		const sources = () =>
+			[...container.querySelectorAll("img")].map((img) => img.getAttribute("src"));
+		expect(sources()).toEqual(["/acme.png", "/acme-dark.svg"]);
+		// The name is on the root, once.
+		expect([...container.querySelectorAll("img")].map((img) => img.alt)).toEqual(["", ""]);
+		expect(screen.getByRole("img", { name: "Acme" })).toBeTruthy();
+
+		rerender(<Logo collapsed />);
+		expect(sources()).toEqual(["/icon.webp", "/icon.webp"]);
+	});
+
 	it.each([
-		["sm", "h-5", "h-9"],
-		["md", "h-7", "h-11"],
-		["lg", "h-9", "h-13"],
-	] as const)("is of one height in both forms at the size %s", (size, height, box) => {
+		["sm", "h-9"],
+		["md", "h-11"],
+		["lg", "h-13"],
+	] as const)("has a box of one height in both forms at the size %s", (size, box) => {
 		configureBrand({ name: "Acme", logo: drawnLogo, storagePrefix: "test" });
 		render(
 			<>
@@ -125,9 +141,6 @@ describe("Logo of a product's own", () => {
 			</>,
 		);
 
-		for (const node of screen.getAllByTestId(/^(full|compact) /)) {
-			expect(node.classList.contains(height)).toBe(true);
-		}
 		for (const logo of screen.getAllByTestId("logo")) {
 			expect(logo.classList.contains(box)).toBe(true);
 		}

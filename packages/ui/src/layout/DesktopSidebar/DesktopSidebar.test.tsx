@@ -48,8 +48,8 @@ describe("DesktopSidebar", () => {
 
 describe("DesktopSidebar — the logo", () => {
 	const drawings = (name: string): BrandDrawings => ({
-		light: (props) => <svg data-testid={`${name} light`} {...props} />,
-		dark: (props) => <svg data-testid={`${name} dark`} {...props} />,
+		light: () => <svg data-testid={`${name} light`} />,
+		dark: () => <svg data-testid={`${name} dark`} />,
 	});
 
 	// The brand an unconfigured kit has: an empty name, no logo.
