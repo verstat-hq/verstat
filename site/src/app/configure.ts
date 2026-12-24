@@ -6,7 +6,8 @@ import { VerstatMark } from "./VerstatMark";
 // which the detector keeps the chosen language is made of the prefix of the brand.
 
 configureBrand({
-	// The framework has no brand: Verstat here is the name of the site that shows it.
+	// The packages hold no brand: the site brings the name and the mark of Verstat as a product
+	// brings its own.
 	name: "Verstat",
 	suffix: "",
 	mark: VerstatMark,

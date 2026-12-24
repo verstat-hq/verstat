@@ -3,7 +3,12 @@ type: module
 description: What Verstat is, how a project starts using it, and how to work on the framework itself. Read it first in this repository.
 ---
 
-# Verstat
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo/verstat-logo-dark.svg">
+    <img src="docs/logo/verstat-logo.svg" alt="Verstat" width="300">
+  </picture>
+</h1>
 
 A framework for agentic development: code and a method. A project on Verstat gets not only packages for building applications, but also what an agent needs to work on it: the rules of its work, the rules of keeping the documentation, checks, and a gate before every push.
 

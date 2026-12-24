@@ -1,7 +1,7 @@
 ---
 type: module
 description: The framework's site, verstat-site — the stands of the kit and the pages of the packages of a release, built for each release at an address of its own — how to run it, how its pages and its navigation are laid out, how a page is added, how a build of a version is made and why it doesn't know its address, how the site is published on GitHub Pages and what lies at its root, and what its tests hold. Read before adding or changing a page of the site, building it, or changing how it is published.
-related: [docs/decisions/0056-framework-site.md, docs/kit/stands.md, docs/releasing.md, docs/git.md]
+related: [docs/decisions/0056-framework-site.md, docs/decisions/0057-logo.md, docs/kit/stands.md, docs/releasing.md, docs/git.md]
 ---
 
 # The framework's site
@@ -21,6 +21,7 @@ An application of its own, on the shell of the kit, with no backend: the stands 
 - `src/pages/<workspace>/<module>/` — the pages: `index.ts` of a module exports its `page`, or, in the kit, its `tabs`; `src/pages/registry.ts` gathers them.
 - `src/article/` — the blocks of a page of text; `src/showcase/` — the frame of a stand: its header, which links to the document of the component and to its checklist, its showcase of props and its panels of examples.
 - `src/i18n/` — the setup of the languages and the dictionaries, a namespace for each module, with the keys of a page under its name.
+- `src/app/VerstatMark.tsx` — the mark of Verstat, which `src/app/configure.ts` gives the kit as the mark of the brand; `public/favicon.svg` is the same mark in color, on a dark tile, and the two change together: [0057](../docs/decisions/0057-logo.md).
 - `src/app/versions/` — the switcher of versions and the line at the top of a build that isn't the latest release; `list.ts` is the form of `versions.json`, which the publishing uses too.
 - `scripts/` — what runs after the build of a version, and the publishing; `root/` — the page the publishing copies to the root of the site.
 
