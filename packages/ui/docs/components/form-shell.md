@@ -31,6 +31,7 @@ const editForm = useOverlayState<string>();
     onExited={editForm.onExited}
     title="Edit the record"
     primaryAction={{ label: "Save", onClick: handleSave }}
+    secondaryAction={{ label: "Cancel", onClick: editForm.close }}
     error={saveError}
   >
     <RecordForm recordId={editForm.data!} />
@@ -45,6 +46,8 @@ const editForm = useOverlayState<string>();
   open={isOpen}
   onClose={() => setIsOpen(false)}
   title="New record"
+  primaryAction={{ label: "Save", onClick: handleSave }}
+  secondaryAction={{ label: "Cancel", onClick: () => setIsOpen(false) }}
 >
   <form>...</form>
 </FormShell>
@@ -66,6 +69,14 @@ const editForm = useOverlayState<string>();
 | `actions` | `ReactNode` | — | The actions, whole, of your own; they override the shortcuts |
 | `onExited` | `() => void` | — | Called after the exit animation, for `useOverlayState` |
 | `children` | `ReactNode` | required | The content. The window pads it itself, below too, with actions and without: it needs no bottom padding of its own |
+
+## A way out without saving
+
+**Give a form an action that leaves it without saving.** `FormShell` is `persistent` by default, so Esc, a click on the backdrop and a swipe don't close it, and the ✕ isn't there: only its actions lead out. With `primaryAction` alone a person who opened the form by mistake can only save it. The kit doesn't stop such a form: the choice is the application's.
+
+- The usual way: `secondaryAction` with "Cancel", as in the examples above. If leaving would lose what was entered, ask first, with `useConfirm`: `node_modules/@verstat/ui/docs/components/confirm.md`.
+- For a form with nothing to lose, such as a filter: `persistent={false}`. Then it closes by Esc, by the backdrop and by a swipe, and has a ✕ with a mouse.
+- With `actions` of your own, the way out is yours to put there.
 
 ## Behavior
 

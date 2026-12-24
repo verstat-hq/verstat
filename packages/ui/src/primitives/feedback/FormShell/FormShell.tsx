@@ -10,7 +10,8 @@ import { DialogShell, type DialogShellProps } from "../DialogShell/index.js";
 export interface FormShellProps extends DialogShellProps {
 	/**
 	 * Persistent mode: blocks accidental closing.
-	 * By default `true`: forms don't close by accident.
+	 * By default `true`: forms don't close by accident. Then only its actions lead out of the form:
+	 * give it one that leaves without saving, such as `secondaryAction` with "Cancel".
 	 */
 	persistent?: boolean;
 	/**
@@ -56,6 +57,7 @@ export interface FormShellProps extends DialogShellProps {
  *     onExited={editForm.onExited}
  *     title="Edit the record"
  *     primaryAction={{ label: "Save", onClick: handleSave }}
+ *     secondaryAction={{ label: "Cancel", onClick: editForm.close }}
  *   >
  *     <RecordForm recordId={editForm.data!} />
  *   </FormShell>

@@ -68,7 +68,13 @@ The summary of the collapse shows how many fields are under it — "3 more field
 ### Several sections in a form
 
 ```tsx
-<FormShell open={isOpen} onClose={handleClose} title="New record">
+<FormShell
+  open={isOpen}
+  onClose={handleClose}
+  title="New record"
+  primaryAction={{ label: "Save", onClick: handleSave }}
+  secondaryAction={{ label: "Cancel", onClick: handleClose }}
+>
   <div className="space-y-6">
     <FormSection title="Main" columns={2}>
       <FormField label="Name"><Input /></FormField>

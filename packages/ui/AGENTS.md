@@ -16,6 +16,12 @@ Full text: `node_modules/@verstat/ui/docs/ui.md`
 
 Full text: `node_modules/@verstat/ui/docs/press.md`
 
+## A way out of a form
+
+- Don't open a `FormShell` that can only be saved: it is `persistent` by default, so Esc, the backdrop and a swipe don't close it. Give it a way out without saving, such as `secondaryAction` with "Cancel", or `persistent={false}`.
+
+Full text: `node_modules/@verstat/ui/docs/components/form-shell.md`
+
 ## Five modules in a workspace
 
 - Don't give a workspace of `AppShell` more than five modules: the bottom navigation of a phone shows five, and a phone offers the rest nowhere.
