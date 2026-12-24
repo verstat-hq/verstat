@@ -1,0 +1,65 @@
+---
+type: task
+description: The refresh of the kit, @verstat/ui, which the maintainer opened on 2026-12-24 — what they asked, what the audit and the measurements of the kit found, the parts of the work with a proposed order, what a project should be told about building on the kit, and the questions that wait for the maintainer. Nothing of it is decided yet. Read before working on the look of the kit, its answer to a press, its missing components or its guidance for projects.
+branch: main
+snapshot: main@cdeb99e 2026-12-24
+related: [docs/research/design-systems/README.md, docs/research/press-feedback.md, docs/research/kit-audit.md, docs/decisions/0045-design-system.md, docs/decisions/0048-input-and-gestures.md, docs/kit/making-a-component.md]
+---
+
+# The refresh of the kit
+
+**Goal.** Decide what of the kit is refreshed after the research into design systems, and what a project that builds on the kit is told; then do it in parts.
+
+## Statement
+
+The maintainer's words of 2026-12-24, retold:
+
+- Record the research first. Then look, as a separate step, at what the kit has now, which approaches are written down, whether a project that builds on the kit needs guidance, and what in the kit has to be refreshed.
+- This is not a decision to make everything anew, though large changes are possible: that is to be seen.
+- The first thing they don't like is the answer to a press. They like the ripple of Vuetify: at every press it is clear what was pressed, at once. The kit has nothing like it. It is one example; the analysis has to go deep.
+
+Out of this task until the maintainer decides: any change of the code of the kit.
+
+## Where it stands
+
+The research and the audit are done, and the maintainer hasn't chosen yet. In force are [0045](../../docs/decisions/0045-design-system.md), a design system after Material Design 3, and [0048](../../docs/decisions/0048-input-and-gestures.md).
+
+- The research: [design systems](../../docs/research/design-systems/README.md), with the trial of three looks, and [the answer to a press](../../docs/research/press-feedback.md), with the measurements of the kit.
+- The state of the kit, element by element: [the audit](../../docs/research/kit-audit.md).
+
+## Findings
+
+**The kit doesn't need to be written anew.** Its layers hold: the roles of color, the providers, the shell, the table, the pickers. What it lacks is a shared layer of behavior and sizes under its components, and several components.
+
+1. **The answer to a press is missing, as the maintainer says.** 55 of 95 measured elements don't change when pressed on a phone: the bottom navigation, the side panel, tabs, choices, groups, columns of time. The main button changes only its shadow. Where there is a change, it takes 200 ms to come, longer than a short touch. Decision 0045 promises layers of states for a press; the code gives them to the outlined and text buttons and a few others.
+2. **There is no place to add it once.** 63 `<button>` in 32 files each draw their own states. The windows and `PickerWrapper` draw their buttons by hand, beside `Button`.
+3. **Defects of behavior, whatever the look.** Checked in a browser: the focus is lost after `Modal`, `SideDrawer` and `Confirm` close; the pickers of a date, a time and a duration don't open from the keyboard, nor by a click on their icons on a desktop; two quick touches on a `Button` select its text on an iPhone. Read in the code: a disabled picker can be cleared; `FormShell` with only a primary action has no way out but saving; a click on a button in a cell also opens the row; `required` doesn't reach the field; `BottomSheet` reports the end of its exit at its start.
+4. **A phone gets the sizes of a desktop.** `Button`, the fields and the buttons of windows are 40 px, the days of the calendar 36, the rows of choices about 30, the columns of time 32. No control changes its height by the layout.
+5. **The same thing is drawn in several ways:** 12 sizes of text with no scale, five looks of the focus, three opacities of a disabled element, five looks of a floating panel, three of a segmented control, six of a counter. The curves of motion are declared, and no component takes them. Nothing follows the setting of reduced motion.
+6. **The look the maintainer leaned away from is the kit's:** thin borders around everything, grey containers darker than the ground. The third look of the trial has the reverse, white panels on a tinted ground. Rows of 36 px are there already, as `density="compact"` of `Table`.
+7. **Components that a business application expects are absent:** a toast with an undo, a public menu, an avatar, an item of a list, a header of a page, an empty state, a public skeleton, a selection of rows, a search with a server, a range of dates without times. The whole list is in the audit.
+8. **A project's agent is told how to call a component, and seldom which one to choose.** The digest of the kit holds two rules, on roles and on five modules. Which window to open, which button to take, how to confirm are written, but scattered over the documents of components; one of them contradicts the kit, on the look of "Cancel". When an error shows, what follows a save, confirm or undo, the empty and the loading states, the density and the layout of a page are answered nowhere.
+
+## The parts of the work, in the proposed order
+
+1. **The answer to a press.** One shared mechanism for everything that is pressed, by which each component stops drawing its own states: it answers in the frame of the touch, stays seen for about 250 ms however short the touch, doesn't light a row while the page scrolls, and is quieter under reduced motion. The shape of it, a wave from the finger or an even layer with a slight shrink, is chosen by feel on a phone. The hand-made buttons of the windows become `Button`.
+2. **The defects** of finding 3. They need no choice of a look, and can go beside the first part.
+3. **The foundation of the look:** the tokens of the ground and the panels, `success` with its container, a scale of text, one focus, one opacity of a disabled element, durations, sizes that grow on a phone. Then the components take them, a group at a time. It needs the maintainer's choice of the look, and a decision that changes 0045.
+4. **The missing components,** by what a screen needs first: a toast with an undo, a menu, an item of a list, a status with a name, an empty state, a skeleton, an avatar, a header of a page, a selection of rows.
+5. **The guidance for projects:** one document of the package on choosing and composing, for the questions of finding 8, and the few rules that every session has to know in the digest. It is written together with the parts above, as each settles its question.
+6. **The libraries under the kit.** `Select`, the menus and the segmented control are made by hand and lack a part of the keyboard; vaul has no maintainer. React Aria or Base UI is chosen by a prototype on an iPhone, a range of dates in a sheet with the keyboard open. It can wait until the parts above, unless a missing component needs it first.
+
+## Questions for the maintainer
+
+- The shape of the answer to a press: a wave, an even layer, or both, tried by hand on a phone.
+- Whether the third look of the trial becomes the direction of the kit.
+- Whether the defects are fixed now, apart from the refresh.
+
+<a id="before-deletion"></a>
+## Before deleting this directory
+
+- [ ] The mechanism of the answer to a press, and why its shape was chosen, are in a decision, and 0045 and 0048 agree with it.
+- [ ] The direction of the look is in a decision, or its refusal is.
+- [ ] Every defect of the audit is fixed, or is refused with its reason.
+- [ ] The guidance for projects is in the documents of the package, and its short rules in the digest.
+- [ ] Every number of this task that is referred to from elsewhere has a new address, and the references are rewritten in the same change.
