@@ -21,11 +21,13 @@ The maintainer's words of 2026-12-24, retold:
 
 - After the trial, of the answer to a press: all three ways in the kit, a wave by default, of medium strength by default.
 
-Out of this task until the maintainer decides: any change of the code of the kit but the answer to a press, with the clickable card.
+- Of the defects of finding 3: fix the focus that is lost after a window closes, the disabled picker that can be cleared, the button in a cell that opens the row, and the sheet that tells of its end before its animation. A form with no way out but saving is the mistake of who uses the kit, so it goes into the rules for projects, not into the code. The pickers that don't open from the keyboard and by their icons, and `required`, are to be shown first. A release comes next, and the rest after it.
+
+Out of this task until the maintainer decides: any change of the code of the kit but the answer to a press, with the clickable card, and the defects named above.
 
 ## Where it stands
 
-The research and the audit are done, and the first part of the work, the answer to a press, is in the kit since 2026-12-24 ([0060](../../docs/decisions/0060-answer-to-a-press.md)). The other parts wait for the maintainer. In force are [0045](../../docs/decisions/0045-design-system.md), a design system after Material Design 3, and [0048](../../docs/decisions/0048-input-and-gestures.md).
+The research and the audit are done, and the first part of the work, the answer to a press, is in the kit since 2026-12-24 ([0060](../../docs/decisions/0060-answer-to-a-press.md)). Of the second part, the defects of finding 3, all are fixed since the same day but two: the pickers that don't open from the keyboard, nor by their icons on a desktop, and `required`, which doesn't reach the field. These two are shown to the maintainer and wait for their word. The other parts wait for the maintainer. In force are [0045](../../docs/decisions/0045-design-system.md), a design system after Material Design 3, and [0048](../../docs/decisions/0048-input-and-gestures.md).
 
 - The research: [design systems](../../docs/research/design-systems/README.md), with the trial of three looks, and [the answer to a press](../../docs/research/press-feedback.md), with the measurements of the kit.
 - The state of the kit, element by element: [the audit](../../docs/research/kit-audit.md).
@@ -39,6 +41,8 @@ The research and the audit are done, and the first part of the work, the answer 
 - A clickable card with buttons on it works when the card is not a button around buttons: its title is the button, stretched over the card by a pseudo-element, and the other buttons lie above it. (In the kit the card has a button apart from the title, which lets the pointer through, so that a card without a title is clickable too.) A press then answers on the innermost pressed element alone, the card's layer lies under its buttons, and Enter on a button of the card does only what the button says. The price is that the text of the card can't be selected.
 
 ## Findings
+
+As the audit found them; what is fixed since is in "Where it stands".
 
 **The kit doesn't need to be written anew.** Its layers hold: the roles of color, the providers, the shell, the table, the pickers. What it lacks is a shared layer of behavior and sizes under its components, and several components.
 
