@@ -1,5 +1,13 @@
 # @verstat/method
 
+## 0.2.0
+
+### Patch Changes
+
+- c8427a1: What the user approved — a look, a text, a plan — the agent carries out as approved, and speaks of a departure before it makes one.
+- a545ca2: A project may have packages of its own with a name under `@verstat/`: `verstat check` no longer takes them for packages of Verstat.
+- b1e20a0: `verstat check` warns of a path that leads out of the project to a file that is there only on this machine.
+
 ## 0.1.3
 
 ### Patch Changes

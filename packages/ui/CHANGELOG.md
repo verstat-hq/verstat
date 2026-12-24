@@ -1,5 +1,32 @@
 # @verstat/ui
 
+## 0.2.0
+
+### Minor Changes
+
+- d97faf4: Everything that is pressed answers at once, by one mechanism: a wave, a fill or a fill with a shrink, which a product chooses by `configurePress`; an element of its own gets it by `pressable()`; and a clickable `Card` can hold buttons.
+
+### Patch Changes
+
+- 5eaddd0: The caption of the calendar begins with a capital and keeps the rest small: «Листопад 2026 р.», not «Листопад 2026 Р.».
+- 677d071: The cells of `Table` take the whole height of the row when the last column is pinned, and a click on selected text opens the row at once.
+- 2d21be6: A press on a button, a link or a field in a cell of `Table` no longer opens the row.
+- 9351a7c: A disabled picker of a date, a time or a duration can't be cleared or opened.
+- 7620c8f: The header of the next group in `VirtualList` and `Table` is seen whole all its way up: it pushes the stuck headers out instead of going under them.
+- 6b1c529: A product can show its own logo in `Logo` and in the side panel: `configureBrand({ logo })` takes a full picture and a compact one, each for the light theme and for the dark, of any format and proportions.
+- cfadbf0: The pickers open by a press anywhere on the field, and from the keyboard.
+- 0aafc6b: The fields of the time in the panel of `DateTimeRangePicker` show the whole time on a phone: "23:59", not "23:5".
+- 750571a: An application with `declaration: true` compiles when it exports a type inferred from `DateTimeRangeValue`.
+- 5d5d72a: A required field tells a screen reader that it is required.
+- 2d52016: The text of a control can't be selected any more, by quick clicks, a drag or a held finger, and data still can.
+- 58197d3: A new rule for the agent of a project: a form always has a way out without saving.
+- fd8fcd3: The documents of the components say where a photo is cut and where a long text ends in an ellipsis.
+- 6a1aae8: A window gives the focus back when it closes, and a bottom sheet tells of its end after its animation, not before it.
+- 830d42b: A window pads its content below as much as at the sides, with buttons and without, and a word longer than the line breaks in the title of a window and in a question of `useConfirm`.
+- Updated dependencies [e8754f2]
+  - @verstat/i18n@0.2.0
+  - @verstat/values@0.2.0
+
 ## 0.1.3
 
 No changes in this release.

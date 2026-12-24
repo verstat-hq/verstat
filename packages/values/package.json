@@ -1,6 +1,6 @@
 {
 	"name": "@verstat/values",
-	"version": "0.1.3",
+	"version": "0.2.0",
 	"description": "The value types of Verstat: calendar dates, moments and times of day in a time zone, ISO weeks and months, semantic periods, durations, money, phone numbers, colors and weights, with their zod schemas, and the codes of countries, currencies and time zones.",
 	"license": "MIT",
 	"homepage": "https://github.com/verstat-hq/verstat/tree/main/packages/values#readme",
