@@ -73,7 +73,7 @@ A package of code, such as `@verstat/values` or `@verstat/i18n`, is built by `ts
 
 ## The packages in this repository's own checks
 
-This repository installs its packages from the workspace: `node_modules/@verstat/method` is a link to `packages/method`. `verstat check` and `verstat map` take a Verstat package whose source is in the repository for an installed one, and keep its documents apart from the repository's:
+This repository installs its packages from the workspace: `node_modules/@verstat/method` is a link to `packages/method`. By that, the method installed from its own source, `verstat check` and `verstat map` know the repository of Verstat from a project. Here they take a package under `@verstat/` for an installed one, and keep its documents apart from the repository's:
 
 - `verstat map` builds the package's map, `packages/<name>/docs/MAP.md`, from the headers of its documents, and lists them by the paths a project sees, `node_modules/@verstat/<name>/...`. The root map links to it as to the map of any installed package. Don't edit the map of a package by hand.
 - Its documents are checked like the repository's — the header, the links, the anchors — but in their headers and in its rules only the paths into Verstat packages are checked: the other paths name places in the project that installs the package, such as `docs/rules/`, and don't exist here.
@@ -81,6 +81,7 @@ This repository installs its packages from the workspace: `node_modules/@verstat
 - The notice of a newer version is not given here: this repository is the source of the versions.
 - `verstat check` fails when such a package has no documents, no `docs/install.md`, or no upgrade note of its current version, and when the source of a `@verstat` package is in the repository but the root doesn't install it from there: its documents would be checked as the repository's own, and the package would get no map. That the map of the package exists and follows the headers is checked like any map.
 - A project gets the packages from the registry, and `verstat check` doesn't check what they ship: a package without a map is a defect of Verstat, which the checks here hold, and the gate of a project doesn't fail on it; the root map of the project just doesn't list the package.
+- In a project, where the method comes from the registry, a package under `@verstat/` whose source is in the repository is the project's own: the repository a package is moved out of has it under that name until it is moved here. Nothing of this section is asked of it. The price: once the package is moved, `verstat check` doesn't notice its old source left in the project.
 
 ## Adding a package
 

@@ -28,7 +28,7 @@
 			"imports": "`imports` — рядки імпорту в `AGENTS.md` і `CLAUDE.md`;",
 			"versionPin": "`version-pin` — одна точна версія пакетів `@verstat`, та, що встановлена;",
 			"config": "`config` — налаштування, `verstat.config.json`;",
-			"packages": "`packages` — що постачає пакет Verstat, чиє джерело лежить у репозиторії; такі пакети має лише репозиторій Verstat;",
+			"packages": "`packages` — що постачають пакети Verstat: лише в репозиторії Verstat, від проєкту нічого не вимагає;",
 			"freshness": "`freshness`, лише попередження — код, який документ перелічує в полі `code`, змінився після документа;",
 			"placeholders": "`placeholders`, лише попередження — заповнювач шаблону, як-от `<Project name>`, лишився в `AGENTS.md` проєкту поза кодом;",
 			"versionUpdate": "`version-update`, лише повідомлення — вийшла новіша версія Verstat. Команда питає про `@verstat/method` реєстр npm і чекає на відповідь щонайбільше 3 секунди."

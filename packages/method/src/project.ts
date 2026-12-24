@@ -1,11 +1,12 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from "node:fs";
-import { isAbsolute, join, relative, sep } from "node:path";
+import { isAbsolute, join, posix, relative, sep } from "node:path";
 import { globToRegExp } from "./glob.js";
 import type { Problem } from "./problem.js";
 
 export const CONFIG_FILE = "verstat.config.json";
 export const DEFAULT_MAX_CHARACTERS = 40_000;
+export const METHOD = "@verstat/method";
 
 export interface Config {
 	/** `map.exclude`: the Markdown files that are not documents of the project. */
@@ -23,10 +24,18 @@ export interface VerstatPackage {
 	dir: string;
 	version: string;
 	/**
-	 * Where the source of the package is in this repository, such as `packages/method`, when the
-	 * package is installed from the workspace; undefined for a package from the registry.
+	 * Where the source of the package is, such as `packages/method`, when the repository is that of
+	 * Verstat and the root installs the package from it; undefined for a package from the registry.
 	 */
 	source: string | undefined;
+}
+
+/** A package in the repository, below its root, with a name under `@verstat/`. */
+export interface ScopedPackage {
+	/** Such as `@verstat/kernel`. */
+	name: string;
+	/** Its directory from the project root, such as `packages/kernel`. */
+	dir: string;
 }
 
 export type Manifest = Record<string, unknown>;
@@ -40,7 +49,14 @@ export interface Project {
 	config: Config;
 	/** The root `package.json`. */
 	manifest: Manifest | undefined;
-	/** The `@verstat` packages installed at the root. */
+	/** Whether the project is the repository of Verstat itself: `isVerstatRepository`. */
+	isVerstat: boolean;
+	/**
+	 * The packages with a name under `@verstat/` whose source is in the repository: in that of
+	 * Verstat its packages, and in any other the project's own, which Verstat asks nothing of.
+	 */
+	scoped: ScopedPackage[];
+	/** The packages of Verstat installed at the root. */
 	packages: VerstatPackage[];
 	/** What was wrong with the settings. */
 	problems: Problem[];
@@ -60,15 +76,47 @@ export function findRoot(cwd: string): string {
 export function loadProject(root: string): Project {
 	const problems: Problem[] = [];
 	const { files, git: inGit } = listFiles(root);
+	const scoped = scopedPackages(root, files);
+	const installed = installedPackages(root);
+	const isVerstat = isVerstatRepository(installed, scoped);
 	return {
 		root,
 		git: inGit,
 		files,
 		config: loadConfig(root, problems),
 		manifest: readJsonObject(join(root, "package.json")),
-		packages: installedPackages(root),
+		isVerstat,
+		scoped,
+		// In a project, a package that the root links to its source in the repository is the project's
+		// own, like any other package of it: it isn't installed from Verstat.
+		packages: isVerstat ? installed : installed.filter((pkg) => pkg.source === undefined),
 		problems,
 	};
+}
+
+/**
+ * The repository of Verstat installs the method from its own source; a project, from the registry.
+ * Where the method isn't installed yet, its source tells.
+ */
+function isVerstatRepository(
+	installed: readonly VerstatPackage[],
+	scoped: readonly ScopedPackage[],
+): boolean {
+	const method = installed.find((pkg) => pkg.name === METHOD);
+	if (method !== undefined) return method.source !== undefined;
+	return scoped.some((pkg) => pkg.name === METHOD);
+}
+
+function scopedPackages(root: string, files: readonly string[]): ScopedPackage[] {
+	const packages: ScopedPackage[] = [];
+	for (const path of files) {
+		if (posix.basename(path) !== "package.json" || path === "package.json") continue;
+		const name = readJsonObject(join(root, path))?.name;
+		if (typeof name === "string" && name.startsWith("@verstat/")) {
+			packages.push({ name, dir: posix.dirname(path) });
+		}
+	}
+	return packages;
 }
 
 export function isFile(path: string): boolean {

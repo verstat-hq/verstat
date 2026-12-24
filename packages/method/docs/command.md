@@ -25,6 +25,7 @@ It takes one command and nothing after it.
 
 - **The project** is the git repository the command runs in, from its top, wherever in it the command is run; outside a git repository, the current directory.
 - **It reads** the files that git tracks and the new ones that git doesn't ignore; outside a git repository, every file but `.git` and `node_modules`. Of `node_modules`, it reads only the installed `@verstat` packages and the files that the documents and the import lines point to.
+- **A package of the project's own** may have a name under `@verstat/`: its source is in the repository, and the method comes from the registry. It is a package like any other of the project, not one of Verstat: its documents are the project's, and nothing asks for its import line, its map or an exact version of it.
 - **It writes** nothing but the maps, and only `verstat map` writes them. The scripts and commands that `verstat gate` runs are the project's own.
 - **It needs** Node.js 24 or newer, as the package declares, and git for the dates of the last commits: outside a git repository, the warning about freshness is not given.
 
@@ -69,7 +70,7 @@ The checks, by the name in brackets:
 | `imports` | the import lines of `AGENTS.md` and `CLAUDE.md` |
 | `version-pin` | one exact version of the `@verstat` packages, the installed one |
 | `config` | the settings, `verstat.config.json` |
-| `packages` | what a Verstat package whose source is in the repository ships; only the repository of Verstat has such packages |
+| `packages` | what the packages of Verstat ship: only in the repository of Verstat, which installs the method from its own source; a project is asked for nothing |
 | `freshness` | a warning only: the code in a document's `code` field changed after the document |
 | `placeholders` | a warning only: a placeholder of the template, such as `<Project name>`, left in the project's `AGENTS.md` outside code |
 | `version-update` | a notice only: a newer version of Verstat is out |

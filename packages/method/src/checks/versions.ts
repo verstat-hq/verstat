@@ -1,6 +1,6 @@
 import { join, posix } from "node:path";
 import type { Context } from "../context.js";
-import { isRecord, readJsonObject } from "../project.js";
+import { isRecord, METHOD, readJsonObject } from "../project.js";
 
 /**
  * The version of Verstat in the project: every `@verstat` package is pinned to an exact version,
@@ -14,6 +14,9 @@ const EXACT = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
 const FIELDS = ["dependencies", "devDependencies", "optionalDependencies"];
 
 export function checkPins(cx: Context): void {
+	// A package whose source is in the project is the project's own, and has no version of Verstat:
+	// the workspaces of npm take it by "*", and others by "workspace:*".
+	const own = new Set(cx.project.isVerstat ? [] : cx.project.scoped.map((pkg) => pkg.name));
 	const versions = new Map<string, string[]>();
 	for (const file of cx.project.files) {
 		if (posix.basename(file) !== "package.json") continue;
@@ -23,6 +26,7 @@ export function checkPins(cx: Context): void {
 			if (!isRecord(dependencies)) continue;
 			for (const [name, spec] of Object.entries(dependencies)) {
 				if (!name.startsWith("@verstat/") || typeof spec !== "string") continue;
+				if (own.has(name)) continue;
 				// The repository of the framework takes its own packages from the workspace.
 				if (spec.startsWith("workspace:")) continue;
 				if (!EXACT.test(spec)) {
@@ -72,9 +76,9 @@ export function checkPins(cx: Context): void {
 export type LatestVersion = (name: string) => Promise<string | undefined>;
 
 export async function checkNewVersion(cx: Context, latest: LatestVersion): Promise<void> {
-	const method = cx.project.packages.find((pkg) => pkg.name === "@verstat/method");
+	const method = cx.project.packages.find((pkg) => pkg.name === METHOD);
 	// The repository of the framework is its own source: there is nothing to update to.
-	if (method === undefined || method.source !== undefined) return;
+	if (method === undefined || cx.project.isVerstat) return;
 	let newest: string | undefined;
 	try {
 		newest = await latest(method.name);

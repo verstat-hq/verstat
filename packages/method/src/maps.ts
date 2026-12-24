@@ -15,7 +15,7 @@ import { isFile, type Project, type VerstatPackage } from "./project.js";
  * - the root map, `docs/MAP.md`: the documents outside sections, the maps of the sections, and the
  *   maps of the installed Verstat packages;
  * - the map of each section, `MAP.md` in the section's directory: every document of the section;
- * - the map of a Verstat package whose source is in this repository, `docs/MAP.md` of the package:
+ * - in the repository of Verstat, the map of each of its packages, `docs/MAP.md` of the package:
  *   its documents by the paths a project sees, `node_modules/@verstat/<name>/...`.
  * An entry is a path from the project root and the description from the document's header.
  */

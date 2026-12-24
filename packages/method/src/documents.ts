@@ -17,7 +17,7 @@ export interface MarkdownFile extends Markdown {
 	/** From the project root. */
 	path: string;
 	kind: Kind;
-	/** The Verstat package whose source holds the file, when the source is in the repository. */
+	/** The package of Verstat whose source holds the file: only in the repository of Verstat. */
 	owner: VerstatPackage | undefined;
 }
 
@@ -74,7 +74,7 @@ export function packageMapPath(source: string): string {
 
 /**
  * The places of maps: the root map `docs/MAP.md`, `MAP.md` in a directory directly under `docs/`,
- * `MAP.md` in a top-level directory, and the map of a Verstat package whose source is here.
+ * `MAP.md` in a top-level directory, and, in the repository of Verstat, the map of its package.
  */
 export function isMapPlace(path: string, owner: VerstatPackage | undefined): boolean {
 	if (owner?.source !== undefined) return path === packageMapPath(owner.source);

@@ -74,7 +74,7 @@ The map lists the documents with their descriptions, so that you know which file
 
 - **The root map**, `docs/MAP.md`, lists the documents that belong to no section — those at the root and directly in `docs/` — then the maps of the sections, then the maps of the installed Verstat packages. The project's `AGENTS.md` imports it, so it is in context in every session.
 - **A section** is each directory directly under `docs/`, and each other top-level directory that holds documents, such as `work/`. Its map, `MAP.md` in the section's directory, lists every document of the section, from all its subdirectories; open it when you need a document from that section. The root map describes a section by the description of the section's `README.md`, or else by the number of its documents.
-- **Each Verstat package ships its own map**, such as `node_modules/@verstat/method/docs/MAP.md`.
+- **Each Verstat package ships its own map**, such as `node_modules/@verstat/method/docs/MAP.md`. A package whose source is in the project is the project's own, also with a name under `@verstat/`: its documents are on the map of their section.
 - **An entry** of a map is the path of a document from the project root and the description from its header. A map is sorted by path. `verstat map` removes the map of a section that has no documents left.
 
 Every document of the repository is on the map: `docs/`, task directories, the READMEs of packages and applications. Not on the map: the agent's instruction files (`AGENTS.md`, `CLAUDE.md`), skills (a directory with a `SKILL.md`, with everything in it), the maps themselves, files ignored by git, and the files listed in `map.exclude` of `verstat.config.json`. Every other Markdown file is a document, and the check requires a header of it. List in `map.exclude`, by path or pattern, each Markdown file that is not a document: a changelog that a tool writes, an issue template, the files of another agent's configuration. How a pattern is written: `node_modules/@verstat/method/docs/command.md`. The check doesn't read the excluded files at all.
@@ -193,7 +193,7 @@ Where a document reports coverage — a matrix of checks, an acceptance checklis
 - what the agent reads at the start of every session — `CLAUDE.md`, the entry `AGENTS.md`, and what they import: the root map and the digests of the installed packages — is longer than the limit: 40,000 characters together by default, `startup.maxCharacters` in `verstat.config.json`;
 - the import lines in `AGENTS.md` don't match the installed `@verstat` packages, `AGENTS.md` doesn't import the root map, or `CLAUDE.md` doesn't import `AGENTS.md`;
 - a domain card breaks its form;
-- a `@verstat` package is not pinned to an exact version, the `@verstat` packages are at different versions, or the installed version is not the pinned one.
+- a `@verstat` package is not pinned to an exact version, the `@verstat` packages are at different versions, or the installed version is not the pinned one; a package of the project's own, with its source in the repository, doesn't count, whatever its name.
 
 It warns, without failing, when the code in a document's `code` field changed after the document, by the dates of their last commits, and when a placeholder of the template, such as `<Project name>`, is left in the project's `AGENTS.md` outside code. Don't let the number of warnings grow with your change. It reports, without failing, when a newer version of Verstat is out: `node_modules/@verstat/method/docs/update.md`.
 

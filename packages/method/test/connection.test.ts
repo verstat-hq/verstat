@@ -1,8 +1,20 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import { check } from "../src/check.js";
-import { all, buildMaps, cleanup, doc, found, link, project, run, write } from "./fixture.js";
+import {
+	all,
+	BASE,
+	buildMaps,
+	cleanup,
+	doc,
+	type Files,
+	found,
+	link,
+	project,
+	run,
+	write,
+} from "./fixture.js";
 
 afterAll(cleanup);
 
@@ -282,13 +294,155 @@ describe("a Verstat package whose source is in the repository", () => {
 		]);
 	});
 
+	const KERNEL = {
+		"packages/kernel/package.json": JSON.stringify({ name: "@verstat/kernel", version: "0.3.0" }),
+	};
+	const NOT_INSTALLED = (name: string) =>
+		`packages/${name}/package.json the source of @verstat/${name} is here, and the root doesn't install it from here: add it to the dependencies of the root package.json from the workspace, such as "workspace:*", so that its documents are checked and mapped as the package's`;
+
 	it("fails when the root doesn't install it from its source", async () => {
-		const root = project({
-			"packages/kernel/package.json": JSON.stringify({ name: "@verstat/kernel", version: "0.1.0" }),
-		});
+		const root = project({ ...METHOD, ...KERNEL }, { map: false });
+		link(root, "@verstat/method", "packages/method");
+		buildMaps(root);
+		expect(found(await run(root), "packages")).toEqual([NOT_INSTALLED("kernel")]);
+	});
+
+	it("fails too before the root installs anything", async () => {
+		const root = project({ ...METHOD, ...KERNEL });
 		expect(found(await run(root), "packages")).toEqual([
-			"packages/kernel/package.json the source of @verstat/kernel is here, and the root doesn't install it from here: add it to the dependencies of the root package.json from the workspace, such as \"workspace:*\", so that its documents are checked and mapped as the package's",
+			NOT_INSTALLED("kernel"),
+			NOT_INSTALLED("method"),
 		]);
+	});
+});
+
+/**
+ * A project may have packages of its own under the name `@verstat/…`, as the repository a package
+ * of Verstat is moved out of has until it is moved. There the method comes from the registry.
+ */
+describe("a project's own package with a name under @verstat/", () => {
+	const manifest = (value: unknown) => `${JSON.stringify(value)}\n`;
+	const registryPackage = (dir: string, name: string) => ({
+		[`${dir}/node_modules/@verstat/${name}/package.json`]: manifest({
+			name: `@verstat/${name}`,
+			version: "0.1.0",
+		}),
+		[`${dir}/node_modules/@verstat/${name}/AGENTS.md`]: `# The rules of ${name}\n`,
+	});
+	const KERNEL = {
+		"packages/kernel/package.json": manifest({ name: "@verstat/kernel", version: "0.0.0" }),
+		"packages/kernel/AGENTS.md": "# The kernel\n\nRead `packages/kernel/README.md`.\n",
+		"packages/kernel/README.md": doc({ type: "module", description: "The kernel." }),
+		"packages/kernel/docs/money.md": doc(
+			{ type: "guide", description: "Money in the kernel.", related: "[docs/ids.md]" },
+			"# Money\n\nSee [the registry](../../../docs/ids.md).\n",
+		),
+	};
+	const app = (dependencies: Record<string, string>) => ({
+		"apps/web/package.json": manifest({ name: "web", dependencies }),
+	});
+
+	/** With pnpm: the application takes the package from the workspace, and the root doesn't have it. */
+	const notAtRoot = (files: Files = {}) =>
+		project({
+			...KERNEL,
+			...app({ "@verstat/ui": "0.1.0", "@verstat/kernel": "workspace:*" }),
+			...registryPackage("apps/web", "ui"),
+			...files,
+		});
+
+	/** The root takes the package from the workspace too. */
+	const atRoot = (files: Files = {}) => {
+		const root = project(
+			{
+				...KERNEL,
+				...app({ "@verstat/kernel": "workspace:*" }),
+				"package.json": manifest({
+					devDependencies: { "@verstat/method": "0.1.0", "@verstat/kernel": "workspace:*" },
+				}),
+				...files,
+			},
+			{ map: false },
+		);
+		link(root, "@verstat/kernel", "packages/kernel");
+		buildMaps(root);
+		return root;
+	};
+
+	/** Workspaces of npm: no `workspace:`, and every package of theirs is linked at the root. */
+	const npmWorkspaces = (files: Files = {}) => {
+		const root = project(
+			{
+				...KERNEL,
+				...app({ "@verstat/ui": "0.1.0", "@verstat/kernel": "*" }),
+				"package.json": manifest({
+					workspaces: ["apps/*", "packages/*"],
+					devDependencies: { "@verstat/method": "0.1.0" },
+				}),
+				"node_modules/@verstat/ui/package.json": manifest({
+					name: "@verstat/ui",
+					version: "0.1.0",
+				}),
+				"node_modules/@verstat/ui/AGENTS.md": "# The rules of ui\n",
+				"AGENTS.md":
+					"# The project\n\n@node_modules/@verstat/method/AGENTS.md\n@node_modules/@verstat/ui/AGENTS.md\n@docs/MAP.md\n",
+				...files,
+			},
+			{ map: false },
+		);
+		link(root, "@verstat/kernel", "packages/kernel");
+		buildMaps(root);
+		return root;
+	};
+
+	describe.each([
+		["pnpm, the root doesn't have it", notAtRoot],
+		["the root takes it from the workspace", atRoot],
+		["the workspaces of npm", npmWorkspaces],
+	])("%s", (_, make) => {
+		it("needs nothing that a package of Verstat ships, no exact version and no import line", async () => {
+			expect(all(await run(make()))).toEqual([]);
+		});
+
+		it("has its documents on the map of their section, not on a map of its own", () => {
+			const root = make();
+			expect(readFileSync(join(root, "packages/MAP.md"), "utf8")).toContain(
+				"- `packages/kernel/README.md` — The kernel.\n- `packages/kernel/docs/money.md` — Money in the kernel.\n",
+			);
+			expect(existsSync(join(root, "packages/kernel/docs/MAP.md"))).toBe(false);
+			expect(readFileSync(join(root, "docs/MAP.md"), "utf8")).not.toContain("@verstat/kernel");
+		});
+
+		it("has its documents checked as the project's own", async () => {
+			const root = make({
+				"packages/kernel/AGENTS.md": "# The kernel\n\nRead `packages/kernel/gone.md`.\n",
+				"packages/kernel/docs/money.md": "# Money\n\nSee [the registry](../../docs/ids.md).\n",
+			});
+			expect(all(await run(root)).map((problem) => problem.split(" ").slice(0, 3))).toEqual([
+				["error", "[rule-paths]", "packages/kernel/AGENTS.md:3"],
+				["error", "[headers]", "packages/kernel/docs/money.md:1"],
+				["error", "[links]", "packages/kernel/docs/money.md:3"],
+			]);
+		});
+
+		it("leaves the packages from the registry at one exact version", async () => {
+			const root = make(app({ "@verstat/ui": "^0.1.0", "@verstat/values": "0.2.0" }));
+			expect(found(await run(root), "version-pin")).toEqual([
+				" the @verstat packages are at different versions, and they share one: 0.2.0 (@verstat/values in apps/web/package.json); 0.1.0 (@verstat/method in package.json)",
+				'apps/web/package.json @verstat/ui is "^0.1.0": pin it to an exact version, without ^ or ~, so that the rules change only through an update',
+			]);
+		});
+	});
+
+	it("leaves the import lines of the packages from the registry required", async () => {
+		const root = npmWorkspaces({ "AGENTS.md": BASE["AGENTS.md"] ?? null });
+		expect(all(await run(root))).toEqual([
+			"error [imports] AGENTS.md: AGENTS.md doesn't import the rules of the installed @verstat/ui: add the line `@node_modules/@verstat/ui/AGENTS.md`",
+		]);
+	});
+
+	it("lets the project learn of a newer version", async () => {
+		expect(found(await run(atRoot(), "0.2.0"), "version-update", "notice")).toHaveLength(1);
 	});
 });
 

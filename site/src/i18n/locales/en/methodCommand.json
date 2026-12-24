@@ -28,7 +28,7 @@
 			"imports": "`imports` — the import lines of `AGENTS.md` and `CLAUDE.md`;",
 			"versionPin": "`version-pin` — one exact version of the `@verstat` packages, the installed one;",
 			"config": "`config` — the settings, `verstat.config.json`;",
-			"packages": "`packages` — what a Verstat package whose source is in the repository ships, which only the repository of Verstat has;",
+			"packages": "`packages` — what the packages of Verstat ship: only in the repository of Verstat, and a project is asked for nothing;",
 			"freshness": "`freshness`, a warning only — the code a document lists in its `code` field changed after the document;",
 			"placeholders": "`placeholders`, a warning only — a placeholder of the template, such as `<Project name>`, left in the project's `AGENTS.md` outside code;",
 			"versionUpdate": "`version-update`, a notice only — a newer version of Verstat is out. The command asks the npm registry about `@verstat/method`, and waits for its answer 3 seconds at most."
