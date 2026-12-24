@@ -41,6 +41,30 @@ export class Context {
 		return existsSync(join(this.project.root, path));
 	}
 
+	/**
+	 * Warns of a normalized path that exists and leads out of the project: what is there belongs to
+	 * the machine, not to the project. A worktree kept inside the main copy finds the documents of the
+	 * main copy there, and a clone made elsewhere finds nothing. `named` says where the path is
+	 * written. A warning, not an error, until a breaking release: projects installed before may have
+	 * such a path.
+	 */
+	warnOutside(
+		check: string,
+		path: string,
+		named: string,
+		file: string,
+		line: number | undefined,
+	): void {
+		if (path !== ".." && !path.startsWith("../")) return;
+		this.report(
+			"warning",
+			check,
+			`${named} leads out of the project, to what is on this machine and not in another copy of the project. If it has a \`../\` too many, correct the path; if it means a neighboring repository, name the repository instead, or leave the path while this is only a warning`,
+			file,
+			line,
+		);
+	}
+
 	/** A Markdown file by its path from the project root: one of the project's, or any other. */
 	markdown(path: string): Markdown | undefined {
 		const known = this.byPath.get(path);

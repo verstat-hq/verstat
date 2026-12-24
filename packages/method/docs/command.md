@@ -25,6 +25,7 @@ It takes one command and nothing after it.
 
 - **The project** is the git repository the command runs in, from its top, wherever in it the command is run; outside a git repository, the current directory.
 - **It reads** the files that git tracks and the new ones that git doesn't ignore; outside a git repository, every file but `.git` and `node_modules`. Of `node_modules`, it reads only the installed `@verstat` packages and the files that the documents and the import lines point to.
+- **A path out of the project** gets a warning when something is there on this machine, and is an error when nothing is. A worktree inside the main copy, such as `.claude/worktrees/<name>`, finds the documents of the main copy by `../../../docs/`; a clone made elsewhere doesn't, and the check fails there. An import line that starts with `~`, a person's own file, is not checked.
 - **A package of the project's own** may have a name under `@verstat/`: its source is in the repository, and the method comes from the registry. It is a package like any other of the project, not one of Verstat: its documents are the project's, and nothing asks for its import line, its map or an exact version of it.
 - **It writes** nothing but the maps, and only `verstat map` writes them. The scripts and commands that `verstat gate` runs are the project's own.
 - **It needs** Node.js 24 or newer, as the package declares, and git for the dates of the last commits: outside a git repository, the warning about freshness is not given.
@@ -75,7 +76,7 @@ The checks, by the name in brackets:
 | `placeholders` | a warning only: a placeholder of the template, such as `<Project name>`, left in the project's `AGENTS.md` outside code |
 | `version-update` | a notice only: a newer version of Verstat is out |
 
-A warning and a notice don't fail the check; every other problem is an error.
+A warning and a notice don't fail the check; every other problem is an error. `headers`, `links`, `rule-paths` and `imports` give errors, and a warning in one case: a path that leads out of the project to something that is there.
 
 To learn whether a newer version is out, `verstat check` asks the npm registry about `@verstat/method`: the registry in the environment variable `npm_config_registry`, or else `https://registry.npmjs.org/`. It waits for an answer for 3 seconds at most; without one, it gives a notice and goes on. It doesn't ask in the repository of Verstat itself, which is the source of the versions.
 

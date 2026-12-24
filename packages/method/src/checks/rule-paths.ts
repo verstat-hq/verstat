@@ -7,7 +7,7 @@ import { isDocumentOf } from "../documents.js";
  * the documents of `type: rule`. A path is a code span with a `/` in it, such as
  * `.githooks/pre-push`; a placeholder or a pattern — with `<`, `*` or `{` — is not one. In the
  * files of a Verstat package, only the paths into Verstat packages are checked: the others name
- * places in the project that installs it.
+ * places in the project that installs it. A path that exists outside the project gets a warning.
  */
 
 const CHECK = "rule-paths";
@@ -22,7 +22,9 @@ export function checkRulePaths(cx: Context): void {
 				const path = posix.normalize(token.split("#")[0] ?? "").replace(/(.)\/$/, "$1");
 				if (!cx.exists(path)) {
 					cx.report("error", CHECK, `\`${token}\` doesn't exist`, file.path, index + 1);
+					continue;
 				}
+				cx.warnOutside(CHECK, path, `\`${token}\``, file.path, index + 1);
 			}
 		}
 	}

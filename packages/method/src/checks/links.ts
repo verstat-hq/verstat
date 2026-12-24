@@ -4,7 +4,8 @@ import { linksOf, resolveLink } from "../markdown.js";
 
 /**
  * Every link and anchor in the Markdown files resolves, and so does every path to a document in a
- * comment of code. A link in backticks or in a code block is an example and is not read.
+ * comment of code. A link in backticks or in a code block is an example and is not read. A path that
+ * exists outside the project gets a warning.
  */
 
 const CHECK = "links";
@@ -32,6 +33,7 @@ export function checkLinks(cx: Context): void {
 				);
 				continue;
 			}
+			cx.warnOutside(CHECK, target.path, `the link ${shown}`, file.path, link.line);
 			if (target.path !== file.path) {
 				cx.references.push({ from: file.path, line: link.line, target: target.path });
 			}
@@ -62,6 +64,7 @@ export function checkLinks(cx: Context): void {
 				);
 				continue;
 			}
+			cx.warnOutside(CHECK, path, `${written} in the comment`, comment.file, comment.line);
 			cx.references.push({ from: comment.file, line: comment.line, target: path });
 			if (fragment && !hasAnchor(cx, path, fragment)) {
 				cx.report(

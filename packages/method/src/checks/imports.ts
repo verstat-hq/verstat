@@ -39,7 +39,10 @@ export function checkImports(cx: Context): void {
 		if (line.path.startsWith("~")) continue;
 		if (!isFile(join(root, line.path))) {
 			cx.report("error", CHECK, `the import @${line.path} leads nowhere`, ENTRY, line.line);
+			continue;
 		}
+		const path = posix.normalize(line.path);
+		cx.warnOutside(CHECK, path, `the import @${line.path}`, ENTRY, line.line);
 	}
 	const imported = new Set(lines.map((line) => posix.normalize(line.path)));
 	if (!imported.has(ROOT_MAP)) {

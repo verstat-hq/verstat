@@ -121,5 +121,6 @@ function checkPath(cx: Context, file: MarkdownFile, field: string, path: string)
 		);
 		return;
 	}
+	cx.warnOutside(CHECK, target, `${path} in \`${field}\``, file.path, fieldLine(file, field));
 	cx.references.push({ from: file.path, line: fieldLine(file, field), target });
 }

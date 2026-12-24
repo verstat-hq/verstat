@@ -65,6 +65,7 @@ code: [src/billing/money.ts, src/billing/rounding/]
 | `snapshot` | the state the task started from: `<branch>@<commit> <YYYY-MM-DD>` | in a `task` |
 
 - Paths are written from the repository root, so they mean the same wherever the document is read. A path into an installed package starts with `node_modules/`.
+- A path stays inside the repository, in a header as in a link, a code comment, a rule or an import line. What is outside belongs to the machine, and another copy of the project doesn't have it. Name a neighboring repository by its name or its address rather than by a path.
 - The decision, the reference and the guide of one area name each other in `related`.
 - A domain card has more fields: see "Domain cards". The check ignores fields it doesn't know.
 
@@ -195,7 +196,7 @@ Where a document reports coverage — a matrix of checks, an acceptance checklis
 - a domain card breaks its form;
 - a `@verstat` package is not pinned to an exact version, the `@verstat` packages are at different versions, or the installed version is not the pinned one; a package of the project's own, with its source in the repository, doesn't count, whatever its name.
 
-It warns, without failing, when the code in a document's `code` field changed after the document, by the dates of their last commits, and when a placeholder of the template, such as `<Project name>`, is left in the project's `AGENTS.md` outside code. Don't let the number of warnings grow with your change. It reports, without failing, when a newer version of Verstat is out: `node_modules/@verstat/method/docs/update.md`.
+It warns, without failing, when the code in a document's `code` field changed after the document, by the dates of their last commits, and when a placeholder of the template, such as `<Project name>`, is left in the project's `AGENTS.md` outside code. It warns, too, of a path that leads out of the repository to a file that is there on this machine; where nothing is there, the path fails the check like any other. Don't let the number of warnings grow with your change. It reports, without failing, when a newer version of Verstat is out: `node_modules/@verstat/method/docs/update.md`.
 
 How to run the command, its settings, its output and its exit codes: `node_modules/@verstat/method/docs/command.md`.
 
