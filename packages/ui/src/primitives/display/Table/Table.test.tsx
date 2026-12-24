@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { AppLanguage, setupI18n } from "@verstat/i18n";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { uiLocales } from "../../../locales/index.js";
 import type { RowGroup } from "../virtual/types.js";
 import { Table } from "./Table.js";
@@ -25,7 +25,16 @@ beforeEach(() => {
 	});
 });
 
-afterEach(cleanup);
+afterEach(() => {
+	cleanup();
+	vi.restoreAllMocks();
+});
+
+/** An area of some height: happy-dom gives none, and then no row is drawn. */
+function giveHeight(): void {
+	vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(400);
+	vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(400);
+}
 
 /** `count` groups of one level, with four rows in each. */
 function grouped(count: number): { rows: Row[]; groups: RowGroup<string>[] } {
@@ -74,5 +83,78 @@ describe("Table — the sticky stack of groups", () => {
 		rerender(<GroupedTable {...grouped(2)} />);
 
 		expect(stickyHeaders(container)).toEqual(["Group 1"]);
+	});
+});
+
+describe("Table — the cells of a row", () => {
+	it("stand in one line of the grid, with the last column pinned too", () => {
+		giveHeight();
+		render(
+			<Table
+				rows={[{ id: "r0", name: "Row 0" }]}
+				rowKey="id"
+				columns={[...columns, { key: "id", header: "Id", width: 72, pinned: "end" }]}
+			/>,
+		);
+
+		const drawn = screen.getAllByRole("row");
+		expect(drawn).toHaveLength(2);
+		for (const row of drawn) {
+			// The filler before the pinned column comes last in the markup, and has to stay in the line.
+			const cells = Array.from(row.children) as HTMLElement[];
+			expect(cells).toHaveLength(3);
+			expect(cells.map((cell) => cell.style.gridRowStart)).toEqual(["1", "1", "1"]);
+		}
+	});
+});
+
+describe("Table — a click on a row", () => {
+	it("isn't the end of selecting its text, and is a click on the text selected before", () => {
+		giveHeight();
+		const onRowClick = vi.fn();
+		render(
+			<Table
+				rows={[{ id: "r0", name: "Row 0" }]}
+				rowKey="id"
+				columns={columns}
+				onRowClick={onRowClick}
+			/>,
+		);
+		const text = screen.getByText("Row 0");
+
+		fireEvent.pointerDown(text);
+		document.getSelection()?.selectAllChildren(text);
+		fireEvent.click(text);
+		expect(onRowClick).not.toHaveBeenCalled();
+
+		fireEvent.pointerDown(text);
+		fireEvent.click(text);
+		expect(onRowClick).toHaveBeenCalledOnce();
+		document.getSelection()?.removeAllRanges();
+	});
+
+	it("isn't the end of a selection that began in another row", () => {
+		giveHeight();
+		const onRowClick = vi.fn();
+		render(
+			<Table
+				rows={[
+					{ id: "r0", name: "Row 0" },
+					{ id: "r1", name: "Row 1" },
+				]}
+				rowKey="id"
+				columns={columns}
+				onRowClick={onRowClick}
+			/>,
+		);
+		const from = screen.getByText("Row 0");
+		const to = screen.getByText("Row 1");
+
+		// As Shift and a click do: the selection is carried on to the row that is clicked.
+		fireEvent.pointerDown(to);
+		document.getSelection()?.setBaseAndExtent(from, 0, to, 1);
+		fireEvent.click(to);
+		expect(onRowClick).not.toHaveBeenCalled();
+		document.getSelection()?.removeAllRanges();
 	});
 });

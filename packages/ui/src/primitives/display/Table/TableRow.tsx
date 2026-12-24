@@ -40,7 +40,8 @@ export interface TableRowProps<TRow> {
  *
  * Only the columns from `positions` are drawn; each cell stands in its column of
  * the grid explicitly, so the tracks of the invisible columns are empty but keep
- * their place.
+ * their place. The line of the grid is given too: the filler comes last in the
+ * markup, and before a column pinned to the end the browser would put it a line below.
  */
 function TableRowInner<TRow>({
 	row,
@@ -76,6 +77,7 @@ function TableRowInner<TRow>({
 				style={{
 					...pinStyle(position, pinning),
 					gridColumnStart: gridTrackOf(position, fillerAt),
+					gridRowStart: 1,
 					paddingInline: "var(--vt-px)",
 				}}
 			>
@@ -88,7 +90,7 @@ function TableRowInner<TRow>({
 			key="filler"
 			aria-hidden
 			className="border-outline-variant border-b bg-surface group-hover/row:bg-surface-container-low group-data-[active=true]/row:bg-surface-container"
-			style={{ gridColumnStart: fillerAt + 1 }}
+			style={{ gridColumnStart: fillerAt + 1, gridRowStart: 1 }}
 		/>,
 	);
 

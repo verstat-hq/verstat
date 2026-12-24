@@ -70,7 +70,11 @@ function TableHeaderInner<TRow>({
 				aria-colindex={position + 1}
 				aria-sort={ariaSort}
 				className="flex min-w-0 items-stretch border-outline-variant border-b bg-surface-container-low"
-				style={{ ...pinStyle(position, pinning), gridColumnStart: gridTrackOf(position, fillerAt) }}
+				style={{
+					...pinStyle(position, pinning),
+					gridColumnStart: gridTrackOf(position, fillerAt),
+					gridRowStart: 1,
+				}}
 			>
 				{column.sortable && onSortRequest ? (
 					<button
@@ -104,7 +108,7 @@ function TableHeaderInner<TRow>({
 			key="filler"
 			aria-hidden
 			className="border-outline-variant border-b bg-surface-container-low"
-			style={{ gridColumnStart: fillerAt + 1 }}
+			style={{ gridColumnStart: fillerAt + 1, gridRowStart: 1 }}
 		/>,
 	);
 

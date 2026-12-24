@@ -52,7 +52,10 @@ export function rememberSelection(): void {
  */
 export function isTextSelected(surface: Element): boolean {
 	const selected = endsOfSelection();
-	if (!selected || !surface.contains(selected[0])) return false;
+	if (!selected) return false;
+	const [anchorNode, , focusNode] = selected;
+	// A click with Shift carries on to `surface` a selection that began elsewhere.
+	if (!surface.contains(anchorNode) && !surface.contains(focusNode)) return false;
 	return selected.some((end, index) => end !== selectedBefore?.[index]);
 }
 

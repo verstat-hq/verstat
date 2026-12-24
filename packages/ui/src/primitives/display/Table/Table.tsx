@@ -1,5 +1,6 @@
 import { useTranslation } from "@verstat/i18n";
 import { type CSSProperties, useCallback, useImperativeHandle, useMemo, useRef } from "react";
+import { isTextSelected } from "../../../press/controls.js";
 import { cn } from "../../../utils/cn.js";
 import { OWN_SCREEN_SCROLL } from "../virtual/own-screen-scroll.js";
 import { useRowHighlight } from "../virtual/row-highlight.js";
@@ -296,9 +297,7 @@ export function Table<TRow, THeader = unknown>({
 		const index = Number(target.dataset.vtIndex);
 		keyboard.focusAt(index);
 		// The person was selecting text with the mouse, not pressing the row.
-		if (sequence.kinds[index] === ItemKind.Row && document.getSelection()?.isCollapsed === false) {
-			return;
-		}
+		if (sequence.kinds[index] === ItemKind.Row && isTextSelected(target)) return;
 		activate(index);
 	};
 

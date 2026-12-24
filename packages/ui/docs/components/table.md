@@ -75,7 +75,7 @@ The table takes the whole rectangle it is given and scrolls inside it on both ax
 | `density` | `"standard"` · `"compact"` | `"standard"` | The preset of density: the paddings and the heights; the font doesn't change. A change keeps the place: the first record under the header |
 | `sort` | `readonly TableSort[]` | — | What the arrows in the header show; the order is the priority of the keys. The number of the priority shows when there is more than one key |
 | `onSortRequest` | `(column, { additive }) => void` | — | A press on the header of a column with `sortable`; `additive`: the press was with Shift. The consumer counts the next state |
-| `onRowClick` | `(row: TRow) => void` | — | A click on a row, or Enter on it. It doesn't fire after text was selected with the mouse. A button in a cell stops the event itself |
+| `onRowClick` | `(row: TRow) => void` | — | A click on a row, or Enter on it. It doesn't fire for the click that ends a selection of text with the mouse; a click on text selected before does. A button in a cell stops the event itself |
 | `activeKey` | `string \| null` | — | The key of the record to highlight, such as the one whose preview is open. All its rows are highlighted |
 | `insets` | `{ top?, bottom? }` | — | How much of the area the consumer covers with its own elements on top of it, px: chips at the top, a toolbar at the bottom. The space is left before the first row and after the last one |
 | `isTopCovered` | `boolean` | `insets.top > 0` | Whether the top is covered now. The header and the sticky headers of groups stand under the covered top |
@@ -188,7 +188,7 @@ So `columns` is a constant of the module or a `useMemo`, and the object of a row
 
 **Why the rows are positioned by `top`, not by `transform`.** The pinned cells stick inside a row, and sticking inside an ancestor with a transform flickered in Safari.
 
-**Why the cells are placed in the grid explicitly.** The template of a row still lists all the columns, and a drawn cell goes into its column through `grid-column-start`. The tracks of the invisible columns are empty but keep their place: no padding on the left and no recount of the widths is needed when the window moves, and the pinned cells stick as before.
+**Why the cells are placed in the grid explicitly.** The template of a row still lists all the columns, and a drawn cell goes into its column through `grid-column-start`. The line of the grid is given as well, `grid-row-start: 1`: the empty filler comes last in the markup but stands before the columns pinned to the end, and the browser would otherwise put it on a second line and take height from the cells. The tracks of the invisible columns are empty but keep their place: no padding on the left and no recount of the widths is needed when the window moves, and the pinned cells stick as before.
 
 **Why TanStack is hidden.** The virtualization is `@tanstack/react-virtual`, at an exact version; the component sees it only through a narrow interface of its own — the range, the total size, the moves — so the core can be replaced without touching the table. The counts of the groups, the anchor, the focus and the columns are pure functions of the kit's own, with tests.
 
