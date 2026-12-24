@@ -122,6 +122,17 @@ export type DateTimeRangePickerProps =
 	DateTimeRangePickerDatesProps | DateTimeRangePickerPeriodsProps;
 
 /**
+ * The paddings of the fields in the head of the panel: 8 px between the text and an icon, not the
+ * 12 of the kit's fields.
+ *
+ * A date and a time stand in one row of a phone, where the text of a field is 16 px: with 12 px the
+ * time lost its last digit, and a wider field would cut the date next to it on a screen of 360 px.
+ * The text of a field in Vuetify is nearer to its icon than the icon to the border too, 6 px to 12;
+ * 8 is that on the grid of 4.
+ */
+const HEAD_FIELD_PADDING = "pl-9 pr-9";
+
+/**
  * The first month of the grid on opening.
  *
  * An empty value opens on the month of today, in the zone of the picker, and a pair of dates on the
@@ -355,6 +366,7 @@ export function DateTimeRangePicker(props: DateTimeRangePickerProps): React.Reac
 							maxDate={maxCell ? jsDateToPlainDate(maxCell) : null}
 							disabledDates={edgeDateMatchers(target)}
 							placeholder={dateFieldPlaceholder}
+							className={HEAD_FIELD_PADDING}
 						/>
 					</div>
 					<div className="w-[7.5rem] shrink-0">
@@ -363,6 +375,7 @@ export function DateTimeRangePicker(props: DateTimeRangePickerProps): React.Reac
 							value={edgeTime}
 							onChange={(time) => time && pickTime(target, time)}
 							minuteStep={minuteStep}
+							className={HEAD_FIELD_PADDING}
 						/>
 					</div>
 				</div>

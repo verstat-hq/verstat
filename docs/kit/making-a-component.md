@@ -21,7 +21,7 @@ What parts a component has, what they are called and how they are padded is look
 3. Where the kit departs from it, say how and why: in a comment, or here when it concerns several components.
 4. Call a part by one name in the comments, in the document of the component and in its new props.
 
-The paddings and the names set before that day haven't been compared with Vuetify, but for those of the windows.
+The paddings and the names set before that day haven't been compared with Vuetify, but for those of the windows and of the fields in the head of `DateTimeRangePicker`. A field with an icon, `Input`, is known to depart from it: its text is 12 px from the icon, as far as the icon from the border, where in Vuetify it is 6 px to 12; only in that head it is 8.
 
 ### The windows
 

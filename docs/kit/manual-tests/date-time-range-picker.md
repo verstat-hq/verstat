@@ -18,6 +18,7 @@ The component: [DateTimeRangePicker](../../../packages/ui/docs/components/date-t
 | 3 | Choose the end **before** the start | The edges swap, or the second click becomes a new start — but the state "the end before the start" doesn't arise |
 | 4 | Give each edge a time, then change the date of one of them | The time applies **to its own edge** (the other isn't touched); a change of the date starts a new range, but both times are kept. The value is the moment in the tenant's zone: 03:30 at UTC+3 is `00:30Z` |
 | 5 | Open a filled range again | The calendar shows the month of **the start** of the range |
+| 13 | On a phone 375 px wide, then on one of 360 px, open a range whose start or end is a day of October, such as «20 жовт. 2026 р.», till 23:59 | The dates and the times in the four fields over the calendar are whole, to the last digit and to «р.» |
 
 ## Semantic periods
 
@@ -38,4 +39,5 @@ The stand's example «Семантичні періоди» ("Semantic periods")
 - **Case 5** — the only one of the three pickers that had `defaultMonth` from the start; the case guards that it isn't lost in an edit.
 - **Case 3** — the order of the edges is held by the draft (`range-draft`), and this is the only place where it is checked by hand.
 - **Cases 6 and 11** — found at the first check on a stand: the row of chips on a narrow desktop stretched the popover to about 1680px, and the column of 14 periods stretched the panel below the edge of the window, so «Застосувати» couldn't be pressed.
+- **Case 13** — in an application of a product, at 375 px, the times read "00:0" and "23:5": the text of a field on a phone is 16 px, and "23:59" takes 42 px of a room of 38. The longest date in Ukrainian, 124 px, was cut at 360 px too. Measured after the fix in Chrome and in the simulator of an iPhone 17 Pro. On a screen of 320 px the date is still cut.
 - **Case 12** — in the reference implementation the kit was compared with, the start of the week depended on the language of the interface; here it is fixed explicitly, by `WEEK_STARTS_ON` of `@verstat/values`.
