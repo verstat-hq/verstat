@@ -23,13 +23,13 @@ import { CalendarGrid } from "../CalendarGrid/index.js";
 import { DatePicker } from "../DatePicker/index.js";
 import {
 	type DateTimeRange,
+	type DateTimeRangeValue,
 	draftToRangeValue,
 	jsDateToPlainDate,
 	periodToDraft,
 	plainDateToJsDate,
 	type RangeDraft,
 	type RangeEdge,
-	type RangeValue,
 	sameRangeValue,
 	useRangeDraft,
 	valueToDraft,
@@ -39,10 +39,7 @@ import { TimePicker } from "../TimePicker/index.js";
 import { SemanticPeriodList } from "./SemanticPeriodList.js";
 import { useDateTimeRangeText } from "./use-date-time-range-text.js";
 
-export type { DateTimeRange } from "../internal/range-draft.js";
-
-/** The value of the picker with periods: the key of a semantic period, or a pair of bounds */
-export type DateTimeRangeValue = RangeValue;
+export type { DateTimeRange, DateTimeRangeValue } from "../internal/range-draft.js";
 
 interface DateTimeRangePickerBaseProps extends FormFieldProps {
 	/**

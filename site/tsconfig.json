@@ -6,6 +6,7 @@
 		"moduleResolution": "bundler",
 		"jsx": "react-jsx",
 		"types": ["node", "vite/client"],
+		"declaration": true,
 		"resolveJsonModule": true,
 		"allowImportingTsExtensions": true,
 		"exactOptionalPropertyTypes": false

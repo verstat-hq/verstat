@@ -61,3 +61,5 @@ An application of its own, on the shell of the kit, with no backend: the stands 
 - `src/pages/text-pages.test.tsx`, `src/pages/kit/kit-pages.test.tsx` — every page opens in both languages, in the frame of the application.
 - `scripts/publishing.test.ts` — what gets into the branch of builds and what goes out to Pages: the first run without the branch, the same release again, another build of it, and the next release beside the first.
 - `scripts/not-found.test.ts` — where `404.html` leads, and what it says.
+
+The type check is a test too: the site compiles with `declaration: true`, as an application may, and `src/testing/inferred-types.ts` exports types inferred from the kit with no annotation. A type of the kit that has no name at a public entry fails it.

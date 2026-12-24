@@ -23,10 +23,15 @@ export type RangeField = "startDate" | "startTime" | "endDate" | "endTime";
 export type DateTimeRange = [IsoDateTime, IsoDateTime];
 
 /**
- * The value of a range control: a pair of bounds or the key of a semantic period.
- * The key keeps the meaning ("this week") and is turned into dates at the moment of showing.
+ * The value of the picker with periods: the key of a semantic period, or a pair of bounds. The key
+ * keeps the meaning ("this week") and is turned into dates at the moment of showing.
+ *
+ * It is declared here under the name it has in `@verstat/ui`. TypeScript writes a type inferred in
+ * an application by the first name the type got: with another name here and a second one at the
+ * public entry, a declaration of the application named this file, which the package doesn't export
+ * (TS2742, in TypeScript 7 TS2883).
  */
-export type RangeValue = DateTimeRange | SemanticPeriod;
+export type DateTimeRangeValue = DateTimeRange | SemanticPeriod;
 
 /**
  * The draft of a period: calendar cells (JS Dates without a zone) plus times of day of the
@@ -136,7 +141,7 @@ export function periodToDraft(period: SemanticPeriod, today: PlainDate | string)
  * moment of the call.
  */
 export function valueToDraft(
-	value: RangeValue | null | undefined,
+	value: DateTimeRangeValue | null | undefined,
 	timeZone: string,
 	defaults: RangeDefaultTimes = {},
 	today: PlainDate | string = todayInZone(timeZone),
@@ -192,14 +197,14 @@ export function draftToValue(
  * The value of the control from a draft: the key if a period is chosen, the pair of bounds
  * otherwise (`null` while not the whole pair is chosen).
  */
-export function draftToRangeValue(draft: RangeDraft, timeZone: string): RangeValue | null {
+export function draftToRangeValue(draft: RangeDraft, timeZone: string): DateTimeRangeValue | null {
 	return draft.period ?? draftToValue(draft, timeZone);
 }
 
 /** Whether two values of the control are the same: a key with a key, a pair with a pair. */
 export function sameRangeValue(
-	a: RangeValue | null | undefined,
-	b: RangeValue | null | undefined,
+	a: DateTimeRangeValue | null | undefined,
+	b: DateTimeRangeValue | null | undefined,
 ): boolean {
 	if (!a || !b) return !a && !b;
 	if (typeof a === "string" || typeof b === "string") return a === b;
@@ -207,7 +212,7 @@ export function sameRangeValue(
 }
 
 export interface UseRangeDraftOptions {
-	value?: RangeValue | null;
+	value?: DateTimeRangeValue | null;
 	timeZone: string;
 	/** The time of the bounds for an empty value (whole days by default, 00:00 / 23:59) */
 	defaultTimes?: RangeDefaultTimes;

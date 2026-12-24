@@ -8,7 +8,7 @@ import {
 } from "@verstat/values";
 import { useCallback } from "react";
 import { useDateFormatter } from "../../../utils/use-date-formatter.js";
-import type { RangeValue } from "../internal/range-draft.js";
+import type { DateTimeRangeValue } from "../internal/range-draft.js";
 import { formatPeriodDays, SEMANTIC_PERIOD_LABEL_KEYS } from "./semantic-period-labels.js";
 
 export interface DateTimeRangeTextOptions {
@@ -38,7 +38,7 @@ export interface DateTimeRangeParts {
  */
 export function useDateTimeRangeParts(
 	options: DateTimeRangeTextOptions = {},
-): (value: RangeValue | null | undefined) => DateTimeRangeParts {
+): (value: DateTimeRangeValue | null | undefined) => DateTimeRangeParts {
 	const { locale, timeZone: providerTimeZone } = useDateFormatter();
 	const { t } = useTranslation("ui");
 	const timeZone = options.timeZone ?? providerTimeZone;
@@ -75,7 +75,7 @@ export function useDateTimeRangeParts(
  */
 export function useDateTimeRangeText(
 	options: DateTimeRangeTextOptions = {},
-): (value: RangeValue | null | undefined) => string {
+): (value: DateTimeRangeValue | null | undefined) => string {
 	const parts = useDateTimeRangeParts(options);
 
 	return useCallback(
