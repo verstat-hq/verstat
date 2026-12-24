@@ -10,9 +10,9 @@ export interface SideDrawerProps {
 	open: boolean;
 	onClose: () => void;
 	title?: string;
-	/** A row under the title: actions, a meta line. Sticks together with the header. */
+	/** A row under the title: the controls of a record, a meta line. It stays in place with the title. */
 	header?: React.ReactNode;
-	/** The footer. A preview has only the way to the passport there; the controls are at the top. */
+	/** The actions. A preview has only the way to the passport there; its controls are at the top. */
 	footer?: React.ReactNode;
 	/** Called after the exit animation; `useOverlayState` unmounts the content with it. */
 	onExited?: () => void;
@@ -83,10 +83,12 @@ export function SideDrawer({
 						"duration-300",
 					)}
 				>
+					{/* The title, with the ✕ in its row and the `header` under it */}
 					<div className="shrink-0 px-6 pt-6 pb-4">
 						<div className="flex items-start justify-between gap-3">
 							{title ? (
-								// A title often holds a name typed by a person: a link in it is one long word
+								// It breaks, never cut: a title may hold a name typed by a person, and a link in
+								// a name is one long word
 								<Dialog.Title
 									id={titleId}
 									className="text-lg font-semibold text-on-surface wrap-anywhere"
@@ -103,20 +105,16 @@ export function SideDrawer({
 						{header}
 					</div>
 
-					{/* With a footer, the space above its line is inside the scroll, as in `Modal`. */}
-					<div
-						className={cn(
-							"flex-1 overflow-y-auto overscroll-contain px-6",
-							footer && "not-empty:pb-4",
-						)}
-					>
+					{/* The content. It scrolls, and its padding with it: below as much as at the sides, with
+					    actions and without. Drawn even when empty: it holds the actions at the bottom. */}
+					<div className="flex-1 overflow-y-auto overscroll-contain px-6 not-empty:pb-6">
 						{children}
 					</div>
 
+					{/* The actions */}
 					{footer && (
 						<div className="shrink-0 px-6 pt-4 pb-6 border-t border-outline-variant">{footer}</div>
 					)}
-					{!footer && <div className="shrink-0 pb-6" />}
 				</Dialog.Content>
 			</Dialog.Portal>
 		</Dialog.Root>

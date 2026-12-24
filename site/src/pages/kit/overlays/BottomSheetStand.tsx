@@ -46,7 +46,7 @@ function BottomSheetPreview({
 				persistent={props.persistent as boolean}
 				showCloseButton={showCloseBtn}
 			>
-				<div className="py-2 space-y-2">
+				<div className="space-y-2">
 					{items.slice(0, PREVIEW_ITEM_COUNT).map((item) => (
 						<div
 							key={item.id}
@@ -146,7 +146,7 @@ export default function BottomSheetStand(): React.ReactElement {
 					{t("bottomSheet.examples.withButtons.button")}
 				</Button>
 
-				{/* A footer of its own, whole */}
+				{/* Actions of its own, whole */}
 				<Button variant="outlined" onClick={() => setCustomActionsOpen(true)}>
 					{t("bottomSheet.examples.custom.button")}
 				</Button>
@@ -176,9 +176,7 @@ export default function BottomSheetStand(): React.ReactElement {
 				onClose={() => setBasicOpen(false)}
 				title={t("bottomSheet.examples.basic.title")}
 			>
-				<div className="py-4">
-					<p className="text-on-surface-variant">{t("bottomSheet.examples.basic.body")}</p>
-				</div>
+				<p className="text-on-surface-variant">{t("bottomSheet.examples.basic.body")}</p>
 			</BottomSheet>
 
 			{/* With buttons */}
@@ -198,7 +196,7 @@ export default function BottomSheetStand(): React.ReactElement {
 				<p className="text-on-surface-variant">{t("bottomSheet.examples.withButtons.body")}</p>
 			</BottomSheet>
 
-			{/* A footer of its own */}
+			{/* Actions of its own */}
 			<BottomSheet
 				open={customActionsOpen}
 				onClose={() => setCustomActionsOpen(false)}
@@ -226,7 +224,7 @@ export default function BottomSheetStand(): React.ReactElement {
 				onClose={() => setLongListOpen(false)}
 				title={t("bottomSheet.sample.title")}
 			>
-				<ul className="py-2 space-y-1">
+				<ul className="space-y-1">
 					{items.map((item) => (
 						<li key={item.id}>
 							<button
@@ -241,7 +239,7 @@ export default function BottomSheetStand(): React.ReactElement {
 				</ul>
 			</BottomSheet>
 
-			{/* A long list with buttons: the space above their line comes at the end of the scroll */}
+			{/* A long list with buttons: it scrolls with its padding, which comes at the end */}
 			<BottomSheet
 				open={longListWithButtonsOpen}
 				onClose={() => setLongListWithButtonsOpen(false)}

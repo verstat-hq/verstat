@@ -128,9 +128,8 @@ export function PreviewShell({
 		</>
 	);
 
-	// With the link to the passport at the bottom, the overlay itself pads the end of its content.
 	const body = (
-		<div className={passportHref ? undefined : "pb-2"}>
+		<>
 			{isLoading && <p className="py-6 text-sm text-on-surface-variant">{t("select.loading")}</p>}
 
 			{/* No record isn't a failure: the preview was opened from an outdated list or by a
@@ -159,7 +158,7 @@ export function PreviewShell({
 					<div className="space-y-6">{children}</div>
 				</PreviewContext.Provider>
 			)}
-		</div>
+		</>
 	);
 
 	const passport = passportHref ? (

@@ -40,7 +40,7 @@ export interface DialogShellProps {
 	primaryAction?: OverlayAction;
 	/** Shortcut: the secondary button (text) */
 	secondaryAction?: OverlayAction;
-	/** A fully custom footer */
+	/** The actions, whole, of the caller's own (overrides the shortcuts) */
 	actions?: React.ReactNode;
 	/**
 	 * Called when the exit animation has finished.

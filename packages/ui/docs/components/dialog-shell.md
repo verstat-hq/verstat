@@ -1,6 +1,6 @@
 ---
 type: component
-description: DialogShell — the adaptive shell of a dialog, a Modal on a desktop and a BottomSheet on a phone, for a choice from a list, a view or a confirmation with details; with useOverlayState, a scrolling body, nesting, and when to take FormShell, useConfirm or PreviewShell instead. Read before you open a dialog that isn't a form.
+description: DialogShell — the adaptive shell of a dialog, a Modal on a desktop and a BottomSheet on a phone, for a choice from a list, a view or a confirmation with details; with useOverlayState, a scrolling content, nesting, and when to take FormShell, useConfirm or PreviewShell instead. Read before you open a dialog that isn't a form.
 ---
 
 # DialogShell
@@ -60,17 +60,17 @@ const picker = useOverlayState<string>();
 | `modalSize` | `ModalSize` | `"md"` | The width of the modal on a desktop: `sm` · `md` · `lg` · `xl` · `xxl`. On a phone the sheet always takes the full width |
 | `primaryAction` | `OverlayAction` | — | The primary button (filled) |
 | `secondaryAction` | `OverlayAction` | — | The secondary button (text) |
-| `actions` | `ReactNode` | — | A fully custom footer |
+| `actions` | `ReactNode` | — | The actions, whole, of your own; they override the shortcuts |
 | `onExited` | `() => void` | — | Called after the exit animation, for `useOverlayState` |
-| `children` | `ReactNode` | required | The content. The shell pads its end itself, above the buttons too, so it needs no bottom padding of its own |
+| `children` | `ReactNode` | required | The content. The window pads it itself, below too, with actions and without: it needs no bottom padding of its own |
 
-`ref` leads to the content of the container that is drawn.
+`ref` leads to the container of the window that is drawn.
 
 ## Behavior
 
 - **The layout of a desktop:** `Modal`, at the center of the screen.
 - **The layout of a phone:** `BottomSheet`, at the bottom of the screen.
-- **The body scrolls; the header and the buttons don't.** A search line above a long list is fixed inside the content: `sticky top-0` and the background of the shell's surface, `bg-surface-container-low`.
+- **The content scrolls; the title and the actions don't.** A search line above a long list is fixed inside the content: `sticky top-0` and the background of the shell's surface, `bg-surface-container-low`.
 - **Nesting.** A shell inside a shell works like a form inside a form: a stack of modals on a desktop, and on a phone the sheet learns about its parent from a context. The child shell is declared **inside** the parent one.
 
 ## What to take when

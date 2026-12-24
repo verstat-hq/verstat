@@ -91,7 +91,7 @@
 				"title": "A complex case",
 				"draft": "Draft",
 				"schedule": "Schedule",
-				"body": "The footer is fully customized through the actions prop."
+				"body": "The actions are the caller's own, whole, through the actions prop."
 			},
 			"longList": {
 				"button": "Long list"
@@ -145,7 +145,7 @@
 				"title": "A complex case",
 				"draft": "Draft",
 				"schedule": "Schedule",
-				"body": "The footer is fully customized through the actions prop."
+				"body": "The actions are the caller's own, whole, through the actions prop."
 			},
 			"persistent": {
 				"button": "Persistent + shake",
@@ -364,7 +364,7 @@
 		}
 	},
 	"sideDrawer": {
-		"lead": "A panel on the right — the desktop shell of a preview. The header and footer stick, the body scrolls.",
+		"lead": "A panel on the right — the desktop shell of a preview. The title and the actions stay in place, the content scrolls.",
 		"description": "A modal interrupts, a panel shows: the list behind it stays visible. There is no persistent here — there is nothing to lose.",
 		"sample": {
 			"title": "Ivan Ivanenko"

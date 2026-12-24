@@ -61,7 +61,7 @@ export interface ModalProps {
 	primaryAction?: OverlayAction;
 	/** Shortcut: the secondary button (text) */
 	secondaryAction?: OverlayAction;
-	/** A fully custom footer (overrides the shortcuts) */
+	/** The actions, whole, of the caller's own (overrides the shortcuts) */
 	actions?: React.ReactNode;
 	/**
 	 * Called when the exit animation has finished.
@@ -179,7 +179,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(
 			}
 		};
 
-		/** Blocks closing on a click outside the content in persistent mode, and shakes */
+		/** Blocks closing on a click outside the container in persistent mode, and shakes */
 		const handleInteractOutside = (e: Event) => {
 			if (persistent) {
 				e.preventDefault();
@@ -257,7 +257,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(
 						)}
 					/>
 
-					{/* The content of the modal */}
+					{/* The container: the title, the content and the actions, one under another */}
 					<Dialog.Content
 						ref={ref}
 						onPointerDownOutside={handleInteractOutside}
@@ -283,11 +283,12 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(
 							isShaking && "animate-[modal-shake_0.4s_ease-in-out]",
 						)}
 					>
-						{/* Header */}
+						{/* The title, with the ✕ in its row */}
 						{(title || shouldShowCloseButton) && (
 							<div className="flex items-center justify-between gap-3 px-6 pt-6 pb-4 shrink-0">
 								{title ? (
-									// A title often holds a name typed by a person: a link in it is one long word
+									// It breaks, never cut: a title may be a question, with a name typed by a person
+									// in it, and a link in a name is one long word
 									<Dialog.Title
 										id={titleId}
 										className="text-lg font-semibold text-on-surface wrap-anywhere"
@@ -309,27 +310,19 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(
 							</div>
 						)}
 
-						{/* Body (scrollable). With actions, the space above their line is inside the scroll:
-						    it shows under a short content and at the end of a long one. An empty body, a
-						    question without a description, has nothing to keep off the line. */}
-						<div
-							className={cn(
-								"flex-1 overflow-y-auto overscroll-contain px-6",
-								hasActions && "not-empty:pb-4",
-							)}
-						>
+						{/* The content. It scrolls, and its padding with it: below as much as at the sides, with
+						    actions and without. Where there is no content, as in a question without a
+						    description, there is no padding of it either. */}
+						<div className="flex-1 overflow-y-auto overscroll-contain px-6 not-empty:pb-6">
 							{children}
 						</div>
 
-						{/* Footer (actions) */}
+						{/* The actions */}
 						{hasActions && (
 							<div className="shrink-0 px-6 pt-4 pb-6 border-t border-outline-variant">
 								{renderActions()}
 							</div>
 						)}
-
-						{/* The bottom padding when there are no actions */}
-						{!hasActions && <div className="shrink-0 pb-6" />}
 					</Dialog.Content>
 				</Dialog.Portal>
 

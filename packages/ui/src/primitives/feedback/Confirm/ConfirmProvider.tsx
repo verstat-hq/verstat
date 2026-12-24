@@ -100,11 +100,11 @@ export function ConfirmProvider({
 	};
 
 	/**
-	 * The body of the question. A confirmation without a detail is normal: the title is enough
-	 * then, and the body is `null`, not an empty `<div>` — the overlays pad what stands above
-	 * their buttons, and only a body with nothing in it gets no padding.
+	 * The content of the question. A confirmation without a detail is normal: the title is enough
+	 * then, and the content is `null`, not an empty `<div>` — the overlays pad their content, and
+	 * only where there is none is there no padding of it.
 	 */
-	const body = options?.description ? (
+	const content = options?.description ? (
 		<p className="text-sm text-on-surface-variant wrap-anywhere">{options.description}</p>
 	) : null;
 
@@ -114,10 +114,10 @@ export function ConfirmProvider({
 
 			{pending &&
 				(useSheet ? (
-					<BottomSheet {...overlayProps}>{body}</BottomSheet>
+					<BottomSheet {...overlayProps}>{content}</BottomSheet>
 				) : (
 					<Modal {...overlayProps} size="sm">
-						{body}
+						{content}
 					</Modal>
 				))}
 		</ConfirmContext.Provider>

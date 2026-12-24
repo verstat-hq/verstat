@@ -1,6 +1,6 @@
 ---
 type: component
-description: Modal — the modal container of a desktop, on Radix Dialog, with a trap of the focus, a locked background, animations, stacking, five widths, buttons of the footer and a persistent mode that shakes instead of closing; its properties mirror BottomSheet. Read before you open a modal dialog on a desktop.
+description: Modal — the modal container of a desktop, on Radix Dialog, with a trap of the focus, a locked background, animations, stacking, five widths, its title, content and actions, and a persistent mode that shakes instead of closing; its properties mirror BottomSheet. Read before you open a modal dialog on a desktop.
 ---
 
 # Modal
@@ -50,23 +50,31 @@ import { Modal } from "@verstat/ui";
 </Modal>
 ```
 
+## Anatomy
+
+The modal is a container of three parts, one under another. A part that isn't given takes no place.
+
+1. **Title** — `title`, with the ✕ in its row. It is shown whole: a long one wraps, and a word longer than the line, such as a link in a name, breaks.
+2. **Content** — `children`. The only part that scrolls, and its padding scrolls with it: below the same as at the sides, 24 px, with actions and without. The content needs no bottom padding of its own.
+3. **Actions** — `primaryAction` and `secondaryAction`, or `actions`, under a line.
+
 ## Properties
 
 | Property | Type | Default | Meaning |
 |---|---|---|---|
 | `open` | `boolean` | required | Open or closed |
 | `onClose` | `() => void` | required | Called on closing |
-| `title` | `string` | — | The title. A word longer than the line, such as a link in a name, breaks |
+| `title` | `string` | — | The title |
 | `persistent` | `boolean` | `false` | Blocks closing on Esc and on a click on the backdrop; an attempt shakes the modal |
 | `showCloseButton` | `boolean \| "auto"` | `"auto"` | Shows the ✕. `"auto"` shows it only with `pointer: fine`, and hides it in `persistent` |
 | `size` | `ModalSize` | `"md"` | The width: `sm` 28rem, compact forms; `md` 32rem; `lg` 40rem, forms with a grid of two columns; `xl` 48rem, complex forms; `xxl` 64rem, content that reads as a table |
 | `primaryAction` | `OverlayAction` | — | The primary button (filled) |
 | `secondaryAction` | `OverlayAction` | — | The secondary button (text) |
-| `actions` | `ReactNode` | — | A fully custom footer; it overrides the shortcuts |
+| `actions` | `ReactNode` | — | The actions, whole, of your own; they override the shortcuts |
 | `onExited` | `() => void` | — | Called after the exit animation: `useOverlayState` unmounts the modal with it |
-| `children` | `ReactNode` | required | The content. The modal pads its end itself, above the buttons too, so it needs no bottom padding of its own |
+| `children` | `ReactNode` | required | The content |
 
-`ref` leads to the content of the dialog.
+`ref` leads to the container.
 
 ### `OverlayAction`
 

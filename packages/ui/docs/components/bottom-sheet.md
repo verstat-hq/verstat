@@ -1,6 +1,6 @@
 ---
 type: component
-description: BottomSheet — the mobile modal container that slides up from the bottom of the screen, on vaul, with a title, the ✕, buttons of the footer, a persistent mode, the swipe that closes it, the keyboard of the screen kept clear, and a sheet inside a sheet that keeps its parent mounted. Read before you open a sheet on a phone, or put a form into one.
+description: BottomSheet — the mobile modal container that slides up from the bottom of the screen, on vaul, with its title, content and actions, a persistent mode, the swipe that closes it, the keyboard of the screen kept clear, and a sheet inside a sheet that keeps its parent mounted. Read before you open a sheet on a phone, or put a form into one.
 ---
 
 # BottomSheet
@@ -32,22 +32,30 @@ import { BottomSheet } from "@verstat/ui";
 </BottomSheet>
 ```
 
+## Anatomy
+
+The sheet is a container of three parts, one under another, below the handle by which it is dragged. A part that isn't given takes no place.
+
+1. **Title** — `title`, with the ✕ in its row. It is shown whole: a long one wraps, and a word longer than the line, such as a link in a name, breaks.
+2. **Content** — `children`. The only part that scrolls, and its padding scrolls with it: below the same as at the sides, 16 px, with actions and without. Without actions the content stands at the edge of the screen, and its padding there is no less than the safe area. The content needs no bottom padding of its own.
+3. **Actions** — `primaryAction` and `secondaryAction`, or `actions`, under a line.
+
 ## Properties
 
 | Property | Type | Default | Meaning |
 |---|---|---|---|
 | `open` | `boolean` | required | Open or closed |
 | `onClose` | `() => void` | required | Called on closing |
-| `title` | `string` | — | The title. A word longer than the line, such as a link in a name, breaks |
+| `title` | `string` | — | The title |
 | `persistent` | `boolean` | `false` | Blocks every way of closing |
 | `showCloseButton` | `boolean \| "auto"` | `"auto"` | Shows the ✕. `"auto"` shows it with `pointer: fine` and outside `persistent` |
 | `primaryAction` | `BottomSheetAction` | — | The primary button (filled) |
 | `secondaryAction` | `BottomSheetAction` | — | The secondary button (text) |
-| `actions` | `ReactNode` | — | A fully custom footer; it overrides the shortcuts |
+| `actions` | `ReactNode` | — | The actions, whole, of your own; they override the shortcuts |
 | `onExited` | `() => void` | — | Called when the exit animation has finished: `useOverlayState` unmounts the sheet with it |
-| `children` | `ReactNode` | required | The content. The sheet pads its end itself, above the buttons too, so it needs no bottom padding of its own |
+| `children` | `ReactNode` | required | The content |
 
-`ref` leads to the content of the sheet.
+`ref` leads to the container.
 
 ### `BottomSheetAction`
 
@@ -62,7 +70,7 @@ import { BottomSheet } from "@verstat/ui";
 
 - **A click on the backdrop** — on the dimmed background
 - **A swipe down** — a gesture by its velocity
-- **The ✕** — the button in the header
+- **The ✕** — the button in the row of the title
 - **Escape** — the key
 
 `persistent: true` blocks every one of them.

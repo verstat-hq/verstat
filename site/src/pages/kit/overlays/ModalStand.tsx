@@ -186,9 +186,7 @@ export default function ModalStand(): React.ReactElement {
 				onClose={() => setBasicOpen(false)}
 				title={t("modal.examples.basic.title")}
 			>
-				<div className="py-4">
-					<p className="text-on-surface-variant">{t("modal.examples.basic.body")}</p>
-				</div>
+				<p className="text-on-surface-variant">{t("modal.examples.basic.body")}</p>
 			</Modal>
 
 			{/* With buttons */}
@@ -208,7 +206,7 @@ export default function ModalStand(): React.ReactElement {
 				<p className="text-on-surface-variant">{t("modal.examples.withButtons.body")}</p>
 			</Modal>
 
-			{/* A footer of its own */}
+			{/* Actions of its own */}
 			<Modal
 				open={customActionsOpen}
 				onClose={() => setCustomActionsOpen(false)}
@@ -247,7 +245,7 @@ export default function ModalStand(): React.ReactElement {
 				</div>
 			</Modal>
 
-			{/* A long content with buttons: the space above their line comes at the end of the scroll */}
+			{/* A long content with buttons: it scrolls with its padding, which comes at the end */}
 			<Modal
 				open={longContentOpen}
 				onClose={() => setLongContentOpen(false)}
@@ -289,7 +287,7 @@ export default function ModalStand(): React.ReactElement {
 				onClose={() => setNestedOuterOpen(false)}
 				title={t("modal.examples.nested.outerTitle")}
 			>
-				<div className="py-4 space-y-5">
+				<div className="space-y-5">
 					<p className="text-on-surface-variant">{t("modal.examples.nested.outerBody")}</p>
 
 					{/* A form, imitated */}

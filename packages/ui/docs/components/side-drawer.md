@@ -1,6 +1,6 @@
 ---
 type: component
-description: SideDrawer — the panel that slides in from the right, the desktop shell of a preview, which shows a record without interrupting the work, with a header, a footer and no persistent mode. Read before you show a record next to a list on a desktop.
+description: SideDrawer — the panel that slides in from the right, the desktop shell of a preview, which shows a record without interrupting the work, with its title, content and actions, and no persistent mode. Read before you show a record next to a list on a desktop.
 ---
 
 # SideDrawer
@@ -28,17 +28,25 @@ const preview = useOverlayState<string>();
 )}
 ```
 
+## Anatomy
+
+The panel is a container of three parts, one under another. A part that isn't given takes no place.
+
+1. **Title** — `title`, with the ✕ in its row and `header`, a row of your own, under it. It is shown whole: a long one wraps, and a word longer than the line, such as a link in a name, breaks.
+2. **Content** — `children`. The only part that scrolls, and its padding scrolls with it: below the same as at the sides, 24 px, with actions and without. The content needs no bottom padding of its own.
+3. **Actions** — `footer`, at the bottom of the panel, under a line.
+
 ## Properties
 
 | Property | Type | Default | Meaning |
 |---|---|---|---|
 | `open` | `boolean` | required | Open, logically |
 | `onClose` | `() => void` | required | Closing: the ✕, a click on the backdrop, Esc |
-| `title` | `string` | — | The title in the header. A word longer than the line, such as a link in a name, breaks |
-| `header` | `ReactNode` | — | A row under the title: actions, a meta line. It sticks together with the header |
-| `footer` | `ReactNode` | — | The footer. A preview has only the way to the passport there |
+| `title` | `string` | — | The title |
+| `header` | `ReactNode` | — | A row under the title: the controls of a record, a meta line. It stays in place with the title |
+| `footer` | `ReactNode` | — | The actions. A preview has only the way to the passport there |
 | `onExited` | `() => void` | — | After the closing animation: `useOverlayState` unmounts the content with it |
-| `children` | `ReactNode` | required | The body, which scrolls. The panel pads its end itself, above the footer too, so it needs no bottom padding of its own |
+| `children` | `ReactNode` | required | The content |
 
 The ✕ is shown with `pointer: fine`, with a mouse or a trackpad.
 

@@ -63,9 +63,9 @@ const editForm = useOverlayState<string>();
 | `modalSize` | `ModalSize` | `"md"` | The width of the modal on a desktop: `sm` · `md` · `lg` · `xl` · `xxl` |
 | `primaryAction` | `OverlayAction` | — | The primary button (filled) |
 | `secondaryAction` | `OverlayAction` | — | The secondary button (text) |
-| `actions` | `ReactNode` | — | A fully custom footer |
+| `actions` | `ReactNode` | — | The actions, whole, of your own; they override the shortcuts |
 | `onExited` | `() => void` | — | Called after the exit animation, for `useOverlayState` |
-| `children` | `ReactNode` | required | The content. The shell pads its end itself, above the buttons too, so it needs no bottom padding of its own |
+| `children` | `ReactNode` | required | The content. The window pads it itself, below too, with actions and without: it needs no bottom padding of its own |
 
 ## Behavior
 

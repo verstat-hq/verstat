@@ -26,7 +26,7 @@ const InsideBottomSheetContext = createContext(false);
  * Types
  * ================================ */
 
-/** A shortcut for a standard button in the footer */
+/** A shortcut for a standard button among the actions */
 interface BottomSheetAction {
 	/** Text of the button */
 	label: string;
@@ -59,7 +59,7 @@ interface BottomSheetProps {
 	primaryAction?: BottomSheetAction;
 	/** Shortcut: the secondary button (text) */
 	secondaryAction?: BottomSheetAction;
-	/** A fully custom footer (overrides the shortcuts) */
+	/** The actions, whole, of the caller's own (overrides the shortcuts) */
 	actions?: React.ReactNode;
 	/**
 	 * Called when the exit animation has finished.
@@ -104,9 +104,9 @@ const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
 		const hasPointerFine = useHasPointerFine();
 
 		const sheetRef = useRef<HTMLDivElement>(null);
-		const bodyRef = useRef<HTMLDivElement>(null);
+		const contentRef = useRef<HTMLDivElement>(null);
 		useImperativeHandle(ref, () => sheetRef.current as HTMLDivElement);
-		useKeyboardAvoidance(sheetRef, bodyRef, open);
+		useKeyboardAvoidance(sheetRef, contentRef, open);
 
 		// A sheet inside a sheet is vaul's NestedRoot: it moves the parent back and scales it
 		// down, keeping it mounted, so that a parent form doesn't lose what was entered.
@@ -194,11 +194,12 @@ const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
 							<Drawer.Handle className="w-8 h-1 rounded-pill bg-on-surface-variant/40 cursor-grab active:cursor-grabbing touch-none" />
 						</div>
 
-						{/* Header */}
+						{/* The title, with the ✕ in its row */}
 						{(title || shouldShowCloseButton) && (
 							<div className="flex items-center justify-between gap-3 px-4 pb-3 shrink-0">
 								{title ? (
-									// A title often holds a name typed by a person: a link in it is one long word
+									// It breaks, never cut: a title may be a question, with a name typed by a person
+									// in it, and a link in a name is one long word
 									<Drawer.Title
 										id={titleId}
 										className="text-lg font-semibold text-on-surface wrap-anywhere"
@@ -220,14 +221,16 @@ const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
 							</div>
 						)}
 
-						{/* Content (scrollable). With actions, the space above their line is inside the scroll:
-						    it shows under a short content and at the end of a long one. An empty body, a
-						    question without a description, has nothing to keep off the line. */}
+						{/* The content. It scrolls, and its padding with it: below as much as at the sides, with
+						    actions and without. Where there is no content, as in a question without a
+						    description, there is no padding of it either. Without actions, the content is the
+						    last part of the sheet, at the edge of the screen: its padding is no less than the
+						    safe area. */}
 						<div
-							ref={bodyRef}
+							ref={contentRef}
 							className={cn(
 								"flex-1 overflow-y-auto overscroll-contain px-4",
-								hasActions && "not-empty:pb-4",
+								hasActions ? "not-empty:pb-4" : "pb-[max(1rem,env(safe-area-inset-bottom))]",
 							)}
 						>
 							<InsideBottomSheetContext.Provider value={true}>
@@ -235,7 +238,7 @@ const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
 							</InsideBottomSheetContext.Provider>
 						</div>
 
-						{/* Footer (actions) */}
+						{/* The actions */}
 						{hasActions && (
 							<div
 								className="shrink-0 px-4 pt-3 pb-4 border-t border-outline-variant"
@@ -245,16 +248,6 @@ const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
 							>
 								{renderActions()}
 							</div>
-						)}
-
-						{/* Safe area spacer when there are no actions */}
-						{!hasActions && (
-							<div
-								className="shrink-0"
-								style={{
-									paddingBottom: "max(1rem, env(safe-area-inset-bottom, 1rem))",
-								}}
-							/>
 						)}
 					</Drawer.Content>
 				</Drawer.Portal>
