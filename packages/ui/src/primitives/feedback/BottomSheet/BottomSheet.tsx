@@ -6,6 +6,8 @@ import { pressable } from "../../../press/index.js";
 import { cn } from "../../../utils/cn.js";
 import { useHasPointerFine } from "../../../utils/use-has-pointer-fine.js";
 import { IconButton } from "../../actions/IconButton/index.js";
+import { useExited } from "../use-exited.js";
+import { useReturnFocus } from "../use-return-focus.js";
 import { useKeyboardAvoidance } from "./use-keyboard-avoidance.js";
 
 /* ================================
@@ -22,6 +24,9 @@ import { useKeyboardAvoidance } from "./use-keyboard-avoidance.js";
  * requires a parent `Drawer`, and turning it on inside a modal would crash vaul.
  */
 const InsideBottomSheetContext = createContext(false);
+
+/** How long vaul moves the sheet out, ms: its styles, `slideToBottom` for 0.5 s. */
+const EXIT_DURATION = 500;
 
 /* ================================
  * Types
@@ -108,6 +113,8 @@ const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
 		const contentRef = useRef<HTMLDivElement>(null);
 		useImperativeHandle(ref, () => sheetRef.current as HTMLDivElement);
 		useKeyboardAvoidance(sheetRef, contentRef, open);
+		useExited(open, onExited, EXIT_DURATION);
+		const returnFocus = useReturnFocus(open);
 
 		// A sheet inside a sheet is vaul's NestedRoot: it moves the parent back and scales it
 		// down, keeping it mounted, so that a parent form doesn't lose what was entered.
@@ -176,7 +183,8 @@ const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
 				open={open}
 				onOpenChange={handleOpenChange}
 				dismissible={!persistent}
-				onClose={onExited}
+				// No `onClose`: vaul calls it as the sheet starts to close, and not at all when
+				// `open` is taken away from the code. Besides, a nested sheet needs its own.
 				// useKeyboardAvoidance keeps the sheet clear of the keyboard: vaul's own
 				// adjustment takes the sheet beyond the top of the screen on iOS 26.
 				repositionInputs={false}
@@ -191,6 +199,7 @@ const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
 							"max-h-[80vh]",
 						)}
 						aria-describedby={undefined}
+						onCloseAutoFocus={returnFocus}
 					>
 						{/* Drag Handle */}
 						<div className="flex justify-center py-3 shrink-0">

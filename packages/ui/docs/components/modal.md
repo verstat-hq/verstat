@@ -92,7 +92,7 @@ interface OverlayAction {
 - `role="dialog"`, `aria-modal="true"` (Radix Dialog)
 - The title is linked through `aria-labelledby`
 - A trap of the focus: Tab doesn't leave the modal
-- The focus returns to the activator on closing
+- The focus returns, on closing, to the element that had it when the modal opened, such as the button that was pressed. If the application has moved the focus on by then, it stays there
 - The scrolling of the background is blocked
 - Closing on Esc, except in `persistent`
 

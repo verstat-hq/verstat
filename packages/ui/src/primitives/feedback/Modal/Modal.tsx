@@ -7,6 +7,8 @@ import { cn } from "../../../utils/cn.js";
 import { useHasPointerFine } from "../../../utils/use-has-pointer-fine.js";
 import { IconButton } from "../../actions/IconButton/index.js";
 import type { OverlayAction } from "../overlay-types.js";
+import { useExited } from "../use-exited.js";
+import { useReturnFocus } from "../use-return-focus.js";
 
 /* ================================
  * Types
@@ -147,27 +149,8 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(
 			}, 400);
 		}, []);
 
-		/* --------------------------------
-		 * onExited — called after the exit animation (200ms)
-		 * useEffect + setTimeout is more reliable than onAnimationEnd:
-		 * Radix Dialog may unmount the Portal before the animationend event fires
-		 * -------------------------------- */
-
-		const onExitedRef = useRef(onExited);
-		onExitedRef.current = onExited;
-		const prevOpenRef = useRef(open);
-
-		useEffect(() => {
-			// Detect the change of open from true to false
-			if (prevOpenRef.current && !open) {
-				const timer = setTimeout(() => {
-					onExitedRef.current?.();
-				}, 220); // a little more than duration-200 (200ms)
-				prevOpenRef.current = open;
-				return () => clearTimeout(timer);
-			}
-			prevOpenRef.current = open;
-		}, [open]);
+		useExited(open, onExited, 200); // duration-200
+		const returnFocus = useReturnFocus(open);
 
 		/* --------------------------------
 		 * Handlers of closing
@@ -266,6 +249,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(
 						onPointerDownOutside={handleInteractOutside}
 						onInteractOutside={handleInteractOutside}
 						onEscapeKeyDown={handleEscapeKeyDown}
+						onCloseAutoFocus={returnFocus}
 						aria-describedby={undefined}
 						className={cn(
 							// Positioning: the center of the screen

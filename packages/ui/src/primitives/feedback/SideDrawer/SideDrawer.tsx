@@ -1,10 +1,12 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { useTranslation } from "@verstat/i18n";
 import { X } from "lucide-react";
-import { useEffect, useId, useRef } from "react";
+import { useId } from "react";
 import { cn } from "../../../utils/cn.js";
 import { useHasPointerFine } from "../../../utils/use-has-pointer-fine.js";
 import { IconButton } from "../../actions/IconButton/index.js";
+import { useExited } from "../use-exited.js";
+import { useReturnFocus } from "../use-return-focus.js";
 
 export interface SideDrawerProps {
 	open: boolean;
@@ -46,20 +48,8 @@ export function SideDrawer({
 	const titleId = useId();
 	const hasPointerFine = useHasPointerFine();
 
-	// onExited on a timer, not on animationend: Radix manages to unmount the portal before
-	// the event — the same reason and the same solution as in `Modal`.
-	const onExitedRef = useRef(onExited);
-	onExitedRef.current = onExited;
-	const prevOpenRef = useRef(open);
-
-	useEffect(() => {
-		if (prevOpenRef.current && !open) {
-			const timer = setTimeout(() => onExitedRef.current?.(), 320);
-			prevOpenRef.current = open;
-			return () => clearTimeout(timer);
-		}
-		prevOpenRef.current = open;
-	}, [open]);
+	useExited(open, onExited, 300); // duration-300
+	const returnFocus = useReturnFocus(open);
 
 	return (
 		<Dialog.Root open={open} onOpenChange={(next) => !next && onClose()}>
@@ -75,6 +65,7 @@ export function SideDrawer({
 
 				<Dialog.Content
 					aria-describedby={undefined}
+					onCloseAutoFocus={returnFocus}
 					className={cn(
 						"fixed inset-y-0 right-0 z-50 w-[min(30rem,100vw)]",
 						"flex flex-col bg-surface-container-low shadow-elevation-4 outline-none",

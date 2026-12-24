@@ -50,6 +50,11 @@ The panel is a container of three parts, one under another. A part that isn't gi
 
 The ✕ is shown with `pointer: fine`, with a mouse or a trackpad.
 
+## Accessibility
+
+- A trap of the focus: Tab doesn't leave the panel
+- The focus returns, on closing, to the element that had it when the panel opened
+
 ## Decisions the code doesn't show
 
 **It differs from `Modal` not in its position but in its purpose.** A modal **interrupts**: it is at the center, and while it is open nothing else exists — right for a form with unsaved data. A preview doesn't interrupt but **shows**: the list behind it stays visible, and the person goes through the records without losing the context.
@@ -58,4 +63,4 @@ The ✕ is shown with `pointer: fine`, with a mouse or a trackpad.
 
 **The panel has no mobile variant**: there it is a Bottom Sheet, and `PreviewShell` makes the choice, `node_modules/@verstat/ui/docs/components/preview-shell.md`.
 
-**`onExited` comes on a timer, not on `animationend`**: Radix manages to unmount the portal before the event — the same reason and the same solution as in `Modal`.
+**`onExited` comes on a timer, not on `animationend`**: Radix manages to unmount the portal before the event — the same reason and the same solution as in `Modal` and `BottomSheet`.

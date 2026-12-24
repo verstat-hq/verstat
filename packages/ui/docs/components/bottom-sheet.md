@@ -52,7 +52,7 @@ The sheet is a container of three parts, one under another, below the handle by 
 | `primaryAction` | `BottomSheetAction` | — | The primary button (filled) |
 | `secondaryAction` | `BottomSheetAction` | — | The secondary button (text) |
 | `actions` | `ReactNode` | — | The actions, whole, of your own; they override the shortcuts |
-| `onExited` | `() => void` | — | Called when the exit animation has finished: `useOverlayState` unmounts the sheet with it |
+| `onExited` | `() => void` | — | Called when the exit animation has finished, about half a second after the sheet starts to close, whoever closed it, a person or `open={false}` from the code: `useOverlayState` unmounts the sheet with it |
 | `children` | `ReactNode` | required | The content |
 
 `ref` leads to the container.
@@ -74,6 +74,8 @@ The sheet is a container of three parts, one under another, below the handle by 
 - **Escape** — the key
 
 `persistent: true` blocks every one of them.
+
+On closing, the focus returns to the element that had it when the sheet opened.
 
 ## The swipe and the scrolling
 
