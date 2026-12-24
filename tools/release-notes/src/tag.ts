@@ -1,4 +1,4 @@
-import { spawnSync } from "node:child_process";
+import { commitOfVersion, git, isShallow } from "./git.ts";
 import { releaseText } from "./release-text.ts";
 import { type Package, publishedPackages } from "./version.ts";
 
@@ -54,7 +54,7 @@ export async function tagRelease(
 	const text = releaseText(root, packages, version);
 	const made: string[] = [];
 	if (!tagged) {
-		const commit = published ? "HEAD" : commitOfVersion(root, packages, version);
+		const commit = published ? "HEAD" : commitOnMain(root, version);
 		git(root, "push", "--quiet", "origin", `${commit}:refs/tags/${tag}`);
 		made.push("its tag");
 	}
@@ -96,39 +96,12 @@ function remoteTags(root: string): Set<string> {
 	return new Set(lines.map((line) => line.split("refs/tags/")[1] ?? ""));
 }
 
-/** The commit of `main` that gave the packages a version: they get it together, in one commit. */
-function commitOfVersion(root: string, packages: readonly Package[], version: string): string {
+/** The commit of `main` that gave the packages a version. */
+function commitOnMain(root: string, version: string): string {
 	// The workflow checks out one commit, and the version may have been raised before it.
-	const shallow = git(root, "rev-parse", "--is-shallow-repository").trim() === "true";
-	git(root, "fetch", "--quiet", ...(shallow ? ["--unshallow"] : []), "origin", "refs/heads/main");
-	// The commits that brought the version in or took it out, the newest first.
-	const commits = git(
-		root,
-		"log",
-		"--format=%H",
-		`-S"version": "${version}"`,
-		"FETCH_HEAD",
-		"--",
-		`${packages[0]?.dir}/package.json`,
-	);
-	const commit = commits.trim().split("\n").at(-1);
+	const whole = isShallow(root) ? ["--unshallow"] : [];
+	git(root, "fetch", "--quiet", ...whole, "origin", "refs/heads/main");
+	const commit = commitOfVersion(root, version, "FETCH_HEAD");
 	if (!commit) throw new Error(`no commit of main gives the packages the version ${version}`);
 	return commit;
-}
-
-/**
- * Git gives a hook the repository it runs for in these variables, and the tests run in one, the
- * gate before a push: with them, git would work on that repository, not on the directory it is
- * called in.
- */
-const OF_A_HOOK = ["GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR", "GIT_PREFIX"];
-
-/** What git prints in a directory; throws when it fails. */
-export function git(cwd: string, ...args: string[]): string {
-	const env = { ...process.env };
-	for (const name of OF_A_HOOK) delete env[name];
-	const { status, stdout, stderr, error } = spawnSync("git", args, { cwd, env, encoding: "utf8" });
-	if (error) throw error;
-	if (status !== 0) throw new Error(`git ${args[0]} failed: ${stderr.trim()}`);
-	return stdout;
 }

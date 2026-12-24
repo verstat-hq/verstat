@@ -3,8 +3,9 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { git } from "../src/git.ts";
 import { releaseText } from "../src/release-text.ts";
-import { git, type Outside, tagRelease } from "../src/tag.ts";
+import { type Outside, tagRelease } from "../src/tag.ts";
 import { publishedPackages } from "../src/version.ts";
 
 /**

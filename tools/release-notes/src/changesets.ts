@@ -76,42 +76,66 @@ export function readChangesets(root: string): { changesets: Changeset[]; problem
 	return { changesets, problems };
 }
 
-export function parseChangeset(
-	file: string,
-	text: string,
-): { changeset: Changeset | undefined; problems: Problem[] } {
-	const lines = text.replace(/\r\n?/g, "\n").split("\n");
-	const problems: Problem[] = [];
-	const fail = (index: number, message: string) =>
-		problems.push({ file, line: index + 1, message });
-	const none = () => ({ changeset: undefined, problems });
+/** The packages a changeset releases, by its header alone: its note may not be ready yet. */
+export function namedPackages(text: string): string[] {
+	const header = parseHeader(linesOf(text), () => {});
+	return header === undefined ? [] : header.releases.map((release) => release.name);
+}
 
+function linesOf(text: string): string[] {
+	return text.replace(/\r\n?/g, "\n").split("\n");
+}
+
+/** The releases of a header and the line that closes it, or `undefined` when it is wrong. */
+function parseHeader(
+	lines: readonly string[],
+	fail: (index: number, message: string) => void,
+): { releases: Release[]; end: number } | undefined {
 	if (lines[0]?.trim() !== "---") {
 		fail(0, "a changeset starts with a header between two `---` lines: run `pnpm changeset`");
-		return none();
+		return undefined;
 	}
 	const end = lines.findIndex((line, index) => index > 0 && line.trim() === "---");
 	if (end === -1) {
 		fail(0, "the header has no closing `---` line");
-		return none();
+		return undefined;
 	}
 	const releases: Release[] = [];
+	let wrong = false;
 	for (let index = 1; index < end; index++) {
 		const line = lines[index] ?? "";
 		if (line.trim() === "") continue;
 		const [, , name, bump] = RELEASE.exec(line) ?? [];
 		if (name === undefined || bump === undefined) {
+			wrong = true;
 			fail(
 				index,
 				'a line of the header names a package and the size of its change: "@verstat/method": patch',
 			);
 		} else if (bump !== "none" && !BUMPS.includes(bump)) {
+			wrong = true;
 			fail(index, `\`${bump}\` is not the size of a change: patch, minor or major`);
 		} else if (bump !== "none") {
 			releases.push({ name, bump: bump as Bump });
 		}
 	}
-	if (problems.length > 0) return none();
+	return wrong ? undefined : { releases, end };
+}
+
+export function parseChangeset(
+	file: string,
+	text: string,
+): { changeset: Changeset | undefined; problems: Problem[] } {
+	const lines = linesOf(text);
+	const problems: Problem[] = [];
+	const fail = (index: number, message: string) => {
+		problems.push({ file, line: index + 1, message });
+	};
+	const none = () => ({ changeset: undefined, problems });
+
+	const header = parseHeader(lines, fail);
+	if (header === undefined) return none();
+	const { releases, end } = header;
 
 	const first = lines.findIndex((line, index) => index > end && line.trim() !== "");
 	// An empty changeset releases nothing, so it has no note to give.

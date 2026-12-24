@@ -1,7 +1,7 @@
 ---
 type: guide
 description: How this repository uses git — one long branch of code with a linear history and one branch of the built site, commits in Conventional Commits, one tag and one GitHub release for a version, which only the release makes, what never changes once released, and the settings of GitHub, which change only on the user's word. Read before you commit, branch, tag, or touch the history.
-related: [docs/releasing.md, docs/packaging.md, docs/decisions/0024-git.md]
+related: [docs/releasing.md, docs/finishing-a-task.md, docs/packaging.md, docs/decisions/0024-git.md]
 ---
 
 # Git in this repository
@@ -25,6 +25,7 @@ The rules of git of the framework itself; projects on Verstat don't get them. Wh
 - One commit, one part of the work that makes sense on its own: the code together with its documents and its tests. The maps that `verstat map` rebuilt go into the same commit.
 - The body says why, when the title doesn't show it. A commit of an agent ends with the trailer `Co-Authored-By`.
 - Commits don't set the version: the changeset does, `docs/releasing.md`. The format is there to read the history by.
+- A commit that changes what a package publishes comes with a changeset of that package, or its message has a line `Changeset:` that says which changeset covers it, or why there is none: [the gate asks every commit](finishing-a-task.md#the-gate-asks-every-commit).
 - Commits go to `main` without asking the user, once the gate has passed on them; any other push, and a push that would publish to npm, only on the user's word, as the lists of actions in `AGENTS.md` say.
 
 ## Tags and GitHub releases

@@ -1,7 +1,7 @@
 ---
 type: guide
 description: How the @verstat packages are released — one version for all packages, a changeset with an upgrade note for every change, breaking changes, what the release does with the notes and who reads them before it, the workflows and trusted publishing, the check after a publication — and who decides when. Read before writing a changeset, preparing a release or checking one.
-related: [docs/packaging.md, docs/writing-rules.md, docs/git.md, packages/method/docs/update.md, docs/decisions/0005-npm-registry.md, docs/decisions/0006-versions-and-releases.md, docs/decisions/0008-upgrade-notes.md, docs/decisions/0024-git.md]
+related: [docs/finishing-a-task.md, docs/packaging.md, docs/writing-rules.md, docs/git.md, packages/method/docs/update.md, docs/decisions/0005-npm-registry.md, docs/decisions/0006-versions-and-releases.md, docs/decisions/0008-upgrade-notes.md, docs/decisions/0024-git.md]
 ---
 
 # Releasing
@@ -46,7 +46,8 @@ Fail on a description longer than 300 characters.
 - Write paths from the project root, in backticks, such as `node_modules/@verstat/method/docs/rules/gate.md`. A relative link breaks when the note is read through `node_modules`.
 - A change that touches two packages in different ways gets a changeset for each: a note goes to every package its changeset names.
 - The size: `patch` for a change that breaks nothing; `minor` for a breaking change while the version is 0.x; `major` only when the user decides that Verstat reaches 1.0.
-- The gate checks every changeset: `node tools/release-notes/src/cli.ts check`, from `gate.commands` of `verstat.config.json`, fails on a changeset whose note is missing, has a part missing or empty, or links relatively.
+- The gate checks every changeset: `node tools/release-notes/src/cli.ts check`, from `gate.commands` of `verstat.config.json`, fails on a changeset whose note is missing, has a part missing or empty, or links relatively. It fails too on a commit since the last release that changes what a package publishes and neither writes or updates a changeset of the package nor says in its message why: [the gate asks every commit](finishing-a-task.md#the-gate-asks-every-commit).
+- When the change is reworked before the release, update its changeset: the note describes the outcome. A task that changes a package is finished as [finishing a task](finishing-a-task.md) says.
 - Changes accumulate, and are released in a batch.
 - A change to the first package of the repository before its first publication needs no changeset, and neither does a change to a package that waits for its first publication: [the first publication of a package](#the-first-publication-of-a-package).
 
@@ -128,7 +129,7 @@ When a check fails, tell the user, and change nothing that was published without
 
 ## The workflows
 
-- `.github/workflows/ci.yml` runs the gate, `.githooks/pre-push`, on every pull request and every push to `main`: CI checks exactly what the hook checks before a push.
+- `.github/workflows/ci.yml` runs the gate, `.githooks/pre-push`, on every pull request and every push to `main`: CI checks exactly what the hook checks before a push. The jobs that run the gate check out the whole history, `fetch-depth: 0`: the check of the changesets reads the commits since the last release, and fails in a clone of one commit.
 - `.github/workflows/release.yml` runs on every push to `main`, in five jobs:
   1. select mode installs the dependencies, runs the gate, and chooses: with changesets pending, the release pull request is opened or updated; after the release pull request is merged, the packages are published;
   2. version runs `pnpm run version-packages`, and opens or updates the release pull request;

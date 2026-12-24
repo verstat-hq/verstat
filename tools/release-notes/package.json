@@ -2,7 +2,7 @@
 	"name": "release-notes",
 	"version": "0.0.0",
 	"private": true,
-	"description": "The tool of this repository for a release: it checks that every changeset carries an upgrade note, gives the changelog only the first line of a changeset, at a release lays the notes out into the upgrade note of each package's new version, and once npm has every package makes the tag and the GitHub release of the version, with the changelogs of all packages as its text.",
+	"description": "The tool of this repository for a release: it checks that every changeset carries an upgrade note and that every commit that changes a package has its changeset or says why it needs none, gives the changelog only the first line of a changeset, at a release lays the notes out into the upgrade note of each package's new version, and once npm has every package makes the tag and the GitHub release of the version, with the changelogs of all packages as its text.",
 	"type": "module",
 	"scripts": {
 		"check": "tsc",
