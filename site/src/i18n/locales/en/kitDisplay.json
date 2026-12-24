@@ -11,7 +11,7 @@
 		"virtualList": "A virtual list of cards the consumer draws, with groups, sticky headers and going to a record.",
 		"timeSeriesChart": "A chart of values over time, with several scales, bands, a tooltip, zoom and a shared cursor.",
 		"previewSection": "A section of a preview, a title and the content, which isn't drawn when it has no content.",
-		"logo": "The logo of the product: the mark and the name it sets with `configureBrand`.",
+		"logo": "The logo of the product, which it sets with `configureBrand`: its own drawing, or a mark and the name.",
 		"tabs": "A strip of tab buttons that switches a value and renders no content.",
 		"tabView": "Tabs together with their panels, all mounted at once or rendered lazily."
 	},
@@ -329,19 +329,19 @@
 		}
 	},
 	"logo": {
-		"lead": "The product logo: a mark and the name next to it, both taken from the brand the application declares.",
-		"description": "With no props the logo shows the brand set with configureBrand at application start. The name and suffix props replace the brand's text for this one logo; collapsed leaves only the mark.",
+		"lead": "The product logo, taken from the brand the application declares: a drawing of its own, shown as it is, or a mark and the name next to it.",
+		"description": "With no props the logo shows the brand set with `configureBrand` at application start. `name` and `suffix` compose this one logo from the brand's mark and that text; `collapsed` leaves the compact form of the drawing, or the mark alone.",
 		"controls": {
 			"name": "name (empty — from the brand)",
 			"suffix": "suffix (empty — from the brand)"
 		},
 		"sizes": {
 			"title": "Sizes and the collapsed state",
-			"lead": "size scales the mark and the name together. collapsed hides the name — for a narrow side menu."
+			"lead": "`size` sets the height, one for both forms, and the width follows from the drawing. `collapsed` takes the compact form — for a narrow side menu. Each form has a drawing for the light theme and one for the dark: switch the theme of the site and look."
 		},
 		"source": {
-			"title": "Where the name and the mark come from",
-			"lead": "The first logo has no props: its name, suffix and mark are the brand's. The second one gets name and suffix as props; the suffix is drawn in the primary color. The mark has no prop — it always comes from the brand, and the kit has no mark of its own: a brand without a mark gets the name alone, and a collapsed logo draws nothing. An empty name leaves the mark alone."
+			"title": "A drawing or a composed logo",
+			"lead": "The first logo has no props: it is `logo` of the brand, drawn as it is, with no plate and no font of the kit. The others got `name` and `suffix` as props, so they are composed: `mark` of the brand on a plate, and the text in the font of the interface with the suffix in the primary color. An empty `name` leaves the mark alone. The kit has no logo and no mark of its own: a brand without both gets the name alone, and a collapsed logo draws nothing."
 		},
 		"sample": {
 			"name": "Acme",

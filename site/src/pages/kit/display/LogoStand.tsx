@@ -12,8 +12,9 @@ const SIZES: LogoSize[] = ["sm", "md", "lg"];
 /**
  * The stand of the logo. The brand of the site is set once, at the start (`configureBrand`), and
  * isn't set again here: it is the state of the whole application, and the logo of the side panel
- * reads it too. The kit has no mark of its own, so the mark here is the site's. The page shows
- * what `Logo` takes from the brand, and what its props override.
+ * reads it too. The kit has no logo and no mark of its own, so both here are the site's: the drawn
+ * logo is what `Logo` shows with no props, and the mark is in the composed ones. The page shows
+ * what `Logo` takes from the brand, and what its props change.
  */
 export default function LogoStand(): React.ReactElement {
 	const { t } = useTranslation("kitDisplay");
@@ -57,9 +58,11 @@ export default function LogoStand(): React.ReactElement {
 						<Logo size={size} />
 					</LogoExample>
 				))}
-				<LogoExample caption="collapsed">
-					<Logo collapsed />
-				</LogoExample>
+				{SIZES.map((size) => (
+					<LogoExample key={size} caption={`collapsed · ${size}`}>
+						<Logo size={size} collapsed />
+					</LogoExample>
+				))}
 			</ShowcasePanel>
 
 			<ShowcasePanel
@@ -72,6 +75,9 @@ export default function LogoStand(): React.ReactElement {
 				</LogoExample>
 				<LogoExample caption="name · suffix">
 					<Logo name={t("logo.sample.name")} suffix={t("logo.sample.suffix")} />
+				</LogoExample>
+				<LogoExample caption="name · suffix · collapsed">
+					<Logo name={t("logo.sample.name")} suffix={t("logo.sample.suffix")} collapsed />
 				</LogoExample>
 				<LogoExample caption={'name=""'}>
 					<Logo name="" />

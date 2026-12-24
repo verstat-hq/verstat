@@ -56,7 +56,7 @@ The kit declares the roles, and the product brings their values; the kit's own v
 - **Not every role is overridden.** A product sets the roles that make up its look, and takes the others from the default. The error, the success and the warning are roles of the system: they make a signal recognized rather than carry a taste, and a palette may leave them to the kit.
 - **The font goes with the palette.** Nunito Sans is the kit's default; a product sets its own with `--font-sans`, in the same CSS, and loads it itself ([0035](0035-kit-before-its-first-release.md)).
 - **An application without a palette of its own gets the default,** and that is a normal state, not unfinished work. The framework's site has no palette of its own, and shows the kit on its neutral default, as a product gets it before it brings its own ([0056](0056-framework-site.md)).
-- **The decision is about color.** The mark of the logo was the same kind of leak, and was settled apart, by the means of the name: a product passes its mark to `configureBrand({ mark })`, and the kit has no mark of its own; without one, `Logo` shows only the name ([0042](0042-the-kit-in-a-product.md)).
+- **The decision is about color.** The mark of the logo was the same kind of leak, and was settled apart, by the means of the name: a product passes its mark to `configureBrand({ mark })`, and the kit has no mark of its own; without one, `Logo` shows only the name ([0042](0042-the-kit-in-a-product.md)). A logo with colors of its own goes to `configureBrand({ logo })`, and no palette touches it ([0058](0058-own-logo-of-a-product.md)).
 
 ## Consequences
 

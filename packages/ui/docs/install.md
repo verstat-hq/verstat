@@ -55,7 +55,7 @@ Register the kit's dictionary as the namespace `ui` in the front end's call of `
 
 The kit has no values of a product: the product declares them once, where the front end starts.
 
-1. Its brand, by `configureBrand({ name, mark, storagePrefix })`: the name and the mark in the logo, and the prefix of the keys the kit keeps in `localStorage`. Without a mark the logo shows only the name.
+1. Its brand, by `configureBrand({ name, logo, storagePrefix })`: the name, the logo, and the prefix of the keys the kit keeps in `localStorage`. The logo is the product's own, shown as it is: a full form and a compact one, each with a drawing for the light theme and one for the dark, `node_modules/@verstat/ui/docs/components/logo.md`. A product that has only a one-color mark gives `mark` instead, and the kit writes the name beside it; without either, the logo is the name alone.
 2. Its time zone, by `DateFormatterProvider` around the application, with `timeZone`: every picker of dates and times, and the hook `useDateFormatter`, work in it. Set it when the dates belong to somebody, such as a tenant or a business: without it the kit takes the time zone of each person's device, and no error reminds of it. A product whose dates belong to the person at the device needs neither `timeZone` nor the provider. The language comes from i18n.
 3. Its currency, by `MoneyFormatterProvider` with `currency`, if the front end shows money: `useMoneyFormatter` throws without it.
 4. Its countries, by `configurePhoneInput({ countries })`, if it has a phone number to enter: the countries come first in the list, and the first of them is the default. `PhoneInput` throws without a country.

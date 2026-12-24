@@ -1,4 +1,5 @@
 import { configureBrand, configureLanguageToggle, configurePhoneInput } from "@verstat/ui";
+import { verstatLogo } from "./VerstatLogo";
 import { VerstatMark } from "./VerstatMark";
 
 // What a product declares where its front end starts, and the site declares as a product does
@@ -6,10 +7,11 @@ import { VerstatMark } from "./VerstatMark";
 // which the detector keeps the chosen language is made of the prefix of the brand.
 
 configureBrand({
-	// The packages hold no brand: the site brings the name and the mark of Verstat as a product
+	// The packages hold no brand: the site brings the name and the logo of Verstat as a product
 	// brings its own.
 	name: "Verstat",
-	suffix: "",
+	logo: verstatLogo,
+	// Only for the stand of `Logo`, which shows a composed logo beside the drawn one.
 	mark: VerstatMark,
 	// The prefix of the keys of localStorage, the theme and the language among them. The builds of
 	// all versions share their origin, so a choice made in one holds in the others.

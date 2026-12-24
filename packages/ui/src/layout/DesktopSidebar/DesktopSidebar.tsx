@@ -147,12 +147,22 @@ export function DesktopSidebar({
 			)}
 		>
 			{/* 1. The header: the logo, and the top slot under it */}
-			<div className="flex flex-col border-b border-outline-variant p-4">
-				<div className="flex items-center justify-between">
-					<Logo collapsed={isCollapsed} size="md" />
+			<div className="border-b border-outline-variant pb-4">
+				{/* The row is as wide as the panel will be, less its border, not as it is while it changes its
+				    width: the logo keeps its size and its place, and the edge of the panel uncovers it. In
+				    the rail it stands on the center line of the icons, and is no wider than their buttons. */}
+				<div className="overflow-x-clip">
+					<div
+						className={cn(
+							"flex items-center pt-4",
+							isCollapsed ? "w-[calc(4.5rem-1px)] justify-center px-3" : "w-[calc(16rem-1px)] px-4",
+						)}
+					>
+						<Logo collapsed={isCollapsed} size="md" />
+					</div>
 				</div>
 
-				{isFilled(topContent) && <div className="mt-3">{topContent}</div>}
+				{isFilled(topContent) && <div className="mt-3 px-4">{topContent}</div>}
 			</div>
 
 			{/* 2. The navigation: every workspace, as an accordion */}

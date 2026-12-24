@@ -2,6 +2,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { AppLanguage, setupI18n } from "@verstat/i18n";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
+import { type BrandDrawings, configureBrand } from "../../brand/brand.js";
 import { uiLocales } from "../../locales/index.js";
 import { DesktopSidebar } from "./DesktopSidebar.js";
 
@@ -42,6 +43,35 @@ describe("DesktopSidebar", () => {
 		render(<DesktopSidebar workspaces={[]} activeWorkspaceId="" activeModuleId="" collapsed />);
 
 		expect(screen.getByRole("button", { name: "Розгорнути" })).toBeTruthy();
+	});
+});
+
+describe("DesktopSidebar — the logo", () => {
+	const drawings = (name: string): BrandDrawings => ({
+		light: (props) => <svg data-testid={`${name} light`} {...props} />,
+		dark: (props) => <svg data-testid={`${name} dark`} {...props} />,
+	});
+
+	// The brand an unconfigured kit has: an empty name, no logo.
+	afterEach(() => configureBrand({ name: "", storagePrefix: "app" }));
+
+	it("is the full form of the product's own in the panel, and the compact one in the rail", () => {
+		configureBrand({
+			name: "Acme",
+			logo: { full: drawings("full"), compact: drawings("compact") },
+			storagePrefix: "test",
+		});
+		const { rerender } = render(
+			<DesktopSidebar workspaces={[]} activeWorkspaceId="" activeModuleId="" collapsed={false} />,
+		);
+		expect(screen.getByRole("img", { name: "Acme" })).toBeTruthy();
+		expect(screen.queryByTestId("full light")).toBeTruthy();
+		expect(screen.queryByTestId("compact light")).toBeNull();
+
+		rerender(<DesktopSidebar workspaces={[]} activeWorkspaceId="" activeModuleId="" collapsed />);
+		expect(screen.getByRole("img", { name: "Acme" })).toBeTruthy();
+		expect(screen.queryByTestId("full light")).toBeNull();
+		expect(screen.queryByTestId("compact light")).toBeTruthy();
 	});
 });
 

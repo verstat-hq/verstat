@@ -87,13 +87,14 @@ An icon is a component, such as an icon of `@verstat/ui/icons`: `icon: CalendarD
 
 ## Variants
 
-- **Expanded**, about 256 px wide: the logo with the name, the top slot, the workspaces, their modules and the tabs of the active module, the bottom slot, and the button that collapses the panel.
-- **Collapsed into a navigation rail**, about 72 px wide: the logo, the icons of the modules with their names as tooltips, what the slots draw for the rail, and the button that expands the panel.
+- **Expanded**, about 256 px wide: the full logo, the top slot, the workspaces, their modules and the tabs of the active module, the bottom slot, and the button that collapses the panel.
+- **Collapsed into a navigation rail**, about 72 px wide: the compact logo, the icons of the modules with their names as tooltips, what the slots draw for the rail, and the button that expands the panel.
 
 ## Behavior
 
 - **The button at the bottom** collapses and expands the panel. Its labels come from the kit's own dictionary, `sidebar.collapse` and `sidebar.expand` of the namespace `ui`: the panel reads no namespace of the application.
 - **The state is kept** in `localStorage` under `<storagePrefix>_sidebar_collapsed`, with the prefix that `configureBrand` sets, unless the application controls it with `collapsed`. Collapsing is the panel's own task: `AppShell` passes no state of it.
+- **The logo stands on the line of the icons** in the rail, and at the left edge of the slot under it in the expanded panel. While the panel changes its width, the logo keeps its size and its place, and the edge of the panel uncovers it. Which logo it is: `node_modules/@verstat/ui/docs/components/logo.md`.
 - **A degenerate level is not drawn:** with one workspace there is no header of an accordion at all, and its modules take its place.
 - **The header of a workspace** folds and unfolds its modules, and navigates nowhere. The accordion of the active workspace is open, and the accordion of a workspace that becomes active opens.
 - **An empty slot takes no room:** a slot that draws nothing, such as a function that gives `null` in the rail, gets no wrapper and no margin.

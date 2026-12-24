@@ -24,7 +24,7 @@ Installing the kit, with its styles and its dictionary: `node_modules/@verstat/u
 
 | What | How | Who needs it |
 |---|---|---|
-| its brand | `configureBrand({ name, suffix?, mark?, storagePrefix })`, once at the start | `Logo`, the sidebar, the prompt of an update; the keys of `localStorage` |
+| its brand | `configureBrand({ name, suffix?, logo?, mark?, storagePrefix })`, once at the start: `logo` is its own logo, shown as it is, `mark` a one-color mark beside the name, `node_modules/@verstat/ui/docs/components/logo.md` | `Logo`, the sidebar, the prompt of an update; the keys of `localStorage` |
 | its time zone | `<DateFormatterProvider timeZone="Europe/Kyiv">` around the application | the pickers of dates and times, `CalendarGrid`, `useDateFormatter`; without it they work in the time zone of the device: "Dates", below |
 | its currency | `<MoneyFormatterProvider currency="UAH">` | `useMoneyFormatter`; it throws without it |
 | its countries of a phone number | `configurePhoneInput({ countries: ["UA", "PL"] })`, once at the start | `PhoneInput`: these countries come first, and the first is the default; without a country it throws |
@@ -43,7 +43,7 @@ Other providers, for the components that need them:
 
 `AppShell` is the navigation of an application: `node_modules/@verstat/ui/docs/components/app-shell.md`. The kit keeps its frame, which a product doesn't build again:
 
-- the logo of the brand, from `configureBrand`, at the top of the side panel;
+- the logo of the brand, from `configureBrand`, at the top of the side panel, and its compact form in the rail;
 - the tree of workspaces, modules and tabs, from the items the product gives: in the side panel, and in the tabs and the bottom navigation of a phone;
 - the collapse of the side panel into a rail of icons, with its state kept;
 - the header of a phone, with ☰ and the label of the section, and its system menu, which ☰, the handle and the swipe up open, with the buttons of the workspaces at its bottom when there are two or more.

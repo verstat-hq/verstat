@@ -4,6 +4,9 @@
 
 export {
 	type BrandConfig,
+	type BrandDrawing,
+	type BrandDrawings,
+	type BrandLogo,
 	type BrandMark,
 	brandStorageKey,
 	configureBrand,

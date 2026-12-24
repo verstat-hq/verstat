@@ -74,7 +74,7 @@ Not chosen: the import of Tailwind in the kit, which an extra import by a projec
   - a product declares its countries of a phone number at the start of the application, by `configurePhoneInput({ countries })`, as it declares its brand; without a country `PhoneInput` throws;
   - `ErrorBoundary` takes `onReload` and `onResetCache` instead of its own recovery; without them it reloads the page, and shows no button to reset;
   - a product sets its own short labels of languages by `configureLanguageToggle({ shortLabels })`;
-  - `Logo` without a mark shows only the name, and nothing when collapsed.
+  - `Logo` without a mark shows only the name, and nothing when collapsed; a product with a logo of its own gives it whole since 2026-12-24 ([0058](0058-own-logo-of-a-product.md)).
 
 ## History
 
