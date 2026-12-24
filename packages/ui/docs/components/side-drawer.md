@@ -34,11 +34,11 @@ const preview = useOverlayState<string>();
 |---|---|---|---|
 | `open` | `boolean` | required | Open, logically |
 | `onClose` | `() => void` | required | Closing: the ✕, a click on the backdrop, Esc |
-| `title` | `string` | — | The title in the header |
+| `title` | `string` | — | The title in the header. A word longer than the line, such as a link in a name, breaks |
 | `header` | `ReactNode` | — | A row under the title: actions, a meta line. It sticks together with the header |
 | `footer` | `ReactNode` | — | The footer. A preview has only the way to the passport there |
 | `onExited` | `() => void` | — | After the closing animation: `useOverlayState` unmounts the content with it |
-| `children` | `ReactNode` | required | The body, which scrolls |
+| `children` | `ReactNode` | required | The body, which scrolls. The panel pads its end itself, above the footer too, so it needs no bottom padding of its own |
 
 The ✕ is shown with `pointer: fine`, with a mouse or a trackpad.
 

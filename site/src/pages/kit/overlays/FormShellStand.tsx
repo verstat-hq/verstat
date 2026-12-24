@@ -67,7 +67,7 @@ function FormShellPreview({ props }: { props: Record<string, unknown> }): React.
 							: undefined
 					}
 				>
-					<div className="py-2 space-y-6">
+					<div className="space-y-6">
 						{/* Section 1: the personal details, in 2 columns */}
 						<FormSection title={t("formShell.preview.personal.title")} columns={2}>
 							<FormField label={t("formShell.preview.personal.firstName")} required>
@@ -270,7 +270,7 @@ export default function FormShellStand(): React.ReactElement {
 						onClick: simpleForm.close,
 					}}
 				>
-					<div className="py-2 space-y-6">
+					<div className="space-y-6">
 						<FormSection title={t("formShell.fields.main")} columns={2}>
 							<FormField label={t("formShell.create.name")} required>
 								<Input placeholder={t("formShell.create.namePlaceholder")} />
@@ -316,7 +316,7 @@ export default function FormShellStand(): React.ReactElement {
 						onClick: editForm.close,
 					}}
 				>
-					<div className="py-2 space-y-6">
+					<div className="space-y-6">
 						{/* The data from useOverlayState */}
 						<div className="px-3 py-2 rounded-control bg-primary/8 text-xs text-primary font-mono">
 							editForm.data = {JSON.stringify(editForm.data, null, 2)}
@@ -408,7 +408,7 @@ function NestedFormsDemo(): React.ReactElement {
 					primaryAction={{ label: t("formShell.actions.save"), onClick: order.close }}
 					secondaryAction={{ label: t("formShell.actions.cancel"), onClick: order.close }}
 				>
-					<div className="py-2 space-y-6">
+					<div className="space-y-6">
 						<p className="text-xs text-on-surface-variant">{t("formShell.nested.order.hint")}</p>
 
 						<FormSection title={t("formShell.fields.main")} columns={2}>
@@ -457,7 +457,7 @@ function NestedFormsDemo(): React.ReactElement {
 							}}
 							secondaryAction={{ label: t("formShell.actions.cancel"), onClick: service.close }}
 						>
-							<div className="py-2 space-y-6">
+							<div className="space-y-6">
 								<p className="text-xs text-on-surface-variant">
 									{t("formShell.nested.service.hint")}
 								</p>
@@ -506,7 +506,7 @@ function NestedFormsDemo(): React.ReactElement {
 										onClick: category.close,
 									}}
 								>
-									<div className="py-2 space-y-4">
+									<div className="space-y-4">
 										<p className="text-xs text-on-surface-variant">
 											{t("formShell.nested.category.hint")}
 										</p>
@@ -570,7 +570,7 @@ function LifecycleDemo({
 				onClick: onClose,
 			}}
 		>
-			<div className="py-3 space-y-3">
+			<div className="space-y-3">
 				<div className="px-3 py-2 rounded-control bg-surface-container text-sm font-mono text-on-surface">
 					{exited ? t("formShell.lifecycle.unmounted") : t("formShell.lifecycle.mounted")}
 				</div>

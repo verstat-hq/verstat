@@ -187,7 +187,7 @@ export default function FormSectionStand(): React.ReactElement {
 						onClick: createClientForm.close,
 					}}
 				>
-					<div className="py-2 space-y-6">
+					<div className="space-y-6">
 						{/* Section 1: the main information, in 2 columns. */}
 						<FormSection title={t("formSection.client.main")} columns={2}>
 							<FormField label={t("formSection.client.firstName")} required>
@@ -263,7 +263,7 @@ export default function FormSectionStand(): React.ReactElement {
 						onClick: editServiceForm.close,
 					}}
 				>
-					<div className="py-2 space-y-6">
+					<div className="space-y-6">
 						{/* The data from useOverlayState. */}
 						<div className="px-3 py-2 rounded-control bg-primary/8 text-xs text-primary font-mono">
 							editServiceForm.data = {JSON.stringify(editServiceForm.data, null, 2)}

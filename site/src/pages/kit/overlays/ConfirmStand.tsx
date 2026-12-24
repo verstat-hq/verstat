@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import { ComponentShowcase, type ShowcaseControl } from "../../../showcase/ComponentShowcase";
 import { ShowcasePanel } from "../../../showcase/ShowcasePanel";
 import { StandHeader } from "../../../showcase/StandHeader";
+import { LONG_LINK } from "./long-link";
 
 /**
  * The preview of the showcase. No provider is put here: one already stands above the whole
@@ -45,7 +46,7 @@ function ConfirmPreview({ props }: { props: Record<string, unknown> }): React.Re
 }
 
 /** Which question of the scenarios gave the answer. */
-type ScenarioQuestion = "withDescription" | "neutral" | "first" | "second";
+type ScenarioQuestion = "withDescription" | "neutral" | "longWord" | "first" | "second";
 
 /**
  * An entry of the log. It keeps what was asked and what was answered, not a ready line: the line is
@@ -112,6 +113,8 @@ export default function ConfirmStand(): React.ReactElement {
 				return t("confirm.scenarios.withDescription.log", { answer });
 			case "neutral":
 				return t("confirm.scenarios.neutral.log", { answer });
+			case "longWord":
+				return t("confirm.scenarios.longWord.log", { answer });
 			case "first":
 				return t("confirm.scenarios.twoInRow.firstLog", { answer });
 			case "second":
@@ -160,6 +163,19 @@ export default function ConfirmStand(): React.ReactElement {
 						}
 					>
 						{t("confirm.scenarios.neutral.button")}
+					</Button>
+
+					<Button
+						variant="outlined"
+						onClick={() =>
+							void confirm({
+								title: t("confirm.scenarios.longWord.title", { link: LONG_LINK }),
+								description: t("confirm.scenarios.longWord.description", { link: LONG_LINK }),
+								confirmLabel: t("confirm.scenarios.longWord.confirmLabel"),
+							}).then((agreed) => note("longWord", agreed))
+						}
+					>
+						{t("confirm.scenarios.longWord.button")}
 					</Button>
 
 					<Button

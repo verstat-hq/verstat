@@ -86,7 +86,11 @@ export function SideDrawer({
 					<div className="shrink-0 px-6 pt-6 pb-4">
 						<div className="flex items-start justify-between gap-3">
 							{title ? (
-								<Dialog.Title id={titleId} className="text-lg font-semibold text-on-surface">
+								// A title often holds a name typed by a person: a link in it is one long word
+								<Dialog.Title
+									id={titleId}
+									className="text-lg font-semibold text-on-surface wrap-anywhere"
+								>
 									{title}
 								</Dialog.Title>
 							) : (
@@ -99,7 +103,15 @@ export function SideDrawer({
 						{header}
 					</div>
 
-					<div className="flex-1 overflow-y-auto overscroll-contain px-6">{children}</div>
+					{/* With a footer, the space above its line is inside the scroll, as in `Modal`. */}
+					<div
+						className={cn(
+							"flex-1 overflow-y-auto overscroll-contain px-6",
+							footer && "not-empty:pb-4",
+						)}
+					>
+						{children}
+					</div>
 
 					{footer && (
 						<div className="shrink-0 px-6 pt-4 pb-6 border-t border-outline-variant">{footer}</div>

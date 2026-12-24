@@ -86,7 +86,7 @@ function DialogShellPreview({ props }: { props: Record<string, unknown> }): Reac
 							aria-label={t("dialogShell.preview.search")}
 						/>
 					</div>
-					<ul className="space-y-1 pb-2">
+					<ul className="space-y-1">
 						{visible.map((candidate) => (
 							<li key={candidate.id}>
 								<button

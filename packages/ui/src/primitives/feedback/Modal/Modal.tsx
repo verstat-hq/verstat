@@ -285,9 +285,13 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(
 					>
 						{/* Header */}
 						{(title || shouldShowCloseButton) && (
-							<div className="flex items-center justify-between px-6 pt-6 pb-4 shrink-0">
+							<div className="flex items-center justify-between gap-3 px-6 pt-6 pb-4 shrink-0">
 								{title ? (
-									<Dialog.Title id={titleId} className="text-lg font-semibold text-on-surface">
+									// A title often holds a name typed by a person: a link in it is one long word
+									<Dialog.Title
+										id={titleId}
+										className="text-lg font-semibold text-on-surface wrap-anywhere"
+									>
 										{title}
 									</Dialog.Title>
 								) : (
@@ -305,8 +309,17 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(
 							</div>
 						)}
 
-						{/* Body (scrollable) */}
-						<div className="flex-1 overflow-y-auto overscroll-contain px-6">{children}</div>
+						{/* Body (scrollable). With actions, the space above their line is inside the scroll:
+						    it shows under a short content and at the end of a long one. An empty body, a
+						    question without a description, has nothing to keep off the line. */}
+						<div
+							className={cn(
+								"flex-1 overflow-y-auto overscroll-contain px-6",
+								hasActions && "not-empty:pb-4",
+							)}
+						>
+							{children}
+						</div>
 
 						{/* Footer (actions) */}
 						{hasActions && (

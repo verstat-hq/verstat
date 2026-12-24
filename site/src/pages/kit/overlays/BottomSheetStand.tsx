@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { ComponentShowcase, type ShowcaseControl } from "../../../showcase/ComponentShowcase";
 import { ShowcasePanel } from "../../../showcase/ShowcasePanel";
 import { StandHeader } from "../../../showcase/StandHeader";
+import { LONG_LINK } from "./long-link";
 
 /** A row of the sample list in the sheet. */
 interface DemoItem {
@@ -66,6 +67,8 @@ export default function BottomSheetStand(): React.ReactElement {
 	const [actionsOpen, setActionsOpen] = useState(false);
 	const [customActionsOpen, setCustomActionsOpen] = useState(false);
 	const [longListOpen, setLongListOpen] = useState(false);
+	const [longListWithButtonsOpen, setLongListWithButtonsOpen] = useState(false);
+	const [longWordOpen, setLongWordOpen] = useState(false);
 	const [persistentOpen, setPersistentOpen] = useState(false);
 
 	// The sample data of the sheet with a list. Built here, not as a constant of the module: the
@@ -152,6 +155,14 @@ export default function BottomSheetStand(): React.ReactElement {
 					{t("bottomSheet.examples.longList.button")}
 				</Button>
 
+				<Button variant="outlined" onClick={() => setLongListWithButtonsOpen(true)}>
+					{t("bottomSheet.examples.longListWithButtons.button")}
+				</Button>
+
+				<Button variant="outlined" onClick={() => setLongWordOpen(true)}>
+					{t("bottomSheet.examples.longWord.button")}
+				</Button>
+
 				<Button variant="outlined" onClick={() => setPersistentOpen(true)}>
 					{t("bottomSheet.examples.persistent.title")}
 				</Button>
@@ -184,9 +195,7 @@ export default function BottomSheetStand(): React.ReactElement {
 					onClick: () => setActionsOpen(false),
 				}}
 			>
-				<div className="py-4 space-y-3">
-					<p className="text-on-surface-variant">{t("bottomSheet.examples.withButtons.body")}</p>
-				</div>
+				<p className="text-on-surface-variant">{t("bottomSheet.examples.withButtons.body")}</p>
 			</BottomSheet>
 
 			{/* A footer of its own */}
@@ -208,9 +217,7 @@ export default function BottomSheetStand(): React.ReactElement {
 					</div>
 				}
 			>
-				<div className="py-4">
-					<p className="text-on-surface-variant">{t("bottomSheet.examples.custom.body")}</p>
-				</div>
+				<p className="text-on-surface-variant">{t("bottomSheet.examples.custom.body")}</p>
 			</BottomSheet>
 
 			{/* A long list */}
@@ -234,6 +241,46 @@ export default function BottomSheetStand(): React.ReactElement {
 				</ul>
 			</BottomSheet>
 
+			{/* A long list with buttons: the space above their line comes at the end of the scroll */}
+			<BottomSheet
+				open={longListWithButtonsOpen}
+				onClose={() => setLongListWithButtonsOpen(false)}
+				title={t("bottomSheet.sample.title")}
+				primaryAction={{
+					label: t("bottomSheet.actions.save"),
+					onClick: () => setLongListWithButtonsOpen(false),
+				}}
+				secondaryAction={{
+					label: t("bottomSheet.actions.cancel"),
+					onClick: () => setLongListWithButtonsOpen(false),
+				}}
+			>
+				<ul className="space-y-2">
+					{items.map((item) => (
+						<li
+							key={item.id}
+							className="rounded-control border border-outline-variant px-3 py-3 text-on-surface"
+						>
+							{item.name}
+						</li>
+					))}
+				</ul>
+			</BottomSheet>
+
+			{/* A long word in the title: it breaks, and the ✕ keeps its size */}
+			<BottomSheet
+				open={longWordOpen}
+				onClose={() => setLongWordOpen(false)}
+				title={t("bottomSheet.examples.longWord.title", { link: LONG_LINK })}
+				showCloseButton
+				primaryAction={{
+					label: t("bottomSheet.actions.save"),
+					onClick: () => setLongWordOpen(false),
+				}}
+			>
+				<p className="text-on-surface-variant">{t("bottomSheet.examples.longWord.body")}</p>
+			</BottomSheet>
+
 			{/* The persistent mode */}
 			<BottomSheet
 				open={persistentOpen}
@@ -246,9 +293,7 @@ export default function BottomSheetStand(): React.ReactElement {
 					onClick: () => setPersistentOpen(false),
 				}}
 			>
-				<div className="py-4">
-					<p className="text-on-surface-variant">{t("bottomSheet.examples.persistent.body")}</p>
-				</div>
+				<p className="text-on-surface-variant">{t("bottomSheet.examples.persistent.body")}</p>
 			</BottomSheet>
 		</div>
 	);

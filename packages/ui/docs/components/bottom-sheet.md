@@ -38,14 +38,14 @@ import { BottomSheet } from "@verstat/ui";
 |---|---|---|---|
 | `open` | `boolean` | required | Open or closed |
 | `onClose` | `() => void` | required | Called on closing |
-| `title` | `string` | — | The title |
+| `title` | `string` | — | The title. A word longer than the line, such as a link in a name, breaks |
 | `persistent` | `boolean` | `false` | Blocks every way of closing |
 | `showCloseButton` | `boolean \| "auto"` | `"auto"` | Shows the ✕. `"auto"` shows it with `pointer: fine` and outside `persistent` |
 | `primaryAction` | `BottomSheetAction` | — | The primary button (filled) |
 | `secondaryAction` | `BottomSheetAction` | — | The secondary button (text) |
 | `actions` | `ReactNode` | — | A fully custom footer; it overrides the shortcuts |
 | `onExited` | `() => void` | — | Called when the exit animation has finished: `useOverlayState` unmounts the sheet with it |
-| `children` | `ReactNode` | required | The content |
+| `children` | `ReactNode` | required | The content. The sheet pads its end itself, above the buttons too, so it needs no bottom padding of its own |
 
 `ref` leads to the content of the sheet.
 

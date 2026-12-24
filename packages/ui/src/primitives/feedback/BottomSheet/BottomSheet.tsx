@@ -196,9 +196,13 @@ const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
 
 						{/* Header */}
 						{(title || shouldShowCloseButton) && (
-							<div className="flex items-center justify-between px-4 pb-3 shrink-0">
+							<div className="flex items-center justify-between gap-3 px-4 pb-3 shrink-0">
 								{title ? (
-									<Drawer.Title id={titleId} className="text-lg font-semibold text-on-surface">
+									// A title often holds a name typed by a person: a link in it is one long word
+									<Drawer.Title
+										id={titleId}
+										className="text-lg font-semibold text-on-surface wrap-anywhere"
+									>
 										{title}
 									</Drawer.Title>
 								) : (
@@ -216,8 +220,16 @@ const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
 							</div>
 						)}
 
-						{/* Content (scrollable) */}
-						<div ref={bodyRef} className="flex-1 overflow-y-auto overscroll-contain px-4">
+						{/* Content (scrollable). With actions, the space above their line is inside the scroll:
+						    it shows under a short content and at the end of a long one. An empty body, a
+						    question without a description, has nothing to keep off the line. */}
+						<div
+							ref={bodyRef}
+							className={cn(
+								"flex-1 overflow-y-auto overscroll-contain px-4",
+								hasActions && "not-empty:pb-4",
+							)}
+						>
 							<InsideBottomSheetContext.Provider value={true}>
 								{children}
 							</InsideBottomSheetContext.Provider>

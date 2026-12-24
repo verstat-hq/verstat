@@ -4,6 +4,10 @@ import { useMemo, useState } from "react";
 import { ComponentShowcase, type ShowcaseControl } from "../../../showcase/ComponentShowcase";
 import { ShowcasePanel } from "../../../showcase/ShowcasePanel";
 import { StandHeader } from "../../../showcase/StandHeader";
+import { LONG_LINK } from "./long-link";
+
+/** The entries of the example with a long content: enough for its body to scroll. */
+const LONG_CONTENT = Array.from({ length: 40 }, (_, index) => index + 1);
 
 /** The preview of the showcase: a component of its own, so that `useState` is called at the top level. */
 function ModalPreview({ props }: { props: Record<string, unknown> }): React.ReactElement {
@@ -48,7 +52,7 @@ function ModalPreview({ props }: { props: Record<string, unknown> }): React.Reac
 						: undefined
 				}
 			>
-				<div className="py-2 space-y-3">
+				<div className="space-y-3">
 					<p className="text-on-surface-variant">{t("modal.preview.body")}</p>
 					{Boolean(props.persistent) && (
 						<p className="text-sm text-warning font-medium">{t("modal.preview.persistentHint")}</p>
@@ -65,6 +69,8 @@ export default function ModalStand(): React.ReactElement {
 	const [actionsOpen, setActionsOpen] = useState(false);
 	const [customActionsOpen, setCustomActionsOpen] = useState(false);
 	const [persistentOpen, setPersistentOpen] = useState(false);
+	const [longContentOpen, setLongContentOpen] = useState(false);
+	const [longWordOpen, setLongWordOpen] = useState(false);
 	const [nestedOuterOpen, setNestedOuterOpen] = useState(false);
 	const [nestedInnerOpen, setNestedInnerOpen] = useState(false);
 
@@ -161,6 +167,12 @@ export default function ModalStand(): React.ReactElement {
 				<Button variant="outlined" onClick={() => setPersistentOpen(true)}>
 					{t("modal.examples.persistent.button")}
 				</Button>
+				<Button variant="outlined" onClick={() => setLongContentOpen(true)}>
+					{t("modal.examples.longContent.button")}
+				</Button>
+				<Button variant="outlined" onClick={() => setLongWordOpen(true)}>
+					{t("modal.examples.longWord.button")}
+				</Button>
 				<Button variant="outlined" onClick={() => setNestedOuterOpen(true)}>
 					{t("modal.examples.nested.button")}
 				</Button>
@@ -193,9 +205,7 @@ export default function ModalStand(): React.ReactElement {
 					onClick: () => setActionsOpen(false),
 				}}
 			>
-				<div className="py-4 space-y-3">
-					<p className="text-on-surface-variant">{t("modal.examples.withButtons.body")}</p>
-				</div>
+				<p className="text-on-surface-variant">{t("modal.examples.withButtons.body")}</p>
 			</Modal>
 
 			{/* A footer of its own */}
@@ -217,9 +227,7 @@ export default function ModalStand(): React.ReactElement {
 					</div>
 				}
 			>
-				<div className="py-4">
-					<p className="text-on-surface-variant">{t("modal.examples.custom.body")}</p>
-				</div>
+				<p className="text-on-surface-variant">{t("modal.examples.custom.body")}</p>
 			</Modal>
 
 			{/* The persistent mode: the window doesn't close, and shakes */}
@@ -233,10 +241,46 @@ export default function ModalStand(): React.ReactElement {
 					onClick: () => setPersistentOpen(false),
 				}}
 			>
-				<div className="py-4 space-y-3">
+				<div className="space-y-3">
 					<p className="text-on-surface-variant">{t("modal.examples.persistent.body")}</p>
 					<p className="text-sm text-on-surface-variant">{t("modal.examples.persistent.note")}</p>
 				</div>
+			</Modal>
+
+			{/* A long content with buttons: the space above their line comes at the end of the scroll */}
+			<Modal
+				open={longContentOpen}
+				onClose={() => setLongContentOpen(false)}
+				title={t("modal.examples.longContent.title")}
+				primaryAction={{
+					label: t("modal.actions.close"),
+					onClick: () => setLongContentOpen(false),
+				}}
+			>
+				<ul className="space-y-2">
+					{LONG_CONTENT.map((number) => (
+						<li
+							key={number}
+							className="rounded-control border border-outline-variant px-3 py-2 text-sm text-on-surface"
+						>
+							{t("modal.examples.longContent.row", { number })}
+						</li>
+					))}
+				</ul>
+			</Modal>
+
+			{/* A long word in the title: it breaks, and the ✕ keeps its size */}
+			<Modal
+				open={longWordOpen}
+				onClose={() => setLongWordOpen(false)}
+				title={t("modal.examples.longWord.title", { link: LONG_LINK })}
+				showCloseButton
+				primaryAction={{
+					label: t("modal.actions.close"),
+					onClick: () => setLongWordOpen(false),
+				}}
+			>
+				<p className="text-on-surface-variant">{t("modal.examples.longWord.body")}</p>
 			</Modal>
 
 			{/* Nested windows: one over another */}
@@ -312,9 +356,7 @@ export default function ModalStand(): React.ReactElement {
 							onClick: () => setNestedInnerOpen(false),
 						}}
 					>
-						<div className="py-4">
-							<p className="text-on-surface-variant">{t("modal.examples.nested.innerBody")}</p>
-						</div>
+						<p className="text-on-surface-variant">{t("modal.examples.nested.innerBody")}</p>
 					</Modal>
 				</div>
 			</Modal>

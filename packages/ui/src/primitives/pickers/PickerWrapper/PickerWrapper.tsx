@@ -99,7 +99,8 @@ export function PickerWrapper({
 							: undefined
 					}
 				>
-					<div data-vaul-no-drag className="py-2">
+					{/* With buttons, the sheet itself pads the bottom of its content. */}
+					<div data-vaul-no-drag className={cn("pt-2", !(onApply || onRevert) && "pb-2")}>
 						{children}
 					</div>
 				</BottomSheet>

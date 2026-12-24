@@ -96,6 +96,14 @@
 			"longList": {
 				"button": "Long list"
 			},
+			"longListWithButtons": {
+				"button": "Long list with buttons"
+			},
+			"longWord": {
+				"button": "A link in the title",
+				"title": "Delete the photo “{{link}}”?",
+				"body": "A link is one long word: the title breaks it, and the close button keeps its size."
+			},
 			"persistent": {
 				"title": "Persistent mode",
 				"close": "Force close",
@@ -145,6 +153,16 @@
 				"close": "Force close",
 				"body": "This Modal does not close on a backdrop click or Escape. Try it — the modal will shake.",
 				"note": "Note that the close button is hidden automatically (showCloseButton=\"auto\" + persistent)."
+			},
+			"longContent": {
+				"button": "Long content with buttons",
+				"title": "Repair log",
+				"row": "Entry {{number}}"
+			},
+			"longWord": {
+				"button": "A link in the title",
+				"title": "Delete the photo “{{link}}”?",
+				"body": "A link is one long word: the title breaks it, and the close button keeps its size."
 			},
 			"nested": {
 				"button": "Nested (stacking)",
@@ -196,6 +214,13 @@
 				"title": "End the shift?",
 				"confirmLabel": "End shift",
 				"log": "Neutral tone → {{answer}}"
+			},
+			"longWord": {
+				"button": "A link in the question",
+				"title": "Delete the photo “{{link}}”?",
+				"description": "Its address, {{link}}, will stop opening.",
+				"confirmLabel": "Delete",
+				"log": "A link in the question → {{answer}}"
 			},
 			"twoInRow": {
 				"button": "Two in a row",

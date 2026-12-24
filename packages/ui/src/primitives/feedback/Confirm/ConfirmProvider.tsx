@@ -100,15 +100,13 @@ export function ConfirmProvider({
 	};
 
 	/**
-	 * The body of the question. An empty `<div>` instead of a description isn't carelessness:
-	 * the overlays require `children`, while a confirmation without a detail is normal, and
-	 * the title is enough then.
+	 * The body of the question. A confirmation without a detail is normal: the title is enough
+	 * then, and the body is `null`, not an empty `<div>` — the overlays pad what stands above
+	 * their buttons, and only a body with nothing in it gets no padding.
 	 */
 	const body = options?.description ? (
-		<p className="text-sm text-on-surface-variant">{options.description}</p>
-	) : (
-		<div />
-	);
+		<p className="text-sm text-on-surface-variant wrap-anywhere">{options.description}</p>
+	) : null;
 
 	return (
 		<ConfirmContext.Provider value={value}>

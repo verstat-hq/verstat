@@ -65,7 +65,7 @@ const editForm = useOverlayState<string>();
 | `secondaryAction` | `OverlayAction` | — | The secondary button (text) |
 | `actions` | `ReactNode` | — | A fully custom footer |
 | `onExited` | `() => void` | — | Called after the exit animation, for `useOverlayState` |
-| `children` | `ReactNode` | required | The content |
+| `children` | `ReactNode` | required | The content. The shell pads its end itself, above the buttons too, so it needs no bottom padding of its own |
 
 ## Behavior
 
