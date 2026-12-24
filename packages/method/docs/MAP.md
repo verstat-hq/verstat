@@ -25,3 +25,4 @@ Built by `verstat map` from the headers of the documents. Don't edit it by hand:
 - `node_modules/@verstat/method/docs/upgrades/0.1.1.md` — How a project moves to @verstat/method 0.1.1 — what changes, where to find it, what to do and how to check it. Read when you update Verstat to 0.1.1 or past it.
 - `node_modules/@verstat/method/docs/upgrades/0.1.2.md` — How a project moves to @verstat/method 0.1.2 — what changes, where to find it, what to do and how to check it. Read when you update Verstat to 0.1.2 or past it.
 - `node_modules/@verstat/method/docs/upgrades/0.1.3.md` — How a project moves to @verstat/method 0.1.3 — what changes, where to find it, what to do and how to check it. Read when you update Verstat to 0.1.3 or past it.
+- `node_modules/@verstat/method/docs/upgrades/0.2.0.md` — How a project moves to @verstat/method 0.2.0 — what changes, where to find it, what to do and how to check it. Read when you update Verstat to 0.2.0 or past it.

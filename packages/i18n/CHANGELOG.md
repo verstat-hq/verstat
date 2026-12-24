@@ -1,5 +1,11 @@
 # @verstat/i18n
 
+## 0.2.0
+
+### Patch Changes
+
+- e8754f2: The documents say how to give i18next the type of the dictionaries, so that a misspelled key of `t()` doesn't compile.
+
 ## 0.1.3
 
 No changes in this release.

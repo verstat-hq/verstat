@@ -12,3 +12,4 @@ Built by `verstat map` from the headers of the documents. Don't edit it by hand:
 - `node_modules/@verstat/i18n/docs/upgrades/0.1.1.md` — Why @verstat/i18n has the version 0.1.1 — the version it starts at, not published; its first release is the next version, installed by install.md. Read when you install or update @verstat/i18n.
 - `node_modules/@verstat/i18n/docs/upgrades/0.1.2.md` — How a project moves to @verstat/i18n 0.1.2 — what changes, where to find it, what to do and how to check it. Read when you update Verstat to 0.1.2 or past it.
 - `node_modules/@verstat/i18n/docs/upgrades/0.1.3.md` — How a project moves to @verstat/i18n 0.1.3 — nothing changed in this package in this version. Read when you update Verstat to 0.1.3 or past it.
+- `node_modules/@verstat/i18n/docs/upgrades/0.2.0.md` — How a project moves to @verstat/i18n 0.2.0 — what changes, where to find it, what to do and how to check it. Read when you update Verstat to 0.2.0 or past it.
