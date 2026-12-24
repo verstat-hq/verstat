@@ -2,6 +2,7 @@ import { useTranslation } from "@verstat/i18n";
 import { type PlainDate, type SemanticPeriod, semanticPeriodDays } from "@verstat/values";
 import type React from "react";
 import { useEffect, useRef } from "react";
+import { pressable } from "../../../press/index.js";
 import { cn } from "../../../utils/cn.js";
 import {
 	formatPeriodDays,
@@ -98,6 +99,7 @@ export function SemanticPeriodList({
 						<button
 							key={period}
 							type="button"
+							{...pressable("item")}
 							aria-pressed={active}
 							onClick={() => onSelect(period)}
 							className={cn(
@@ -137,6 +139,7 @@ export function SemanticPeriodList({
 							<button
 								key={period}
 								type="button"
+								{...pressable("item")}
 								aria-pressed={active}
 								onClick={() => onSelect(period)}
 								className={cn(

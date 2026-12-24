@@ -51,6 +51,7 @@ Where the windows depart from Vuetify:
 3. **No outer margin on the root.** A component sets its inner paddings and its own size, never `m-4` or `mt-2` on its root element: where it stands is its parent's business, and a margin of its own makes it unpredictable in a grid.
 4. **Semantics and access.**
    - Nothing is pressed without its role: a button is a `<button>`; a `div` that is pressed needs a `role`, `tabIndex` and the keys Enter and Space.
+   - A button doesn't hold other buttons: a screen reader takes what is inside a button for its text. A surface that is pressed whole and has controls on it is a box with a button of its own over it, as `Card` with `interactive` is.
    - The ring of the focus is always visible from the keyboard: `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`.
    - A field has its label bound by `id` and `htmlFor`, and its hint or error by `aria-describedby`, as `FormField` does.
    - A button without text has an accessible name, and that name is text too: from the props or the dictionary. `IconButton` requires its `label`.
@@ -70,6 +71,7 @@ Where the windows depart from Vuetify:
    - the one-color `mark` of `Logo`, which the kit colors: it is asked for as such;
    - `Card.Media`, which cuts a photo to its height;
    - a name in a place of one line, such as a title of `Card.Header`, an item of the navigation, an option and the value of `Select`, a cell of `Table` or the value of `Chip`, which ends in an ellipsis when it is too long.
+9. **What is pressed answers by `pressable(kind)`,** of `packages/ui/src/press/`, and draws no pressed state of its own, no `active:` class ([0060](../decisions/0060-answer-to-a-press.md)). The kinds are in [the document of the package](../../packages/ui/docs/press.md#the-kinds): `"button"` for what stands by itself, `"cell"` for one of several side by side, `"item"` for one of those in what scrolls, `"card"` for a clickable card. It stands before `{...props}`. A field that opens a panel or takes text doesn't answer: its focus and its panel do. `packages/ui/test/press.test.ts` fails on a `<button>` without it; a pressed element that is no `<button>`, such as a label or a row, it can't see.
 
 ## The folders
 
@@ -109,6 +111,7 @@ A component's directory holds the component, `<Component>.tsx`, its export, `ind
 
 ```tsx
 import { forwardRef } from "react";
+import { pressable } from "../../../press/index.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
 import { cva, type VariantProps } from "../../../utils/variants.js";
@@ -140,7 +143,13 @@ export interface ExampleProps
 
 export const Example = forwardRef<HTMLButtonElement, ExampleProps>(
 	({ className, variant, size, children, ...props }, ref) => (
-		<button ref={ref} className={cn(exampleVariants({ variant, size }), className)} {...props}>
+		<button
+			ref={ref}
+			// The answer to a press: no `active:` among the classes.
+			{...pressable("button")}
+			className={cn(exampleVariants({ variant, size }), className)}
+			{...props}
+		>
 			{children}
 		</button>
 	),

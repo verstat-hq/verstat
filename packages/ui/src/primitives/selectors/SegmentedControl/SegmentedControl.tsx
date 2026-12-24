@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useId, useRef } from "react";
+import { pressable } from "../../../press/index.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
 import { cva } from "../../../utils/variants.js";
@@ -82,8 +83,7 @@ const itemVariants = cva(
 			},
 			isActive: {
 				true: "bg-surface text-primary font-semibold shadow-elevation-1 dark:bg-surface-container-high dark:text-primary",
-				false:
-					"text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low/50 active:bg-surface-container-low",
+				false: "text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low/50",
 			},
 			disabled: {
 				true: "opacity-40 cursor-not-allowed pointer-events-none",
@@ -287,6 +287,8 @@ export function SegmentedControlInner<T extends Record<string, unknown> = Record
 						key={String(val)}
 						ref={shouldAttachRef ? activeItemRef : null}
 						type="button"
+						// One row scrolls; the wrapped lines don't.
+						{...pressable(layout === "wrap" ? "cell" : "item")}
 						role={isMulti ? "checkbox" : "radio"}
 						aria-checked={active}
 						aria-disabled={isItemDisabled || effectiveDisabled}

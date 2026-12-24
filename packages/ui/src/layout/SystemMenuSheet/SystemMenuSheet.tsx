@@ -1,6 +1,7 @@
 import { useTranslation } from "@verstat/i18n";
 import { Check } from "lucide-react";
 import type { ReactNode } from "react";
+import { pressable } from "../../press/index.js";
 import { BottomSheet } from "../../primitives/feedback/BottomSheet/index.js";
 import { cn } from "../../utils/cn.js";
 import type { NavWorkspaceItem } from "../DesktopSidebar/index.js";
@@ -77,6 +78,7 @@ export function SystemMenuSheet({
 									<button
 										key={ws.id}
 										type="button"
+										{...pressable("item")}
 										onClick={() => {
 											onSelectWorkspace?.(ws.id);
 											onClose();

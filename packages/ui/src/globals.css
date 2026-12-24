@@ -382,6 +382,80 @@ html.dark,
 	}
 }
 
+/*
+ * ========================================
+ * The answer to a press
+ * ========================================
+ *
+ * An element that is pressed carries `data-press`, by `pressable()`, and while it answers it holds a
+ * layer of its own color of text, which `src/press/press.ts` puts in and takes away. All of it is in
+ * the base layer of Tailwind, so that a utility of a component wins: `absolute` over `relative`,
+ * `touch-none` over the way of touch.
+ */
+@layer base {
+	[data-press] {
+		position: relative;
+		/* No zoom by two quick touches: the second one is a press too. */
+		touch-action: manipulation;
+	}
+
+	/* Quick touches on a button select its text on an iPhone. A row of a table keeps its selection. */
+	button[data-press],
+	[data-press="button"],
+	[data-press="cell"] {
+		-webkit-user-select: none;
+		user-select: none;
+		-webkit-touch-callout: none;
+	}
+
+	/*
+	 * The layer of the answer, and the button that lies over a clickable card. The spacing and the
+	 * dividers that an element gives its children, such as `space-y-*`, are none of theirs, and are
+	 * utilities, which only `!important` holds off.
+	 */
+	[data-press-layer],
+	[data-press-cover] {
+		position: absolute;
+		inset: 0;
+		/* biome-ignore lint/complexity/noImportantStyles: the spacing of the children is a utility */
+		margin: 0 !important;
+		/* biome-ignore lint/complexity/noImportantStyles: the dividers of the children are a utility */
+		border: 0 !important;
+		border-radius: inherit;
+		pointer-events: none;
+	}
+
+	/* `--press-inset` moves the edge of the answer out of the element: a button of bare text is no wider than its text. */
+	[data-press-layer] {
+		inset: var(--press-inset, 0px);
+		overflow: hidden;
+		/* Its own stacking context, or Safari forgets the rounded corners while the wave grows. */
+		isolation: isolate;
+		forced-color-adjust: none;
+	}
+
+	/* The card itself shows the focus: it cuts off what goes past its edges. */
+	[data-press-cover] {
+		outline: none;
+	}
+
+	/* Over the pinned cells of a table, whose level is 1, as its highlight of a row is. */
+	[data-press="item"] > [data-press-layer] {
+		z-index: 2;
+	}
+
+	[data-press-layer] > span {
+		position: absolute;
+		inset: 0;
+		background-color: currentColor;
+	}
+
+	[data-press-layer="wave"] > span {
+		inset: auto;
+		border-radius: 50%;
+	}
+}
+
 body {
 	background-color: var(--md-surface);
 	color: var(--md-on-surface);

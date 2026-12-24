@@ -1,5 +1,6 @@
 import { useTranslation } from "@verstat/i18n";
 import { useEffect, useRef, useState } from "react";
+import { pressable } from "../../../press/index.js";
 import { cn } from "../../../utils/cn.js";
 
 /* ================================
@@ -111,8 +112,9 @@ export function FormSection({
 				)}
 			>
 				<summary
+					{...pressable("item")}
 					className={cn(
-						"flex cursor-pointer list-none items-center gap-2 px-3 py-2",
+						"flex cursor-pointer list-none items-center gap-2 rounded-[inherit] px-3 py-2",
 						"text-sm font-semibold text-on-surface-variant select-none",
 						"group-open:text-on-surface",
 						"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",

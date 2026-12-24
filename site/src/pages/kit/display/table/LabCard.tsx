@@ -1,4 +1,4 @@
-import { Badge } from "@verstat/ui";
+import { Badge, pressable } from "@verstat/ui";
 import type { LabRecord } from "./generate";
 import { formatDay, money, STATUS_COLOR } from "./lab-format";
 
@@ -28,6 +28,7 @@ export function LabCard({
 		<div className="h-full px-3">
 			<button
 				type="button"
+				{...pressable("card")}
 				className="flex h-full w-full flex-col justify-center gap-1 rounded-container border border-outline-variant bg-surface-container-low px-4 text-left hover:bg-surface-container"
 				onClick={() => onOpen(row)}
 			>

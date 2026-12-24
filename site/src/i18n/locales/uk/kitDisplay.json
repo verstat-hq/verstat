@@ -17,7 +17,7 @@
 	},
 	"card": {
 		"lead": "Контейнер для групування пов'язаної інформації. Складений компонент.",
-		"description": "Контейнер із частинами Header, Content, Footer і Media. Три варіанти — як у Material Design 3.",
+		"description": "Контейнер із частинами Header, Content, Footer і Media. Три варіанти — як у Material Design 3. З `interactive` натискається вся картка, а кнопки на ній працюють самі по собі.",
 		"sample": {
 			"title": "Lumen Book 14",
 			"subtitle": "Ноутбук, заміна акумулятора",

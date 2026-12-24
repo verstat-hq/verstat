@@ -17,7 +17,7 @@
 	},
 	"card": {
 		"lead": "A container that groups related information. A compound component.",
-		"description": "A container with Header, Content, Footer and Media parts. Three variants, as in Material Design 3.",
+		"description": "A container with Header, Content, Footer and Media parts. Three variants, as in Material Design 3. With `interactive`, the whole card is pressed, and the buttons on it still work by themselves.",
 		"sample": {
 			"title": "Lumen Book 14",
 			"subtitle": "Laptop, battery replacement",

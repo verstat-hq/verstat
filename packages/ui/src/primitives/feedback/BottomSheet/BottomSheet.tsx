@@ -2,6 +2,7 @@ import { useTranslation } from "@verstat/i18n";
 import { X } from "lucide-react";
 import { createContext, forwardRef, useContext, useId, useImperativeHandle, useRef } from "react";
 import { Drawer } from "vaul";
+import { pressable } from "../../../press/index.js";
 import { cn } from "../../../utils/cn.js";
 import { useHasPointerFine } from "../../../utils/use-has-pointer-fine.js";
 import { IconButton } from "../../actions/IconButton/index.js";
@@ -139,11 +140,12 @@ const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
 					{secondaryAction && (
 						<button
 							type="button"
+							{...pressable("button")}
 							onClick={secondaryAction.onClick}
 							disabled={secondaryAction.disabled || secondaryAction.loading}
 							className={cn(
 								"px-6 h-10 rounded-control text-sm font-semibold transition-all duration-200",
-								"text-primary bg-transparent hover:bg-primary/8 active:bg-primary/12",
+								"text-primary bg-transparent hover:bg-primary/8",
 								"disabled:opacity-[0.38] disabled:pointer-events-none",
 							)}
 						>
@@ -153,6 +155,7 @@ const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
 					{primaryAction && (
 						<button
 							type="button"
+							{...pressable("button")}
 							onClick={primaryAction.onClick}
 							disabled={primaryAction.disabled || primaryAction.loading}
 							className={cn(

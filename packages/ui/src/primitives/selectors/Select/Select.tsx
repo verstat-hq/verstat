@@ -3,6 +3,7 @@ import { useVirtualizer } from "@tanstack/react-virtual";
 import { useTranslation } from "@verstat/i18n";
 import { useCallback, useEffect, useId, useMemo, useState } from "react";
 import { useLayoutMode } from "../../../environment/useLayoutMode.js";
+import { pressable } from "../../../press/index.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
 import { usePortalContainer } from "../../../utils/use-portal-container.js";
@@ -154,7 +155,7 @@ const triggerVariants = cva(
 );
 
 const actionVariants = cva(
-	"shrink-0 flex items-center justify-center rounded-control border border-outline text-primary transition-colors cursor-pointer focus:outline-none focus:ring-1 focus:ring-primary hover:bg-primary/8 active:bg-primary/12 disabled:opacity-[0.38] disabled:pointer-events-none",
+	"shrink-0 flex items-center justify-center rounded-control border border-outline text-primary transition-colors cursor-pointer focus:outline-none focus:ring-1 focus:ring-primary hover:bg-primary/8 disabled:opacity-[0.38] disabled:pointer-events-none",
 	{
 		variants: {
 			actionSize: {
@@ -469,6 +470,7 @@ function Select<T extends Record<string, unknown>>({
 							ref={virtualizer.measureElement}
 							data-index={virtualRow.index}
 							type="button"
+							{...pressable("item")}
 							role="option"
 							aria-selected={selected}
 							tabIndex={-1}
@@ -478,7 +480,7 @@ function Select<T extends Record<string, unknown>>({
 								"focus:outline-none focus:bg-surface-container-high",
 								selected
 									? "bg-primary-container text-on-primary-container"
-									: "text-on-surface hover:bg-surface-container-high active:bg-surface-container-highest",
+									: "text-on-surface hover:bg-surface-container-high",
 							)}
 							style={{ transform: `translateY(${virtualRow.start}px)` }}
 							onClick={() => handleSelect(val)}
@@ -671,6 +673,7 @@ function Select<T extends Record<string, unknown>>({
 	const clearButton = showClearButton && (
 		<button
 			type="button"
+			{...pressable("button")}
 			// A multiple choice is cleared to an empty array: `null` would make every caller
 			// write a separate branch for "nothing selected".
 			onClick={() => onChange?.((isMulti ? [] : null) as never)}
@@ -793,6 +796,7 @@ function renderActionButton(action: SelectAction, size: ControlSize): React.Reac
 	return (
 		<button
 			type="button"
+			{...pressable("button")}
 			onClick={action.onClick}
 			disabled={action.disabled}
 			aria-label={action.label}

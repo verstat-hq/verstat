@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { memo } from "react";
+import { pressable } from "../../../press/index.js";
 import { cn } from "../../../utils/cn.js";
 import { ALIGN_CLASS, type Pinning, pinStyle } from "./cell-style.js";
 import { gridTrackOf } from "./column-window.js";
@@ -74,6 +75,7 @@ function TableHeaderInner<TRow>({
 				{column.sortable && onSortRequest ? (
 					<button
 						type="button"
+						{...pressable("item")}
 						className={cn(
 							"flex min-w-0 flex-1 cursor-pointer items-center gap-1 font-semibold text-on-surface-variant text-xs hover:text-on-surface focus-visible:outline-2 focus-visible:outline-primary focus-visible:-outline-offset-2",
 							align,

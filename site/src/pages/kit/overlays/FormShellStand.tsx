@@ -7,6 +7,7 @@ import {
 	Input,
 	type ModalSize,
 	NumberInput,
+	pressable,
 	Switch,
 	Textarea,
 	useOverlayState,
@@ -239,6 +240,7 @@ export default function FormShellStand(): React.ReactElement {
 							<button
 								key={service.id}
 								type="button"
+								{...pressable("item")}
 								onClick={() => editForm.open(service)}
 								className="flex items-center justify-between px-4 py-3 rounded-control border border-outline-variant bg-surface-container-lowest hover:bg-surface-container hover:border-primary transition-all text-left cursor-pointer"
 							>

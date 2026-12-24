@@ -9,6 +9,8 @@ import { kitComponents } from "./structure";
  */
 
 const documents = new URL("../../../packages/ui/docs/components/", import.meta.url);
+/** The documents of the kit beside those of its components, such as `press.md`. */
+const foundations = new URL("../../../packages/ui/docs/", import.meta.url);
 const checklists = new URL("../../../docs/kit/manual-tests/", import.meta.url);
 
 function namesIn(directory: URL): string[] {
@@ -23,7 +25,8 @@ describe("the stands and the documents of the kit", () => {
 		expect([...kitComponents()].sort()).toEqual(namesIn(documents));
 	});
 
-	it("find a component for every checklist of manual testing", () => {
-		expect(namesIn(checklists).filter((name) => !kitComponents().includes(name))).toEqual([]);
+	it("find a component, or a foundation of the kit, for every checklist of manual testing", () => {
+		const known = [...kitComponents(), ...namesIn(foundations)];
+		expect(namesIn(checklists).filter((name) => !known.includes(name))).toEqual([]);
 	});
 });

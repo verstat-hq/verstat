@@ -1,5 +1,6 @@
 import { useTranslation } from "@verstat/i18n";
 import { type TouchEvent, useRef } from "react";
+import { pressable } from "../../press/index.js";
 import { cn } from "../../utils/cn.js";
 import type { NavModuleItem } from "../DesktopSidebar/index.js";
 import { MODULE_LIMIT } from "../module-limit.js";
@@ -74,6 +75,7 @@ export function MobileBottomNav({
 			{/* The visible handle, a hint of the swipe up */}
 			<button
 				type="button"
+				{...pressable("cell")}
 				onClick={onOpenSystemMenu}
 				aria-label={t("nav.openSystemMenuSwipe")}
 				className="group flex w-full items-center justify-center py-1.5 focus:outline-none"
@@ -91,6 +93,7 @@ export function MobileBottomNav({
 						<button
 							key={module.id}
 							type="button"
+							{...pressable("cell")}
 							onClick={() => onSelectModule(module.id)}
 							className={cn(
 								"flex flex-1 flex-col items-center justify-center py-1 px-1 transition-all rounded-control relative",

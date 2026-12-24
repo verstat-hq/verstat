@@ -2,6 +2,7 @@ import { useTranslation } from "@verstat/i18n";
 import { ChevronRight, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { type ComponentType, type ReactNode, useEffect, useState } from "react";
 import { brandStorageKey } from "../../brand/brand.js";
+import { pressable } from "../../press/index.js";
 import { Logo } from "../../primitives/display/Logo/index.js";
 import { cn } from "../../utils/cn.js";
 import { isFilled, renderSlot } from "../slot.js";
@@ -186,6 +187,7 @@ export function DesktopSidebar({
 								{isWorkspaceLevelShown && (
 									<button
 										type="button"
+										{...pressable("item")}
 										onClick={() => {
 											toggleWorkspaceAccordion(workspace.id);
 										}}
@@ -232,6 +234,7 @@ export function DesktopSidebar({
 													{/* The button of the module */}
 													<button
 														type="button"
+														{...pressable("item")}
 														onClick={() => {
 															onSelectModule?.(workspace.id, module.id, module.tabs?.[0]?.id);
 														}}
@@ -280,6 +283,7 @@ export function DesktopSidebar({
 																		<button
 																			key={tab.id}
 																			type="button"
+																			{...pressable("item")}
 																			onClick={() =>
 																				onSelectModule?.(workspace.id, module.id, tab.id)
 																			}
@@ -317,6 +321,7 @@ export function DesktopSidebar({
 				{/* The button that collapses the panel into a navigation rail */}
 				<button
 					type="button"
+					{...pressable("button")}
 					onClick={toggleCollapse}
 					title={isCollapsed ? t("sidebar.expand") : t("sidebar.collapse")}
 					className="flex w-full items-center justify-center gap-2 rounded-control border border-outline-variant bg-surface py-2 text-xs font-semibold text-on-surface hover:bg-surface-container transition-colors"

@@ -1,6 +1,7 @@
 import { useTranslation } from "@verstat/i18n";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { memo } from "react";
+import { pressable } from "../../../press/index.js";
 import { cn } from "../../../utils/cn.js";
 import type { RowGroup } from "../virtual/types.js";
 
@@ -73,6 +74,7 @@ function VirtualListGroupRowInner<THeader>({
 	const body = onToggle ? (
 		<button
 			type="button"
+			{...pressable("item")}
 			tabIndex={sticky ? -1 : undefined}
 			aria-expanded={sticky ? undefined : !collapsed}
 			className={cn(

@@ -1,5 +1,11 @@
 import { useTranslation } from "@verstat/i18n";
-import { Button, type NavWorkspaceItem, SystemMenuSheet, type SystemMenuSlot } from "@verstat/ui";
+import {
+	Button,
+	type NavWorkspaceItem,
+	pressable,
+	SystemMenuSheet,
+	type SystemMenuSlot,
+} from "@verstat/ui";
 import { useMemo, useState } from "react";
 import { InterfaceSwitches } from "../../../app/InterfaceSwitches";
 import { InlineText } from "../../../article/InlineText";
@@ -49,7 +55,12 @@ function menuContent(props: Record<string, unknown>): SystemMenuSlot | undefined
 	if (props.close) {
 		return ({ close }) =>
 			parts(
-				<button type="button" onClick={close} className="block w-full text-left">
+				<button
+					type="button"
+					{...pressable("item")}
+					onClick={close}
+					className="block w-full text-left"
+				>
 					<DemoUserTile />
 				</button>,
 			);

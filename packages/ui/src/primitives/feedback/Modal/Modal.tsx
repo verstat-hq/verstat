@@ -2,6 +2,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { useTranslation } from "@verstat/i18n";
 import { X } from "lucide-react";
 import { forwardRef, useCallback, useEffect, useId, useRef, useState } from "react";
+import { pressable } from "../../../press/index.js";
 import { cn } from "../../../utils/cn.js";
 import { useHasPointerFine } from "../../../utils/use-has-pointer-fine.js";
 import { IconButton } from "../../actions/IconButton/index.js";
@@ -215,11 +216,12 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(
 					{secondaryAction && (
 						<button
 							type="button"
+							{...pressable("button")}
 							onClick={secondaryAction.onClick}
 							disabled={secondaryAction.disabled || secondaryAction.loading}
 							className={cn(
 								"px-6 h-10 rounded-control text-sm font-semibold transition-all duration-200 cursor-pointer",
-								"text-primary bg-transparent hover:bg-primary/8 active:bg-primary/12",
+								"text-primary bg-transparent hover:bg-primary/8",
 								"disabled:opacity-[0.38] disabled:pointer-events-none",
 							)}
 						>
@@ -229,6 +231,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(
 					{primaryAction && (
 						<button
 							type="button"
+							{...pressable("button")}
 							onClick={primaryAction.onClick}
 							disabled={primaryAction.disabled || primaryAction.loading}
 							className={cn(

@@ -1,5 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import { forwardRef } from "react";
+import { pressable } from "../../../press/index.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
 import { cva, type VariantProps } from "../../../utils/variants.js";
@@ -35,8 +36,7 @@ const iconButtonVariants = cva(
 		variants: {
 			variant: {
 				...ACCENT_VARIANTS,
-				standard:
-					"text-on-surface-variant bg-transparent hover:bg-on-surface/8 active:bg-on-surface/12",
+				standard: "text-on-surface-variant bg-transparent hover:bg-on-surface/8",
 			},
 			size: {
 				sm: "size-8 before:size-11",
@@ -137,6 +137,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
 
 		const button = (
 			<button
+				{...pressable("button")}
 				ref={ref}
 				type={props.type ?? "button"}
 				className={cn(iconButtonVariants({ variant, size }), className)}

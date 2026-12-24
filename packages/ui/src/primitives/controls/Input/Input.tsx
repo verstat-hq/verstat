@@ -1,6 +1,7 @@
 import { useTranslation } from "@verstat/i18n";
 import { Eye, EyeOff, X } from "lucide-react";
 import { forwardRef, useId, useState } from "react";
+import { pressable } from "../../../press/index.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
 import { cva, type VariantProps } from "../../../utils/variants.js";
@@ -142,6 +143,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
 		const clearButtonIcon = clearable && !effectiveDisabled && !props.readOnly && hasValue && (
 			<button
 				type="button"
+				{...pressable("button")}
 				onClick={handleClear}
 				className="flex h-5 w-5 shrink-0 items-center justify-center rounded-pill bg-surface-container-highest text-on-surface-variant hover:bg-outline-variant hover:text-on-surface focus:outline-none transition-colors cursor-pointer"
 				title={t("input.clear")}
@@ -154,6 +156,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
 		const passwordToggleIcon = isPassword && showPasswordToggle && !trailingIcon && (
 			<button
 				type="button"
+				{...pressable("button")}
 				onClick={() => setShowPassword((prev) => !prev)}
 				className="flex h-7 w-7 items-center justify-center rounded-control text-on-surface-variant hover:text-on-surface focus:outline-none transition-colors"
 				title={showPassword ? t("input.hidePassword") : t("input.showPassword")}

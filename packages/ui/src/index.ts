@@ -22,6 +22,15 @@ export * from "./layout/MobileSubTabBar/index.js";
 export * from "./layout/MobileTopHeader/index.js";
 export * from "./layout/SystemMenuSheet/index.js";
 export { uiLocales } from "./locales/index.js";
+export {
+	configurePress,
+	type PressableProps,
+	type PressConfig,
+	type PressEffect,
+	type PressKind,
+	type PressStrength,
+	pressable,
+} from "./press/index.js";
 export { ACCENT_VARIANTS } from "./primitives/actions/accent-variants.js";
 export { Button, type ButtonProps, buttonVariants } from "./primitives/actions/Button/index.js";
 export {

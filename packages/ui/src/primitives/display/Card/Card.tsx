@@ -1,5 +1,7 @@
 import { Slot } from "@radix-ui/react-slot";
-import { createContext, forwardRef, useContext } from "react";
+import { createContext, forwardRef, useContext, useEffect, useId, useState } from "react";
+import { COVER_ATTRIBUTE, isOwnControl } from "../../../press/controls.js";
+import { pressable } from "../../../press/index.js";
 import { cn } from "../../../utils/cn.js";
 import { cva, type VariantProps } from "../../../utils/variants.js";
 
@@ -9,12 +11,19 @@ import { cva, type VariantProps } from "../../../utils/variants.js";
 
 type CardPadding = "none" | "sm" | "md" | "lg";
 
-/**
- * The context passes the card's current padding to its nested parts (Card.Media
- * in particular), so that a full-bleed media compensates exactly the padding set
- * on the Card.
- */
-const CardContext = createContext<{ padding: CardPadding }>({ padding: "md" });
+interface CardContextValue {
+	/**
+	 * The card's current padding, for its nested parts (Card.Media in particular), so that a
+	 * full-bleed media compensates exactly the padding set on the Card.
+	 */
+	padding: CardPadding;
+	/** The id of the title, by which an interactive card is named. */
+	titleId?: string;
+	/** Tells the card that its title is there, or no longer is. */
+	onTitleChange?: (hasTitle: boolean) => void;
+}
+
+const CardContext = createContext<CardContextValue>({ padding: "md" });
 
 const cardVariants = cva("rounded-container overflow-hidden transition-shadow duration-200", {
 	variants: {
@@ -39,48 +48,94 @@ const cardVariants = cva("rounded-container overflow-hidden transition-shadow du
 interface CardProps
 	extends React.HTMLAttributes<HTMLDivElement>,
 		VariantProps<typeof cardVariants> {
-	/** An interactive card: hover and active effects, cursor: pointer */
+	/**
+	 * A clickable card: a press anywhere on it calls `onClick`, and it answers the press. A button or
+	 * a link inside does its own, and is not a press on the card.
+	 */
 	interactive?: boolean;
 
 	/** The Radix pattern of rendering as another element */
 	asChild?: boolean;
 }
 
-const CardRoot = forwardRef<HTMLDivElement, CardProps>(
-	(
-		{ className, variant, padding, interactive = false, asChild = false, onKeyDown, ...props },
-		ref,
-	) => {
-		const Comp = asChild ? Slot : "div";
-		const resolvedPadding: CardPadding = padding ?? "md";
+/** The attributes that say what a clickable card is and does: they belong to its button, not to the box. */
+function splitAccess(
+	props: React.HTMLAttributes<HTMLDivElement>,
+): [React.HTMLAttributes<HTMLElement>, React.HTMLAttributes<HTMLDivElement>] {
+	const isAccess = (name: string) =>
+		name === "role" || name === "tabIndex" || name.startsWith("aria-");
+	const entries = Object.entries(props);
+	return [
+		Object.fromEntries(entries.filter(([name]) => isAccess(name))),
+		Object.fromEntries(entries.filter(([name]) => !isAccess(name))),
+	];
+}
 
-		// Activation from the keyboard for the role button (Enter or Space).
-		// With asChild, the child element itself (a or button) handles the keyboard.
-		const handleKeyDown =
-			interactive && !asChild
-				? (event: React.KeyboardEvent<HTMLDivElement>) => {
-						onKeyDown?.(event);
-						if (event.defaultPrevented) return;
-						if (event.key === "Enter" || event.key === " ") {
-							event.preventDefault();
-							event.currentTarget.click();
-						}
-					}
-				: onKeyDown;
+/**
+ * A clickable card: a box with a button over it, not a button around its content.
+ *
+ * What stands inside a button is only its text to a screen reader, so the buttons of the card would
+ * be out of reach, and a press on them would press the card as well. The button here has no look and
+ * lets the pointer through: it is for the keyboard and the screen reader, and the pointer presses the
+ * box, wherever it isn't on a control inside.
+ */
+const ClickableCard = forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+	({ className, onClick, children, id, ...props }, ref) => {
+		const { padding } = useContext(CardContext);
+		const ownId = useId();
+		const [hasTitle, setHasTitle] = useState(false);
+		const [access, rest] = splitAccess(props);
+		const boxId = id ?? ownId;
+		const titleId = `${ownId}title`;
 
 		return (
-			<CardContext.Provider value={{ padding: resolvedPadding }}>
+			<CardContext.Provider value={{ padding, titleId, onTitleChange: setHasTitle }}>
+				{/* biome-ignore lint/a11y/noStaticElementInteractions: the button inside is what is pressed; the box only takes the pointer in its place */}
+				{/* biome-ignore lint/a11y/useKeyWithClickEvents: a press of the button from the keyboard comes here as a click */}
+				<div
+					ref={ref}
+					id={boxId}
+					className={cn(
+						// The ring stands on the box: the box cuts off what goes past its edges.
+						"has-[>[data-press-cover]:focus-visible]:outline-2 has-[>[data-press-cover]:focus-visible]:outline-offset-2 has-[>[data-press-cover]:focus-visible]:outline-primary",
+						className,
+					)}
+					onClick={(event) => {
+						if (!isOwnControl(event.target, event.currentTarget)) onClick?.(event);
+					}}
+					{...rest}
+				>
+					<button
+						type="button"
+						{...{ [COVER_ATTRIBUTE]: "" }}
+						aria-labelledby={access["aria-label"] ? undefined : hasTitle ? titleId : boxId}
+						{...access}
+					/>
+					{children}
+				</div>
+			</CardContext.Provider>
+		);
+	},
+);
+
+ClickableCard.displayName = "ClickableCard";
+
+const CardRoot = forwardRef<HTMLDivElement, CardProps>(
+	({ className, variant, padding, interactive = false, asChild = false, ...props }, ref) => {
+		const Comp = asChild ? Slot : interactive ? ClickableCard : "div";
+
+		return (
+			<CardContext.Provider value={{ padding: padding ?? "md" }}>
 				<Comp
 					ref={ref}
+					// With asChild, the child itself, a link or a button, is what is pressed.
+					{...(interactive && pressable("card"))}
 					className={cn(
 						cardVariants({ variant, padding }),
 						interactive &&
-							"cursor-pointer hover:shadow-elevation-2 active:shadow-elevation-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+							"cursor-pointer hover:shadow-elevation-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
 						className,
 					)}
-					role={interactive && !asChild ? "button" : undefined}
-					tabIndex={interactive && !asChild ? 0 : undefined}
-					onKeyDown={handleKeyDown}
 					{...props}
 				/>
 			</CardContext.Provider>
@@ -106,19 +161,34 @@ interface CardHeaderProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const CardHeader = forwardRef<HTMLDivElement, CardHeaderProps>(
-	({ className, title, subtitle, action, avatar, children, ...props }, ref) => (
-		<div ref={ref} className={cn("flex items-center gap-3", className)} {...props}>
-			{avatar && <div className="shrink-0">{avatar}</div>}
+	({ className, title, subtitle, action, avatar, children, ...props }, ref) => {
+		const { titleId, onTitleChange } = useContext(CardContext);
+		const hasTitle = Boolean(title);
 
-			<div className="flex-1 min-w-0">
-				{title && <h3 className="text-base font-semibold text-on-surface truncate">{title}</h3>}
-				{subtitle && <p className="text-sm text-on-surface-variant truncate">{subtitle}</p>}
-				{children}
+		useEffect(() => {
+			if (!hasTitle) return;
+			onTitleChange?.(true);
+			return () => onTitleChange?.(false);
+		}, [hasTitle, onTitleChange]);
+
+		return (
+			<div ref={ref} className={cn("flex items-center gap-3", className)} {...props}>
+				{avatar && <div className="shrink-0">{avatar}</div>}
+
+				<div className="flex-1 min-w-0">
+					{title && (
+						<h3 id={titleId} className="text-base font-semibold text-on-surface truncate">
+							{title}
+						</h3>
+					)}
+					{subtitle && <p className="text-sm text-on-surface-variant truncate">{subtitle}</p>}
+					{children}
+				</div>
+
+				{action && <div className="shrink-0">{action}</div>}
 			</div>
-
-			{action && <div className="shrink-0">{action}</div>}
-		</div>
-	),
+		);
+	},
 );
 
 CardHeader.displayName = "CardHeader";

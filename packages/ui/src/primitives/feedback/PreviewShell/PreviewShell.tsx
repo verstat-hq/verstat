@@ -1,6 +1,7 @@
 import { useTranslation } from "@verstat/i18n";
 import { useMemo } from "react";
 import { useLayoutMode } from "../../../environment/useLayoutMode.js";
+import { pressable } from "../../../press/index.js";
 import { BottomSheet } from "../BottomSheet/index.js";
 import { useConfirm } from "../Confirm/index.js";
 import { PreviewActionBar } from "../PreviewActionBar/index.js";
@@ -144,8 +145,9 @@ export function PreviewShell({
 					{onRetry && (
 						<button
 							type="button"
+							{...pressable("button")}
 							onClick={onRetry}
-							className="shrink-0 text-sm font-semibold text-primary hover:underline cursor-pointer"
+							className="shrink-0 rounded-control text-sm font-semibold text-primary hover:underline cursor-pointer [--press-inset:-0.25rem_-0.5rem]"
 						>
 							{t("preview.retry")}
 						</button>

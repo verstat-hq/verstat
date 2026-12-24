@@ -1,5 +1,5 @@
 import { useTranslation } from "@verstat/i18n";
-import { BottomSheet, Button } from "@verstat/ui";
+import { BottomSheet, Button, pressable } from "@verstat/ui";
 import { useMemo, useState } from "react";
 import { ComponentShowcase, type ShowcaseControl } from "../../../showcase/ComponentShowcase";
 import { ShowcasePanel } from "../../../showcase/ShowcasePanel";
@@ -229,6 +229,7 @@ export default function BottomSheetStand(): React.ReactElement {
 						<li key={item.id}>
 							<button
 								type="button"
+								{...pressable("item")}
 								className="w-full text-left px-3 py-3 rounded-control hover:bg-surface-container-high transition-colors cursor-pointer text-on-surface"
 								onClick={() => setLongListOpen(false)}
 							>

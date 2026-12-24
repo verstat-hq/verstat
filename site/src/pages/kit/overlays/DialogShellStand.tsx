@@ -1,5 +1,12 @@
 import { useTranslation } from "@verstat/i18n";
-import { Button, DialogShell, Input, type ModalSize, useOverlayState } from "@verstat/ui";
+import {
+	Button,
+	DialogShell,
+	Input,
+	type ModalSize,
+	pressable,
+	useOverlayState,
+} from "@verstat/ui";
 import { useMemo, useState } from "react";
 import { ComponentShowcase, type ShowcaseControl } from "../../../showcase/ComponentShowcase";
 import { StandHeader } from "../../../showcase/StandHeader";
@@ -91,6 +98,7 @@ function DialogShellPreview({ props }: { props: Record<string, unknown> }): Reac
 							<li key={candidate.id}>
 								<button
 									type="button"
+									{...pressable("item")}
 									onClick={() => {
 										setPickedId(candidate.id);
 										dialog.close();

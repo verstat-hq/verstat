@@ -2,6 +2,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@radix-ui/react-popover
 import { useTranslation } from "@verstat/i18n";
 import type React from "react";
 import { useLayoutMode } from "../../../environment/useLayoutMode.js";
+import { pressable } from "../../../press/index.js";
 import { cn } from "../../../utils/cn.js";
 import { BottomSheet } from "../../feedback/BottomSheet/index.js";
 
@@ -151,10 +152,11 @@ export function PickerWrapper({
 						{onRevert && (
 							<button
 								type="button"
+								{...pressable("button")}
 								onClick={handleRevert}
 								className={cn(
 									"px-4 h-9 rounded-control text-xs font-semibold transition-colors cursor-pointer",
-									"text-primary bg-transparent hover:bg-primary/8 active:bg-primary/12",
+									"text-primary bg-transparent hover:bg-primary/8",
 								)}
 							>
 								{revertLabel}
@@ -163,6 +165,7 @@ export function PickerWrapper({
 						{onApply && (
 							<button
 								type="button"
+								{...pressable("button")}
 								onClick={handleApply}
 								disabled={applyDisabled}
 								className={cn(

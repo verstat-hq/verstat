@@ -3,6 +3,7 @@ import { type TimeString, toTimeString } from "@verstat/values";
 import { ChevronDown, Clock, XCircle } from "lucide-react";
 import type React from "react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { pressable } from "../../../press/index.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
 import { useDateFormatter } from "../../../utils/use-date-formatter.js";
@@ -208,6 +209,7 @@ export function TimePicker({
 							<button
 								key={h}
 								type="button"
+								{...pressable("item")}
 								role="option"
 								aria-selected={isSelected}
 								onClick={() => handlePick({ ...selection, hour: h })}
@@ -237,6 +239,7 @@ export function TimePicker({
 							<button
 								key={m}
 								type="button"
+								{...pressable("item")}
 								role="option"
 								aria-selected={isSelected}
 								onClick={() => handlePick({ ...selection, minute: m })}
@@ -278,8 +281,9 @@ export function TimePicker({
 				clearable && value ? (
 					<button
 						type="button"
+						{...pressable("button")}
 						onClick={handleClear}
-						className="p-1 text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
+						className="p-1 rounded-pill text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
 						aria-label={t("timePicker.clear")}
 					>
 						<XCircle className="w-4 h-4" />

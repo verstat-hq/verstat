@@ -1,6 +1,6 @@
 ---
 type: component
-description: Card, a container that groups related information, a compound component with Card.Header, Card.Content, Card.Footer and Card.Media, in the variants elevated, filled and outlined, interactive or not. Read before grouping information into a card.
+description: Card, a container that groups related information, a compound component with Card.Header, Card.Content, Card.Footer and Card.Media, in the variants elevated, filled and outlined, and clickable as a whole with interactive, while the buttons on it work by themselves. Read before grouping information into a card, or making a card clickable.
 ---
 
 # Card
@@ -25,13 +25,16 @@ import { FileText, MoreHorizontal } from "@verstat/ui/icons";
 	</Card.Footer>
 </Card>
 
-// An interactive one, which can be clicked
-<Card variant="filled" interactive onClick={handleClick}>
+// A clickable one, with buttons of its own
+<Card variant="filled" interactive onClick={openReport}>
 	<Card.Header
 		title="Quarterly report"
 		avatar={<FileText className="size-6" />}
-		action={<IconButton label="More" icon={MoreHorizontal} size="sm" />}
+		action={<IconButton label="More" icon={MoreHorizontal} size="sm" onClick={openMenu} />}
 	/>
+	<Card.Footer>
+		<Button variant="tonal" onClick={share}>Share</Button>
+	</Card.Footer>
 </Card>
 
 // With media
@@ -49,7 +52,7 @@ import { FileText, MoreHorizontal } from "@verstat/ui/icons";
 |---|---|---|---|
 | `variant` | `"elevated" \| "filled" \| "outlined"` | `"elevated"` | The visual variant |
 | `padding` | `"none" \| "sm" \| "md" \| "lg"` | `"md"` | The inner padding |
-| `interactive` | `boolean` | `false` | Hover and active effects, `cursor: pointer` |
+| `interactive` | `boolean` | `false` | The whole card is pressed: "A clickable card", below |
 | `asChild` | `boolean` | `false` | Render as the child element |
 
 ### Card.Header
@@ -92,7 +95,11 @@ With `position="top"`, the media goes full-bleed to the edges of the card and co
 - `filled`: on `surface-container-highest`.
 - `outlined`: on `surface`, with a border.
 
-## Accessibility
+## A clickable card
 
-- With `interactive`, the card gets `role="button"` and `tabIndex=0`, and is activated by **Enter** or **Space**; the focus is highlighted (`focus-visible`).
-- For a clickable card that is correct semantically, prefer wrapping a real element with `asChild` (`<a>` or `<button>`): then the element itself gives the role and the keyboard.
+With `interactive`, a press anywhere on the card calls its `onClick`, and the card answers it (`node_modules/@verstat/ui/docs/press.md`). The controls on it — buttons, links, fields — work by themselves: a press on one of them is not a press on the card, with no `stopPropagation`, and neither is a press in a menu that one of them has opened.
+
+- **The card is not a button around its content.** It holds a button of its own, which lies over it without a look and lets the pointer through: the keyboard and a screen reader get it, first in the card, and the controls after it. `Enter` and `Space` press the card, and the ring of the focus goes around the whole of it.
+- **Its name** is the title of `Card.Header`, or the text of the whole card without one. With no title, give `aria-label`.
+- **`aria-*`, `role` and `tabIndex` go to that button:** `role="link"` where the press leads to a page, `aria-haspopup="dialog"` where it opens a window. The other attributes and `ref` are the card's: `ref.current.focus()` doesn't focus it.
+- **A card that is one link, with nothing else to press on it,** is better a real link: `<Card interactive asChild><a href={url}>…</a></Card>`. It opens in a new tab and shows its address, which a button can't. Don't put a button or a link into such a card: a link can't hold them.

@@ -7,6 +7,7 @@ import {
 } from "@verstat/i18n";
 import { Check, Globe } from "lucide-react";
 import { useState } from "react";
+import { pressable } from "../../press/index.js";
 import { capitalizeFirst } from "../../utils/capitalize-first.js";
 import { cn } from "../../utils/cn.js";
 import { usePortalContainer } from "../../utils/use-portal-container.js";
@@ -125,11 +126,12 @@ export function LanguageToggle({
 				<button
 					ref={setTriggerEl}
 					type="button"
+					{...pressable("button")}
 					title={titleText}
 					aria-label={iconOnly ? `${titleText}: ${languageName(current)}` : titleText}
 					aria-haspopup="menu"
 					className={cn(
-						"flex items-center justify-center rounded-control border border-outline-variant bg-surface text-on-surface hover:bg-surface-container transition-colors shadow-xs active:scale-95",
+						"flex items-center justify-center rounded-control border border-outline-variant bg-surface text-on-surface hover:bg-surface-container transition-colors shadow-xs",
 						iconOnly ? "h-9 w-9" : "gap-2 px-3 py-2 text-xs font-semibold select-none",
 						className,
 					)}
@@ -156,6 +158,7 @@ export function LanguageToggle({
 						<button
 							key={lang}
 							type="button"
+							{...pressable("item")}
 							role="menuitemradio"
 							aria-checked={lang === current}
 							lang={lang}

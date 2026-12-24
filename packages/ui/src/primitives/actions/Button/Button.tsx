@@ -1,5 +1,6 @@
 import { Slot } from "@radix-ui/react-slot";
 import { forwardRef } from "react";
+import { pressable } from "../../../press/index.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
 import { cva, type VariantProps } from "../../../utils/variants.js";
@@ -93,6 +94,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
 		const button = (
 			<Comp
+				{...pressable("button")}
 				className={cn(buttonVariants({ variant, size }), fullWidth && "w-full", className)}
 				ref={ref}
 				// A native button gets `disabled`; with asChild (an a, a Link and the like) the

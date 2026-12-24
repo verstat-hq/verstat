@@ -1,6 +1,7 @@
 import { useTranslation } from "@verstat/i18n";
 import { Menu } from "lucide-react";
 import type { ReactNode } from "react";
+import { pressable } from "../../press/index.js";
 import { cn } from "../../utils/cn.js";
 import { isFilled } from "../slot.js";
 
@@ -46,9 +47,10 @@ export function MobileTopHeader({
 			{/* On the left: the button of the system menu */}
 			<button
 				type="button"
+				{...pressable("button")}
 				onClick={onOpenSystemMenu}
 				aria-label={t("nav.openSystemMenu")}
-				className="flex h-10 w-10 items-center justify-center rounded-control text-on-surface-variant hover:bg-surface-container-high active:scale-95 transition-transform"
+				className="flex h-10 w-10 items-center justify-center rounded-control text-on-surface-variant hover:bg-surface-container-high transition-colors"
 			>
 				<Menu className="h-6 w-6 stroke-[2.2]" />
 			</button>

@@ -12,6 +12,7 @@ import {
 	useState,
 } from "react";
 import { useLayoutMode } from "../../../environment/useLayoutMode.js";
+import { pressable } from "../../../press/index.js";
 import { cn } from "../../../utils/cn.js";
 import { usePortalContainer } from "../../../utils/use-portal-container.js";
 import { BottomSheet } from "../../feedback/BottomSheet/index.js";
@@ -361,6 +362,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
 								<button
 									key={country.code}
 									type="button"
+									{...pressable("item")}
 									onClick={() => handleCountrySelect(country)}
 									className={cn(
 										"w-full text-left px-3 py-2 text-xs flex items-center justify-between gap-2 transition-colors cursor-pointer",
@@ -392,6 +394,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
 					setTriggerEl(node);
 				}}
 				type="button"
+				{...pressable("button")}
 				disabled={disabled}
 				onClick={() => setIsCountryOpen(true)}
 				className={cn(

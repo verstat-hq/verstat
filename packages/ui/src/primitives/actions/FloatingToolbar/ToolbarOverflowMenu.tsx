@@ -2,6 +2,7 @@ import * as Popover from "@radix-ui/react-popover";
 import { useTranslation } from "@verstat/i18n";
 import { MoreHorizontal } from "lucide-react";
 import { useState } from "react";
+import { pressable } from "../../../press/index.js";
 import { cn } from "../../../utils/cn.js";
 import { IconButton } from "../IconButton/index.js";
 import type { ToolbarAction } from "./types.js";
@@ -57,6 +58,7 @@ export function ToolbarOverflowMenu({
 							<button
 								key={action.label}
 								type="button"
+								{...pressable("item")}
 								disabled={action.disabled}
 								onClick={() => {
 									setOpen(false);

@@ -1,5 +1,6 @@
 import { useTranslation } from "@verstat/i18n";
 import { forwardRef, useEffect, useId, useRef, useState } from "react";
+import { pressable } from "../../../press/index.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
 import { cva } from "../../../utils/variants.js";
@@ -50,7 +51,7 @@ const tabItemVariants = cva(
 	{
 		variants: {
 			variant: {
-				underline: "relative border-b-0",
+				underline: "rounded-t-compact border-b-0",
 				segmented: "rounded-pill",
 			},
 			size: {
@@ -279,6 +280,7 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
 								else buttonRefs.current.delete(tab.id);
 							}}
 							type="button"
+							{...pressable("item")}
 							role="tab"
 							id={baseId ? tabButtonId(baseId, tab.id) : undefined}
 							aria-controls={baseId ? tabPanelId(baseId, tab.id) : undefined}

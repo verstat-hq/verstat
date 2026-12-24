@@ -1,4 +1,5 @@
 import { memo } from "react";
+import { pressable } from "../../../press/index.js";
 import { cn } from "../../../utils/cn.js";
 import { RowHighlightLayer } from "../virtual/row-highlight.js";
 import { ALIGN_CLASS, linesOf, type Pinning, pinStyle } from "./cell-style.js";
@@ -18,6 +19,8 @@ export interface TableRowProps<TRow> {
 	pinning: Pinning;
 	fillerAt: number;
 	isActive: boolean;
+	/** A press on the row does something: the row answers it. */
+	isClickable: boolean;
 	/** The number of the row's highlight, when it was gone to (`scrollToKey` with `highlight`); `null`: not highlighted. */
 	highlightRun: number | null;
 	onHighlightDone: (run: number) => void;
@@ -49,6 +52,7 @@ function TableRowInner<TRow>({
 	pinning,
 	fillerAt,
 	isActive,
+	isClickable,
 	highlightRun,
 	onHighlightDone,
 	level,
@@ -91,6 +95,7 @@ function TableRowInner<TRow>({
 	return (
 		// biome-ignore lint/a11y/useSemanticElements: divs with roles, since the rows are positioned absolutely, which the layout of a table can't do
 		<div
+			{...(isClickable && pressable("item"))}
 			role="row"
 			tabIndex={focusable ? 0 : -1}
 			aria-rowindex={index + 2}

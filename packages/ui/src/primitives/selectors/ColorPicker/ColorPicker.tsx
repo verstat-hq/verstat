@@ -3,6 +3,7 @@ import { useTranslation } from "@verstat/i18n";
 import { Check, ChevronDown, X } from "lucide-react";
 import { forwardRef, useId, useState } from "react";
 import { useLayoutMode } from "../../../environment/useLayoutMode.js";
+import { pressable } from "../../../press/index.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
 import { cva } from "../../../utils/variants.js";
@@ -207,6 +208,7 @@ const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(
 		const clearButton = showClearButton && (
 			<button
 				type="button"
+				{...pressable("button")}
 				onClick={() => onChange?.(null)}
 				className={cn(
 					"absolute top-1/2 -translate-y-1/2 right-9 z-10",
@@ -256,6 +258,7 @@ const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(
 						<button
 							key={colorHex}
 							type="button"
+							{...pressable("button")}
 							role="option"
 							aria-selected={isSelected}
 							aria-label={colorHex}
@@ -263,7 +266,7 @@ const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(
 							onClick={() => handleSelectColor(colorHex)}
 							className={cn(
 								"relative flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-pill transition-all duration-200 cursor-pointer outline-none shrink-0",
-								"hover:scale-110 active:scale-95 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface",
+								"hover:scale-110 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface",
 								isSelected
 									? "ring-2 ring-primary ring-offset-2 ring-offset-surface shadow-elevation-2 scale-105"
 									: "hover:shadow-elevation-1",

@@ -19,22 +19,24 @@ The maintainer's words of 2026-12-24, retold:
 - The first thing they don't like is the answer to a press. They like the ripple of Vuetify: at every press it is clear what was pressed, at once. The kit has nothing like it. It is one example; the analysis has to go deep.
 - After trying the answers to a press by hand: each of them has a right to exist. And a card has to be among what is tried, since it matters much: with a picture, a text and buttons of its own, such as three dots and actions below, while the whole card is clickable too and leads somewhere, to a passport or a preview.
 
-Out of this task until the maintainer decides: any change of the code of the kit.
+- After the trial, of the answer to a press: all three ways in the kit, a wave by default, of medium strength by default.
+
+Out of this task until the maintainer decides: any change of the code of the kit but the answer to a press, with the clickable card.
 
 ## Where it stands
 
-The research and the audit are done, and the maintainer hasn't chosen yet. In force are [0045](../../docs/decisions/0045-design-system.md), a design system after Material Design 3, and [0048](../../docs/decisions/0048-input-and-gestures.md).
+The research and the audit are done, and the first part of the work, the answer to a press, is in the kit since 2026-12-24 ([0060](../../docs/decisions/0060-answer-to-a-press.md)). The other parts wait for the maintainer. In force are [0045](../../docs/decisions/0045-design-system.md), a design system after Material Design 3, and [0048](../../docs/decisions/0048-input-and-gestures.md).
 
 - The research: [design systems](../../docs/research/design-systems/README.md), with the trial of three looks, and [the answer to a press](../../docs/research/press-feedback.md), with the measurements of the kit.
 - The state of the kit, element by element: [the audit](../../docs/research/kit-audit.md).
 
-**The trial of the answer to a press,** made on 2026-12-24 for the maintainer to press on a phone: one screen, with buttons, rows, chips, switches, a calendar, a bottom navigation and clickable cards with buttons of their own, that answers in four ways, each in three strengths, 10, 17 and 25 % of `currentColor`. The ways are the kit as it is, a wave from the finger, an even layer, and the layer with separate buttons shrinking to .97. The page is outside the repository, and nothing is chosen yet. What its mechanism showed, in Chrome with the emulation of a phone and in Safari of iOS 27.0 on the simulator:
+**The trial of the answer to a press,** made on 2026-12-24 for the maintainer to press on a phone: one screen, with buttons, rows, chips, switches, a calendar, a bottom navigation and clickable cards with buttons of their own, that answers in four ways, each in three strengths, 10, 17 and 25 % of `currentColor`. The ways are the kit as it is, a wave from the finger, an even layer, and the layer with separate buttons shrinking to .97. The page is outside the repository. The maintainer chose all of the three new ways, as a setting of a product. What its mechanism showed, in Chrome with the emulation of a phone and in Safari of iOS 27.0 on the simulator:
 
 - One set of listeners on the document serves every pressed element, by a `data-` attribute; the element draws nothing itself.
 - On a button the answer starts with the finger down. A row or a chip waits 80 ms, so a scroll that starts on it lights nothing; a touch shorter than that is answered when the finger leaves.
 - However short the touch, the answer stays 200 to 320 ms and then fades. At the middle strength a filled button reaches a ΔE of 17 to 22 and is seen for about 0.3 to 0.5 s; the kit's own was never seen.
 - A scroll event can cancel the wait of a touch that still ends in a click, and then the answer is lost: the click has to bring it back.
-- A clickable card with buttons on it works when the card is not a button around buttons: its title is the button, stretched over the card by a pseudo-element, and the other buttons lie above it. A press then answers on the innermost pressed element alone, the card's layer lies under its buttons, and Enter on a button of the card does only what the button says. The price is that the text of the card can't be selected.
+- A clickable card with buttons on it works when the card is not a button around buttons: its title is the button, stretched over the card by a pseudo-element, and the other buttons lie above it. (In the kit the card has a button apart from the title, which lets the pointer through, so that a card without a title is clickable too.) A press then answers on the innermost pressed element alone, the card's layer lies under its buttons, and Enter on a button of the card does only what the button says. The price is that the text of the card can't be selected.
 
 ## Findings
 
@@ -51,7 +53,7 @@ The research and the audit are done, and the maintainer hasn't chosen yet. In fo
 
 ## The parts of the work, in the proposed order
 
-1. **The answer to a press.** One shared mechanism for everything that is pressed, by which each component stops drawing its own states: it answers in the frame of the touch, stays seen for about 250 ms however short the touch, doesn't light a row while the page scrolls, answers on the innermost pressed element alone, as on a button of a clickable card, and is quieter under reduced motion. The shape of it, a wave from the finger or an even layer with a slight shrink, is chosen by feel on a phone. The hand-made buttons of the windows become `Button`.
+1. **The answer to a press.** Done, but for the last sentence of this item: the hand-made buttons of the windows got the answer and kept their look. One shared mechanism for everything that is pressed, by which each component stops drawing its own states: it answers in the frame of the touch, stays seen for about 250 ms however short the touch, doesn't light a row while the page scrolls, answers on the innermost pressed element alone, as on a button of a clickable card, and is quieter under reduced motion. The shape of it, a wave from the finger or an even layer with a slight shrink, is chosen by feel on a phone. The hand-made buttons of the windows become `Button`.
 2. **The defects** of finding 3. They need no choice of a look, and can go beside the first part.
 3. **The foundation of the look:** the tokens of the ground and the panels, `success` with its container, a scale of text, one focus, one opacity of a disabled element, durations, sizes that grow on a phone. Then the components take them, a group at a time. It needs the maintainer's choice of the look, and a decision that changes 0045.
 4. **The missing components,** by what a screen needs first: a toast with an undo, a menu, an item of a list, a status with a name, an empty state, a skeleton, an avatar, a header of a page, a selection of rows.
@@ -60,14 +62,13 @@ The research and the audit are done, and the maintainer hasn't chosen yet. In fo
 
 ## Questions for the maintainer
 
-- The shape of the answer to a press: one for the kit, or a setting by which a product chooses a wave, an even layer or the layer with a shrink, and which of them is the default.
 - Whether the third look of the trial becomes the direction of the kit.
 - Whether the defects are fixed now, apart from the refresh.
 
 <a id="before-deletion"></a>
 ## Before deleting this directory
 
-- [ ] The mechanism of the answer to a press, and why its shape was chosen, are in a decision, and 0045 and 0048 agree with it.
+- [x] The mechanism of the answer to a press, and why its shape was chosen, are in a decision, and 0045 and 0048 agree with it.
 - [ ] The direction of the look is in a decision, or its refusal is.
 - [ ] Every defect of the audit is fixed, or is refused with its reason.
 - [ ] The guidance for projects is in the documents of the package, and its short rules in the digest.

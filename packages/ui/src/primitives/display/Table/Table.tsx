@@ -445,6 +445,7 @@ export function Table<TRow, THeader = unknown>({
 									pinning={pinning}
 									fillerAt={fillerAt}
 									isActive={activeKey != null && keyOfRow(ref) === activeKey}
+									isClickable={onRowClick !== undefined}
 									highlightRun={
 										rowHighlight.highlighted?.key === keyOfRow(ref)
 											? rowHighlight.highlighted.run

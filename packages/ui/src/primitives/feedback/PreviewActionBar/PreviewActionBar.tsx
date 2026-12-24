@@ -2,6 +2,7 @@ import * as Popover from "@radix-ui/react-popover";
 import { useTranslation } from "@verstat/i18n";
 import { MoreHorizontal } from "lucide-react";
 import { useState } from "react";
+import { pressable } from "../../../press/index.js";
 import { cn } from "../../../utils/cn.js";
 import { Button } from "../../actions/Button/index.js";
 import { IconButton } from "../../actions/IconButton/index.js";
@@ -89,6 +90,7 @@ export function PreviewActionBar({ actions, onSelect }: PreviewActionBarProps): 
 									<button
 										key={action.id}
 										type="button"
+										{...pressable("item")}
 										onClick={() => choose(action)}
 										disabled={action.disabled || action.loading}
 										className={cn(

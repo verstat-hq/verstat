@@ -3,7 +3,7 @@ type: decision
 description: Each way of input — a mouse or a trackpad, a finger, the keyboard, the interfaces of a device — maps to a class of behavior, and the components of the kit take the difference of the platforms in, so that a screen of a product doesn't branch on the device; what the kit does now — a sheet or a modal by the layout mode, the ✕ by a fine pointer, the swipes of a sheet, of the bottom navigation and of the calendar, reordering by a handle, the keys of its controls, one short vibration — and what it doesn't have yet, such as a context menu by a right click or a long press. Read before giving a component of the kit a gesture, a hover, a key or a vibration, or before a screen handles the input of a platform itself.
 status: accepted
 date: 2026-07-21
-related: [docs/decisions/0043-package-boundaries.md, docs/decisions/0046-navigation.md, docs/decisions/0047-environment-and-device.md, docs/decisions/0052-shell-and-switchers.md, docs/decisions/0053-floating-toolbar.md, docs/kit/README.md, packages/ui/docs/ui.md, packages/ui/docs/environment.md, packages/ui/docs/components/bottom-sheet.md]
+related: [docs/decisions/0043-package-boundaries.md, docs/decisions/0046-navigation.md, docs/decisions/0047-environment-and-device.md, docs/decisions/0052-shell-and-switchers.md, docs/decisions/0053-floating-toolbar.md, docs/decisions/0060-answer-to-a-press.md, docs/kit/README.md, packages/ui/docs/ui.md, packages/ui/docs/environment.md, packages/ui/docs/components/bottom-sheet.md]
 ---
 
 # 0048. Each way of input maps to a class of behavior, and the components of the kit take the difference of the platforms in
@@ -74,7 +74,7 @@ With a fine pointer, or in the layout mode `desktop`.
 
 | Action | Gesture | Class of behavior | In the kit |
 |---|---|---|---|
-| A tap | A short touch | Press a button, choose an item, open a preview in a bottom sheet | The controls of the kit |
+| A tap | A short touch | Press a button, choose an item, open a preview in a bottom sheet | The controls of the kit, each of which answers the touch at once ([0060](0060-answer-to-a-press.md)) |
 | A long press | Pressing and holding for 400 ms | A context menu, the choice of several items, a vibration | Not yet |
 | A swipe to the left | Along a row or a card | Show its destructive actions, such as deleting it | Not yet |
 | A swipe to the right | Along a row or a card | Show its quick positive actions, such as confirming it | Not yet |
@@ -112,7 +112,7 @@ For fast work at a desktop, without the hands leaving the keyboard.
 - A button inside a control, such as the one that clears a field, is out of the order of `Tab`, and a `Table`, `Tabs` and a `FloatingToolbar` are one stop each.
 - `Table` goes by rows, not by cells: the up and down arrows, `Home`, `End`, `PageUp` and `PageDown`; `Enter` does what a click does; the right and left arrows expand and collapse a group. `VirtualList` has no keyboard by rows yet ([VirtualList](../../packages/ui/docs/components/virtual-list.md)).
 - `Tabs` switch by the arrows, `Home` and `End`, and the focus moves between the buttons of `FloatingToolbar` the same way ([FloatingToolbar](../../packages/ui/docs/components/floating-toolbar.md)). `Select` opens by `Enter`, `Space` or an arrow, goes through its list by the arrows and chooses by `Enter` or `Space` ([Select](../../packages/ui/docs/components/select.md)). `NumberInput` steps its value by the up and down arrows, and the same arrows on a handle of `useDragOrder` move its row.
-- An interactive `Card` is pressed by `Enter` and `Space` ([Card](../../packages/ui/docs/components/card.md)).
+- An interactive `Card` is pressed by `Enter` and `Space` through a button of its own that lies over it, and the buttons on it stay in the order of `Tab` after it ([Card](../../packages/ui/docs/components/card.md)).
 
 ### The interfaces of a device
 
@@ -150,3 +150,4 @@ The rows marked "Not yet" have no code in the kit. The context menu, by a right 
 - 2026-12-22: moved to the framework with the kit. The record says what the kit does now, row by row, and which rows have no code in it; the examples of the product are retold as classes of behavior. Where the record and the code differed, it follows the code: the overlays choose by the width of the window and the ✕ by a fine pointer, not by the layout mode; the environment comes from the root of the kit, which has no entry `@verstat/ui/environment`; the one vibration of the kit lasts 15 ms; `Table` goes by rows, not by cells.
 - 2026-12-22: the components that take another form on a phone choose it by the layout mode, as the navigation does, and not by a width of the window of their own, by `useIsMobile()`, which left the kit ([0047](0047-environment-and-device.md)); and the shell draws no search line in its menu, where a product puts its own ([0052](0052-shell-and-switchers.md)).
 - 2026-12-22: the handle of `useDragOrder` carries `data-vaul-no-drag` itself, with the findings fixed before the first release of the kit ([0035](0035-kit-before-its-first-release.md)). Until then the caller had to mark it in a sheet.
+- 2026-12-24: every control answers a press by one mechanism, and an interactive `Card` is no longer a button around its content ([0060](0060-answer-to-a-press.md)). Until then most controls showed nothing under a finger, and `Enter` on a button of such a card pressed the card instead.

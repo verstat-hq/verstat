@@ -52,7 +52,7 @@ export const STRUCTURE: readonly WorkspaceShape[] = [
 		modules: [
 			{
 				id: "foundations",
-				tabs: ["colors", "shape-and-type", "theme-and-palette", "icons", "environment"],
+				tabs: ["colors", "shape-and-type", "theme-and-palette", "press", "icons", "environment"],
 			},
 			{
 				id: "input",

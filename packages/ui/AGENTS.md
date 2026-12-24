@@ -9,6 +9,13 @@ The rules of `@verstat/ui` in short; read the full text, at the path after each 
 
 Full text: `node_modules/@verstat/ui/docs/ui.md`
 
+## The kit's answer to a press
+
+- Give every element of your own that is pressed, such as a clickable row, `{...pressable(kind)}` of the kit, and don't write an `active:` class: the components of the kit answer by themselves, and yours have to answer the same way.
+- Don't put buttons or links inside a clickable `<button>`: use `Card` with `interactive`, which can hold them.
+
+Full text: `node_modules/@verstat/ui/docs/press.md`
+
 ## Five modules in a workspace
 
 - Don't give a workspace of `AppShell` more than five modules: the bottom navigation of a phone shows five, and a phone offers the rest nowhere.

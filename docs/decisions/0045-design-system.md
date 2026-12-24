@@ -3,7 +3,7 @@ type: decision
 description: The kit, @verstat/ui, is a design system of its own after Material Design 3 — its components written in the kit, in the manner of shadcn/ui, on Radix UI and Tailwind CSS 4, rather than taken from MUI — styled only by semantic roles over a primitive scale — colors in pairs with their on- roles, a scrim, four radii set for a phone and a desktop, five shadows, the curves of motion and the font Nunito Sans by default — in a light and a dark theme under the class dark, with the values of a product in its own CSS; its components have the parts, the names and the paddings that Vuetify gives them, unless a departure is explained, and are grouped by their function, each with its document, and shown on stands of the framework's site rather than in Storybook. Read before adding or changing a token, a role or a theme of the kit, or how its components are styled, grouped, described or shown.
 status: accepted
 date: 2026-07-19
-related: [docs/decisions/0035-kit-before-its-first-release.md, docs/decisions/0042-the-kit-in-a-product.md, docs/decisions/0044-rules-a-package-brings.md, docs/decisions/0051-palette-of-a-product.md, docs/decisions/0055-time-series-chart.md, docs/decisions/0056-framework-site.md, docs/kit/making-a-component.md, docs/kit/stands.md, docs/packaging.md, packages/ui/docs/ui.md]
+related: [docs/decisions/0035-kit-before-its-first-release.md, docs/decisions/0042-the-kit-in-a-product.md, docs/decisions/0044-rules-a-package-brings.md, docs/decisions/0051-palette-of-a-product.md, docs/decisions/0055-time-series-chart.md, docs/decisions/0056-framework-site.md, docs/decisions/0060-answer-to-a-press.md, docs/kit/making-a-component.md, docs/kit/stands.md, docs/packaging.md, packages/ui/docs/ui.md]
 ---
 
 # 0045. The kit is a design system of its own after Material Design 3, on Tailwind CSS 4, styled only by semantic roles
@@ -68,7 +68,7 @@ The kit is made in the manner of shadcn/ui: the code of every component lives in
 4. **Shape:** radii by their roles, over a primitive scale.
 5. **Motion:** the curves of easing, and the durations.
 6. **Spacing:** a grid of 4 px.
-7. **The layers of states:** hover, focus, press and disabled — on a button of text, `hover:bg-primary/8`, `active:bg-primary/12` and an outline of focus in `primary`, and an opacity of 0.38 when a button is disabled.
+7. **The layers of states:** hover, focus, press and disabled — on a button of text, `hover:bg-primary/8` and an outline of focus in `primary`, and an opacity of 0.38 when a button is disabled. A press is answered by one mechanism for the whole kit, a layer of the element's own color of text whose look a product chooses, and no component draws a pressed state of its own ([0060](0060-answer-to-a-press.md)).
 
 ### Three layers of tokens
 
@@ -160,3 +160,4 @@ The components are shown on stands of our own, in a real application on the kit'
 - 2026-12-22: the constants of the tokens left the kit's code, by the maintainer's decision ([0035](0035-kit-before-its-first-release.md)): the durations and the type scale of Material Design 3 lived only there, and nothing in the kit read them or the other constants. Until then the record named them, and said the code kept the values of the tokens as constants.
 - 2026-12-22: the values of a desktop in the variables of the CSS follow the layout mode on the root of the document, which `EnvironmentProvider` puts there, by the maintainer's decision of one rule of a phone for the kit's code and its styles ([0047](0047-environment-and-device.md)). Until then they came by `@media` from 768 px, so a tablet in portrait of that width or more took the radius of a desktop under the navigation of a phone.
 - 2026-12-24: the anatomy of a component is looked up in Vuetify, by the maintainer's word, after they found the content of a window standing right on the line above its buttons. Until then nothing said where the parts of a component, their names and their paddings come from: the padding below the content was there only in a window without buttons, and one part was the "body" in one component and the "content" in another.
+- 2026-12-24: the state of a press left the classes of the components for one mechanism ([0060](0060-answer-to-a-press.md)). Until then the record named `active:bg-primary/12`, which only some of the components had: on a phone most of them didn't change at all under a finger.

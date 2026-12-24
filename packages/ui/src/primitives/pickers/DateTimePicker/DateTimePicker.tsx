@@ -12,6 +12,7 @@ import { endOfDay } from "date-fns";
 import { CalendarClock, ChevronDown, XCircle } from "lucide-react";
 import type React from "react";
 import { useId, useMemo, useState } from "react";
+import { pressable } from "../../../press/index.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
 import { DateFormatterProvider, useDateFormatter } from "../../../utils/use-date-formatter.js";
@@ -267,8 +268,9 @@ export function DateTimePicker({
 				clearable && value ? (
 					<button
 						type="button"
+						{...pressable("button")}
 						onClick={handleClear}
-						className="p-1 text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
+						className="p-1 rounded-pill text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
 						aria-label={t("dateTimePicker.clear")}
 					>
 						<XCircle className="w-4 h-4" />

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" width="480" height="280">
+	<title>A laptop on a table</title>
+	<rect width="480" height="280" fill="#dfe6ee"/>
+	<rect y="196" width="480" height="84" fill="#c9b8a3"/>
+	<rect x="146" y="66" width="188" height="122" rx="8" fill="#2f3a46"/>
+	<rect x="154" y="74" width="172" height="106" rx="3" fill="#7fa6c9"/>
+	<circle cx="286" cy="104" r="14" fill="#f3d58b"/>
+	<path d="M154 180v-26l42-34 36 28 28-20 66 44v8z" fill="#4c7a68"/>
+	<path d="M124 188h232l14 14a4 4 0 0 1-3 7H113a4 4 0 0 1-3-7z" fill="#9aa5b1"/>
+	<rect x="212" y="188" width="56" height="5" rx="2.5" fill="#7c8894"/>
+</svg>

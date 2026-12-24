@@ -13,13 +13,9 @@
  * a square, and it can't be shared.
  */
 export const ACCENT_VARIANTS = {
-	filled:
-		"bg-primary text-on-primary shadow-elevation-1 hover:shadow-elevation-2 active:shadow-none",
-	tonal:
-		"bg-secondary-container text-on-secondary-container hover:shadow-elevation-1 active:shadow-none",
-	elevated:
-		"bg-surface-container-low text-primary shadow-elevation-1 hover:shadow-elevation-2 active:shadow-elevation-1",
-	outlined:
-		"border border-outline text-primary bg-transparent hover:bg-primary/8 active:bg-primary/12",
-	text: "text-primary bg-transparent hover:bg-primary/8 active:bg-primary/12",
+	filled: "bg-primary text-on-primary shadow-elevation-1 hover:shadow-elevation-2",
+	tonal: "bg-secondary-container text-on-secondary-container hover:shadow-elevation-1",
+	elevated: "bg-surface-container-low text-primary shadow-elevation-1 hover:shadow-elevation-2",
+	outlined: "border border-outline text-primary bg-transparent hover:bg-primary/8",
+	text: "text-primary bg-transparent hover:bg-primary/8",
 } as const;

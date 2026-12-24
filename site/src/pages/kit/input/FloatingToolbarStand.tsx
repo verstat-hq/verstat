@@ -3,6 +3,7 @@ import {
 	BottomSheet,
 	Button,
 	FloatingToolbar,
+	pressable,
 	type ToolbarIconAction,
 	useLayoutMode,
 } from "@verstat/ui";
@@ -419,6 +420,7 @@ function ListDemo(): React.ReactElement {
 				{visible.map((book) => (
 					<label
 						key={book.id}
+						{...pressable("item")}
 						className="flex cursor-pointer items-center gap-3 border-b border-outline-variant px-4 py-2.5"
 					>
 						<input

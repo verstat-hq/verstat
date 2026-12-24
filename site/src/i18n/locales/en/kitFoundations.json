@@ -153,6 +153,61 @@
 			"toggle": "`ThemeToggle` on its stand"
 		}
 	},
+	"press": {
+		"title": "Answer to a press",
+		"lead": "Everything that is pressed in the kit answers at once, by one mechanism. A product chooses how, by `configurePress`; a wave of medium strength is the default.",
+		"setting": {
+			"title": "The effect and its strength",
+			"description": "Choose the options under the example, then press anything on this page, by a mouse, a finger or the keyboard."
+		},
+		"elements": {
+			"save": "Save",
+			"more": "More",
+			"day": "Day",
+			"week": "Week",
+			"month": "Month",
+			"status": "Status",
+			"statusNew": "New",
+			"remove": "Remove the filter",
+			"notify": "Notifications",
+			"agree": "Remind me tomorrow"
+		},
+		"card": {
+			"panel": "A clickable card with buttons of its own",
+			"lead": "The whole card is pressed, and so is each button on it. What was pressed answers alone: a button on the card doesn't press the card.",
+			"title": "Lumen Book 14",
+			"subtitle": "Laptop, 14 inches",
+			"text": "In stock at three stores. Pickup today.",
+			"picture": "A laptop on a table",
+			"itself": "The card",
+			"like": "Add to favorites",
+			"share": "Share",
+			"order": "Order",
+			"last": "Pressed last"
+		},
+		"rows": {
+			"title": "Rows that scroll",
+			"lead": "On a phone, scroll the list with a finger: the rows stay as they are. A touch without a scroll is answered, however short.",
+			"row": "Record {{number}}"
+		},
+		"kinds": {
+			"title": "The kinds",
+			"lead": "Elements made without a component of the kit. The kind says when an element answers, and whether it shrinks with `squeeze`.",
+			"button": "Stands by itself. Answers at once, and shrinks.",
+			"cell": "One of several side by side, such as a day of a calendar. Answers at once, doesn't shrink.",
+			"item": "One of those in what scrolls: a row, an option, a tab. Waits a moment under a finger, doesn't shrink.",
+			"card": "A clickable card. Waits as an item does, and shrinks a little."
+		},
+		"usage": {
+			"title": "In a product",
+			"lead": "One setting for the whole product, and one call for each element of its own.",
+			"once": "`configurePress` is called once, at the start. The default needs no call.",
+			"own": "The components of the kit answer by themselves. An element of your own gets `{...pressable(kind)}`, and no `active:` class.",
+			"keyboard": "`Enter` and `Space` are answered too, from the middle of the element.",
+			"motion": "With reduced motion in the settings of the system, nothing spreads and nothing shrinks: every effect becomes `fill`.",
+			"fields": "Fields don't answer: they show a press by their focus, or by the panel they open."
+		}
+	},
 	"icons": {
 		"title": "Icons",
 		"lead": "Icons come with the component kit: `@verstat/ui/icons` re-exports the `lucide-react` set.",

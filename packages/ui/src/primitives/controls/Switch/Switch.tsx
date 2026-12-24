@@ -1,5 +1,6 @@
 import { useTranslation } from "@verstat/i18n";
 import { type ReactNode, useId } from "react";
+import { pressable } from "../../../press/index.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
 import { cva } from "../../../utils/variants.js";
@@ -178,6 +179,7 @@ export function SwitchInner({
 	return (
 		// biome-ignore lint/a11y/useKeyWithClickEvents: label element handles click for screen readers and input toggle
 		<label
+			{...pressable("item")}
 			htmlFor={switchId}
 			onClick={handleClick}
 			className={cn(

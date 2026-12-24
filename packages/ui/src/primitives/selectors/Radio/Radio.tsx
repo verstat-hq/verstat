@@ -1,4 +1,5 @@
 import { type ReactNode, useId, useRef } from "react";
+import { pressable } from "../../../press/index.js";
 import { cn } from "../../../utils/cn.js";
 import { cva } from "../../../utils/variants.js";
 import { Count } from "../../display/Count/index.js";
@@ -124,6 +125,7 @@ export function Radio({
 	return (
 		// biome-ignore lint/a11y/useKeyWithClickEvents: label element passes click event to radio input
 		<label
+			{...pressable("item")}
 			htmlFor={radioId}
 			onClick={onClick ? handleClick : undefined}
 			className={cn(

@@ -1,5 +1,6 @@
 import { X } from "lucide-react";
 import { forwardRef } from "react";
+import { pressable } from "../../../press/index.js";
 import { cn } from "../../../utils/cn.js";
 
 interface ChipBaseProps
@@ -56,6 +57,7 @@ export const Chip = forwardRef<HTMLButtonElement, ChipProps>(
 				<button
 					ref={ref}
 					type="button"
+					{...pressable("item")}
 					className={cn(
 						"inline-flex h-full min-w-0 cursor-pointer items-center gap-1.5 pl-2.5 text-[0.8125rem]",
 						onRemove ? "pr-0.5" : "pr-2.5",
@@ -71,6 +73,7 @@ export const Chip = forwardRef<HTMLButtonElement, ChipProps>(
 				{onRemove && (
 					<button
 						type="button"
+						{...pressable("item")}
 						aria-label={removeLabel}
 						onClick={onRemove}
 						className={cn(

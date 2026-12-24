@@ -1,5 +1,5 @@
 import { useTranslation } from "@verstat/i18n";
-import { cn, Popover } from "@verstat/ui";
+import { cn, Popover, pressable } from "@verstat/ui";
 import { Check, ChevronDown } from "@verstat/ui/icons";
 import { useState } from "react";
 import { useLocation } from "react-router";
@@ -41,6 +41,7 @@ export function VersionSwitcher({ compact = false }: VersionSwitcherProps): Reac
 			trigger={
 				<button
 					type="button"
+					{...pressable("button")}
 					aria-label={t("versionOf", { name: nameOf(BUILD_NAME) })}
 					className={cn(
 						"flex h-9 items-center gap-1.5 rounded-control text-sm font-medium text-on-surface hover:bg-surface-container-high",
@@ -59,6 +60,7 @@ export function VersionSwitcher({ compact = false }: VersionSwitcherProps): Reac
 					<li key={build}>
 						<button
 							type="button"
+							{...pressable("item")}
 							onClick={() => void choose(build)}
 							aria-current={build === BUILD_NAME ? "true" : undefined}
 							className="flex w-full items-center justify-between gap-2 rounded-control px-3 py-2 text-left text-sm text-on-surface hover:bg-surface-container-high"

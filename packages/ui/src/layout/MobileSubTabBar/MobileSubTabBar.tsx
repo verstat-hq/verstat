@@ -1,5 +1,6 @@
 import { useTranslation } from "@verstat/i18n";
 import { useEffect, useRef } from "react";
+import { pressable } from "../../press/index.js";
 import { cn } from "../../utils/cn.js";
 import type { NavTabItem } from "../DesktopSidebar/index.js";
 
@@ -87,12 +88,13 @@ export function MobileSubTabBar({
 							key={tab.id}
 							ref={isActive ? activeTabRef : null}
 							type="button"
+							{...pressable("item")}
 							onClick={() => onSelectTab(tab.id)}
 							className={cn(
-								"flex shrink-0 items-center gap-1.5 transition-colors active:scale-95",
+								"flex shrink-0 items-center gap-1.5 transition-colors",
 								isUnderline
 									? cn(
-											"relative py-2.5 text-xs font-semibold",
+											"rounded-t-compact py-2.5 text-xs font-semibold [--press-inset:0px_-0.5rem]",
 											isActive
 												? "text-primary after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:rounded-pill after:bg-primary"
 												: "text-on-surface-variant hover:text-on-surface",

@@ -8,6 +8,7 @@ import {
 	useEffect,
 	useState,
 } from "react";
+import { pressable } from "../../../press/index.js";
 import { cn } from "../../../utils/cn.js";
 import { Input, type InputProps } from "../Input/index.js";
 
@@ -249,6 +250,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 		const stepperDecrementBtn = showSteppers && (
 			<button
 				type="button"
+				{...pressable("button")}
 				onClick={() => handleStepChange(-1)}
 				disabled={isMinusDisabled}
 				tabIndex={-1}
@@ -266,6 +268,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 		const stepperIncrementBtn = showSteppers && (
 			<button
 				type="button"
+				{...pressable("button")}
 				onClick={() => handleStepChange(1)}
 				disabled={isPlusDisabled}
 				tabIndex={-1}

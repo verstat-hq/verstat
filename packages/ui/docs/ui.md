@@ -29,6 +29,7 @@ Installing the kit, with its styles and its dictionary: `node_modules/@verstat/u
 | its currency | `<MoneyFormatterProvider currency="UAH">` | `useMoneyFormatter`; it throws without it |
 | its countries of a phone number | `configurePhoneInput({ countries: ["UA", "PL"] })`, once at the start | `PhoneInput`: these countries come first, and the first is the default; without a country it throws |
 | its short labels of languages | `configureLanguageToggle({ shortLabels: { uk: "UA" } })`, optional | `LanguageToggle`: without them, the code in capitals, such as `UK` |
+| how it answers a press | `configurePress({ effect, strength })`, optional, once at the start: `"wave"`, `"fill"` or `"squeeze"`, and `"soft"`, `"medium"` or `"strong"` | everything that is pressed: without it, a wave of medium strength, `node_modules/@verstat/ui/docs/press.md` |
 | its palette and font | the roles `--md-*` and `--font-sans` in its own CSS, after the kit's | every component |
 
 The kit has no value of a market by default: it would be wrong for every other market. Without a currency or a country, an error names what to declare. Without a time zone, there is no error: the kit takes the zone of the device. The language comes from i18n: the providers of dates and money take the language of the interface when they are given no `locale`. With no language from i18n either, they write in the language of the runtime, as `Intl` does when it is given none, rather than throw.
@@ -137,6 +138,7 @@ Every session of a project that installs the kit reads the short form of these r
 - **Colors only by roles.** A component or a screen of a product writes a color by a role of the kit — `bg-primary`, `text-on-surface`, `border-outline-variant`, `fill-chart-1` — never by its value: no hex such as `#1a73e8`, no `rgb()` or `hsl()`, no raw palette of Tailwind such as `bg-blue-500` or `text-gray-700`, no arbitrary value such as `bg-[#1a73e8]`, and no value in a `style`. A color written by its value stays the same in the dark theme, and doesn't follow the product's palette. A role with an opacity, such as `bg-primary/10`, is a role.
 - **The values of colors live only in the product's palette:** its own CSS, imported after the kit's, where they set the roles, such as `--md-primary: #8a5100;`, in both themes.
 - **Radii only by roles:** `rounded-control`, `rounded-container`, `rounded-compact` and `rounded-pill`, never a size — no `rounded-md` or `rounded-lg` of the scale beneath them, and no `rounded-[6px]`. A role changes between a phone and a desktop, and a product may set it.
+- **No pressed state of an element's own.** An element of a product that is pressed takes the answer of the kit by `{...pressable(kind)}`, and no `active:` class: `node_modules/@verstat/ui/docs/press.md`.
 
 The roles, and what each is for, are below, in the tokens.
 
@@ -282,4 +284,5 @@ const drag = useDragOrder(rows, (ids) => save(ids));
 - Every component has its document: `node_modules/@verstat/ui/docs/components/`, such as `node_modules/@verstat/ui/docs/components/button.md`. The map of the package lists them: `node_modules/@verstat/ui/docs/MAP.md`.
 - The pickers of dates, times, durations and ranges, and what they share: `node_modules/@verstat/ui/docs/pickers.md`.
 - The icons, from `@verstat/ui/icons` only: `node_modules/@verstat/ui/docs/icons.md`.
+- The answer to a press, its settings, and how an element of your own gets it: `node_modules/@verstat/ui/docs/press.md`.
 - The environment — the kind of device, the orientation, the mode of the layout — and its detectors: `node_modules/@verstat/ui/docs/environment.md`.

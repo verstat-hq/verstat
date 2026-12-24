@@ -11,6 +11,7 @@ import {
 	useRef,
 	useState,
 } from "react";
+import { pressable } from "../../../press/index.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
 import {
@@ -245,6 +246,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
 		const clearButton = clearable && !effectiveDisabled && !props.readOnly && hasValue && (
 			<button
 				type="button"
+				{...pressable("button")}
 				onClick={handleClear}
 				className="absolute right-2 top-2 flex h-5 w-5 shrink-0 items-center justify-center rounded-pill bg-surface-container-highest text-on-surface-variant hover:bg-outline-variant hover:text-on-surface focus:outline-none transition-colors cursor-pointer"
 				title={t("input.clear")}

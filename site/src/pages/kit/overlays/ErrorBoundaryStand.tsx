@@ -1,5 +1,5 @@
 import { useTranslation } from "@verstat/i18n";
-import { DefaultErrorFallback, ErrorBoundary } from "@verstat/ui";
+import { DefaultErrorFallback, ErrorBoundary, pressable } from "@verstat/ui";
 import { useMemo, useState } from "react";
 import { ComponentShowcase, type ShowcaseControl } from "../../../showcase/ComponentShowcase";
 import { ShowcasePanel } from "../../../showcase/ShowcasePanel";
@@ -107,6 +107,7 @@ export default function ErrorBoundaryStand(): React.ReactElement {
 			>
 				<button
 					type="button"
+					{...pressable("button")}
 					onClick={() => setShouldCrash((prev) => !prev)}
 					className="px-4 py-2 rounded-control bg-error text-on-error font-medium text-sm hover:opacity-90 transition-opacity"
 				>

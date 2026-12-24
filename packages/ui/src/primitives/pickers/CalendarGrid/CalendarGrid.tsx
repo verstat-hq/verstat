@@ -6,12 +6,15 @@ import type React from "react";
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import {
 	type CustomComponents,
+	DayButton,
+	type DayButtonProps,
 	DayPicker,
 	type DayPickerProps,
 	dateMatchModifiers,
 	type MonthCaptionProps,
 	TZDate,
 } from "react-day-picker";
+import { pressable } from "../../../press/index.js";
 import { capitalizeFirst } from "../../../utils/capitalize-first.js";
 import { cn } from "../../../utils/cn.js";
 import { useDateFormatter } from "../../../utils/use-date-formatter.js";
@@ -341,7 +344,7 @@ export function CalendarGrid({
 							),
 							day_button: cn(
 								"h-9 w-9 p-0 font-normal rounded-pill transition-colors cursor-pointer flex items-center justify-center text-on-surface",
-								"hover:bg-on-surface/8 active:bg-on-surface/12",
+								"hover:bg-on-surface/8",
 								"focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
 							),
 							selected: cn(
@@ -389,10 +392,11 @@ export function CalendarGrid({
 				<div className="mt-1 pt-1.5 border-t border-outline-variant/30 flex items-center justify-between px-2">
 					<button
 						type="button"
+						{...pressable("button")}
 						onClick={handleGoToToday}
 						disabled={isTodayBlocked}
 						className={cn(
-							"text-xs font-semibold text-primary hover:text-primary/80 transition-colors cursor-pointer",
+							"rounded-control text-xs font-semibold text-primary hover:text-primary/80 transition-colors cursor-pointer [--press-inset:-0.25rem_-0.5rem]",
 							"disabled:opacity-[0.38] disabled:pointer-events-none",
 						)}
 					>
@@ -416,9 +420,10 @@ export function CalendarGrid({
 						/>
 						<button
 							type="button"
+							{...pressable("button")}
 							onClick={() => setSelectorView((prev) => (prev === "years" ? "months" : "years"))}
 							aria-label={t("calendar.chooseYear")}
-							className="h-8 px-3 rounded-pill inline-flex items-center justify-center gap-1.5 text-base font-bold text-on-surface cursor-pointer transition-colors hover:bg-on-surface/8 active:bg-on-surface/12"
+							className="h-8 px-3 rounded-pill inline-flex items-center justify-center gap-1.5 text-base font-bold text-on-surface cursor-pointer transition-colors hover:bg-on-surface/8"
 						>
 							<span>
 								{selectorView === "years"
@@ -448,6 +453,7 @@ export function CalendarGrid({
 								<button
 									key={year}
 									type="button"
+									{...pressable("cell")}
 									disabled={isYearDisabled(year)}
 									onClick={() => {
 										setSelectorYear(year);
@@ -477,6 +483,7 @@ export function CalendarGrid({
 									<button
 										key={index}
 										type="button"
+										{...pressable("cell")}
 										disabled={isMonthDisabled(selectorYear, index)}
 										onClick={() => handleSelectMonthYear(index)}
 										className={cn(
@@ -497,6 +504,7 @@ export function CalendarGrid({
 					{/* The button that closes the overlay */}
 					<button
 						type="button"
+						{...pressable("cell")}
 						onClick={() => {
 							setIsSelectorOpen(false);
 							// The next opening starts with the months: the grid of years is a step deeper,
@@ -635,8 +643,9 @@ function GridMonthCaption({ calendarMonth }: MonthCaptionProps): React.ReactElem
 			{isFirst ? (
 				<button
 					type="button"
+					{...pressable("button")}
 					onClick={() => caption.onToggleSelector(calendarMonth.date.getFullYear())}
-					className="h-8 px-3 rounded-pill inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-on-surface cursor-pointer transition-colors hover:bg-on-surface/8 active:bg-on-surface/12"
+					className="h-8 px-3 rounded-pill inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-on-surface cursor-pointer transition-colors hover:bg-on-surface/8"
 				>
 					<span>{monthLabel}</span>
 					<ChevronDown
@@ -671,6 +680,11 @@ function GridMonthCaption({ calendarMonth }: MonthCaptionProps): React.ReactElem
 	);
 }
 
+/** A day of `DayPicker` that answers a press as the rest of the kit does. */
+function PressableDay(props: DayButtonProps): React.ReactElement {
+	return <DayButton {...pressable("cell")} {...props} />;
+}
+
 /**
  * The parts of `DayPicker` the grid replaces. One object for every render: the consumer's
  * `components` don't replace them.
@@ -678,4 +692,5 @@ function GridMonthCaption({ calendarMonth }: MonthCaptionProps): React.ReactElem
 const GRID_COMPONENTS: Partial<CustomComponents> = {
 	Nav: HiddenNav,
 	MonthCaption: GridMonthCaption,
+	DayButton: PressableDay,
 };

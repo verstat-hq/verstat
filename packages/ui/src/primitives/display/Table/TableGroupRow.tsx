@@ -1,6 +1,7 @@
 import { useTranslation } from "@verstat/i18n";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { memo } from "react";
+import { pressable } from "../../../press/index.js";
 import { cn } from "../../../utils/cn.js";
 import type { RowGroup } from "../virtual/types.js";
 import { ALIGN_CLASS, isPinned, type Pinning, pinStyle } from "./cell-style.js";
@@ -124,6 +125,7 @@ function TableGroupRowInner<TRow, THeader>({
 	const row = (
 		// biome-ignore lint/a11y/useSemanticElements: divs with roles, since the rows are positioned absolutely, which the layout of a table can't do
 		<div
+			{...(toggleable && pressable("item"))}
 			role="row"
 			tabIndex={sticky ? undefined : focusable ? 0 : -1}
 			aria-hidden={sticky || undefined}

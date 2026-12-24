@@ -1,4 +1,5 @@
 import { type ReactNode, useEffect, useId, useRef } from "react";
+import { pressable } from "../../../press/index.js";
 import { cn } from "../../../utils/cn.js";
 import { cva } from "../../../utils/variants.js";
 import { Count } from "../../display/Count/index.js";
@@ -97,6 +98,7 @@ export function Checkbox({
 
 	return (
 		<label
+			{...pressable("item")}
 			htmlFor={checkboxId}
 			className={cn(
 				"group relative flex items-start gap-3 select-none cursor-pointer transition-all duration-200",
