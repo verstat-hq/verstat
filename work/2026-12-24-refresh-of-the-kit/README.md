@@ -27,6 +27,13 @@ The research and the audit are done, and the maintainer hasn't chosen yet. In fo
 - The research: [design systems](../../docs/research/design-systems/README.md), with the trial of three looks, and [the answer to a press](../../docs/research/press-feedback.md), with the measurements of the kit.
 - The state of the kit, element by element: [the audit](../../docs/research/kit-audit.md).
 
+**The trial of the answer to a press,** made on 2026-12-24 for the maintainer to press on a phone: one screen, with buttons, rows, chips, switches, a calendar and a bottom navigation, that answers in four ways, each in three strengths, 10, 17 and 25 % of `currentColor`. The ways are the kit as it is, a wave from the finger, an even layer, and the layer with separate buttons shrinking to .97. The page is outside the repository, and nothing is chosen yet. What its mechanism showed, in Chrome with the emulation of a phone and in Safari of iOS 27.0 on the simulator:
+
+- One set of listeners on the document serves every pressed element, by a `data-` attribute; the element draws nothing itself.
+- On a button the answer starts with the finger down. A row or a chip waits 80 ms, so a scroll that starts on it lights nothing; a touch shorter than that is answered when the finger leaves.
+- However short the touch, the answer stays 200 to 320 ms and then fades. At the middle strength a filled button reaches a ΔE of 17 to 22 and is seen for about 0.3 to 0.5 s; the kit's own was never seen.
+- A scroll event can cancel the wait of a touch that still ends in a click, and then the answer is lost: the click has to bring it back.
+
 ## Findings
 
 **The kit doesn't need to be written anew.** Its layers hold: the roles of color, the providers, the shell, the table, the pickers. What it lacks is a shared layer of behavior and sizes under its components, and several components.
