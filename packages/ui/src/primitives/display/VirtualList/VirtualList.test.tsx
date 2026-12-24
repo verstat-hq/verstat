@@ -54,7 +54,7 @@ function List({ rows, groups }: { rows: Row[]; groups: RowGroup<string>[] }) {
 /** The headers in the sticky stack: their copies, hidden from a screen reader. */
 function stickyHeaders(container: HTMLElement): string[] {
 	return Array.from(
-		container.querySelectorAll('[aria-hidden="true"].sticky'),
+		container.querySelectorAll('[aria-hidden="true"] > .sticky'),
 		(header) => header.textContent ?? "",
 	);
 }

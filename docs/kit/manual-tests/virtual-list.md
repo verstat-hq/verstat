@@ -20,6 +20,7 @@ The component: [VirtualList](../../../packages/ui/docs/components/virtual-list.m
 | 7 | In the middle of the list, open a preview of a record, and close it; then open another section and press "back" of the browser | The page is where it was, under the sheet, after it and on the way back |
 | 8 | Unfold a block that stands above the list, with the list scrolled | The rows are drawn in every place, and the chips neither hide nor show by it |
 | 9 | The other blocks of the page, with an area of the list's own: scroll, go to a record, the bar on top | As in cases 1, 2 and 4, inside the frame of the list; the page stays |
+| 10 | With a finger, slowly, bring the header of the next group of the upper level to the bar, and past it, down the list and back | The header is seen whole all the way: it pushes both stuck headers out, the lower one under the upper one, and then stands in the place of the first one |
 
 ## Where the cases came from
 
@@ -32,3 +33,4 @@ Cases 1 to 7 were passed on 2026-12-23 in the simulator of an iPhone 17 with iOS
 - **Case 6:** the border with the platform: [AppShell](app-shell.md), case 3.
 - **Case 7:** the shell takes the page to the top at a change of the section, and the browser puts it back on the way back: [AppShell](app-shell.md), case 8.
 - **Case 9:** both modes stand on one core.
+- **Case 10:** the header went under the stuck header of the second level, then under the chips, and stuck only when it was gone whole: cut on 102 px of its way, 48 of them under the chips. After the fix, on 2026-12-24, it was measured px by px in Chrome and in the simulator of an iPhone 17 Pro with iOS 26.5, scrolled by a script, and is never cut; and on a page of 6.4 million pixels the stuck headers are drawn. `Table`, on the same core, was measured the same way.

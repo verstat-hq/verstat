@@ -5,7 +5,7 @@ import { OWN_SCREEN_SCROLL } from "../virtual/own-screen-scroll.js";
 import { useRowHighlight } from "../virtual/row-highlight.js";
 import { useListScroll } from "../virtual/scroll-area.js";
 import { buildSequence, ItemKind, itemKey, locateKey } from "../virtual/sequence.js";
-import { groupParents, groupPositions } from "../virtual/sticky-groups.js";
+import { groupParents, groupPositions, stickySections } from "../virtual/sticky-groups.js";
 import type { ScrollToKeyOptions, ScrollToKeyResult } from "../virtual/types.js";
 import { useCheckGroups } from "../virtual/use-check-groups.js";
 import { useKeepRowsOnInsetChange } from "../virtual/use-keep-rows-on-inset-change.js";
@@ -106,6 +106,7 @@ export function VirtualList<TRow, THeader = unknown>({
 		groups,
 		parents,
 		indexAt: (offset) => viewRef.current?.indexAt(offset) ?? -1,
+		startOf: (index) => viewRef.current?.boundsOf(index)?.start ?? 0,
 		coverTop,
 		groupHeight: GROUP_HEADER_HEIGHT,
 		layoutVersion: rowHeight,
@@ -126,6 +127,9 @@ export function VirtualList<TRow, THeader = unknown>({
 		sizeVersion: rowHeight,
 	});
 	viewRef.current = view;
+	const sections = groups
+		? stickySections(stack, groups, positions, view.boundsOf, insetTop, view.totalSize)
+		: [];
 
 	useScrollState(scrollRef, onScrollStateChange);
 	useKeepRowsOnInsetChange(scrollRef, insetTop);
@@ -200,26 +204,30 @@ export function VirtualList<TRow, THeader = unknown>({
 					)
 				) : (
 					<ul
-						className={cn("relative m-0 list-none p-0 transition-opacity", loading && "opacity-55")}
+						// `isolate`: a sticky header pushed out of the top goes under what covers it, whatever
+						// the level of that, as the rows do.
+						className={cn(
+							"relative isolate m-0 list-none p-0 transition-opacity",
+							loading && "opacity-55",
+						)}
 						style={{ height: view.totalSize }}
 					>
-						{/* The stack of sticky headers stands in the flow at the start of the list:
-						    the rows are positioned absolutely and don't notice it. */}
 						{groups &&
-							stack.map((groupIndex, depth) => {
-								const group = groups[groupIndex]!;
+							sections.map((section) => {
+								const group = groups[section.group]!;
 								return (
 									<VirtualListGroupRow
-										key={`sticky${groupIndex}`}
+										key={`sticky${section.group}`}
 										group={group}
-										index={positions[groupIndex]!}
-										top={0}
+										index={section.index}
+										top={section.top}
 										height={GROUP_HEADER_HEIGHT}
 										setSize={sequence.length}
 										collapsed={collapsedGroupKeys?.has(group.key) ?? false}
 										onToggle={onToggle}
 										content={renderGroupHeader?.(group)}
-										stickyTop={coveredTop + coverTop + depth * GROUP_HEADER_HEIGHT}
+										stickyTop={coveredTop + coverTop + section.depth * GROUP_HEADER_HEIGHT}
+										sectionHeight={section.height}
 									/>
 								);
 							})}

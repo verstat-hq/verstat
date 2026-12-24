@@ -196,13 +196,75 @@ function expectNoGaps(mode: Mode): void {
 	expect(at).toBeGreaterThanOrEqual(to);
 }
 
+/** The sticky copies, from the outer to the inner: in the document the inner one goes first. */
 const stack = () =>
-	Array.from(list().querySelectorAll<HTMLElement>("li[aria-hidden]"), (header) => ({
+	Array.from(list().querySelectorAll<HTMLElement>("li[aria-hidden] > .sticky"), (header) => ({
 		text: header.textContent,
 		top: header.style.top,
-	}));
+	})).reverse();
+
+/**
+ * How much of the header of a group is seen, px, counted as a browser lays it out and paints it: a
+ * sticky copy stands at its `top` within the section it is in, over the rows and the headers in
+ * their places, and among the copies the later one in the document is on top. What covers the top
+ * hides everything above its edge.
+ */
+function seenOf(mode: Mode, text: string, coverTop: number): number {
+	const edge = offset(mode) + coverTop;
+	const pinned = (mode === "own" ? 0 : SHELL.top) + coverTop;
+	const inPlace = drawn().map((item) => ({ text: item.text, from: item.from - edge }));
+	const copies = Array.from(list().querySelectorAll<HTMLElement>("li > .sticky"), (copy) => {
+		const section = (copy.parentElement as HTMLElement).style;
+		const start = paddingTop() + Number.parseFloat(section.top) - edge;
+		const end = start + Number.parseFloat(section.height);
+		const from = Math.min(Math.max(Number.parseFloat(copy.style.top) - pinned, start), end - GROUP);
+		return { text: copy.textContent ?? "", from };
+	});
+	const painted = [...inPlace, ...copies];
+
+	let most = 0;
+	painted.forEach((header, order) => {
+		if (header.text !== text) return;
+		let seen = 0;
+		for (let y = Math.max(header.from, 0); y < header.from + GROUP; y++) {
+			const above = copies.slice(Math.max(0, order - inPlace.length + 1));
+			if (!above.some((copy) => copy.from <= y && copy.from + GROUP > y)) seen++;
+		}
+		most = Math.max(most, seen);
+	});
+	return most;
+}
 
 describe.each(["own", "page"] as const)("VirtualList — scroll=%s", (mode) => {
+	it.each([
+		["a covered top", 44, true],
+		["a top that is not covered now", 44, false],
+		["nothing on top", 0, false],
+	])(
+		"with %s, the header of the next group is seen whole all its way up, and stays",
+		(_, inset, isCovered) => {
+			const gap = 8;
+			render(
+				<List
+					mode={mode}
+					{...twoLevels(20)}
+					gap={gap}
+					insets={{ top: inset }}
+					isTopCovered={isCovered}
+				/>,
+			);
+			const cover = isCovered ? inset : 0;
+			// The header of the second group of the upper level: after three headers and twenty rows.
+			const start = inset + 3 * (GROUP + gap) + 20 * (ROW + gap);
+
+			for (let left = 200; left >= -200; left--) {
+				scrollList(mode, start - cover - left);
+				expect([left, seenOf(mode, "Group 1", cover)]).toEqual([left, GROUP]);
+				expect([left, seenOf(mode, "Group 1.0", cover)]).toEqual([left, GROUP]);
+			}
+		},
+	);
+
 	it("draws the rows of the visible area at any place, and only them", () => {
 		render(<List mode={mode} />);
 		expectNoGaps(mode);
@@ -244,13 +306,14 @@ describe.each(["own", "page"] as const)("VirtualList — scroll=%s", (mode) => {
 	it("counts the stack anew when what covers the top goes away after the last scroll", () => {
 		const covered = { ...twoLevels(20), insets: { top: 44 } };
 		const { rerender } = render(<List mode={mode} {...covered} />);
-		// Under the covered top and a stack of two stands the header of the next group: no stack.
-		scrollList(mode, GROUP * 3 + ROW * 20 - GROUP * 2 + 5);
-		expect(stack()).toEqual([]);
+		// The header of the second group has just gone under the covered top, by 5 px.
+		scrollList(mode, GROUP * 3 + ROW * 20 + 5);
+		expect(stack().map((header) => header.text)).toEqual(["Group 1", "Group 1.0"]);
 
 		rerender(<List mode={mode} {...covered} isTopCovered={false} />);
 
-		expect(stack().map((header) => header.text)).toEqual(["Group 0", "Group 0.1"]);
+		// 44 px higher it is on its way, in the place of the second level: only the first one sticks.
+		expect(stack().map((header) => header.text)).toEqual(["Group 0"]);
 	});
 
 	it("goes to a record in the middle of what is seen, highlights it, and leaves a visible one alone", () => {

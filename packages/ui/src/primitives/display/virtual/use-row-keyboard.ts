@@ -67,11 +67,13 @@ export function useRowKeyboard({
 		setMark({ index, key: keyOf(index), record: recordOf(index) });
 	};
 
-	// The row may not be in the window yet: the focus is put on the first render that has it.
+	// The row may not be in the window yet: the focus is put on the first render that has it. The
+	// header of a group may have a sticky copy, which is hidden from a screen reader and takes no
+	// focus: it is the header itself that gets it.
 	useEffect(() => {
 		if (pending.current === null) return;
 		const element = scrollRef.current?.querySelector<HTMLElement>(
-			`[data-vt-index="${pending.current}"]`,
+			`[data-vt-index="${pending.current}"]:not([aria-hidden])`,
 		);
 		if (!element) return;
 		element.focus({ preventScroll: true });

@@ -129,7 +129,7 @@ The other props are the native attributes of the root. The name of the list is `
 
 ## Behavior
 
-Everything the list shares with the table behaves the same, as the table's section Behavior describes: when the rows change, the scroll holds in pixels, and back to the top only by `scrollToTop()`; a change of `insets.top` doesn't move the rows on the screen; the headers of the current groups stand under the covered top as a stack; a violation of the contract of groups goes to the console as a warning, always.
+Everything the list shares with the table behaves the same, as the table's section Behavior describes: when the rows change, the scroll holds in pixels, and back to the top only by `scrollToTop()`; a change of `insets.top` doesn't move the rows on the screen; the headers of the current groups stand under the covered top as a stack, and the header of the next group pushes them out; a violation of the contract of groups goes to the console as a warning, always.
 
 Its own:
 

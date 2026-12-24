@@ -10,6 +10,7 @@ import type { TableColumn, TableTotals } from "./types.js";
 export interface TableGroupRowProps<TRow, THeader> {
 	group: RowGroup<THeader>;
 	index: number;
+	/** Where the header stands in the body, px; of a sticky copy, where its section does. */
 	top: number;
 	/** The height of the label, the first floor, px. */
 	labelHeight: number;
@@ -27,6 +28,11 @@ export interface TableGroupRowProps<TRow, THeader> {
 	 * can be pressed: the screen reader and the keyboard get the real header.
 	 */
 	stickyTop?: number;
+	/**
+	 * The height of the section of a sticky copy, px: the copy sticks inside it, and at its end the
+	 * header of the next group pushes the copy out.
+	 */
+	sectionHeight?: number;
 	/** The label stands in the column of the group — the first in the order of showing — rather than across the whole width. */
 	inColumn: boolean;
 	/** The totals of the group by the key of a column; `null`: there are no totals. */
@@ -70,6 +76,7 @@ function TableGroupRowInner<TRow, THeader>({
 	focusable,
 	content,
 	stickyTop,
+	sectionHeight,
 	inColumn,
 	totals,
 	columns,
@@ -114,7 +121,7 @@ function TableGroupRowInner<TRow, THeader>({
 		}
 	}
 
-	return (
+	const row = (
 		// biome-ignore lint/a11y/useSemanticElements: divs with roles, since the rows are positioned absolutely, which the layout of a table can't do
 		<div
 			role="row"
@@ -126,7 +133,7 @@ function TableGroupRowInner<TRow, THeader>({
 			data-vt-index={index}
 			className={cn(
 				"left-0 grid focus-visible:outline-2 focus-visible:outline-primary focus-visible:-outline-offset-2",
-				sticky ? "sticky z-10" : "absolute",
+				sticky ? "pointer-events-auto sticky" : "absolute",
 				toggleable && "cursor-pointer",
 			)}
 			style={{
@@ -181,6 +188,17 @@ function TableGroupRowInner<TRow, THeader>({
 				</div>
 			</div>
 			{cells}
+		</div>
+	);
+	if (!sticky) return row;
+
+	return (
+		// The section lies over the rows of its group, and only the copy in it takes the pointer.
+		<div
+			className="pointer-events-none absolute left-0 z-10"
+			style={{ top, height: sectionHeight, width: "var(--vt-row-w)" }}
+		>
+			{row}
 		</div>
 	);
 }

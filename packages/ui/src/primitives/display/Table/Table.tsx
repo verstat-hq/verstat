@@ -4,7 +4,7 @@ import { cn } from "../../../utils/cn.js";
 import { OWN_SCREEN_SCROLL } from "../virtual/own-screen-scroll.js";
 import { useRowHighlight } from "../virtual/row-highlight.js";
 import { buildSequence, ItemKind, itemKey, locateKey } from "../virtual/sequence.js";
-import { groupParents, groupPositions } from "../virtual/sticky-groups.js";
+import { groupParents, groupPositions, stickySections } from "../virtual/sticky-groups.js";
 import type { ScrollToKeyOptions, ScrollToKeyResult } from "../virtual/types.js";
 import { useCheckGroups } from "../virtual/use-check-groups.js";
 import { useColumnWindow } from "../virtual/use-column-window.js";
@@ -229,6 +229,7 @@ export function Table<TRow, THeader = unknown>({
 		groups,
 		parents,
 		indexAt: (offset) => viewRef.current?.indexAt(offset) ?? -1,
+		startOf: (index) => viewRef.current?.boundsOf(index)?.start ?? 0,
 		coverTop: headerTop + preset.header,
 		groupHeight,
 		layoutVersion: heights,
@@ -236,12 +237,13 @@ export function Table<TRow, THeader = unknown>({
 	// The rows under the stack are not visible: going to a row and the keyboard take this into account.
 	const stackHeight = stack.length * groupHeight;
 
+	const startOffset = insetTop + preset.header;
 	const view = useVirtualWindow({
 		count: sequence.length,
 		scrollRef,
 		sizeOf,
 		keyOf,
-		startOffset: insetTop + preset.header,
+		startOffset,
 		endPadding: insetBottom,
 		coverTop: headerTop + preset.header + stackHeight,
 		// The row of totals sticks to the bottom and covers the rows under it.
@@ -250,6 +252,9 @@ export function Table<TRow, THeader = unknown>({
 		keepIndex: keyboard.focusIndex,
 	});
 	viewRef.current = view;
+	const sections = groups
+		? stickySections(stack, groups, positions, view.boundsOf, startOffset, view.totalSize)
+		: [];
 
 	useScrollState(scrollRef, onScrollStateChange);
 	useKeepAnchor(scrollRef, view, headerTop + preset.header + stackHeight, heights);
@@ -368,30 +373,31 @@ export function Table<TRow, THeader = unknown>({
 					// biome-ignore lint/a11y/useSemanticElements: divs with roles, since the rows are positioned absolutely, which the layout of a table can't do
 					<div
 						role="rowgroup"
-						className={cn("relative transition-opacity", loading && "opacity-55")}
+						// `isolate`: a sticky header of a group pushed out of the top goes under what covers it,
+						// whatever the level of that, as the rows do.
+						className={cn("relative isolate transition-opacity", loading && "opacity-55")}
 						style={{ height: view.totalSize }}
 						onClick={handleBodyClick}
 						onMouseOver={cellTooltip.onMouseOver}
 						onMouseLeave={cellTooltip.onMouseLeave}
 					>
-						{/* The stack of sticky headers stands in the flow at the start of the body:
-						    the rows of the body are positioned absolutely and don't notice it. */}
 						{groups &&
-							stack.map((groupIndex, depth) => {
-								const group = groups[groupIndex]!;
+							sections.map((section) => {
+								const group = groups[section.group]!;
 								return (
 									<TableGroupRow
-										key={`sticky${groupIndex}`}
+										key={`sticky${section.group}`}
 										group={group}
-										index={positions[groupIndex]!}
-										top={0}
+										index={section.index}
+										top={section.top}
 										labelHeight={preset.groupHeader}
 										totalsHeight={groupTotalsHeight}
 										collapsed={collapsedGroupKeys?.has(group.key) ?? false}
 										toggleable={onGroupToggle !== undefined}
 										focusable={false}
 										content={renderGroupHeader?.(group)}
-										stickyTop={headerTop + preset.header + depth * groupHeight}
+										stickyTop={headerTop + preset.header + section.depth * groupHeight}
+										sectionHeight={section.height}
 										inColumn={inColumn}
 										totals={groupTotals ? groupTotals(group) : null}
 										columns={ordered}

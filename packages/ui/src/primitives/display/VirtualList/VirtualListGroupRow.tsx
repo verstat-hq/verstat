@@ -7,6 +7,7 @@ import type { RowGroup } from "../virtual/types.js";
 export interface VirtualListGroupRowProps<THeader> {
 	group: RowGroup<THeader>;
 	index: number;
+	/** Where the header stands in the body, px; of a sticky copy, where its section does. */
 	top: number;
 	height: number;
 	setSize: number;
@@ -20,6 +21,11 @@ export interface VirtualListGroupRowProps<THeader> {
 	 * and tabbing get the real header.
 	 */
 	stickyTop?: number;
+	/**
+	 * The height of the section of a sticky copy, px: the copy sticks inside it, and at its end the
+	 * header of the next group pushes the copy out.
+	 */
+	sectionHeight?: number;
 }
 
 /** The indent per level of nesting, px. */
@@ -43,6 +49,7 @@ function VirtualListGroupRowInner<THeader>({
 	onToggle,
 	content,
 	stickyTop,
+	sectionHeight,
 }: VirtualListGroupRowProps<THeader>): React.ReactElement {
 	const { t } = useTranslation("ui");
 	const Chevron = collapsed ? ChevronRight : ChevronDown;
@@ -62,38 +69,55 @@ function VirtualListGroupRowInner<THeader>({
 	const frame =
 		"flex h-full w-full min-w-0 items-center gap-1 text-left font-semibold text-on-surface text-sm";
 	const padding = { paddingLeft: 16 + group.depth * INDENT, paddingRight: 16 };
+	const box = "border-outline-variant border-b bg-surface-container-lowest";
+	const body = onToggle ? (
+		<button
+			type="button"
+			tabIndex={sticky ? -1 : undefined}
+			aria-expanded={sticky ? undefined : !collapsed}
+			className={cn(
+				frame,
+				"cursor-pointer focus-visible:outline-2 focus-visible:outline-primary focus-visible:-outline-offset-2",
+			)}
+			style={padding}
+			onClick={() => onToggle(group.key)}
+		>
+			{inner}
+		</button>
+	) : (
+		<div className={frame} style={padding}>
+			{inner}
+		</div>
+	);
+
+	if (sticky) {
+		return (
+			// The section lies over the rows of its group, and only the copy in it takes the pointer.
+			<li
+				aria-hidden
+				className="pointer-events-none absolute inset-x-0 z-10"
+				style={{ top, height: sectionHeight }}
+			>
+				<div
+					data-vt-index={index}
+					className={cn(box, "pointer-events-auto sticky")}
+					style={{ top: stickyTop, height }}
+				>
+					{body}
+				</div>
+			</li>
+		);
+	}
 
 	return (
 		<li
-			aria-hidden={sticky || undefined}
-			aria-setsize={sticky ? undefined : setSize}
-			aria-posinset={sticky ? undefined : index + 1}
+			aria-setsize={setSize}
+			aria-posinset={index + 1}
 			data-vt-index={index}
-			className={cn(
-				"inset-x-0 border-outline-variant border-b bg-surface-container-lowest",
-				sticky ? "sticky z-10" : "absolute",
-			)}
-			style={sticky ? { top: stickyTop, height } : { top, height }}
+			className={cn(box, "absolute inset-x-0")}
+			style={{ top, height }}
 		>
-			{onToggle ? (
-				<button
-					type="button"
-					tabIndex={sticky ? -1 : undefined}
-					aria-expanded={sticky ? undefined : !collapsed}
-					className={cn(
-						frame,
-						"cursor-pointer focus-visible:outline-2 focus-visible:outline-primary focus-visible:-outline-offset-2",
-					)}
-					style={padding}
-					onClick={() => onToggle(group.key)}
-				>
-					{inner}
-				</button>
-			) : (
-				<div className={frame} style={padding}>
-					{inner}
-				</div>
-			)}
+			{body}
 		</li>
 	);
 }
