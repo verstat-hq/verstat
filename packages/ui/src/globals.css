@@ -467,6 +467,8 @@ html.dark,
 	[data-press="item"] > [data-press-layer],
 	:not([data-press]) > [data-press-layer] {
 		z-index: 2;
+		/* Safari before 27 draws it under the pinned cells once the wave is over and nothing in it moves. */
+		will-change: opacity;
 	}
 
 	/* The cell that holds the layer of its row, where the row itself can't: `src/press/row.ts`. */

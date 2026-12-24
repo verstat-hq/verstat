@@ -329,6 +329,21 @@ describe("a row of a table", () => {
 		expect(layer?.style.inset).toBe("0px -100px 0px -100px");
 		rects.mockRestore();
 	});
+
+	it("leaves the layer to the row that holds it from inside its borders, as in Safari 27", () => {
+		const row = setup();
+		row.style.borderTopWidth = row.style.borderBottomWidth = "1px";
+		const rects = vi.spyOn(Element.prototype, "getBoundingClientRect");
+		rects.mockImplementation(function (this: Element) {
+			return this === row ? rect(20, 100, 300, 40) : rect(20, 101, 300, 38);
+		});
+
+		fireEvent.pointerDown(screen.getByText("Price"), mouse);
+		const layer = layerOf(screen.getByText("Price"));
+		expect(layer?.dataset.pressInCell).toBeUndefined();
+		expect(layer?.style.inset).toBe("-1px 0px -1px 0px");
+		rects.mockRestore();
+	});
 });
 
 describe("the innermost element", () => {

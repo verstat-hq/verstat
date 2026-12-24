@@ -68,7 +68,7 @@ A mouse and the keyboard are answered at once in every kind.
 
 ### Settings in CSS
 
-- `--press-inset` moves the edge of the answer, as `inset` does: `[--press-inset:-0.25rem_-0.5rem]` takes it 4 px above and below, and 8 px to the sides of an element that is no wider than its text.
+- `--press-inset` moves the edge of the answer, as `inset` does: `[--press-inset:-0.25rem_-0.5rem]` takes it 4 px above and below, and 8 px to the sides of an element that is no wider than its text. A row of a table keeps to its own edges.
 - An element with `pressable()` is `position: relative`, in the base layer of Tailwind: a utility such as `absolute` or `sticky` wins over it.
 
 ## What answers
