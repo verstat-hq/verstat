@@ -254,12 +254,18 @@ export function SegmentedControlInner<T extends Record<string, unknown> = Record
 	let hasAttachedActiveRef = false;
 
 	return (
+		// biome-ignore lint/a11y/useAriaPropsSupportedByRole: `aria-required` goes only with the role `radiogroup`, which takes it
 		<div
 			ref={containerRef}
 			id={controlId}
 			role={isMulti ? "group" : "radiogroup"}
 			aria-disabled={effectiveDisabled}
-			aria-describedby={formFieldCtx?.helperId}
+			aria-required={(!isMulti && formFieldCtx?.required) || undefined}
+			// A group takes no `aria-required`: the asterisk of the label describes it instead.
+			aria-describedby={
+				[isMulti && formFieldCtx?.requiredId, formFieldCtx?.helperId].filter(Boolean).join(" ") ||
+				undefined
+			}
 			className={cn(
 				"bg-surface-container-highest/60 p-1 rounded-control border border-outline-variant/30 transition-colors",
 				containerLayoutClasses,

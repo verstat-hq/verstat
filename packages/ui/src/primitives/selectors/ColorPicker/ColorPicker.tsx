@@ -231,6 +231,7 @@ const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(
 			"aria-haspopup": "dialog" as const,
 			"aria-controls": isOpen ? popoverId : undefined,
 			"aria-invalid": hasError || undefined,
+			"aria-required": required || formFieldContext?.required || undefined,
 			"aria-describedby": effectiveHelperId,
 			disabled: effectiveDisabled,
 			className: triggerClassName,

@@ -270,6 +270,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
 					placeholder={placeholder}
 					enterKeyHint={enterKeyHint}
 					aria-invalid={hasError || undefined}
+					aria-required={required || formFieldContext?.required || undefined}
 					aria-describedby={describedBy}
 					className={cn(
 						textareaVariants({ variant, size }),

@@ -51,7 +51,7 @@ import { FormField } from "@verstat/ui";
 
 ### useFormField
 
-A control inside a `FormField` reads `id`, `hasError`, `disabled` and `helperId` from the context of its parent; outside one, `useFormField()` gives `null`:
+A control inside a `FormField` reads `id`, `hasError`, `disabled`, `helperId` and `required` from the context of its parent; outside one, `useFormField()` gives `null`:
 
 ```tsx
 import { formatErrorMessage, useFormField } from "@verstat/ui";
@@ -61,16 +61,20 @@ function CustomInput(props) {
   const id = props.id ?? formField?.id;
   const hasError = Boolean(formatErrorMessage(props.errorMessage)) || formField?.hasError;
 
-  return <input id={id} aria-invalid={hasError} {...props} />;
+  return (
+    <input id={id} aria-invalid={hasError} aria-required={formField?.required} {...props} />
+  );
 }
 ```
+
+The asterisk is only for the eye: a control tells a screen reader that it is required by `aria-required`, and the controls of the kit do it themselves. Not by `required` of HTML, which makes the browser check the form with messages of its own. A role that takes no `aria-required`, such as `group`, is described by the asterisk, which is named "Required field": put `formField.requiredId` into its `aria-describedby`.
 
 ## Properties
 
 | Property | Type | Default | Meaning |
 |---|---|---|---|
 | `label` | `string` | — | The label of the field |
-| `required` | `boolean` | `false` | A required field: adds the red asterisk `*` |
+| `required` | `boolean` | `false` | A required field: adds the red asterisk `*` to the label, and the control tells a screen reader |
 | `helperText` | `string` | — | A hint under the field |
 | `errorMessage` | `string \| string[]` | — | The text of an error. Its presence is the state of error: a string, or the strings of an array joined by commas, in red under the field, in place of the hint |
 | `disabled` | `boolean` | `false` | The disabled state |

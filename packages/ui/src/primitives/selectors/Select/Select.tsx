@@ -664,6 +664,7 @@ function Select<T extends Record<string, unknown>>({
 		"aria-haspopup": "listbox" as const,
 		"aria-controls": isOpen ? listboxId : undefined,
 		"aria-invalid": hasError || undefined,
+		"aria-required": required || formFieldContext?.required || undefined,
 		"aria-busy": loading || undefined,
 		"aria-describedby": effectiveHelperId,
 		disabled: effectiveDisabled,

@@ -159,6 +159,7 @@ export function RadioGroupInner<T extends Record<string, unknown> = Record<strin
 			id={groupId}
 			role="radiogroup"
 			aria-disabled={effectiveDisabled}
+			aria-required={formFieldCtx?.required || undefined}
 			aria-describedby={formFieldCtx?.helperId}
 			className={cn(
 				"flex transition-colors",

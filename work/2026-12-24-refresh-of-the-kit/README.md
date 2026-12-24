@@ -21,13 +21,18 @@ The maintainer's words of 2026-12-24, retold:
 
 - After the trial, of the answer to a press: all three ways in the kit, a wave by default, of medium strength by default.
 
-- Of the defects of finding 3: fix the focus that is lost after a window closes, the disabled picker that can be cleared, the button in a cell that opens the row, and the sheet that tells of its end before its animation. A form with no way out but saving is the mistake of who uses the kit, so it goes into the rules for projects, not into the code. The pickers that don't open from the keyboard and by their icons, and `required`, are to be shown first. A release comes next, and the rest after it.
+- Of the defects of finding 3: fix the focus that is lost after a window closes, the disabled picker that can be cleared, the button in a cell that opens the row, and the sheet that tells of its end before its animation. A form with no way out but saving is the mistake of who uses the kit, so it goes into the rules for projects, not into the code. The pickers that don't open from the keyboard and by their icons, and `required`, are to be shown first. Shown, they were to be fixed too. A release comes next, and the rest after it.
 
 Out of this task until the maintainer decides: any change of the code of the kit but the answer to a press, with the clickable card, and the defects named above.
 
 ## Where it stands
 
-The research and the audit are done, and the first part of the work, the answer to a press, is in the kit since 2026-12-24 ([0060](../../docs/decisions/0060-answer-to-a-press.md)). Of the second part, the defects of finding 3, all are fixed since the same day but two: the pickers that don't open from the keyboard, nor by their icons on a desktop, and `required`, which doesn't reach the field. These two are shown to the maintainer and wait for their word. The other parts wait for the maintainer. In force are [0045](../../docs/decisions/0045-design-system.md), a design system after Material Design 3, and [0048](../../docs/decisions/0048-input-and-gestures.md).
+The research and the audit are done, and the first part of the work, the answer to a press, is in the kit since 2026-12-24 ([0060](../../docs/decisions/0060-answer-to-a-press.md)). The second part, the defects of finding 3, is done the same day; the form that can only be saved became a rule for projects. The other parts wait for the maintainer.
+
+Seen while the defects were fixed, and not fixed:
+
+- The label of a group of choices, `RadioGroup`, `CheckboxGroup` and `SegmentedControl`, isn't its name for a screen reader: `htmlFor` names only a field, not a `div`. It needs `aria-labelledby`.
+- In the layout of a phone, the focus stays outside an open `BottomSheet`: with a keyboard connected, Tab goes over the page under it. In force are [0045](../../docs/decisions/0045-design-system.md), a design system after Material Design 3, and [0048](../../docs/decisions/0048-input-and-gestures.md).
 
 - The research: [design systems](../../docs/research/design-systems/README.md), with the trial of three looks, and [the answer to a press](../../docs/research/press-feedback.md), with the measurements of the kit.
 - The state of the kit, element by element: [the audit](../../docs/research/kit-audit.md).

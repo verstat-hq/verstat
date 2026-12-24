@@ -105,6 +105,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
 		const errorText = formatErrorMessage(errorMessage);
 		const hasError = Boolean(errorText) || (formFieldContext?.hasError ?? false);
 		const effectiveDisabled = disabled || (formFieldContext?.disabled ?? false);
+		const isRequired = required || formFieldContext?.required;
 
 		const helperTextContent = errorText || helperText;
 		const effectiveHelperId = helperTextContent
@@ -204,6 +205,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
 						className,
 					)}
 					aria-invalid={hasError || undefined}
+					aria-required={isRequired || undefined}
 					aria-describedby={effectiveHelperId}
 					{...props}
 				/>

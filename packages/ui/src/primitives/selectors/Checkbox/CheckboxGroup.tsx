@@ -154,7 +154,10 @@ export function CheckboxGroupInner<T extends Record<string, unknown> = Record<st
 			id={groupId}
 			role="group"
 			aria-disabled={effectiveDisabled}
-			aria-describedby={formFieldCtx?.helperId}
+			// A group takes no `aria-required`: the asterisk of the label describes it instead.
+			aria-describedby={
+				[formFieldCtx?.requiredId, formFieldCtx?.helperId].filter(Boolean).join(" ") || undefined
+			}
 			className={cn(
 				"flex transition-colors",
 				orientation === "vertical"

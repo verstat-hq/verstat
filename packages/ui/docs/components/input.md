@@ -51,7 +51,7 @@ import { Search, X } from "@verstat/ui/icons";
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | The size of the field: 32, 40 or 48 px high |
 | `type` | `string` | `"text"` | The type of the field; `password` adds the eye |
 | `label` | `string` | — | The label of the field |
-| `required` | `boolean` | `false` | Shows the red asterisk `*` of a required field |
+| `required` | `boolean` | `false` | A required field: the red asterisk `*` at the label, and `aria-required` on the field |
 | `helperText` | `string` | — | A hint under the field |
 | `errorMessage` | `string \| string[]` | — | The text of an error, a string or an array of strings; its presence is the state of error |
 | `leadingIcon` | `ReactNode` | — | An icon on the left |

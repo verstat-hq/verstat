@@ -10,7 +10,7 @@ export interface FormFieldProps {
 	/** The label of the field */
 	label?: string;
 
-	/** Whether the field is required (adds a red asterisk *) */
+	/** Whether the field is required: adds a red asterisk * for the eye, and tells a screen reader */
 	required?: boolean;
 
 	/** A hint under the field */
@@ -53,6 +53,13 @@ interface FormFieldContextValue {
 	helperId?: string;
 	hasError: boolean;
 	disabled?: boolean;
+	/** The control marks itself by `aria-required`: the asterisk is only for the eye. */
+	required?: boolean;
+	/**
+	 * The asterisk, named "Required field". For `aria-describedby` of a control whose role takes no
+	 * `aria-required`, such as a group of checkboxes.
+	 */
+	requiredId?: string;
 }
 
 const FormFieldContext = createContext<FormFieldContextValue | null>(null);
@@ -100,9 +107,10 @@ export function FormField({
 
 	// The value of the context stays one and the same while its content doesn't change: otherwise
 	// every control inside would re-render on any render of the wrapper.
+	const requiredId = required && label ? `${fieldId}-required` : undefined;
 	const contextValue = useMemo<FormFieldContextValue>(
-		() => ({ id: fieldId, helperId, hasError, disabled }),
-		[fieldId, helperId, hasError, disabled],
+		() => ({ id: fieldId, helperId, hasError, disabled, required, requiredId }),
+		[fieldId, helperId, hasError, disabled, required, requiredId],
 	);
 
 	return (
@@ -123,6 +131,9 @@ export function FormField({
 						{label}
 						{required && (
 							<span
+								id={requiredId}
+								role="img"
+								aria-label={t("formField.required")}
 								className="text-error font-bold"
 								title={t("formField.required")}
 								aria-hidden="true"

@@ -201,7 +201,7 @@ export function SwitchInner({
 				role="switch"
 				aria-checked={effectiveChecked === null ? "mixed" : effectiveChecked}
 				aria-disabled={effectiveDisabled}
-				aria-required={required || undefined}
+				aria-required={required || formFieldCtx?.required || undefined}
 				checked={effectiveChecked === true}
 				disabled={effectiveDisabled}
 				readOnly
