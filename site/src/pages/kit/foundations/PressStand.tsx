@@ -21,6 +21,7 @@ import { ShowcasePanel } from "../../../showcase/ShowcasePanel";
 import { StandHeader } from "../../../showcase/StandHeader";
 import { StandNotes } from "../../../showcase/StandNotes";
 import laptop from "./press/laptop.svg";
+import { TableRows } from "./press/TableRows";
 import { DocumentLink } from "./shared/DocumentLink";
 
 // The sample is code, one for both languages: the setting of a product, and an element of its own.
@@ -248,6 +249,10 @@ export default function PressStand(): React.ReactElement {
 
 			<ShowcasePanel title={t("press.rows.title")} lead={t("press.rows.lead")}>
 				<ScrolledRows />
+			</ShowcasePanel>
+
+			<ShowcasePanel title={t("press.table.title")} lead={t("press.table.lead")}>
+				<TableRows />
 			</ShowcasePanel>
 
 			<ShowcasePanel title={t("press.kinds.title")} lead={t("press.kinds.lead")}>

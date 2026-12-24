@@ -1,5 +1,6 @@
 import { getPressConfig, type PressEffect } from "./config.js";
 import { isOwnControl, rememberSelection } from "./controls.js";
+import { isTableRow, putIntoRow } from "./row.js";
 
 /**
  * What the pressed element is. The kinds differ in when they answer a finger, and in whether they
@@ -63,6 +64,8 @@ const WAVE_START = 22;
 /** One press, from the pointer or the key down to its answer fading out. */
 interface Press {
 	target: HTMLElement;
+	/** What was pressed in it: the element under the pointer, or the one that has the focus. */
+	node: EventTarget | null;
 	/** By a pointer, which may turn out to scroll or to drag; a press from the keyboard can't. */
 	byPointer: boolean;
 	/** Where it was pressed, in the coordinates of the window. */
@@ -125,6 +128,7 @@ function onPointerDown(event: PointerEvent): void {
 
 	const press: Press = {
 		target,
+		node: event.target,
 		byPointer: true,
 		x: event.clientX,
 		y: event.clientY,
@@ -183,6 +187,7 @@ function onKeyDown(event: KeyboardEvent): void {
 	const { left, top, width, height } = target.getBoundingClientRect();
 	current = {
 		target,
+		node: event.target,
 		byPointer: false,
 		x: left + width / 2,
 		y: top + height / 2,
@@ -225,12 +230,12 @@ function isInScroll(target: HTMLElement): boolean {
  * The layer goes first, not last: the spacing of Tailwind, `space-y-*` and `divide-*`, goes by the
  * last child, and what stands above it, such as a button on a card, comes after it. React doesn't
  * know of the layer and doesn't touch it; when it replaces the content of the element, the layer
- * goes with it, and nothing else depends on it.
+ * goes with it, and nothing else depends on it. In a row of a table the layer goes first in a cell.
  */
 function show(press: Press): void {
 	window.clearTimeout(press.wait);
 	press.wait = undefined;
-	const { target } = press;
+	const { target, node } = press;
 	const { effect, strength } = getPressConfig();
 	const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 
@@ -240,7 +245,8 @@ function show(press: Press): void {
 	const ink = document.createElement("span");
 	ink.style.opacity = String(OPACITY[strength]);
 	layer.append(ink);
-	target.prepend(layer);
+	if (isTableRow(target)) putIntoRow(layer, target, node);
+	else target.prepend(layer);
 	if (layer.dataset.pressLayer === "wave") spread(ink, layer, press);
 
 	press.shown = {

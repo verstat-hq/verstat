@@ -56,6 +56,9 @@ Not chosen: one look for every product; `active:` in each component; a hook or a
 - What is pressed is seen at once on a phone, and every press in a product feels the same.
 - A new component of the kit, and an element of a product that is pressed, gets the answer by one call. One that forgets it doesn't answer, and no test of the kit can tell it in a product: the digest of the kit asks for it.
 - The answer is a layer that the listeners put into the pressed element as its first child for less than a second, outside of React. It takes no place, but a selector such as `:first-child` counts it.
+- In a row of a table the layer goes into a cell. In the row itself, where it stood at first, a browser puts a cell around it, though it is out of the flow: the columns moved at every press, and in Safari of iOS 26.5 and 27.0 some stayed moved after it. Safari before 27 also doesn't let a row hold what is positioned in it, so there the place of the layer is counted from the cell.
+- A button stretched over a card by a pseudo-element, a common way around the card that was a button, can't take `pressable()`: `position: relative` takes the stretched area away. The card itself is what a product uses instead.
+- The ring of the focus of an interactive `Card` is a layer inside its edges, since a row of `VirtualList` cut a ring around it down to its corners.
 - An element that is pressed gets `position: relative`, in the base layer, so that a utility of position wins over it.
 - The classes of `buttonVariants`, `iconButtonVariants`, `cardVariants` and `ACCENT_VARIANTS` have no pressed state any more: whoever puts them on an element of their own adds `pressable()`.
 - `ref` of an interactive `Card` is the card, and not what takes the focus.

@@ -460,9 +460,18 @@ html.dark,
 		outline: none;
 	}
 
-	/* Over the pinned cells of a table, whose level is 1, as its highlight of a row is. */
-	[data-press="item"] > [data-press-layer] {
+	/*
+	 * Over the pinned cells of a table, whose level is 1, as its highlight of a row is. The second one
+	 * is the layer of a `<tr>`, which lies in one of its cells: every other lies in what is pressed.
+	 */
+	[data-press="item"] > [data-press-layer],
+	:not([data-press]) > [data-press-layer] {
 		z-index: 2;
+	}
+
+	/* The cell that holds the layer of its row, where the row itself can't: `src/press/row.ts`. */
+	:has(> [data-press-in-cell]) {
+		position: relative;
 	}
 
 	[data-press-layer] > span {

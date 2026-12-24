@@ -49,6 +49,8 @@ import { pressable } from "@verstat/ui";
 - **No `active:` class beside it:** a pressed state of the element's own doubles the answer, and is lost on a short touch.
 - **On the element that is pressed itself,** the one with `onClick`, and with the radius of its own: the answer keeps to its corners.
 - **An element without a role is still not a button.** `pressable` gives the look only: the role, the focus and the keyboard are the element's own, as before.
+- **A row of a `<table>` too:** `<tr onClick={open} {...pressable("item")}>`. The whole row answers, its pinned cells included, and the columns stay where they are.
+- **Not a button stretched over its card** by a pseudo-element, as by `after:absolute after:inset-0`. With `pressable()` the button is `position: relative`, so what is stretched shrinks to the button itself, and the rest of the card is no longer pressed. Such a card is `<Card interactive onClick>`, without the stretched button: `node_modules/@verstat/ui/docs/components/card.md`.
 - The classes of `buttonVariants`, `iconButtonVariants` and `cardVariants`, put on an element of your own, bring no answer: add `pressable()`. `Button` and `Card` with `asChild` bring it to the child.
 
 ### The kinds
@@ -91,10 +93,11 @@ In an element of your own, the utility `select-text` lets one part of it be sele
 
 ## How it works
 
-One set of listeners on the document, put there by the first element that calls `pressable()`, finds the element by its attribute `data-press`, and puts a layer into it, `<span aria-hidden data-press-layer>`, as its first child, for about half a second. React doesn't know of the layer. What follows from it:
+One set of listeners on the document, put there by the first element that calls `pressable()`, finds the element by its attribute `data-press`, and puts a layer into it, `<span aria-hidden data-press-layer>`, as its first child, for about half a second. A row of a table takes only cells, so there the layer goes into one of its cells, and covers the row from it. React doesn't know of the layer. What follows from it:
 
 - The answer needs nothing in the code of the element, and works in a list of any length, since a row carries no handler.
 - The element may hold any content. What is positioned in it, such as a badge, stays above the layer; the rest is under it.
 - A selector that counts children, such as `:first-child`, sees the layer while it is there. `space-y-*` and `divide-*` of Tailwind don't.
 - An `<input>` and an `<img>` can't hold a layer: give the attribute to the label or the button around them.
+- In a row of a table whose every cell cuts what goes past its edges, as `truncate` does, only the pressed cell answers in Safari before 27, and in any browser when every cell is positioned too, as by `relative`. To have the whole row answer, cut the text in an element inside the cell.
 - In a test with a DOM, the layer comes and goes by timers, and changes neither the text nor the accessible name of the element.

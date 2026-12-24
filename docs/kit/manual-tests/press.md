@@ -1,6 +1,6 @@
 ---
 type: guide
-description: The checklist of manual testing of the answer to a press — the three effects and the three strengths, a scroll that lights nothing, a card with buttons of its own, a row of the table with pinned columns, the keyboard, reduced motion, and a phone in a hand — on its stand and on the stands of the components. Read before changing packages/ui/src/press/ or the styles of data-press, or when checking the answer by hand.
+description: The checklist of manual testing of the answer to a press — the three effects and the three strengths, a scroll that lights nothing, a card with buttons of its own, a row of the table with pinned columns and a row of an ordinary table, the keyboard with the ring of a card in a list, reduced motion, and a phone in a hand — on its stand and on the stands of the components. Read before changing packages/ui/src/press/ or the styles of data-press, or when checking the answer by hand.
 ---
 
 # The answer to a press — the checklist of manual testing
@@ -28,6 +28,8 @@ The document: [the answer to a press](../../../packages/ui/docs/press.md). Why i
 | 15 | With a mouse, double-click a button, a segment, the label of a field, the value of `Select` and the head of a column of `Table`; then drag from a heading of the page across the buttons under it | No word of theirs is marked, and the drag marks the text around them only |
 | 16 | With a mouse, double-click a word on the card, then drag across it, then click on the marked text | The word is marked, the drag doesn't press the card, and the click does |
 | 17 | Hold a finger on the card, on a button of the card and on a row for two seconds | Nothing is marked, and no menu of the system comes |
+| 18 | In «Рядки таблиці» (Rows of a table), press a row on its first cell and on another one; on a phone, scroll the table sideways and press again. In Safari before 27 too | The whole row answers, the pinned cell too, and nothing outside of it; no column moves, neither during the press nor after it |
+| 19 | On the stand of `Card`, with a keyboard, go over «Клікабельні картки у списку» (Clickable cards in a list) by `Tab`, in the light and in the dark theme | The ring is seen whole on every card, on all four sides |
 
 What a test in code holds — when the answer comes and goes, which element gives it, the setting — is in `packages/ui/src/press/press.test.tsx`, and that every button of the kit has it, in `packages/ui/test/press.test.ts`.
 
@@ -38,11 +40,14 @@ What a test in code holds — when the answer comes and goes, which element give
 - **Case 7 to 9:** the card was a button around its content: a press of a button on it pressed the card too, and `Enter` on that button pressed only the card.
 - **Case 9:** the page that scrolled to the focused card cut the answer short: a scroll doesn't end a press from the keyboard.
 - **Case 13:** the wave was counted from the tab, while the layer of an underlined tab is wider than it, and the wave didn't reach its right edge.
+- **Case 18:** the layer stood in the `<tr>` itself, and a browser put a cell around it: the columns moved at every press, and in Safari some stayed moved after it. In Safari 26.5 the layer also covered the box around the table instead of the row.
+- **Case 19:** the ring went around the card, and the row of the list cut it: only its corners were seen.
 
 Passed on 2026-12-24 on the build of the site, not yet on a phone in a hand:
 
 - in Safari of iOS 27.0 on the simulator: cases 4, 5, 7 and 17, case 1 on a button, case 8 on the three dots and one more button, all with the wave;
 - in Chrome with the emulation of a phone and of a mouse: cases 1, 2 on a button, 4, 5, 7–9, 11, 12, 15 and 16, the button in a cell of case 12 left out, and the tabs and the modules of case 13;
-- not run: cases 3, 6, 10 and 14, and the swipe of case 13; the strengths of case 3 are held by a test in code.
+- not run: cases 3, 6, 10 and 14, and the swipe of case 13; the strengths of case 3 are held by a test in code;
+- cases 18 and 19, later on that day: on the stands in Chrome, at 1280 and 375 px, by a mouse, a touch and `Tab`; and on a page made for the check, in Chrome and in Safari of iOS 26.5 and 27.0 on the simulator. There 17 tables were measured before, during and after a press — scrolled sideways, pinned at both ends, with collapsed borders, with every cell positioned or cut — and the ring was looked at in both themes, on cards in a list and out of it, with pictures at their edges, a positioned one too.
 
 In the same emulation every kind of pressed element on the stands was pressed and compared with itself at rest: 85 of 98 changed visibly within 50 to 100 ms, against 33 of 95 within 200 ms before. The other 13 are fields, labels of fields, plain links, and options whose panel had closed before their turn.

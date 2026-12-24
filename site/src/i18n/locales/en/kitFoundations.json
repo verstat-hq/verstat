@@ -190,6 +190,15 @@
 			"lead": "On a phone, scroll the list with a finger: the rows stay as they are. A touch without a scroll is answered, however short.",
 			"row": "Record {{number}}"
 		},
+		"table": {
+			"title": "Rows of a table",
+			"lead": "An ordinary `<table>` of a product, with `pressable(\"item\")` on each `<tr>`. The whole row answers, the pinned column too, and the columns stay where they are.",
+			"model": "Model",
+			"screen": "Screen",
+			"cores": "Cores",
+			"weight": "Weight, kg",
+			"year": "Year"
+		},
 		"kinds": {
 			"title": "The kinds",
 			"lead": "Elements made without a component of the kit. The kind says when an element answers, and whether it shrinks with `squeeze`.",

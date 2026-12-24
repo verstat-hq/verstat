@@ -251,6 +251,86 @@ describe("an item of what scrolls", () => {
 	});
 });
 
+/**
+ * Written after a defect: the layer stood in the row itself, where a browser puts a cell around it,
+ * and the columns moved at every press. The tests hold where the layer goes; that the columns stay is
+ * seen in a browser only, by case 18 of the checklist.
+ */
+describe("a row of a table", () => {
+	const CELLS = ["Name", "Price", "Stock"];
+	const setup = (style: (index: number) => React.CSSProperties = () => ({})) => {
+		render(
+			<table>
+				<tbody>
+					<tr data-testid="row" style={{ color: "rgb(1, 2, 3)" }} {...pressable("item")}>
+						{CELLS.map((cell, index) => (
+							<td key={cell} style={style(index)}>
+								{cell}
+							</td>
+						))}
+					</tr>
+				</tbody>
+			</table>,
+		);
+		return screen.getByTestId("row");
+	};
+	const cellOfLayer = () => document.querySelector("[data-press-layer]")?.parentElement;
+	const rect = (left: number, top: number, width: number, height: number) =>
+		new DOMRect(left, top, width, height);
+
+	it("takes the layer into the cell that was pressed, in the color of the row", () => {
+		const row = setup((index) => (index === 1 ? { color: "red" } : {}));
+
+		fireEvent.pointerDown(screen.getByText("Price"), mouse);
+		expect(layerOf(row)).toBeNull();
+		expect(cellOfLayer()).toBe(screen.getByText("Price"));
+		expect(layerOf(screen.getByText("Price"))?.style.color).toBe("rgb(1, 2, 3)");
+		expect(row.children).toHaveLength(CELLS.length);
+
+		fireEvent.pointerUp(row, mouse);
+		vi.advanceTimersByTime(1000);
+		expect(layers()).toBe(0);
+	});
+
+	it("takes it into a cell that is seen and isn't positioned, from the keyboard too", () => {
+		// The last one by its word: happy-dom doesn't know that a cell is `static` without it.
+		const styles: React.CSSProperties[] = [
+			{ display: "none" },
+			{ position: "sticky" },
+			{ position: "static" },
+		];
+		const row = setup((index) => styles[index] ?? {});
+
+		fireEvent.pointerDown(screen.getByText("Price"), mouse);
+		expect(cellOfLayer()).toBe(screen.getByText("Stock"));
+		fireEvent.pointerUp(row, mouse);
+		vi.advanceTimersByTime(1000);
+
+		fireEvent.keyDown(row, { key: "Enter" });
+		expect(cellOfLayer()).toBe(screen.getByText("Stock"));
+	});
+
+	it("covers the row by a cell that cuts nothing where the row doesn't hold the layer, as in Safari before 27", () => {
+		const row = setup((index) => ({ overflowX: index === 1 ? "visible" : "hidden" }));
+		const rects = vi.spyOn(Element.prototype, "getBoundingClientRect");
+		rects.mockImplementation(function (this: Element) {
+			if (this === row) return rect(20, 100, 300, 40);
+			const layer = this as HTMLElement;
+			if (layer.dataset.pressLayer === undefined) return rect(0, 0, 0, 0);
+			// Around the table until the cell holds it, then over the cell.
+			return layer.dataset.pressInCell === undefined
+				? rect(0, 0, 400, 600)
+				: rect(120, 100, 100, 40);
+		});
+
+		fireEvent.pointerDown(screen.getByText("Name"), mouse);
+		const layer = layerOf(screen.getByText("Price"));
+		expect(layer?.dataset.pressInCell).toBe("");
+		expect(layer?.style.inset).toBe("0px -100px 0px -100px");
+		rects.mockRestore();
+	});
+});
+
 describe("the innermost element", () => {
 	it("answers alone: a button on a card, and not the card", () => {
 		render(
