@@ -1,7 +1,7 @@
 ---
 type: task
 description: The refresh of the kit, @verstat/ui, which the maintainer opened on 2026-12-24 — what they asked, what the audit and the measurements of the kit found, the parts of the work with a proposed order, what a project should be told about building on the kit, and the questions that wait for the maintainer. Nothing of it is decided yet. Read before working on the look of the kit, its answer to a press, its missing components or its guidance for projects.
-branch: main
+branch: refresh-ui
 snapshot: main@cdeb99e 2026-12-24
 related: [docs/research/design-systems/README.md, docs/research/press-feedback.md, docs/research/kit-audit.md, docs/decisions/0045-design-system.md, docs/decisions/0048-input-and-gestures.md, docs/kit/making-a-component.md]
 ---
@@ -27,12 +27,14 @@ Out of this task until the maintainer decides: any change of the code of the kit
 
 ## Where it stands
 
-The research and the audit are done, and the first part of the work, the answer to a press, is in the kit since 2026-12-24 ([0060](../../docs/decisions/0060-answer-to-a-press.md)). The second part, the defects of finding 3, is done the same day; the form that can only be saved became a rule for projects. The other parts wait for the maintainer.
+The research and the audit are done, and the first part of the work, the answer to a press, is in the kit since 2026-12-24 ([0060](../../docs/decisions/0060-answer-to-a-press.md)). The second part, the defects of finding 3, is done the same day; the form that can only be saved became a rule for projects. The other parts wait for the maintainer. In force are [0045](../../docs/decisions/0045-design-system.md), a design system after Material Design 3, and [0048](../../docs/decisions/0048-input-and-gestures.md).
+
+Both parts are released in 0.2.0, on 2026-12-24. Since 2026-12-25 the work goes on in the branch `refresh-ui`, in a working copy of its own beside the repository, because other packages are moved into the framework in `main` at the same time. The maintainer decided so. The branch is pushed, and joins `main`, only on their word; proposed is to join it part by part, each once they have seen it.
 
 Seen while the defects were fixed, and not fixed:
 
 - The label of a group of choices, `RadioGroup`, `CheckboxGroup` and `SegmentedControl`, isn't its name for a screen reader: `htmlFor` names only a field, not a `div`. It needs `aria-labelledby`.
-- In the layout of a phone, the focus stays outside an open `BottomSheet`: with a keyboard connected, Tab goes over the page under it. In force are [0045](../../docs/decisions/0045-design-system.md), a design system after Material Design 3, and [0048](../../docs/decisions/0048-input-and-gestures.md).
+- In the layout of a phone, the focus stays outside an open `BottomSheet`: with a keyboard connected, Tab goes over the page under it.
 
 - The research: [design systems](../../docs/research/design-systems/README.md), with the trial of three looks, and [the answer to a press](../../docs/research/press-feedback.md), with the measurements of the kit.
 - The state of the kit, element by element: [the audit](../../docs/research/kit-audit.md).
