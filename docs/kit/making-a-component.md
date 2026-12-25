@@ -1,6 +1,6 @@
 ---
 type: guide
-description: How a component of the kit, @verstat/ui, is made in this repository — the boundary by the four questions first; the anatomy, for which one looks in Vuetify first, the parts of a component, their names and their paddings, with the three parts of the windows and where they depart from it; the prohibitions, from the roles of the kit instead of raw colors and radii, texts from the props or the kit's dictionary, no outer margin, semantics and a touch area of 44 px, native attributes and forwardRef, one component to a file, the portal of a panel inside a modal, the content of a product shown as it is, to the cursor that says what will happen; the folders, the steps, with a check on content that isn't yours, a sample component, and its document, checklist and stand. Read before adding a component to the kit or changing one.
+description: How a component of the kit, @verstat/ui, is made in this repository — the boundary by the four questions first; the anatomy, for which one looks in Vuetify first, the parts of a component, their names and their paddings, with the three parts of the windows and where they depart from it; the prohibitions, from the roles of the kit instead of raw colors and radii, texts from the props or the kit's dictionary, no outer margin, semantics and a touch area of 44 px, native attributes and forwardRef, one component to a file, the portal of a panel inside a modal, the content of a product shown as it is, the cursor that says what will happen, to a component built of the parts the kit has, never of copies of them; the folders, the steps, with a check on content that isn't yours, a sample component, and its document, checklist and stand. Read before adding a component to the kit or changing one.
 related: [docs/kit/README.md, docs/kit/stands.md, docs/finishing-a-task.md, docs/package-boundaries.md, docs/decisions/0034-strings-of-the-kit.md, docs/decisions/0043-package-boundaries.md, docs/decisions/0045-design-system.md, docs/decisions/0058-own-logo-of-a-product.md]
 ---
 
@@ -90,6 +90,12 @@ Where the windows depart from Vuetify:
     - Set it yourself: Tailwind 4 leaves an arrow over a `<button>`, which had a hand in Tailwind 3, and `pressable()` sets no cursor.
     - It is the cursor of what the mouse is over, so check the middle of the element and its edges: a child or a layer over it may have a cursor of its own.
     - `pointer-events-none` on a disabled element takes its cursor away too: the mouse sees what is under it. The native `disabled` already keeps a button and a field from a press; where something else has to be held off, hold it off in the handler.
+12. **A component is built of the parts the kit has.** Where it needs something the kit already makes — a button, a number by a name, a track of segments, the panel and the rows of a menu, a field, a spinner — it takes that part, and draws no copy of it with classes of its own ([0045](../decisions/0045-design-system.md#the-components)).
+    - Look before you write: `packages/ui/src/index.ts` names every public component, and `packages/ui/docs/components/` says what each one does.
+    - A part that lacks something is mended itself: a size, a variant or a prop goes into the part, and everything built of it gets it.
+    - A part the kit doesn't have yet, and which something else in the kit draws too, becomes one: made once, and taken by both. It is exported to projects only if they need it.
+    - Where a part can't stand whole, as a button inside a button can't, share its look, by its `cva` variants or a role of the CSS, and say why in a comment.
+    - Copies made before the rule are still in the kit: row 12 of [the look of the kit](../research/look-of-the-kit.md) names them. They are no example to follow.
 
 ## The folders
 
@@ -115,8 +121,8 @@ A component's directory holds the component, `<Component>.tsx`, its export, `ind
 ## The steps
 
 1. Ask the four questions, and choose the place: a primitive in its category of `primitives/`, a component that joins primitives with the settings of the kit in `components/`, a part of the shell in `layout/`.
-2. Choose its roles: its radius by what it is, its colors.
-3. Write the component with `forwardRef`, `cva` and the roles; its `index.ts`, which exports it with its types; and its tests.
+2. Find what it is made of among the parts the kit has, and choose its roles: its radius by what it is, its colors.
+3. Write the component of those parts, with `forwardRef`, `cva` and the roles; its `index.ts`, which exports it with its types; and its tests.
 4. Export it from the root of the kit, `packages/ui/src/index.ts`, with its types. Icons stay in their own entry, `@verstat/ui/icons`.
 5. Give its texts: the props, or a section of the kit's dictionary in every language it ships.
 6. Write its description, `packages/ui/docs/components/<name>.md`, `type: component`, by the template of the method, `packages/method/templates/documents/component.md`: its purpose, its examples, its properties, its variants; then run `verstat map`.
