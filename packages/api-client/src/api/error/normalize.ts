@@ -11,8 +11,12 @@ import { ApiError } from "./api-error.js";
  *  1. a refusal in the form of the contract, `{ error: { code, message, details } }`;
  *  2. an HTTP answer in another form, such as a page of HTML that a proxy gives for 401, 403, 404
  *     or 5xx;
- *  3. a failure without an answer: a cancelled request (`AbortError`), a limit of time that ran out
- *     (`TimeoutError`), a broken network (`TypeError`).
+ *  3. a failure without a proper answer: a cancelled request (`AbortError`), a limit of time that
+ *     ran out (`TimeoutError`), a broken network (`TypeError`), a success whose body isn't JSON
+ *     (`SyntaxError`).
+ *
+ * The third level goes by the name of the exception, so it is the same for a client of a project
+ * that brings nothing to one form itself.
  *
  * What was thrown stays in `cause`. The code can't tell a mistake in the code of the application
  * from a broken network, as both throw a `TypeError`; the cause has the stack that can.
@@ -59,8 +63,10 @@ async function failureOf(
 		return { code: TransportErrorCode.Timeout, message: "Request timed out" };
 	}
 
-	// Levels 1 and 2: there is an HTTP answer.
-	if (res) {
+	// Levels 1 and 2: the server refused. With a success it is the exception that tells what happened
+	// to its body, and not the status.
+	const isRefusal = res !== undefined && !(res.ok && err);
+	if (isRefusal) {
 		if (res.status === 401) onUnauthorized?.();
 
 		const envelope = await readJsonEnvelope(res);
@@ -77,11 +83,20 @@ async function failureOf(
 		return { ...fromHttpStatus(res), status: res.status };
 	}
 
-	// Level 3: the network failed, and there is no answer: `fetch` throws a TypeError.
+	// Level 3: the network failed, before an answer or in the middle of its body: a TypeError.
 	if (err instanceof TypeError || isNamed(err, "TypeError")) {
 		return {
 			code: TransportErrorCode.NetworkError,
 			message: messageOf(err) || "Network request failed",
+		};
+	}
+
+	// Level 3: the answer came whole, and `response.json()` couldn't read it.
+	if (isNamed(err, "SyntaxError")) {
+		return {
+			code: TransportErrorCode.BadResponse,
+			message: messageOf(err) || "The answer is not JSON",
+			status: res?.status,
 		};
 	}
 

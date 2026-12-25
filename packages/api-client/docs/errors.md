@@ -20,10 +20,11 @@ It is the hooks that bring an error to this form, by `normalizeApiError`, and no
 | the same, 404 | `ROUTE_NOT_FOUND` |
 | the same, 504 | `TIMEOUT` |
 | the same, any other status from 500 up | `NETWORK_ERROR` |
-| no answer at all: the network is broken, or CORS forbids the request | `NETWORK_ERROR` |
+| no answer, or one that broke off midway: the network is broken, or CORS forbids the request | `NETWORK_ERROR` |
 | the request was cancelled | `ABORTED` |
 | a limit of time ran out, such as that of `AbortSignal.timeout()` | `TIMEOUT` |
-| anything else: another status, a success whose body isn't JSON, an exception | `INTERNAL_ERROR` |
+| a success whose body isn't JSON, such as a page of a proxy, or no body at all | `BAD_RESPONSE` |
+| anything else: another status, another exception | `INTERNAL_ERROR` |
 
 What to do with an error is said by its three flags:
 
@@ -77,9 +78,10 @@ A person changes a filter twice, and the answers may come in the other order. Ev
 
 ## A mistake in the code looks like a failure too
 
-An exception in `mapEntity`, in a client of your own or in the address of a collection comes the same way as a refusal: into the state and into the channel, and not into the console as an unhandled one. Two things to know while you look for a reason:
+An exception in `mapEntity`, in a client of your own or in the address of a collection comes the same way as a refusal: into the state and into the channel, and not into the console as an unhandled one. Three things to know while you look for a reason:
 
 - **`TypeError` means a broken network,** since `fetch` throws it, so "Cannot read properties of undefined" in `mapEntity` is a `NETWORK_ERROR`. `error.cause` tells them apart: it is the exception itself, and its stack leads to the line.
+- **`SyntaxError` means an answer that isn't JSON,** in the same way: a `JSON.parse` of your own that fails is a `BAD_RESPONSE`.
 - **`INTERNAL_ERROR` without `status`** never came from the server: a nested collection was read without its parent, a read-only one was written into, or the owner of the data wasn't known.
 
 Write the error itself into the log of `onError`, with its `cause`, as above. The `message` alone says that something is undefined, and not where; and the stack of the `ApiError` leads only to the place where it was made.

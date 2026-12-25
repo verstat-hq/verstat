@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 
 import { act, renderHook } from "@testing-library/react";
-import { ErrorCode, TransportErrorCode } from "@verstat/contract";
+import { TransportErrorCode } from "@verstat/contract";
 import { catalogFixture } from "@verstat/contract/testing";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { useEntity } from "../../hooks/index.js";
@@ -96,15 +96,14 @@ describe("a failure of the network reaches the application", () => {
 	/**
 	 * The worst case: the status is a success, and the body isn't JSON. `response.json()` throws
 	 * AFTER `ok` has been checked, so the way isn't the one above.
-	 *
-	 * It is `INTERNAL_ERROR` now. The contract has a code for it, `TransportErrorCode.BadResponse`,
-	 * and nothing gives it. The test holds what happens, and not what should.
 	 */
-	it("the status is a success and the body isn't JSON: INTERNAL_ERROR", async () => {
+	it("the status is a success and the body isn't JSON: BAD_RESPONSE", async () => {
 		const { report, error } = await readList(() => Promise.resolve(htmlResponse(200)));
 
-		expect(report?.error.code).toBe(ErrorCode.Internal);
-		expect(error?.code).toBe(ErrorCode.Internal);
+		expect(report?.error.code).toBe(TransportErrorCode.BadResponse);
+		expect(error?.code).toBe(TransportErrorCode.BadResponse);
+		expect(error?.status).toBe(200);
+		expect(error?.isRetryable).toBe(false);
 	});
 
 	it("each of them has a message that isn't empty, and the context of the operation", async () => {

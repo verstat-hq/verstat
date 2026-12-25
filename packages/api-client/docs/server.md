@@ -35,7 +35,7 @@ The order in which files are loaded doesn't matter: a collection takes the clien
 
 **What the server has to do:**
 
-- answer every success with `{ data, meta }` in JSON, a deletion too: `{ "data": { "success": true }, "meta": {} }`. A 204 without a body is read as a failure, `INTERNAL_ERROR`, though the record is deleted;
+- answer every success with `{ data, meta }` in JSON, a deletion too: `{ "data": { "success": true }, "meta": {} }`. A 204 without a body is read as a failure, `BAD_RESPONSE`, though the record is deleted;
 - answer a refusal with `{ error: { code, message, details } }`: `node_modules/@verstat/contract/docs/errors.md`. A page of a proxy in its place is understood by its status;
 - on another address than the application, allow it by CORS: its exact address in `Access-Control-Allow-Origin`, `Access-Control-Allow-Credentials: true`, the header `Content-Type`, and the methods, `QUERY` among them.
 

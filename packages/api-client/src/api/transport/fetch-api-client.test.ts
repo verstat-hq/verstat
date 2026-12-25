@@ -80,11 +80,35 @@ describe("a success whose body never comes whole", () => {
 		});
 	});
 
+	it("a connection that broke off is NETWORK_ERROR: the body isn't wrong, it is lost", async () => {
+		failMidway(new TypeError("terminated"));
+
+		await expect(client.get("/api/orders")).rejects.toMatchObject({
+			code: TransportErrorCode.NetworkError,
+			isRetryable: true,
+		});
+	});
+
 	it("a limit of time that ran out is TIMEOUT", async () => {
 		failMidway(new DOMException("", "TimeoutError"));
 
 		await expect(client.get("/api/orders")).rejects.toMatchObject({
 			code: TransportErrorCode.Timeout,
+		});
+	});
+});
+
+describe("a success whose body isn't JSON", () => {
+	it.each([
+		["a page of HTML", new Response("<!doctype html>", { status: 200 })],
+		["an answer without a body", new Response(null, { status: 204 })],
+	])("is BAD_RESPONSE with its status: %s", async (_, response) => {
+		vi.stubGlobal("fetch", async () => response);
+		const client = new FetchApiClient({ baseUrl: "http://api.test" });
+
+		await expect(client.del("/api/orders/o1")).rejects.toMatchObject({
+			code: TransportErrorCode.BadResponse,
+			status: response.status,
 		});
 	});
 });
