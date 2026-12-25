@@ -24,14 +24,12 @@ export function ValueDisplay({
 
 	return (
 		<div className="border-t border-outline-variant px-5 py-3">
-			<p className="text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-2">
-				{t("value")}
-			</p>
+			<p className="text-caption font-semibold text-on-surface-variant mb-2">{t("value")}</p>
 			<div className="rounded-control bg-surface-container px-4 py-3 font-mono text-sm text-on-surface overflow-x-auto">
 				{entries.map(([key, val]) => (
 					<div key={key} className="flex gap-1">
-						<span className="text-primary/80">{key}</span>
-						<span className="text-outline">:</span>
+						<span className="text-primary">{key}</span>
+						<span className="text-on-surface-variant">:</span>
 						<span
 							className={
 								typeof val === "string"

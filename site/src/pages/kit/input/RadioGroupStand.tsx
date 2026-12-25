@@ -21,11 +21,11 @@ function ValueDisplay({
 }): React.ReactElement {
 	return (
 		<div className="px-3 py-2 rounded-control bg-surface-container text-xs font-mono text-on-surface-variant">
-			<span className="text-on-surface-variant/60 mr-1.5">value:</span>
+			<span className="text-on-surface-variant mr-1.5">value:</span>
 			<span
 				className={
 					value === null || value === undefined
-						? "text-on-surface-variant/40 italic"
+						? "text-on-surface-variant italic"
 						: "text-primary font-bold"
 				}
 			>

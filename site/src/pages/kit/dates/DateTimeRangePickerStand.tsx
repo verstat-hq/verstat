@@ -29,7 +29,7 @@ function ValueDisplay({ value }: { value: Period }): React.ReactElement {
 	if (isSemanticPeriod(value)) {
 		return (
 			<div className="px-3 py-2 rounded-control bg-surface-container text-xs font-mono text-on-surface-variant overflow-x-auto">
-				<span className="text-on-surface-variant/60 mr-1.5">period:</span>
+				<span className="text-on-surface-variant mr-1.5">period:</span>
 				<span className="text-primary font-bold">"{value}"</span>
 			</div>
 		);
@@ -37,14 +37,14 @@ function ValueDisplay({ value }: { value: Period }): React.ReactElement {
 	return (
 		<div className="px-3 py-2 rounded-control bg-surface-container text-xs font-mono text-on-surface-variant overflow-x-auto space-y-0.5">
 			<div>
-				<span className="text-on-surface-variant/60 mr-1.5">start:</span>
-				<span className={value ? "text-primary font-bold" : "text-on-surface-variant/40 italic"}>
+				<span className="text-on-surface-variant mr-1.5">start:</span>
+				<span className={value ? "text-primary font-bold" : "text-on-surface-variant italic"}>
 					{value?.[0] ?? "null"}
 				</span>
 			</div>
 			<div>
-				<span className="text-on-surface-variant/60 mr-1.5">end:</span>
-				<span className={value ? "text-primary font-bold" : "text-on-surface-variant/40 italic"}>
+				<span className="text-on-surface-variant mr-1.5">end:</span>
+				<span className={value ? "text-primary font-bold" : "text-on-surface-variant italic"}>
 					{value?.[1] ?? "null"}
 				</span>
 			</div>

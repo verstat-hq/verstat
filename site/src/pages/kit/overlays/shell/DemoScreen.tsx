@@ -22,9 +22,7 @@ export function DemoScreen({ workspaces, location }: DemoScreenProps): React.Rea
 	return (
 		<div className="space-y-4">
 			<div>
-				<p className="font-semibold text-on-surface-variant text-xs uppercase tracking-wider">
-					{workspace?.label}
-				</p>
+				<p className="font-semibold text-on-surface-variant text-caption">{workspace?.label}</p>
 				<p className="font-semibold text-lg text-on-surface">
 					{[module?.label, tab?.label].filter(Boolean).join(" · ")}
 				</p>

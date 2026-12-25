@@ -28,11 +28,7 @@ function textOf(value: unknown): string {
 export function CodeBlock({ label, code, value, className }: CodeBlockProps): React.ReactElement {
 	return (
 		<div className="min-w-0">
-			{label && (
-				<p className="mb-2 font-semibold text-on-surface-variant text-xs uppercase tracking-wider">
-					{label}
-				</p>
-			)}
+			{label && <p className="mb-2 font-semibold text-on-surface-variant text-caption">{label}</p>}
 			<pre
 				className={cn(
 					"overflow-auto rounded-control bg-surface-container px-4 py-3 font-mono text-on-surface text-sm",
