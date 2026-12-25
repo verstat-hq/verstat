@@ -40,6 +40,7 @@ Seen while the defects were fixed, and not fixed:
 
 - The label of a group of choices, `RadioGroup`, `CheckboxGroup` and `SegmentedControl`, isn't its name for a screen reader: `htmlFor` names only a field, not a `div`. It needs `aria-labelledby`.
 - In the layout of a phone, the focus stays outside an open `BottomSheet`: with a keyboard connected, Tab goes over the page under it.
+- A search in `Select` lays rows over one another when their heights differ, as with captions on some of the items only: by 16 px in the kit as it is. The virtualizer remembers a height by the number of a row, and after a search the number belongs to another item. It needs `getItemKey` by the value of the item; tried in the sketch, the rows stand right. With names that wrap, heights will differ always, so section 11 can't go into the code without it.
 
 - The research: [design systems](../../docs/research/design-systems/README.md), with the trial of three looks, and [the answer to a press](../../docs/research/press-feedback.md), with the measurements of the kit.
 - The state of the kit, element by element: [the audit](../../docs/research/kit-audit.md).
@@ -69,7 +70,7 @@ The sections are the rows of [the look of the kit](../../docs/research/look-of-t
 | 8. Side panel | approved, 2026-12-25: it lies on the ground without a border; the active item is raised, with the color on its icon only, and a stroke marks the active tab; the header of a workspace is a quiet label, a hairline in the collapsed panel; 14 and 13 px; `aria-current` on the active item. With one correction, for the whole kit and made a rule at their word: the cursor always says what will happen, [rule 11](../../docs/kit/making-a-component.md#the-prohibitions). The sketch follows it; in the code of the kit twelve components don't yet, row 8 of the analysis names them. Asked whether to mend the code at once, they chose section 9 first |
 | 9. Focus | approved, 2026-12-25: one outline for everything, 2 px of the main color; with a gap of 2 px around what stands by itself, on the border of a field, inwards in rows, segments and items; red in a field with an error |
 | 10. Disabled | approved, 2026-12-25: what is pressed fades, to .45 and once; words and values stay readable, with a contrast of 4.5 or more, the value of a field on a grey ground without a border; what is checked stays checked; the cursor is `not-allowed`, now in [rule 11](../../docs/kit/making-a-component.md#the-prohibitions) |
-| 11. Floating panels | waits |
+| 11. Floating panels | approved, 2026-12-25: one panel, one row and one way to appear for every menu, the list of `Select` among them; the chosen row has a check and no fill; a sheet on a phone, as before. With their notes on `Select`: a line of search over the rows, rows of two and three lines, and icons. So a long name wraps to two lines, with a caption of one under it, instead of being cut; the icon and the check stand at the first line. An icon of an item is a new property of `Select`, for the code. They said they may come back to it |
 | 12. Repeats | waits |
 | 13. Motion | waits |
 | 14. Font | waits |
