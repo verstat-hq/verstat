@@ -63,7 +63,7 @@ export function MobileSubTabBar({
 	return (
 		<div
 			className={cn(
-				"w-full shrink-0 border-b border-outline-variant/40 bg-surface/90 backdrop-blur-md select-none touch-pan-x",
+				"w-full shrink-0 bg-ground/90 backdrop-blur-md select-none touch-pan-x",
 				isUnderline
 					? "pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))]"
 					: "py-1.5 pr-[max(0.75rem,env(safe-area-inset-right))] pl-[max(0.75rem,env(safe-area-inset-left))]",
@@ -74,9 +74,7 @@ export function MobileSubTabBar({
 				aria-label={t("nav.moduleTabs")}
 				className={cn(
 					"flex w-full items-center overflow-x-auto no-scrollbar",
-					isUnderline
-						? "gap-6"
-						: "gap-1 rounded-pill bg-surface-container-highest/60 p-1 border border-outline-variant/30",
+					isUnderline ? "gap-6" : "gap-1 rounded-pill bg-track p-1",
 					className,
 				)}
 			>
@@ -100,10 +98,10 @@ export function MobileSubTabBar({
 												: "text-on-surface-variant hover:text-on-surface",
 										)
 									: cn(
-											"rounded-pill px-3 py-1.5 text-xs font-semibold transition-all duration-200",
+											"rounded-pill px-3 py-1.5 text-xs font-semibold",
 											isActive
-												? "bg-surface text-primary font-bold shadow-elevation-1 dark:bg-surface-container-high dark:text-primary"
-												: "text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low/50",
+												? "bg-track-chosen text-on-surface font-semibold shadow-control"
+												: "text-on-surface-variant hover:text-on-surface",
 										),
 							)}
 						>

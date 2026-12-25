@@ -90,7 +90,7 @@ export function FormSection({
 
 	const heading = (title || description) && (
 		<div className="flex flex-col gap-1">
-			{title && <h3 className="text-base font-semibold text-on-surface">{title}</h3>}
+			{title && <h3 className="font-title text-card-title text-on-surface">{title}</h3>}
 			{description && <p className="text-sm text-on-surface-variant">{description}</p>}
 		</div>
 	);
@@ -114,10 +114,9 @@ export function FormSection({
 				<summary
 					{...pressable("item")}
 					className={cn(
-						"flex cursor-pointer list-none items-center gap-2 rounded-[inherit] px-3 py-2",
+						"flex list-none items-center gap-2 rounded-[inherit] px-3 py-2",
 						"text-sm font-semibold text-on-surface-variant select-none",
 						"group-open:text-on-surface",
-						"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
 					)}
 				>
 					{/* The arrow is decoration, not meaning: `details` itself announces the state. */}

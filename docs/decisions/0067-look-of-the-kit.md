@@ -37,12 +37,14 @@ The page has a role of its own, `ground`, slightly tinted by the main color. Wha
 A product gives one color, `--md-brand`. The kit derives from it the main color with its container, the ground, the greys, the borders, the selection, and all of them for the dark theme.
 
 - A color too light for a white text on it, or for being a text itself, is darkened, so a yellow becomes brown on a button. One that is dark enough stays exactly as given. The measure is the luminance, not the lightness of oklch, which let bright greens through at 3.8:1.
-- Any role can still be set by hand, `--md-primary` among them: what is derived follows it.
+- Any role can still be set by hand. The ground, the greys, the borders and the shadows follow `--md-primary`, also when it is set by hand; its container, the second color and the main color of the dark theme follow `--md-brand`, so a product sets the brand first.
 - The tones of a status, the colors of charts, and paper with ink don't follow the color of a product.
 
 ### 3. The shadows
 
 Three, by meaning: `shadow-panel` for what lies on the ground, `shadow-menu` for what floats over a panel, `shadow-window` for a window. Each is a hairline and a soft shadow downwards. In the dark theme a shadow is hardly seen, so what floats is also lighter, `raised`. Under the pointer an element changes its color, never its level.
+
+The edge of a control that stands out isn't a level, and has two roles of its own: `shadow-control`, for an outlined button, the chosen segment and the thumb of a slider, and `shadow-control-filled`, for a filled button.
 
 ### 4. The text
 
@@ -110,7 +112,7 @@ A kit of its own on Radix UI and Tailwind CSS 4; colors, radii and shadows only 
 
 - A product gives one color and gets a whole palette in both themes. One that sets its greys and surfaces by hand keeps them, and sees the new look only where it stops setting them.
 - What a product draws on `bg-surface` as its page becomes a white panel: its page is `bg-ground` now.
-- The derived colors are relative colors of CSS. By the data of MDN, whole support begins with Chrome 122, Safari 18 and Firefox 128. Tailwind CSS 4 itself asks for Chrome 111, Safari 16.4 and Firefox 128, so the kit now needs newer Chrome and Safari than Tailwind does.
+- The derived colors are relative colors of CSS. The kit registers them by `@property`, so that a script that reads a role, as the chart on its canvas does, gets a color and not a formula. By the data of MDN, whole support begins with Chrome 122, Safari 18 and Firefox 128. Tailwind CSS 4 itself asks for Chrome 111, Safari 16.4 and Firefox 128, so the kit now needs newer Chrome and Safari than Tailwind does.
 - A nested scope can't change the palette by `--md-brand` alone: `--color-*` are resolved on the root of the document.
 - A product that relied on the default font and wants to keep it loads Nunito Sans itself, with its weights.
 - The old names of the shadows, `shadow-elevation-1` to `-5`, and of the curves keep working, and give the nearest new value, so that no product loses a shadow without a word.

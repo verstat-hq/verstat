@@ -76,7 +76,12 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
 							<span
 								// biome-ignore lint/a11y/noNoninteractiveTabindex: a disabled button drops out of the tab order, and there is nowhere else to learn from the keyboard why it is not available
 								tabIndex={0}
-								className={cn("inline-flex cursor-not-allowed", triggerClassName)}
+								// The element lets the pointer through: in some browsers a disabled button swallows
+								// its events, and the wrapper would never learn of a hover over it.
+								className={cn(
+									"inline-flex cursor-not-allowed rounded-control *:pointer-events-none",
+									triggerClassName,
+								)}
 								// Radix closes the tooltip on a press; for a disabled element, the press is
 								// exactly the question "why can't I", on a phone especially.
 								onClick={(event) => {
@@ -98,7 +103,7 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
 							collisionPadding={8}
 							className={cn(
 								"z-50 max-w-64 rounded-compact px-2 py-1",
-								"bg-on-surface text-xs font-medium text-surface shadow-elevation-2",
+								"bg-on-surface text-xs font-medium text-surface shadow-menu",
 								"animate-in fade-in-0 zoom-in-95",
 								"data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
 								className,

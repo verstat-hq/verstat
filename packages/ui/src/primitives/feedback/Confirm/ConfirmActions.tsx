@@ -36,7 +36,7 @@ export function ConfirmActions({
 				onClick={onConfirm}
 				className={cn(
 					tone === "danger" &&
-						"bg-error text-on-error hover:bg-error/90 focus-visible:outline-error",
+						"bg-error text-on-error not-disabled:not-aria-disabled:hover:bg-error/90 focus-visible:outline-error",
 				)}
 			>
 				{confirmLabel}

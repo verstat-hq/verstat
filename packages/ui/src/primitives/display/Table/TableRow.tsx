@@ -71,7 +71,7 @@ function TableRowInner<TRow>({
 				data-vt-col={position}
 				className={cn(
 					"flex min-w-0 items-center overflow-hidden border-outline-variant border-b bg-surface text-on-surface text-sm",
-					"group-hover/row:bg-surface-container-low group-data-[active=true]/row:bg-surface-container",
+					"group-hover/row:bg-surface-hover group-data-[active=true]/row:bg-surface-selected",
 					ALIGN_CLASS[column.align ?? "start"],
 				)}
 				style={{
@@ -89,7 +89,7 @@ function TableRowInner<TRow>({
 		<div
 			key="filler"
 			aria-hidden
-			className="border-outline-variant border-b bg-surface group-hover/row:bg-surface-container-low group-data-[active=true]/row:bg-surface-container"
+			className="border-outline-variant border-b bg-surface group-hover/row:bg-surface-hover group-data-[active=true]/row:bg-surface-selected"
 			style={{ gridColumnStart: fillerAt + 1, gridRowStart: 1 }}
 		/>,
 	);
@@ -104,7 +104,7 @@ function TableRowInner<TRow>({
 			aria-level={level}
 			data-vt-index={index}
 			data-active={isActive}
-			className="group/row absolute left-0 grid cursor-default focus-visible:outline-2 focus-visible:outline-primary focus-visible:-outline-offset-2"
+			className="group/row absolute left-0 grid"
 			style={{ top, height, width: "var(--vt-row-w)", gridTemplateColumns: "var(--vt-cols)" }}
 		>
 			{cells}

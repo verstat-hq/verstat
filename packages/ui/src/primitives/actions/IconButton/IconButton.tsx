@@ -21,14 +21,12 @@ const iconButtonVariants = cva(
 		"relative inline-flex items-center justify-center shrink-0",
 		// The rounding is the same token as in `Button`, `Input` and `Select`: a round
 		// button next to a rectangular one is exactly "two buttons from different systems".
-		"rounded-control cursor-pointer transition-all duration-200",
-		"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
-		"disabled:opacity-[0.38] disabled:pointer-events-none",
-		"aria-disabled:opacity-[0.38] aria-disabled:pointer-events-none",
-		// A pseudo-element extends the area of a press to 44 px: the visible size belongs
-		// to the design and must match the height of `Button` in a row, while the 44×44
-		// requirement is about the finger, not the pixels of the picture. The
-		// pseudo-element is out of the flow, so it doesn't move the layout.
+		"rounded-control transition-colors",
+		"disabled:opacity-disabled aria-disabled:opacity-disabled",
+		// Under a finger a pseudo-element extends the area of a press to 44 px: the visible size
+		// belongs to the design and must match the height of `Button` in a row, while the 44×44
+		// requirement is about the finger, not the pixels of the picture. The pseudo-element is
+		// out of the flow, so it doesn't move the layout. Under a mouse it is the button itself.
 		"before:absolute before:left-1/2 before:top-1/2",
 		"before:-translate-x-1/2 before:-translate-y-1/2 before:content-['']",
 	].join(" "),
@@ -36,13 +34,14 @@ const iconButtonVariants = cva(
 		variants: {
 			variant: {
 				...ACCENT_VARIANTS,
-				standard: "text-on-surface-variant bg-transparent hover:bg-on-surface/8",
+				standard:
+					"text-on-surface-variant bg-transparent not-disabled:not-aria-disabled:hover:bg-on-surface/8",
 			},
 			size: {
-				sm: "size-8 before:size-11",
-				md: "size-10 before:size-11",
-				// 48 already has its 44: nothing to add.
-				lg: "size-12 before:size-12",
+				sm: "size-control-sm before:size-touch",
+				md: "size-control before:size-touch",
+				// It is higher than 44 already: nothing to add.
+				lg: "size-control-lg before:size-full",
 			},
 		},
 		defaultVariants: {
@@ -80,7 +79,7 @@ export interface IconButtonProps
 	 */
 	icon: LucideIcon;
 
-	/** Height: sm 32 · md 40 · lg 48 — the same scale as `Button`. */
+	/** The size, by the hand, the same as of `Button`: `ControlSize`. */
 	size?: ControlSize;
 
 	/** A spinner instead of the icon; the click is blocked. */

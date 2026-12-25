@@ -29,8 +29,8 @@ import { DocumentLink } from "./shared/DocumentLink";
  */
 
 // The sample is code, not translated: a role and its pair, as a component writes them.
-const USAGE_SAMPLE = `// A surface, the text on it, and a status on a container of its own.
-<section className="rounded-container border border-outline-variant bg-surface-container-low p-4">
+const USAGE_SAMPLE = `// A panel, the text on it, and a status on a container of its own.
+<section className="rounded-container bg-surface p-4 shadow-panel">
   <h3 className="text-on-surface">{title}</h3>
   <p className="text-on-surface-variant">{text}</p>
   <span className="rounded-pill bg-warning-container px-2 text-on-warning-container">
@@ -88,6 +88,9 @@ export default function ColorsStand(): React.ReactElement {
 	// A call for each key: a key glued from the identifier of a group would hide from a search of the
 	// dictionary. The type wants the text of every group.
 	const groups: Record<ColorGroupId, { title: string; lead: string }> = {
+		page: { title: t("colors.groups.page.title"), lead: t("colors.groups.page.lead") },
+		info: { title: t("colors.groups.info.title"), lead: t("colors.groups.info.lead") },
+		signal: { title: t("colors.groups.signal.title"), lead: t("colors.groups.signal.lead") },
 		primary: { title: t("colors.groups.primary.title"), lead: t("colors.groups.primary.lead") },
 		secondary: {
 			title: t("colors.groups.secondary.title"),
@@ -129,7 +132,9 @@ export default function ColorsStand(): React.ReactElement {
 			{COLOR_GROUPS.map((group) => (
 				<section key={group.id} className="space-y-3">
 					<div>
-						<h3 className="text-lg font-semibold text-on-surface">{groups[group.id].title}</h3>
+						<h3 className="font-title text-window-title text-on-surface">
+							{groups[group.id].title}
+						</h3>
 						<p className="text-sm text-on-surface-variant">
 							<InlineText text={groups[group.id].lead} />
 						</p>

@@ -1,13 +1,17 @@
 {
 	"colors": {
 		"title": "Colors",
-		"lead": "The MD3 semantic palette with the framework's neutral defaults — a product overrides it with its own. Every color has a light and a dark variant.",
+		"lead": "The roles of color of the kit. A product gives one color, and the main color, the quieter ones, the ground and the greys are derived from it; here they come from the neutral default of the framework. Every role has a light and a dark value.",
 		"theme": {
 			"light": "Light",
 			"dark": "Dark"
 		},
 		"textSample": "Aa",
 		"groups": {
+			"page": {
+				"title": "The page and its panels",
+				"lead": "`ground` is the page, `surface` a panel on it, `raised` what floats over a panel, such as a menu; each panel has a color of its row under the pointer, and `surface` a chosen one too. `track` is the track of a segmented switch, and `track-chosen` the chosen segment on it."
+			},
 			"primary": {
 				"title": "Primary",
 				"lead": "The main color of the product."
@@ -30,15 +34,15 @@
 			},
 			"warning": {
 				"title": "Warning",
-				"lead": "A warning, such as a deadline that is close, not something broken; the container is the background of a card."
+				"lead": "A warning, such as a deadline that is close, not something broken."
 			},
-			"surface": {
-				"title": "Surface",
-				"lead": "The background, and its dimmer and brighter forms."
+			"info": {
+				"title": "Information",
+				"lead": "An information, neither good nor bad."
 			},
-			"surfaceContainer": {
-				"title": "Containers",
-				"lead": "The surfaces of containers on the background, from the lowest to the highest."
+			"signal": {
+				"title": "Signal",
+				"lead": "The number on an icon that calls for attention: the same red in both themes."
 			},
 			"onSurface": {
 				"title": "Text on a surface",
@@ -47,6 +51,14 @@
 			"outline": {
 				"title": "Outline",
 				"lead": "`outline` is the border of a control, such as a field or a checkbox; `outline-variant` is for dividers and the other borders, the default border of the kit."
+			},
+			"surfaceContainer": {
+				"title": "Blocks inside a panel",
+				"lead": "The steps of Material Design 3: `surface-container` and the two after it are greyer than a panel. The last one, with `on-surface-variant`, is the neutral tone of a status."
+			},
+			"surface": {
+				"title": "Other forms of the background",
+				"lead": "A dimmer and a brighter form of the background."
 			},
 			"scrim": {
 				"title": "Scrim",
@@ -67,7 +79,7 @@
 		},
 		"usage": {
 			"title": "How a role is used",
-			"utilities": "A role is a color of Tailwind, so every utility of color takes it: `bg-<role>`, `text-<role>`, `border-<role>`, `fill-<role>`, `stroke-<role>`, `ring-<role>`. Its value is the variable `--md-<role>`, which the palette of a product sets.",
+			"utilities": "A role is a color of Tailwind, so every utility of color takes it: `bg-<role>`, `text-<role>`, `border-<role>`, `fill-<role>`, `stroke-<role>`, `ring-<role>`. Its value is the variable `--md-<role>`, which is derived from the color of a product, and which a product may set by hand.",
 			"pairs": "Text and icons on a role take its `on-` role: `text-on-primary` on `bg-primary`, `text-on-primary-container` on `bg-primary-container`, `text-on-surface` on a surface and on its containers.",
 			"opacity": "A role with an opacity, such as `bg-primary/10`, is still a role.",
 			"values": "The values on this page are read from its CSS as it opens: the neutral default of the kit, since the site has no palette of its own."
@@ -80,62 +92,81 @@
 	},
 	"shapeAndType": {
 		"title": "Shape and type",
-		"lead": "The radii and the shadows of the kit by their roles, its font and the sizes of its text, and the curves of its motion. Every value here is read from the CSS of the page.",
+		"lead": "The radii, the shadows and the sizes of the kit by their roles, its font and its text, and its motion. Every value here is read from the CSS of the page.",
 		"radii": {
 			"title": "Radii",
-			"lead": "Four roles of the shape of a component. A product may set each of them with its variable.",
-			"control": "What is entered or pressed: `Button`, `Input`, `Select`, `Switch`, `PhoneInput`.",
-			"container": "Surfaces and containers: `Card`, `Modal`, `BottomSheet`, `Alert`, `Popover`. 12 px in the layout of a phone and 16 px in that of a desktop: narrow the window of a desktop below 768 px, and the value follows.",
-			"compact": "Chips and tooltips: `Chip`, `Tooltip`.",
+			"lead": "Five roles of the shape of a component. A product may set each of them with its variable.",
+			"control": "What is entered or pressed: `Button`, `Input`, `Select`, `PhoneInput`.",
+			"container": "Surfaces and containers: `Card`, `Modal`, `BottomSheet`, `Alert`.",
+			"menu": "What goes around controls 4 px from its edge: `Popover`, the list of `Select`, the track of `SegmentedControl`.",
+			"compact": "Small plates: `Chip`, `Tooltip`, the box of `Checkbox`.",
 			"pill": "Circles, dots and pills, whose ends are half-circles: `Radio`, `Switch`, `Badge`."
 		},
 		"shadows": {
 			"title": "Shadows",
-			"lead": "The five levels of elevation of Material Design 3, each set by its variable in both themes. Here they are in the theme of the site: switch it, and they change."
+			"lead": "Three heights and two edges of a control, each set by its variable in both themes. Here they are in the theme of the site: switch it, and they change.",
+			"panel": "A card or another panel that lies on the page.",
+			"menu": "What opens over the page: a menu, a popover, a tooltip.",
+			"window": "A window over everything: a modal, a side drawer, a bottom sheet.",
+			"control": "Not a height but the edge of a control: an outlined button, the chosen segment.",
+			"controlFilled": "The same for a filled button."
+		},
+		"controls": {
+			"title": "Sizes of a control",
+			"lead": "Three heights. Under a finger they are bigger than under a mouse, by themselves: open this page on a phone, and the values follow.",
+			"sm": "In a dense place: a row, a toolbar.",
+			"md": "By default.",
+			"lg": "The main action of a screen."
 		},
 		"font": {
 			"title": "Font",
-			"lead": "Nunito Sans Variable by default, then the font of the system. A product sets its own, and loads it.",
-			"variable": "The font of the kit is the variable `--font-sans`, which the utility `font-sans` and the body of the page take."
+			"lead": "Onest Variable by default, then the font of the system. A product sets its own, and loads it.",
+			"variable": "The font of the kit is the variable `--font-sans`, which the utility `font-sans` and the body of the page take. Titles take `--font-title`, the same font until a product gives another."
 		},
 		"scale": {
-			"title": "Sizes of text",
-			"lead": "The kit has no type scale of its own: its components take six sizes of Tailwind.",
-			"textXs": "The small size of a control, `sm`; the texts under a field, badges, tooltips and the headers of a table.",
-			"textSm": "The standard size of a control, `md`; the text of cards, alerts, dialogs, lists and tables.",
-			"textBase": "The large size of a control, `lg`; the titles of a card and of a section of a form. On a phone no field is smaller, or iOS would zoom into it.",
-			"textLg": "The titles of `Modal`, `BottomSheet` and `SideDrawer`; the small `Logo`.",
-			"textXl": "The medium `Logo`.",
-			"text2xl": "The large `Logo`."
+			"title": "Text",
+			"lead": "Six sizes by their use, each with its line and its weight.",
+			"pageTitle": "The title of a page: smaller on a desktop than on a phone.",
+			"windowTitle": "The title of a window: `Modal`, `BottomSheet`, `SideDrawer`.",
+			"cardTitle": "The title of a card or of a section of a form.",
+			"body": "Text, and the words of a control. A field on a phone writes at 16 px, or iOS would zoom into it.",
+			"caption": "A hint, a caption, the head of a column.",
+			"counter": "A number in a counter or a badge: the smallest text there is."
 		},
 		"weights": {
 			"title": "Weights",
-			"lead": "The weights the components take, from the variable font: from the normal one to the extra bold."
+			"lead": "Lighter than those of Tailwind: Onest looks heavier than most fonts at the same number."
 		},
 		"motion": {
 			"title": "Motion",
-			"lead": "The curves of easing of Material Design 3. Press the button, and every dot moves along its curve.",
+			"lead": "Three durations and two curves. Press the button, and every dot moves by its own; the curves are slowed down here to be seen.",
 			"play": "Play",
-			"standard": "Most transitions.",
-			"standardDecelerate": "What comes onto the screen.",
-			"standardAccelerate": "What leaves the screen.",
-			"emphasized": "Large, expressive transitions.",
-			"emphasizedDecelerate": "Emphasized, slowing down at the end: `BottomSheet` comes in with it.",
-			"emphasizedAccelerate": "Emphasized, speeding up at the end: `BottomSheet` goes out with it."
+			"quick": "A change of a color.",
+			"near": "What appears or moves near the pointer: a menu, the knob of a switch.",
+			"far": "What crosses the screen: a sheet, a side panel.",
+			"enter": "What comes and what moves.",
+			"exit": "What leaves."
 		}
 	},
 	"themeAndPalette": {
 		"title": "Theme and palette",
-		"lead": "How a product brings its palette and its font, and how the kit switches its dark theme.",
+		"lead": "How a product brings its color and its font, and how the kit switches its dark theme.",
+		"brand": {
+			"title": "One color",
+			"lead": "A product gives one color, `--md-brand`, and the rest is derived from it. Choose one, and the whole site takes it, until the page is loaded again.",
+			"choose": "The color of the product",
+			"reset": "The neutral default",
+			"note": "A color too light to carry a white text, such as a yellow, is darkened as far as contrast asks. The tones of a status, the third color and the colors of charts don't follow it."
+		},
 		"sample": {
-			"title": "The palette in both themes",
-			"lead": "The main roles, as the CSS of this page sets them, in the light theme and in the dark one, whatever the theme of the site. This site has no palette of its own: it shows the neutral default of the kit."
+			"title": "The roles in both themes",
+			"lead": "The main roles, as the CSS of this page sets them, in the light theme and in the dark one, whatever the theme of the site. This site has no color of its own: it shows the neutral default of the kit."
 		},
 		"css": {
 			"title": "The CSS of a product",
-			"lead": "A product brings its palette in its own CSS, the root of the build of its styles.",
+			"lead": "A product brings its color in its own CSS, the root of the build of its styles.",
 			"order": "Tailwind comes first, `@import \"tailwindcss\";`, then the kit, `@import \"@verstat/ui/globals.css\";`, then the product's own rules: Tailwind is imported once, from the product.",
-			"light": "The palette sets the roles of the light theme on `:root`, each by its variable, such as `--md-primary`; the utilities of the role follow it, such as `bg-primary` and `text-primary`.",
+			"light": "One color goes into `--md-brand` on `:root`, and the roles are derived from it in both themes. Any role may be set by hand as well, by its variable, such as `--md-tertiary`.",
 			"dark": "The roles of the dark theme go on `html.dark, .dark`. The kit keeps its own dark roles on `html.dark`, stronger than `:root`, so a product that sets only its light roles still gets the kit's dark ones; on `.dark` alone, a product's dark roles would lose to the kit's, whatever the order of the imports.",
 			"font": "A font of its own goes into `--font-sans`, and the product loads it itself, such as with `@import \"@fontsource-variable/inter\";`."
 		},

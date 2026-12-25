@@ -77,10 +77,7 @@ function VirtualListGroupRowInner<THeader>({
 			{...pressable("item")}
 			tabIndex={sticky ? -1 : undefined}
 			aria-expanded={sticky ? undefined : !collapsed}
-			className={cn(
-				frame,
-				"cursor-pointer focus-visible:outline-2 focus-visible:outline-primary focus-visible:-outline-offset-2",
-			)}
+			className={frame}
 			style={padding}
 			onClick={() => onToggle(group.key)}
 		>

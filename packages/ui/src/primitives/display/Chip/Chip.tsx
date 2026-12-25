@@ -59,10 +59,9 @@ export const Chip = forwardRef<HTMLButtonElement, ChipProps>(
 					type="button"
 					{...pressable("item")}
 					className={cn(
-						"inline-flex h-full min-w-0 cursor-pointer items-center gap-1.5 pl-2.5 text-[0.8125rem]",
+						"inline-flex h-full min-w-0 items-center gap-1.5 pl-2.5 text-[0.8125rem]",
 						onRemove ? "pr-0.5" : "pr-2.5",
 						radius,
-						"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
 					)}
 					{...props}
 				>
@@ -77,12 +76,11 @@ export const Chip = forwardRef<HTMLButtonElement, ChipProps>(
 						aria-label={removeLabel}
 						onClick={onRemove}
 						className={cn(
-							"relative flex h-full w-7 shrink-0 cursor-pointer items-center justify-center text-on-surface-variant",
+							"relative flex h-full w-7 shrink-0 items-center justify-center text-on-surface-variant",
 							// The area to press is extended by a pseudo-element: the cross itself stays small.
-							"before:absolute before:top-1/2 before:left-1/2 before:size-11 before:-translate-x-1/2 before:-translate-y-1/2 before:content-['']",
+							"before:absolute before:top-1/2 before:left-1/2 before:size-touch before:-translate-x-1/2 before:-translate-y-1/2 before:content-['']",
 							radius,
 							"hover:text-on-surface",
-							"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
 						)}
 					>
 						<X aria-hidden="true" className="size-3.5" />

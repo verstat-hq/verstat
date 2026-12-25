@@ -7,21 +7,19 @@ import { cva, type VariantProps } from "../../../utils/variants.js";
 import { Tooltip } from "../../display/Tooltip/index.js";
 import { ACCENT_VARIANTS } from "../accent-variants.js";
 
-/**
- * Variants of the button, inspired by Material Design 3.
- * Five levels of accent: filled > tonal > elevated > outlined > text
- */
+/** Variants of the button. Five levels of accent: filled > tonal > elevated > outlined > text */
 const buttonVariants = cva(
-	"inline-flex items-center justify-center gap-2 font-semibold rounded-control cursor-pointer transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-[0.38] disabled:pointer-events-none aria-disabled:opacity-[0.38] aria-disabled:pointer-events-none",
+	"inline-flex items-center justify-center gap-2 font-semibold rounded-control transition-colors disabled:opacity-disabled aria-disabled:opacity-disabled",
 	{
 		variants: {
 			// One map shared with `IconButton`: the promise of "the same variants" is kept
 			// by a single source, not by the discipline of copying.
 			variant: ACCENT_VARIANTS,
 			size: {
-				sm: "h-8 px-3 text-xs font-semibold",
-				md: "h-10 px-3.5 text-sm font-semibold",
-				lg: "h-12 px-4 text-base font-semibold",
+				// Under a finger a small button is 36 px high, and answers in 44.
+				sm: "h-control-sm px-3 text-caption before:absolute before:inset-x-0 before:top-1/2 before:h-touch before:-translate-y-1/2 before:content-['']",
+				md: "h-control px-3.5 text-body",
+				lg: "h-control-lg px-4 text-base",
 			},
 		},
 		defaultVariants: {
@@ -34,7 +32,7 @@ const buttonVariants = cva(
 export interface ButtonProps
 	extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "size">,
 		Omit<VariantProps<typeof buttonVariants>, "size"> {
-	/** Size of the button (sm: 32px, md: 40px, lg: 48px) */
+	/** Size of the button, by the hand: `ControlSize` */
 	size?: ControlSize;
 	/** Loading state: shows a spinner and blocks the click */
 	loading?: boolean;
@@ -61,6 +59,12 @@ export interface ButtonProps
 	 * Lets Button wrap an <a>, a <Link> and the like.
 	 */
 	asChild?: boolean;
+}
+
+/** Holds a press off: neither the element's own handlers nor what a link does on it. */
+function holdOff(event: React.MouseEvent): void {
+	event.preventDefault();
+	event.stopPropagation();
 }
 
 /**
@@ -103,6 +107,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 				aria-disabled={asChild && isDisabled ? true : undefined}
 				type={asChild ? undefined : (props.type ?? "button")}
 				{...props}
+				// `aria-disabled` only says it: a link is held off here, before its own handlers.
+				onClickCapture={asChild && isDisabled ? holdOff : props.onClickCapture}
 			>
 				{/* A spinner while loading */}
 				{loading && (

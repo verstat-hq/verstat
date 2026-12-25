@@ -1,12 +1,12 @@
 ---
 type: module
-description: What @verstat/ui gives and how a front end uses it — the components and the shell of an application, with what the frame of its navigation draws itself, a typical assembly of the four slots a product fills and the rule of five modules in a workspace; the themes and semantic tokens on Tailwind CSS 4, with the rules of styling a product by the roles and the reference of every role; the kit's dictionary, the formatters of dates and money, the providers the components need, and what the product declares for the kit, such as its brand, time zone, currency, countries and labels of languages. Read before you build a screen or the navigation of an application on the kit, or style one.
+description: What @verstat/ui gives and how a front end uses it — the components and the shell of an application, with what the frame of its navigation draws itself, a typical assembly of the four slots a product fills and the rule of five modules in a workspace; the themes and semantic tokens on Tailwind CSS 4, with the rules of styling a product by the roles, the one color a product gives and the reference of every role, size, shadow and motion, and the focus, the cursor and the disabled look, which come by themselves; the kit's dictionary, the formatters of dates and money, the providers the components need, and what the product declares for the kit, such as its brand, time zone, currency, countries and labels of languages. Read before you build a screen or the navigation of an application on the kit, or style one.
 related: [node_modules/@verstat/ui/docs/install.md, node_modules/@verstat/ui/docs/pickers.md, node_modules/@verstat/ui/docs/icons.md, node_modules/@verstat/ui/docs/environment.md]
 ---
 
 # @verstat/ui
 
-The React kit of Verstat: the components of an interface and the shell of an application, in the spirit of Material Design 3, on Tailwind CSS 4, Radix UI and class-variance-authority, with the font Nunito Sans. It knows no product: the time zone, the currency, the countries, the brand and the palette come from the product.
+The React kit of Verstat: the components of an interface and the shell of an application, with a look of its own on the roles of Material Design 3, on Tailwind CSS 4, Radix UI and class-variance-authority, with the font Onest. It knows no product: the time zone, the currency, the countries, the brand and the palette come from the product.
 
 ```tsx
 import { Button, DatePicker, Input } from "@verstat/ui";
@@ -30,7 +30,7 @@ Installing the kit, with its styles and its dictionary: `node_modules/@verstat/u
 | its countries of a phone number | `configurePhoneInput({ countries: ["UA", "PL"] })`, once at the start | `PhoneInput`: these countries come first, and the first is the default; without a country it throws |
 | its short labels of languages | `configureLanguageToggle({ shortLabels: { uk: "UA" } })`, optional | `LanguageToggle`: without them, the code in capitals, such as `UK` |
 | how it answers a press | `configurePress({ effect, strength })`, optional, once at the start: `"wave"`, `"fill"` or `"squeeze"`, and `"soft"`, `"medium"` or `"strong"` | everything that is pressed: without it, a wave of medium strength, `node_modules/@verstat/ui/docs/press.md` |
-| its palette and font | the roles `--md-*` and `--font-sans` in its own CSS, after the kit's | every component |
+| its color and font | `--md-brand`, one color, and `--font-sans` in its own CSS, after the kit's | every component |
 
 The kit has no value of a market by default: it would be wrong for every other market. Without a currency or a country, an error names what to declare. Without a time zone, there is no error: the kit takes the zone of the device. The language comes from i18n: the providers of dates and money take the language of the interface when they are given no `locale`. With no language from i18n either, they write in the language of the runtime, as `Intl` does when it is given none, rather than throw.
 
@@ -127,9 +127,11 @@ The product's CSS imports Tailwind, then the kit's CSS, then its own palette:
 
 Every component is styled by semantic tokens, never by raw colors or pixel sizes, so that the palette of a product and the dark theme reach it:
 
-- **Colors** are roles of Material Design 3: `bg-primary` with `text-on-primary`, `bg-surface-container` with `text-on-surface`, `border-outline-variant`, and `error`, `success`, `warning` with their containers; `bg-scrim` under an overlay; `bg-paper` and `text-ink` for what leaves the application as a picture or on paper, the same in both themes.
-- **Radii** are roles too: `rounded-control` for what is entered or pressed (`Button`, `Input`, `Select`, `Switch`, `PhoneInput`), `rounded-container` for surfaces and containers (`Card`, `Modal`, `BottomSheet`, `Alert`, `Popover`), `rounded-compact` for chips and tooltips (`Chip`, `Tooltip`), `rounded-pill` for circles, dots and pills (`Radio`, `Badge`). The kit sets them for a phone and a desktop in its CSS.
-- **Shadows** are `shadow-elevation-1` to `shadow-elevation-5`; **motion** takes the curves `ease-standard` and `ease-emphasized` with their variants.
+- **Colors** are roles, named after Material Design 3: `bg-ground` for the page and `bg-surface` for a panel on it, with `text-on-surface`; `bg-primary` with `text-on-primary`; `border-outline-variant` for a divider; `error`, `success`, `warning` and `info` with their containers; `bg-scrim` under an overlay; `bg-paper` and `text-ink` for what leaves the application as a picture or on paper, the same in both themes.
+- **Radii** are roles too: `rounded-control` for what is entered or pressed (`Button`, `Input`, `Select`, `PhoneInput`), `rounded-container` for surfaces and containers (`Card`, `Modal`, `BottomSheet`, `Alert`), `rounded-menu` for a menu around its rows (`Popover`, the list of `Select`), `rounded-compact` for small plates (`Chip`, `Tooltip`, the box of `Checkbox`), `rounded-pill` for circles, dots and pills (`Radio`, `Badge`, `Switch`).
+- **Shadows** say how high a thing lies: `shadow-panel` on the page, `shadow-menu` over what is there, `shadow-window` over everything.
+- **Sizes** of a control are three, `h-control-sm`, `h-control` and `h-control-lg`, smaller under a mouse than under a finger by themselves.
+- **Text** has six sizes by their use, from `text-page-title` to `text-counter`, and **motion** three durations and two curves.
 
 ### The rules of styling
 
@@ -137,33 +139,60 @@ Every session of a project that installs the kit reads the short form of these r
 
 - **Colors only by roles.** A component or a screen of a product writes a color by a role of the kit — `bg-primary`, `text-on-surface`, `border-outline-variant`, `fill-chart-1` — never by its value: no hex such as `#1a73e8`, no `rgb()` or `hsl()`, no raw palette of Tailwind such as `bg-blue-500` or `text-gray-700`, no arbitrary value such as `bg-[#1a73e8]`, and no value in a `style`. A color written by its value stays the same in the dark theme, and doesn't follow the product's palette. A role with an opacity, such as `bg-primary/10`, is a role.
 - **The values of colors live only in the product's palette:** its own CSS, imported after the kit's, where they set the roles, such as `--md-primary: #8a5100;`, in both themes.
-- **Radii only by roles:** `rounded-control`, `rounded-container`, `rounded-compact` and `rounded-pill`, never a size — no `rounded-md` or `rounded-lg` of the scale beneath them, and no `rounded-[6px]`. A role changes between a phone and a desktop, and a product may set it.
+- **Radii only by roles:** `rounded-control`, `rounded-container`, `rounded-menu`, `rounded-compact` and `rounded-pill`, never a size — no `rounded-md` or `rounded-lg` of the scale beneath them, and no `rounded-[6px]`. A role keeps the same things alike everywhere, and a product may set it.
 - **No pressed state of an element's own.** An element of a product that is pressed takes the answer of the kit by `{...pressable(kind)}`, and no `active:` class: `node_modules/@verstat/ui/docs/press.md`.
+
+- **No focus, no cursor and no disabled look of an element's own,** where the kit's will do: "The focus, the cursor and the disabled", below.
 
 The roles, and what each is for, are below, in the tokens.
 
-### The palette and the font of a product
+### The color and the font of a product
 
-The kit's values are a neutral default, blue and grey, in which no product is recognized. A product overrides the roles in its own CSS, after the kit's, in both themes, and its font with `--font-sans`:
+The kit's values are a neutral default, blue and grey, in which no product is recognized. A product brings one color, `--md-brand`, in its own CSS after the kit's, and its font with `--font-sans`:
 
 ```css
 :root {
-  --md-primary: #8a5100;
-  --md-on-primary: #ffffff;
-}
-html.dark,
-.dark {
-  --md-primary: #ffb870;
-  --md-on-primary: #4a2800;
-}
-:root {
+  --md-brand: #8a5100;
   --font-sans: "Inter Variable", system-ui, sans-serif;
 }
 ```
 
-The kit keeps its dark roles on `html.dark`, stronger than `:root`, so that a product that sets only its light palette still gets the kit's dark roles; so a product writes its own dark roles on the same `html.dark, .dark`, since on `.dark` alone they lose to the kit's, whatever the order of the imports.
+The rest is derived from that color, in both themes:
 
-A font of its own is the product's to load, such as `@import "@fontsource-variable/inter";`.
+- **the main color,** `primary`, is the brand itself; one too light to carry a white text, such as a yellow, is darkened as far as contrast asks, 4.5 to 1. In the dark theme it is a light tone of the same hue;
+- **the quieter ones,** `primary-container` and the roles of `secondary`, take its hue;
+- **the ground, the greys, the borders and the shadows** take a trace of the hue of `primary`, so that they don't look foreign beside it;
+- **what doesn't follow it:** the tones of a status, `tertiary`, the colors of charts, the paper and the ink. An error is red in every product.
+
+**Any role may be set by hand as well,** where a derived one isn't what a brand asks for. A role set by hand in the light theme needs its value for the dark one too. The kit keeps its dark roles on `html.dark`, stronger than `:root`, so that a product that sets only its light roles still gets the kit's dark ones; so a product writes its own dark roles on the same `html.dark, .dark`, since on `.dark` alone they lose to the kit's, whatever the order of the imports:
+
+```css
+:root {
+  --md-tertiary: #705575;
+  --md-on-tertiary: #ffffff;
+}
+html.dark,
+.dark {
+  --md-tertiary: #ddbce0;
+  --md-on-tertiary: #3f2844;
+}
+```
+
+The ground and the greys go by `primary`: a product that sets `--md-primary` by hand moves them with it, while `primary-container` and the color of the dark theme go by `--md-brand`, so set the brand first.
+
+**The browsers.** A role derived from another is written in relative colors of CSS, `oklch(from …)`, which Chrome and Edge know from version 122, Safari from 18 and Firefox from 128. An older browser paints no derived color. A script that reads a role by `getComputedStyle` gets a color, not a formula: the kit registers the derived roles with `@property`.
+
+**A font of its own is the product's to load,** such as `@import "@fontsource-variable/inter";`. The kit's weights go with it: `font-medium` is 400, `font-semibold` 500 and `font-bold` 600, lighter than those of Tailwind, as Onest looks heavier than most fonts at the same number. A product whose font looks too light with them sets its own, after the kit's CSS:
+
+```css
+@theme {
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+}
+```
+
+**A second font for titles** goes into `--font-title`, which is `--font-sans` until a product sets it: the titles of the kit's pages and windows take it by the class `font-title`.
 
 ### The dark theme
 
@@ -173,42 +202,98 @@ A font of its own is the product's to load, such as `@import "@fontsource-variab
 
 Every role of the kit's CSS, and what a product's palette may set. A role of color is a color of Tailwind, so every utility of color takes it — `bg-<role>`, `text-<role>`, `border-<role>`, `fill-<role>`, `stroke-<role>`, `ring-<role>` — and its value comes from the variable `--md-<role>`, which the kit sets in both themes and a product overrides.
 
-**Colors, 35 roles.** The pairs of Material Design 3: a role, and its `on-` role, the color of text and icons on it; a container is a quieter surface of the same hue, with its own `on-` role.
+**The brand,** `--md-brand`, is the one color a product gives. It is a value the roles are counted from, not a role: no class takes it.
+
+**Colors, 50 roles.** The pairs of Material Design 3: a role, and its `on-` role, the color of text and icons on it; a container is a quieter surface of the same hue, with its own `on-` role.
 
 | Roles | For |
 |---|---|
+| `ground` | The page: what everything else lies on |
+| `surface`, `surface-hover`, `surface-selected` | A panel on the page, such as a card, a table or a window, and a row of it under the pointer and chosen |
+| `raised`, `raised-hover` | What floats over a panel, such as a menu, and its row under the pointer. In the light theme it is as white as a panel, and in the dark one a step lighter |
+| `track`, `track-chosen` | The track of a segmented switch, and the chosen segment on it |
+| `on-surface`, `on-surface-variant` | Text and icons on all of the above: the main, and the secondary |
+| `outline`, `outline-variant` | The border of a control, such as a field or a checkbox; dividers and the other borders, the default border of the kit |
 | `primary`, `on-primary`, `primary-container`, `on-primary-container` | The main color of the product |
 | `secondary`, `on-secondary`, `secondary-container`, `on-secondary-container` | A second, quieter color |
 | `tertiary`, `on-tertiary`, `tertiary-container`, `on-tertiary-container` | A third color, for an accent apart from the first two |
 | `error`, `on-error`, `error-container`, `on-error-container` | An error |
-| `success`, `on-success` | A success |
-| `warning`, `on-warning`, `warning-container`, `on-warning-container` | A warning, such as a deadline that is close, not something broken; the container is the background of a card |
-| `surface`, `surface-dim`, `surface-bright` | The background, and its dimmer and brighter forms |
-| `surface-container-lowest`, `surface-container-low`, `surface-container`, `surface-container-high`, `surface-container-highest` | The surfaces of containers on the background, from the lowest to the highest |
-| `on-surface`, `on-surface-variant` | Text and icons on a surface: the main, and the secondary |
-| `outline`, `outline-variant` | The border of a control, such as a field or a checkbox; dividers and the other borders, the default border of the kit |
+| `success`, `on-success`, `success-container`, `on-success-container` | A success |
+| `warning`, `on-warning`, `warning-container`, `on-warning-container` | A warning, such as a deadline that is close, not something broken |
+| `info`, `on-info`, `info-container`, `on-info-container` | An information, neither good nor bad |
+| `signal`, `on-signal` | The number on an icon that calls for attention: the same red in both themes |
+| `surface-container-lowest`, `surface-container-low`, `surface-container`, `surface-container-high`, `surface-container-highest` | The steps of Material Design 3, for a block inside a panel: `surface-container` and the two after it are greyer than the panel. The last one, with `on-surface-variant`, is the neutral tone of a status |
+| `surface-dim`, `surface-bright` | A dimmer and a brighter form of the background |
 | `scrim` | The dimming under a modal, a sheet or a panel. Its transparency is in the role, so `bg-scrim` takes no fraction |
 
 **Charts, 12 roles.** The series of `TimeSeriesChart`, `chart-1`, `chart-2`, `chart-3`, `chart-4`, `chart-5` and `chart-6`: a categorical palette in this order, whose neighbors stay apart for color-blind eyes too. The bands of its background, `chart-band-critical`, `chart-band-serious`, `chart-band-warning`, `chart-band-good`, `chart-band-info` and `chart-band-muted`: a scale from bad to above the norm, drawn half-transparent under the series. The keys of the legend take the same roles.
 
 **The paper and the ink,** `paper` and `ink`: white and black in both themes, for what leaves the application as a picture or on paper. The palette doesn't set them.
 
-**Radii, 4 roles,** set by `--md-radius-control`, `--md-radius-container`, `--md-radius-compact` and `--md-radius-pill`:
+**Radii, 5 roles,** set by `--md-radius-control`, `--md-radius-container`, `--md-radius-menu`, `--md-radius-compact` and `--md-radius-pill`:
 
 | Class | By default | For |
 |---|---|---|
-| `rounded-control` | 8 px | What is entered or pressed |
-| `rounded-container` | 12 px in the layout of a phone, 16 px in that of a desktop | Surfaces and containers |
-| `rounded-compact` | 4 px | Chips and tooltips |
+| `rounded-control` | 10 px | What is entered or pressed |
+| `rounded-container` | 16 px | Surfaces and containers |
+| `rounded-menu` | the control's and 4 px more, 14 px | A menu, and what goes around controls 4 px from its edge |
+| `rounded-compact` | 7 px | Small plates: chips, tooltips, the box of a checkbox |
 | `rounded-pill` | 9999 px | Circles, dots and pills, whose ends are half-circles |
 
-The layout is the mode of the environment, which `EnvironmentProvider` puts on the root of the document, and the values of a phone stand until it does: `node_modules/@verstat/ui/docs/environment.md`. Beneath the roles lies the scale they take their defaults from — `--radius-xs` 4 px, `sm` 8, `md` 12, `lg` 16, `xl` 28 and `full` — which the code of a product doesn't use.
+They are the same on a phone and on a desktop. Beneath the roles lies the scale of Tailwind, from `--radius-xs` to `--radius-full`, which the code of a product doesn't use.
 
-**Shadows, 5 roles:** `shadow-elevation-1`, `shadow-elevation-2`, `shadow-elevation-3`, `shadow-elevation-4` and `shadow-elevation-5`, the five levels of elevation of Material Design 3, each set by its `--md-` variable, such as `--md-shadow-elevation-1`, in both themes.
+**Shadows, 5 roles,** each set by its `--md-` variable, such as `--md-shadow-panel`, in both themes. Each draws the edge of the thing too, so what has a shadow takes no border.
 
-**Motion, 6 curves:** `ease-standard`, `ease-standard-decelerate`, `ease-standard-accelerate`, `ease-emphasized`, `ease-emphasized-decelerate` and `ease-emphasized-accelerate`, the curves of Material Design 3. They are the kit's, not a part of the palette.
+| Class | For |
+|---|---|
+| `shadow-panel` | A card or another panel that lies on the page |
+| `shadow-menu` | What opens over the page and closes by a press beside it: a menu, a popover, a tooltip, a floating toolbar |
+| `shadow-window` | A window over everything: a modal, a side drawer, a bottom sheet |
+| `shadow-control` | Not a height but the edge of a control that stands out: an outlined button, the chosen segment, the thumb of a slider |
+| `shadow-control-filled` | The same for a filled button |
 
-**The font,** `--font-sans`: Nunito Sans Variable by default, then the font of the system. A product sets its own, and loads it.
+What is pressed doesn't rise under the pointer: it changes its color.
+
+**The sizes of a control, 3 roles,** set by `--md-control-sm`, `--md-control` and `--md-control-lg`:
+
+| Class | Under a finger | Under a mouse | For |
+|---|---|---|---|
+| `h-control-sm` | 36 px | 28 px | A control in a dense place: a row, a toolbar |
+| `h-control` | 44 px | 36 px | A control, by default |
+| `h-control-lg` | 52 px | 44 px | The main action of a screen |
+
+`min-h-*`, `w-*` and `size-*` take them too. What the application is worked with is known by itself: `node_modules/@verstat/ui/docs/environment.md`. For anything else that is smaller under a mouse, there is the variant `mouse:`, as in `py-3 mouse:py-1`.
+
+**Text, 6 sizes** with their lines and weights:
+
+| Class | By default | For |
+|---|---|---|
+| `text-page-title` | 28 px on a phone, 24 px on a desktop, set by `--md-text-page-title` | The title of a page |
+| `text-window-title` | 18 px | The title of a window |
+| `text-card-title` | 16 px | The title of a card or of a section |
+| `text-body` | 14 px | Text, and the words of a control |
+| `text-caption` | 13 px | A hint, a caption, the head of a column |
+| `text-counter` | 12 px | A number in a counter or a badge: the smallest there is |
+
+A field on a phone writes at 16 px, or iOS zooms into it.
+
+**Motion.** Three durations: `duration-quick`, 100 ms, for a change of a color, which `transition-*` has by itself; `duration-near`, 160 ms, for what appears or moves near the pointer, such as a menu or the knob of a switch; `duration-far`, 240 ms, for what crosses the screen, such as a sheet or a side panel. Two curves: `ease-enter` for what comes and what moves, `ease-exit` for what leaves. They are the kit's, not a part of the palette. Whoever asks the system for less motion gets windows, sheets, menus and side panels that only fade, without a move.
+
+**The font,** `--font-sans`: Onest Variable by default, then the font of the system; `--font-title` for titles, the same until a product sets it.
+
+**The disabled look,** `opacity-disabled`, 45%: a button or a mark that is disabled fades to it.
+
+**The former names** still work, and are going away: `shadow-elevation-1` is `shadow-panel`, `-2` and `-3` are `shadow-menu`, `-4` and `-5` are `shadow-window`; `ease-standard`, `ease-emphasized` and their `-decelerate` are `ease-enter`, and their `-accelerate` is `ease-exit`. Don't write them in new code.
+
+### The focus, the cursor and the disabled
+
+The kit's CSS gives them to everything on the page, what a product builds itself included, so an element of a product writes none of its own:
+
+- **The focus from the keyboard** is one outline, 2 px of `primary`, with a gap of 2 px around what stands by itself. It goes inside where neighbors are close or a scroll would cut it: a cell, an item, a row, a tab, an option. Around a field it lies on its border, and it is red where the field has `aria-invalid`. A slider shows it around its thumb.
+- **The cursor** is a hand over everything with `{...pressable(kind)}`, a `select`, a `summary`, a checkbox and a radio, a grabbing hand over the thumb of a slider, and `not-allowed` over anything `disabled` or `aria-disabled`.
+- **A disabled field** keeps its value readable: it turns grey, and doesn't fade. A button, and the mark of a checkbox, a radio or a switch, fade by `opacity-disabled`.
+
+All of it is in the layer `base` of Tailwind, so a utility on an element wins, such as `outline-none` on a window that has the focus while it is open.
 
 ## Dates
 

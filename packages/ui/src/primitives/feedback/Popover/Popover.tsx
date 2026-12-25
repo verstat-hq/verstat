@@ -68,7 +68,7 @@ export function Popover({
 					sideOffset={sideOffset}
 					collisionPadding={8}
 					className={cn(
-						"z-50 rounded-container border border-outline-variant bg-surface text-on-surface shadow-elevation-3",
+						"z-50 rounded-menu bg-raised text-on-surface shadow-menu",
 						"outline-none animate-in fade-in-0 zoom-in-95",
 						"data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
 						className,

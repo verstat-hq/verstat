@@ -23,9 +23,9 @@ export function ShowcasePanel({
 	children,
 }: ShowcasePanelProps): React.ReactElement {
 	return (
-		<div className="border border-outline-variant rounded-container overflow-hidden bg-surface">
-			<div className="px-5 py-3 border-b border-outline-variant bg-surface-container-low">
-				<h3 className="text-lg font-semibold text-on-surface">{title}</h3>
+		<div className="rounded-container overflow-hidden bg-surface shadow-panel">
+			<div className="px-5 py-3 border-b border-outline-variant">
+				<h3 className="font-title text-card-title text-on-surface">{title}</h3>
 				{lead && (
 					<p className="text-sm text-on-surface-variant">
 						<InlineText text={lead} />

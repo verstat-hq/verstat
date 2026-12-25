@@ -23,11 +23,11 @@ export function ValueDisplay({
 	}
 
 	return (
-		<div className="border-t border-outline-variant bg-surface-container-low px-5 py-3">
+		<div className="border-t border-outline-variant px-5 py-3">
 			<p className="text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-2">
 				{t("value")}
 			</p>
-			<div className="rounded-control bg-surface-container-highest px-4 py-3 font-mono text-sm text-on-surface overflow-x-auto">
+			<div className="rounded-control bg-surface-container px-4 py-3 font-mono text-sm text-on-surface overflow-x-auto">
 				{entries.map(([key, val]) => (
 					<div key={key} className="flex gap-1">
 						<span className="text-primary/80">{key}</span>

@@ -219,7 +219,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(
 							disabled={primaryAction.disabled || primaryAction.loading}
 							className={cn(
 								"px-6 h-10 rounded-control text-sm font-semibold transition-all duration-200 cursor-pointer",
-								"bg-primary text-on-primary shadow-elevation-1 hover:shadow-elevation-2",
+								"bg-primary text-on-primary shadow-control-filled enabled:hover:bg-primary/90",
 								"disabled:opacity-[0.38] disabled:pointer-events-none",
 							)}
 						>
@@ -257,7 +257,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(
 							// Size
 							SIZE_CLASS[size],
 							// The look of the surface
-							"flex flex-col bg-surface-container-low rounded-container shadow-elevation-4 outline-none",
+							"flex flex-col bg-surface rounded-container shadow-window outline-none",
 							// The limit of the height
 							"max-h-[85vh]",
 							// Entry animations (off after a shake, so that they don't restart when modal-shake is removed)
@@ -278,7 +278,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(
 									// in it, and a link in a name is one long word
 									<Dialog.Title
 										id={titleId}
-										className="text-lg font-semibold text-on-surface wrap-anywhere"
+										className="font-title text-window-title text-on-surface wrap-anywhere"
 									>
 										{title}
 									</Dialog.Title>

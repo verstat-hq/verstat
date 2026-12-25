@@ -7,8 +7,11 @@
  * forgets it sees a page without styles at once.
  */
 
-/* Nunito Sans: the font of the kit by default. A product sets its own with `--font-sans`. */
-@import "@fontsource-variable/nunito-sans";
+/* Onest: the font of the kit by default. A product sets its own with `--font-sans`. */
+@import "@fontsource-variable/onest";
+
+/* The roles of color as colors, so that a script reads a color and not the formula it comes from. */
+@import "./roles.css";
 
 /* The styles of uPlot, the library under `TimeSeriesChart`. */
 @import "uplot/dist/uPlot.min.css";
@@ -36,15 +39,69 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
+ * The variant `mouse:` is for what is smaller under a mouse than under a finger, beside the sizes of
+ * a control, which know the hand by themselves: `py-3 mouse:py-1`. It follows the attribute that
+ * `EnvironmentProvider` puts on `<html>`, and without it the size of a finger stands.
+ */
+@custom-variant mouse (&:where([data-hand="mouse"], [data-hand="mouse"] *));
+
+/*
  * ========================================
  * The Tailwind theme: the design tokens of Verstat
  * ========================================
  */
 @theme {
-	/* The font */
-	--font-sans: "Nunito Sans Variable", system-ui, -apple-system, sans-serif;
+	/*
+	 * The font of the text, and that of the titles of a page and of a window, which is the same until
+	 * a product sets its own.
+	 */
+	--font-sans: "Onest Variable", system-ui, -apple-system, sans-serif;
+	--font-title: var(--font-sans);
 
-	/* The semantic colors of MD3, which take their values from the variables below */
+	/*
+	 * The weights go with the font: the same number is a thicker stem in one font than in another. In
+	 * Onest, 500 is as heavy as 600 was in Nunito Sans. A product that sets its font sets them too.
+	 */
+	--font-weight-medium: 400;
+	--font-weight-semibold: 500;
+	--font-weight-bold: 600;
+
+	/*
+	 * The text, six roles by what is written. What is read has 13 px or more; 12 is for what is
+	 * noticed and not read, a number on an icon or a tab, and for the names of the bottom navigation.
+	 */
+	--text-page-title: var(--md-text-page-title);
+	--text-page-title--line-height: 1.25;
+	--text-page-title--letter-spacing: -0.015em;
+	--text-page-title--font-weight: var(--font-weight-bold);
+	--text-window-title: 18px;
+	--text-window-title--line-height: 24px;
+	--text-window-title--font-weight: var(--font-weight-semibold);
+	--text-card-title: 16px;
+	--text-card-title--line-height: 22px;
+	--text-card-title--font-weight: var(--font-weight-semibold);
+	--text-body: 14px;
+	--text-body--line-height: 20px;
+	--text-caption: 13px;
+	--text-caption--line-height: 18px;
+	--text-counter: 12px;
+	--text-counter--line-height: 16px;
+	--text-counter--font-weight: var(--font-weight-semibold);
+
+	/*
+	 * The three sizes of a control, by the hand that presses it: `h-control-sm`, `h-control`,
+	 * `h-control-lg`, and the same for a width and for `size-*`.
+	 */
+	--spacing-control-sm: var(--md-control-sm);
+	--spacing-control: var(--md-control);
+	--spacing-control-lg: var(--md-control-lg);
+	/* The area that answers a press, for a layer over a control: 44 px under a finger, the control itself under a mouse. */
+	--spacing-touch: var(--kit-touch);
+
+	/* What is disabled and is pressed, a button or a segment, fades to this, once. */
+	--opacity-disabled: 45%;
+
+	/* The semantic colors, which take their values from the variables below */
 	--color-primary: var(--md-primary);
 	--color-on-primary: var(--md-on-primary);
 	--color-primary-container: var(--md-primary-container);
@@ -67,12 +124,24 @@
 
 	--color-success: var(--md-success);
 	--color-on-success: var(--md-on-success);
+	--color-success-container: var(--md-success-container);
+	--color-on-success-container: var(--md-on-success-container);
 
 	/* A warning: "the deadline is close", not "broken". The container is for the background of a card. */
 	--color-warning: var(--md-warning);
 	--color-on-warning: var(--md-on-warning);
 	--color-warning-container: var(--md-warning-container);
 	--color-on-warning-container: var(--md-on-warning-container);
+
+	/* What is worth knowing, with nothing wrong and nothing done. */
+	--color-info: var(--md-info);
+	--color-on-info: var(--md-on-info);
+	--color-info-container: var(--md-info-container);
+	--color-on-info-container: var(--md-on-info-container);
+
+	/* A number on an icon that calls to look. */
+	--color-signal: var(--md-signal);
+	--color-on-signal: var(--md-on-signal);
 
 	/* Charts: the keys of the legend and of the bands are drawn with the same roles as the chart. */
 	--color-chart-1: var(--md-chart-1);
@@ -88,7 +157,17 @@
 	--color-chart-band-info: var(--md-chart-band-info);
 	--color-chart-band-muted: var(--md-chart-band-muted);
 
+	/* The page, and what lies on it: a card, a table, a window. */
+	--color-ground: var(--md-ground);
 	--color-surface: var(--md-surface);
+	--color-surface-hover: var(--md-surface-hover);
+	--color-surface-selected: var(--md-surface-selected);
+	/* What floats over a panel: a menu, a list of choices, a popover. */
+	--color-raised: var(--md-raised);
+	--color-raised-hover: var(--md-raised-hover);
+	/* The track of segments, and the chosen one on it. */
+	--color-track: var(--md-track);
+	--color-track-chosen: var(--md-track-chosen);
 	--color-surface-dim: var(--md-surface-dim);
 	--color-surface-bright: var(--md-surface-bright);
 	--color-surface-container-lowest: var(--md-surface-container-lowest);
@@ -124,30 +203,62 @@
 	--radius-xl: 28px;
 	--radius-full: 9999px;
 
-	/* Shape: the semantic tokens, which make the utilities rounded-control, rounded-container, rounded-compact and rounded-pill */
+	/* Shape: the semantic tokens, which make the utilities rounded-control, rounded-container and the others */
 	--radius-control: var(--md-radius-control, var(--radius-sm));
-	--radius-container: var(--md-radius-container, var(--radius-md));
+	--radius-container: var(--md-radius-container, var(--radius-lg));
+	--radius-menu: var(--md-radius-menu, var(--radius-md));
 	--radius-compact: var(--md-radius-compact, var(--radius-xs));
 	--radius-pill: var(--md-radius-pill, var(--radius-full));
 
-	/* Elevation: the shadows, five levels of MD3 */
-	--shadow-elevation-1: var(--md-shadow-elevation-1);
-	--shadow-elevation-2: var(--md-shadow-elevation-2);
-	--shadow-elevation-3: var(--md-shadow-elevation-3);
-	--shadow-elevation-4: var(--md-shadow-elevation-4);
-	--shadow-elevation-5: var(--md-shadow-elevation-5);
+	/* The shadows, by what casts them: a panel on the ground, what floats over a panel, a window. */
+	--shadow-panel: var(--md-shadow-panel);
+	--shadow-menu: var(--md-shadow-menu);
+	--shadow-window: var(--md-shadow-window);
+	/* No level: the edge of a control that stands out of what it lies on. */
+	--shadow-control: var(--md-shadow-control);
+	--shadow-control-filled: var(--md-shadow-control-filled);
+	/* Their names before the three levels: a product that writes them keeps a shadow. */
+	--shadow-elevation-1: var(--md-shadow-panel);
+	--shadow-elevation-2: var(--md-shadow-menu);
+	--shadow-elevation-3: var(--md-shadow-menu);
+	--shadow-elevation-4: var(--md-shadow-window);
+	--shadow-elevation-5: var(--md-shadow-window);
 
-	/* Motion: the easing curves */
-	--ease-standard: cubic-bezier(0.2, 0, 0, 1);
-	--ease-standard-decelerate: cubic-bezier(0, 0, 0, 1);
-	--ease-standard-accelerate: cubic-bezier(0.3, 0, 1, 1);
-	--ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
-	--ease-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
-	--ease-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+	/*
+	 * The motion: three durations, `duration-quick`, `duration-near` and `duration-far`, which are
+	 * utilities below, and two curves, for what comes and for what goes. A change of a color is quick
+	 * wherever a class says no other.
+	 */
+	--default-transition-duration: 100ms;
+	--ease-enter: cubic-bezier(0.2, 0, 0, 1);
+	--ease-exit: cubic-bezier(0.4, 0, 1, 1);
+	/* The names of the curves before the two. */
+	--ease-standard: var(--ease-enter);
+	--ease-standard-decelerate: var(--ease-enter);
+	--ease-standard-accelerate: var(--ease-exit);
+	--ease-emphasized: var(--ease-enter);
+	--ease-emphasized-decelerate: var(--ease-enter);
+	--ease-emphasized-accelerate: var(--ease-exit);
+}
 
-	/* The animations of BottomSheet */
-	--animate-bottom-sheet-in: bottom-sheet-in 300ms var(--ease-emphasized-decelerate) forwards;
-	--animate-bottom-sheet-out: bottom-sheet-out 250ms var(--ease-emphasized-accelerate) forwards;
+/*
+ * What goes takes the step below what comes: a menu comes in `near` and goes in `quick`, a sheet
+ * comes in `far` and goes in `near`.
+ */
+@utility duration-quick {
+	/* A change of a color. */
+	--tw-duration: 100ms;
+	transition-duration: 100ms;
+}
+@utility duration-near {
+	/* What appears where it stands: a menu, a window, the thumb of a switch. */
+	--tw-duration: 160ms;
+	transition-duration: 160ms;
+}
+@utility duration-far {
+	/* What travels from an edge: a panel at the side, a sheet. */
+	--tw-duration: 240ms;
+	transition-duration: 240ms;
 }
 
 /*
@@ -161,50 +272,73 @@
 	/*
 	 * The values here are the default of the framework, not the palette of a product.
 	 *
-	 * Every product brings its own palette, in a file of its own CSS imported after this one, and
-	 * overrides these roles there, in both themes; the font too, with `--font-sans`.
+	 * A product brings one color, `--md-brand`, in a file of its own CSS imported after this one, and
+	 * the rest is derived from it, in both themes. It may set any role by hand as well, and its font
+	 * with `--font-sans`.
 	 *
-	 * The default is neutral on purpose: a blue-grey range without character, in which no product is
+	 * The default is neutral on purpose: a blue-grey without character, in which no product is
 	 * recognized. An application that sets nothing should look faceless rather than pass for another
 	 * product, as `configureBrand` without a name shows no name.
 	 *
 	 * The roles, their names and their link to Tailwind stay here: they are the mechanism, and it is
 	 * shared.
 	 */
+	--md-brand: #42618f;
 
-	/* Primary — Neutral Blue */
-	--md-primary: #42618f;
+	/*
+	 * Primary: the color of the product. One too light for a white text on it, or for being a text
+	 * itself, is darkened to a luminance of 0.15, which is what contrast counts: 4.5 to 1 on the
+	 * ground. One that is dark enough stays exactly as it is.
+	 */
+	--md-primary: color(
+		from var(--md-brand) xyz calc(x * min(1, 0.15 / y)) calc(y * min(1, 0.15 / y))
+			calc(z * min(1, 0.15 / y))
+	);
 	--md-on-primary: #ffffff;
-	--md-primary-container: #d5e3ff;
-	--md-on-primary-container: #001c38;
+	--md-primary-container: oklch(from var(--md-brand) 0.925 min(c * 0.28, 0.045) h);
+	--md-on-primary-container: oklch(from var(--md-brand) 0.3 min(c * 0.7, 0.1) h);
 
-	/* Secondary — Muted Slate */
-	--md-secondary: #565e71;
+	/* Secondary: a quieter color of the same hue */
+	--md-secondary: oklch(from var(--md-brand) 0.48 min(c * 0.35, 0.05) h);
 	--md-on-secondary: #ffffff;
-	--md-secondary-container: #dae2f9;
-	--md-on-secondary-container: #131c2b;
+	--md-secondary-container: oklch(from var(--md-brand) 0.915 min(c * 0.35, 0.04) h);
+	--md-on-secondary-container: oklch(from var(--md-brand) 0.23 min(c * 0.35, 0.05) h);
 
-	/* Tertiary — Muted Plum */
+	/* Tertiary: Muted Plum, an accent apart from the color of a product, which it doesn't follow */
 	--md-tertiary: #705575;
 	--md-on-tertiary: #ffffff;
 	--md-tertiary-container: #fad8fd;
 	--md-on-tertiary-container: #28132e;
 
-	/* Error */
+	/*
+	 * The tones of a status: an error, a success, a warning, an information. They are there to be
+	 * recognized, not to carry a taste, so none follows the color of a product: with a brick one, an
+	 * information would look like a trouble. A badge and a message take a container with its text; the
+	 * fifth tone, a neutral one, is `surface-container-highest` with `on-surface-variant`.
+	 */
 	--md-error: #ba1a1a;
 	--md-on-error: #ffffff;
-	--md-error-container: #ffdad6;
-	--md-on-error-container: #410002;
+	--md-error-container: #ffe5e2;
+	--md-on-error-container: #952724;
 
-	/* Success */
 	--md-success: #2d6a2e;
 	--md-on-success: #ffffff;
+	--md-success-container: #daf1dd;
+	--md-on-success-container: #005d33;
 
-	/* Warning: a role of the system, like error and success, for a signal to be recognized rather than for taste */
 	--md-warning: #7c5800;
 	--md-on-warning: #ffffff;
-	--md-warning-container: #ffdea3;
-	--md-on-warning-container: #271900;
+	--md-warning-container: #ffe7d0;
+	--md-on-warning-container: #734600;
+
+	--md-info: #0049b2;
+	--md-on-info: #ffffff;
+	--md-info-container: #e6eaff;
+	--md-on-info-container: #0049b2;
+
+	/* The red of a number on an icon: the same in both themes, as `error` is pink in the dark one. */
+	--md-signal: #d32f2f;
+	--md-on-signal: #ffffff;
 
 	/*
 	 * Charts (`TimeSeriesChart`). The series take a tested categorical palette in a fixed order:
@@ -226,21 +360,32 @@
 	--md-chart-band-info: #8e4fd0;
 	--md-chart-band-muted: #9e9e9e;
 
-	/* Surface: neutral greys, leaning neither warm nor cold */
-	--md-surface: #fafafa;
-	--md-surface-dim: #dbdbdb;
-	--md-surface-bright: #fafafa;
+	/*
+	 * The ground and the greys take the hue of the main color by themselves. The page is `ground`; what
+	 * lies on it, `surface`, is always lighter than it. In the light theme the lightest is white, so
+	 * what floats over a panel, `raised`, is as light as the panel, and only its shadow sets it apart.
+	 */
+	--md-ground: oklch(from var(--md-primary) 0.957 calc(c * 0.05) h);
+	--md-surface: #ffffff;
+	--md-surface-hover: oklch(from var(--md-primary) 0.972 calc(c * 0.04) h);
+	--md-surface-selected: oklch(from var(--md-primary) 0.94 calc(c * 0.22) h);
+	--md-raised: #ffffff;
+	--md-raised-hover: oklch(from var(--md-primary) 0.957 calc(c * 0.04) h);
+	--md-track: oklch(from var(--md-primary) 0.915 calc(c * 0.09) h);
+	--md-track-chosen: #ffffff;
+	--md-surface-dim: oklch(from var(--md-primary) 0.88 calc(c * 0.07) h);
+	--md-surface-bright: #ffffff;
 	--md-surface-container-lowest: #ffffff;
-	--md-surface-container-low: #f4f4f4;
-	--md-surface-container: #eeeeee;
-	--md-surface-container-high: #e8e8e8;
-	--md-surface-container-highest: #e2e2e2;
-	--md-on-surface: #1b1b1b;
-	--md-on-surface-variant: #454545;
+	--md-surface-container-low: #ffffff;
+	--md-surface-container: oklch(from var(--md-primary) 0.957 calc(c * 0.04) h);
+	--md-surface-container-high: oklch(from var(--md-primary) 0.935 calc(c * 0.06) h);
+	--md-surface-container-highest: oklch(from var(--md-primary) 0.91 calc(c * 0.07) h);
+	--md-on-surface: oklch(from var(--md-primary) 0.235 calc(c * 0.09) h);
+	--md-on-surface-variant: oklch(from var(--md-primary) 0.46 calc(c * 0.11) h);
 
-	/* Outline */
-	--md-outline: #767676;
-	--md-outline-variant: #c6c6c6;
+	/* Outline: the border of a control, 3 to 1 on a panel, and a hairline between what stands side by side */
+	--md-outline: oklch(from var(--md-primary) 0.63 calc(c * 0.12) h);
+	--md-outline-variant: oklch(from var(--md-primary) 0.3 calc(c * 0.15) h / 0.11);
 
 	/*
 	 * Scrim: the dimming under a modal, a sheet and a preview panel.
@@ -249,31 +394,56 @@
 	 * no `on-*` pair and takes no part in the contrast pairs; it has a token of its own so that the
 	 * depth of the dimming is set once per theme, not rewritten in every overlay.
 	 */
-	--md-scrim: rgba(0, 0, 0, 0.5);
+	--md-scrim: rgb(0 0 0 / 0.38);
 
-	/* Elevation — Light Mode */
-	--md-shadow-elevation-1: 0 1px 3px 1px rgba(0, 0, 0, 0.15);
-	--md-shadow-elevation-2: 0 2px 6px 2px rgba(0, 0, 0, 0.15);
-	--md-shadow-elevation-3: 0 4px 8px 3px rgba(0, 0, 0, 0.15);
-	--md-shadow-elevation-4: 0 6px 10px 4px rgba(0, 0, 0, 0.15);
-	--md-shadow-elevation-5: 0 8px 12px 6px rgba(0, 0, 0, 0.15);
+	/* The shadows: a hairline in place of a border, and a soft shadow downwards */
+	--kit-shade: oklch(from var(--md-primary) 0.3 calc(c * 0.2) h / 0.13);
+	--md-shadow-panel:
+		0 0 0 1px var(--md-outline-variant), 0 1px 2px var(--kit-shade),
+		0 4px 14px -6px var(--kit-shade);
+	--md-shadow-menu:
+		0 0 0 1px var(--md-outline-variant), 0 2px 4px var(--kit-shade),
+		0 12px 28px -10px oklch(from var(--kit-shade) l c h / 0.3);
+	--md-shadow-window:
+		0 0 0 1px var(--md-outline-variant), 0 24px 60px -16px oklch(from var(--kit-shade) l c h / 0.45);
+	/* The edge of a control that stands out: an outlined button, the chosen segment, a filled button */
+	--md-shadow-control: 0 0 0 1px var(--md-outline-variant), 0 1px 2px var(--kit-shade);
+	--md-shadow-control-filled: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 1px 2px var(--kit-shade);
 
-	/* Shape: the semantic radii, for a phone by default */
-	--md-radius-control: 8px;
-	--md-radius-container: 12px;
-	--md-radius-compact: 4px;
+	/* Shape: the semantic radii. A menu goes around its rows, which are 4 px from its edge. */
+	--md-radius-control: 10px;
+	--md-radius-container: 16px;
+	--md-radius-menu: calc(var(--md-radius-control) + 4px);
+	--md-radius-compact: 7px;
 	--md-radius-pill: 9999px;
+
+	/* The title of a page, for a phone by default */
+	--md-text-page-title: 28px;
+
+	/* The three sizes of a control, for a finger by default */
+	--md-control-sm: 36px;
+	--md-control: 44px;
+	--md-control-lg: 52px;
+	--kit-touch: 44px;
 }
 
 /*
- * The radii of a desktop, by the layout mode that `EnvironmentProvider` puts on the root of the
- * document, `data-layout-mode`: the styles of the kit follow the same rule of a phone as its
- * components, a tablet in portrait included. Until the provider has put it, and without a
- * provider, the values of a phone above stand. The selector weighs as much as `:root`, as the
- * query of the width before it did, so the order of the styles decides as it did.
+ * What a desktop has of its own, by the two attributes that `EnvironmentProvider` puts on the root of
+ * the document: `data-layout-mode`, the layout, and `data-hand`, what presses, a finger or a mouse.
+ * The styles of the kit follow the same rule of a phone as its components, a tablet in portrait
+ * included. The sizes of a control go by the hand: a tablet on its side has the layout of a desktop,
+ * and a finger. Until the provider has put them, and without a provider, the values of a phone above
+ * stand. The selector weighs as much as `:root`, so the order of the styles decides.
  */
 [data-layout-mode="desktop"] {
-	--md-radius-container: 16px;
+	--md-text-page-title: 24px;
+}
+
+[data-hand="mouse"] {
+	--md-control-sm: 28px;
+	--md-control: 36px;
+	--md-control-lg: 44px;
+	--kit-touch: 100%;
 }
 
 /*
@@ -285,17 +455,17 @@ html.dark,
 .dark {
 	color-scheme: dark;
 
-	/* Primary — Neutral Blue, lightened for a dark background */
-	--md-primary: #a8c8ff;
-	--md-on-primary: #0a305f;
-	--md-primary-container: #274777;
-	--md-on-primary-container: #d5e3ff;
+	/* Primary: the color of the product, lightened for a dark ground */
+	--md-primary: oklch(from var(--md-brand) 0.83 min(c, 0.1) h);
+	--md-on-primary: oklch(from var(--md-brand) 0.27 min(c * 0.6, 0.09) h);
+	--md-primary-container: oklch(from var(--md-brand) 0.38 min(c * 0.6, 0.095) h);
+	--md-on-primary-container: oklch(from var(--md-brand) 0.925 min(c * 0.28, 0.045) h);
 
-	/* Secondary — Muted Slate */
-	--md-secondary: #bec6dc;
-	--md-on-secondary: #283141;
-	--md-secondary-container: #3e4759;
-	--md-on-secondary-container: #dae2f9;
+	/* Secondary: a quieter color of the same hue */
+	--md-secondary: oklch(from var(--md-brand) 0.83 min(c * 0.35, 0.04) h);
+	--md-on-secondary: oklch(from var(--md-brand) 0.31 min(c * 0.35, 0.04) h);
+	--md-secondary-container: oklch(from var(--md-brand) 0.395 min(c * 0.35, 0.045) h);
+	--md-on-secondary-container: oklch(from var(--md-brand) 0.915 min(c * 0.35, 0.04) h);
 
 	/* Tertiary — Muted Plum */
 	--md-tertiary: #ddbce0;
@@ -303,21 +473,26 @@ html.dark,
 	--md-tertiary-container: #573e5c;
 	--md-on-tertiary-container: #fad8fd;
 
-	/* Error */
+	/* The tones of a status */
 	--md-error: #ffb4ab;
 	--md-on-error: #690005;
-	--md-error-container: #93000a;
-	--md-on-error-container: #ffdad6;
+	--md-error-container: #512926;
+	--md-on-error-container: #ffbbb5;
 
-	/* Success */
 	--md-success: #7dd67e;
 	--md-on-success: #003a05;
+	--md-success-container: #1a3b26;
+	--md-on-success-container: #8adea5;
 
-	/* Warning */
 	--md-warning: #f7be48;
 	--md-on-warning: #412d00;
-	--md-warning-container: #5d4200;
-	--md-on-warning-container: #ffdea3;
+	--md-warning-container: #4a2f0b;
+	--md-on-warning-container: #ffc075;
+
+	--md-info: #b9cbff;
+	--md-on-info: #14244a;
+	--md-info-container: #293451;
+	--md-on-info-container: #b9cbff;
 
 	/* Charts: the same hues, chosen apart for a dark background. */
 	--md-chart-1: #3987e5;
@@ -333,35 +508,40 @@ html.dark,
 	--md-chart-band-info: #b58cff;
 	--md-chart-band-muted: #5c5c5c;
 
-	/* Surface: a neutral charcoal */
-	--md-surface: #161616;
-	--md-surface-dim: #121212;
-	--md-surface-bright: #333333;
-	--md-surface-container-lowest: #101010;
-	--md-surface-container-low: #1c1c1c;
-	--md-surface-container: #232323;
-	--md-surface-container-high: #2d2d2d;
-	--md-surface-container-highest: #383838;
-	--md-on-surface: #e4e4e4;
-	--md-on-surface-variant: #b6b6b6;
+	/*
+	 * The ground and the greys. A shadow is hardly seen on a dark ground, so each level is lighter than
+	 * the one under it: the page, a panel on it, and what floats over a panel.
+	 */
+	--md-ground: oklch(from var(--md-primary) 0.175 calc(c * 0.06) h);
+	--md-surface: oklch(from var(--md-primary) 0.24 calc(c * 0.07) h);
+	--md-surface-hover: oklch(from var(--md-primary) 0.275 calc(c * 0.08) h);
+	--md-surface-selected: oklch(from var(--md-primary) 0.32 calc(c * 0.4) h);
+	--md-raised: oklch(from var(--md-primary) 0.305 calc(c * 0.09) h);
+	--md-raised-hover: oklch(from var(--md-primary) 0.37 calc(c * 0.1) h);
+	--md-track: oklch(from var(--md-primary) 0.31 calc(c * 0.08) h);
+	--md-track-chosen: oklch(from var(--md-primary) 0.43 calc(c * 0.1) h);
+	--md-surface-dim: oklch(from var(--md-primary) 0.205 calc(c * 0.06) h);
+	--md-surface-bright: oklch(from var(--md-primary) 0.4 calc(c * 0.09) h);
+	--md-surface-container-lowest: var(--md-surface);
+	--md-surface-container-low: var(--md-surface);
+	--md-surface-container: oklch(from var(--md-primary) 0.29 calc(c * 0.08) h);
+	--md-surface-container-high: oklch(from var(--md-primary) 0.33 calc(c * 0.09) h);
+	--md-surface-container-highest: oklch(from var(--md-primary) 0.37 calc(c * 0.09) h);
+	--md-on-surface: oklch(from var(--md-primary) 0.95 calc(c * 0.05) h);
+	--md-on-surface-variant: oklch(from var(--md-primary) 0.77 calc(c * 0.09) h);
 
-	/* Outline: delicate borders */
-	--md-outline: #838383;
-	--md-outline-variant: #393939;
+	/* Outline: the border of a control, and a hairline */
+	--md-outline: oklch(from var(--md-primary) 0.6 calc(c * 0.12) h);
+	--md-outline-variant: rgb(255 255 255 / 0.09);
+
+	/* The color of the shadows, whose shape is the same in both themes */
+	--kit-shade: rgb(0 0 0 / 0.4);
 
 	/*
-	 * The dimming is lighter in the dark theme: the background is dark already, and 50% of black
-	 * brought it almost to nothing, so the list behind a preview panel, kept visible on purpose,
-	 * could no longer be read. Here the shadow, not the depth of the dimming, sets the window apart.
+	 * No deeper than this: the ground is dark already, and half of black brought it almost to nothing,
+	 * so the list behind a preview panel, kept visible on purpose, could no longer be read.
 	 */
-	--md-scrim: rgba(0, 0, 0, 0.45);
-
-	/* Elevation — Dark Mode */
-	--md-shadow-elevation-1: 0 1px 3px 1px rgba(0, 0, 0, 0.45);
-	--md-shadow-elevation-2: 0 2px 6px 2px rgba(0, 0, 0, 0.45);
-	--md-shadow-elevation-3: 0 4px 8px 3px rgba(0, 0, 0, 0.45);
-	--md-shadow-elevation-4: 0 6px 10px 4px rgba(0, 0, 0, 0.45);
-	--md-shadow-elevation-5: 0 8px 12px 6px rgba(0, 0, 0, 0.45);
+	--md-scrim: rgb(0 0 0 / 0.45);
 }
 
 /*
@@ -379,6 +559,102 @@ html.dark,
 	*::before,
 	*::after {
 		border-color: var(--md-outline-variant);
+	}
+}
+
+/*
+ * On what floats, which is lighter than a panel in the dark theme, the track of segments and the
+ * chosen one on it go a step lighter too, or they melt into it.
+ */
+@layer base {
+	.dark .bg-raised {
+		--color-track: oklch(from var(--md-primary) 0.385 calc(c * 0.09) h);
+		--color-track-chosen: oklch(from var(--md-primary) 0.5 calc(c * 0.1) h);
+	}
+}
+
+/*
+ * ========================================
+ * The focus, the cursor and the disabled
+ * ========================================
+ *
+ * One look for the whole kit and for what a product builds beside it, so no component writes its own.
+ * All of it is in the base layer: a utility of a component wins, such as `outline-none` on a window,
+ * which has the focus while it is open and isn't pressed.
+ */
+@layer base {
+	/* The cursor says what will happen: a hand over what is pressed. Tailwind leaves an arrow there. */
+	:is([data-press], select, summary, input:is([type="checkbox"], [type="radio"], [type="range"])) {
+		cursor: pointer;
+	}
+
+	/* Nothing will happen now, though it is a control. */
+	:is(:disabled, [aria-disabled="true"], label:has(> input:disabled)) {
+		cursor: not-allowed;
+	}
+
+	/* A disabled field keeps its value readable: Safari greys the text of one by a color of its own. */
+	:is(input, select, textarea):disabled {
+		opacity: 1;
+		-webkit-text-fill-color: currentColor;
+	}
+
+	/* The focus: one outline, with a gap around what stands by itself. */
+	:focus-visible {
+		outline: 2px solid var(--md-primary);
+		outline-offset: 2px;
+	}
+
+	/* Inwards where the neighbors are close, or an area that scrolls would cut it: a row, a segment, an item. */
+	:is(
+		[data-press="cell"],
+		[data-press="item"],
+		[role="row"],
+		[role="option"],
+		[role="tab"],
+		[role^="menuitem"]
+	):focus-visible {
+		outline-offset: -2px;
+	}
+
+	/* On the border of a field, and red where the field has an error. */
+	:is(
+		input:not([type="checkbox"], [type="radio"], [type="range"]),
+		select,
+		textarea,
+		[role="combobox"]
+	):focus-visible {
+		outline-offset: -1px;
+	}
+	[aria-invalid="true"]:focus-visible {
+		outline-color: var(--md-error);
+	}
+
+	/* A slider shows it around its thumb: a range has two of them on one track. */
+	input[type="range"]:focus-visible {
+		outline: none;
+	}
+	input[type="range"]:focus-visible::-webkit-slider-thumb {
+		outline: 2px solid var(--md-primary);
+		outline-offset: 2px;
+	}
+	input[type="range"]:focus-visible::-moz-range-thumb {
+		outline: 2px solid var(--md-primary);
+		outline-offset: 2px;
+	}
+
+	/* The thumb is dragged, and the hand on it says so. */
+	input[type="range"]:enabled::-webkit-slider-thumb {
+		cursor: grab;
+	}
+	input[type="range"]:enabled::-moz-range-thumb {
+		cursor: grab;
+	}
+	input[type="range"]:enabled:active::-webkit-slider-thumb {
+		cursor: grabbing;
+	}
+	input[type="range"]:enabled:active::-moz-range-thumb {
+		cursor: grabbing;
 	}
 }
 
@@ -489,7 +765,7 @@ html.dark,
 }
 
 body {
-	background-color: var(--md-surface);
+	background-color: var(--md-ground);
 	color: var(--md-on-surface);
 	font-family: var(--font-sans);
 	-webkit-font-smoothing: antialiased;
@@ -498,24 +774,36 @@ body {
 
 /*
  * ========================================
- * Keyframes — BottomSheet
+ * Less motion
  * ========================================
+ *
+ * Whoever asks the system for less motion gets what appears without a move: a window, a sheet, a
+ * menu, a side panel and a turned month only fade. `!important`, as the ways they move are utilities
+ * and the styles of vaul, which come over the base layer.
  */
-@keyframes bottom-sheet-in {
-	from {
-		transform: translateY(100%);
-	}
-	to {
-		transform: translateY(0);
-	}
-}
-
-@keyframes bottom-sheet-out {
-	from {
-		transform: translateY(0);
-	}
-	to {
-		transform: translateY(100%);
+@layer base {
+	@media (prefers-reduced-motion: reduce) {
+		/* biome-ignore-start lint/complexity/noImportantStyles: the ways to move are utilities and styles of a library */
+		*,
+		::before,
+		::after {
+			--tw-enter-opacity: 0 !important;
+			--tw-enter-scale: 1 !important;
+			--tw-enter-translate-x: 0 !important;
+			--tw-enter-translate-y: 0 !important;
+			--tw-exit-opacity: 0 !important;
+			--tw-exit-scale: 1 !important;
+			--tw-exit-translate-x: 0 !important;
+			--tw-exit-translate-y: 0 !important;
+			--calendar-slide: 0rem !important;
+		}
+		[data-vaul-drawer][data-state="open"] {
+			animation-name: enter !important;
+		}
+		[data-vaul-drawer][data-state="closed"] {
+			animation-name: exit !important;
+		}
+		/* biome-ignore-end lint/complexity/noImportantStyles: the ways to move are utilities and styles of a library */
 	}
 }
 
@@ -527,7 +815,7 @@ body {
 @keyframes calendar-slide-from-right {
 	from {
 		opacity: 0.3;
-		transform: translateX(1.5rem);
+		transform: translateX(var(--calendar-slide, 1.5rem));
 	}
 	to {
 		opacity: 1;
@@ -538,7 +826,7 @@ body {
 @keyframes calendar-slide-from-left {
 	from {
 		opacity: 0.3;
-		transform: translateX(-1.5rem);
+		transform: translateX(calc(var(--calendar-slide, 1.5rem) * -1));
 	}
 	to {
 		opacity: 1;

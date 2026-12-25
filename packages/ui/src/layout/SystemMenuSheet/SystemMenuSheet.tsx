@@ -84,7 +84,7 @@ export function SystemMenuSheet({
 											onClose();
 										}}
 										className={cn(
-											"flex items-center justify-between rounded-control border p-3 text-left transition-all",
+											"flex items-center justify-between rounded-control border p-3 text-left transition-colors",
 											isActive
 												? "border-primary bg-primary-container text-on-primary-container font-bold"
 												: "border-outline-variant bg-surface text-on-surface hover:bg-surface-container",

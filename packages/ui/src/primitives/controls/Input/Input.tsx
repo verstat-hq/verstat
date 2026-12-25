@@ -11,38 +11,25 @@ import {
 	formatErrorMessage,
 	useFormField,
 } from "../FormField/index.js";
+import { FIELD_BOX, FIELD_SIZES, FIELD_VARIANTS } from "../field-variants.js";
 
-/**
- * The variants of a text field, after Material Design 3.
- */
-const inputVariants = cva(
-	"w-full text-on-surface font-sans transition-colors duration-200 placeholder:text-on-surface-variant/60 focus:outline-none disabled:opacity-[0.38] disabled:pointer-events-none",
-	{
-		variants: {
-			variant: {
-				outlined:
-					"bg-transparent border border-outline rounded-control focus:border-primary focus:ring-1 focus:ring-primary",
-				filled:
-					"bg-surface-container-highest border-b-2 border-on-surface-variant/40 rounded-t-control focus:border-primary focus:bg-surface-container-high",
-			},
-			inputSize: {
-				sm: "h-8 px-3 text-xs",
-				md: "h-10 px-3.5 text-sm",
-				lg: "h-12 px-4 text-base",
-			},
-		},
-		defaultVariants: {
-			variant: "outlined",
-			inputSize: "md",
-		},
+/** The variants of a text field. */
+const inputVariants = cva(cn(FIELD_BOX, "placeholder:text-on-surface-variant/60"), {
+	variants: {
+		variant: FIELD_VARIANTS,
+		inputSize: FIELD_SIZES,
 	},
-);
+	defaultVariants: {
+		variant: "outlined",
+		inputSize: "md",
+	},
+});
 
 export interface InputProps
 	extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size">,
 		Omit<VariantProps<typeof inputVariants>, "inputSize">,
 		FormFieldProps {
-	/** The size of the field (sm: 32px, md: 40px, lg: 48px) */
+	/** The size of the field, by the hand: `ControlSize` */
 	size?: ControlSize;
 
 	/** An icon on the left */
@@ -146,7 +133,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
 				type="button"
 				{...pressable("button")}
 				onClick={handleClear}
-				className="flex h-5 w-5 shrink-0 items-center justify-center rounded-pill bg-surface-container-highest text-on-surface-variant hover:bg-outline-variant hover:text-on-surface focus:outline-none transition-colors cursor-pointer"
+				className="flex h-5 w-5 shrink-0 items-center justify-center rounded-pill bg-surface-container-highest text-on-surface-variant hover:bg-outline-variant hover:text-on-surface transition-colors"
 				title={t("input.clear")}
 				tabIndex={-1}
 			>
@@ -159,7 +146,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
 				type="button"
 				{...pressable("button")}
 				onClick={() => setShowPassword((prev) => !prev)}
-				className="flex h-7 w-7 items-center justify-center rounded-control text-on-surface-variant hover:text-on-surface focus:outline-none transition-colors"
+				className="flex h-7 w-7 items-center justify-center rounded-control text-on-surface-variant hover:text-on-surface transition-colors"
 				title={showPassword ? t("input.hidePassword") : t("input.showPassword")}
 				tabIndex={-1}
 				disabled={effectiveDisabled}
@@ -198,10 +185,6 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
 						inputVariants({ variant, inputSize: size }),
 						leadingIcon && "pl-10",
 						effectiveTrailingIcon && "pr-10",
-						hasError &&
-							variant === "outlined" &&
-							"border-error focus:border-error focus:ring-error/20",
-						hasError && variant === "filled" && "border-error focus:border-error",
 						className,
 					)}
 					aria-invalid={hasError || undefined}

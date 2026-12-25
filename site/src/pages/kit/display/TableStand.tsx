@@ -365,13 +365,13 @@ export default function TableStand(): React.ReactElement {
 										{t("table.cover.chipB")}
 									</span>
 								</div>
-								<div className="-translate-x-1/2 absolute bottom-3 left-1/2 z-40 rounded-pill bg-surface-container-highest px-6 py-3 shadow-elevation-3">
+								<div className="-translate-x-1/2 absolute bottom-3 left-1/2 z-40 rounded-pill bg-surface-container-highest px-6 py-3 shadow-menu">
 									{t("table.cover.toolbar")}
 								</div>
 							</>
 						)}
 					</div>
-					<pre className="w-72 shrink-0 overflow-auto rounded-container bg-surface-container-low p-2 font-mono text-xs">
+					<pre className="w-72 shrink-0 overflow-auto rounded-container bg-surface-container p-2 font-mono text-xs">
 						{log.join("\n")}
 					</pre>
 				</div>

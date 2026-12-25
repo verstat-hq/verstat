@@ -50,22 +50,22 @@ export function ComponentShowcase({
 	}
 
 	return (
-		<div className="border border-outline-variant rounded-container overflow-hidden bg-surface">
-			<div className="px-5 py-3 border-b border-outline-variant bg-surface-container-low">
-				<h3 className="text-lg font-semibold text-on-surface">{title}</h3>
+		<div className="rounded-container overflow-hidden bg-surface shadow-panel">
+			<div className="px-5 py-3 border-b border-outline-variant">
+				<h3 className="font-title text-card-title text-on-surface">{title}</h3>
 				<p className="text-sm text-on-surface-variant">
 					<InlineText text={description} />
 				</p>
 			</div>
 
-			<div className="p-6 flex items-center justify-center min-h-[120px] bg-surface-container-lowest">
+			<div className="p-6 flex items-center justify-center min-h-[120px]">
 				{renderPreview(values)}
 			</div>
 
 			{renderValue && <ValueDisplay values={renderValue(values)} />}
 
 			{controls.length > 0 && (
-				<div className="px-5 py-4 border-t border-outline-variant bg-surface-container-low">
+				<div className="px-5 py-4 border-t border-outline-variant">
 					<p className="text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-3">
 						{t("settings")}
 					</p>

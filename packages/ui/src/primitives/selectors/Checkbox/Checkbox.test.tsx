@@ -29,13 +29,13 @@ describe("Checkbox", () => {
 		expect(field().checked).toBe(true);
 	});
 
-	it("a disabled option is dimmed once, on the label, not on the box", () => {
+	it("a disabled option fades its box alone: the words stay readable", () => {
 		const { container } = render(<Checkbox label="Усі" disabled onChange={() => {}} />);
 
-		const dimmed = [...container.querySelectorAll("*")].filter((node) =>
-			node.classList.contains("opacity-40"),
+		const faded = [...container.querySelectorAll("*")].filter((node) =>
+			node.className.toString().includes("opacity-disabled"),
 		);
-		expect(dimmed).toHaveLength(1);
-		expect(dimmed[0]?.tagName).toBe("LABEL");
+		expect(faded).toHaveLength(1);
+		expect(faded[0]?.contains(screen.getByText("Усі"))).toBe(false);
 	});
 });

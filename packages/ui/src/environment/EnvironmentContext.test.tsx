@@ -18,6 +18,11 @@ function rootMode(): string | null {
 	return document.documentElement.getAttribute("data-layout-mode");
 }
 
+/** What the application is worked with, as the root carries it for the kit's styles, or null. */
+function rootHand(): string | null {
+	return document.documentElement.getAttribute("data-hand");
+}
+
 function ShowMode() {
 	return <span data-testid="mode">{useLayoutMode()}</span>;
 }
@@ -35,7 +40,7 @@ function Nested({ inner }: { inner: boolean }) {
 	);
 }
 
-describe("EnvironmentProvider — the layout mode on the root of the document", () => {
+describe("EnvironmentProvider — the layout mode and the hand on the root of the document", () => {
 	it("puts the layout mode on the root, and takes it off when it unmounts", () => {
 		const { unmount } = render(
 			<EnvironmentProvider initialState={inMode("mobile")}>
@@ -44,10 +49,12 @@ describe("EnvironmentProvider — the layout mode on the root of the document", 
 		);
 
 		expect(rootMode()).toBe("mobile");
+		expect(rootHand()).toBe("finger");
 
 		unmount();
 
 		expect(rootMode()).toBeNull();
+		expect(rootHand()).toBeNull();
 	});
 
 	it("follows a change of the layout mode", async () => {
@@ -59,6 +66,7 @@ describe("EnvironmentProvider — the layout mode on the root of the document", 
 				</EnvironmentProvider>,
 			);
 			expect(rootMode()).toBe("desktop");
+			expect(rootHand()).toBe("mouse");
 
 			// A window narrower than 768 px, of a device that the user agent doesn't name: a phone.
 			Object.defineProperty(window, "innerWidth", { configurable: true, value: 390 });
@@ -67,6 +75,7 @@ describe("EnvironmentProvider — the layout mode on the root of the document", 
 			});
 
 			await waitFor(() => expect(rootMode()).toBe("mobile"));
+			expect(rootHand()).toBe("finger");
 			expect(screen.getByTestId("mode").textContent).toBe("mobile");
 		} finally {
 			Object.defineProperty(window, "innerWidth", { configurable: true, value: width });

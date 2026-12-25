@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
 	calculateLayoutMode,
 	detectDevice,
+	detectHand,
 	detectIsIPad,
 	detectOrientation,
 	detectOS,
@@ -52,5 +53,14 @@ describe("Environment Detector Utils", () => {
 		// 3. Desktop -> 'desktop' layout (or 'mobile' if narrow browser window)
 		expect(calculateLayoutMode("desktop", "landscape", 1440)).toBe("desktop");
 		expect(calculateLayoutMode("desktop", "portrait", 600)).toBe("mobile");
+	});
+
+	it("takes a mouse for a computer in its own layout, and a finger for everything else", () => {
+		expect(detectHand("desktop", "desktop")).toBe("mouse");
+		expect(detectHand("tablet", "desktop")).toBe("finger");
+		expect(detectHand("tablet", "mobile")).toBe("finger");
+		expect(detectHand("mobile", "mobile")).toBe("finger");
+		// A narrow window of a computer shows the phone's layout, and its sizes with it.
+		expect(detectHand("desktop", "mobile")).toBe("finger");
 	});
 });

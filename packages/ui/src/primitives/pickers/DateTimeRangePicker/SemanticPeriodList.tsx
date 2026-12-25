@@ -103,8 +103,7 @@ export function SemanticPeriodList({
 							aria-pressed={active}
 							onClick={() => onSelect(period)}
 							className={cn(
-								"shrink-0 h-8 px-3 rounded-pill text-sm whitespace-nowrap transition-colors cursor-pointer",
-								"outline-none focus-visible:ring-2 focus-visible:ring-primary",
+								"shrink-0 h-8 px-3 rounded-pill text-sm whitespace-nowrap transition-colors",
 								active
 									? "bg-primary text-on-primary font-semibold"
 									: "bg-surface-container-lowest text-on-surface ring-1 ring-inset ring-outline-variant hover:bg-surface-container",
@@ -143,8 +142,7 @@ export function SemanticPeriodList({
 								aria-pressed={active}
 								onClick={() => onSelect(period)}
 								className={cn(
-									"flex items-baseline justify-between gap-3 px-2.5 py-1 rounded-control text-sm text-left transition-colors cursor-pointer",
-									"outline-none focus-visible:ring-2 focus-visible:ring-primary",
+									"flex items-baseline justify-between gap-3 px-2.5 py-1 rounded-control text-sm text-left transition-colors",
 									active
 										? "bg-primary-container text-on-primary-container font-semibold"
 										: "text-on-surface hover:bg-surface-container",

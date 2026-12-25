@@ -81,7 +81,7 @@ function TableHeaderInner<TRow>({
 						type="button"
 						{...pressable("item")}
 						className={cn(
-							"flex min-w-0 flex-1 cursor-pointer items-center gap-1 font-semibold text-on-surface-variant text-xs hover:text-on-surface focus-visible:outline-2 focus-visible:outline-primary focus-visible:-outline-offset-2",
+							"flex min-w-0 flex-1 items-center gap-1 font-semibold text-on-surface-variant text-xs hover:text-on-surface",
 							align,
 						)}
 						style={{ paddingInline: "var(--vt-px)" }}

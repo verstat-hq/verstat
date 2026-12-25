@@ -385,7 +385,7 @@ export function TimeSeriesChart({
 			})}
 			{cursor && at !== undefined && (
 				<div
-					className="pointer-events-none absolute top-2 z-10 min-w-44 rounded-container border border-outline-variant bg-surface-container-high px-3 py-2 text-xs shadow-elevation-3"
+					className="pointer-events-none absolute top-2 z-10 min-w-44 rounded-menu bg-raised px-3 py-2 text-xs shadow-menu"
 					style={{
 						left: cursor.left + overLeft,
 						transform: flip ? "translateX(calc(-100% - 12px))" : "translateX(12px)",

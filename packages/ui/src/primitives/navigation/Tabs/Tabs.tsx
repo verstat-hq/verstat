@@ -47,7 +47,7 @@ export interface TabsProps<T = Record<string, unknown>> {
 }
 
 const tabItemVariants = cva(
-	"inline-flex items-center justify-center font-semibold transition-colors duration-200 select-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 shrink-0 disabled:opacity-40 disabled:pointer-events-none",
+	"inline-flex items-center justify-center font-semibold transition-colors select-none shrink-0 disabled:opacity-disabled",
 	{
 		variants: {
 			variant: {
@@ -113,14 +113,12 @@ const tabItemVariants = cva(
 			{
 				variant: "segmented",
 				isActive: true,
-				className:
-					"bg-surface text-primary font-bold shadow-elevation-1 dark:bg-surface-container-high dark:text-primary",
+				className: "bg-track-chosen text-on-surface font-semibold shadow-control",
 			},
 			{
 				variant: "segmented",
 				isActive: false,
-				className:
-					"text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low/50",
+				className: "text-on-surface-variant enabled:hover:text-on-surface",
 			},
 		],
 		defaultVariants: {
@@ -262,9 +260,7 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
 				onKeyDown={handleKeyDown}
 				className={cn(
 					"flex items-center overflow-x-auto no-scrollbar scroll-smooth",
-					isUnderline
-						? "gap-6"
-						: "gap-1 rounded-pill bg-surface-container-highest/60 p-1 border border-outline-variant/30",
+					isUnderline ? "gap-6" : "gap-1 rounded-pill bg-track p-1",
 				)}
 			>
 				{items.map((tab) => {

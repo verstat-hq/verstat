@@ -71,7 +71,7 @@ export function UpdatePromptModal({
 				aria-modal="true"
 				aria-labelledby={titleId}
 				className={cn(
-					"w-full max-w-md rounded-container bg-surface border border-outline-variant p-6 shadow-elevation-4",
+					"w-full max-w-md rounded-container bg-surface p-6 shadow-window",
 					"flex flex-col gap-4 text-on-surface animate-in slide-in-from-bottom-4 duration-300",
 				)}
 			>
@@ -81,7 +81,7 @@ export function UpdatePromptModal({
 						<Sparkles className="w-6 h-6 animate-pulse" />
 					</div>
 					<div className="flex flex-col gap-1">
-						<h2 id={titleId} className="text-lg font-bold leading-tight">
+						<h2 id={titleId} className="font-title text-window-title">
 							{modalTitle}
 						</h2>
 						<p className="text-sm text-on-surface-variant leading-relaxed">{modalDescription}</p>

@@ -249,7 +249,7 @@ export const FloatingToolbar = forwardRef<HTMLDivElement, FloatingToolbarProps>(
 					onKeyDown={roving.onKeyDown}
 					className={cn(
 						"pointer-events-auto flex max-w-full items-center gap-1 p-1.5",
-						"rounded-container border border-outline-variant bg-surface text-on-surface shadow-elevation-3",
+						"rounded-container bg-raised text-on-surface shadow-menu",
 						showField && "w-full max-w-sm",
 					)}
 				>

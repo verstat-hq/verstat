@@ -65,7 +65,7 @@ import { Textarea } from "@verstat/ui";
 | `clearable` | `boolean` | `false` | Shows the button that clears the field when it isn't empty |
 | `enterKeyHint` | `"enter" \| "done" \| …` | `"enter"` | The key of action of a virtual keyboard |
 | `variant` | `"outlined" \| "filled"` | `"outlined"` | The visual variant |
-| `size` | `"sm" \| "md" \| "lg"` | `"md"` | The padding and the font: at least 32, 40 or 48 px high |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | The padding and the font: at least as high as a field of the same size, 28, 36 or 44 px under a mouse, 36, 44 or 52 under a finger |
 | `label` | `string` | — | The label of the field |
 | `required` | `boolean` | `false` | A required field, `*` |
 | `errorMessage` | `string \| string[]` | — | The message of an error; its presence is the state of error |

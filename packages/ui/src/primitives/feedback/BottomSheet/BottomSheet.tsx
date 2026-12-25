@@ -167,7 +167,7 @@ const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
 							disabled={primaryAction.disabled || primaryAction.loading}
 							className={cn(
 								"px-6 h-10 rounded-control text-sm font-semibold transition-all duration-200",
-								"bg-primary text-on-primary shadow-elevation-1 hover:shadow-elevation-2",
+								"bg-primary text-on-primary shadow-control-filled enabled:hover:bg-primary/90",
 								"disabled:opacity-[0.38] disabled:pointer-events-none",
 							)}
 						>
@@ -195,7 +195,7 @@ const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
 						ref={sheetRef}
 						className={cn(
 							"fixed bottom-0 left-0 right-0 z-50 flex flex-col outline-none",
-							"bg-surface-container-low rounded-t-container shadow-elevation-4",
+							"bg-surface rounded-t-container shadow-window",
 							"max-h-[80vh]",
 						)}
 						aria-describedby={undefined}
@@ -214,7 +214,7 @@ const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
 									// in it, and a link in a name is one long word
 									<Drawer.Title
 										id={titleId}
-										className="text-lg font-semibold text-on-surface wrap-anywhere"
+										className="font-title text-window-title text-on-surface wrap-anywhere"
 									>
 										{title}
 									</Drawer.Title>

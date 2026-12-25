@@ -48,7 +48,7 @@ import { Search, X } from "@verstat/ui/icons";
 | Property | Type | Default | Meaning |
 |---|---|---|---|
 | `variant` | `"outlined" \| "filled"` | `"outlined"` | The visual variant, after Material Design 3 |
-| `size` | `"sm" \| "md" \| "lg"` | `"md"` | The size of the field: 32, 40 or 48 px high |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | The height of the field: 28, 36 or 44 px under a mouse, 36, 44 or 52 under a finger, by itself |
 | `type` | `string` | `"text"` | The type of the field; `password` adds the eye |
 | `label` | `string` | — | The label of the field |
 | `required` | `boolean` | `false` | A required field: the red asterisk `*` at the label, and `aria-required` on the field |

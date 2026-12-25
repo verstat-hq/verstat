@@ -165,7 +165,6 @@ export function CheckboxGroupInner<T extends Record<string, unknown> = Record<st
 						? "flex-col gap-2"
 						: "flex-col gap-1"
 					: "flex-row flex-wrap gap-3",
-				effectiveDisabled && "opacity-50 pointer-events-none",
 				className,
 			)}
 		>

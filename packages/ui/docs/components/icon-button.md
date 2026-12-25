@@ -38,7 +38,7 @@ import { MoreHorizontal, Plus, X } from "@verstat/ui/icons";
 | `label` | `string` | required | The accessible name: it goes into `aria-label` and into `title` |
 | `icon` | `LucideIcon` | required | The component of the icon, not a node: the button sets its size |
 | `variant` | `"filled" \| "tonal" \| "elevated" \| "outlined" \| "text" \| "standard"` | `"standard"` | The five accents of `Button` plus its own `standard` |
-| `size` | `"sm" \| "md" \| "lg"` | `"md"` | 32 · 40 · 48 px: the same scale, `ControlSize`, as in `Button` |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | The side: 28, 36 or 44 px under a mouse, 36, 44 or 52 under a finger, by itself: the same scale, `ControlSize`, as in `Button` |
 | `loading` | `boolean` | `false` | A spinner instead of the icon; the click is blocked |
 | `tooltip` | `string` | — | The text of a hint, when more must be said than the name of the button. Works on a disabled button too: the kit's `Tooltip` shows it, `node_modules/@verstat/ui/docs/components/tooltip.md`, and the native `title` is removed. Without it, `title` holds the name of the button |
 

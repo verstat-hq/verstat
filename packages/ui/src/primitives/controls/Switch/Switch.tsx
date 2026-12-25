@@ -4,6 +4,13 @@ import { pressable } from "../../../press/index.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
 import { cva } from "../../../utils/variants.js";
+import {
+	CHOICE_CARD,
+	CHOICE_CARD_CHOSEN,
+	CHOICE_LABEL,
+	CHOICE_LINE,
+	CHOICE_MARK,
+} from "../../selectors/choice-variants.js";
 import { FormField, type FormFieldProps, useFormField } from "../FormField/index.js";
 
 /* ================================
@@ -49,7 +56,7 @@ export interface SwitchProps
  * ================================ */
 
 const trackVariants = cva(
-	"relative inline-flex shrink-0 border transition-colors duration-200 select-none cursor-pointer rounded-pill p-[2px]",
+	"relative inline-flex shrink-0 border transition-colors select-none rounded-pill p-[2px]",
 	{
 		variants: {
 			size: {
@@ -59,27 +66,20 @@ const trackVariants = cva(
 			},
 			switchState: {
 				active: "bg-primary border-primary",
-				inactive: "bg-surface-container-highest border-outline/40 group-hover:border-outline",
-				neutral:
-					"bg-surface-container border-outline-variant/60 group-hover:border-outline-variant",
-			},
-			disabled: {
-				// The label as a whole sets the transparency of a disabled switch: a second one, on
-				// the track itself, would multiply with it, and the switch nearly vanished.
-				true: "cursor-not-allowed pointer-events-none",
-				false: "",
+				inactive:
+					"bg-surface-container-highest border-outline/40 group-hover/choice:border-outline",
+				neutral: "bg-surface-container border-outline-variant group-hover/choice:border-outline",
 			},
 		},
 		defaultVariants: {
 			size: "md",
 			switchState: "inactive",
-			disabled: false,
 		},
 	},
 );
 
 const thumbVariants = cva(
-	"absolute top-1/2 -translate-y-1/2 rounded-pill shadow-elevation-1 transition-all duration-200 ease-in-out flex items-center justify-center",
+	"absolute top-1/2 -translate-y-1/2 rounded-pill shadow-control transition-[left,translate,background-color] duration-near ease-enter motion-reduce:transition-none flex items-center justify-center",
 	{
 		variants: {
 			size: {
@@ -90,8 +90,8 @@ const thumbVariants = cva(
 			switchState: {
 				active: "left-[calc(100%-2px)] -translate-x-full bg-on-primary",
 				inactive:
-					"left-[2px] translate-x-0 bg-on-surface-variant/70 group-hover:bg-on-surface-variant",
-				neutral: "left-1/2 -translate-x-1/2 bg-outline/40 group-hover:bg-outline/70",
+					"left-[2px] translate-x-0 bg-on-surface-variant/70 group-hover/choice:bg-on-surface-variant",
+				neutral: "left-1/2 -translate-x-1/2 bg-outline/40 group-hover/choice:bg-outline/70",
 			},
 		},
 		defaultVariants: {
@@ -166,7 +166,8 @@ export function SwitchInner({
 			<div
 				aria-hidden="true"
 				className={cn(
-					trackVariants({ size, switchState, disabled: effectiveDisabled }),
+					trackVariants({ size, switchState }),
+					CHOICE_MARK,
 					effectiveError && "ring-2 ring-error/50 border-error",
 					className,
 				)}
@@ -183,15 +184,8 @@ export function SwitchInner({
 			htmlFor={switchId}
 			onClick={handleClick}
 			className={cn(
-				"group relative flex items-center justify-between gap-3 select-none cursor-pointer transition-all duration-200 w-full",
-				isCard && [
-					"p-3.5 rounded-container border border-outline-variant/60 bg-surface min-h-[48px]",
-					"hover:border-primary/60 hover:bg-surface-container-lowest",
-					effectiveChecked === true &&
-						"border-primary bg-primary-container/15 ring-1 ring-primary shadow-elevation-1",
-				],
-				!isCard && "py-1.5 px-1 rounded-control hover:bg-surface-container-low/30",
-				effectiveDisabled && "opacity-40 cursor-not-allowed pointer-events-none",
+				"group/choice relative flex items-center justify-between gap-3 select-none transition-colors w-full",
+				isCard ? [CHOICE_CARD, effectiveChecked === true && CHOICE_CARD_CHOSEN] : CHOICE_LINE,
 				containerClassName,
 			)}
 		>
@@ -205,7 +199,7 @@ export function SwitchInner({
 				checked={effectiveChecked === true}
 				disabled={effectiveDisabled}
 				readOnly
-				className="peer sr-only"
+				className="sr-only"
 				{...props}
 			/>
 
@@ -216,10 +210,10 @@ export function SwitchInner({
 					{label && (
 						<span
 							className={cn(
-								"font-medium text-on-surface transition-colors leading-5",
-								size === "sm" && "text-xs leading-4",
-								size === "md" && "text-sm leading-5",
-								size === "lg" && "text-base leading-6 font-semibold",
+								CHOICE_LABEL,
+								size === "sm" && "text-caption",
+								size === "md" && "text-body",
+								size === "lg" && "text-base font-semibold",
 								effectiveChecked === true && "text-primary font-semibold",
 							)}
 						>
@@ -238,9 +232,7 @@ export function SwitchInner({
 						</span>
 					)}
 					{description && (
-						<span className="text-xs text-on-surface-variant mt-0.5 leading-normal">
-							{description}
-						</span>
+						<span className="text-caption text-on-surface-variant mt-0.5">{description}</span>
 					)}
 				</div>
 			)}

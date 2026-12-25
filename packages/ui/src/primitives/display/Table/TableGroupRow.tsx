@@ -133,11 +133,7 @@ function TableGroupRowInner<TRow, THeader>({
 			aria-level={sticky ? undefined : group.depth + 1}
 			aria-expanded={!sticky && toggleable ? !collapsed : undefined}
 			data-vt-index={index}
-			className={cn(
-				"left-0 grid focus-visible:outline-2 focus-visible:outline-primary focus-visible:-outline-offset-2",
-				sticky ? "pointer-events-auto sticky" : "absolute",
-				toggleable && "cursor-pointer",
-			)}
+			className={cn("left-0 grid", sticky ? "pointer-events-auto sticky" : "absolute")}
 			style={{
 				...(sticky ? { top: stickyTop } : { top }),
 				height: labelHeight + totalsHeight,

@@ -13,6 +13,7 @@ import {
 	formatErrorMessage,
 	useFormField,
 } from "../../controls/FormField/index.js";
+import { FIELD_BOX, FIELD_SIZES, FIELD_VARIANTS } from "../../controls/field-variants.js";
 import { BottomSheet } from "../../feedback/BottomSheet/index.js";
 
 /* ================================
@@ -40,20 +41,14 @@ export const CALENDAR_PALETTE = [
 ];
 
 const triggerVariants = cva(
-	"w-full text-left text-on-surface font-sans transition-colors duration-200 focus:outline-none disabled:opacity-[0.38] disabled:pointer-events-none cursor-pointer flex items-center justify-between gap-2 select-none",
+	cn(
+		FIELD_BOX,
+		"text-left enabled:cursor-pointer flex items-center justify-between gap-2 select-none",
+	),
 	{
 		variants: {
-			variant: {
-				outlined:
-					"bg-transparent border border-outline rounded-control focus:border-primary focus:ring-1 focus:ring-primary",
-				filled:
-					"bg-surface-container-highest border-b-2 border-on-surface-variant/40 rounded-t-control focus:border-primary focus:bg-surface-container-high",
-			},
-			triggerSize: {
-				sm: "h-8 px-2.5 text-xs",
-				md: "h-10 px-3.5 text-sm",
-				lg: "h-12 px-4 text-base",
-			},
+			variant: FIELD_VARIANTS,
+			triggerSize: FIELD_SIZES,
 		},
 		defaultVariants: {
 			variant: "outlined",
@@ -78,7 +73,7 @@ export interface ColorPickerProps extends FormFieldProps {
 	/** The look of the trigger */
 	variant?: "outlined" | "filled";
 
-	/** The size of the field (sm: 32px, md: 40px, lg: 48px) */
+	/** The size of the field (sm, md, lg), as high as a button of the same size */
 	size?: ControlSize;
 
 	/** Whether the color can be reset to null */
@@ -173,7 +168,7 @@ const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(
 				{value ? (
 					<>
 						<span
-							className="w-4 h-4 sm:w-5 sm:h-5 rounded-pill shrink-0 border border-outline-variant shadow-elevation-1"
+							className="w-4 h-4 sm:w-5 sm:h-5 rounded-pill shrink-0 border border-outline-variant"
 							style={{ backgroundColor: value }}
 						/>
 						<span className="truncate font-mono text-xs sm:text-sm font-semibold uppercase text-on-surface">
@@ -198,12 +193,7 @@ const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(
 		 */
 		const showClearButton = clearable && Boolean(value) && !effectiveDisabled;
 
-		const triggerClassName = cn(
-			triggerVariants({ variant, triggerSize: size }),
-			hasError && variant === "outlined" && "border-error focus:border-error focus:ring-error/20",
-			hasError && variant === "filled" && "border-error focus:border-error",
-			className,
-		);
+		const triggerClassName = cn(triggerVariants({ variant, triggerSize: size }), className);
 
 		const clearButton = showClearButton && (
 			<button
@@ -214,7 +204,7 @@ const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(
 					"absolute top-1/2 -translate-y-1/2 right-9 z-10",
 					"flex h-5 w-5 items-center justify-center rounded-pill",
 					"bg-surface-container-highest text-on-surface-variant",
-					"hover:bg-outline-variant hover:text-on-surface transition-colors cursor-pointer",
+					"hover:bg-outline-variant hover:text-on-surface transition-colors",
 				)}
 				title={t("colorPicker.reset")}
 				aria-label={t("colorPicker.reset")}
@@ -266,11 +256,11 @@ const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(
 							disabled={effectiveDisabled}
 							onClick={() => handleSelectColor(colorHex)}
 							className={cn(
-								"relative flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-pill transition-all duration-200 cursor-pointer outline-none shrink-0",
-								"hover:scale-110 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface",
-								isSelected
-									? "ring-2 ring-primary ring-offset-2 ring-offset-surface shadow-elevation-2 scale-105"
-									: "hover:shadow-elevation-1",
+								"relative flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-pill transition-transform duration-near ease-enter shrink-0",
+								"hover:scale-110",
+								// Around the swatch, not on it: on a color of the user's the outline may be lost.
+								"focus-visible:outline-offset-2",
+								isSelected && "ring-2 ring-primary ring-offset-2 ring-offset-surface scale-105",
 							)}
 							style={{ backgroundColor: colorHex }}
 						>
@@ -307,7 +297,7 @@ const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(
 							{showClearButton && <span className="w-6 shrink-0" aria-hidden="true" />}
 							<ChevronDown
 								className={cn(
-									"w-4 h-4 text-on-surface-variant transition-transform duration-200",
+									"w-4 h-4 text-on-surface-variant transition-transform duration-near ease-enter",
 									isOpen && "rotate-180",
 								)}
 							/>
@@ -335,7 +325,7 @@ const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(
 								{showClearButton && <span className="w-6 shrink-0" aria-hidden="true" />}
 								<ChevronDown
 									className={cn(
-										"w-4 h-4 text-on-surface-variant transition-transform duration-200",
+										"w-4 h-4 text-on-surface-variant transition-transform duration-near ease-enter",
 										isOpen && "rotate-180",
 									)}
 								/>
@@ -352,7 +342,7 @@ const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(
 						sideOffset={4}
 						className={cn(
 							"z-50 outline-none",
-							"bg-surface-container-low rounded-container border border-outline-variant shadow-elevation-2",
+							"bg-raised rounded-menu shadow-menu",
 							"animate-in fade-in-0 zoom-in-95",
 							"data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
 						)}

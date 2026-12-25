@@ -190,13 +190,13 @@ export function PickerWrapper({
 					onOpenChange(false);
 				}}
 				className={cn(
-					"z-50 w-auto rounded-container bg-surface-container-lowest p-4 shadow-elevation-3 border border-outline-variant/60",
+					"z-50 w-auto rounded-container bg-raised p-4 shadow-menu",
 					"animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
 					className,
 				)}
 			>
 				{title && (
-					<h3 className="text-base font-semibold text-on-surface mb-3 select-none">{title}</h3>
+					<h3 className="font-title text-card-title text-on-surface mb-3 select-none">{title}</h3>
 				)}
 				<div>{children}</div>
 				{(onApply || onRevert) && (
@@ -222,7 +222,7 @@ export function PickerWrapper({
 								disabled={applyDisabled}
 								className={cn(
 									"px-4 h-9 rounded-control text-xs font-semibold transition-colors cursor-pointer",
-									"bg-primary text-on-primary shadow-elevation-1 hover:shadow-elevation-2",
+									"bg-primary text-on-primary shadow-control-filled enabled:hover:bg-primary/90",
 									"disabled:opacity-[0.38] disabled:pointer-events-none",
 								)}
 							>

@@ -39,7 +39,7 @@ import { Plus } from "@verstat/ui/icons";
 | Property | Type | Default | Meaning |
 |---|---|---|---|
 | `variant` | `"filled" \| "tonal" \| "elevated" \| "outlined" \| "text"` | `"filled"` | The visual variant |
-| `size` | `"sm" \| "md" \| "lg"` | `"md"` | The size: 32, 40 or 48 px high |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | The height of the button: 28, 36 or 44 px under a mouse, 36, 44 or 52 under a finger, by itself; the small one answers a finger in 44 px too |
 | `loading` | `boolean` | `false` | Shows a spinner and blocks the click |
 | `icon` | `ReactNode` | — | An icon |
 | `iconPosition` | `"start" \| "end"` | `"start"` | Where the icon stands, before the text or after it |

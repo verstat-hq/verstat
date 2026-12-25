@@ -44,16 +44,16 @@ describe("Switch", () => {
 	});
 
 	// A defect: the track got its transparency twice — its own and the label's.
-	it("a disabled switch is transparent once — on the label, not on the track", () => {
+	it("a disabled switch fades its track alone: the words stay readable", () => {
 		const { container } = render(
 			<Switch label="Згода" disabled checked={false} onChange={() => {}} />,
 		);
 
-		const dimmed = [...container.querySelectorAll("*")].filter((node) =>
-			node.classList.contains("opacity-40"),
+		const faded = [...container.querySelectorAll("*")].filter((node) =>
+			node.className.toString().includes("opacity-disabled"),
 		);
-		expect(dimmed).toHaveLength(1);
-		expect(dimmed[0]?.tagName).toBe("LABEL");
+		expect(faded).toHaveLength(1);
+		expect(faded[0]?.contains(screen.getByText("Згода"))).toBe(false);
 	});
 
 	it("the class of the wrapper is set once — with a hint and without it", () => {

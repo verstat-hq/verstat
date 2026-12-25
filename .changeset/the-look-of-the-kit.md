@@ -1,0 +1,43 @@
+---
+"@verstat/ui": minor
+---
+
+A new look: a product gives one color and gets a palette in both themes, panels lie on a tinted page, controls are bigger under a finger than under a mouse, and the font is Onest.
+
+**What changes.** Every screen looks different, and nothing in the code of an application breaks by itself: no component, prop or role of the kit is gone.
+
+- **The color.** `--md-brand`, new, is the one color a product gives. The main color, the quieter ones, the page, the greys, the borders and the selection are derived from it, in both themes. A role that a product sets by hand still wins.
+- **The page and its panels.** The page has a role of its own, `ground`, and `AppShell` and the `body` take it. `surface`, which was the page, is a panel now: white in the light theme, and a step lighter than the page in the dark one. `surface-container-low` and `surface-container-lowest` are the same white as a panel in the light theme. New: `raised` for what floats, `surface-hover` and `surface-selected` for a row, `track` and `track-chosen`, `info` and `success-container` with their pairs, `signal`.
+- **The sizes.** A button and a field were 32, 40 and 48 px high everywhere. Under a mouse they are 28, 36 and 44, and under a finger 36, 44 and 52, by themselves: `h-control-sm`, `h-control` and `h-control-lg`.
+- **The font** is Onest instead of Nunito Sans, and `font-medium`, `font-semibold` and `font-bold` are 400, 500 and 600 instead of 500, 600 and 700, in the code of the application too.
+- **The radii:** `rounded-control` is 10 px instead of 8, `rounded-compact` 7 instead of 4, `rounded-container` 16 on a phone too; `rounded-menu` is new.
+- **The shadows** are three, by meaning: `shadow-panel`, `shadow-menu` and `shadow-window`, each with the edge of the thing in it. `shadow-elevation-1` to `-5` and the six `ease-*` still work, and give the nearest new ones.
+- **The focus, the cursor and the disabled look** come from the kit's CSS, for the elements of the application as well: one outline of the focus, a hand over what is pressed, `not-allowed` over what is disabled. A disabled button no longer has `pointer-events: none`.
+- **The browsers.** The derived colors need Chrome or Edge 122, Safari 18 or Firefox 128. An older browser paints no derived color.
+
+**Where to find it.** Every application with the kit:
+
+1. Its palette: the CSS that sets `--md-*`, imported after `@verstat/ui/globals.css`.
+2. Its pages: search the class names for `bg-surface` on what fills the screen, such as a page of a login outside of `AppShell`.
+3. Blocks that stood out of a panel by their grey: search for `bg-surface-container-low` and `bg-surface-container-lowest`, with `hover:` too.
+4. Panels with a border and a shadow at once: search for `shadow-elevation-` and for `border` beside it.
+5. Elements of its own as high as a control of the kit: search for `h-8`, `h-10` and `h-12`.
+6. States written by hand: search for `focus-visible:`, `focus:ring`, `cursor-pointer` and `disabled:pointer-events-none`.
+7. A color of a role read in a script, by `getComputedStyle`.
+8. The browsers the application promises to support.
+
+**What to do.**
+
+1. Show the user a screen of the application before and after, and settle with them three things: whether the browsers above are enough; the one color of the product; and whether it takes Onest or keeps its font.
+2. In the palette, set `--md-brand` to the main color of the product, on `:root`. Remove the roles that are now derived: `--md-primary`, `--md-secondary`, their pairs and containers, `--md-surface*`, `--md-on-surface*` and `--md-outline*`, in both themes. Keep what the brand asks for by its own value, and what doesn't follow the color: `--md-tertiary*` and the tones of a status. A palette left as it was keeps its colors, and its page stays the kit's `ground`, tinted by its `--md-primary`.
+3. To keep Nunito Sans: install `@fontsource-variable/nunito-sans`, import it, set `--font-sans: "Nunito Sans Variable", system-ui, sans-serif;` on `:root`, and its former weights in `@theme`: `--font-weight-medium: 500`, `--font-weight-semibold: 600`, `--font-weight-bold: 700`. An application with a font of its own sets the weights too, if its text looks too light.
+4. Make the ground of a page `bg-ground`. A card, a table or a form on it stays `bg-surface`.
+5. A grey block inside a panel becomes `bg-surface-container`, a row under the pointer `hover:bg-surface-hover`, a chosen one `bg-surface-selected`.
+6. Replace `shadow-elevation-1` by `shadow-panel`, `-2` and `-3` by `shadow-menu`, `-4` and `-5` by `shadow-window`, and remove the border beside them.
+7. Give what stands in one row with a control of the kit its height, `h-control`, or `h-control-sm` and `h-control-lg`, in place of `h-10`, `h-8` and `h-12`.
+8. Remove the focus, the cursor and the disabled look written by hand, where the kit's will do.
+9. A script that reads a derived role gets a color such as `oklch(0.957 0.004 258)`, not a hex: give it to a canvas or to CSS as it is, and don't parse it.
+
+The roles, the sizes and the rules in full: `node_modules/@verstat/ui/docs/ui.md`.
+
+**How to check.** In the browser, in the light and in the dark theme, on a wide screen and in the emulation of a phone: the page is a shade darker than the panels on it; no text is lost on its ground; the controls in one row are of one height; under the emulation of a phone a button is 44 px high. Go over a screen by `Tab`: each stop has one outline. The tests of the application pass; those that look for a class of the kit, such as `h-10`, are changed.

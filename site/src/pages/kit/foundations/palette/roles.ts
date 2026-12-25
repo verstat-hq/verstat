@@ -1,7 +1,6 @@
 /**
  * The roles of color of the kit's CSS, in the groups of the section of its tokens in
- * `node_modules/@verstat/ui/docs/ui.md`: 35 roles of the palette, 12 of the charts, the paper and
- * the ink. Only their names are here: their values are read from the CSS of the page as it opens
+ * `node_modules/@verstat/ui/docs/ui.md`: 50 roles of color, 12 of the charts, the paper and the ink. Only their names are here: their values are read from the CSS of the page as it opens
  * (`theme-values.ts`), so a list of values can't drift from the styles.
  */
 
@@ -17,12 +16,15 @@ export interface ColorRole {
 }
 
 export type ColorGroupId =
+	| "page"
 	| "primary"
 	| "secondary"
 	| "tertiary"
 	| "error"
 	| "success"
 	| "warning"
+	| "info"
+	| "signal"
 	| "surface"
 	| "surfaceContainer"
 	| "onSurface"
@@ -54,19 +56,30 @@ function series(names: readonly string[]): ColorRole[] {
 }
 
 export const COLOR_GROUPS: readonly ColorGroup[] = [
+	{
+		id: "page",
+		roles: [
+			"ground",
+			"surface",
+			"surface-hover",
+			"surface-selected",
+			"raised",
+			"raised-hover",
+			"track",
+			"track-chosen",
+		].map((name) => role(name, "on-surface")),
+	},
 	{ id: "primary", roles: [...pair("primary"), ...pair("primary-container")] },
 	{ id: "secondary", roles: [...pair("secondary"), ...pair("secondary-container")] },
 	{ id: "tertiary", roles: [...pair("tertiary"), ...pair("tertiary-container")] },
 	{ id: "error", roles: [...pair("error"), ...pair("error-container")] },
-	{ id: "success", roles: pair("success") },
+	{ id: "success", roles: [...pair("success"), ...pair("success-container")] },
 	{ id: "warning", roles: [...pair("warning"), ...pair("warning-container")] },
+	{ id: "info", roles: [...pair("info"), ...pair("info-container")] },
+	{ id: "signal", roles: pair("signal") },
 	{
 		id: "surface",
-		roles: [
-			role("surface", "on-surface"),
-			role("surface-dim", "on-surface"),
-			role("surface-bright", "on-surface"),
-		],
+		roles: [role("surface-dim", "on-surface"), role("surface-bright", "on-surface")],
 	},
 	{
 		id: "surfaceContainer",

@@ -62,13 +62,13 @@ export function DefaultErrorFallback({
 	};
 
 	return (
-		<div className="min-h-screen w-full flex items-center justify-center p-4 bg-surface text-on-surface">
+		<div className="min-h-screen w-full flex items-center justify-center p-4 bg-ground text-on-surface">
 			<div
 				role="alert"
 				aria-live="assertive"
 				className={cn(
-					"w-full max-w-md rounded-container bg-surface-container border border-outline-variant p-6 shadow-elevation-3",
-					"flex flex-col gap-6 text-on-surface animate-in fade-in duration-300",
+					"w-full max-w-md rounded-container bg-surface p-6 shadow-panel",
+					"flex flex-col gap-6 text-on-surface animate-in fade-in duration-near",
 				)}
 			>
 				{/* Icon and Message */}
@@ -77,7 +77,7 @@ export function DefaultErrorFallback({
 						<AlertTriangle className="w-6 h-6" />
 					</div>
 					<div className="flex flex-col gap-1">
-						<h1 className="text-lg font-bold leading-tight">{title}</h1>
+						<h1 className="font-title text-window-title">{title}</h1>
 						<p className="text-sm text-on-surface-variant leading-relaxed">{description}</p>
 					</div>
 				</div>

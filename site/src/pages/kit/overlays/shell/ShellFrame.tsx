@@ -83,7 +83,7 @@ export function ShellFrame({
 			<div className="w-full overflow-x-auto">
 				<div
 					className={cn(
-						"mx-auto overflow-hidden rounded-container border border-outline-variant bg-surface shadow-elevation-2 [&_aside]:h-full",
+						"mx-auto overflow-hidden rounded-container bg-ground shadow-menu [&_aside]:h-full",
 						layout === "mobile" ? "w-[375px] max-w-full" : "w-full min-w-[52rem]",
 						size === "strip" ? "h-[280px]" : "h-[640px]",
 					)}

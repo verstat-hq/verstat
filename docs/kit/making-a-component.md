@@ -44,20 +44,22 @@ Where the windows depart from Vuetify:
 ## The prohibitions
 
 1. **Only the roles of the kit.** No radius in pixels, such as `rounded-[10px]`; no raw radius, such as `rounded-md` or `rounded-lg`, where the element is of one of the roles; no color by its value — hex, `rgb()`, an arbitrary `bg-[#ffffff]`; no raw palette of Tailwind, such as `bg-neutral-*`, `text-slate-*` or `bg-black/50`.
-   - The radius by its role: `rounded-control` for what is entered or pressed, `rounded-container` for surfaces and containers, `rounded-compact` for chips and tooltips, `rounded-pill` for circles, dots and pills.
-   - The colors by the roles of Material Design 3: `bg-surface-container` with `text-on-surface`, `bg-primary` with `text-on-primary`, `border-outline` for the border of a control, `border-outline-variant` for a divider. `bg-scrim` takes no fraction: its transparency is in the role, set once for each theme.
-   - Every role: "The tokens" in `packages/ui/docs/ui.md`. Why: [0045](../decisions/0045-design-system.md).
+   - The radius by its role: `rounded-control` for what is entered or pressed, `rounded-container` for surfaces and containers, `rounded-menu` for what goes around controls 4 px from its edge, `rounded-compact` for small plates, `rounded-pill` for circles, dots and pills.
+   - The height by the hand: `h-control-sm`, `h-control` or `h-control-lg`, never `h-10`; what else is smaller under a mouse, by the variant `mouse:`. The shadow by the meaning: `shadow-panel`, `shadow-menu`, `shadow-window`. The text by its use: `text-page-title` to `text-counter`. The motion by `duration-quick`, `duration-near` or `duration-far` with `ease-enter` or `ease-exit`, on named properties, never `transition-all`.
+   - The colors by their roles: `bg-surface` for a panel and `bg-raised` for what floats, with `text-on-surface`, `bg-primary` with `text-on-primary`, `border-outline` for the border of a control, `border-outline-variant` for a divider. `bg-scrim` takes no fraction: its transparency is in the role, set once for each theme.
+   - Every role: "The tokens" in `packages/ui/docs/ui.md`. Why: [0045](../decisions/0045-design-system.md), and what each looks like: [0067](../decisions/0067-look-of-the-kit.md).
 2. **No text in the code.** A text a person sees — a label, a placeholder, a message, the name of a button for a screen reader — comes from the props, or from the kit's own dictionary, `packages/ui/src/locales/`, in a section of the component, with a key in every language it ships ([0034](../decisions/0034-strings-of-the-kit.md)). The kit reads no namespace of an application. The one text written in the code is the English fallback of `DefaultErrorFallback`, the screen that may have come because the dictionary failed ([0039](../decisions/0039-languages.md)); a message to a developer, such as `throw new Error(…)`, is not text for a person.
 3. **No outer margin on the root.** A component sets its inner paddings and its own size, never `m-4` or `mt-2` on its root element: where it stands is its parent's business, and a margin of its own makes it unpredictable in a grid.
 4. **Semantics and access.**
    - Nothing is pressed without its role: a button is a `<button>`; a `div` that is pressed needs a `role`, `tabIndex` and the keys Enter and Space.
    - A button doesn't hold other buttons: a screen reader takes what is inside a button for its text. A surface that is pressed whole and has controls on it is a box with a button of its own over it, as `Card` with `interactive` is.
-   - The ring of the focus is always visible from the keyboard: `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`. What fills a list or an area that scrolls to its edges has the ring inside, `focus-visible:-outline-offset-2`, or its container cuts it: a row, the header of a group. Where a product's content reaches the edges too, as in `Card`, the ring is a layer over it, a pseudo-element: positioned content covers an outline.
+   - The outline of the focus comes from the base layer of the kit's CSS, and a component writes none: no `outline-none` on what takes the focus, no `focus:` and no ring of its own. It lies around an element, and inside one marked `pressable("cell")` or `pressable("item")`, whose neighbors are close, a row, a tab and an option; on the border of a field. A native field that is hidden, as in `Checkbox`, gives its outline to the mark that stands for it: `packages/ui/src/primitives/selectors/choice-variants.ts`. Where a product's content reaches the edges, as in `Card`, the outline is a layer over it, a pseudo-element: positioned content covers an outline.
+   - What is disabled stays readable. The words keep their color or turn to `text-on-surface-variant`, a field takes a grey ground without a border, and only what is pressed, a button or the mark of a choice, fades, by `opacity-disabled` and once: two opacities, one in the other, multiply.
    - A field has its label bound by `id` and `htmlFor`, and its hint or error by `aria-describedby`, as `FormField` does.
    - A required field has `aria-required`, from its own `required` or from the `FormField` around it: the asterisk is hidden from a screen reader.
    - A field that opens a panel opens it by `Enter`, `Space` and the arrow down, and by a press anywhere on it, its icons included, as `PickerWrapper` does.
    - A button without text has an accessible name, and that name is text too: from the props or the dictionary. `IconButton` requires its `label`.
-   - The area of a touch is at least 44 × 44 px, without making the element bigger than its design: a pseudo-element outside the flow adds the area, as `IconButton` does with `before:size-11`, centered on the button. Where pressable elements stand close, check that the area doesn't cover a neighbor.
+   - The area of a touch is at least 44 × 44 px, without making the element bigger than its design: a pseudo-element outside the flow adds the area, as `IconButton` does with `before:size-touch`, centered on the button. Where pressable elements stand close, check that the area doesn't cover a neighbor.
 5. **No `any`; the native attributes, and `forwardRef`.** The props extend the native attributes of the element, such as `React.ButtonHTMLAttributes<HTMLButtonElement>`, and the component passes the rest of them to it, with its `ref`; variants come from `cva`. The one exception is a component without a root element, such as a fragment of cells in someone else's grid: there is nothing to pass `ref` and the attributes to, a wrapper would break the grid, and a comment in the code says so.
 6. **One public component to a file,** and each component in a directory of its own.
 7. **A panel inside a modal goes there by `usePortalContainer`.** A modal of Radix locks the scroll of the page everywhere but in its own content, so a panel — a popover, a menu, a picker — portaled into `body` from inside a modal stops scrolling by the wheel, silently. Take the container of the portal from `usePortalContainer(anchor)`, `packages/ui/src/utils/use-portal-container.ts`: it gives the nearest dialog around the anchor, and `undefined` outside one, where the portal goes to `body` as usual. Keep the anchor in the state, not in a `ref`: the portal mounts in a commit of its own, and needs the render that brings it the container. The content of a modal doesn't clip the panel, so it may still go past the edges of the window.
@@ -87,7 +89,7 @@ Where the windows depart from Vuetify:
     | Nothing now, though it is a control | `not-allowed` | Anything disabled, a field and a label among it |
     | Nothing | `default` | A caption, a ground, a row that isn't clicked |
 
-    - Set it yourself: Tailwind 4 leaves an arrow over a `<button>`, which had a hand in Tailwind 3, and `pressable()` sets no cursor.
+    - Most of it comes from the base layer of the kit's CSS: the hand over what `pressable()` marks, over a checkbox and a radio, the `grab` of a slider, and `not-allowed` over what is `disabled` or `aria-disabled`. Write only what it can't know: `text`, the handle of a drag, an edge that resizes, `crosshair`.
     - It is the cursor of what the mouse is over, so check the middle of the element and its edges: a child or a layer over it may have a cursor of its own.
     - `pointer-events-none` on a disabled element takes its cursor away too: the mouse sees what is under it. The native `disabled` already keeps a button and a field from a press; where something else has to be held off, hold it off in the handler.
 12. **A component is built of the parts the kit has.** Where it needs something the kit already makes — a button, a number by a name, a track of segments, the panel and the rows of a menu, a field, a spinner — it takes that part, and draws no copy of it with classes of its own ([0045](../decisions/0045-design-system.md#the-components)).
@@ -141,18 +143,19 @@ import { cn } from "../../../utils/cn.js";
 import { cva, type VariantProps } from "../../../utils/variants.js";
 
 const exampleVariants = cva(
-	// The radius by its role: rounded-control, not rounded-md or rounded-full. The cursor of a press: Tailwind sets none.
-	"inline-flex items-center justify-center font-semibold rounded-control cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-40 disabled:pointer-events-none",
+	// The radius by its role: rounded-control, not rounded-md or rounded-full. The focus and the cursor come from the kit's CSS.
+	"inline-flex items-center justify-center font-semibold rounded-control transition-colors disabled:opacity-disabled",
 	{
 		variants: {
 			variant: {
-				filled: "bg-primary text-on-primary hover:bg-primary/90",
-				outlined: "border border-outline text-on-surface hover:bg-surface-container",
+				filled: "bg-primary text-on-primary enabled:hover:bg-primary/90",
+				outlined: "bg-surface text-on-surface shadow-control enabled:hover:bg-surface-hover",
 			},
 			size: {
-				sm: "h-8 px-3 text-xs",
-				md: "h-10 px-4 text-sm",
-				lg: "h-12 px-5 text-base",
+				// The height by the hand, a finger or a mouse, by itself.
+				sm: "h-control-sm px-3 text-caption",
+				md: "h-control px-4 text-body",
+				lg: "h-control-lg px-5 text-base",
 			},
 		},
 		defaultVariants: { variant: "filled", size: "md" },
