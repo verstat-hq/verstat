@@ -57,7 +57,7 @@ A nested field is addressed as the contract writes it, `lines[1].amount`. Of two
 configureApiClient({
 	client,
 	onError: ({ error, operation, collection }) => {
-		snackbar.error(t([`errors.${error.code}`, "errors.UNKNOWN"]));
+		snackbar.error(t([`errors.${error.code}`, "errors.other"]));
 		log.warn(`${operation} of ${collection} failed`, error, error.cause);
 	},
 });

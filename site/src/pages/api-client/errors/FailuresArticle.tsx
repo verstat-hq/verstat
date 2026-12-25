@@ -19,7 +19,7 @@ const message = detail && t(\`validation.\${detail.code}\`, detail.params);`;
 const CHANNEL_SAMPLE = `configureApiClient({
 	client,
 	onError: ({ error, operation, collection }) => {
-		snackbar.error(t([\`errors.\${error.code}\`, "errors.UNKNOWN"]));
+		snackbar.error(t([\`errors.\${error.code}\`, "errors.other"]));
 		log.warn(\`\${operation} of \${collection} failed\`, error, error.cause);
 	},
 });`;

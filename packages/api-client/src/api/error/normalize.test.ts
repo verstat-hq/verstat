@@ -99,6 +99,20 @@ describe("normalizeApiError", () => {
 		expect(result.cause).toBe(thrown);
 	});
 
+	it("gives every code of the network that the contract names, and to a client of one's own too", async () => {
+		// What a client throws when it brings nothing to one form itself.
+		const thrown = [
+			new TypeError("Failed to fetch"),
+			new DOMException("", "TimeoutError"),
+			new DOMException("", "AbortError"),
+			await new Response("<!doctype html>").json().catch((error) => error),
+		];
+
+		const given = await Promise.all(thrown.map((error) => normalizeApiError(error)));
+
+		expect(given.map((error) => error.code)).toEqual(Object.values(TransportErrorCode));
+	});
+
 	it("keeps what was thrown in cause when there is an answer too", async () => {
 		const thrown = new Error("boom");
 

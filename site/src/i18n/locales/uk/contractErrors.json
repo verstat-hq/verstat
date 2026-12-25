@@ -35,7 +35,7 @@
 			"common": "`ErrorCode` — те, що може відповісти будь-який сервер: `UNAUTHORIZED`, `FORBIDDEN`, `ENTITY_NOT_FOUND`, `ENTITY_IN_USE`, `RATE_LIMITED` та інші.",
 			"fields": "`ValidationErrorCode` — що не так із полем: `REQUIRED`, `TOO_LONG`, `INVALID_OPTION` та інші.",
 			"values": "`ValueErrorCode` із `@verstat/values` — ще три, їх дають схеми значень: `INVALID_MONEY`, `INVALID_DURATION`, `INVALID_WEEK`.",
-			"transport": "`TransportErrorCode` — те, що сталося до належної відповіді: `NETWORK_ERROR`, `TIMEOUT`, `ABORTED` та інші. Сервер їх ніколи не віддає.",
+			"transport": "`TransportErrorCode` — те, що сталося до належної відповіді: `NETWORK_ERROR`, `TIMEOUT`, `ABORTED` і `BAD_RESPONSE`. Сервер їх ніколи не віддає.",
 			"own": "Код відповіді — рядок, а не член перелічення, тож продукт додає власні коди у своєму доменному пакеті."
 		},
 		"next": {

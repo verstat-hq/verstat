@@ -136,7 +136,7 @@ Report everything that is wrong at once, not the first of it: a person mends a f
 
 ## On a front end
 
-- `TransportErrorCode` names what happened before a proper answer came: `NETWORK_ERROR`, `TIMEOUT`, `ABORTED`, `BAD_RESPONSE` — an answer that isn't in the form above, such as a page of a proxy — and `UNKNOWN`. A server never gives them. They differ from every `ErrorCode`, so both can live in one field and in one namespace of a dictionary.
+- `TransportErrorCode` names what happened before a proper answer came: `NETWORK_ERROR`, `TIMEOUT`, `ABORTED` and `BAD_RESPONSE`, a success whose body isn't JSON, such as a page of a proxy. A server never gives them. They differ from every `ErrorCode`, so both can live in one field and in one namespace of a dictionary.
 - Show a person the text by the code, from the dictionaries of the product, with `params` as its values, such as `t("validation.TOO_LONG", { max: 100 })`. Have a common text for a code that isn't in the dictionary: a server may be newer than the front end.
 - A cancelled request, `ABORTED`, isn't an error to show.
 

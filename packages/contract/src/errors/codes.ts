@@ -80,5 +80,4 @@ export enum TransportErrorCode {
 	Timeout = "TIMEOUT",
 	Aborted = "ABORTED",
 	BadResponse = "BAD_RESPONSE",
-	Unknown = "UNKNOWN",
 }
