@@ -123,7 +123,38 @@ As the audit found them; what is fixed since is in "Where it stands".
 5. **The guidance for projects:** one document of the package on choosing and composing, for the questions of finding 8, and the few rules that every session has to know in the digest. It is written together with the parts above, as each settles its question.
 6. **The libraries under the kit.** `Select`, the menus and the segmented control are made by hand and lack a part of the keyboard; vaul has no maintainer. React Aria or Base UI is chosen by a prototype on an iPhone, a range of dates in a sheet with the keyboard open. It can wait until the parts above, unless a missing component needs it first.
 
+## The toast and the menu: the sketch
+
+Shown to the maintainer on 2026-12-25 as a page to try in a browser: both components inside a copy of the demo, in the rows of the orders, on the cards of the clients, by a right click, over an open window, on a desktop and on a phone. Nothing of it is in the kit, and nothing is decided until the maintainer has answered.
+
+Proposed for the toast:
+
+- It tells of what is done, and asks for nothing. A question stays with `useConfirm`, an error of a form with `Alert`. What can be undone is done at once, with an undo in the toast, in place of a confirmation; what can't be undone is still asked about.
+- One text, at most one action, a ✕ on a desktop. An icon only for a success, an error and work that goes on; the toast of work that goes on turns into its result.
+- 5 seconds; 10 with an action; an error stays until it is closed. The time stands under the pointer, with the focus in it and in a hidden tab.
+- A dark ground in the light theme, and in the dark one a ground lighter than all that floats. A white one, tried beside it, is lost on white panels.
+- At the bottom left of the working area, above a toolbar and the navigation of a phone. The center has the toolbar, and the right has the buttons of windows and panels.
+- Up to three at once, each with its undo; on a phone the last one covers the others, whose time stands. One at a time, as Material Design and Vuetify have it by default, is there to compare: the second undo comes when its moment has passed.
+- From the keyboard `F6` goes to the toast and `Esc` closes it. On a phone it is swept down or aside.
+
+Proposed for the menu:
+
+- One list of groups of items, drawn as a panel at a button, a panel at the pointer by a right click, and a sheet on a phone, as [0067](../../docs/decisions/0067-look-of-the-kit.md) says of every menu. It is made of `MenuRow` and `MENU_PANEL`.
+- An item: an icon, a name, a second line, a key at the right edge. A group: a title, a choice of one or marks; marks leave the menu open.
+- What can't be done now stays in its place, can be reached by the arrows, and says why in its second line.
+- What destroys stands last, after a line, in red.
+- No menus inside menus: a group with a title does it, and a phone has no place for them.
+- The menu of the browser stays on links, in fields, on selected text and with `Shift`.
+
+Learned from the sketch, for the code:
+
+- A press on a toast is a press outside for a window of Radix, and closes it. Stopped before `document`, but after the listener of React on `body`, or the toast itself doesn't see the finger.
+- A right click needs the row of `Table` under it: the sketch finds it through a cell, and the table should give it.
+- `aria-disabled`, not `disabled`: a disabled button can't be reached to read why.
+
 ## Questions for the maintainer
+
+Open since 2026-12-25, on the sketch of the toast and the menu: whether the toast is dark, stands at the left and shows up to three, and whether the menu is as it is there.
 
 Answered on 2026-12-25, in the review of the look above: the sketch is the direction, a palette is derived from one main color, a row of a table is 36 px by default on a desktop, and Onest is the default font.
 
