@@ -1,0 +1,55 @@
+---
+type: decision
+description: How the contract of data moves into the framework, as @verstat/contract — before the packages of the server and of the front end that stand on it; with nothing of its public API changed, held by a comparison of the built code and a count of the tests; with the models for tests published as an entry of their own; and private until the maintainer decides to publish it — and what is left to decide before that. Read before changing the API of the package, or publishing it.
+status: accepted
+date: 2026-12-25
+related: [docs/decisions/0031-code-in-layers.md, docs/decisions/0040-moving-values-and-i18n.md, docs/decisions/0041-packages-built-by-tsc.md, docs/decisions/0061-model-of-an-entity.md, docs/decisions/0062-managed-fields.md, docs/decisions/0063-kinds-of-synchronization.md, docs/decisions/0064-lists-by-query.md, packages/contract/docs/contract.md, docs/releasing.md]
+---
+
+# 0065. The contract moves with nothing of its API changed, and its models for tests are published
+
+## Context
+
+The contract of data is the layer above the values ([0031](0031-code-in-layers.md)): the language of models, the form of an answer, the common codes of errors. In the repository the framework came from it had been taken out of the old kernel into a package of its own, with no tenant in it. The packages of the server, of the layer of data and of the forms stand on it, and they stay there for now: they have to be freed from the tenant first.
+
+By the first plan the contract waited for them. The maintainer decided on 2026-12-25 to move it at once.
+
+## Options
+
+### Wait for the packages that stand on it
+
+- A change of the language of models doesn't wait for a release.
+- A project that starts now can't take the contract, and the next packages have nothing here to stand on.
+
+### Move it now
+
+- The bottom of the next packages is here, and is freed from them: it can't lean on their code by accident.
+- Until they move, a change of the contract reaches them by a release.
+
+### The models for tests: inside the package, or published
+
+- Inside, they serve the tests of this package alone. Every package that works with models would make its own, or be tested on the models of a product.
+- Published, they are an entry of the API, and changing one is a change for whoever tests by it.
+
+## Decision
+
+- **The contract moves now,** as `@verstat/contract`, on the second level: it depends on `@verstat/values` alone, and takes zod from the project.
+- **Nothing of its public API changes,** by the rule of [0040](0040-moving-values-and-i18n.md): the names, the signatures, the strings of the codes and the behavior are those of the source. Anything beyond it is a question to the maintainer. What was held by a comparison of the exports there is held here by a stronger one: both sources were built by one compiler with the comments left out, and the `.d.ts` and the code came out the same, file by file. Every case of the tests moved, and is counted.
+- **Two entries.** `.` is the contract. `./testing` gives five made-up models that cover every kind of synchronization, both axes of nesting and everything a control can be derived from: the tests of the coming packages of the server and of the forms stand on them. It is an entry of its own because an application has no use for it.
+- **The tests check the types too,** by the typecheck of Vitest: half of what the package gives is types, and a nested model that is no longer told from a flat one breaks nothing at run time.
+- **It is private** until the maintainer decides to publish it: [the first publication of a package](../releasing.md#the-first-publication-of-a-package).
+
+### Left to decide before it is published
+
+After that, a change of any of these but the digest is a breaking one.
+
+- **The digest of its rules,** `AGENTS.md`. The rules are in the documents of the package, and the digest comes together with its import in the root `AGENTS.md`, which `verstat check` requires for every digest: that file changes on the maintainer's word.
+- **The names of two fields of `childFixture`,** `breed` and `isAggressive`: they come from the domain of a product, and neutral ones would say the same.
+- **`ValidationErrorCode` is a name of two lists,** one here and one of three codes in `@verstat/values`. A file that needs both renames one on import. One of the two may get another name.
+- **`SyncStatus` and `ResponseMeta.version`,** the versions of collections: no front end reads them yet, and they may be taken out. So the rules of the package and the pages of the site don't lean on them.
+
+## Consequences
+
+- The next packages have their bottom here, and their tests a set of models.
+- A project can't install the contract yet; the site shows it as not published.
+- Until the packages of the server move, they take the contract from npm once it is published, and a change of it waits for a release.

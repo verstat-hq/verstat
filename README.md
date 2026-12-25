@@ -19,7 +19,7 @@ A framework for agentic development: code and a method. A project on Verstat get
 - [`@verstat/i18n`](packages/i18n), from 0.1.2 — the internationalization of a React application, on i18next.
 - [`@verstat/ui`](packages/ui), from 0.1.2 — the React kit: the components, the shell of an application and its themes, on Tailwind CSS 4.
 
-A project takes all of them at one version. Later, `@verstat/contract` (the contract of data) and `@verstat/tenancy` (tenants and access), with the packages of the server and of the screens. Why the code comes in these layers: [docs/decisions/0031-code-in-layers.md](docs/decisions/0031-code-in-layers.md).
+A project takes all of them at one version. In the repository, but not published yet: [`@verstat/contract`](packages/contract), the contract of data — an entity described once for the server and the front end, and the form of the answers and the errors of an API. Later, the layer of data of a front end, sign-in and tenants, each a package of its own: a project without tenants takes the others without them. Why the code comes in these layers: [docs/decisions/0031-code-in-layers.md](docs/decisions/0031-code-in-layers.md).
 
 ## Using Verstat
 

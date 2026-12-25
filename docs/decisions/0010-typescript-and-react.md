@@ -46,4 +46,4 @@ The rules of TypeScript and React ship with the packages of code, not with the m
 
 ## History
 
-- 2026-12-18: the package `kernel` named in the context is split into `values`, `contract` and `tenancy`, none of them bound to React ([0031](0031-code-in-layers.md)); the decision itself doesn't change.
+- 2026-12-18: the package `kernel` named in the context is split into `values`, `contract` and `tenancy`, and from 2026-12-25 also `auth`, none of them bound to React ([0031](0031-code-in-layers.md)); the decision itself doesn't change.

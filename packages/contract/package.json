@@ -1,0 +1,58 @@
+{
+	"name": "@verstat/contract",
+	"version": "0.2.0",
+	"private": true,
+	"description": "The contract of data of Verstat: the language in which an entity is described once for the server and the front end, the form of the answers and the errors of an API, the common codes of errors, and the issues of zod turned into codes.",
+	"license": "MIT",
+	"homepage": "https://github.com/verstat-hq/verstat/tree/main/packages/contract#readme",
+	"bugs": "https://github.com/verstat-hq/verstat/issues",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/verstat-hq/verstat.git",
+		"directory": "packages/contract"
+	},
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./testing": {
+			"types": "./dist/testing/index.d.ts",
+			"default": "./dist/testing/index.js"
+		}
+	},
+	"files": [
+		"dist",
+		"docs",
+		"README.md",
+		"LICENSE",
+		"CHANGELOG.md"
+	],
+	"engines": {
+		"node": ">=24"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "tsc -p tsconfig.build.json",
+		"check": "tsc",
+		"prepack": "tsc -p tsconfig.build.json",
+		"test": "vitest run"
+	},
+	"dependencies": {
+		"@verstat/values": "workspace:*"
+	},
+	"peerDependencies": {
+		"zod": "^4.4.3"
+	},
+	"devDependencies": {
+		"@types/node": "^24.19.5",
+		"typescript": "^7.0.2",
+		"vite": "^8.4.2",
+		"vitest": "^5.1.2",
+		"zod": "^4.4.3"
+	}
+}

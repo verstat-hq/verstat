@@ -191,6 +191,9 @@ importers:
       '@changesets/cli':
         specifier: ^3.2.0
         version: 3.2.0
+      '@verstat/contract':
+        specifier: workspace:*
+        version: link:packages/contract
       '@verstat/i18n':
         specifier: workspace:*
         version: link:packages/i18n
@@ -206,6 +209,28 @@ importers:
       turbo:
         specifier: ^2.11.14
         version: 2.11.14
+
+  packages/contract:
+    dependencies:
+      '@verstat/values':
+        specifier: workspace:*
+        version: link:../values
+    devDependencies:
+      '@types/node':
+        specifier: ^24.19.5
+        version: 24.19.5
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+      vite:
+        specifier: ^8.4.2
+        version: 8.4.2(@types/node@24.19.5)(jiti@2.7.0)(yaml@2.9.1)
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@24.19.5)(happy-dom@21.0.4)(vite@8.4.2(@types/node@24.19.5)(jiti@2.7.0)(yaml@2.9.1))
+      zod:
+        specifier: ^4.4.3
+        version: 4.6.7
 
   packages/i18n:
     dependencies:
@@ -387,6 +412,9 @@ importers:
 
   site:
     dependencies:
+      '@verstat/contract':
+        specifier: workspace:*
+        version: link:../packages/contract
       '@verstat/i18n':
         specifier: workspace:*
         version: link:../packages/i18n

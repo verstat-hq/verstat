@@ -13,13 +13,15 @@ Every package of the framework has a boundary: what goes into it, and what never
 Ask the four questions in order; the first "yes" decides.
 
 1. **Does it carry the meaning of a product** — its statuses, its services, its countries? Then into the project: its domain package or an application.
-2. **Does it go to a server, or hold the session or the tenant?** Then into the data layer and tenancy.
+2. **Does it go to a server, or hold the session or the tenant?** Then into the layer of data, sign-in or tenancy: each is a package of its own, and only tenancy knows of tenants.
 3. **Does it work from the description of a model** — its fields, types and constraints? Then into the UI by model.
 4. **Otherwise it takes values and gives events through its props:** then into the kit, `@verstat/ui`. It may be complex, such as a picker of dates or a table; it may not know of data.
 
-Beside them stand `@verstat/values`, the values without the meaning of a product, such as a duration or an amount of money, and `@verstat/i18n`, the languages. The method, `@verstat/method`, holds no code of an application: its question is whether something is a rule of the agent's work or a check of the documentation and the gate.
+Beside them stand `@verstat/values`, the values without the meaning of a product, such as a duration or an amount of money; `@verstat/contract`, what a server and a front end have to agree on, such as the language of models and the form of an error; and `@verstat/i18n`, the languages. The method, `@verstat/method`, holds no code of an application: its question is whether something is a rule of the agent's work or a check of the documentation and the gate.
 
-The data layer, tenancy and the UI by model are places, not packages of the framework yet: their code is still in the repository the framework came from. Each gets its card here when it moves; the decision on the layers of code names two of them, `contract` and `tenancy` ([0031](decisions/0031-code-in-layers.md)), and the package of the UI by model gets its name then, by what it knows.
+The layer of data, sign-in, tenancy and the UI by model are places, not packages of the framework yet: their code is still in the repository the framework came from. Each gets its card here when it moves. The decision on the layers of code names three of them, `api-client`, `auth` and `tenancy` ([0031](decisions/0031-code-in-layers.md)), and the package of the UI by model gets its name then, by what it knows.
+
+Tenants are a part that a project can leave out. So no package but `tenancy` demands a tenant or names one as something every project has, and a project without tenants needs no workaround to use the others.
 
 ## The levels
 
@@ -29,6 +31,7 @@ A package depends only on the packages below it, and the packages of one level k
 |---|---|
 | `@verstat/values` | 1 |
 | `@verstat/i18n` | 1 |
+| `@verstat/contract` | 2 |
 | `@verstat/ui` | 2 |
 | `@verstat/method` | apart |
 
@@ -58,6 +61,16 @@ The test reads the table by its form: a row per package, its name in a code span
 - **Never:** the words of a product or of another package, which each brings as the dictionaries of its namespace; values; components.
 - **Depends on:** no package of the framework; i18next, react-i18next and React come from the project.
 - **The question:** languages and their dictionaries.
+
+### `@verstat/contract`
+
+Private until its first publication: [0065](decisions/0065-moving-the-contract.md).
+
+- **For:** what a server and a front end have to agree on, so that an entity is described once for both.
+- **Holds:** `defineModel` and what it derives, the kinds of synchronization and the method a list is read by, the form of an answer and of an error, the common codes of errors, the issues of zod turned into codes; and, in the entry `./testing`, made-up models for tests.
+- **Never:** an entity of a product, or the list of its collections; a request, a route or a table: it says what is agreed, and the two sides carry it out; a tenant, a session or a check of a permission — a permission here is a string that somebody else checks; React, or how a field looks in a form.
+- **Depends on:** `@verstat/values`; zod comes from the project.
+- **The question:** both sides have to read it the same way.
 
 ### `@verstat/ui`
 
