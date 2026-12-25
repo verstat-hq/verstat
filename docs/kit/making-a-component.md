@@ -84,11 +84,12 @@ Where the windows depart from Vuetify:
     | Taking and dragging | `grab`, and `grabbing` while it is held | The handle of a row, the thumb of a slider, the handle of a sheet |
     | A change of size | `col-resize`, `row-resize`, or `nwse-resize` at a corner | The edge of a column or of a panel |
     | Choosing an area | `crosshair` | A chart that zooms by dragging |
+    | Nothing now, though it is a control | `not-allowed` | Anything disabled, a field and a label among it |
     | Nothing | `default` | A caption, a ground, a row that isn't clicked |
 
     - Set it yourself: Tailwind 4 leaves an arrow over a `<button>`, which had a hand in Tailwind 3, and `pressable()` sets no cursor.
     - It is the cursor of what the mouse is over, so check the middle of the element and its edges: a child or a layer over it may have a cursor of its own.
-    - The cursor of a disabled element isn't settled: the components differ, some have `not-allowed` and some an arrow.
+    - `pointer-events-none` on a disabled element takes its cursor away too: the mouse sees what is under it. The native `disabled` already keeps a button and a field from a press; where something else has to be held off, hold it off in the handler.
 
 ## The folders
 
