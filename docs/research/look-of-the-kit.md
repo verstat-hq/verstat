@@ -15,7 +15,7 @@ An AI agent read the decisions about the kit and its look, and compared them wit
 
 - A kit of its own on Tailwind CSS 4, Radix UI and cva (0045). A ready-made one would limit the look and the phone.
 - Colors, radii and shadows only by their roles (0045). This is what makes a new look possible in one place.
-- The roles of color of Material Design 3, in pairs of a color and the text on it. `surface-dim` and `surface-bright` have no use in the kit.
+- The roles of color of Material Design 3, in pairs of a color and the text on it. Their names stay, and only their values change. The kit itself uses neither `surface-dim` and `surface-bright`, nor the container of `tertiary`, nor yet the roles of `warning`, which row 7 takes; none is removed, since a product may use them.
 - A light and a dark theme from the start, and a product that may take one.
 - Different values by `data-layout-mode`, with one class in the component (0045). The way is right, and only one value uses it.
 - The shell, the levels of navigation, the gestures, the floating toolbar (0046, 0048, 0052, 0053): their behavior stays, only the look changes.

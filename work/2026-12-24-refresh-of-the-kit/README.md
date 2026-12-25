@@ -74,7 +74,7 @@ The sections are the rows of [the look of the kit](../../docs/research/look-of-t
 | 12. Repeats | approved, 2026-12-25: one track of segments as high as a control, its chosen segment lighter than the track in the dark theme too; one quiet number by a name, and a number on an icon red only where it calls to look; the buttons of windows and pickers are `Button`. At their word it is a rule for the whole kit as well: a component is built of the parts the kit has, [rule 12](../../docs/kit/making-a-component.md#the-prohibitions) |
 | 13. Motion | approved, 2026-12-25: three durations, 100, 160 and 240 ms, for a color, for what appears where it stands and for what travels from an edge; what goes takes the step below; two curves; with reduced motion everything appears by its opacity alone; a control changes its color and shadow, never its box. The sheet of a phone became twice as fast, 240 ms for 500: they were told that 300 is ready if it feels abrupt on a real phone, where it hasn't been tried |
 | 14. Font | approved, 2026-12-25: Onest by default, in the weights 400, 500 and 600; one font for the text and the titles, with a setting for the titles; a product sets its own font, that of its titles and the weights. Shown first with Inter proposed; they tried the three on a phone and on a desktop and found it hard to choose: in Onest the 1 has no foot, Nunito Sans isn't as bold, Inter is perhaps a little easier to read. So the three were put on even terms, and Onest is proposed. They also asked whether two fonts are worth it, one for the text and one for what is accented; proposed is one by default, with a setting for the titles. The choice doesn't weigh much, they said: a product can set its own |
-| 15. The model | waits |
+| 15. The model | approved, 2026-12-25: the look is described by the kit's own rules, no longer after Material Design 3; what they don't answer is looked up by the question: Material Design 3 for the roles of color and the way from a phone to a desktop, Vuetify for the parts of a component and its paddings, Cloudscape for tables, filters and deletion, GOV.UK for the errors of a form, Carbon for a window or a page and for hidden or disabled |
 | 16. What to keep | waits |
 
 ## Findings
@@ -103,10 +103,7 @@ As the audit found them; what is fixed since is in "Where it stands".
 
 ## Questions for the maintainer
 
-- Whether the sketch of the look, which carries the third look of the trial over to the components of the kit, is the direction. Recommended.
-- Whether a palette is derived from one main color, with any role still set by hand. Recommended.
-- Whether a row of a table is 36 px by default on a desktop. Recommended.
-- Which font is the default: Inter is recommended, and it is a matter of taste.
+Answered on 2026-12-25, in the review of the look above: the sketch is the direction, a palette is derived from one main color, a row of a table is 36 px by default on a desktop, and Onest is the default font.
 
 <a id="before-deletion"></a>
 ## Before deleting this directory
