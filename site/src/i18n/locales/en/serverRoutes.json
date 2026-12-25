@@ -1,0 +1,48 @@
+{
+	"routes": {
+		"title": "Routes",
+		"lead": "The frame of an API is made by one call, and the routes are added after it. This page shows the application, the way sign-in is plugged in, the routes of one entity, and what a request goes through.",
+		"frame": {
+			"title": "The application",
+			"lead": "`createApi` puts everything that has to stand before the routes, in the right order. A middleware of Hono acts only on what comes after it, so a guard put one line lower would leave a route open, and nothing would tell of it.",
+			"closed": "Everything under `/api` is closed. A route that nobody opened answers 401, and doesn't leak. A route outside `/api` isn't guarded.",
+			"open": "`open` names the addresses that answer without sign-in: one, `/api/health`, or all under one, `/api/schedule/*`.",
+			"none": "Without `auth` the code doesn't compile. A server that is open to everybody says so: `auth: \"none\"`.",
+			"type": "`AppType` holds every address with its body and its answer, for the client of Hono, `hc`."
+		},
+		"signIn": {
+			"title": "Sign-in",
+			"lead": "The guard is a middleware of the project. What it checks — a cookie, a token, an answer of another server — is its own matter: the package only asks it to let in or to refuse.",
+			"permissions": "It puts into the context who has come, and the list of their permissions, `permissions`. `requirePermission` reads that list, and refuses when there is none."
+		},
+		"resource": {
+			"title": "The routes of an entity",
+			"lead": "They are written by hand, on Hono: a permission, a schema where there is a body, and one call of the service.",
+			"list": "A list is read by `GET`, and a list with parameters by `QUERY`, with the parameters in the body. The model says which, for the server and the front end alike.",
+			"update": "A change is a `PATCH`: only the fields that came are changed.",
+			"address": "The address comes from the model, by `collectionRoute`: `/api/services`. The front end makes it by the same rule.",
+			"each": "A service is made for each request: it keeps the permissions of whoever asks."
+		},
+		"chain": {
+			"title": "What a request goes through",
+			"cors": "CORS, for the front end on another address.",
+			"site": "The guard against foreign sites: a change that a browser sends from another site gets a 403.",
+			"session": "Sign-in: without it, `UNAUTHORIZED`.",
+			"permission": "The permission: without it, `FORBIDDEN`. The code asks for a permission, and never for a role.",
+			"validation": "The check of the body by a schema of the model: `VALIDATION_ERROR`, with a code for each field.",
+			"who": "The first three are put by `createApi`, and the last two are written in the routes."
+		},
+		"answer": {
+			"title": "One form of an answer",
+			"ok": "A success is always `{ data, meta }`.",
+			"error": "A refusal is `{ error: { code, message, details } }`. The code throws `AppError` with a code and a status, from any depth, and one handler makes the answer of it. What nobody expected is a 500, with nothing of the error in the answer."
+		},
+		"next": {
+			"title": "Related pages",
+			"layers": "Layers — the service that the routes call",
+			"errors": "Errors and answers — the codes of the contract",
+			"client": "The server, from the side of a front end",
+			"document": "The document on the frame of an API, with a proxy, a limit of requests and an API without `createApi`"
+		}
+	}
+}

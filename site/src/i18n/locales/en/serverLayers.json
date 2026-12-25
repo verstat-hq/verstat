@@ -1,0 +1,45 @@
+{
+	"layers": {
+		"title": "Layers",
+		"lead": "`@verstat/server` stores records in PostgreSQL and gives them through an API. An entity on it is a table and three small files. This page shows what the base classes do, and what a project writes.",
+		"three": {
+			"title": "Three layers",
+			"repository": "The repository, `BaseRepository`: the queries to one table, always within the records of one owner.",
+			"service": "The service, `BaseService`: `list`, `getById`, `create`, `patch` and `delete`, the form of a record in the API, and the rules of the entity in its hooks.",
+			"routes": "The routes, a plain router of Hono: they check the request and the permission, and call the service.",
+			"stack": "Below them are Hono, Drizzle and PostgreSQL, and nothing hides them: whatever the base doesn't do is written with them as usual."
+		},
+		"entity": {
+			"title": "One entity",
+			"table": "The table. The columns of `@verstat/server/columns` keep money, a moment and a duration in the types of PostgreSQL, and give them to the code as the values of the contract:",
+			"service": "The service names the model, the table and whose the records are. `toEntity` is the only method it has to have: from a row to what the API gives.",
+			"model": "The model is the one that the front end reads. From it the service takes the name of the collection for its errors, the fields under a permission, and whether the records may be changed at all."
+		},
+		"owner": {
+			"title": "Whose the records are",
+			"lead": "The package has no list of owners. A project says it by an object of two functions, `RowsOf`:",
+			"visible": "`visible` is a condition that goes into every query, a change and a deletion included: a record of somebody else isn't found even by its id;",
+			"stamp": "`stamp` is what is written into a new record, whatever the request says;",
+			"shared": "`sharedRows` is for the records of nobody: all of them are seen and changed by everybody whom the route lets in;",
+			"forgotten": "a repository without an owner doesn't compile."
+		},
+		"base": {
+			"title": "What the base does by itself",
+			"scope": "keeps every query within the records of the owner;",
+			"delete": "deletes a record for good, or only marks it, when the repository is given a column for the mark;",
+			"filters": "turns the parameters of a list into conditions: a period, an exact value or several, a search by text;",
+			"errors": "turns what the database refused into codes: `RELATED_ENTITY_NOT_FOUND` for a reference to nothing, `ENTITY_IN_USE` for a deletion of what others refer to, `IN_USE` at the field whose value is taken;",
+			"mask": "masks the fields that the model declares `restricted`, when whoever asks has no permission for them. A service that wasn't told the permissions masks them all;",
+			"hooks": "calls the hooks of the entity before a writing and after it;",
+			"together": "writes several records together or not at all, by `runAtomic`.",
+			"not": "It doesn't know how people sign in, what a tenant is, or who has which permission: a project plugs that in, or does without it."
+		},
+		"next": {
+			"title": "Related pages",
+			"routes": "Routes — the application and the address of an entity",
+			"migrations": "Migrations — where the table comes from",
+			"model": "A model — what the service reads",
+			"document": "The document on the repository and the service, with the filters, the hooks and a unit of work"
+		}
+	}
+}

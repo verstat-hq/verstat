@@ -22,6 +22,7 @@ const PACKAGES = (
 		{ name: "contract", key: "contract", dev: false, page: "/contract/model" },
 		{ name: "ui", key: "ui", dev: false, page: "/kit/foundations/colors" },
 		{ name: "api-client", key: "apiClient", dev: false, page: "/api-client/records" },
+		{ name: "server", key: "server", dev: false, page: "/server/layers" },
 	] as const
 ).filter((pkg) => isShown(pkg.name));
 

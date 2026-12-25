@@ -11,9 +11,12 @@ import {
 	Compass,
 	Database,
 	Download,
+	FileStack,
 	Handshake,
+	HardDrive,
 	Hash,
 	Languages,
+	Layers,
 	LayoutGrid,
 	ListChecks,
 	type LucideIcon,
@@ -28,6 +31,7 @@ import {
 	Terminal,
 	TextCursorInput,
 	TriangleAlert,
+	Waypoints,
 	Workflow,
 } from "@verstat/ui/icons";
 import { useMemo } from "react";
@@ -40,6 +44,7 @@ const WORKSPACE_ICONS: Readonly<Record<string, LucideIcon>> = {
 	i18n: Languages,
 	contract: Handshake,
 	"api-client": Database,
+	server: HardDrive,
 	kit: Shapes,
 };
 
@@ -65,6 +70,9 @@ const MODULE_ICONS: Readonly<Record<string, LucideIcon>> = {
 	"api-client/records": Database,
 	"api-client/server": Server,
 	"api-client/errors": TriangleAlert,
+	"server/layers": Layers,
+	"server/routes": Waypoints,
+	"server/migrations": FileStack,
 	"kit/foundations": Palette,
 	"kit/input": TextCursorInput,
 	"kit/dates": CalendarDays,

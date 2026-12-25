@@ -559,12 +559,21 @@ importers:
       '@types/react-dom':
         specifier: ^19.2.3
         version: 19.3.0(@types/react@19.3.4)
+      '@verstat/server':
+        specifier: workspace:*
+        version: link:../packages/server
       '@vitejs/plugin-react':
         specifier: ~6.3.1
         version: 6.3.1(vite@8.4.2(@types/node@24.19.5)(jiti@2.7.0)(yaml@2.9.1))
+      drizzle-orm:
+        specifier: ^0.45.4
+        version: 0.45.4(@types/pg@8.23.1)(pg@8.23.1)
       happy-dom:
         specifier: ^21.0.4
         version: 21.0.4
+      hono:
+        specifier: ^4.13.28
+        version: 4.13.28
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5

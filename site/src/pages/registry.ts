@@ -17,6 +17,9 @@ import { page as methodCommand } from "./method/command";
 import { page as methodHowItWorks } from "./method/how-it-works";
 import { page as methodInstall } from "./method/install";
 import { page as methodRules } from "./method/rules";
+import { page as serverLayers } from "./server/layers";
+import { page as serverMigrations } from "./server/migrations";
+import { page as serverRoutes } from "./server/routes";
 import type { Page, TabPages } from "./types";
 import { page as valuesDates } from "./values/dates";
 import { page as valuesMoney } from "./values/money";
@@ -63,6 +66,11 @@ export const TEXT_PAGES: Readonly<Record<string, Readonly<Record<string, Page>>>
 		records: apiClientRecords,
 		server: apiClientServer,
 		errors: apiClientErrors,
+	},
+	server: {
+		layers: serverLayers,
+		routes: serverRoutes,
+		migrations: serverMigrations,
 	},
 };
 

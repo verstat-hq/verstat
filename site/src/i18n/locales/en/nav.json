@@ -6,6 +6,7 @@
 		"i18n": "i18n",
 		"contract": "Contract",
 		"apiClient": "Data",
+		"server": "Server",
 		"kit": "Kit"
 	},
 	"module": {
@@ -41,6 +42,11 @@
 			"records": "Records",
 			"server": "Server",
 			"errors": "Errors"
+		},
+		"server": {
+			"layers": "Layers",
+			"routes": "Routes",
+			"migrations": "Migrations"
 		},
 		"kit": {
 			"foundations": "Foundations",

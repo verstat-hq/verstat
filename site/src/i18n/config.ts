@@ -21,6 +21,9 @@ import enMethodHowItWorks from "./locales/en/methodHowItWorks.json";
 import enMethodInstall from "./locales/en/methodInstall.json";
 import enMethodRules from "./locales/en/methodRules.json";
 import enNav from "./locales/en/nav.json";
+import enServerLayers from "./locales/en/serverLayers.json";
+import enServerMigrations from "./locales/en/serverMigrations.json";
+import enServerRoutes from "./locales/en/serverRoutes.json";
 import enShell from "./locales/en/shell.json";
 import enShowcase from "./locales/en/showcase.json";
 import enValuesDates from "./locales/en/valuesDates.json";
@@ -51,6 +54,9 @@ import ukMethodHowItWorks from "./locales/uk/methodHowItWorks.json";
 import ukMethodInstall from "./locales/uk/methodInstall.json";
 import ukMethodRules from "./locales/uk/methodRules.json";
 import ukNav from "./locales/uk/nav.json";
+import ukServerLayers from "./locales/uk/serverLayers.json";
+import ukServerMigrations from "./locales/uk/serverMigrations.json";
+import ukServerRoutes from "./locales/uk/serverRoutes.json";
 import ukShell from "./locales/uk/shell.json";
 import ukShowcase from "./locales/uk/showcase.json";
 import ukValuesDates from "./locales/uk/valuesDates.json";
@@ -103,6 +109,9 @@ export const resources = {
 	apiClientRecords: { en: enApiClientRecords, uk: ukApiClientRecords },
 	apiClientServer: { en: enApiClientServer, uk: ukApiClientServer },
 	apiClientFailures: { en: enApiClientFailures, uk: ukApiClientFailures },
+	serverLayers: { en: enServerLayers, uk: ukServerLayers },
+	serverRoutes: { en: enServerRoutes, uk: ukServerRoutes },
+	serverMigrations: { en: enServerMigrations, uk: ukServerMigrations },
 	kitFoundations: { en: enKitFoundations, uk: ukKitFoundations },
 	kitInput: { en: enKitInput, uk: ukKitInput },
 	kitDates: { en: enKitDates, uk: ukKitDates },

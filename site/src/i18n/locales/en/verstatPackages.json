@@ -32,6 +32,11 @@
 			"gives": "`@verstat/api-client` — reading and saving records through an API, your own or a foreign one: the requests to a collection by the model of its entity, one hook with the records, the flags and the errors, a client for a server that answers by the contract and an interface for any other, and one form of an error. It knows no tenant and no session: whose the data are, the project says.",
 			"level": "Level 3: it depends on `@verstat/contract` alone. React 19 and zod 4 come from the front end."
 		},
+		"server": {
+			"title": "The base of a server",
+			"gives": "`@verstat/server` — storing records in PostgreSQL and giving them through an API: the frame of an API on Hono with its guards in order, the repository and the service of an entity by its model, one form of errors, masks for the fields under a permission, the columns that tables share, a runner of migrations and a stand for tests. It has no sign-in and no tenant: they are plugged in, and whose the records are, the project says.",
+			"level": "Level 3: it depends on `@verstat/contract` and `@verstat/values`. Hono 4, Drizzle ORM 0.45 and zod 4 come from the server, and `pg` 8 for its tests."
+		},
 		"documents": "The documents of `@verstat/{{name}}` at the tag of this release",
 		"pages": "Its pages on this site",
 		"levels": {
@@ -42,6 +47,7 @@
 			"contract": "the contract of data with `@verstat/values`, in a server, a domain package or a front end;",
 			"ui": "the kit, with the two packages below it, the values and the languages;",
 			"apiClient": "the data of a front end, with the contract and the values below it, and without the kit;",
+			"server": "the base of a server, with the contract and the values below it, and with nothing of a front end;",
 			"method": "the method, with any of them or with none."
 		},
 		"version": {

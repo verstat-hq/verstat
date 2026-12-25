@@ -7,6 +7,8 @@ import {
 	repairPhotoModel,
 } from "../pages/contract/samples/repair-models";
 import { serviceModel } from "../pages/contract/samples/service-model";
+import { createApp } from "../pages/server/samples/app";
+import { services } from "../pages/server/samples/schema";
 
 /**
  * Types an application lets TypeScript infer from the packages, exported with no annotation.
@@ -35,6 +37,9 @@ export const useServicesWithTotals = () => ({
 	totals: useReadRunner<Record<string, string>>({}, "services", "custom"),
 	sending: useMutationRunner("services"),
 });
+
+/** The application of a server, with the types of all its routes, and a table with its columns. */
+export const server = { createApp, services };
 
 /**
  * The registry of the models of a product, of every kind: the type of a model has to be written

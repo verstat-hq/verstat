@@ -1,0 +1,37 @@
+{
+	"migrations": {
+		"title": "Migrations",
+		"lead": "The tables of a database change in one way, by a migration. This page shows what a migration is, how the new ones are applied, and what keeps an applied one from being changed.",
+		"file": {
+			"title": "A file of SQL",
+			"lead": "A migration is written by hand, in the directory of the application. It is not generated: it may move data too, and its comments say why.",
+			"order": "The files are applied in the order of their names, so a name begins with a number of a fixed width.",
+			"transaction": "Each file is a transaction: one that failed leaves nothing behind.",
+			"frozen": "An applied migration isn't edited. A mistake is mended by the next one."
+		},
+		"run": {
+			"title": "The run",
+			"lead": "`applyMigrations` takes a query over one connection and the directory. It is called on purpose, before the new version of the server starts:",
+			"ledger": "What is applied is written into the table `schema_migrations` of the same database, so a second run applies only the new files."
+		},
+		"guard": {
+			"title": "What is guarded",
+			"lead": "A database never gets a change made in a file that it has applied already. So the runner keeps a fingerprint of the SQL of each file, and compares it at every run:",
+			"sql": "the SQL has changed — the run stops, and names the file;",
+			"comments": "only the comments have changed — the run goes on, and says so: the reasons can be made clearer later;",
+			"line": "a comment stands after code on the same line — the run stops: a comment takes a line of its own, and the runner never has to guess where the code ends."
+		},
+		"twice": {
+			"title": "Two descriptions of one table",
+			"lead": "The migration makes the table, and the schema of Drizzle describes it for the queries and their types. Nothing ties the two but a test of the project.",
+			"test": "The test makes a database from the migrations, in a schema of its own, and compares its columns with those of the code. The stand for it is in `@verstat/server/testing`."
+		},
+		"next": {
+			"title": "Related pages",
+			"layers": "Layers — what reads the tables",
+			"model": "A model — where the fields of a table come from",
+			"document": "The document on migrations, with what one can't do",
+			"testing": "The document on tests, with a test that compares the tables with the code"
+		}
+	}
+}
