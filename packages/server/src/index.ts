@@ -40,6 +40,7 @@ export {
 	createRateCounter,
 	createRateLimit,
 	type RateLimitOptions,
+	type RateVerdict,
 } from "./middleware/rate-limit.js";
 export { requirePermission } from "./middleware/require-permission.js";
 export { notFoundResponse } from "./not-found.js";

@@ -41,7 +41,7 @@ Each layer knows only the one below it. A service knows nothing of HTTP, so a jo
 | The frame of an API | `createApi`, `GuardedApiOptions`, `PublicApiOptions`, `ApiAuth` |
 | A route | `collectionRoute`, `CollectionRoutePath`, `validate`, `notFoundResponse` |
 | Behind a proxy | `configureServer`, `ServerConfig`, `trustsProxy`, `clientAddress` |
-| A limit of requests | `createRateLimit`, `createRateCounter`, `RateLimitOptions` |
+| A limit of requests | `createRateLimit`, `createRateCounter`, `RateLimitOptions`, `RateVerdict` |
 | The parts `createApi` is made of | `createApiCors`, `API_METHODS`, `createCrossSiteGuard`, `createErrorHandler` |
 | Records | `BaseRepository`, `FilterConfig`, `BaseService`, `RowsOf`, `sharedRows` |
 | Several records at once | `runAtomic`, `newEntityId` |

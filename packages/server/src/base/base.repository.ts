@@ -157,12 +157,18 @@ export class BaseRepository<TTable extends Table, TQuery = unknown, TOwner = str
 		const conditions: SQL[] = [];
 		const { dateRange, overlap, exact, search } = this.filterConfig;
 
-		if (dateRange && typeof q.dateFrom === "string" && typeof q.dateTo === "string") {
-			conditions.push(gte(dateRange, new Date(q.dateFrom)), lte(dateRange, new Date(q.dateTo)));
+		// Each bound is a condition of its own: with one of them the period has no other end. If both
+		// were needed for any, a request with one would get every record there is, and look answered.
+		const from = typeof q.dateFrom === "string" ? new Date(q.dateFrom) : undefined;
+		const to = typeof q.dateTo === "string" ? new Date(q.dateTo) : undefined;
+		if (dateRange) {
+			if (from) conditions.push(gte(dateRange, from));
+			if (to) conditions.push(lte(dateRange, to));
 		}
-		if (overlap && typeof q.dateFrom === "string" && typeof q.dateTo === "string") {
+		if (overlap) {
 			const [startCol, endCol] = overlap;
-			conditions.push(lte(startCol, new Date(q.dateTo)), gte(endCol, new Date(q.dateFrom)));
+			if (to) conditions.push(lte(startCol, to));
+			if (from) conditions.push(gte(endCol, from));
 		}
 		if (exact) {
 			for (const key of Object.keys(exact) as (keyof TQuery)[]) {

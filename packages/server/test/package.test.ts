@@ -132,6 +132,13 @@ describe("package.json", () => {
 		for (const peer of peers) expect(manifest.devDependencies?.[peer], peer).toBeDefined();
 	});
 
+	it("takes both majors of Hono that its tests run on", () => {
+		// `vitest.config.ts` runs them on each: a major added to the range has to be added there too.
+		expect(manifest.peerDependencies?.hono).toBe("^4.11.2 || ^5.0.0");
+		expect(manifest.devDependencies?.hono).toMatch(/^\^4\./);
+		expect(manifest.devDependencies?.hono5).toMatch(/^npm:hono@\^5\./);
+	});
+
 	it("doesn't ask for pg where the stand of the tests isn't used", () => {
 		expect(manifest.peerDependenciesMeta).toEqual({ pg: { optional: true } });
 	});

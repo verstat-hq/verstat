@@ -52,13 +52,13 @@ it("creates a service, and gives it in the list", async () => {
 
 - **`db`** — the database for the services and the repositories;
 - **`raw(sql, params?)`** — plain SQL with `$1`, `$2`, to see what lies in a table past the code that is tested: that a row deleted softly is still there, or that one is gone for good;
-- **`dispose()`** — drops the schema and closes the connections.
+- **`dispose()`** — drops the schema and closes the connections, even when the schema can't be dropped: it throws the error then.
 
 Files of tests that run at once, and several runs on one machine, don't see each other: each has a schema of its own. The tables of a test are named without a schema, and so are the tables in the migrations.
 
 **It has two connections on purpose.** A statement built past the transaction of `runAtomic` takes the second one, and a test sees that it stayed after a rollback. On one connection the same mistake would look atomic.
 
-A run that was killed leaves its schema behind, and so does a stand whose statement failed. They are named `stand_<process>_<random>`: drop them by hand, and only those.
+When a statement fails, such as a mistake in a migration, `openSchemaStand` cleans up by itself and throws the error of the statement. Only a run that was killed leaves its schema behind, named `stand_<process>_<random>`: drop it by hand, and nothing else.
 
 ## The address of the database
 

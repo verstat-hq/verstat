@@ -35,7 +35,7 @@
 		"server": {
 			"title": "The base of a server",
 			"gives": "`@verstat/server` — storing records in PostgreSQL and giving them through an API: the frame of an API on Hono with its guards in order, the repository and the service of an entity by its model, one form of errors, masks for the fields under a permission, the columns that tables share, a runner of migrations and a stand for tests. It has no sign-in and no tenant: they are plugged in, and whose the records are, the project says.",
-			"level": "Level 3: it depends on `@verstat/contract` and `@verstat/values`. Hono 4, Drizzle ORM 0.45 and zod 4 come from the server, and `pg` 8 for its tests."
+			"level": "Level 3: it depends on `@verstat/contract` and `@verstat/values`. Hono 4 or 5, Drizzle ORM 0.45 and zod 4 come from the server, and `pg` 8 for its tests."
 		},
 		"documents": "The documents of `@verstat/{{name}}` at the tag of this release",
 		"pages": "Its pages on this site",

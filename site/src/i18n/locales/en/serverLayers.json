@@ -29,7 +29,7 @@
 			"delete": "deletes a record for good, or only marks it, when the repository is given a column for the mark;",
 			"filters": "turns the parameters of a list into conditions: a period, an exact value or several, a search by text;",
 			"errors": "turns what the database refused into codes: `RELATED_ENTITY_NOT_FOUND` for a reference to nothing, `ENTITY_IN_USE` for a deletion of what others refer to, `IN_USE` at the field whose value is taken;",
-			"mask": "masks the fields that the model declares `restricted`, when whoever asks has no permission for them. A service that wasn't told the permissions masks them all;",
+			"mask": "masks the fields that the model declares `restricted`, when whoever asks has no permission for them, and refuses to change them then. A service that wasn't told the permissions masks them all;",
 			"hooks": "calls the hooks of the entity before a writing and after it;",
 			"together": "writes several records together or not at all, by `runAtomic`.",
 			"not": "It doesn't know how people sign in, what a tenant is, or who has which permission: a project plugs that in, or does without it."

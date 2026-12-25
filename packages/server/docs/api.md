@@ -125,7 +125,7 @@ new Hono().post("/login", createRateLimit({ limit: 10, windowMs: 60_000 }), sign
 ```
 
 - The key is the address of the client, `clientAddress`, unless `key` gives another. **Without `trustProxy` all requests share one key, `"direct"`:** the package doesn't know the runtime, and the headers aren't believed. A server with no proxy before it takes the address from its runtime, such as `getConnInfo` of `@hono/node-server`, and gives it by `key`.
-- `createRateCounter` is the same count without a middleware, for a key known only inside a handler, such as an account found by a token: `take(key)` answers `{ ok: true }`, or `{ ok: false, retryAfter }` in seconds.
+- `createRateCounter` is the same count without a middleware, for a key known only inside a handler, such as an account found by a token: `take(key)` answers a `RateVerdict`, `{ ok: true }`, or `{ ok: false, retryAfter }` in seconds.
 - The count is in the memory of the process: a restart clears it, and several processes count each for itself. It is a ceiling against guessing, and not an account of requests.
 
 ## Without `createApi`

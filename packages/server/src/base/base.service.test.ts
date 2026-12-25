@@ -1,9 +1,14 @@
 import { defineModel, ErrorCode, SyncKind } from "@verstat/contract";
+import { zIsoDateTime } from "@verstat/values";
+import { pgTable, text } from "drizzle-orm/pg-core";
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
+import { instant } from "../db/columns.js";
 import { AppError } from "../errors/app-error.js";
-import type { BaseRepository } from "./base.repository.js";
+import { BaseRepository } from "./base.repository.js";
 import { BaseService } from "./base.service.js";
+import { sharedRows } from "./shared-rows.js";
+import type { FilterConfig } from "./types.js";
 
 type Row = { id: string; name: string; ownerId: string };
 type Entity = { id: string; name: string };
@@ -220,15 +225,19 @@ describe("BaseService.toInsert", () => {
 describe("a field under a permission", () => {
 	const secretModel = defineModel({
 		name: "secrets",
-		fields: { name: z.string() },
+		fields: { name: z.string(), note: z.string().optional() },
 		restricted: { name: "secrets.read" },
 		sync: { kind: SyncKind.Catalog },
 	});
 
-	class SecretService extends BaseService<Entity, Row, Create, Patch> {
+	class SecretService extends BaseService<Entity, Row, Create, Patch & { note?: string }> {
 		seen: string[] = [];
+		hooks: string[] = [];
 		protected toEntity(row: Row): Entity {
 			return { id: row.id, name: row.name };
+		}
+		protected override async beforePatch(): Promise<void> {
+			this.hooks.push("beforePatch");
 		}
 		protected override async afterCreate(_owner: string, entity: Entity): Promise<void> {
 			this.seen.push(entity.name);
@@ -238,20 +247,128 @@ describe("a field under a permission", () => {
 		}
 	}
 
-	it("is masked in the answer, and comes true to the hooks after a writing", async () => {
-		const row: Row = { id: "1", name: "+380671234567", ownerId: "owner" };
-		const { repository } = setup({ mutationRows: [row] });
+	const table = pgTable("secrets", { id: text("id").primaryKey(), name: text("name") });
+	const row: Row = { id: "1", name: "+380671234567", ownerId: "owner" };
+
+	function secretSetup() {
+		const { repository, executed } = setup({ mutationRows: [row] });
 		repository.findById.mockResolvedValue(row);
 		const service = new SecretService(
-			repository as unknown as BaseRepository<never>,
+			{ ...repository, table } as unknown as BaseRepository<never>,
 			{} as never,
 			secretModel,
 		);
+		return { service, repository, executed };
+	}
+
+	it("is masked in the answer, and comes true to the hooks after a writing", async () => {
+		const { service } = secretSetup();
 
 		const created = await service.create("owner", { name: row.name });
-		const patched = await service.patch("owner", "1", { name: row.name });
+		const patched = await service.patch("owner", "1", { note: "Call in the evening" });
 
 		expect([created.data.name, patched.data.name]).toEqual(["+38•••••••567", "+38•••••••567"]);
 		expect(service.seen).toEqual([row.name, row.name]);
+	});
+
+	it.each([
+		["the mask itself", "+38•••••••567"],
+		["a mask with a character mended", "+38•••••••568"],
+		["a value typed anew", "+380670000000"],
+		["null", null],
+	])("isn't changed without the permission: %s", async (_what, name) => {
+		const { service, repository, executed } = secretSetup();
+
+		await expect(
+			service.patch("owner", "1", { name, note: "Call" } as Patch),
+		).rejects.toMatchObject({ code: ErrorCode.Forbidden, status: 403 });
+
+		// Refused before the hooks and before the record is looked for: nothing at all has happened.
+		expect(service.hooks).toEqual([]);
+		expect(repository.findById).not.toHaveBeenCalled();
+		expect(executed).toEqual([]);
+	});
+
+	it("is changed with the permission", async () => {
+		const { service, repository } = secretSetup();
+		await service.withAccess(["secrets.read"]).patch("owner", "1", { name: "+380670000000" });
+		expect(repository.update).toHaveBeenCalledWith(
+			{},
+			"owner",
+			"1",
+			{ name: "+380670000000" },
+			undefined,
+		);
+	});
+
+	it("doesn't stop a change that has only an `undefined` in its place", async () => {
+		const { service, executed } = secretSetup();
+		await service.patch("owner", "1", { name: undefined, note: "Call" } as unknown as Patch);
+		expect(executed).toEqual(["UPDATE_STMT"]);
+	});
+
+	it("is written at a creation: there is no value yet that a mask could replace", async () => {
+		const { service, repository } = secretSetup();
+		await service.create("owner", { name: "+380670000000" });
+		expect(repository.create).toHaveBeenCalledWith({}, "owner", { name: "+380670000000" });
+	});
+});
+
+describe("a filter by a field under a permission", () => {
+	const visitModel = defineModel({
+		name: "visits",
+		fields: {
+			title: z.string(),
+			phone: z.string(),
+			startsAt: zIsoDateTime,
+			endsAt: zIsoDateTime,
+		},
+		restricted: { phone: "phones.read", endsAt: "visits.end" },
+		sync: { kind: SyncKind.Catalog },
+	});
+	const visits = pgTable("visits", {
+		id: text("id").primaryKey(),
+		title: text("title").notNull(),
+		phone: text("phone_number").notNull(),
+		startsAt: instant("starts_at").notNull(),
+		endsAt: instant("ends_at").notNull(),
+	});
+	type Query = { title?: string; phone?: string };
+
+	class VisitsService extends BaseService<Entity, Row, Create, Patch, Query, void> {
+		protected toEntity(row: Row): Entity {
+			return row;
+		}
+	}
+	const serviceWith = (filterConfig?: FilterConfig<Query>) => () =>
+		new VisitsService(
+			new BaseRepository(
+				{} as never,
+				visits,
+				sharedRows,
+				visits.id,
+				undefined,
+				filterConfig,
+			) as unknown as BaseRepository<never, Query, void>,
+			{} as never,
+			visitModel,
+		);
+
+	it.each<[string, string, FilterConfig<Query>]>([
+		["search", "phone", { search: [visits.title, visits.phone] }],
+		["exact", "phone", { exact: { title: visits.title, phone: visits.phone } }],
+		["dateRange", "endsAt", { dateRange: visits.endsAt }],
+		["overlap", "endsAt", { overlap: [visits.startsAt, visits.endsAt] }],
+	])("doesn't let a service be made: %s", (_kind, field, filterConfig) => {
+		// The error names the field, the model, and what to do about it.
+		expect(serviceWith(filterConfig)).toThrow(
+			new RegExp(`"${field}" of "visits" is restricted.*Take its column out of \`FilterConfig\``),
+		);
+	});
+
+	it("lets it be made with the filters by other fields, and without any", () => {
+		const open = { search: [visits.title], exact: { title: visits.title } };
+		expect(serviceWith({ ...open, dateRange: visits.startsAt })).not.toThrow();
+		expect(serviceWith()).not.toThrow();
 	});
 });

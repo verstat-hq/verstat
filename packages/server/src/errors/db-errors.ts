@@ -1,14 +1,8 @@
 // The errors of a database that mean something to a person.
 //
-// They are told by the SQLSTATE, a code that depends neither on the language of the server nor on
-// the words of a message. One that isn't recognized turns a refusal by the rules into a failure: a
-// 409 `ENTITY_IN_USE` or a 400 `RELATED_ENTITY_NOT_FOUND` becomes a 500.
-
-/**
- * The words of a broken foreign key, for an error that came without a SQLSTATE: the driver puts the
- * code there and not the database, and a wrapper over a driver may lose it.
- */
-const FOREIGN_KEY_VIOLATION_TEXT = "FOREIGN KEY constraint failed";
+// They are told by the SQLSTATE alone, and never by the words of a message: a server writes those in
+// its own language (`lc_messages`). An error that isn't recognized turns a refusal by the rules into
+// a failure: a 409 `ENTITY_IN_USE` or a 400 `RELATED_ENTITY_NOT_FOUND` becomes a 500.
 
 /**
  * The SQLSTATE of a broken foreign key: PostgreSQL has **two**.
@@ -27,35 +21,27 @@ function sqlState(error: unknown): string | undefined {
 	return typeof code === "string" ? code : undefined;
 }
 
-/** One level, without a look into `cause`. */
-function looksLikeForeignKeyViolation(error: unknown): boolean {
-	const state = sqlState(error);
-	if (state !== undefined && FOREIGN_KEY_VIOLATION_SQLSTATES.has(state)) return true;
-	return error instanceof Error && error.message.includes(FOREIGN_KEY_VIOLATION_TEXT);
+/**
+ * The error of the driver: the error itself, or its `cause`. Drizzle wraps what the driver has
+ * thrown, and keeps it there.
+ */
+function driverErrors(error: unknown): unknown[] {
+	return error instanceof Error && error.cause !== undefined ? [error, error.cause] : [error];
 }
 
 /**
  * A broken foreign key. In a deletion it means that other rows refer to the record; in a creation or
- * a change, that the record refers to one that isn't there. Drizzle wraps the error of the driver,
- * and keeps it in `cause`.
+ * a change, that the record refers to one that isn't there.
  */
 export function isForeignKeyViolation(error: unknown): boolean {
-	if (looksLikeForeignKeyViolation(error)) return true;
-	return (
-		error instanceof Error && error.cause !== undefined && looksLikeForeignKeyViolation(error.cause)
-	);
+	return driverErrors(error).some((candidate) => {
+		const state = sqlState(candidate);
+		return state !== undefined && FOREIGN_KEY_VIOLATION_SQLSTATES.has(state);
+	});
 }
 
-/**
- * The SQLSTATE of a broken uniqueness, `23505 unique_violation`. It is told by the code alone: a
- * server writes the words of this error in its own language (`lc_messages`).
- */
+/** The SQLSTATE of a broken uniqueness, `23505 unique_violation`. */
 const UNIQUE_VIOLATION_SQLSTATE = "23505";
-
-/** The error of the driver: the error itself, or its `cause`, if a wrapper has hidden it. */
-function driverErrors(error: unknown): unknown[] {
-	return error instanceof Error && error.cause !== undefined ? [error, error.cause] : [error];
-}
 
 /**
  * A broken uniqueness: there is such a row already. For a service that checks beforehand it is a

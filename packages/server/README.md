@@ -30,7 +30,7 @@ export type AppType = ReturnType<typeof createApp>;
 
 ## How a project gets it
 
-Give your agent a link to the Verstat repository and ask it to add the base of a server of Verstat to your project. The agent installs this package at an exact version and follows `docs/install.md`. It needs Node.js 24, a PostgreSQL, and Hono 4, Drizzle ORM 0.45, zod 4 and `@verstat/contract` in the project.
+Give your agent a link to the Verstat repository and ask it to add the base of a server of Verstat to your project. The agent installs this package at an exact version and follows `docs/install.md`. It needs Node.js 24, a PostgreSQL, and Hono 4 or 5, Drizzle ORM 0.45, zod 4 and `@verstat/contract` in the project.
 
 ## Contents
 

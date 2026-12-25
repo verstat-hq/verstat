@@ -1,4 +1,5 @@
 import { useMutationRunner, useReadRunner } from "@verstat/api-client";
+import { createRateCounter } from "@verstat/server";
 import { type DateTimeRangeValue, useDateTimeRangeText } from "@verstat/ui";
 import { useServices } from "../pages/api-client/samples/services";
 import {
@@ -38,8 +39,15 @@ export const useServicesWithTotals = () => ({
 	sending: useMutationRunner("services"),
 });
 
-/** The application of a server, with the types of all its routes, and a table with its columns. */
-export const server = { createApp, services };
+/**
+ * The application of a server, with the types of all its routes, a table with its columns, and a
+ * counter of requests that several routes share.
+ */
+export const server = {
+	createApp,
+	services,
+	attempts: createRateCounter({ limit: 10, windowMs: 60_000 }),
+};
 
 /**
  * The registry of the models of a product, of every kind: the type of a model has to be written

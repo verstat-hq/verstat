@@ -14,7 +14,7 @@ import {
 	violatedConstraint,
 } from "../errors/db-errors.js";
 import type { BaseRepository } from "./base.repository.js";
-import { applyFieldMask } from "./mask.js";
+import { applyFieldMask, refuseRestrictedFilters, unreadableFields } from "./mask.js";
 
 /**
  * The operations over the records of an entity, with hooks around a writing.
@@ -72,15 +72,19 @@ export abstract class BaseService<
 	) {
 		this.collectionName = model.name;
 		this.model = model;
+		// Here a repository meets the model, and its filters the fields that not everybody may see. It is
+		// a mistake of the code, so a service with one isn't made at all.
+		refuseRestrictedFilters(model, repository);
 	}
 
 	/**
-	 * Tells the service the permissions of whoever asks: by them it decides which fields to mask. The
-	 * project counts them, and a route hands them over from the context of the request.
+	 * Tells the service the permissions of whoever asks: by them it decides which fields to mask, and
+	 * which not to change. The project counts them, and a route hands them over from the context of the
+	 * request.
 	 *
 	 * It is a call of its own and not a parameter of the constructor: a service knows nothing of HTTP,
 	 * and is made outside a request too, in a test or in a job of the background. There are no
-	 * permissions there, which honestly means "mask everything".
+	 * permissions there, which honestly means "mask everything, and change nothing that is masked".
 	 *
 	 * The permissions stay in the service, so a service is made for each request, and not once for all.
 	 */
@@ -157,7 +161,29 @@ export abstract class BaseService<
 		return { data: this.present(row), meta: {} };
 	}
 
-	/** A change of the fields that were sent. `ENTITY_NOT_FOUND` when there is no such record. */
+	/**
+	 * Refuses a change of a field that whoever asks can't read, before anything else is done. What
+	 * they have seen is a mask, and a form sends it back as it was: written, it would take the place
+	 * of the value. A value typed anew is refused as well: a mask with one character mended can't be
+	 * told from it.
+	 *
+	 * A creation isn't refused: there is no value yet that a mask could replace.
+	 */
+	private assertReadable(data: TPatch): void {
+		const fields = unreadableFields(this.model, data, this.permissions);
+		if (fields.length === 0) return;
+		throw new AppError(
+			ErrorCode.Forbidden,
+			403,
+			`No permission to read ${fields.map((field) => `"${field}"`).join(", ")} of ` +
+				`"${this.collectionName}", and so none to change it`,
+		);
+	}
+
+	/**
+	 * A change of the fields that were sent. `ENTITY_NOT_FOUND` when there is no such record,
+	 * `FORBIDDEN` when a field is among them that whoever asks can't read.
+	 */
 	async patch(
 		owner: TOwner,
 		id: string,
@@ -165,6 +191,7 @@ export abstract class BaseService<
 		parentId?: string,
 	): Promise<ApiResponse<TEntity>> {
 		this.assertWritable("patch");
+		this.assertReadable(data);
 		await this.beforePatch?.(owner, id, data);
 
 		const insert = this.toInsert(data);

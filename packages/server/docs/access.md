@@ -1,6 +1,6 @@
 ---
 type: guide
-description: Permissions on a server — how a project puts the list of permissions into the context of a request, requirePermission that guards a route, the fields a model declares restricted and how withAccess, present and presentEmbedded mask them on the way out, and what the mask doesn't do and the project does itself — a masked value written back, a search and a filter by a hidden field, a field that isn't a string. Read before you guard a route by a permission, put a field under one, or let such a field be changed or searched by.
+description: Permissions on a server — how a project puts the list of permissions into the context of a request, requirePermission that guards a route, the fields a model declares restricted and how withAccess, present and presentEmbedded mask them on the way out; why a change of such a field, a search and a filter by it, and a value that isn't a string are refused, and what to write instead; and what is left to the project, a uniqueness that tells a hidden value. Read before you guard a route by a permission, put a field under one, or let such a field be changed or searched by.
 related: [node_modules/@verstat/server/docs/server.md, node_modules/@verstat/server/docs/repository-and-service.md, node_modules/@verstat/server/docs/errors.md, node_modules/@verstat/contract/docs/models.md]
 ---
 
@@ -57,43 +57,43 @@ protected toEntity(row: RepairRow): Repair {
 
 An answer that no service makes, such as a report, takes `applyFieldMask(model, entity, permissions)`. `maskValue` masks one string.
 
-## What the mask doesn't do
+### A change of such a field
 
-The mask is put on an answer, and on nothing else. The package checks neither what is written into such a field nor what is asked about it: the project does.
+`patch` refuses it with a 403 `FORBIDDEN` from whoever can't read the field, before the hooks and before any query. Otherwise a form that sends back the whole record would put `"+38•••••••567"` in place of the phone. The value that came doesn't matter: a mask with one character mended would replace the phone just as well.
 
-### A writing
+- **Tell the service the permissions in the route of a change too,** by `withAccess`. Without it the field is refused to everybody.
+- Nothing is changed then, the other fields included. A form sends only the fields that whoever fills it in may read.
+- A creation takes the field: there is no value yet that a mask could replace.
+- Where somebody has to set a field without seeing it, write an operation of its own, by the repository, with a route and a permission of its own:
 
-Whoever sees `"+38•••••••567"` and may change the record saves the dots in place of the phone: a form sends back what it was given, and the server writes it. **The permission to change a record has to go with the permission to read its restricted fields.** Ask for both in the route:
-
-```ts
-.patch(
-	"/:id",
-	requirePermission(Permission.CustomersManage),
-	requirePermission(Permission.CustomerContactsRead),
-	validate("json", customerModel.patchSchema),
-	change,
-)
-```
-
-Where somebody without the second has to change the other fields, refuse this one alone, in the service that `withAccess` has told the permissions:
-
-```ts
-protected override async beforePatch(_owner: PersonalOwner, _id: string, data: CustomerPatch) {
-	const readable = this.permissions.includes(Permission.CustomerContactsRead);
-	if (data.phone !== undefined && !readable) throw new AppError(ErrorCode.Forbidden, 403);
-}
-```
-
-The form then leaves the field out of what it sends. A strict schema, such as `zPhoneNumber`, doesn't take the dots, and the value is safe; but the whole change is refused by a 400.
+  ```ts
+  async replacePhone(owner: PersonalOwner, id: string, phone: string) {
+  	const [row] = (await this.repository.update(this.db, owner, id, { phone })) as CustomerRow[];
+  	if (!row) this.throwEntityNotFound(id);
+  	return { data: this.present(row), meta: {} };
+  }
+  ```
 
 ### A search and a filter
 
-A list that can be searched by a hidden field tells its value by trial: a part of it that is right finds the record, and one that is wrong doesn't. **Don't name the column of a restricted field in `FilterConfig`,** neither in `search` nor in `exact`, `dateRange` or `overlap`. The package doesn't compare the two. For those who may read the field, make the search a route of its own, under its permission.
+A list that can be searched by a hidden field tells its value by trial: a part of it that is right finds the record, and one that is wrong doesn't. So a service **isn't made** when `FilterConfig` names the column of a restricted field, in `search`, `exact`, `dateRange` or `overlap`: the constructor throws, and names the field. For those who may read it, make the search a query of its own, in a route under its permission.
 
-A constraint of uniqueness tells the same: a 409 says that there is such a value already. Let only those who may read the field create and change records by it.
+The field is found by its name in the table of Drizzle. The package doesn't recognize one that `toEntity` gives under another name, `phone` from the column `contactPhone`, nor does it look into a query of your own: keep those out by yourself.
 
-### What isn't masked
+### A field that isn't a string
 
-- **Anything but a string.** A number, a list or an object under a permission leaves the server as it is. Leave such a field out in `toEntity` when `this.permissions` has no permission for it, and make it optional in the model.
-- **Most of a short value.** The mask fits identifiers, such as a phone or a number of a card; `"1200.00"` becomes `"120•.00"`. Leave an amount out, as above.
-- **What the server keeps to itself.** A log, an error and a hook see the true value.
+A number, a list or an object has no mask. Without the permission the answer isn't given at all: `applyFieldMask` throws, a 500 at the first request that meets such a value. After a creation or a change the record is written by then. Leave the field out in `toEntity`, and make it optional in the model:
+
+```ts
+protected toEntity({ weight, ...parcel }: ParcelRow): Parcel {
+	const readable = this.permissions.includes(Permission.ParcelWeightsRead);
+	return readable ? { ...parcel, weight } : parcel;
+}
+```
+
+Close an amount of money in the same way, though it is a string: the mask fits identifiers, such as a phone or a number of a card, and of a short value it shows most. `"1200.00"` becomes `"120•.00"`.
+
+## What is left to the project
+
+- **A constraint of uniqueness** tells a hidden value by trial too: a 409 says that there is such a value already. Let only those who may read the field create records with it.
+- **A log, an error and a hook** see the true value.

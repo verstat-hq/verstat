@@ -1,5 +1,29 @@
 import { describe, expect, it } from "vitest";
-import { isUniqueViolation, violatedConstraint } from "./db-errors.js";
+import { isForeignKeyViolation, isUniqueViolation, violatedConstraint } from "./db-errors.js";
+
+describe("isForeignKeyViolation", () => {
+	it.each(["23503", "23001"])(
+		"knows the SQLSTATE %s, in the error itself and in its cause",
+		(code) => {
+			expect(isForeignKeyViolation({ code })).toBe(true);
+			expect(isForeignKeyViolation(new Error("query failed", { cause: { code } }))).toBe(true);
+		},
+	);
+
+	it("doesn't take another violation for it, nor the words of a message", () => {
+		expect(isForeignKeyViolation({ code: "23505" })).toBe(false);
+		for (const words of [
+			"FOREIGN KEY constraint failed",
+			'insert or update on table "parts" violates foreign key constraint "parts_repair_id_fkey"',
+		]) {
+			expect(isForeignKeyViolation(new Error(words))).toBe(false);
+			expect(isForeignKeyViolation(new Error("query failed", { cause: new Error(words) }))).toBe(
+				false,
+			);
+		}
+		expect(isForeignKeyViolation(null)).toBe(false);
+	});
+});
 
 // A broken uniqueness without a database, in the form in which `pg` gives it: the SQLSTATE in `code`
 // and the name of the constraint in `constraint`. An `Error` with it in `cause` stands for a wrapper.

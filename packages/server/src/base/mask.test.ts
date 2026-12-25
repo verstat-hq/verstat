@@ -65,3 +65,36 @@ describe("applyFieldMask", () => {
 		expect(applyFieldMask(secretModel, empty, []).value).toBeNull();
 	});
 });
+
+describe("a restricted field that isn't a string", () => {
+	const weightModel = defineModel({
+		name: "parcels",
+		fields: { weight: z.number(), tags: z.array(z.string()).nullish() },
+		restricted: { weight: "weights.read", tags: "tags.read" },
+		sync: { kind: SyncKind.Catalog },
+	});
+
+	it.each([
+		["a number", "weight", { weight: 82 }],
+		["a zero", "weight", { weight: 0 }],
+		["a list", "tags", { tags: ["vip"] }],
+	])("throws without the permission, and doesn't let the value out: %s", (_what, field, entity) => {
+		const masking = () => applyFieldMask(weightModel, entity, []);
+		// The error names the field and the model, and holds nothing of the value.
+		expect(masking).toThrow(new RegExp(`"${field}" of "parcels" is restricted`));
+		expect(masking).not.toThrow(/82|vip/);
+	});
+
+	it("comes as it is with the permission", () => {
+		const entity = { weight: 82, tags: ["vip"] };
+		expect(applyFieldMask(weightModel, entity, ["weights.read", "tags.read"])).toBe(entity);
+	});
+
+	it("may be empty, or left out: a service closes it so", () => {
+		expect(applyFieldMask(weightModel, { id: "1", tags: null }, [])).toEqual({
+			id: "1",
+			tags: null,
+		});
+		expect(applyFieldMask(weightModel, { id: "1", weight: undefined }, [])).toEqual({ id: "1" });
+	});
+});

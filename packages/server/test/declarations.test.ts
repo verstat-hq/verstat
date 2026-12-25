@@ -1,5 +1,11 @@
 import { defineModel, SyncKind } from "@verstat/contract";
-import { collectionRoute, createApi, validate } from "@verstat/server";
+import {
+	collectionRoute,
+	createApi,
+	createRateCounter,
+	type RateVerdict,
+	validate,
+} from "@verstat/server";
 import { createdAt, duration, id, instant, money } from "@verstat/server/columns";
 import {
 	type IsoDateTime,
@@ -82,6 +88,14 @@ describe("the declarations of the built package", () => {
 			201,
 			{ data: { title: "Oil", price: "10.00" } },
 		]);
+	});
+
+	it("name the answer of the counter of requests, for a project that exports one", () => {
+		// The type has to have a name of the public entry: a project that exports a counter, with
+		// declarations of its own, doesn't compile otherwise.
+		const attempts = createRateCounter({ limit: 1, windowMs: 1000 });
+		expectTypeOf(attempts.take).returns.toEqualTypeOf<RateVerdict>();
+		expect([attempts.take("a"), attempts.take("a").ok]).toEqual([{ ok: true }, false]);
 	});
 
 	it("give the columns the types of the values", () => {

@@ -14,11 +14,14 @@ export interface SchemaStand {
 	 * `$1`, `$2`.
 	 */
 	raw<T extends Record<string, unknown>>(sql: string, params?: unknown[]): Promise<T[]>;
+	/** Drops the schema, and closes the connections, even when the schema couldn't be dropped. */
 	dispose(): Promise<void>;
 }
 
 /**
- * Makes a schema for the stand, and carries out the DDL in it, in order.
+ * Makes a schema for the stand, and carries out the DDL in it, in order. When a statement fails, the
+ * schema is dropped and the connections are closed before the error is thrown: there is no stand
+ * then to call `dispose` of.
  *
  * The caller names the database: a connection string guessed would take the tests to a wrong one,
  * and say nothing.
@@ -50,19 +53,31 @@ export async function openSchemaStand(
 		return result.rows as T[];
 	}
 
-	// `CREATE SCHEMA` doesn't depend on `search_path`, so the schema and then its tables are made on
-	// the same pool.
-	await raw(`CREATE SCHEMA ${schema}`);
-	for (const statement of statements) {
-		await raw(statement);
+	async function dispose(): Promise<void> {
+		try {
+			await raw(`DROP SCHEMA ${schema} CASCADE`);
+		} finally {
+			// A pool left open keeps the process of the tests from ending.
+			await pool.end();
+		}
 	}
 
-	return {
-		db: drizzle(pool),
-		raw,
-		async dispose() {
-			await raw(`DROP SCHEMA ${schema} CASCADE`);
-			await pool.end();
-		},
-	};
+	// `CREATE SCHEMA` doesn't depend on `search_path`, so the schema and then its tables are made on
+	// the same pool.
+	try {
+		await raw(`CREATE SCHEMA ${schema}`);
+	} catch (error) {
+		await pool.end();
+		throw error;
+	}
+	try {
+		for (const statement of statements) await raw(statement);
+	} catch (error) {
+		// The statement is what has to be mended, so its error is the one to tell, whatever comes of
+		// the cleaning up.
+		await dispose().catch(() => undefined);
+		throw error;
+	}
+
+	return { db: drizzle(pool), raw, dispose };
 }

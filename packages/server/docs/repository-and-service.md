@@ -62,13 +62,13 @@ The parameters come from the `querySchema` of the model, already checked, and `F
 
 | Key | Condition |
 |---|---|
-| `dateRange` | a column between `dateFrom` and `dateTo`, both included |
+| `dateRange` | a column from `dateFrom` to `dateTo`, both included |
 | `overlap` | two columns of a period that crosses the one from `dateFrom` to `dateTo`, both included |
 | `exact` | a parameter equal to a column; an array means any of its values, and an empty one, like a missing parameter, no condition |
 | `search` | the text of `search` anywhere in one of the columns, whatever the case; `%` and `_` are plain characters |
 
-- `dateRange` and `overlap` work only with **both** bounds: with one of them there is no condition at all, and the list comes whole. Make both required in the `query` of the model.
-- Don't name the column of a field that the model declares `restricted`: a list that can be searched by it tells the hidden value by trial. `node_modules/@verstat/server/docs/access.md`.
+- Each bound of `dateRange` and `overlap` works by itself: with `dateFrom` alone the period has no end, with `dateTo` alone no beginning, and without both the list comes whole. A collection that grows without an end needs both, required in the `query` of the model.
+- The column of a field that the model declares `restricted` can't be named: the service isn't made then, since a list that can be searched by the field tells the hidden value by trial. `node_modules/@verstat/server/docs/access.md`.
 - The bounds are moments. For a column of a day, `date`, or for another rule write a method of your own.
 - There is no order and no pages: the rows come as PostgreSQL gives them. The front end sorts, or a method of your own does.
 
@@ -81,7 +81,7 @@ The parameters come from the `querySchema` of the model, already checked, and `F
 | `list(owner, query?)` | the records that fit | |
 | `getById(owner, id, parentId?)` | the record | 404 |
 | `create(owner, data)` | the record created | 400 for a reference to nothing, 409 for a value that is taken |
-| `patch(owner, id, data, parentId?)` | the record changed; an empty change gives the record as it is | 404, 400, 409 |
+| `patch(owner, id, data, parentId?)` | the record changed; an empty change gives the record as it is | 403 for a restricted field that whoever asks can't read, 404, 400, 409 |
 | `delete(owner, id, parentId?)` | `{ success: true }` | 404, and 409 when others refer to the record |
 
 Every answer is `{ data, meta }`, with an empty `meta`. The codes of the refusals: `node_modules/@verstat/server/docs/errors.md`.

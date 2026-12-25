@@ -1,6 +1,6 @@
 ---
 type: decision
-description: The base of a server is a package of its own, @verstat/server, that stores records in a database and gives them through an API, and stays thin — what is in it, and that sign-in, tenants, roles and assistants aren't; why createApi puts the frame together itself, closes the whole of /api and makes a project say who lets people in; why Hono, Drizzle, zod and pg come from the project; and how it moved here, with nothing of its public API changed and one type of the built package mended. Read before changing what the package gives, or adding a dependency to it.
+description: The base of a server is a package of its own, @verstat/server, that stores records in a database and gives them through an API, and stays thin — what is in it, and that sign-in, tenants, roles and assistants aren't; why createApi puts the frame together itself, closes the whole of /api and makes a project say who lets people in; why Hono, Drizzle, zod and pg come from the project; how it moved here with nothing of its public API changed, and what was mended after that and before a publication. Read before changing what the package gives, or adding a dependency to it.
 status: accepted
 date: 2026-12-25
 related: [docs/decisions/0031-code-in-layers.md, docs/decisions/0040-moving-values-and-i18n.md, docs/decisions/0041-packages-built-by-tsc.md, docs/decisions/0043-package-boundaries.md, docs/decisions/0065-moving-the-contract.md, docs/decisions/0066-data-of-a-front-end.md, docs/decisions/0068-owner-of-the-records.md, docs/decisions/0069-postgresql-alone.md, docs/decisions/0070-migrations-by-hand.md, docs/decisions/0071-masks-of-fields.md, docs/package-boundaries.md, packages/server/docs/server.md]
@@ -46,8 +46,8 @@ The maintainer decided on 2026-12-25 to leave the base "just as simple and thin"
 - **`createApi` puts the frame together,** and closes the whole of `/api`. `open` names the addresses that answer without sign-in.
 - **A project has to say who lets people in.** Without `auth` the code doesn't compile, and an open server says `auth: "none"`. In the same way a repository doesn't compile without the owner of its records. What is dangerous to forget is a question of the compiler, and not a line of a document.
 - **The base hides neither Hono nor Drizzle.** A route is a route of Hono, so its client infers the type of the application; whatever the base doesn't do is written with them.
-- **Hono, Drizzle and zod are peer dependencies.** `pg` is an optional one: only the stand for tests takes it, and a server may stand on another driver of Drizzle for PostgreSQL. `@hono/zod-validator` and `uuid` are its own dependencies: nothing of them is seen from the outside.
-- **Nothing of its public API changed at the move,** by the rule of [0040](0040-moving-values-and-i18n.md). It was held as for the contract ([0065](0065-moving-the-contract.md)): both sources were built by one compiler with the comments left out, and the `.d.ts` and the code came out the same but for the texts of messages; every case of the tests moved, and is counted. After that comparison one declaration was mended, [below](#what-a-type-loses-in-the-built-package).
+- **Hono, Drizzle and zod are peer dependencies.** Of Hono two majors are taken, 4 and 5, and the tests run on both. `pg` is an optional one: only the stand for tests takes it, and a server may stand on another driver of Drizzle for PostgreSQL. `@hono/zod-validator` and `uuid` are its own dependencies: nothing of them is seen from the outside.
+- **Nothing of its public API changed at the move,** by the rule of [0040](0040-moving-values-and-i18n.md). It was held as for the contract ([0065](0065-moving-the-contract.md)): both sources were built by one compiler with the comments left out, and the `.d.ts` and the code came out the same but for the texts of messages; every case of the tests moved, and is counted. After that comparison one declaration was mended, [below](#what-a-type-loses-in-the-built-package), and then the behavior [that couldn't wait for a publication](#settled-before-it-is-published).
 - **It waits for its first publication as private:** when it goes out, the maintainer decides. It has no digest until they accept its rules.
 
 ### What a type loses in the built package
@@ -55,6 +55,16 @@ The maintainer decided on 2026-12-25 to leave the base "just as simple and thin"
 `validate` had no type written for what it returns. TypeScript infers it, and writes it into the declarations unrolled. In doing so it turns a condition of `zValidator`, `[In] extends [Target] ? In : …`, into `Target & In`, and for a body of JSON, whose `Target` is `any`, that is `any`. So the client of a project would have taken any body, with no error anywhere: on the sources, by which the package was used until then, the type is right.
 
 The type is now named and not inferred. `packages/server/test/declarations.test.ts` takes the package by its own name, from `dist/`, and holds the types of a client and of the columns there. So its tests and its type check run after its build: `turbo.json`.
+
+### Settled before it is published
+
+Found while the package was moved and documented. After a publication most of these would be breaking changes. What the server does with a masked field is among them, in [0071](0071-masks-of-fields.md).
+
+- **A period with one bound narrows the list by it.** `dateRange` and `overlap` made no condition at all unless both bounds came: a request with one got every record there is, and looked answered.
+- **An exception of Hono keeps its headers.** `HTTPException` may carry an answer of its own, and `basicAuth` asks for a password by its `WWW-Authenticate`. The body gives way to the form of the contract, and whatever the headers said of it goes with it: its type, its length, its encoding.
+- **A broken foreign key is told by its code alone.** A search in the words of the error stood beside it, against [0069](0069-postgresql-alone.md).
+- **A stand that fails cleans up after itself.** A statement with a mistake left a schema and open connections in the database, and `dispose` left the connections when the schema couldn't be dropped.
+- **`RateVerdict` is public:** it is what `createRateCounter` answers, and a project had no name for it.
 
 ## Consequences
 
