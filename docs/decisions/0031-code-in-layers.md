@@ -84,7 +84,7 @@ The core of a project is its domain package: its models and collections, roles a
 
 Decided on 2026-12-18, unless said otherwise:
 
-- **Codes of errors** belong to each package: `values` its codes of checking values, `contract` the common codes and the format of the answer, `auth` the codes of sign-in, `tenancy` the codes of tenants and permissions, `oauth` its own. The strings of the codes don't change, so the translations in projects stay as they are.
+- **Codes of errors** belong to each package: `values` its codes of checking values, `ValueErrorCode`, `contract` the common codes, `ErrorCode` and `ValidationErrorCode`, and the format of the answer, `auth` the codes of sign-in, `tenancy` the codes of tenants and permissions, `oauth` its own. The strings of the codes don't change, so the translations in projects stay as they are.
 - **A type of value without the meaning of a product** goes to the framework at once, even when one product is its only user so far: weight in kilograms goes to `values`, and the prefixes of the errors of a check to `contract`. The first consumer is no argument.
 - **The arithmetic of money** stays in `values`, though only the framework's site calls it so far: safe arithmetic is the point of a type of money.
 - **At the move,** the detectors of the device and of the environment go to `ui`; a function that nobody calls is not moved; and a function needed only inside a package is not in its public entry.
@@ -105,3 +105,4 @@ Decided on 2026-12-18, unless said otherwise:
 - 2026-12-25: `contract` moves without waiting for the packages of the server and of the screens. Until then it was to stay with them in the repository the framework came from: all its consumers were there, and a change of the language of models wasn't to wait for a release.
 - 2026-12-25: sign-in goes out of `tenancy` into a package of its own, `auth`, because tenants became a part that a project can leave out (2026-12-24). Until then `tenancy` held sign-in, and `oauth` was to rely on `tenancy`. The three names of the first version, `values`, `contract` and `tenancy`, were confirmed by the maintainer on 2026-12-18.
 - 2026-12-25: the layer of data of a front end is named `api-client`.
+- 2026-12-25: the list of codes of `values` is named `ValueErrorCode` ([0065](0065-moving-the-contract.md)). Until then it was `ValidationErrorCode`, like the list of `contract`, as both came from one list of the old kernel.

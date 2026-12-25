@@ -9,7 +9,7 @@
  * A value in the wrong form has no code here: a pattern catches it, and it is `INVALID_FORMAT`, like
  * any string that doesn't match its pattern.
  */
-export enum ValidationErrorCode {
+export enum ValueErrorCode {
 	/** The string is not an ISO 8601 duration (`zIsoDuration`). */
 	InvalidDuration = "INVALID_DURATION",
 	/**

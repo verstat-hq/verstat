@@ -8,7 +8,7 @@ import {
 } from "@verstat/contract";
 import { useTranslation } from "@verstat/i18n";
 import { Input } from "@verstat/ui";
-import { ValidationErrorCode as ValueErrorCode } from "@verstat/values";
+import { ValueErrorCode } from "@verstat/values";
 import { useState } from "react";
 import { sourceUrl } from "../../../app/site";
 import { ArticleLinks } from "../../../article/ArticleLinks";

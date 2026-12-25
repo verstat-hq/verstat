@@ -110,4 +110,4 @@ const zProductCurrency = zCurrencyCode.pipe(z.enum(["UAH", "KZT"]));
 ### Tags and codes
 
 - Each schema of a value that is a plain string or number to JSON Schema carries `DomainTag` in `.meta({ domain })`: `money`, `duration`, `phone`, `weightKg`, `color`. An interface that draws its controls from a JSON Schema tells them apart by it.
-- `ValidationErrorCode` holds the codes the schemas give as the message of their own checks: `INVALID_DURATION`, `INVALID_WEEK`, `INVALID_MONEY`. A value in the wrong form fails as a pattern does, with zod's `invalid_format`. Map the codes to the words of the interface in the dictionaries, such as `validation.INVALID_MONEY`.
+- `ValueErrorCode` holds the codes the schemas give as the message of their own checks: `INVALID_DURATION`, `INVALID_WEEK`, `INVALID_MONEY`. A value in the wrong form fails as a pattern does, with zod's `invalid_format`. Map the codes to the words of the interface in the dictionaries, such as `validation.INVALID_MONEY`.

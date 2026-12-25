@@ -65,7 +65,7 @@ The maintainer required that the move lose no functionality. Every name, signatu
 - **Money:** the digits of the fraction of a currency come from `Intl`, through an optional last `currency` of the functions of money; without it they keep two digits, and so does `zPrice` ([0037](0037-money.md)).
 - **Durations** are written by `Intl.DurationFormat`, as above, and `formatDurationHuman` rounds a duration to whole seconds before it splits it into units (the maintainer, 2026-12-18): the old code rounded the seconds alone, so `PT1M59.6S` read as one minute and 60 seconds, where it now reads "2 min". A duration under half a second still reads as zero.
 - **Languages are open:** `AppLanguage` stays, as the languages whose dictionaries the packages ship, and `LanguageCode` becomes a string; `setupI18n` refuses a declared code with a region or a script, which the closed list could not hold ([0039](0039-languages.md)).
-- **The codes of errors:** `ValidationErrorCode` of `values` keeps the three codes its schemas stand on, `INVALID_DURATION`, `INVALID_WEEK` and `INVALID_MONEY`; the other codes go to `contract` ([0031](0031-code-in-layers.md)).
+- **The codes of errors:** `values` keeps the three codes its schemas stand on, `INVALID_DURATION`, `INVALID_WEEK` and `INVALID_MONEY`, in `ValueErrorCode`; the other codes go to `contract` ([0031](0031-code-in-layers.md)).
 
 Where a decided change touches the API, the name and the signature stay and the implementation changes; where that can't be done, the change is the smallest one, reported as "before → after". Anything beyond the decided changes is a question to the maintainer, not a change of the move.
 
@@ -85,3 +85,4 @@ Two checks hold it:
 - 2026-12-22: the rules of translations came forward to the first release of `@verstat/i18n`, as the digest of the package, with three rules ([0044](0044-rules-a-package-brings.md)). Until then this record put them into the release after the first, together with the check, as four: a key in every language at once, no text in the markup, keys in camelCase, and the shared keys in a common namespace.
 - 2026-12-22: the maintainer added the three rules of keys to the digest, as the agent recommended: they say how the agent of a project writes keys in its product, and hold in any project. Until then this record left them out of the digest.
 - 2026-12-22: the maintainer decided that the framework's site moves here without waiting for the check of translations, and connects to it first, as soon as it comes out ([0056](0056-framework-site.md)).
+- 2026-12-25: the list of codes of `values` got a name of its own, `ValueErrorCode`, before `contract` is published ([0065](0065-moving-the-contract.md)). Until then it kept the name of the old kernel, `ValidationErrorCode`.

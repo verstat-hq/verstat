@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { DomainTag } from "../enums/domain-tag.js";
-import { ValidationErrorCode } from "../enums/errors.js";
+import { ValueErrorCode } from "../enums/errors.js";
 import type {
 	IsoDateTime,
 	IsoDuration,
@@ -61,7 +61,7 @@ export const zIsoDuration = z
 	// whoever turns the issues of zod into the details of an error puts the message straight into
 	// the code. The words for a person live in the dictionaries of the interface
 	// (`validation.INVALID_DURATION`).
-	.refine((val) => isoDurationToMs(val) !== null, ValidationErrorCode.InvalidDuration)
+	.refine((val) => isoDurationToMs(val) !== null, ValueErrorCode.InvalidDuration)
 	.transform((val) => msToIsoDuration(isoDurationToMs(val) as number) as IsoDuration)
 	.meta({ domain: DomainTag.Duration });
 
@@ -83,7 +83,7 @@ export const zIsoDuration = z
 export const zIsoWeek: z.ZodPipe<z.ZodString, z.ZodTransform<IsoWeek, string>> = z
 	.string()
 	.regex(ISO_WEEK, { abort: true })
-	.refine((val) => isIsoWeek(val), ValidationErrorCode.InvalidWeek)
+	.refine((val) => isIsoWeek(val), ValueErrorCode.InvalidWeek)
 	.transform((val) => val as IsoWeek);
 
 /**

@@ -32,7 +32,7 @@
 		"tags": {
 			"title": "Tags and codes",
 			"domain": "Each schema of a value that is a plain string or number in JSON Schema carries a `DomainTag` in `.meta({ domain })`: `money`, `duration`, `phone`, `weightKg`, `color`. An interface that draws its controls from a JSON Schema tells them apart by it.",
-			"codes": "`ValidationErrorCode` holds the codes the schemas give as the message of their own checks: `INVALID_DURATION`, `INVALID_WEEK`, `INVALID_MONEY`. A value in the wrong form fails as a pattern does, with zod's `invalid_format`; the words for a person come from the dictionaries of the interface."
+			"codes": "`ValueErrorCode` holds the codes the schemas give as the message of their own checks: `INVALID_DURATION`, `INVALID_WEEK`, `INVALID_MONEY`. A value in the wrong form fails as a pattern does, with zod's `invalid_format`; the words for a person come from the dictionaries of the interface."
 		},
 		"next": {
 			"title": "Related pages",

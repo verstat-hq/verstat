@@ -1,6 +1,6 @@
 ---
 type: decision
-description: How the contract of data moves into the framework, as @verstat/contract — before the packages of the server and of the front end that stand on it; with nothing of its public API changed but the names of two fields of a model for tests, held by a comparison of the built code and a count of the tests; with four rules in its digest; with the models for tests published as an entry of their own; and private until the maintainer decides to publish it — and what is left to decide before that. Read before changing the API of the package, or publishing it.
+description: How the contract of data moves into the framework, as @verstat/contract — before the packages of the server and of the front end that stand on it; with nothing of its public API changed but the names of two fields of a model for tests, held by a comparison of the built code and a count of the tests; with four rules in its digest; with the models for tests published as an entry of their own; and private until the maintainer decides to publish it — and what was settled before that. Read before changing the API of the package, or publishing it.
 status: accepted
 date: 2026-12-25
 related: [docs/decisions/0031-code-in-layers.md, docs/decisions/0040-moving-values-and-i18n.md, docs/decisions/0041-packages-built-by-tsc.md, docs/decisions/0044-rules-a-package-brings.md, docs/decisions/0061-model-of-an-entity.md, docs/decisions/0062-managed-fields.md, docs/decisions/0063-kinds-of-synchronization.md, docs/decisions/0064-lists-by-query.md, packages/contract/docs/contract.md, docs/releasing.md]
@@ -42,12 +42,12 @@ By the first plan the contract waited for them. The maintainer decided on 2026-1
 - **Its digest has four rules,** which the maintainer accepted on 2026-12-25: an entity is described once, by its model; what the server changes is declared in `managed`; a model holds no secret and no internal column; an error is a code and not a phrase. What each says, and why these: [0044](0044-rules-a-package-brings.md). Their full text is in the documents of the package.
 - **It is private** until the maintainer decides to publish it: [the first publication of a package](../releasing.md#the-first-publication-of-a-package).
 
-### Left to decide before it is published
+### Settled before it is published
 
-After that, a change of any of these is a breaking one.
+After that, a change of either is a breaking one.
 
-- **`ValidationErrorCode` is a name of two lists,** one here and one of three codes in `@verstat/values`. A file that needs both renames one on import. One of the two may get another name.
-- **`SyncStatus` and `ResponseMeta.version`,** the versions of collections: no front end reads them yet, and they may be taken out. So the rules of the package and the pages of the site don't lean on them.
+- **One name for one list.** Two lists were named `ValidationErrorCode`, one here and one of three codes in `@verstat/values`, and a file that needed both renamed one on import. The maintainer accepted on 2026-12-25 that the list of `values` is `ValueErrorCode`, with the same three codes, and the name stays here. `values` was on npm already, so there it is a breaking change, made with no alias for the old name.
+- **`SyncStatus` and `ResponseMeta.version`,** the versions of collections, go: no front end reads them (the maintainer, 2026-12-25). They are here until the layer of the server they belong to is freed from them in the repository the framework came from, so that both copies of the contract stay the same. Until then the rules of the package and the pages of the site don't lean on them.
 
 ## Consequences
 

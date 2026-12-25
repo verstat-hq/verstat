@@ -32,7 +32,7 @@
 		"tags": {
 			"title": "Теги й коди",
 			"domain": "Кожна схема значення, яке в JSON Schema — звичайний рядок чи число, несе `DomainTag` у `.meta({ domain })`: `money`, `duration`, `phone`, `weightKg`, `color`. Інтерфейс, що будує свої контроли з JSON Schema, розрізняє їх за ним.",
-			"codes": "`ValidationErrorCode` містить коди, які схеми дають повідомленням своїх власних перевірок: `INVALID_DURATION`, `INVALID_WEEK`, `INVALID_MONEY`. Значення в хибній формі відхиляється, як за шаблоном, — з `invalid_format` від zod; слова для людини беруться зі словників інтерфейсу."
+			"codes": "`ValueErrorCode` містить коди, які схеми дають повідомленням своїх власних перевірок: `INVALID_DURATION`, `INVALID_WEEK`, `INVALID_MONEY`. Значення в хибній формі відхиляється, як за шаблоном, — з `invalid_format` від zod; слова для людини беруться зі словників інтерфейсу."
 		},
 		"next": {
 			"title": "Суміжні сторінки",

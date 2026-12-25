@@ -91,12 +91,7 @@ These aren't given by a schema. A server gives them by its own rules:
 | `DEPENDENCY_MISSING` | the value makes no sense without another one, which isn't there | `missing`, a list of what is missing |
 | `MAX_PERIOD_EXCEEDED` | the period is longer than allowed | `maxDays` |
 
-The schemas of `@verstat/values` add three codes of their own: `INVALID_MONEY`, `INVALID_DURATION` and `INVALID_WEEK`. They are declared there, in an enum that is also named `ValidationErrorCode`: where a file needs both, rename one on import.
-
-```ts
-import { ValidationErrorCode } from "@verstat/contract";
-import { ValidationErrorCode as ValueErrorCode } from "@verstat/values";
-```
+The schemas of `@verstat/values` add three codes of their own, `INVALID_MONEY`, `INVALID_DURATION` and `INVALID_WEEK`: they are declared there, in `ValueErrorCode`.
 
 ## From the issues of zod to codes
 

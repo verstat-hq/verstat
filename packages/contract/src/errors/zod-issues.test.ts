@@ -1,5 +1,5 @@
 import {
-	ValidationErrorCode as ValueErrorCode,
+	ValueErrorCode,
 	zIsoDuration,
 	zPhoneNumber,
 	zPlainDate,

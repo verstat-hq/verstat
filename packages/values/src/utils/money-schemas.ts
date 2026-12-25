@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { DomainTag } from "../enums/domain-tag.js";
-import { ValidationErrorCode } from "../enums/errors.js";
+import { ValueErrorCode } from "../enums/errors.js";
 import type { Money } from "../types/money.js";
 import { minorToMoney, moneyToMinor } from "./money.js";
 
@@ -37,7 +37,7 @@ export const zPrice = z
 	// (`validation.INVALID_MONEY`).
 	.refine(
 		(val) => moneyToMinor(val) !== null && !val.trimStart().startsWith("-"),
-		ValidationErrorCode.InvalidMoney,
+		ValueErrorCode.InvalidMoney,
 	)
 	.transform((val) => minorToMoney(moneyToMinor(val) as number) as Money)
 	.meta({ domain: DomainTag.Money });

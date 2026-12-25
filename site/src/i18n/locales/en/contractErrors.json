@@ -34,7 +34,7 @@
 			"title": "Whose codes",
 			"common": "`ErrorCode` — what any server may answer: `UNAUTHORIZED`, `FORBIDDEN`, `ENTITY_NOT_FOUND`, `ENTITY_IN_USE`, `RATE_LIMITED` and others.",
 			"fields": "`ValidationErrorCode` — what is wrong with a field: `REQUIRED`, `TOO_LONG`, `INVALID_OPTION` and others.",
-			"values": "`ValidationErrorCode` of `@verstat/values` — three more, given by the schemas of values: `INVALID_MONEY`, `INVALID_DURATION`, `INVALID_WEEK`. Where a file needs both enums, rename one on import.",
+			"values": "`ValueErrorCode` of `@verstat/values` — three more, given by the schemas of values: `INVALID_MONEY`, `INVALID_DURATION`, `INVALID_WEEK`.",
 			"transport": "`TransportErrorCode` — what happened before a proper answer came: `NETWORK_ERROR`, `TIMEOUT`, `ABORTED` and others. A server never gives them.",
 			"own": "The code of an answer is a string, not a member of an enum, so a product adds its own codes in its domain package."
 		},

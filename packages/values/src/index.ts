@@ -7,7 +7,7 @@
 // module it takes something from, so a front end that only formats a date would bundle zod.
 
 export { DomainTag } from "./enums/domain-tag.js";
-export { ValidationErrorCode } from "./enums/errors.js";
+export { ValueErrorCode } from "./enums/errors.js";
 export type {
 	IsoDateTime,
 	IsoDuration,

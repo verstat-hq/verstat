@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ValidationErrorCode } from "../enums/errors.js";
+import { ValueErrorCode } from "../enums/errors.js";
 import {
 	addDaysToPlainDate,
 	addIsoWeeks,
@@ -384,7 +384,7 @@ describe("ISO week: IsoWeek", () => {
 			]);
 		}
 		expect(issuesOf(zIsoWeek, "2027-W53")).toMatchObject([
-			{ code: "custom", message: ValidationErrorCode.InvalidWeek },
+			{ code: "custom", message: ValueErrorCode.InvalidWeek },
 		]);
 	});
 
