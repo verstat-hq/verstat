@@ -1,6 +1,6 @@
 {
 	"name": "@verstat/contract",
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"description": "The contract of data of Verstat: the language in which an entity is described once for the server and the front end, the form of the answers and the errors of an API, the common codes of errors, and the issues of zod turned into codes.",
 	"license": "MIT",
 	"homepage": "https://github.com/verstat-hq/verstat/tree/main/packages/contract#readme",

@@ -1,6 +1,6 @@
 {
 	"name": "@verstat/i18n",
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"description": "Internationalization for Verstat on React: i18next set up with the languages a product declares, the dictionaries of each namespace, and the hooks of react-i18next.",
 	"license": "MIT",
 	"homepage": "https://github.com/verstat-hq/verstat/tree/main/packages/i18n#readme",
