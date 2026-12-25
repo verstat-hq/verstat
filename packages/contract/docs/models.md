@@ -8,11 +8,11 @@ related: [node_modules/@verstat/contract/docs/contract.md, node_modules/@verstat
 
 A model is one description of an entity for the server and the front end. The author writes the business fields as schemas of zod and says a few things beside them as plain data; `defineModel` derives the schemas of a creation, of a change, of the whole record and of a request. Types come from the schemas by `z.infer`.
 
-**Describe an entity once.** Don't write its type, the schema of a request or a list of its fields a second time next to the model: take them from it. A second description drifts from the first in silence.
+**Describe an entity once, by its model.** Don't write a schema or a type of its creation, its change or its answer next to the model, nor a list of its fields: take them from it. A second description drifts from the first in silence, and then the server refuses what the form lets through, or the other way round.
 
 ## Where a model lives
 
-In the domain package of the product, which both sides import. The names of the collections are a closed list there, and a name is written once:
+In the domain package of the product, which both sides import. Keep the names of all the collections in one closed list there, and take a name from it, in a model and everywhere else: then a name is written once, and two collections with one name are seen at once.
 
 ```ts
 export enum Collection {
@@ -48,7 +48,7 @@ The fields a creation takes, and nothing else. They are the public contract of t
 
 ## `managed`: the fields a form doesn't own
 
-A field whose value is set by the server or by an endpoint of its own: a link made by a separate step, who made the record, a counter. It comes in an answer, and neither a creation nor a change takes it.
+**Don't put into `fields` what the server changes, and not a person in a form: declare it in `managed`.** Such are a status set by an action of its own, such as paying an invoice, a link made by a separate step, who made the record, a counter. A managed field comes in an answer, and neither a creation nor a change takes it. In `fields` it could be replaced by an ordinary change of the record, past the action and its checks.
 
 ```ts
 export const serviceModel = defineModel({
@@ -70,13 +70,13 @@ A managed field sent in a change is cut off by the schema in silence, so check a
 
 ## `restricted`: a field that takes a permission to be read
 
-A map from a field to the permission without which its value is masked. The permission is a string: the project declares its permissions and checks them.
+A map from a field to the permission without which its value is masked. It is a declaration, and the server carries it out: **the flag by itself hides nothing,** and until the server masks the value, everybody who reads the record gets it. The permission is a string: the project declares its permissions and checks them.
 
 ```ts
 restricted: { phone: Permission.CustomerContactsRead },
 ```
 
-The declaration stands in the model, and not in a route, because two sides read it. The project carries it out:
+The declaration stands in the model, and not in a route, because two sides read it. What the project does by it:
 
 - the server masks the value in one place on the way out, for every endpoint, those not written yet included;
 - a masked value is never written back: the server refuses a change of the field from whoever can't read it, or the mask would replace the value;
@@ -87,7 +87,7 @@ It says nothing of the permission to write, which guards the route.
 
 ## `naturalKey`: the key of a record in another system
 
-The field by which a record brought from another system is known there, such as an article number. The product's own `id` doesn't outlive a new import, so such records are looked up by this key. Declare it only on a column with a `UNIQUE` constraint: whoever builds an index by the key takes the first record of two, and says nothing. An entity that lives only in the product has none.
+The field by which a record brought from another system is known there, such as an article number. The product's own `id` doesn't outlive a new import, so such records are looked up by this key. Declare it only on a field whose uniqueness the database holds, by a `UNIQUE` constraint: whoever builds an index by the key takes the first record of two, and says nothing. An entity that lives only in the product has none.
 
 ## `readonly`: the records are made by a mechanism
 
@@ -115,13 +115,18 @@ A report, such as the turnover of a month, is not an entity, and has no model: i
 `query` and `filters` are required for it, and don't compile with any other kind.
 
 ```ts
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+const withinDays = (from: string, to: string, days: number): boolean =>
+	Date.parse(to) - Date.parse(from) <= days * DAY_MS;
+
 export const orderModel = defineModel({
 	name: Collection.Orders,
 	fields: {
 		receivedAt: zIsoDateTime,
-		status: z.enum(enumValues(OrderStatus)),
 		note: z.string().trim().max(1000).nullish(),
 	},
+	managed: { status: z.enum(enumValues(OrderStatus)) },
 	sync: { kind: SyncKind.Mutable },
 	query: z
 		.object({

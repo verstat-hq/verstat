@@ -129,7 +129,7 @@ z.object({ from: zPlainDate, to: zPlainDate }).refine((it) => it.from <= it.to, 
 });
 ```
 
-A phrase in its place is lost: the detail says `CUSTOM_VALIDATION_ERROR`, and a person sees "the value is wrong" instead of the reason.
+A phrase in its place never reaches the screen: `formatZodIssues` puts `CUSTOM_VALIDATION_ERROR` instead of it, and a person sees "the value is wrong" and not the reason. Nothing fails, so neither the compiler nor a test of the schema shows it. The words for the code go into the dictionaries of the product.
 
 ## The address of a field
 

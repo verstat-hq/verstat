@@ -58,10 +58,11 @@ export const invoiceModel = defineModel({
 	name: Collection.Invoices,
 	fields: {
 		number: z.string().trim().min(1).max(20),
-		status: z.enum(enumValues(InvoiceStatus)).default(InvoiceStatus.Draft),
 		total: zPrice,
 		dueDate: zPlainDate.nullish(),
 	},
+	// set by the server when the invoice is sent or paid: no form gives it
+	managed: { status: z.enum(enumValues(InvoiceStatus)) },
 	sync: { kind: SyncKind.None },
 });
 
