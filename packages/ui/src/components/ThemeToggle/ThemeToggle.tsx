@@ -1,6 +1,11 @@
 import { useTranslation } from "@verstat/i18n";
 import { Moon, Sun } from "lucide-react";
 import { pressable } from "../../press/index.js";
+import {
+	QUIET_BUTTON,
+	QUIET_BUTTON_ICON,
+	QUIET_BUTTON_TEXT,
+} from "../../primitives/actions/quiet-button.js";
 import { useTheme } from "../../theme/ThemeContext.js";
 import { cn } from "../../utils/cn.js";
 
@@ -41,10 +46,7 @@ export function ThemeToggle({
 				onClick={toggleTheme}
 				title={titleText}
 				aria-label={titleText}
-				className={cn(
-					"flex h-9 w-9 items-center justify-center rounded-control border border-outline-variant bg-surface text-on-surface hover:bg-surface-container transition-colors shadow-xs",
-					className,
-				)}
+				className={cn(QUIET_BUTTON, QUIET_BUTTON_ICON, className)}
 			>
 				{isDark ? (
 					<Moon className="h-4 w-4 text-tertiary" />
@@ -62,10 +64,7 @@ export function ThemeToggle({
 			onClick={toggleTheme}
 			title={titleText}
 			aria-label={titleText}
-			className={cn(
-				"flex items-center justify-center gap-2 rounded-control border border-outline-variant bg-surface px-3 py-2 text-xs font-semibold text-on-surface hover:bg-surface-container transition-colors shadow-xs select-none",
-				className,
-			)}
+			className={cn(QUIET_BUTTON, QUIET_BUTTON_TEXT, className)}
 		>
 			{isDark ? (
 				<Moon className="h-4 w-4 text-tertiary shrink-0" />

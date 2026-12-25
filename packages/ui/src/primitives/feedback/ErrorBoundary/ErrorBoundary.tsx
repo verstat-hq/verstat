@@ -78,31 +78,31 @@ export function DefaultErrorFallback({
 					</div>
 					<div className="flex flex-col gap-1">
 						<h1 className="font-title text-window-title">{title}</h1>
-						<p className="text-sm text-on-surface-variant leading-relaxed">{description}</p>
+						<p className="text-body text-on-surface-variant">{description}</p>
 					</div>
 				</div>
 
 				{/* Error Details (if available) */}
 				{error?.message && (
-					<div className="p-3 rounded-control bg-surface-container-high border border-outline-variant/60 text-xs font-mono text-on-surface-variant overflow-x-auto max-h-24">
+					<div className="p-3 rounded-control bg-surface-container font-mono text-caption text-on-surface-variant overflow-x-auto max-h-24">
 						{error.message}
 					</div>
 				)}
 
 				{/* Actions */}
-				<div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2 pt-2 border-t border-outline-variant/50">
+				<div className="flex flex-wrap justify-end gap-2 border-t pt-4">
 					{onResetCache && (
 						<Button
 							variant="outlined"
 							size="md"
 							onClick={() => onResetCache()}
-							className="gap-2 text-error border-error/30 hover:bg-error/10"
+							className="text-error"
 						>
 							<Trash2 className="w-4 h-4" />
 							{resetLabel}
 						</Button>
 					)}
-					<Button variant="filled" size="md" onClick={handleReload} className="gap-2">
+					<Button variant="filled" size="md" onClick={handleReload}>
 						<RefreshCw className="w-4 h-4" />
 						{reloadLabel}
 					</Button>

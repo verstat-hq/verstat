@@ -185,14 +185,14 @@ const Slider = forwardRef<HTMLInputElement, SliderProps>(
 				{showValue && !showInput && (
 					<span
 						aria-hidden="true"
-						className="shrink-0 font-mono text-xs font-semibold text-primary bg-primary/10 px-2 py-0.5 rounded-compact tabular-nums"
+						className="shrink-0 rounded-compact bg-primary-container px-2 py-0.5 font-semibold text-caption text-on-primary-container tabular-nums"
 					>
 						{formattedValue}
 					</span>
 				)}
 
 				{showInput && (
-					<div className="w-24 shrink-0">
+					<div className="w-32 shrink-0">
 						<NumberInput
 							value={clampedValue}
 							onChange={handleNumberInputChange}

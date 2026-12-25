@@ -2,6 +2,7 @@ import * as RadixPopover from "@radix-ui/react-popover";
 import { useState } from "react";
 import { cn } from "../../../utils/cn.js";
 import { usePortalContainer } from "../../../utils/use-portal-container.js";
+import { MENU_PANEL } from "../../menu/menu-variants.js";
 
 export interface PopoverProps {
 	/** Whether the panel is open. The caller holds the state. */
@@ -67,12 +68,7 @@ export function Popover({
 					align={align}
 					sideOffset={sideOffset}
 					collisionPadding={8}
-					className={cn(
-						"z-50 rounded-menu bg-raised text-on-surface shadow-menu",
-						"outline-none animate-in fade-in-0 zoom-in-95",
-						"data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
-						className,
-					)}
+					className={cn("z-50", MENU_PANEL, className)}
 				>
 					{children}
 				</RadixPopover.Content>

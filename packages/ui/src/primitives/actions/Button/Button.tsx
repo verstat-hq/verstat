@@ -6,10 +6,12 @@ import { cn } from "../../../utils/cn.js";
 import { cva, type VariantProps } from "../../../utils/variants.js";
 import { Tooltip } from "../../display/Tooltip/index.js";
 import { ACCENT_VARIANTS } from "../accent-variants.js";
+import { Spinner } from "../Spinner.js";
 
 /** Variants of the button. Five levels of accent: filled > tonal > elevated > outlined > text */
 const buttonVariants = cva(
-	"inline-flex items-center justify-center gap-2 font-semibold rounded-control transition-colors disabled:opacity-disabled aria-disabled:opacity-disabled",
+	// As high as a control, and higher only where two lines don't fit into one: a long text in a narrow place.
+	"inline-flex items-center justify-center gap-2 py-0.5 text-center font-semibold rounded-control transition-colors disabled:opacity-disabled aria-disabled:opacity-disabled",
 	{
 		variants: {
 			// One map shared with `IconButton`: the promise of "the same variants" is kept
@@ -17,9 +19,9 @@ const buttonVariants = cva(
 			variant: ACCENT_VARIANTS,
 			size: {
 				// Under a finger a small button is 36 px high, and answers in 44.
-				sm: "h-control-sm px-3 text-caption before:absolute before:inset-x-0 before:top-1/2 before:h-touch before:-translate-y-1/2 before:content-['']",
-				md: "h-control px-3.5 text-body",
-				lg: "h-control-lg px-4 text-base",
+				sm: "min-h-control-sm px-3 text-caption before:absolute before:inset-x-0 before:top-1/2 before:h-touch before:-translate-y-1/2 before:content-['']",
+				md: "min-h-control px-3.5 text-body",
+				lg: "min-h-control-lg px-4 text-base",
 			},
 		},
 		defaultVariants: {
@@ -111,29 +113,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 				onClickCapture={asChild && isDisabled ? holdOff : props.onClickCapture}
 			>
 				{/* A spinner while loading */}
-				{loading && (
-					<svg
-						className="animate-spin h-4 w-4"
-						xmlns="http://www.w3.org/2000/svg"
-						fill="none"
-						viewBox="0 0 24 24"
-						aria-hidden="true"
-					>
-						<circle
-							className="opacity-25"
-							cx="12"
-							cy="12"
-							r="10"
-							stroke="currentColor"
-							strokeWidth="4"
-						/>
-						<path
-							className="opacity-75"
-							fill="currentColor"
-							d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-						/>
-					</svg>
-				)}
+				{loading && <Spinner />}
 
 				{/* Icon (start) */}
 				{!loading && icon && iconPosition === "start" && <span className="shrink-0">{icon}</span>}

@@ -198,7 +198,7 @@ export function VirtualList<TRow, THeader = unknown>({
 					loading ? (
 						<ListSkeleton height={skeletonHeight} gap={gap} />
 					) : (
-						<div className="flex flex-1 items-center justify-center px-4 py-12 text-on-surface-variant text-sm">
+						<div className="flex flex-1 items-center justify-center px-4 py-12 text-on-surface-variant text-body">
 							{emptyText ?? t("records.empty")}
 						</div>
 					)

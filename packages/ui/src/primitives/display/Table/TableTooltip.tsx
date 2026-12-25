@@ -10,7 +10,7 @@ export function TableTooltip({ tooltip }: { tooltip: CellTooltipState }): React.
 	return (
 		<div
 			role="tooltip"
-			className="pointer-events-none fixed z-50 max-w-80 whitespace-pre-line break-words rounded-compact bg-on-surface px-2 py-1 font-medium text-surface text-xs shadow-menu"
+			className="pointer-events-none fixed z-50 max-w-80 whitespace-pre-line break-words rounded-compact bg-on-surface px-2 py-1 font-medium text-surface text-caption shadow-menu"
 			style={{ left: tooltip.left, top: tooltip.top + 4, minWidth: Math.min(tooltip.width, 160) }}
 		>
 			{tooltip.text}

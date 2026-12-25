@@ -58,9 +58,9 @@ interface WindowProps {
 
 /** Each window with the time its exit takes, ms. */
 const WINDOWS: [string, (props: WindowProps) => React.ReactElement, number][] = [
-	["Modal", (props) => <Modal title="Window" {...props} />, 200],
-	["SideDrawer", (props) => <SideDrawer title="Window" {...props} />, 300],
-	["BottomSheet", (props) => <BottomSheet title="Window" {...props} />, 500],
+	["Modal", (props) => <Modal title="Window" {...props} />, 160],
+	["SideDrawer", (props) => <SideDrawer title="Window" {...props} />, 160],
+	["BottomSheet", (props) => <BottomSheet title="Window" {...props} />, 160],
 ];
 
 function Screen({
@@ -103,6 +103,33 @@ function openIt(): HTMLElement {
 	screen.getByLabelText("Name").focus();
 	return opener;
 }
+
+/** A sheet with a field that doesn't ask for the focus. */
+function Sheet() {
+	const [open, setOpen] = useState(false);
+	return (
+		<>
+			<button type="button" onClick={() => setOpen(true)}>
+				Open
+			</button>
+			<BottomSheet title="Window" open={open} onClose={() => setOpen(false)}>
+				<input aria-label="Name" />
+			</BottomSheet>
+		</>
+	);
+}
+
+describe("BottomSheet — opening", () => {
+	// Not its first field: a field would raise the keyboard of the phone over the sheet.
+	it("takes the focus itself, so that Tab and a screen reader begin in it", () => {
+		render(<Sheet />);
+
+		fireEvent.click(screen.getByRole("button", { name: "Open" }));
+		pass(50);
+
+		expect(document.activeElement).toBe(screen.getByRole("dialog"));
+	});
+});
 
 describe.each(WINDOWS)("%s — closing", (_, Window, duration) => {
 	it("returns the focus to what opened it, every time", () => {

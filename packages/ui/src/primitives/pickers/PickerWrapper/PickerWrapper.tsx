@@ -4,9 +4,10 @@ import type React from "react";
 import { useRef } from "react";
 import { useLayoutMode } from "../../../environment/useLayoutMode.js";
 import { isOwnControl } from "../../../press/controls.js";
-import { pressable } from "../../../press/index.js";
 import { cn } from "../../../utils/cn.js";
 import { BottomSheet } from "../../feedback/BottomSheet/index.js";
+import { OverlayActions } from "../../feedback/OverlayActions.js";
+import { MENU_PANEL } from "../../menu/menu-variants.js";
 
 /** The keys that open the panel from a read-only field, as they open a list of choices. */
 const OPENING_KEYS = ["Enter", " ", "ArrowDown"];
@@ -189,46 +190,22 @@ export function PickerWrapper({
 					event.stopPropagation();
 					onOpenChange(false);
 				}}
-				className={cn(
-					"z-50 w-auto rounded-container bg-raised p-4 shadow-menu",
-					"animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
-					className,
-				)}
+				className={cn("z-50 w-auto p-4", MENU_PANEL, className)}
 			>
 				{title && (
 					<h3 className="font-title text-card-title text-on-surface mb-3 select-none">{title}</h3>
 				)}
 				<div>{children}</div>
 				{(onApply || onRevert) && (
-					<div className="mt-4 pt-3 flex items-center justify-end gap-2 border-t border-outline-variant/50">
-						{onRevert && (
-							<button
-								type="button"
-								{...pressable("button")}
-								onClick={handleRevert}
-								className={cn(
-									"px-4 h-9 rounded-control text-xs font-semibold transition-colors cursor-pointer",
-									"text-primary bg-transparent hover:bg-primary/8",
-								)}
-							>
-								{revertLabel}
-							</button>
-						)}
-						{onApply && (
-							<button
-								type="button"
-								{...pressable("button")}
-								onClick={handleApply}
-								disabled={applyDisabled}
-								className={cn(
-									"px-4 h-9 rounded-control text-xs font-semibold transition-colors cursor-pointer",
-									"bg-primary text-on-primary shadow-control-filled enabled:hover:bg-primary/90",
-									"disabled:opacity-[0.38] disabled:pointer-events-none",
-								)}
-							>
-								{applyLabel}
-							</button>
-						)}
+					<div className="mt-4 border-t pt-3">
+						<OverlayActions
+							primary={
+								onApply
+									? { label: applyLabel, onClick: handleApply, disabled: applyDisabled }
+									: undefined
+							}
+							secondary={onRevert ? { label: revertLabel, onClick: handleRevert } : undefined}
+						/>
 					</div>
 				)}
 			</PopoverContent>

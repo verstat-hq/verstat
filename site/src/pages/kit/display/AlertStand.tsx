@@ -1,8 +1,17 @@
 import { useTranslation } from "@verstat/i18n";
 import { Alert, AlertDescription, AlertTitle } from "@verstat/ui";
-import { Info, TriangleAlert } from "@verstat/ui/icons";
+import { CircleAlert, CircleCheck, Info, Megaphone, TriangleAlert } from "@verstat/ui/icons";
 import { ComponentShowcase } from "../../../showcase/ComponentShowcase";
 import { StandHeader } from "../../../showcase/StandHeader";
+
+/** The four tones of a status, and the color of the product. */
+const TONES = [
+	{ tone: "info", icon: Info },
+	{ tone: "success", icon: CircleCheck },
+	{ tone: "warning", icon: TriangleAlert },
+	{ tone: "error", icon: CircleAlert },
+	{ tone: "primary", icon: Megaphone },
+] as const;
 
 export default function AlertStand(): React.ReactElement {
 	const { t } = useTranslation("kitDisplay");
@@ -22,15 +31,12 @@ export default function AlertStand(): React.ReactElement {
 							<AlertDescription>{t("alert.default.text")}</AlertDescription>
 						</Alert>
 
-						<Alert variant="primary" icon={<Info className="w-5 h-5" aria-hidden="true" />}>
-							<AlertTitle>{t("alert.primary.title")}</AlertTitle>
-							<AlertDescription>{t("alert.primary.text")}</AlertDescription>
-						</Alert>
-
-						<Alert variant="error" icon={<TriangleAlert className="w-5 h-5" aria-hidden="true" />}>
-							<AlertTitle>{t("alert.error.title")}</AlertTitle>
-							<AlertDescription>{t("alert.error.text")}</AlertDescription>
-						</Alert>
+						{TONES.map(({ tone, icon: Icon }) => (
+							<Alert key={tone} variant={tone} icon={<Icon aria-hidden="true" />}>
+								<AlertTitle>{t(`alert.${tone}.title`)}</AlertTitle>
+								<AlertDescription>{t(`alert.${tone}.text`)}</AlertDescription>
+							</Alert>
+						))}
 					</div>
 				)}
 			/>

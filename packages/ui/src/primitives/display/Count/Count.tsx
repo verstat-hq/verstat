@@ -1,6 +1,7 @@
 import { useTranslation } from "@verstat/i18n";
 import { forwardRef } from "react";
 import { cn } from "../../../utils/cn.js";
+import { COUNT_TEXT } from "./count-variants.js";
 
 export interface CountProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, "children"> {
 	/** The number to show. */
@@ -30,13 +31,10 @@ function formatCount(value: number, language: string | undefined): string {
  * in their own way, they put `Count`, each in its own place. All a component
  * decides itself is where the number stands.
  *
- * **Quiet:** a muted color and a regular weight, whatever the label next to it: a
- * chosen option becomes bold and colored, the number doesn't. The number takes the
- * size of its font from the line it stands in.
+ * **Quiet:** 12 px and a muted color, whatever the label next to it: a chosen option
+ * becomes bold, the number doesn't change.
  *
- * **The digit groups follow the language of the interface,** and the figures are
- * of one width: the numbers in a column of options stand digit under digit and
- * don't twitch when a value changes.
+ * **The digit groups follow the language of the interface.**
  *
  * **A space goes before the number, and `Count` puts it itself.** The number
  * usually stands inside the label of an option and is part of its name for a
@@ -50,11 +48,7 @@ export const Count = forwardRef<HTMLSpanElement, CountProps>(
 		const { i18n } = useTranslation("ui");
 
 		return (
-			<span
-				ref={ref}
-				className={cn("shrink-0 font-normal text-on-surface-variant tabular-nums", className)}
-				{...props}
-			>
+			<span ref={ref} className={cn(COUNT_TEXT, className)} {...props}>
 				{" "}
 				{formatCount(value, i18n.language)}
 			</span>

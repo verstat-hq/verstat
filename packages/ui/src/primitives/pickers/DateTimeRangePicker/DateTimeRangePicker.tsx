@@ -10,14 +10,14 @@ import {
 	utcToZonedParts,
 } from "@verstat/values";
 import { differenceInCalendarDays, startOfMonth, subMonths } from "date-fns";
-import { CalendarClock, ChevronDown, XCircle } from "lucide-react";
+import { CalendarClock, ChevronDown } from "lucide-react";
 import type React from "react";
 import { useEffect, useId, useMemo, useState } from "react";
 import { useLayoutMode } from "../../../environment/useLayoutMode.js";
-import { pressable } from "../../../press/index.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
 import { DateFormatterProvider, useDateFormatter } from "../../../utils/use-date-formatter.js";
+import { ClearButton } from "../../controls/ClearButton.js";
 import { FormField, type FormFieldProps, useFormField } from "../../controls/FormField/index.js";
 import { Input } from "../../controls/Input/index.js";
 import { CalendarGrid } from "../CalendarGrid/index.js";
@@ -351,7 +351,7 @@ export function DateTimeRangePicker(props: DateTimeRangePickerProps): React.Reac
 
 		return (
 			<div className="flex flex-col gap-1 min-w-0">
-				<span className="text-[0.6875rem] font-semibold uppercase tracking-wide text-on-surface-variant select-none">
+				<span className="select-none font-semibold text-caption text-on-surface-variant">
 					{target === "start" ? startLabel : endLabel}
 				</span>
 				<div className="flex items-start gap-2">
@@ -410,7 +410,7 @@ export function DateTimeRangePicker(props: DateTimeRangePickerProps): React.Reac
 				{renderEdgeFields("start")}
 				{renderEdgeFields("end")}
 			</div>
-			<div className="border-t border-outline-variant/40 pt-3 flex justify-center">{calendar}</div>
+			<div className="border-t pt-3 flex justify-center">{calendar}</div>
 		</div>
 	);
 
@@ -480,22 +480,14 @@ export function DateTimeRangePicker(props: DateTimeRangePickerProps): React.Reac
 			fullWidth={fullWidth}
 			value={formattedText}
 			placeholder={placeholder}
-			leadingIcon={<CalendarClock className="w-4 h-4 text-on-surface-variant" />}
+			leadingIcon={<CalendarClock className="size-4 text-on-surface-variant" />}
 			trailingIcon={
 				// No cross in the disabled state: the readOnly field stops the input, but a button inside
 				// it lives its own life and would clear the value.
 				clearable && value && !disabled ? (
-					<button
-						type="button"
-						{...pressable("button")}
-						onClick={handleClear}
-						className="p-1 rounded-pill text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
-						aria-label={t("dateTimeRangePicker.clear")}
-					>
-						<XCircle className="w-4 h-4" />
-					</button>
+					<ClearButton label={t("dateTimeRangePicker.clear")} onClick={handleClear} />
 				) : (
-					<ChevronDown className="w-4 h-4 text-on-surface-variant" />
+					<ChevronDown className="size-4 text-on-surface-variant" />
 				)
 			}
 			className={cn("cursor-pointer select-none", className)}

@@ -65,14 +65,14 @@ export function UpdatePromptModal({
 	const laterText = laterLabel ?? t("pwa.later");
 
 	return (
-		<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-scrim backdrop-blur-xs animate-in fade-in duration-200">
+		<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-scrim backdrop-blur-xs animate-in fade-in duration-near ease-linear">
 			<div
 				role="dialog"
 				aria-modal="true"
 				aria-labelledby={titleId}
 				className={cn(
 					"w-full max-w-md rounded-container bg-surface p-6 shadow-window",
-					"flex flex-col gap-4 text-on-surface animate-in slide-in-from-bottom-4 duration-300",
+					"flex flex-col gap-4 text-on-surface animate-in slide-in-from-bottom-2 zoom-in-97 duration-near ease-enter",
 				)}
 			>
 				{/* Header Section with Icon */}
@@ -84,24 +84,18 @@ export function UpdatePromptModal({
 						<h2 id={titleId} className="font-title text-window-title">
 							{modalTitle}
 						</h2>
-						<p className="text-sm text-on-surface-variant leading-relaxed">{modalDescription}</p>
+						<p className="text-body text-on-surface-variant">{modalDescription}</p>
 					</div>
 				</div>
 
 				{/* Actions */}
-				<div className="flex items-center justify-end gap-2 pt-2 border-t border-outline-variant/50">
+				<div className="flex flex-wrap justify-end gap-2 border-t pt-4">
 					{onLater && (
 						<Button variant="text" size="md" onClick={onLater} disabled={isReloading}>
 							{laterText}
 						</Button>
 					)}
-					<Button
-						variant="filled"
-						size="md"
-						onClick={handleReload}
-						disabled={isReloading}
-						className="gap-2 font-medium"
-					>
+					<Button variant="filled" size="md" onClick={handleReload} disabled={isReloading}>
 						<RefreshCw className={cn("w-4 h-4", isReloading && "animate-spin")} />
 						{reloadText}
 					</Button>

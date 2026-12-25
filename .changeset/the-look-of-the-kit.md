@@ -13,6 +13,11 @@ A new look: a product gives one color and gets a palette in both themes, panels 
 - **The radii:** `rounded-control` is 10 px instead of 8, `rounded-compact` 7 instead of 4, `rounded-container` 16 on a phone too; `rounded-menu` is new.
 - **The shadows** are three, by meaning: `shadow-panel`, `shadow-menu` and `shadow-window`, each with the edge of the thing in it. `shadow-elevation-1` to `-5` and the six `ease-*` still work, and give the nearest new ones.
 - **The focus, the cursor and the disabled look** come from the kit's CSS, for the elements of the application as well: one outline of the focus, a hand over what is pressed, `not-allowed` over what is disabled. A disabled button no longer has `pointer-events: none`.
+- **The statuses.** `Badge` takes a `tone`: `info`, `success`, `warning`, `error` or `neutral`, a text on a ground of its own, readable in both themes. `Alert` has the same four as variants. `EnumOption` has a field `tone` for it. `color` of `Badge` still works, for what isn't a status.
+- **The table** has rows of 36 px under a mouse and 48 under a finger, where `density` isn't given: it was 48 everywhere.
+- **`Select`** shows an icon of an option, by `itemIcon`, and its labels wrap to two lines. **`SegmentedControl`** in a single choice is one stop of `Tab`, and the arrows move the choice.
+- **A number of the navigation** on an icon is in the main color, and red only with `badgeTone: "signal"` of the module.
+- **The windows** go in 160 ms, a sheet too; an open sheet takes the focus itself. A window with an `elevated` `Card` in it takes the tint of a page, so that the card is seen.
 - **The browsers.** The derived colors need Chrome or Edge 122, Safari 18 or Firefox 128. An older browser paints no derived color.
 
 **Where to find it.** Every application with the kit:
@@ -25,6 +30,10 @@ A new look: a product gives one color and gets a palette in both themes, panels 
 6. States written by hand: search for `focus-visible:`, `focus:ring`, `cursor-pointer` and `disabled:pointer-events-none`.
 7. A color of a role read in a script, by `getComputedStyle`.
 8. The browsers the application promises to support.
+9. Statuses: `<Badge` with `color`, and the dictionaries of statuses, `buildEnumOptions`. Messages: `<Alert`.
+10. Tables without `density`: `<Table`.
+11. The numbers of modules: `badge` in the items of the navigation.
+12. Tests that wait for a window to go, or press `Tab` through segments.
 
 **What to do.**
 
@@ -37,6 +46,9 @@ A new look: a product gives one color and gets a palette in both themes, panels 
 7. Give what stands in one row with a control of the kit its height, `h-control`, or `h-control-sm` and `h-control-lg`, in place of `h-10`, `h-8` and `h-12`.
 8. Remove the focus, the cursor and the disabled look written by hand, where the kit's will do.
 9. A script that reads a derived role gets a color such as `oklch(0.957 0.004 258)`, not a hex: give it to a canvas or to CSS as it is, and don't parse it.
+10. Give each status its tone by its meaning, in the dictionary, `tone: "warning"` in place of `color: "text-warning"`, and pass it to the badge, `tone={status.tone}`. Which status means what is for the user to say, where the name of the status doesn't: ask once, with a list. A message of success or of a warning takes `variant="success"` or `"warning"`.
+11. Where rows of 48 px were chosen for a desktop on purpose, set `density="standard"`.
+12. Give `badgeTone: "signal"` to a module whose number calls to look, such as unread notifications.
 
 The roles, the sizes and the rules in full: `node_modules/@verstat/ui/docs/ui.md`.
 

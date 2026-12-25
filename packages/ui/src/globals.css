@@ -774,6 +774,31 @@ body {
 
 /*
  * ========================================
+ * The way of a sheet
+ * ========================================
+ *
+ * `vaul` moves a sheet for half a second in and as long out. By the motion of the kit what travels from
+ * an edge takes `duration-far`, and goes in `duration-near`. Out of the layers, as the styles of vaul
+ * are; a drag by the finger and its release stay as vaul has them.
+ */
+[data-vaul-drawer][data-state="open"],
+[data-vaul-overlay][data-vaul-snap-points][data-state="open"] {
+	animation-duration: 240ms;
+	animation-timing-function: var(--ease-enter);
+}
+[data-vaul-drawer][data-state="closed"],
+[data-vaul-overlay][data-vaul-snap-points][data-state="closed"] {
+	animation-duration: 160ms;
+	animation-timing-function: var(--ease-exit);
+}
+/* Its handle has a pale grey of vaul's own, which is hardly seen, and is the same in both themes. */
+[data-vaul-drawer] [data-vaul-handle] {
+	background-color: color-mix(in oklab, var(--md-on-surface-variant) 45%, transparent);
+	opacity: 1;
+}
+
+/*
+ * ========================================
  * Less motion
  * ========================================
  *

@@ -36,7 +36,6 @@ const columns: TableColumn<Order>[] = [
 	rows={visible}
 	rowKey="id"
 	columns={columns}
-	density="standard"
 	sort={sort}
 	onSortRequest={(column, { additive }) => toggleSort(column, additive)}
 	onRowClick={(row) => preview.open(row.id)}
@@ -72,7 +71,7 @@ The table takes the whole rectangle it is given and scrolls inside it on both ax
 | `rows` | `readonly TRow[]` | — | **Required.** Ready rows, in the order to show them. One record may stand several times — as the same object, in different groups |
 | `rowKey` | the name of a string field of `TRow` | — | **Required.** The field with the key of the record. Unique within a group of the lowest level, and without grouping, within `rows` |
 | `columns` | `readonly TableColumn<TRow>[]` | — | **Required.** The columns, described under Column below. Keep them a stable reference |
-| `density` | `"standard"` · `"compact"` | `"standard"` | The preset of density: the paddings and the heights; the font doesn't change. A change keeps the place: the first record under the header |
+| `density` | `"standard"` · `"compact"` | by the hand | The preset of density: the paddings and the heights; the font doesn't change. Not given, it is `"compact"` under a mouse, rows of 36 px, and `"standard"` under a finger, rows of 48. A change keeps the place: the first record under the header |
 | `sort` | `readonly TableSort[]` | — | What the arrows in the header show; the order is the priority of the keys. The number of the priority shows when there is more than one key |
 | `onSortRequest` | `(column, { additive }) => void` | — | A press on the header of a column with `sortable`; `additive`: the press was with Shift. The consumer counts the next state |
 | `onRowClick` | `(row: TRow) => void` | — | A click on a row, or Enter on it. It doesn't fire for the click that ends a selection of text with the mouse; a click on text selected before does. A press on a button, a link or a field in a cell is theirs alone: they need no `stopPropagation` |
@@ -113,7 +112,7 @@ A column has one of three forms, and the type keeps them from mixing:
 | `width` | `number` | The width, px. Of a fixed column always, of a flexible one when the table scrolls sideways |
 | `grow` | `number` | The share in which a flexible column divides the space left after the fixed ones. Without it, the column is fixed |
 | `minWidth` | `number` | A flexible column shrinks no narrower than this. Without it, it gets no narrower than its `width` |
-| `align` | `"start"` · `"center"` · `"end"` | The alignment of the header and the content |
+| `align` | `"start"` · `"center"` · `"end"` | The alignment of the header and the content. In a column with `"end"`, that of sums, the digits are of one width |
 | `pinned` | `"start"` · `"end"` | It sticks to the left or the right edge when scrolling sideways |
 | `lines` | `(row) => number` | How many lines of text the cell takes for this record; one by default. Pure and cheap: it is called for every new record |
 | `sortable` | `boolean` | The header can be pressed |
@@ -213,4 +212,3 @@ So `columns` is a constant of the module or a `useMemo`, and the object of a row
 - **A selection.**
 - **A tooltip for a clipped total:** a total is cut with an ellipsis, and its full text can't be shown.
 - **A person changing the width of a column**, **the size of a control in a cell** in the preset of density, **keeping the place when the width of the area changes**.
-- The numbers of the presets of density (`TABLE_DENSITY`) are provisional: they are settled on a prototype of the look.

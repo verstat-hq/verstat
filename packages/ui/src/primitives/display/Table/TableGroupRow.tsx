@@ -105,7 +105,7 @@ function TableGroupRowInner<TRow, THeader>({
 					role="gridcell"
 					aria-colindex={position + 1}
 					className={cn(
-						"flex min-w-0 items-center overflow-hidden font-semibold text-on-surface text-sm tabular-nums",
+						"flex min-w-0 items-center overflow-hidden font-semibold text-on-surface text-body tabular-nums",
 						ALIGN_CLASS[column.align ?? "start"],
 						isPinned(position, pinning) && "bg-surface-container-lowest",
 					)}
@@ -168,7 +168,7 @@ function TableGroupRowInner<TRow, THeader>({
 			>
 				<div
 					className={cn(
-						"sticky left-0 flex min-w-0 items-center gap-1 font-semibold text-on-surface text-sm",
+						"sticky left-0 flex min-w-0 items-center gap-1 font-semibold text-on-surface text-body",
 						// The caption is what is pressed to fold the group; the totals beside it are data.
 						toggleable && "select-none",
 					)}

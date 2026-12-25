@@ -103,7 +103,7 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
 							collisionPadding={8}
 							className={cn(
 								"z-50 max-w-64 rounded-compact px-2 py-1",
-								"bg-on-surface text-xs font-medium text-surface shadow-menu",
+								"bg-on-surface text-caption font-medium text-surface shadow-menu",
 								"animate-in fade-in-0 zoom-in-95",
 								"data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
 								className,

@@ -2,12 +2,13 @@ import { useTranslation } from "@verstat/i18n";
 import { X } from "lucide-react";
 import { createContext, forwardRef, useContext, useId, useImperativeHandle, useRef } from "react";
 import { Drawer } from "vaul";
-import { pressable } from "../../../press/index.js";
 import { cn } from "../../../utils/cn.js";
 import { useHasPointerFine } from "../../../utils/use-has-pointer-fine.js";
 import { IconButton } from "../../actions/IconButton/index.js";
+import { OverlayActions } from "../OverlayActions.js";
 import { useExited } from "../use-exited.js";
 import { useReturnFocus } from "../use-return-focus.js";
+import { WINDOW_GROUND } from "../window-ground.js";
 import { useKeyboardAvoidance } from "./use-keyboard-avoidance.js";
 
 /* ================================
@@ -25,8 +26,8 @@ import { useKeyboardAvoidance } from "./use-keyboard-avoidance.js";
  */
 const InsideBottomSheetContext = createContext(false);
 
-/** How long vaul moves the sheet out, ms: its styles, `slideToBottom` for 0.5 s. */
-const EXIT_DURATION = 500;
+/** How long the sheet moves out, ms: `duration-near`, by the block "The way of a sheet" of the kit's CSS. */
+const EXIT_DURATION = 160;
 
 /* ================================
  * Types
@@ -124,6 +125,16 @@ const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
 		const shouldShowCloseButton =
 			showCloseButton === "auto" ? hasPointerFine && !persistent : showCloseButton;
 
+		/**
+		 * vaul leaves the focus on the page under the sheet, where the keyboard and a screen reader go
+		 * on. The sheet itself takes it, and not its first field: a field would raise the keyboard of
+		 * the phone over the sheet. A field that asked for the focus by `autoFocus` keeps it.
+		 */
+		const takeFocus = () => {
+			const sheet = sheetRef.current;
+			if (sheet && !sheet.contains(document.activeElement)) sheet.focus({ preventScroll: true });
+		};
+
 		const handleOpenChange = (newOpen: boolean) => {
 			if (!newOpen) {
 				if (persistent) return;
@@ -142,40 +153,7 @@ const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
 			if (actions) return actions;
 			if (!primaryAction && !secondaryAction) return null;
 
-			return (
-				<div className="flex gap-3 justify-end">
-					{secondaryAction && (
-						<button
-							type="button"
-							{...pressable("button")}
-							onClick={secondaryAction.onClick}
-							disabled={secondaryAction.disabled || secondaryAction.loading}
-							className={cn(
-								"px-6 h-10 rounded-control text-sm font-semibold transition-all duration-200",
-								"text-primary bg-transparent hover:bg-primary/8",
-								"disabled:opacity-[0.38] disabled:pointer-events-none",
-							)}
-						>
-							{secondaryAction.loading ? <Spinner /> : secondaryAction.label}
-						</button>
-					)}
-					{primaryAction && (
-						<button
-							type="button"
-							{...pressable("button")}
-							onClick={primaryAction.onClick}
-							disabled={primaryAction.disabled || primaryAction.loading}
-							className={cn(
-								"px-6 h-10 rounded-control text-sm font-semibold transition-all duration-200",
-								"bg-primary text-on-primary shadow-control-filled enabled:hover:bg-primary/90",
-								"disabled:opacity-[0.38] disabled:pointer-events-none",
-							)}
-						>
-							{primaryAction.loading ? <Spinner /> : primaryAction.label}
-						</button>
-					)}
-				</div>
-			);
+			return <OverlayActions primary={primaryAction} secondary={secondaryAction} />;
 		}
 
 		return (
@@ -190,20 +168,22 @@ const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
 				repositionInputs={false}
 			>
 				<Drawer.Portal>
-					<Drawer.Overlay className="fixed inset-0 z-50 bg-scrim transition-opacity duration-300" />
+					<Drawer.Overlay className="fixed inset-0 z-50 bg-scrim" />
 					<Drawer.Content
 						ref={sheetRef}
 						className={cn(
 							"fixed bottom-0 left-0 right-0 z-50 flex flex-col outline-none",
-							"bg-surface rounded-t-container shadow-window",
+							"rounded-t-container shadow-window",
+							WINDOW_GROUND,
 							"max-h-[80vh]",
 						)}
 						aria-describedby={undefined}
+						onOpenAutoFocus={takeFocus}
 						onCloseAutoFocus={returnFocus}
 					>
 						{/* Drag Handle */}
 						<div className="flex justify-center py-3 shrink-0">
-							<Drawer.Handle className="w-8 h-1 rounded-pill bg-on-surface-variant/40 cursor-grab active:cursor-grabbing touch-none" />
+							<Drawer.Handle className="h-1 w-9 cursor-grab touch-none rounded-pill active:cursor-grabbing" />
 						</div>
 
 						{/* The title, with the ✕ in its row */}
@@ -269,28 +249,5 @@ const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
 );
 
 BottomSheet.displayName = "BottomSheet";
-
-/* ================================
- * Spinner — built in for the buttons
- * ================================ */
-
-function Spinner(): React.ReactElement {
-	return (
-		<svg
-			className="animate-spin h-4 w-4"
-			xmlns="http://www.w3.org/2000/svg"
-			fill="none"
-			viewBox="0 0 24 24"
-			aria-hidden="true"
-		>
-			<circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-			<path
-				className="opacity-75"
-				fill="currentColor"
-				d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-			/>
-		</svg>
-	);
-}
 
 export { BottomSheet, type BottomSheetAction, type BottomSheetProps };

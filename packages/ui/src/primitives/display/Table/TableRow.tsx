@@ -70,9 +70,11 @@ function TableRowInner<TRow>({
 				aria-colindex={position + 1}
 				data-vt-col={position}
 				className={cn(
-					"flex min-w-0 items-center overflow-hidden border-outline-variant border-b bg-surface text-on-surface text-sm",
+					"flex min-w-0 items-center overflow-hidden border-outline-variant border-b bg-surface text-on-surface text-body",
 					"group-hover/row:bg-surface-hover group-data-[active=true]/row:bg-surface-selected",
 					ALIGN_CLASS[column.align ?? "start"],
+					// A column of sums is compared digit under digit, with its totals.
+					column.align === "end" && "tabular-nums",
 				)}
 				style={{
 					...pinStyle(position, pinning),

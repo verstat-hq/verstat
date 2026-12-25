@@ -1,10 +1,11 @@
 // @vitest-environment happy-dom
 import { cleanup, render, screen } from "@testing-library/react";
 import { AppLanguage, setupI18n } from "@verstat/i18n";
+import { ClipboardList, Users } from "lucide-react";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { type BrandDrawings, configureBrand } from "../../brand/brand.js";
 import { uiLocales } from "../../locales/index.js";
-import { DesktopSidebar } from "./DesktopSidebar.js";
+import { DesktopSidebar, type NavWorkspaceItem } from "./DesktopSidebar.js";
 
 // Only the namespace of the kit is registered: an application's own namespaces are not there. Two
 // languages, so that a switch of the language would have something to switch.
@@ -133,5 +134,49 @@ describe("DesktopSidebar — the slots of the application", () => {
 
 		// The collapse is the only control of the frame in an empty panel.
 		expect(screen.getAllByRole("button")).toEqual([collapseButton()]);
+	});
+});
+
+describe("DesktopSidebar — where one is", () => {
+	const workspaces: NavWorkspaceItem[] = [
+		{
+			id: "work",
+			label: "Workshop",
+			modules: [
+				{
+					id: "orders",
+					label: "Orders",
+					icon: ClipboardList,
+					tabs: [
+						{ id: "list", label: "List" },
+						{ id: "board", label: "Board" },
+					],
+				},
+				{ id: "clients", label: "Clients", icon: Users },
+			],
+		},
+	];
+	const current = () =>
+		screen
+			.getAllByRole("button")
+			.filter((button) => button.hasAttribute("aria-current"))
+			.map((button) => button.textContent);
+
+	it("marks the active tab, and the module when it has no tabs", () => {
+		const { rerender } = render(
+			<DesktopSidebar
+				workspaces={workspaces}
+				activeWorkspaceId="work"
+				activeModuleId="orders"
+				activeTabId="board"
+			/>,
+		);
+		expect(current()).toContain("Board");
+		expect(current()).not.toContain("List");
+
+		rerender(
+			<DesktopSidebar workspaces={workspaces} activeWorkspaceId="work" activeModuleId="clients" />,
+		);
+		expect(current()).toEqual(["Clients"]);
 	});
 });

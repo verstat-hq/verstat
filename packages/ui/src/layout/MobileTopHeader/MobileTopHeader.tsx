@@ -1,7 +1,7 @@
 import { useTranslation } from "@verstat/i18n";
 import { Menu } from "lucide-react";
 import type { ReactNode } from "react";
-import { pressable } from "../../press/index.js";
+import { IconButton } from "../../primitives/actions/IconButton/index.js";
 import { cn } from "../../utils/cn.js";
 import { isFilled } from "../slot.js";
 
@@ -45,27 +45,24 @@ export function MobileTopHeader({
 			)}
 		>
 			{/* On the left: the button of the system menu */}
-			<button
-				type="button"
-				{...pressable("button")}
+			<IconButton
+				label={t("nav.openSystemMenu")}
+				icon={Menu}
+				size="md"
 				onClick={onOpenSystemMenu}
-				aria-label={t("nav.openSystemMenu")}
-				className="flex h-10 w-10 items-center justify-center rounded-control text-on-surface-variant hover:bg-surface-container-high transition-colors"
-			>
-				<Menu className="h-6 w-6 stroke-[2.2]" />
-			</button>
+			/>
 
 			{/* In the middle: the label of the current section */}
 			{title && (
-				<span className="truncate px-2 text-sm font-semibold text-on-surface">{title}</span>
+				<span className="truncate px-2 font-semibold text-body text-on-surface">{title}</span>
 			)}
 
 			{/* On the right: the slot of the application, or a spacer as wide as the button of the
 			    menu, so that the label of the section stays in the middle */}
 			{isFilled(trailing) ? (
-				<div className="flex h-10 shrink-0 items-center gap-1 overflow-hidden">{trailing}</div>
+				<div className="flex h-control shrink-0 items-center gap-1">{trailing}</div>
 			) : (
-				<span aria-hidden className="h-10 w-10 shrink-0" />
+				<span aria-hidden className="size-control shrink-0" />
 			)}
 		</header>
 	);

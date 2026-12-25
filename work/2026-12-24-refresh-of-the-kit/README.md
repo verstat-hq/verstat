@@ -34,13 +34,16 @@ The research and the audit are done, and the first part of the work, the answer 
 
 Both parts are released in 0.2.0, on 2026-12-24. Since 2026-12-25 the work goes on in the branch `refresh-ui`, in a working copy of its own beside the repository, because other packages are moved into the framework in `main` at the same time. The maintainer decided so. The branch is pushed, and joins `main`, only on their word; proposed is to join it part by part, each once they have seen it.
 
-The third part, the foundation of the look, is analysed since 2026-12-25 and waits for the maintainer: [the look of the kit](../../docs/research/look-of-the-kit.md) holds each decision against the code, with what to keep, what is outdated and what is proposed. Each finding was shown to them as a pair, "now" and "proposed", on the kit's own components, with a working screen in both looks. The code of the kit isn't changed for it.
+The third part, the look, was analysed on 2026-12-25: [the look of the kit](../../docs/research/look-of-the-kit.md) holds each decision against the code of that day, with what to keep, what was outdated and what was proposed. Each finding was shown to the maintainer as a pair, "now" and "proposed", on the kit's own components, with a working screen in both looks. They approved every section, and then asked for the whole of it at once: to carry out every change gradually, checking each again, to hold the kit against the approved page, and to build a test project that uses every component, if possible with a switch between the old kit and the new one. So the groups are no longer shown one by one, and the project shows them together.
 
-Seen while the defects were fixed, and not fixed:
+The kit is held against the approved page by building that page, and its working screen, once more on the kit alone, without the styles of the sketch, and comparing pictures of every sample in both themes. What differs, on purpose:
 
-- The label of a group of choices, `RadioGroup`, `CheckboxGroup` and `SegmentedControl`, isn't its name for a screen reader: `htmlFor` names only a field, not a `div`. It needs `aria-labelledby`.
-- In the layout of a phone, the focus stays outside an open `BottomSheet`: with a keyboard connected, Tab goes over the page under it.
-- A search in `Select` lays rows over one another when their heights differ, as with captions on some of the items only: by 16 px in the kit as it is. The virtualizer remembers a height by the number of a row, and after a search the number belongs to another item. It needs `getItemKey` by the value of the item; tried in the sketch, the rows stand right. With names that wrap, heights will differ always, so section 11 can't go into the code without it.
+- The track of segments under a finger is 44 px high, as a control, and not 52: section 12 says "as high as a control", and the sketch hadn't followed it.
+- The title of a message has 14 px and the weight of an emphasis, not 16 px: the six roles of the text have no such size but for the title of a card.
+- The buttons of a preview stand on the line of its title, and not 14 px to the right of it.
+- The records of a phone in one panel, with hairlines between them, are a layout of the page and not a component: a product makes it, or the test project shows how.
+
+The defects seen while those of finding 3 were fixed are gone with the look: the label of a group of choices is its name for a screen reader; an open `BottomSheet` takes the focus; a search in `Select` no longer lays rows of different heights over one another.
 
 - The research: [design systems](../../docs/research/design-systems/README.md), with the trial of three looks, and [the answer to a press](../../docs/research/press-feedback.md), with the measurements of the kit.
 - The state of the kit, element by element: [the audit](../../docs/research/kit-audit.md).
@@ -98,11 +101,12 @@ As the audit found them; what is fixed since is in "Where it stands".
 2. **The defects** of finding 3. They need no choice of a look, and can go beside the first part.
 3. **The look.** Decided in [0067](../../docs/decisions/0067-look-of-the-kit.md), and brought to the code in this order, each group shown to the maintainer on the stands before the next one:
    - [x] The foundation: the colors from one color of a product, the shadows, the radii, the text, the sizes by the hand, the font, the durations and the curves, the focus, the cursor, the disabled look, less motion. The grounds and the shadows of every panel, menu and window took their new roles with it.
-   - [ ] Buttons and fields: the placeholder, which is too pale at 2.8:1 in the light theme and 3.8:1 in the dark one, the sizes of text and the paddings in them, the numbers by a name, the labels of segments that wrap.
-   - [ ] Choice and menus: one panel and one row for every menu, `Select` with its search, names of two lines, icons and captions, the arrows in `SegmentedControl`, the days of a calendar for a finger.
-   - [ ] Windows: `Button` in `Modal`, `BottomSheet`, `PickerWrapper` and `PreviewActionBar`, the motion of what appears.
-   - [ ] The table: 36 px by default under a mouse, digits of one width in sums.
-   - [ ] The navigation: the side panel, `aria-current`, the numbers on icons.
+   - [x] Buttons and fields: the placeholder, which was too pale at 2.8:1 in the light theme and 3.8:1 in the dark one, the sizes of text and the paddings in them, the numbers by a name, the labels of segments that wrap.
+   - [x] Choice and menus: one panel and one row for every menu, `Select` with its search, names of two lines, icons and captions, the arrows in `SegmentedControl`, the days of a calendar for a finger.
+   - [x] Windows: `Button` in `Modal`, `BottomSheet`, `PickerWrapper` and `PreviewActionBar`, the motion of what appears.
+   - [x] The table: 36 px by default under a mouse, digits of one width in sums. The tones of a badge and a message.
+   - [x] The navigation: the side panel, `aria-current`, the numbers on icons.
+   - [ ] A test project on every component of the kit, with a switch between the kit of 0.2.0 and the new one.
 4. **The missing components,** by what a screen needs first: a toast with an undo, a menu, an item of a list, a status with a name, an empty state, a skeleton, an avatar, a header of a page, a selection of rows.
 5. **The guidance for projects:** one document of the package on choosing and composing, for the questions of finding 8, and the few rules that every session has to know in the digest. It is written together with the parts above, as each settles its question.
 6. **The libraries under the kit.** `Select`, the menus and the segmented control are made by hand and lack a part of the keyboard; vaul has no maintainer. React Aria or Base UI is chosen by a prototype on an iPhone, a range of dates in a sheet with the keyboard open. It can wait until the parts above, unless a missing component needs it first.

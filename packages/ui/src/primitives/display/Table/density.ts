@@ -21,10 +21,8 @@ export interface DensityPreset {
 /**
  * The presets of the table's density.
  *
- * ⏳ The numbers are provisional: they are settled on a prototype of the look.
- * "Standard" is taken from a prototype of a collection — a row of 48, a header of
- * 44, the row of totals like the header; "compact" and the second floor of the
- * header of a group are a draft by an agent.
+ * "Compact" is the default under a mouse, "standard" under a finger, as a tablet is worked with: a row
+ * of 36 and of 48 px.
  */
 export const TABLE_DENSITY: Readonly<Record<TableDensity, DensityPreset>> = {
 	standard: {

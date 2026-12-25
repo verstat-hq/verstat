@@ -58,7 +58,7 @@ function TableTotalsRowInner<TRow>({
 				role="gridcell"
 				aria-colindex={position + 1}
 				className={cn(
-					"flex min-w-0 items-center overflow-hidden font-semibold text-sm tabular-nums",
+					"flex min-w-0 items-center overflow-hidden font-semibold text-body tabular-nums",
 					isLabel ? "justify-start text-on-surface-variant" : "text-on-surface",
 					!isLabel && ALIGN_CLASS[column.align ?? "start"],
 					isPinned(position, pinning) && "bg-surface-container-low",

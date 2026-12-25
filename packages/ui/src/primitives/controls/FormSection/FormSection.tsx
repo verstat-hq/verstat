@@ -1,4 +1,5 @@
 import { useTranslation } from "@verstat/i18n";
+import { ChevronRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { pressable } from "../../../press/index.js";
 import { cn } from "../../../utils/cn.js";
@@ -91,7 +92,7 @@ export function FormSection({
 	const heading = (title || description) && (
 		<div className="flex flex-col gap-1">
 			{title && <h3 className="font-title text-card-title text-on-surface">{title}</h3>}
-			{description && <p className="text-sm text-on-surface-variant">{description}</p>}
+			{description && <p className="text-body text-on-surface-variant">{description}</p>}
 		</div>
 	);
 
@@ -100,8 +101,7 @@ export function FormSection({
 			<details
 				open={defaultOpen}
 				className={cn(
-					"group rounded-lg border border-outline-variant",
-					"open:bg-surface-container",
+					"group rounded-container border border-outline-variant",
 					// An empty section is not drawn — the rule and the reason are those of the open
 					// section below. A condition on the counter can't do it: without drawing the
 					// section, we wouldn't create the DOM it counts by, either — the counter would
@@ -114,23 +114,23 @@ export function FormSection({
 				<summary
 					{...pressable("item")}
 					className={cn(
-						"flex list-none items-center gap-2 rounded-[inherit] px-3 py-2",
-						"text-sm font-semibold text-on-surface-variant select-none",
-						"group-open:text-on-surface",
+						"flex min-h-control-lg list-none items-center gap-2 rounded-[inherit] px-3.5 py-2",
+						"select-none font-semibold text-body text-on-surface transition-colors hover:bg-surface-hover",
 					)}
 				>
 					{/* The arrow is decoration, not meaning: `details` itself announces the state. */}
-					<span aria-hidden className="transition-transform group-open:rotate-90">
-						›
-					</span>
+					<ChevronRight
+						aria-hidden="true"
+						className="size-4 shrink-0 text-on-surface-variant transition-transform duration-near ease-enter group-open:rotate-90"
+					/>
 					{title}
-					<span className="ml-auto text-xs font-normal text-on-surface-variant">
+					<span className="ml-auto shrink-0 font-normal text-caption text-on-surface-variant">
 						{t("formSection.hiddenCount", { count })}
 					</span>
 				</summary>
 
-				<div className="flex flex-col gap-4 px-3 pt-1 pb-3">
-					{description && <p className="text-sm text-on-surface-variant">{description}</p>}
+				<div className="flex flex-col gap-4 px-3.5 pt-1 pb-3.5">
+					{description && <p className="text-body text-on-surface-variant">{description}</p>}
 					{grid}
 				</div>
 			</details>

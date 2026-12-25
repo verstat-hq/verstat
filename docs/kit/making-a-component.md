@@ -97,7 +97,19 @@ Where the windows depart from Vuetify:
     - A part that lacks something is mended itself: a size, a variant or a prop goes into the part, and everything built of it gets it.
     - A part the kit doesn't have yet, and which something else in the kit draws too, becomes one: made once, and taken by both. It is exported to projects only if they need it.
     - Where a part can't stand whole, as a button inside a button can't, share its look, by its `cva` variants or a role of the CSS, and say why in a comment.
-    - Copies made before the rule are still in the kit: row 12 of [the look of the kit](../research/look-of-the-kit.md) names them. They are no example to follow.
+    - Some parts are inner: only the kit takes them, and `index.ts` doesn't name them. In `packages/ui/src/primitives/`:
+
+      | What is needed | The part |
+      |---|---|
+      | A panel that floats, with rows to press: a menu, a list of options | `MENU_PANEL` and `MENU_ROWS` of `menu/menu-variants.ts`, with `MenuRow` and `MenuSearch` beside it |
+      | A track with segments | `SEGMENT_TRACK` and `segmentVariants` of `selectors/segment-variants.ts` |
+      | A number by a name, and one on an icon | `COUNT_TEXT`, the look of `Count`, and `IconCount`, in `display/Count/` |
+      | A field: its box, its placeholder, its cross that clears it | `controls/field-variants.ts` and `controls/ClearButton.tsx` |
+      | A cell of a picker: an hour, a month, a year | `pickers/picker-cell.ts` |
+      | The buttons of a window | `feedback/OverlayActions.tsx`, and its ground, `feedback/window-ground.ts` |
+      | A quiet button of the shell, as the switch of the theme | `actions/quiet-button.ts` |
+      | A spinner | `actions/Spinner.tsx` |
+      | The icon of an item that a product gives by a key | `renderIcon` of `packages/ui/src/utils/render-icon.ts` |
 
 ## The folders
 

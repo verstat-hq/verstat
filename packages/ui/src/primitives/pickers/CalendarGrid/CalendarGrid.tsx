@@ -18,8 +18,10 @@ import { pressable } from "../../../press/index.js";
 import { capitalizeFirst } from "../../../utils/capitalize-first.js";
 import { cn } from "../../../utils/cn.js";
 import { useDateFormatter } from "../../../utils/use-date-formatter.js";
+import { Button } from "../../actions/Button/index.js";
 import { IconButton } from "../../actions/IconButton/index.js";
 import { plainDateToJsDate } from "../internal/range-draft.js";
+import { pickerCellVariants } from "../picker-cell.js";
 import {
 	yearsPage as buildYearsPage,
 	canStepSelector,
@@ -304,8 +306,9 @@ export function CalendarGrid({
 				key={activeMonth.getTime()}
 				className={cn(
 					"w-full",
-					slideDirection === "next" && "animate-[calendar-slide-from-right_200ms_ease-out]",
-					slideDirection === "prev" && "animate-[calendar-slide-from-left_200ms_ease-out]",
+					slideDirection === "next" &&
+						"animate-[calendar-slide-from-right_160ms_var(--ease-enter)]",
+					slideDirection === "prev" && "animate-[calendar-slide-from-left_160ms_var(--ease-enter)]",
 				)}
 			>
 				<GridCaptionContext.Provider value={caption}>
@@ -334,16 +337,19 @@ export function CalendarGrid({
 							months: "flex flex-col sm:flex-row space-y-4 sm:space-x-4 sm:space-y-0",
 							month: "space-y-3 w-full relative",
 							nav: "hidden",
-							month_grid: "w-full border-collapse space-y-1",
-							weekdays: "flex w-full justify-between mb-1 border-b border-outline-variant/30 pb-1",
+							// Blocks and not a table: a table is never narrower than its cells, and in a narrow place it
+							// went past the edge instead of taking less for each day.
+							month_grid: "block w-full [&>*]:block",
+							weekdays: "flex w-full justify-between mb-1 border-b pb-1",
 							weekday:
-								"text-on-surface-variant/70 rounded-md w-9 h-7 font-semibold text-[0.75rem] text-center flex items-center justify-center",
-							week: "flex w-full justify-between mt-1",
+								"flex h-7 w-control max-w-[calc(100%/7)] items-center justify-center font-medium text-caption text-on-surface-variant",
+							week: "flex w-full justify-between mouse:mt-1",
 							day: cn(
-								"h-9 w-9 text-center text-sm p-0 relative flex items-center justify-center focus-within:relative focus-within:z-20",
+								// Seven in a row: under a finger, a narrow phone has less than 44 px for each.
+								"relative flex h-control w-control max-w-[calc(100%/7)] items-center justify-center p-0 text-center text-body focus-within:z-20",
 							),
 							day_button: cn(
-								"h-9 w-9 p-0 font-normal rounded-pill transition-colors flex items-center justify-center text-on-surface",
+								"flex aspect-square w-full items-center justify-center rounded-pill p-0 text-on-surface transition-colors",
 								"hover:bg-on-surface/8",
 							),
 							selected: cn(
@@ -351,14 +357,13 @@ export function CalendarGrid({
 								"[&>button]:hover:bg-primary [&>button]:hover:!text-on-primary",
 							),
 							today: cn(
-								"[&>button]:font-bold",
+								"[&>button]:font-semibold",
 								"[&:not([aria-selected=true]):not(.day-range-middle)>button]:text-primary [&:not([aria-selected=true]):not(.day-range-middle)>button]:ring-1 [&:not([aria-selected=true]):not(.day-range-middle)>button]:ring-primary",
 								"[&[aria-selected=true]>button]:ring-1 [&[aria-selected=true]>button]:ring-inset [&[aria-selected=true]>button]:ring-on-primary/80",
 								"[&.day-range-middle>button]:!text-on-primary-container [&.day-range-middle>button]:ring-1 [&.day-range-middle>button]:ring-inset [&.day-range-middle>button]:ring-primary",
 							),
 							outside: "text-on-surface-variant/40 opacity-50 aria-selected:opacity-30",
-							disabled:
-								"text-on-surface-variant/30 opacity-40 cursor-not-allowed pointer-events-none",
+							disabled: "text-on-surface-variant/30 opacity-40 cursor-not-allowed",
 							hidden: "invisible",
 							range_start: cn(
 								"day-range-start",
@@ -388,28 +393,25 @@ export function CalendarGrid({
 
 			{/* The bottom bar with the "Today" button */}
 			{showTodayButton && (
-				<div className="mt-1 pt-1.5 border-t border-outline-variant/30 flex items-center justify-between px-2">
-					<button
-						type="button"
-						{...pressable("button")}
+				<div className="mt-1 flex items-center border-t px-2 pt-1.5">
+					<Button
+						variant="text"
+						size="sm"
 						onClick={handleGoToToday}
 						disabled={isTodayBlocked}
-						className={cn(
-							"rounded-control text-xs font-semibold text-primary hover:text-primary/80 transition-colors cursor-pointer [--press-inset:-0.25rem_-0.5rem]",
-							"disabled:opacity-[0.38] disabled:pointer-events-none",
-						)}
+						className="-ml-2"
 					>
 						{t("calendar.today")}
-					</button>
+					</Button>
 				</div>
 			)}
 
 			{/* The quick overlay of choosing the month and the year */}
 			{isSelectorOpen && (
-				<div className="absolute inset-0 z-30 bg-raised rounded-container p-3 flex flex-col justify-between animate-in fade-in-0 zoom-in-95">
+				<div className="absolute inset-0 z-30 bg-raised rounded-container p-3 flex flex-col justify-between animate-in fade-in-0 zoom-in-97 duration-near ease-enter">
 					{/* The switch of the year: the arrows step by a year, and in the view of the grid by
 					    a page of twelve. The year itself is a button: it opens the grid. */}
-					<div className="flex items-center justify-between border-b border-outline-variant/30 pb-2">
+					<div className="flex items-center justify-between border-b pb-2">
 						<IconButton
 							label={t("calendar.prevYear")}
 							icon={ChevronLeft}
@@ -422,7 +424,7 @@ export function CalendarGrid({
 							{...pressable("button")}
 							onClick={() => setSelectorView((prev) => (prev === "years" ? "months" : "years"))}
 							aria-label={t("calendar.chooseYear")}
-							className="h-8 px-3 rounded-pill inline-flex items-center justify-center gap-1.5 text-base font-bold text-on-surface cursor-pointer transition-colors hover:bg-on-surface/8"
+							className={CAPTION_BUTTON}
 						>
 							<span>
 								{selectorView === "years"
@@ -431,7 +433,7 @@ export function CalendarGrid({
 							</span>
 							<ChevronDown
 								className={cn(
-									"h-3.5 w-3.5 text-on-surface-variant transition-transform duration-near ease-enter",
+									"size-4 text-on-surface-variant transition-transform duration-near ease-enter",
 									selectorView === "years" && "rotate-180 text-primary",
 								)}
 							/>
@@ -460,13 +462,7 @@ export function CalendarGrid({
 										// calendar — without a month, the choice of a year decides nothing yet.
 										setSelectorView("months");
 									}}
-									className={cn(
-										"h-10 rounded-control text-xs font-semibold transition-colors cursor-pointer flex items-center justify-center",
-										"disabled:opacity-[0.38] disabled:pointer-events-none",
-										year === selectorYear
-											? "bg-primary text-on-primary"
-											: "bg-surface-container-low hover:bg-primary-container/40 text-on-surface",
-									)}
+									className={pickerCellVariants({ isChosen: year === selectorYear, size: "tile" })}
 								>
 									{year}
 								</button>
@@ -485,13 +481,10 @@ export function CalendarGrid({
 										{...pressable("cell")}
 										disabled={isMonthDisabled(selectorYear, index)}
 										onClick={() => handleSelectMonthYear(index)}
-										className={cn(
-											"h-10 rounded-control text-xs font-semibold transition-colors cursor-pointer flex items-center justify-center",
-											"disabled:opacity-[0.38] disabled:pointer-events-none",
-											isCurrentSelectedMonth
-												? "bg-primary text-on-primary"
-												: "bg-surface-container-low hover:bg-primary-container/40 text-on-surface",
-										)}
+										className={pickerCellVariants({
+											isChosen: isCurrentSelectedMonth,
+											size: "tile",
+										})}
 									>
 										{label}
 									</button>
@@ -501,19 +494,21 @@ export function CalendarGrid({
 					)}
 
 					{/* The button that closes the overlay */}
-					<button
-						type="button"
-						{...pressable("cell")}
-						onClick={() => {
-							setIsSelectorOpen(false);
-							// The next opening starts with the months: the grid of years is a step deeper,
-							// not a mode the overlay stays in.
-							setSelectorView("months");
-						}}
-						className="w-full py-1.5 text-xs font-semibold text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer border-t border-outline-variant/30"
-					>
-						{t("calendar.backToCalendar")}
-					</button>
+					<div className="border-t pt-2">
+						<Button
+							variant="text"
+							size="sm"
+							fullWidth
+							onClick={() => {
+								setIsSelectorOpen(false);
+								// The next opening starts with the months: the grid of years is a step deeper,
+								// not a mode the overlay stays in.
+								setSelectorView("months");
+							}}
+						>
+							{t("calendar.backToCalendar")}
+						</Button>
+					</div>
 				</div>
 			)}
 		</div>
@@ -564,6 +559,10 @@ function todayCell(given: Date | undefined, cellZone: string | undefined, timeZo
 /* --------------------------------
  * The caption of a month
  * -------------------------------- */
+
+/** The month between the arrows, and the year in the overlay: a press opens a choice. */
+const CAPTION_BUTTON =
+	"inline-flex h-control-sm items-center justify-center gap-1.5 rounded-control px-3 font-semibold text-body text-on-surface transition-colors hover:bg-on-surface/8";
 
 /** What the caption of a month takes from the grid. */
 interface GridCaption {
@@ -619,7 +618,7 @@ function GridMonthCaption({ calendarMonth }: MonthCaptionProps): React.ReactElem
 	const isLast = offset === numberOfMonths - 1;
 
 	return (
-		<div className="flex items-center justify-between h-10 w-full mb-1 px-1">
+		<div className="mb-1 flex h-control w-full items-center justify-between px-1">
 			{/* The button of the previous month */}
 			{isFirst ? (
 				<IconButton
@@ -635,7 +634,7 @@ function GridMonthCaption({ calendarMonth }: MonthCaptionProps): React.ReactElem
 					onClick={() => onMonthChange(subMonths(activeMonth, 1))}
 				/>
 			) : (
-				<span className="h-8 w-8" aria-hidden="true" />
+				<span className="size-control-sm" aria-hidden="true" />
 			)}
 
 			{/* The button that opens the overlay of the month and the year */}
@@ -644,18 +643,18 @@ function GridMonthCaption({ calendarMonth }: MonthCaptionProps): React.ReactElem
 					type="button"
 					{...pressable("button")}
 					onClick={() => caption.onToggleSelector(calendarMonth.date.getFullYear())}
-					className="h-8 px-3 rounded-pill inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-on-surface cursor-pointer transition-colors hover:bg-on-surface/8"
+					className={CAPTION_BUTTON}
 				>
 					<span>{monthLabel}</span>
 					<ChevronDown
 						className={cn(
-							"h-3.5 w-3.5 text-on-surface-variant transition-transform duration-near ease-enter",
+							"size-4 text-on-surface-variant transition-transform duration-near ease-enter",
 							isSelectorOpen && "rotate-180 text-primary",
 						)}
 					/>
 				</button>
 			) : (
-				<span className="h-8 px-3 inline-flex items-center text-sm font-semibold text-on-surface">
+				<span className="inline-flex h-control-sm items-center px-3 font-semibold text-body text-on-surface">
 					{monthLabel}
 				</span>
 			)}
@@ -673,7 +672,7 @@ function GridMonthCaption({ calendarMonth }: MonthCaptionProps): React.ReactElem
 					onClick={() => onMonthChange(addMonths(activeMonth, 1))}
 				/>
 			) : (
-				<span className="h-8 w-8" aria-hidden="true" />
+				<span className="size-control-sm" aria-hidden="true" />
 			)}
 		</div>
 	);

@@ -7,6 +7,7 @@ import { useHasPointerFine } from "../../../utils/use-has-pointer-fine.js";
 import { IconButton } from "../../actions/IconButton/index.js";
 import { useExited } from "../use-exited.js";
 import { useReturnFocus } from "../use-return-focus.js";
+import { WINDOW_GROUND } from "../window-ground.js";
 
 export interface SideDrawerProps {
 	open: boolean;
@@ -48,7 +49,7 @@ export function SideDrawer({
 	const titleId = useId();
 	const hasPointerFine = useHasPointerFine();
 
-	useExited(open, onExited, 300); // duration-300
+	useExited(open, onExited, 160); // it goes by `duration-near`
 	const returnFocus = useReturnFocus(open);
 
 	return (
@@ -59,7 +60,7 @@ export function SideDrawer({
 						"fixed inset-0 z-50 bg-scrim",
 						"data-[state=open]:animate-in data-[state=open]:fade-in-0",
 						"data-[state=closed]:animate-out data-[state=closed]:fade-out-0",
-						"duration-300",
+						"duration-near ease-linear",
 					)}
 				/>
 
@@ -68,10 +69,11 @@ export function SideDrawer({
 					onCloseAutoFocus={returnFocus}
 					className={cn(
 						"fixed inset-y-0 right-0 z-50 w-[min(30rem,100vw)]",
-						"flex flex-col bg-surface shadow-window outline-none",
+						"flex flex-col shadow-window outline-none",
+						WINDOW_GROUND,
 						"data-[state=open]:animate-in data-[state=open]:slide-in-from-right",
 						"data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right",
-						"duration-300",
+						"duration-far ease-enter data-[state=closed]:duration-near data-[state=closed]:ease-exit",
 					)}
 				>
 					{/* The title, with the ✕ in its row and the `header` under it */}

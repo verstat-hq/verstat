@@ -40,26 +40,37 @@
 	},
 	"alert": {
 		"lead": "A component for showing messages.",
-		"description": "Three variants — default, primary and error — with or without an icon.",
+		"description": "Four tones of a status, info, success, warning and error, the color of the product, primary, and a plain default — with an icon or without one.",
 		"default": {
 			"title": "Regular message",
-			"text": "This is a standard alert for general information. It uses the surface-container-low colors."
+			"text": "A plain message for general information: a panel with a shadow and no tone."
 		},
-		"primary": {
-			"title": "Heads up",
-			"text": "Important information that needs the user's attention but isn't critical."
+		"info": {
+			"title": "For your information",
+			"text": "On Saturday we take devices until 15:00."
+		},
+		"success": {
+			"title": "Done",
+			"text": "The order is closed, and the receipt is sent to the customer."
+		},
+		"warning": {
+			"title": "Low stock",
+			"text": "Drain pump: 2 left, the minimum is 5."
 		},
 		"error": {
 			"title": "Server error",
 			"text": "Couldn't connect to the database. Try again later or contact support."
+		},
+		"primary": {
+			"title": "New in the application",
+			"text": "Visits can now be moved right in the calendar."
 		}
 	},
 	"badge": {
 		"lead": "A value that reads as a state: a status, a kind, a payment state.",
-		"description": "The label, icon and color come from the dictionary of the enumeration's values — the badge itself knows nothing about domains.",
+		"description": "The dictionary of an enumeration gives the label, the icon and the tone — the badge itself knows nothing of domains. A tone names what a status means; which status means it, the product decides.",
 		"sample": "Active",
 		"controls": {
-			"color": "Color (token)",
 			"withIcon": "With icon"
 		},
 		"examples": {
@@ -70,6 +81,10 @@
 			"fresh": "New",
 			"inProgress": "In progress",
 			"cancelled": "Cancelled"
+		},
+		"colors": {
+			"title": "A color instead of a tone",
+			"lead": "For a value that isn't a status: color takes the class of a role, and the ground is the same color, transparent."
 		}
 	},
 	"chip": {
