@@ -105,6 +105,8 @@ const TEXT_CLASS: Record<ChartSeriesColor, string> = {
 
 /** The width of one axis of values, px: the axes of the scales stand side by side, and the position of each is known in advance. */
 const AXIS_SIZE = 56;
+/** The height of the axis of time, px: one line of labels. uPlot leaves 50 of its own, and the rest was empty. */
+const TIME_AXIS_SIZE = 28;
 /** The space above the chart for the labels of units, px. */
 const UNIT_ROW = 22;
 /** The scale of a chart without `scales`. */
@@ -268,6 +270,7 @@ export function TimeSeriesChart({
 						stroke: axisColor,
 						grid: { stroke: gridColor, width: 1 },
 						ticks: { show: false },
+						size: TIME_AXIS_SIZE,
 						// Labels of our own: uPlot's defaults are "1:15pm" and "11/14/26".
 						values: (_u, splits) => splits.map((s) => axisTime(s, timeZone)),
 					},

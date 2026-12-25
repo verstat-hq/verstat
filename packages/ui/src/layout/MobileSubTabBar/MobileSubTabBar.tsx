@@ -66,9 +66,9 @@ export function MobileSubTabBar({
 		<div
 			className={cn(
 				"w-full shrink-0 bg-ground/90 backdrop-blur-md select-none touch-pan-x",
-				isUnderline
-					? "pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))]"
-					: "py-1.5 pr-[max(0.75rem,env(safe-area-inset-right))] pl-[max(0.75rem,env(safe-area-inset-left))]",
+				// The sides of the content under it.
+				"pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))]",
+				!isUnderline && "py-1.5",
 			)}
 		>
 			<nav

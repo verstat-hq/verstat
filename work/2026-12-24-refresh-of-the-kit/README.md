@@ -41,6 +41,7 @@ The kit is held against the approved page by building that page, and its working
 - The track of segments under a finger is 44 px high, as a control, and not 52: section 12 says "as high as a control", and the sketch hadn't followed it.
 - The title of a message has 14 px and the weight of an emphasis, not 16 px: the six roles of the text have no such size but for the title of a card.
 - The buttons of a preview stand on the line of its title, and not 14 px to the right of it.
+- A number of a module that calls to look, `badgeTone: "signal"`, is red by its name too, on a desktop, and not only on its icon: else it would call only on a phone. It is a property the product turns on.
 - The records of a phone in one panel, with hairlines between them, are a layout of the page and not a component: a product makes it, or the test project shows how.
 
 The defects seen while those of finding 3 were fixed are gone with the look: the label of a group of choices is its name for a screen reader; an open `BottomSheet` takes the focus; a search in `Select` no longer lays rows of different heights over one another.
