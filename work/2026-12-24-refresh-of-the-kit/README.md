@@ -1,6 +1,6 @@
 ---
 type: task
-description: The refresh of the kit, @verstat/ui, which the maintainer opened on 2026-12-24 — what they asked, what the audit and the measurements of the kit found, the parts of the work with a proposed order, what a project should be told about building on the kit, and the questions that wait for the maintainer. Nothing of it is decided yet. Read before working on the look of the kit, its answer to a press, its missing components or its guidance for projects.
+description: The refresh of the kit, @verstat/ui, which the maintainer opened on 2026-12-24 — what they asked, what the audit and the measurements of the kit found, the parts of the work with a proposed order, what a project should be told about building on the kit, and when the finished look goes into `main`. The answer to a press is released, and the look is done and waits in the branch. Read before working on the look of the kit, its answer to a press, its missing components or its guidance for projects.
 branch: refresh-ui
 snapshot: main@cdeb99e 2026-12-24
 related: [docs/research/design-systems/README.md, docs/research/press-feedback.md, docs/research/kit-audit.md, docs/research/look-of-the-kit.md, docs/decisions/0045-design-system.md, docs/decisions/0048-input-and-gestures.md, docs/kit/making-a-component.md]
@@ -25,6 +25,7 @@ The maintainer's words of 2026-12-24, retold:
 
 - Of 2026-12-25, of what comes after the release: begin with the look. First an analysis of the decisions there are, what in them is outdated and what has to change; and everything it finds is shown, in a browser or in another way, not only told.
 - Of the same day, after the analysis: go through its sections one by one. They approve each, or ask for changes; a change is made in the sketch at once, and what is approved is marked.
+- Of the same day, with the look and the demo done: the branch goes to `origin`, and isn't merged yet, since other packages are on their way into the framework. **The look goes out before the UI by model moves here:** first the branch is merged and released, then the repository the framework came from updates to it, and only then the UI by model is moved, on top of the new kit.
 
 Out of this task until the maintainer decides: any change of the code of the kit but the answer to a press, with the clickable card, and the defects named above.
 
