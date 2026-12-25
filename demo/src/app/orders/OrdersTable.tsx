@@ -1,0 +1,169 @@
+import { useTranslation } from "@verstat/i18n";
+import { cn, FloatingToolbar, type RowGroup, Table, type TableColumn } from "@verstat/ui";
+import {
+	ChevronsDownUp,
+	ChevronsUpDown,
+	Download,
+	Printer,
+	Sigma,
+	SlidersHorizontal,
+} from "@verstat/ui/icons";
+import { useCallback, useMemo, useState } from "react";
+import { LOOK } from "#kit-look";
+import { timeOf } from "../data/generate";
+import { StatusBadge } from "../data/StatusBadge";
+import { useWorkshop } from "../data/store";
+import { useTexts } from "../data/texts";
+import type { Order } from "../data/types";
+import { patchParams, useRoute } from "../route";
+import { ColorDot } from "../shell/ColorDot";
+import { download } from "./export";
+import { countFilters } from "./filters";
+import type { DayHeader, OrdersView } from "./use-orders";
+
+/** The room the toolbar takes over the last rows, px. */
+const TOOLBAR = 72;
+
+export function OrdersTable({ view }: { view: OrdersView }): React.ReactElement {
+	const { t } = useTranslation("orders");
+	const { client, master } = useWorkshop();
+	const texts = useTexts();
+	const open = useRoute().params.get("open");
+	const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(new Set());
+	const [withTotals, setWithTotals] = useState(false);
+
+	const columns = useMemo<TableColumn<Order>[]>(
+		() => [
+			{
+				key: "time",
+				header: t("time"),
+				width: 84,
+				sortable: true,
+				format: (row) => timeOf(row.minute),
+			},
+			{ key: "what", header: t("order"), width: 300, grow: 2, minWidth: 220, format: texts.order },
+			{
+				key: "client",
+				header: t("client"),
+				width: 180,
+				grow: 1,
+				minWidth: 130,
+				sortable: true,
+				format: (row) => texts.client(client(row.clientId)),
+			},
+			{
+				key: "master",
+				header: t("master"),
+				width: 180,
+				grow: 1,
+				minWidth: 140,
+				sortable: true,
+				format: (row) => texts.master(master(row.masterId)),
+				render: (row) => (
+					<span className="flex min-w-0 items-center gap-2">
+						<ColorDot color={master(row.masterId)?.color} />
+						<span className="truncate">{texts.master(master(row.masterId))}</span>
+					</span>
+				),
+			},
+			{
+				key: "status",
+				header: t("statusLabel"),
+				width: 150,
+				sortable: true,
+				render: (row) => <StatusBadge status={row.status} />,
+			},
+			{
+				key: "sum",
+				header: t("sum"),
+				width: 110,
+				align: "end",
+				sortable: true,
+				format: (row) => texts.sum(row.sum),
+			},
+		],
+		[t, texts, client, master],
+	);
+
+	const toggle = useCallback((key: string) => {
+		setCollapsed((keys) => {
+			const next = new Set(keys);
+			if (!next.delete(key)) next.add(key);
+			return next;
+		});
+	}, []);
+
+	const sortBy = (column: string) => {
+		const isSame = (view.sort?.column ?? "time") === column;
+		const direction = isSame && view.sort?.direction !== "desc" ? "desc" : "asc";
+		patchParams({
+			sort: column === "time" && direction === "asc" ? null : `${column}.${direction}`,
+		});
+	};
+
+	const header = (group: RowGroup<DayHeader>) => (
+		<span className="flex items-baseline gap-2">
+			{group.header.name}
+			<span className={LOOK.caption}>{t("ordersCount", { count: group.header.count })}</span>
+		</span>
+	);
+	const isAllCollapsed = view.groups !== undefined && collapsed.size >= view.groups.length;
+
+	return (
+		<div className="relative min-h-0 flex-1">
+			<div className={cn(LOOK.panel, "h-full overflow-hidden")}>
+				<Table
+					aria-label={t("title")}
+					rows={view.rows}
+					rowKey="id"
+					columns={columns}
+					sort={view.sort ? [view.sort] : undefined}
+					onSortRequest={sortBy}
+					onRowClick={(row) => patchParams({ open: row.id })}
+					activeKey={open}
+					insets={{ bottom: TOOLBAR }}
+					groups={view.groups}
+					renderGroupHeader={header}
+					collapsedGroupKeys={collapsed}
+					onGroupToggle={toggle}
+					groupTotals={withTotals ? (group) => ({ sum: texts.sum(group.header.sum) }) : undefined}
+					emptyText={t("nothingFound")}
+				/>
+			</div>
+			<div className="pointer-events-none absolute inset-x-0 bottom-0">
+				<FloatingToolbar
+					status={t("found", { count: view.rows.length, sum: texts.sum(view.total) })}
+					actions={[
+						{
+							icon: SlidersHorizontal,
+							label: t("filters"),
+							badge: countFilters(view.filters),
+							onClick: () => patchParams({ filters: "1" }),
+						},
+						{
+							icon: Sigma,
+							label: withTotals ? t("hideDayTotals") : t("showDayTotals"),
+							onClick: () => setWithTotals((shown) => !shown),
+							disabled: !view.groups,
+						},
+						{
+							icon: isAllCollapsed ? ChevronsUpDown : ChevronsDownUp,
+							label: isAllCollapsed ? t("expandDays") : t("collapseDays"),
+							onClick: () =>
+								setCollapsed(new Set(isAllCollapsed ? [] : view.groups?.map((group) => group.key))),
+							disabled: !view.groups,
+						},
+					]}
+					hiddenActions={[
+						{
+							icon: Download,
+							label: t("export"),
+							onClick: () => download(view.rows, texts, client),
+						},
+						{ icon: Printer, label: t("print"), onClick: () => window.print() },
+					]}
+				/>
+			</div>
+		</div>
+	);
+}

@@ -207,6 +207,67 @@ importers:
         specifier: ^2.11.14
         version: 2.11.14
 
+  demo:
+    dependencies:
+      '@verstat/i18n':
+        specifier: workspace:*
+        version: link:../packages/i18n
+      '@verstat/ui':
+        specifier: workspace:*
+        version: link:../packages/ui
+      '@verstat/values':
+        specifier: workspace:*
+        version: link:../packages/values
+      i18next:
+        specifier: ^26.3.6
+        version: 26.7.2(typescript@7.0.2)
+      react:
+        specifier: ^19.2.7
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.2.7
+        version: 19.3.1(react@19.3.1)
+      react-i18next:
+        specifier: ^17.0.10
+        version: 17.1.13(i18next@26.7.2(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.0.2)
+      zod:
+        specifier: ^4.4.3
+        version: 4.6.7
+    devDependencies:
+      '@tailwindcss/vite':
+        specifier: ^4.3.5
+        version: 4.3.5(vite@8.4.2(@types/node@24.19.5)(jiti@2.7.0)(yaml@2.9.1))
+      '@types/node':
+        specifier: ^24.19.5
+        version: 24.19.5
+      '@types/react':
+        specifier: ^19.2.17
+        version: 19.3.4
+      '@types/react-dom':
+        specifier: ^19.2.3
+        version: 19.3.0(@types/react@19.3.4)
+      '@vitejs/plugin-react':
+        specifier: ~6.3.1
+        version: 6.3.1(vite@8.4.2(@types/node@24.19.5)(jiti@2.7.0)(yaml@2.9.1))
+      happy-dom:
+        specifier: ^21.0.4
+        version: 21.0.4
+      tailwindcss:
+        specifier: ^4.3.5
+        version: 4.3.5
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+      verstat-ui-old:
+        specifier: npm:@verstat/ui@0.2.0
+        version: '@verstat/ui@0.2.0(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(i18next@26.7.2(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react-i18next@17.1.13(i18next@26.7.2(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.0.2))(react@19.3.1)(tailwindcss@4.3.5)(zod@4.6.7)'
+      vite:
+        specifier: ^8.4.2
+        version: 8.4.2(@types/node@24.19.5)(jiti@2.7.0)(yaml@2.9.1)
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@24.19.5)(happy-dom@21.0.4)(vite@8.4.2(@types/node@24.19.5)(jiti@2.7.0)(yaml@2.9.1))
+
   packages/i18n:
     dependencies:
       i18next-browser-languagedetector:
@@ -682,6 +743,9 @@ packages:
 
   '@floating-ui/utils@0.2.13':
     resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
+
+  '@fontsource-variable/nunito-sans@5.3.1':
+    resolution: {integrity: sha512-5J/sDtwpJ9AnX70ztj6ZhzG+AI6rzjrLqBjGYp/A4qxrCbJiU93+J5I6piwvrD6q/lAc9x7aRUaLtJ4hlniDag==}
 
   '@fontsource-variable/onest@5.3.2':
     resolution: {integrity: sha512-rxvxSvCVTwzIX8tg6GCrvhlumgTmLF1ehIVlUXrw+uiX4neFgS5g8eT3zalksoXjlUzY3igg9Rr72h3hKbwc4w==}
@@ -1389,6 +1453,31 @@ packages:
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [win32]
+
+  '@verstat/i18n@0.2.0':
+    resolution: {integrity: sha512-sSGRCqOGBae0+lBOB0s6yoLkaPYPQn3axQe8NoW4YZHwA2Pk+g0gD1LqQU3wfKIH8xdtLPqa0Gp9q+yZRzSW+g==}
+    engines: {node: '>=24'}
+    peerDependencies:
+      i18next: ^26.3.6
+      react: ^19.0.0
+      react-i18next: ^17.0.10
+
+  '@verstat/ui@0.2.0':
+    resolution: {integrity: sha512-rMJWw50Qq+7mM05Mv4H60jPNG89SYkHvrf1eABLj+53blQkCQiWjMhoKs4hfodRk2Yitmd1To59FIuLhqRmsgA==}
+    engines: {node: '>=24'}
+    peerDependencies:
+      i18next: ^26.3.6
+      react: ^19.0.0
+      react-dom: ^19.0.0
+      react-i18next: ^17.0.10
+      tailwindcss: ^4.1.0
+      zod: ^4.4.3
+
+  '@verstat/values@0.2.0':
+    resolution: {integrity: sha512-P9XNKrYafwb74i2WTMInKJkmBGQuxeOwUil4s/+BOWJS+lKh7Fn8+fjHRVeTL6MxLyTwzT0xGRZZKfpz72Uikw==}
+    engines: {node: '>=24'}
+    peerDependencies:
+      zod: ^4.4.3
 
   '@vitejs/plugin-react@6.3.1':
     resolution: {integrity: sha512-kYc/mQZ8hnpFXNJXdrbm6kUbLya+V+Q5o3V2j06tR+4lVSyY9Pgx0eBw+eYTVseNUiMY2hr/3PM/EHVOYNKuHw==}
@@ -2402,6 +2491,8 @@ snapshots:
 
   '@floating-ui/utils@0.2.13': {}
 
+  '@fontsource-variable/nunito-sans@5.3.1': {}
+
   '@fontsource-variable/onest@5.3.2': {}
 
   '@jridgewell/gen-mapping@0.3.13':
@@ -2944,6 +3035,48 @@ snapshots:
 
   '@typescript/typescript-win32-x64@7.0.2':
     optional: true
+
+  '@verstat/i18n@0.2.0(i18next@26.7.2(typescript@7.0.2))(react-i18next@17.1.13(i18next@26.7.2(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.0.2))(react@19.3.1)':
+    dependencies:
+      i18next: 26.7.2(typescript@7.0.2)
+      i18next-browser-languagedetector: 8.3.1
+      react: 19.3.1
+      react-i18next: 17.1.13(i18next@26.7.2(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.0.2)
+
+  '@verstat/ui@0.2.0(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(i18next@26.7.2(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react-i18next@17.1.13(i18next@26.7.2(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.0.2))(react@19.3.1)(tailwindcss@4.3.5)(zod@4.6.7)':
+    dependencies:
+      '@fontsource-variable/nunito-sans': 5.3.1
+      '@radix-ui/react-dialog': 1.3.6(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-popover': 1.4.1(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-slot': 1.5.4(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-tooltip': 1.5.1(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-virtual': 3.14.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@verstat/i18n': 0.2.0(i18next@26.7.2(typescript@7.0.2))(react-i18next@17.1.13(i18next@26.7.2(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.0.2))(react@19.3.1)
+      '@verstat/values': 0.2.0(zod@4.6.7)
+      class-variance-authority: 0.7.1
+      clsx: 2.1.1
+      date-fns: 4.4.0
+      i18next: 26.7.2(typescript@7.0.2)
+      libphonenumber-js: 1.13.19
+      lucide-react: 1.94.0(@types/react@19.3.4)(react@19.3.1)
+      react: 19.3.1
+      react-day-picker: 9.14.0(react@19.3.1)
+      react-dom: 19.3.1(react@19.3.1)
+      react-i18next: 17.1.13(i18next@26.7.2(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.0.2)
+      tailwind-merge: 3.7.3
+      tailwindcss: 4.3.5
+      tw-animate-css: 1.5.0
+      uplot: 1.6.32
+      vaul: 1.1.2(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      zod: 4.6.7
+    transitivePeerDependencies:
+      - '@types/react'
+      - '@types/react-dom'
+
+  '@verstat/values@0.2.0(zod@4.6.7)':
+    dependencies:
+      '@date-fns/tz': 1.5.0
+      zod: 4.6.7
 
   '@vitejs/plugin-react@6.3.1(vite@8.4.2(@types/node@24.19.5)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
