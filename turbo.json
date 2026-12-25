@@ -12,6 +12,13 @@
 		"test": {
 			"dependsOn": ["^build"]
 		},
+		"@verstat/server#check": {
+			"dependsOn": ["^build", "build"]
+		},
+		"@verstat/server#test": {
+			"dependsOn": ["^build", "build"],
+			"env": ["TEST_DATABASE_URL"]
+		},
 		"package-boundaries#test": {
 			"cache": false
 		},

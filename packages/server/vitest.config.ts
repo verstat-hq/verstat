@@ -1,0 +1,21 @@
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+	test: {
+		include: ["src/**/*.test.ts", "test/**/*.test.ts"],
+		// The types are a part of what this package gives: an owner of the records that is forgotten, or
+		// an address that a client doesn't know, is refused by the compiler alone. So every file of tests
+		// is checked twice, by running it and by its types.
+		typecheck: {
+			enabled: true,
+			include: ["src/**/*.test.ts", "test/declarations.test.ts"],
+		},
+		// Stops the whole run with one clear message when there is no database. The tests that need one
+		// aren't skipped: a run with them left out would look green.
+		globalSetup: ["src/test/require-database.ts"],
+		// A real server answers more slowly when every package is tested at once. The limits are there to
+		// catch what hangs, and not what is slow.
+		hookTimeout: 60_000,
+		testTimeout: 30_000,
+	},
+});

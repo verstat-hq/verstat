@@ -21,6 +21,8 @@ A framework for agentic development: code and a method. A project on Verstat get
 - [`@verstat/contract`](packages/contract), from 0.3.0 — the contract of data: an entity described once for the server and the front end, and the form of the answers and the errors of an API.
 - [`@verstat/api-client`](packages/api-client), from 0.3.0 — the data of a front end: reading and saving records through an API, the project's own or a foreign one.
 
+In the repository, but not published yet: [`@verstat/server`](packages/server) — the base of a server: storing records in PostgreSQL and giving them through an API.
+
 A project takes those it needs, all at one version. Later, sign-in and tenants, each a package of its own: a project without tenants takes the others without them. Why the code comes in these layers: [docs/decisions/0031-code-in-layers.md](docs/decisions/0031-code-in-layers.md).
 
 ## Using Verstat
@@ -29,12 +31,14 @@ Give your agent a link to this repository, and ask it to start a project on Vers
 
 ## Developing Verstat
 
-Requires Node.js 24 or newer and pnpm; the pnpm version is pinned in `package.json`.
+Requires Node.js 24 or newer, pnpm and PostgreSQL 18; the pnpm version is pinned in `package.json`.
 
 ```sh
 pnpm install
 pnpm verify
 ```
+
+The tests of `@verstat/server` take the database `postgres` of a local PostgreSQL, or the one that `TEST_DATABASE_URL` names. They make schemas of their own in it, drop them, and touch nothing else. Without a database they fail.
 
 `pnpm install` also sets up the gate that git runs before every push, `.githooks/pre-push`; CI runs the same file. A change to a published package needs a changeset, `pnpm changeset`, with the upgrade note that a project follows to move to the version: [docs/releasing.md](docs/releasing.md). Releases are published from GitHub Actions. How this repository uses git — the branch, the commits, the tags: [docs/git.md](docs/git.md). Why the framework is built as it is: [docs/decisions/](docs/decisions/README.md).
 

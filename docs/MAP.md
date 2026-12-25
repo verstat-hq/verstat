@@ -33,5 +33,6 @@ Built by `verstat map` from the headers of the documents. Don't edit it by hand:
 - `node_modules/@verstat/contract/docs/MAP.md` — Every document of @verstat/contract, with what it is about and when to read it. Read it to find the document you need.
 - `node_modules/@verstat/i18n/docs/MAP.md` — Every document of @verstat/i18n, with what it is about and when to read it. Read it to find the document you need.
 - `node_modules/@verstat/method/docs/MAP.md` — Every document of @verstat/method, with what it is about and when to read it. Read it to find the document you need.
+- `node_modules/@verstat/server/docs/MAP.md` — Every document of @verstat/server, with what it is about and when to read it. Read it to find the document you need.
 - `node_modules/@verstat/ui/docs/MAP.md` — Every document of @verstat/ui, with what it is about and when to read it. Read it to find the document you need.
 - `node_modules/@verstat/values/docs/MAP.md` — Every document of @verstat/values, with what it is about and when to read it. Read it to find the document you need.

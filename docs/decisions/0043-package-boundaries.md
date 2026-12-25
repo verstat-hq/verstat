@@ -3,7 +3,7 @@ type: decision
 description: Where a part of code goes, and what holds it there — four questions in order, the first "yes" deciding — the meaning of a product to the project, a server, a session or a tenant to the layer of data, sign-in and tenancy, the description of a model to the UI by model, values and events through props to the kit — with values, the contract and i18n beside them; a package depends only on the packages below it, and the packages of one level know nothing of each other; a card of the boundaries of each package, a short section of it in the package's document, and a test in the gate that holds the levels. Read before adding a package, a component or a dependency between packages, or moving code between them.
 status: accepted
 date: 2026-12-22
-related: [docs/package-boundaries.md, docs/decisions/0031-code-in-layers.md, docs/decisions/0042-the-kit-in-a-product.md, docs/decisions/0044-rules-a-package-brings.md, docs/decisions/0066-data-of-a-front-end.md, docs/packaging.md]
+related: [docs/package-boundaries.md, docs/decisions/0031-code-in-layers.md, docs/decisions/0042-the-kit-in-a-product.md, docs/decisions/0044-rules-a-package-brings.md, docs/decisions/0066-data-of-a-front-end.md, docs/decisions/0067-base-of-a-server.md, docs/packaging.md]
 ---
 
 # 0043. The boundaries of the packages: four questions, levels, a card of each package, and a test that holds them
@@ -56,3 +56,4 @@ Not chosen: boundaries in words alone, without a check.
 
 - 2026-12-25: the contract of data moved here and got its card ([0065](0065-moving-the-contract.md)); sign-in became a place of its own, apart from tenancy ([0031](0031-code-in-layers.md)).
 - 2026-12-25: the layer of data of a front end moved here as `@verstat/api-client` and got its card ([0066](0066-data-of-a-front-end.md)). Until then the second question named it as a place. It takes less than its level allows, and a test of its own holds that.
+- 2026-12-25: the base of a server moved here as `@verstat/server` and got its card ([0067](0067-base-of-a-server.md)). The four questions are those of a front end, so it stands beside them. It takes less than its level allows, and a test of its own holds that.

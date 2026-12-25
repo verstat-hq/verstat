@@ -1,7 +1,7 @@
 ---
 type: guide
 description: The boundaries of the framework's packages — the four questions that decide where a part of code goes, the levels by which a package depends only on the packages below it, and a card of each package in the repository, with what it is for, what goes into it, what never goes into it, what it depends on and which question leads to it. Read before adding a package, a component or a dependency between packages, or moving code between them.
-related: [docs/decisions/0043-package-boundaries.md, docs/decisions/0031-code-in-layers.md, docs/decisions/0066-data-of-a-front-end.md, docs/packaging.md]
+related: [docs/decisions/0043-package-boundaries.md, docs/decisions/0031-code-in-layers.md, docs/decisions/0066-data-of-a-front-end.md, docs/decisions/0067-base-of-a-server.md, docs/packaging.md]
 ---
 
 # The boundaries of the packages
@@ -17,7 +17,7 @@ Ask the four questions in order; the first "yes" decides.
 3. **Does it work from the description of a model** — its fields, types and constraints? Then into the UI by model.
 4. **Otherwise it takes values and gives events through its props:** then into the kit, `@verstat/ui`. It may be complex, such as a picker of dates or a table; it may not know of data.
 
-Beside them stand `@verstat/values`, the values without the meaning of a product, such as a duration or an amount of money; `@verstat/contract`, what a server and a front end have to agree on, such as the language of models and the form of an error; and `@verstat/i18n`, the languages. The method, `@verstat/method`, holds no code of an application: its question is whether something is a rule of the agent's work or a check of the documentation and the gate.
+Beside them stand `@verstat/values`, the values without the meaning of a product, such as a duration or an amount of money; `@verstat/contract`, what a server and a front end have to agree on, such as the language of models and the form of an error; and `@verstat/i18n`, the languages. The questions are asked of a front end; what runs on a server, and is the same for any entity and any owner, goes into `@verstat/server`. The method, `@verstat/method`, holds no code of an application: its question is whether something is a rule of the agent's work or a check of the documentation and the gate.
 
 Sign-in, tenancy and the UI by model are places, not packages of the framework yet: their code is still in the repository the framework came from. Each gets its card here when it moves. The decision on the layers of code names two of them, `auth` and `tenancy` ([0031](decisions/0031-code-in-layers.md)), and the package of the UI by model gets its name then, by what it knows.
 
@@ -34,9 +34,10 @@ A package depends only on the packages below it, and the packages of one level k
 | `@verstat/contract` | 2 |
 | `@verstat/ui` | 2 |
 | `@verstat/api-client` | 3 |
+| `@verstat/server` | 3 |
 | `@verstat/method` | apart |
 
-A level says what a package may take, and not what it takes. Where a package has to take less than its level allows, its card says so, and a test of the package holds it: `@verstat/api-client` stands above the kit, and may not know of it.
+A level says what a package may take, and not what it takes. Where a package has to take less than its level allows, its card says so, and a test of the package holds it: `@verstat/api-client` and `@verstat/server` stand above the kit, and may not know of it.
 
 The test of the boundaries, `tools/package-boundaries`, reads this table, and fails in the gate when a `@verstat` package of `packages/`:
 
@@ -88,6 +89,16 @@ The test reads the table by its form: a row per package, its name in a code span
 - **Never:** a session, a request of sign-in, a tenant or a permission, nor a place of data that names one of them: such a place comes with its own package. Nor a component, a style or a word for a person; nor an entity of a product or a client of a certain foreign API.
 - **Depends on:** `@verstat/contract` alone, by a test of its own, though its level allows more; React and zod come from the project. One of its tests takes a value of `@verstat/values`.
 - **The question:** the second — it goes to a server.
+
+### `@verstat/server`
+
+Private until its first publication: [0067](decisions/0067-base-of-a-server.md).
+
+- **For:** the base of a server, which stores records in a database and gives them through an API.
+- **Holds:** the frame of an API with its guards in order, the repository and the service of an entity, the socket by which a project says whose the records are, the check of a request, one form of errors, a limit of requests, the question for a permission and the masks of fields; and, in entries of their own, the columns that tables share, the runner of migrations and the stand for tests.
+- **Never:** sign-in, a tenant, a role or an assistant, nor who has which permission: each is plugged in from the outside, or left out. Nor a table or an entity of its own, an address of a database, or anything of an interface.
+- **Depends on:** `@verstat/contract` and `@verstat/values`, by a test of its own, though its level allows more; Hono, Drizzle and zod come from the project, and so does `pg` for the stand.
+- **The question:** it runs on a server, and is the same for any entity and any owner.
 
 ### `@verstat/method`
 

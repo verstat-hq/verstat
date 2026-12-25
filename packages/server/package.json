@@ -1,0 +1,81 @@
+{
+	"name": "@verstat/server",
+	"version": "0.3.0",
+	"private": true,
+	"description": "The base of a server of Verstat: storing records in PostgreSQL and giving them through an API — the frame of an API on Hono, a repository and a service on Drizzle, errors in the form of the contract, columns, and a runner of migrations.",
+	"license": "MIT",
+	"homepage": "https://github.com/verstat-hq/verstat/tree/main/packages/server#readme",
+	"bugs": "https://github.com/verstat-hq/verstat/issues",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/verstat-hq/verstat.git",
+		"directory": "packages/server"
+	},
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./columns": {
+			"types": "./dist/db/columns.d.ts",
+			"default": "./dist/db/columns.js"
+		},
+		"./migrator": {
+			"types": "./dist/db/migrator.d.ts",
+			"default": "./dist/db/migrator.js"
+		},
+		"./testing": {
+			"types": "./dist/testing/index.d.ts",
+			"default": "./dist/testing/index.js"
+		}
+	},
+	"files": [
+		"dist",
+		"docs",
+		"README.md",
+		"LICENSE",
+		"CHANGELOG.md"
+	],
+	"engines": {
+		"node": ">=24"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "tsc -p tsconfig.build.json",
+		"check": "tsc",
+		"prepack": "tsc -p tsconfig.build.json",
+		"test": "vitest run"
+	},
+	"dependencies": {
+		"@hono/zod-validator": "^0.9.0",
+		"@verstat/contract": "workspace:*",
+		"@verstat/values": "workspace:*",
+		"uuid": "^14.0.1"
+	},
+	"peerDependencies": {
+		"drizzle-orm": "^0.45.2",
+		"hono": "^4.11.2",
+		"pg": "^8.20.0",
+		"zod": "^4.4.3"
+	},
+	"peerDependenciesMeta": {
+		"pg": {
+			"optional": true
+		}
+	},
+	"devDependencies": {
+		"@types/node": "^24.19.5",
+		"@types/pg": "^8.23.1",
+		"drizzle-orm": "^0.45.4",
+		"hono": "^4.13.28",
+		"pg": "^8.23.1",
+		"typescript": "^7.0.2",
+		"vite": "^8.4.2",
+		"vitest": "^5.1.2",
+		"zod": "^4.4.3"
+	}
+}

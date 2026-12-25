@@ -24,6 +24,7 @@
 		"@verstat/contract": "workspace:*",
 		"@verstat/i18n": "workspace:*",
 		"@verstat/method": "workspace:*",
+		"@verstat/server": "workspace:*",
 		"@verstat/ui": "workspace:*",
 		"@verstat/values": "workspace:*",
 		"turbo": "^2.11.14"
