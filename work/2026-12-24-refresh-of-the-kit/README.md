@@ -46,6 +46,16 @@ The kit is held against the approved page by building that page, and its working
 
 The defects seen while those of finding 3 were fixed are gone with the look: the label of a group of choices is its name for a screen reader; an open `BottomSheet` takes the focus; a search in `Select` no longer lays rows of different heights over one another.
 
+The test project, `demo/`, showed what the stands couldn't: the cards of a choice that covered the next field, a row of totals without its line over a pinned column, pale days of another month inside a period. That was of the look, and is fixed. What it met that is older than the look is left as it was, for the parts below:
+
+- `Card.Media` takes `children` by its type and doesn't draw them.
+- `defaultTheme` of `ThemeProvider` wins over the theme a person has chosen, at every reload.
+- A `Table` with totals and `insets.bottom` shows rows under its row of totals, which stands above the covered space.
+- The unit over an axis of `TimeSeriesChart` takes the color of its line, and two of the colors are too pale for a text: 4.4:1 and 2.8:1.
+- `RadioGroup` finds the label and the value of an option by themselves, and drops its description without a word when `itemDescription` isn't given.
+- `Popover` wraps its trigger in an `inline-flex` box, so a row as wide as its place can't open it; and with no public menu, a menu is made by hand inside it.
+- `onChange` of `Select` and `SegmentedControl` gives `any`.
+
 - The research: [design systems](../../docs/research/design-systems/README.md), with the trial of three looks, and [the answer to a press](../../docs/research/press-feedback.md), with the measurements of the kit.
 - The state of the kit, element by element: [the audit](../../docs/research/kit-audit.md).
 - The decisions about the look, held against the code: [the look of the kit](../../docs/research/look-of-the-kit.md).
@@ -107,7 +117,7 @@ As the audit found them; what is fixed since is in "Where it stands".
    - [x] Windows: `Button` in `Modal`, `BottomSheet`, `PickerWrapper` and `PreviewActionBar`, the motion of what appears.
    - [x] The table: 36 px by default under a mouse, digits of one width in sums. The tones of a badge and a message.
    - [x] The navigation: the side panel, `aria-current`, the numbers on icons.
-   - [ ] A test project on every component of the kit, with a switch between the kit of 0.2.0 and the new one.
+   - [x] A test project on every component of the kit, with a switch between the kit of 0.2.0 and the new one: `demo/README.md`, [0068](../../docs/decisions/0068-test-project-on-the-kit.md).
 4. **The missing components,** by what a screen needs first: a toast with an undo, a menu, an item of a list, a status with a name, an empty state, a skeleton, an avatar, a header of a page, a selection of rows.
 5. **The guidance for projects:** one document of the package on choosing and composing, for the questions of finding 8, and the few rules that every session has to know in the digest. It is written together with the parts above, as each settles its question.
 6. **The libraries under the kit.** `Select`, the menus and the segmented control are made by hand and lack a part of the keyboard; vaul has no maintainer. React Aria or Base UI is chosen by a prototype on an iPhone, a range of dates in a sheet with the keyboard open. It can wait until the parts above, unless a missing component needs it first.

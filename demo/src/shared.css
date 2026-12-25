@@ -1,0 +1,16 @@
+/* What the application needs beyond the classes of the kit, the same for both kits. */
+
+/* The dots under the days with visits in the calendar. */
+.has-visits::after {
+	content: "";
+	position: absolute;
+	bottom: 4px;
+	left: 50%;
+	width: 4px;
+	height: 4px;
+	translate: -50% 0;
+	border-radius: 999px;
+	background: currentColor;
+	opacity: 0.55;
+	pointer-events: none;
+}

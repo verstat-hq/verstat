@@ -1,0 +1,16 @@
+{
+	"title": "The Verstat kit: the old look and the new one",
+	"kit": "Kit",
+	"old": "Old",
+	"new": "New",
+	"curtain": "Curtain",
+	"computer": "Computer",
+	"phone": "Phone",
+	"device": "Device",
+	"color": "Color of the product",
+	"neutral": "The kit's color",
+	"light": "Light theme",
+	"dark": "Dark theme",
+	"moveCurtain": "Move the curtain",
+	"settings": "Set up the view"
+}

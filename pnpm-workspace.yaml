@@ -2,3 +2,9 @@ packages:
   - packages/*
   - tools/*
   - site
+  - demo
+# The demo takes 0.2.0 from npm, and pnpm holds back what is younger than a day: not needed after 2026-12-25.
+minimumReleaseAgeExclude:
+  - "@verstat/i18n@0.2.0"
+  - "@verstat/ui@0.2.0"
+  - "@verstat/values@0.2.0"

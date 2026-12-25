@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 170" fill="none" stroke-linecap="round" stroke-linejoin="round">
+	<title>A fridge on the test bench</title>
+	<path d="M0 142h320v28H0z" fill="#7d93b5" fill-opacity=".28"/>
+	<rect x="112" y="22" width="78" height="124" rx="9" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+	<path d="M112 68h78" stroke="#94a3b8" stroke-width="2"/>
+	<path d="M123 40v16M123 80v26" stroke="#48618f" stroke-width="4"/>
+	<rect x="164" y="34" width="16" height="9" rx="2" fill="#9db4da"/>
+	<path d="M190 116c26 0 14-44 44-44" stroke="#64748b" stroke-width="3"/>
+	<path d="M246 142l5-50M276 142l-5-50" stroke="#64748b" stroke-width="3"/>
+	<rect x="232" y="50" width="58" height="42" rx="7" fill="#334155"/>
+	<path d="M241 74l8-10 8 12 9-16 6 10h9" stroke="#7dd3a8" stroke-width="3"/>
+	<path d="M58 56v44M39 67l38 22M77 67L39 89M52 56l6 6 6-6M52 100l6-6 6 6" stroke="#5b8bd6" stroke-width="3"/>
+</svg>

@@ -21,6 +21,7 @@ Built by `verstat map` from the headers of the documents. Don't edit it by hand:
 
 ## Sections
 
+- `demo/MAP.md` — The demo of the kit, verstat-demo — an application of an appliance repair workshop built on every component of @verstat/ui, and a page that shows it on the kit of 0.2.0 and on the kit of the repository, with a switch and a curtain between them — how it runs, how one source is built on two kits, how the page and the applications talk, how a screen is added, and what its tests hold. Read before adding or changing a screen of the demo, when its test says that a component of the kit isn't used, or to compare the old look of the kit with the new one.
 - `docs/decisions/MAP.md` — The decisions of the framework — why its packages, its method, its repository and its releases are as they are, and what else was considered — a record for each decision or group of related ones, in one sequence of numbers. Read before changing something a decision settled, or to find out why the framework is as it is.
 - `docs/kit/MAP.md` — The documents of the kit, @verstat/ui, for whoever develops it in this repository, which projects don't get — the checklists of manual testing of its components, the stands they run on, on the framework's site in site/, built for each release, and how a component of the kit is made. Read before changing or adding a component of the kit, or when checking one by hand.
 - `docs/research/MAP.md` — 11 documents

@@ -1,0 +1,17 @@
+{
+	"title": "Calendar",
+	"hint": "Visits by day, in an order you can change",
+	"create": "New order",
+	"previousDay": "Previous day",
+	"nextDay": "Next day",
+	"freeDay": "No visits on this day",
+	"moveVisit": "Move: {{name}}",
+	"moveTo": "Move to another day",
+	"dragHintMouse": "Drag by the dots to swap the visits, or use the arrows of the keyboard.",
+	"dragHintFinger": "Drag by the dots to swap the visits",
+	"masters": "Masters",
+	"mastersHint": "Press to change the color",
+	"visits_one": "{{count}} visit",
+	"visits_other": "{{count}} visits",
+	"color": "Color in the calendar"
+}

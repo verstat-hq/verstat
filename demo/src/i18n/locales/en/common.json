@@ -1,0 +1,11 @@
+{
+	"today": "Today",
+	"tomorrow": "Tomorrow",
+	"yesterday": "Yesterday",
+	"notifications": "Notifications",
+	"notification": {
+		"waiting": "An order of today waits for a part",
+		"gone": "A part has run out",
+		"coming": "On its way from the supplier"
+	}
+}

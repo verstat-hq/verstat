@@ -1,0 +1,43 @@
+{
+	"moneyTitle": "Money",
+	"period": "For what period",
+	"total": {
+		"earned": "Earned",
+		"count": "Orders done",
+		"average": "Average bill",
+		"unpaid": "Not paid"
+	},
+	"percent": "{{value}}%",
+	"byDay": "By day",
+	"byMaster": "By master",
+	"planned": "All orders",
+	"done": "Done",
+	"testTitle": "Test after a repair",
+	"testHint": "The fridge spends a night on the bench: does it keep the cold",
+	"hours": "{{count}} h",
+	"fridge": "Fridge",
+	"passed": "Passed",
+	"model": "Model",
+	"order": "Order",
+	"replaced": "Replaced",
+	"replacedPart": "starting relay",
+	"average": "On average",
+	"perDay": "Use in a day",
+	"kilowatts": "{{value}} kWh",
+	"openAct": "Open the certificate",
+	"temperature": "Temperature inside",
+	"temperatureHint": "The norm is 2 to 6 °C",
+	"phase": {
+		"warm": "Warm",
+		"cooling": "Cooling",
+		"work": "In the norm",
+		"lost": "No link"
+	},
+	"power": "Power",
+	"watt": "W",
+	"act": "Test certificate",
+	"actText": "The fridge has worked for a night and keeps 3 to 5 °C.",
+	"actGuarantee": "The work and the part have a warranty of 6 months.",
+	"print": "Print",
+	"close": "Close"
+}
