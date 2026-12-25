@@ -254,7 +254,7 @@ Several components switch by the width of the viewport and not by the layout mod
 
 - **Pickers don't open from the keyboard. Checked** for date, time and duration: Enter, Space and the arrow down do nothing. The trigger is a read-only `<input>` (`DatePicker.tsx:188-197`) that opens on click only; Enter and Space on an `<input type="text">` make no click, and neither `Input` nor `pickers/` has a key handler. The comment at `PickerWrapper.tsx:77` claims the opposite. This concerns date, time, date-time, duration and range.
 - **On a desktop a click on the calendar icon or the chevron doesn't open the picker. Checked** for date, time and duration: the handler is on the `<input>`, and the icons are its siblings above it with no `pointer-events-none` (`Input.tsx:181-211`). On a phone the wrapper catches it.
-- **Invisible focus:** `Switch`, the country of `PhoneInput`, the handle of the bottom nav.
+- **Invisible focus:** `Switch`, the country of `PhoneInput`, the handle of the bottom nav; and, found on 2026-12-25 by comparing shots, `Checkbox` and `Radio`: their `peer-focus-visible` stands inside a wrapper and never works.
 - `SegmentedControl` is a `radiogroup` without arrows, each segment a tab stop; so are the options of time, duration and color (`TimePicker` with its default step of 5: 24 + 12 = 36 stops).
 - The ⋯ menus are plain buttons without `role="menu"` or arrows; `LanguageToggle` has the role without the arrows.
 - `Select` has no Home, End or typeahead, doesn't move to the selected option on opening, and keeps an old query when reopened by the keyboard (`Select.tsx:381,396` go round `handleOpenChange`), against `docs/components/select.md:169`.
