@@ -66,7 +66,7 @@ The sections are the rows of [the look of the kit](../../docs/research/look-of-t
 | 5. Touch | approved, 2026-12-25: three sizes of a control, 36, 44 and 52 px on a phone, 28, 36 and 44 on a desktop; on a phone a small one answers in 44, and the days of a calendar, segments and rows with a checkbox are 44. Found after it, and approved with section 6: a tablet takes the sizes of a phone in both orientations |
 | 6. Rows | approved, 2026-12-25: 36 px by default on a desktop, 48 on a tablet, a list on a phone, as before; a product can still turn `standard` on |
 | 7. Statuses | approved, 2026-12-25: five tones, `info`, `warning`, `error`, `success` and `neutral`, the same for a badge and a message, apart from the color of a product; a red of its own for the number on an icon, the same in both themes. After their question a tone is named by its meaning, and not by an example of a status, as "done" was; which status takes which tone is for the product to say |
-| 8. Side panel | waits |
+| 8. Side panel | approved, 2026-12-25: it lies on the ground without a border; the active item is raised, with the color on its icon only, and a stroke marks the active tab; the header of a workspace is a quiet label, a hairline in the collapsed panel; 14 and 13 px; `aria-current` on the active item. With one correction, for the whole kit and made a rule at their word: the cursor always says what will happen, [rule 11](../../docs/kit/making-a-component.md#the-prohibitions). The sketch follows it; in the code of the kit twelve components don't yet, row 8 of the analysis names them |
 | 9. Focus | waits |
 | 10. Disabled | waits |
 | 11. Floating panels | waits |
