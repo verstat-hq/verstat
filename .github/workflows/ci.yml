@@ -16,6 +16,22 @@ jobs:
   gate:
     name: The gate
     runs-on: ubuntu-latest
+    # The tests of @verstat/server run on a real PostgreSQL. It lives as long as the job and holds
+    # nothing but their tables, so it asks for no password.
+    services:
+      postgres:
+        # The image is pinned to its digest; the comment names the tag.
+        image: postgres@sha256:e3d24f6906d0760bf4da0dae872415391ededefad23fd471c47dc53b0ddf3c42 # 18.6
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        # Over TCP: while the image prepares the database, it answers through the socket alone.
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U postgres"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 30
     steps:
       # Actions are pinned to commit SHAs; the comment names the release.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -38,3 +54,5 @@ jobs:
       # it builds the verstat command and runs `verstat gate` — verstat check, the check, test and
       # build scripts, and gate.commands of verstat.config.json.
       - run: .githooks/pre-push
+        env:
+          TEST_DATABASE_URL: postgres://postgres@localhost:5432/postgres
