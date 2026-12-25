@@ -5,7 +5,7 @@
 		"own": {
 			"title": "Your own server",
 			"lead": "One call, when the application starts, before its first request:",
-			"order": "The order in which files are loaded doesn't matter: a collection takes the client at the moment of a request. `onUnauthorized` is called on a 401, sometimes more than once, so its second call has to do nothing.",
+			"order": "The order in which files are loaded doesn't matter: a collection takes the client at the moment of a request. `onUnauthorized` is called on a 401, once for an answer. Several requests may be refused at a time, so its second call has to do nothing.",
 			"asks": "The session is a cookie, which goes with every request. The server has to:",
 			"success": "answer every success with `{ data, meta }`, a deletion too: `{ data: { success: true }, meta: {} }`, and not an empty 204;",
 			"refusal": "answer every refusal with `{ error: { code, message, details } }`. A page of a proxy in its place is understood by its status;",

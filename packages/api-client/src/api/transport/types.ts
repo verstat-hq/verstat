@@ -9,7 +9,10 @@ export interface RequestOptions {
 /** The settings of `FetchApiClient`. */
 export interface ApiClientOptions {
 	baseUrl: string;
-	/** Called on a 401, such as to end the session in the application. */
+	/**
+	 * Called on a 401, once for an answer, such as to end the session in the application. Several
+	 * requests refused at a time call it several times.
+	 */
 	onUnauthorized?: () => void;
 }
 

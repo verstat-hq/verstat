@@ -39,7 +39,7 @@ The order in which files are loaded doesn't matter: a collection takes the clien
 - answer a refusal with `{ error: { code, message, details } }`: `node_modules/@verstat/contract/docs/errors.md`. A page of a proxy in its place is understood by its status;
 - on another address than the application, allow it by CORS: its exact address in `Access-Control-Allow-Origin`, `Access-Control-Allow-Credentials: true`, the header `Content-Type`, and the methods, `QUERY` among them.
 
-**`onUnauthorized`** is called on a 401. It may be called more than once, for several requests refused at a time and even for one answer, so write it so that the second call does nothing.
+**`onUnauthorized`** is called on a 401, once for an answer. A screen often sends several requests at a time, and all of them are refused, so write it so that the second call does nothing.
 
 ## A foreign API
 

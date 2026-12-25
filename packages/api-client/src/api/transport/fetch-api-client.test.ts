@@ -1,12 +1,6 @@
+import { ErrorCode } from "@verstat/contract";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { FetchApiClient } from "./fetch-api-client.js";
-
-/**
- * What a reading by the method `QUERY` sends to the network.
- *
- * It is the request that is checked, and not the answer: the header and the body are an agreement
- * with the server, and without the header it may check an empty object in silence.
- */
 
 function stubFetch() {
 	const fetchMock = vi.fn(
@@ -29,6 +23,12 @@ afterEach(() => {
 	vi.unstubAllGlobals();
 });
 
+/**
+ * What a reading by the method `QUERY` sends to the network.
+ *
+ * It is the request that is checked, and not the answer: the header and the body are an agreement
+ * with the server, and without the header it may check an empty object in silence.
+ */
 describe("FetchApiClient.query", () => {
 	const client = new FetchApiClient({ baseUrl: "http://api.test/" });
 
@@ -53,5 +53,49 @@ describe("FetchApiClient.query", () => {
 		const { init } = sent(fetchMock);
 		expect(init.body).toBe("{}");
 		expect(init.headers).toMatchObject({ "Content-Type": "application/json" });
+	});
+});
+
+describe("onUnauthorized", () => {
+	function refuse(answer: () => Response) {
+		vi.stubGlobal("fetch", async () => answer());
+		const onUnauthorized = vi.fn();
+		const client = new FetchApiClient({ baseUrl: "http://api.test", onUnauthorized });
+		return { client, onUnauthorized };
+	}
+	const envelope = () =>
+		new Response(JSON.stringify({ error: { code: ErrorCode.Unauthorized, message: "No" } }), {
+			status: 401,
+		});
+	const page = () => new Response("<!doctype html>", { status: 401 });
+
+	it.each([
+		["a refusal of the contract", envelope],
+		["a page of a proxy", page],
+	])("is called once for one answer: %s", async (_, answer) => {
+		const { client, onUnauthorized } = refuse(answer);
+
+		await expect(client.get("/api/orders")).rejects.toMatchObject({
+			code: ErrorCode.Unauthorized,
+			status: 401,
+		});
+
+		expect(onUnauthorized).toHaveBeenCalledTimes(1);
+	});
+
+	it("is called for each of the requests refused at a time", async () => {
+		const { client, onUnauthorized } = refuse(envelope);
+
+		await Promise.allSettled([client.get("/api/orders"), client.get("/api/services")]);
+
+		expect(onUnauthorized).toHaveBeenCalledTimes(2);
+	});
+
+	it("isn't called for another refusal", async () => {
+		const { client, onUnauthorized } = refuse(() => new Response("", { status: 403 }));
+
+		await expect(client.get("/api/orders")).rejects.toMatchObject({ code: ErrorCode.Forbidden });
+
+		expect(onUnauthorized).not.toHaveBeenCalled();
 	});
 });

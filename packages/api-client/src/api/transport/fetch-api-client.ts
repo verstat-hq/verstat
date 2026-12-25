@@ -92,12 +92,12 @@ export class FetchApiClient implements ApiClient {
 		let response: Response | undefined;
 		try {
 			response = await fetch(url, { credentials: "include", ...init });
-			if (!response.ok) {
-				throw await normalizeApiError(null, response, this.options.onUnauthorized);
-			}
-			return (await response.json()) as ApiResponse<T>;
+			if (response.ok) return (await response.json()) as ApiResponse<T>;
 		} catch (err) {
-			throw await normalizeApiError(err, response, this.options.onUnauthorized);
+			throw await normalizeApiError(err, response);
 		}
+		// Past the `try`, or the refusal would be caught above and brought to the form twice, with two
+		// calls of `onUnauthorized` for one answer.
+		throw await normalizeApiError(null, response, this.options.onUnauthorized);
 	}
 }
