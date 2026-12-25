@@ -52,10 +52,20 @@ The maintainer accepted the package, its name and its arrangement on 2026-12-25,
 - **Whose the data are, the project says,** by `PlaceOf`: a hook that gives the owner, and the start of the address. The package has no list of owners. A place that comes with a package, such as that of a tenant, comes with the package of tenants.
 - **The hooks bring an error to one form,** by `normalizeApiError`, for a reading and for a writing. From there on the rules are one: an error of validation goes to the controls of a form, a cancelled request nowhere, and any other to the state and to the channel.
 - **The answer of a writing isn't put into the state,** and nothing is read again by itself: whoever shows the data reads them. One record says nothing of the others, nor whether it still fits the filter. It costs one more request, and removes a whole kind of difference between a screen and a server.
-- **Nothing of its public API changed at the move,** by the rule of [0040](0040-moving-values-and-i18n.md), but one name: `setApiErrorHandler` isn't exported. Nobody called it from the outside, and `configureApiClient` sets the handler: an application has one place for one setting. Held as for the contract ([0065](0065-moving-the-contract.md)): both sources were built by one compiler with the comments left out, and the `.d.ts` came out the same but for that name; and every case of the tests moved, and is counted.
+- **Nothing of its public API changed at the move,** by the rule of [0040](0040-moving-values-and-i18n.md), but one name: `setApiErrorHandler` isn't exported. Nobody called it from the outside, and `configureApiClient` sets the handler: an application has one place for one setting. Held as for the contract ([0065](0065-moving-the-contract.md)): both sources were built by one compiler with the comments left out, and the `.d.ts` came out the same but for that name; and every case of the tests moved, and is counted. What changed after the comparison: [settled before it is published](#settled-before-it-is-published).
 - **`exactOptionalPropertyTypes` is off in the package,** as in the kit: its layers hand `{ signal: options?.signal }` on, and `fetch` takes an `undefined` there.
 - **It has no digest yet.** Which rules it gives a project is the maintainer's decision; until it is made, its documents say how it is used.
 - **It is private** until the maintainer decides to publish it: [the first publication of a package](../releasing.md#the-first-publication-of-a-package).
+
+### Settled before it is published
+
+Found while the package was moved and documented. After a publication most of these would be breaking changes, as a project comes to rely on a code or on a call.
+
+- **One answer, one call of `onUnauthorized`.** A refusal was brought to one form twice, with a call each time. Several requests refused at a time still give several calls, since each is an answer of its own.
+- **What was thrown stays in `cause`.** A `TypeError` in the code of an application can't be told from that of a broken `fetch`, so it keeps the code `NETWORK_ERROR`; but the exception isn't lost, and its stack leads to the mistake.
+- **The codes of the network say what happened.** A `TimeoutError`, such as from `AbortSignal.timeout()`, is `TIMEOUT`, and may be tried again. A success whose body isn't JSON is `BAD_RESPONSE`, and a connection that broke off in the middle of a body is `NETWORK_ERROR`: all three were `INTERNAL_ERROR`. The code goes by the name of the exception and not by the client, so a client of a project gets the same. The price is the same as for `TypeError`: a `JSON.parse` that fails in the code of an application is a `BAD_RESPONSE` too.
+- **`useResetOnKeyChange` is public.** The records of one owner are never drawn under another, and a method of a project over `useReadRunner` couldn't promise that: an effect, the only means it had, clears a frame late.
+- **An empty 204 stays a failure.** The contract asks for JSON in every success, a deletion too.
 
 ## Consequences
 
