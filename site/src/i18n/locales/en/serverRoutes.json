@@ -6,13 +6,13 @@
 			"title": "The application",
 			"lead": "`createApi` puts everything that has to stand before the routes, in the right order. A middleware of Hono acts only on what comes after it, so a guard put one line lower would leave a route open, and nothing would tell of it.",
 			"closed": "Everything under `/api` is closed. A route that nobody opened answers 401, and doesn't leak. A route outside `/api` isn't guarded.",
-			"open": "`open` names the addresses that answer without sign-in: one, `/api/health`, or all under one, `/api/schedule/*`.",
+			"open": "`open` goes with the guard, and names the addresses it doesn't stand on: one, `/api/health`, or all under one, `/api/schedule/*`.",
 			"none": "Without `auth` the code doesn't compile. A server that is open to everybody says so: `auth: \"none\"`.",
 			"type": "`AppType` holds every address with its body and its answer, for the client of Hono, `hc`."
 		},
 		"signIn": {
-			"title": "Sign-in",
-			"lead": "The guard is a middleware of the project. What it checks — a cookie, a token, an answer of another server — is its own matter: the package only asks it to let in or to refuse.",
+			"title": "The place for a sign-in",
+			"lead": "The package has no sign-in: `auth` is the place where a project plugs one in. The guard is its middleware, and what it checks — a cookie, a token, an answer of another server — is its own matter: the package only asks it to let in or to refuse.",
 			"permissions": "It puts into the context who has come, and the list of their permissions, `permissions`. `requirePermission` reads that list, and refuses when there is none."
 		},
 		"resource": {
@@ -27,7 +27,7 @@
 			"title": "What a request goes through",
 			"cors": "CORS, for the front end on another address.",
 			"site": "The guard against foreign sites: a change that a browser sends from another site gets a 403.",
-			"session": "Sign-in: without it, `UNAUTHORIZED`.",
+			"session": "The guard of the project's sign-in: whoever isn't signed in gets `UNAUTHORIZED`.",
 			"permission": "The permission: without it, `FORBIDDEN`. The code asks for a permission, and never for a role.",
 			"validation": "The check of the body by a schema of the model: `VALIDATION_ERROR`, with a code for each field.",
 			"who": "The first three are put by `createApi`, and the last two are written in the routes."

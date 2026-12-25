@@ -1,12 +1,12 @@
 ---
 type: guide
-description: The frame of an API by createApi — what it puts before the routes and in what order, a server with sign-in and the addresses open without it, a server open to everybody, the trusted origins of a front end, the address of a collection from its model, the check of a request by validate, the way a list is read, the type of the application for the client of Hono, a server behind a proxy, a limit of requests, and an API put together without createApi. Read before you make an application, plug sign-in into it, or mount a route.
+description: The frame of an API by createApi — what it puts before the routes and in what order, auth and open, the place where a project plugs in a sign-in that the package doesn't have, a server open to everybody, the trusted origins of a front end, the address of a collection from its model, the check of a request by validate, the way a list is read, the type of the application for the client of Hono, a server behind a proxy, a limit of requests, and an API put together without createApi. Read before you make an application, plug a sign-in into it, or mount a route.
 related: [node_modules/@verstat/server/docs/server.md, node_modules/@verstat/server/docs/access.md, node_modules/@verstat/server/docs/errors.md, node_modules/@verstat/contract/docs/models.md]
 ---
 
 # The frame of an API
 
-`createApi` makes an application of Hono with everything that has to stand before the routes. The routes are added after it, by a chain of `.route()`.
+`createApi` makes an application of Hono with everything that has to stand before the routes. The routes are added after it, by a chain of `.route()`. Here with a sign-in of the project plugged in:
 
 ```ts
 export const createApp = (db: ServerDb) =>
@@ -24,18 +24,20 @@ What it puts there, in this order, for every address of `/api/*`:
 
 1. CORS for the trusted origins, with the cookie of a session and the method `QUERY`.
 2. The guard against foreign sites: a request that changes something, sent by a browser from another site or from a neighboring subdomain, gets a 403. A cookie with `SameSite=Lax` isn't enough by itself, since all the subdomains of a domain are one site for it.
-3. Sign-in, but for its own routes and the addresses of `open`.
+3. The guard that the project gives in `auth`, but for the routes of its sign-in and the addresses of `open`.
 
 Whatever is thrown becomes an answer in the form of the contract, and an unknown address answers `ROUTE_NOT_FOUND`: `node_modules/@verstat/server/docs/errors.md`.
 
-The order is the reason for the function. A middleware of Hono acts only on what is mounted after it, so a guard put after a route leaves the route open, and nothing tells of it. **Only `/api/*` is guarded:** a route mounted outside it, such as `/files`, is open.
+**The order is the reason for the function: don't put it together by hand.** A middleware of Hono acts only on what is mounted after it, so a guard put after a route leaves the route open, and nothing tells of it: no error of the build, and no failed test. **Only `/api/*` is guarded:** a route mounted outside it, such as `/files`, is open.
 
-## Sign-in
+## The place for a sign-in
 
-`auth` has to be given: an open server is a decision, and not a setting forgotten.
+The package has no sign-in: no people, no passwords, no sessions. `auth` is the place where a project plugs one in, written by itself or taken from another package, and `createApi` only puts it where it belongs. It has to be given, one way or the other: an open server is a decision, and not a setting forgotten.
 
-- **`guard`** — a middleware of the project that lets in whoever is signed in, puts into the context who it is, and throws `UNAUTHORIZED` for the rest. What it checks — a cookie of a session, a token, an answer of another server — is its own matter.
-- **`routes`** — the routes of sign-in, mounted at `/api/auth`. The guard doesn't stand on them, or nobody could sign in; a route there that needs a signed-in person checks it itself. Leave `routes` out where another server signs people in.
+- **`guard`** — a middleware that lets in whoever is signed in, puts into the context who it is, and throws `UNAUTHORIZED` for the rest. What it checks — a cookie of a session, a token, an answer of another server — is its own matter.
+- **`routes`** — the routes of that sign-in, mounted at `/api/auth`. The guard doesn't stand on them, or nobody could sign in; a route there that needs a signed-in person checks it itself. Leave `routes` out where another server signs people in.
+
+Such a guard, over the sessions of the project:
 
 ```ts
 // src/guard.ts
@@ -59,9 +61,9 @@ export const guard = createMiddleware<PersonEnv>(async (c, next) => {
 
 A route that reads the context names its type: `new Hono<PersonEnv>()`.
 
-**`open`** lists the addresses that answer without sign-in: one address, `"/api/health"`, or all under one, `"/api/schedule/*"`, itself included. An address that isn't there is closed, so a line forgotten gives a 401 and not a leak. Without sign-in an unknown address answers 401 as well: the server doesn't tell a stranger what it has.
+**`open`** goes with the guard, and lists the addresses that it doesn't stand on: one address, `"/api/health"`, or all under one, `"/api/schedule/*"`, itself included. An address that isn't there is closed, so a line forgotten gives a 401 and not a leak. To a stranger an unknown address answers 401 as well: the server doesn't tell them what it has.
 
-**`auth: "none"`** opens the server to everybody who reaches it. `open` doesn't compile then.
+**`auth: "none"`** says that nothing is plugged in: the server answers everybody who reaches it. `open` doesn't compile then.
 
 ## The trusted origins
 
@@ -79,8 +81,8 @@ Hono infers the type of the application from the path, so `base` has to be a lit
 
 `validate(target, schema)` checks a part of a request by a schema of zod: `"json"`, `"query"`, `"param"`, `"form"`, `"header"` or `"cookie"`. The handler gets the checked value by `c.req.valid(target)`: with the defaults filled in, and without the fields that the schema doesn't know. A refusal is a `VALIDATION_ERROR` with a code for each field.
 
-- Take the schemas from the model: `createSchema`, `patchSchema`, `querySchema`.
-- Read the body by `c.req.valid("json")` and not by `c.req.json()`: the second gives what came, unchecked.
+- Take the schemas from the model: `createSchema`, `patchSchema`, `querySchema`. A field that a person mustn't change, such as one of `managed` or the moment of the creation, isn't in them, so it is dropped before the handler.
+- Read the body by `c.req.valid("json")` and not by `c.req.json()`: the second gives what came, unchecked. A service doesn't check it again: whatever has the name of a column is written, and `{ "status": "paid" }` in the body becomes the status of the record.
 - A body of JSON needs `Content-Type: application/json`. Without it the body counts as empty, and every required field is refused.
 
 ## A list
@@ -128,6 +130,6 @@ new Hono().post("/login", createRateLimit({ limit: 10, windowMs: 60_000 }), sign
 
 ## Without `createApi`
 
-An application that is already put together, or one whose API doesn't live at `/api`, takes the parts themselves: `createApiCors(origins)`, `createCrossSiteGuard(origins)`, `createErrorHandler()` for `app.onError`, and `notFoundResponse` for `app.notFound`. Keep the order, and put the guard of sign-in before the routes. `API_METHODS` are the methods that CORS lets through.
+Only where `createApi` doesn't fit — an application that is already put together, or one whose API doesn't live at `/api` — take the parts themselves: `createApiCors(origins)`, `createCrossSiteGuard(origins)`, `createErrorHandler()` for `app.onError`, and `notFoundResponse` for `app.notFound`. Keep the order, put every guard before the routes, and hold it by a test: a request without a sign-in to each route gets a 401. `API_METHODS` are the methods that CORS lets through.
 
 `notFoundResponse(c)` is also the answer of a route that hides that there is something at the address, such as a public page by a key: it answers the same as an address that doesn't exist.

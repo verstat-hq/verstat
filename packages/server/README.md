@@ -2,7 +2,7 @@
 
 The base of a server in the [Verstat](https://github.com/verstat-hq/verstat) framework: records are stored in PostgreSQL and given through an API. It stands on [Hono](https://hono.dev) and [Drizzle](https://orm.drizzle.team), and hides neither.
 
-- `createApi` — an application of Hono with everything that has to stand before the routes, in the right order: CORS, the guard against foreign sites, sign-in, one form of errors. A route is closed unless its address is named as open.
+- `createApi` — an application of Hono with everything that has to stand before the routes, in the right order: CORS, the guard against foreign sites, a place for the sign-in of the project, one form of errors. With a sign-in plugged in, a route is closed unless its address is named as open.
 - `BaseRepository` and `BaseService` — the records of a table, always within those of one owner, and the operations over an entity: a list with filters, a record, a creation, a change, a deletion, soft or not. The entity is described by a model of `@verstat/contract`.
 - `RowsOf` — whose the records are: the person who signed in, a company, or whoever the project has. The package has no list of owners, and `sharedRows` is for records of nobody.
 - `runAtomic` — several statements together, all or none.

@@ -55,9 +55,10 @@ export interface PublicApiOptions extends ApiBaseOptions {
 }
 
 /**
- * The frame of an API: CORS, the guard against foreign sites, sign-in, one form of errors and the
- * answer to an unknown address. The routes of the project are added after it by a chain of
- * `.route()`, from which Hono infers the type of the application for its client.
+ * The frame of an API: CORS, the guard against foreign sites, the place for a sign-in, one form of
+ * errors and the answer to an unknown address. The sign-in itself is the project's: there is none
+ * here. The routes of the project are added after the frame by a chain of `.route()`, from which
+ * Hono infers the type of the application for its client.
  *
  * It is put together in one place for the sake of the order. A middleware acts only on what is
  * mounted after it, and a guard put after a route leaves the route open in silence: no error of a

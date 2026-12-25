@@ -49,7 +49,7 @@ People who use one product may see different things: the phone of a customer is 
 - **An interface that hides a button protects nothing:** the server checks everything by itself.
 
 > [!UNACCEPTED]
-> The base doesn't refuse a writing of a masked value, nor a filter by its field: `BaseService` has no part that does it, and `packages/server/docs/access.md` tells a project to do it by itself.
+> The base refuses none of the three. `BaseService` writes a masked value that a form sent back; `FilterConfig` isn't compared with the restricted fields of the model; and a broken uniqueness answers `IN_USE` whoever asks. `packages/server/docs/access.md` tells a project to hold them by itself.
 
 ## Consequences
 

@@ -37,7 +37,24 @@ new BaseRepository<typeof repairs, RepairQuery, PersonalOwner>(
 
 With `deletedAtColumn` a deletion sets `deletedAt` and `updatedAt`, and a record marked so is seen by no method: it isn't in a list, isn't found by its id, and can't be changed or deleted again. The columns have to be named so in the table of Drizzle.
 
-A query of its own is a method of a subclass. **Put the owner into it by yourself,** `this.rows.visible(owner)`: the conditions of the base aren't added to a query that the base doesn't build.
+### A query of your own
+
+It is a method of a subclass. **Put the owner into it by yourself,** `this.rows.visible(owner)`: the conditions of the base aren't added to a query that the base doesn't build, and one that forgot the owner gives away the records of everybody, with nothing to tell of it.
+
+```ts
+class RepairsRepository extends BaseRepository<typeof repairs, RepairQuery, PersonalOwner> {
+	async openCount(owner: PersonalOwner): Promise<number> {
+		return this.db.$count(
+			repairs,
+			and(this.rows.visible(owner), isNull(repairs.deletedAt), eq(repairs.status, "open")),
+		);
+	}
+}
+```
+
+- A table with a soft deletion needs its condition too, as here.
+- A creation of your own writes the owner in, `{ ...data, ...this.rows.stamp(owner) }`, and takes `d` as its first argument, like those of the base: "Several records at once", below.
+- The owner is in it for a shared table as well: `sharedRows` lets everything through, and the query stays right on the day the table gets an owner.
 
 ## The filters of a list
 
@@ -51,6 +68,7 @@ The parameters come from the `querySchema` of the model, already checked, and `F
 | `search` | the text of `search` anywhere in one of the columns, whatever the case; `%` and `_` are plain characters |
 
 - `dateRange` and `overlap` work only with **both** bounds: with one of them there is no condition at all, and the list comes whole. Make both required in the `query` of the model.
+- Don't name the column of a field that the model declares `restricted`: a list that can be searched by it tells the hidden value by trial. `node_modules/@verstat/server/docs/access.md`.
 - The bounds are moments. For a column of a day, `date`, or for another rule write a method of your own.
 - There is no order and no pages: the rows come as PostgreSQL gives them. The front end sorts, or a method of your own does.
 
@@ -109,7 +127,7 @@ With `parentColumn`, `getById`, `patch` and `delete` take the id of the parent f
 
 ## Several records at once
 
-An operation of the base is one statement. When several have to be written all together or not at all, make a unit of work by `runAtomic`:
+An operation of the base is one statement. When one action saves several records, they have to be written all together or not at all: one after another, a failure in the middle leaves half of them. Make a unit of work by `runAtomic`:
 
 ```ts
 async createWithParts(owner: PersonalOwner, data: NewRepair, parts: NewPart[]) {

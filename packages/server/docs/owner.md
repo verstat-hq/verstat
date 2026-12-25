@@ -37,7 +37,7 @@ It can't be left out: a repository without it doesn't compile. The type of the o
 
 ## From a request to a service
 
-The owner comes from the context, where the guard of sign-in has put it, and never from the body or the address alone:
+The owner comes from the context, where the guard that the project gave to `createApi` has put it, and never from the body or the address alone:
 
 ```ts
 new Hono<PersonEnv>().get("/", async (c) =>
