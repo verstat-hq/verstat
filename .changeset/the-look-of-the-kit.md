@@ -24,14 +24,14 @@ A new look: a product gives one color and gets a palette in both themes, panels 
 
 1. Its palette: the CSS that sets `--md-*`, imported after `@verstat/ui/globals.css`.
 2. Its pages: search the class names for `bg-surface` on what fills the screen, such as a page of a login outside of `AppShell`.
-3. Blocks that stood out of a panel by their grey: search for `bg-surface-container-low` and `bg-surface-container-lowest`, with `hover:` too.
+3. Blocks that stood out of a panel by their grey, and rows under the pointer: search for `bg-surface-container-low`, `bg-surface-container-lowest` and `hover:bg-`.
 4. Panels with a border and a shadow at once: search for `shadow-elevation-` and for `border` beside it. In the palette, `--md-shadow-elevation-1` to `-5`: nothing reads them any more.
-5. Elements of its own as high as a control of the kit: search for `h-8`, `h-10` and `h-12`.
+5. Elements of its own as high as a control or a row of the kit: search for `h-8`, `h-10` and `h-12`.
 6. States written by hand: search for `focus-visible:`, `focus:ring`, `cursor-pointer` and `disabled:pointer-events-none`.
 7. A color of a role read in a script, by `getComputedStyle`.
 8. The browsers the application promises to support.
 9. Statuses: `<Badge` with `color`, and the dictionaries of statuses, `buildEnumOptions`. Messages: `<Alert`.
-10. Tables without `density`: `<Table`.
+10. Tables: `<Table`, those without `density`, and those that lie right on the page.
 11. The numbers of modules: `badge` in the items of the navigation.
 12. Tests that wait for a window to go, or press `Tab` through segments.
 
@@ -40,12 +40,12 @@ A new look: a product gives one color and gets a palette in both themes, panels 
 1. Show the user a screen of the application before and after, and settle with them three things: whether the browsers above are enough; the one color of the product; and whether it takes Onest or keeps its font.
 2. In the palette, set `--md-brand` to the main color of the product, on `:root`. Remove the roles that are now derived: `--md-primary`, `--md-secondary`, their pairs and containers, `--md-surface*`, `--md-on-surface*` and `--md-outline*`, in both themes. Keep what the brand asks for by its own value, and what doesn't follow the color: `--md-tertiary*` and the tones of a status. A palette left as it was keeps its colors, and its page stays the kit's `ground`, tinted by its `--md-primary`.
 3. To keep Nunito Sans: install `@fontsource-variable/nunito-sans`, import it, set `--font-sans: "Nunito Sans Variable", system-ui, sans-serif;` on `:root`, and its former weights in `@theme`: `--font-weight-medium: 500`, `--font-weight-semibold: 600`, `--font-weight-bold: 700`. An application with a font of its own sets the weights too, if its text looks too light.
-4. Make the ground of a page `bg-ground`. A card, a table or a form on it stays `bg-surface`.
+4. Make the ground of a page `bg-ground`. A card, a table or a form on it stays `bg-surface`. A `Table` right on the page is a white block with sharp corners now: put it into a panel, `<div className="overflow-hidden rounded-container bg-surface shadow-panel">`, with the height the table had.
 5. A grey block inside a panel becomes `bg-surface-container`, a row under the pointer `hover:bg-surface-hover`, a chosen one `bg-surface-selected`.
-6. Replace `shadow-elevation-1` by `shadow-panel`, `-2` and `-3` by `shadow-menu`, `-4` and `-5` by `shadow-window`, and remove the border beside them. A palette that sets the shadows of its own sets `--md-shadow-panel`, `--md-shadow-menu` and `--md-shadow-window` in place of `--md-shadow-elevation-*`, or drops them.
-7. Give what stands in one row with a control of the kit its height, `h-control`, or `h-control-sm` and `h-control-lg`, in place of `h-10`, `h-8` and `h-12`.
-8. Remove the focus, the cursor and the disabled look written by hand, where the kit's will do.
-9. A script that reads a derived role gets a color such as `oklch(0.957 0.004 258)`, not a hex: give it to a canvas or to CSS as it is, and don't parse it.
+6. Replace `shadow-elevation-1` by `shadow-panel`, `-2` and `-3` by `shadow-menu`, `-4` and `-5` by `shadow-window`, and remove the border beside them. A button of its own takes `shadow-control`, and nothing rises under the pointer: a `hover:shadow-*` goes. A palette that sets the shadows of its own sets `--md-shadow-panel`, `--md-shadow-menu` and `--md-shadow-window` in place of `--md-shadow-elevation-*`, or drops them; each begins with the edge of the thing, `0 0 0 1px var(--md-outline-variant)`, for the border beside it is gone.
+7. Give what stands in one row with a control of the kit its height, `h-control`, or `h-control-sm` and `h-control-lg`, in place of `h-10`, `h-8` and `h-12`. A row of a list of its own is as high as a row of the kit's table by `h-12 mouse:h-9`.
+8. Remove the focus, the cursor and the disabled look written by hand, where the kit's will do. The hand goes with `{...pressable(kind)}`: a button of its own without it has an arrow, so give it that first.
+9. A script that reads a derived role gets a color such as `oklch(0.957 0.004 258)`, not a hex: give it to a canvas or to CSS as it is, and don't parse it. One that read `--md-surface` for the color of the page reads `--md-ground`; one that read `--md-surface-container-low` for a grey reads `--md-surface-container`.
 10. Give each status its tone by its meaning, in the dictionary, `tone: "warning"` in place of `color: "text-warning"`, and pass it to the badge, `tone={status.tone}`. Which status means what is for the user to say, where the name of the status doesn't: ask once, with a list. A message of success or of a warning takes `variant="success"` or `"warning"`.
 11. Where rows of 48 px were chosen for a desktop on purpose, set `density="standard"`.
 12. Give `badgeTone: "signal"` to a module whose number calls to look, such as unread notifications.

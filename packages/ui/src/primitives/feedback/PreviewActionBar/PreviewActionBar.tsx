@@ -86,6 +86,7 @@ export function PreviewActionBar({ actions, onSelect }: PreviewActionBarProps): 
 							// the start" would take the menu beyond the border of the panel.
 							align="end"
 							sideOffset={4}
+							collisionPadding={8}
 							className={cn("z-[60] min-w-48", MENU_PANEL, MENU_ROWS)}
 						>
 							{hidden.map((action) => {

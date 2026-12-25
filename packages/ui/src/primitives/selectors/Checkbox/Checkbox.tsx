@@ -9,6 +9,8 @@ import {
 	CHOICE_LABEL,
 	CHOICE_LINE,
 	CHOICE_MARK,
+	CHOICE_MARK_PLACE,
+	CHOICE_TEXT,
 } from "../choice-variants.js";
 
 export interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> {
@@ -124,7 +126,7 @@ export function Checkbox({
 				className="sr-only"
 				{...props}
 			/>
-			<div className="flex items-center justify-center shrink-0 h-5 mt-0.5">
+			<div className={cn(CHOICE_MARK_PLACE, CHOICE_TEXT[size])}>
 				<div
 					aria-hidden="true"
 					className={cn(
@@ -167,9 +169,8 @@ export function Checkbox({
 						<span
 							className={cn(
 								CHOICE_LABEL,
-								size === "sm" && "text-caption",
-								size === "md" && "text-body",
-								size === "lg" && "text-base font-semibold",
+								CHOICE_TEXT[size],
+								size === "lg" && "font-semibold",
 								isChecked && "text-primary font-semibold",
 								hasCount && "flex items-baseline gap-2",
 							)}

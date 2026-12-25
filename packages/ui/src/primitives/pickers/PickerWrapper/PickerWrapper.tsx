@@ -169,6 +169,7 @@ export function PickerWrapper({
 			<PopoverContent
 				align="start"
 				sideOffset={6}
+				collisionPadding={8}
 				// A press on the icon of an open field closes the panel by the click. Taken for a press
 				// outside as well, it would close the panel first, and the click would open it again.
 				onInteractOutside={(event) => {

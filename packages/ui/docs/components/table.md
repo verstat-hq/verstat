@@ -150,6 +150,7 @@ interface ScrollState { direction: "up" | "down"; atStart: boolean }
 
 ## Behavior
 
+- **It has the ground of a panel, and no corners or edge of its own.** On the page, put it into a panel with a height, `<div className="h-full overflow-hidden rounded-container bg-surface shadow-panel">`: right on the page it is a white block with sharp corners.
 - **When the rows change, the scroll stays the same in pixels**; when the list got shorter, it is cut to the new length. The table doesn't know why the rows changed and shouldn't; back to the top only by `scrollToTop()`.
 - **When the heights change with the same data** — the density, or `lines` — the first record under the header and the stack of groups stays, with the same share of its height under the edge.
 - **When `insets.top` changes:** at the very start, the rows move and make room; away from the start, the scroll moves by the same amount, and the rows stay in place on the screen. A change of `insets.bottom` moves nothing.

@@ -662,6 +662,7 @@ function Select<T extends Record<string, unknown>>({
 					side="bottom"
 					align="start"
 					sideOffset={4}
+					collisionPadding={8}
 					onKeyDown={handleContentKeyDown}
 					className={cn("z-50", MENU_PANEL)}
 					style={{

@@ -427,6 +427,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
 						side="bottom"
 						align="start"
 						sideOffset={6}
+						collisionPadding={8}
 						className={cn("z-50 w-72", MENU_PANEL)}
 					>
 						{renderCountryList()}
