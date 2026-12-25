@@ -48,7 +48,7 @@ export const Chip = forwardRef<HTMLButtonElement, ChipProps>(
 		return (
 			<span
 				className={cn(
-					"inline-flex h-8 max-w-full shrink-0 items-center bg-primary-container/40 text-on-surface",
+					"inline-flex h-control-sm max-w-full shrink-0 items-center bg-primary-container/40 text-on-surface",
 					"ring-1 ring-primary/25 ring-inset",
 					radius,
 					className,
@@ -59,7 +59,7 @@ export const Chip = forwardRef<HTMLButtonElement, ChipProps>(
 					type="button"
 					{...pressable("item")}
 					className={cn(
-						"inline-flex h-full min-w-0 items-center gap-1.5 pl-2.5 text-[0.8125rem]",
+						"inline-flex h-full min-w-0 items-center gap-1.5 pl-2.5 text-caption",
 						onRemove ? "pr-0.5" : "pr-2.5",
 						radius,
 					)}

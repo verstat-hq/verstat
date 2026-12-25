@@ -236,7 +236,7 @@ export function RangeSlider({
 
 				<div
 					aria-hidden="true"
-					className="relative mx-2.5 h-4 text-on-surface-variant text-xs tabular-nums pointer-coarse:mx-3.5"
+					className="relative mx-2.5 h-4 text-on-surface-variant text-caption tabular-nums pointer-coarse:mx-3.5"
 				>
 					{ticks.map((tick, index) => (
 						<span
@@ -260,7 +260,7 @@ export function RangeSlider({
 			<div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2">
 				<label
 					htmlFor={`${id}-from`}
-					className="flex min-w-0 flex-col gap-1 text-on-surface-variant text-xs"
+					className="flex min-w-0 flex-col gap-1 text-on-surface-variant text-caption"
 				>
 					<span className="select-none">{t("rangeSlider.from")}</span>
 					<NumberInput
@@ -280,7 +280,7 @@ export function RangeSlider({
 				</span>
 				<label
 					htmlFor={`${id}-to`}
-					className="flex min-w-0 flex-col gap-1 text-on-surface-variant text-xs"
+					className="flex min-w-0 flex-col gap-1 text-on-surface-variant text-caption"
 				>
 					<span className="select-none">{t("rangeSlider.to")}</span>
 					<NumberInput

@@ -136,6 +136,7 @@ export function useDragOrder<T extends { id: string }>(
 			}
 			pointerY.current = null;
 			document.body.style.userSelect = "";
+			document.body.style.cursor = "";
 
 			const initial = items.map((item) => item.id);
 			if (commit && current && current.join() !== initial.join()) {
@@ -169,6 +170,8 @@ export function useDragOrder<T extends { id: string }>(
 				event.preventDefault();
 				event.currentTarget.setPointerCapture(event.pointerId);
 				document.body.style.userSelect = "none";
+				// The pointer leaves the handle for the rows it passes over, and the hand stays closed.
+				document.body.style.cursor = "grabbing";
 				pointerY.current = event.clientY;
 				setOrder(items.map((item) => item.id));
 				setDraggingId(id);
@@ -188,10 +191,13 @@ export function useDragOrder<T extends { id: string }>(
 					moveByKey(id, event.key === "ArrowUp" ? -1 : 1);
 				}
 			},
-			style: { touchAction: "none", cursor: disabled ? "default" : "grab" },
+			style: {
+				touchAction: "none",
+				cursor: disabled ? "not-allowed" : draggingId === id ? "grabbing" : "grab",
+			},
 			"data-vaul-no-drag": true,
 		}),
-		[disabled, items, tick, follow, finish, moveByKey],
+		[disabled, items, tick, follow, finish, moveByKey, draggingId],
 	);
 
 	const rowRef = useCallback(
@@ -207,6 +213,7 @@ export function useDragOrder<T extends { id: string }>(
 		() => () => {
 			if (frame.current !== null) cancelAnimationFrame(frame.current);
 			document.body.style.userSelect = "";
+			document.body.style.cursor = "";
 		},
 		[],
 	);

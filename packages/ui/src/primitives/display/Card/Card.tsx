@@ -145,6 +145,8 @@ const CardRoot = forwardRef<HTMLDivElement, CardProps>(
 					ref={ref}
 					// With asChild, the child itself, a link or a button, is what is pressed.
 					{...(interactive && pressable("card"))}
+					// By it a window learns that panels lie in it, and becomes their ground.
+					data-panel={variant === "elevated" || !variant ? "" : undefined}
 					className={cn(
 						cardVariants({ variant, padding }),
 						// The color changes under the pointer, not the shadow: a deeper one is that of a menu.
@@ -199,7 +201,7 @@ const CardHeader = forwardRef<HTMLDivElement, CardHeaderProps>(
 							{title}
 						</h3>
 					)}
-					{subtitle && <p className="text-sm text-on-surface-variant truncate">{subtitle}</p>}
+					{subtitle && <p className="text-body text-on-surface-variant truncate">{subtitle}</p>}
 					{children}
 				</div>
 
@@ -218,7 +220,7 @@ CardHeader.displayName = "CardHeader";
 interface CardContentProps extends React.HTMLAttributes<HTMLDivElement> {}
 
 const CardContent = forwardRef<HTMLDivElement, CardContentProps>(({ className, ...props }, ref) => (
-	<div ref={ref} className={cn("text-sm text-on-surface-variant", className)} {...props} />
+	<div ref={ref} className={cn("text-body text-on-surface-variant", className)} {...props} />
 ));
 
 CardContent.displayName = "CardContent";

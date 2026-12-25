@@ -153,6 +153,7 @@ export function CheckboxGroupInner<T extends Record<string, unknown> = Record<st
 		<div
 			id={groupId}
 			role="group"
+			aria-labelledby={formFieldCtx?.labelId}
 			aria-disabled={effectiveDisabled}
 			// A group takes no `aria-required`: the asterisk of the label describes it instead.
 			aria-describedby={

@@ -1,6 +1,5 @@
 import { useTranslation } from "@verstat/i18n";
 import { cva, type VariantProps } from "class-variance-authority";
-import { X } from "lucide-react";
 import {
 	type ChangeEvent,
 	forwardRef,
@@ -11,22 +10,22 @@ import {
 	useRef,
 	useState,
 } from "react";
-import { pressable } from "../../../press/index.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
+import { ClearButton } from "../ClearButton.js";
 import {
 	FormField,
 	type FormFieldProps,
 	formatErrorMessage,
 	useFormField,
 } from "../FormField/index.js";
-import { FIELD_BOX, FIELD_VARIANTS } from "../field-variants.js";
+import { FIELD_BOX, FIELD_PLACEHOLDER, FIELD_VARIANTS } from "../field-variants.js";
 
 /* ================================
  * The CVA styles of Textarea
  * ================================ */
 export const textareaVariants = cva(
-	cn(FIELD_BOX, "resize-none overflow-hidden placeholder:text-on-surface-variant/60"),
+	cn(FIELD_BOX, "resize-none overflow-hidden", FIELD_PLACEHOLDER),
 	{
 		variants: {
 			variant: FIELD_VARIANTS,
@@ -244,16 +243,12 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
 		};
 
 		const clearButton = clearable && !effectiveDisabled && !props.readOnly && hasValue && (
-			<button
-				type="button"
-				{...pressable("button")}
+			<ClearButton
+				label={t("input.clear")}
 				onClick={handleClear}
-				className="absolute right-2 top-2 flex h-5 w-5 shrink-0 items-center justify-center rounded-pill bg-surface-container-highest text-on-surface-variant hover:bg-outline-variant hover:text-on-surface transition-colors"
-				title={t("input.clear")}
 				tabIndex={-1}
-			>
-				<X className="h-3.5 w-3.5" />
-			</button>
+				className="absolute top-2 right-2"
+			/>
 		);
 
 		// The text area itself
@@ -281,7 +276,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
 				{/* The counter of characters under the field, if it is on */}
 				{effectiveShowCharCount && (
 					<div className="flex justify-end pt-1 px-1">
-						<span className="text-[11px] font-mono text-on-surface-variant/70 select-none">
+						<span className="select-none text-counter font-medium text-on-surface-variant tabular-nums">
 							{charCount}
 							{maxLength !== undefined ? ` / ${maxLength}` : ""}
 						</span>

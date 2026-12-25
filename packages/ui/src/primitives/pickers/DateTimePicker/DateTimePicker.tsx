@@ -9,13 +9,13 @@ import {
 	zonedWallTimeToUtc,
 } from "@verstat/values";
 import { endOfDay } from "date-fns";
-import { CalendarClock, ChevronDown, XCircle } from "lucide-react";
+import { CalendarClock, ChevronDown } from "lucide-react";
 import type React from "react";
 import { useId, useMemo, useState } from "react";
-import { pressable } from "../../../press/index.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
 import { DateFormatterProvider, useDateFormatter } from "../../../utils/use-date-formatter.js";
+import { ClearButton } from "../../controls/ClearButton.js";
 import { FormField, type FormFieldProps, useFormField } from "../../controls/FormField/index.js";
 import { Input } from "../../controls/Input/index.js";
 import { CalendarGrid } from "../CalendarGrid/index.js";
@@ -189,7 +189,7 @@ export function DateTimePicker({
 	const renderContent = () => (
 		<div className="w-full flex flex-col sm:flex-row gap-4 items-center sm:items-start">
 			{/* The grid of the date */}
-			<div className="w-full sm:w-auto shrink-0 border-b sm:border-b-0 sm:border-r border-outline-variant/40 pb-4 sm:pb-0 sm:pr-4 flex justify-center">
+			<div className="w-full sm:w-auto shrink-0 border-b sm:border-b-0 sm:border-r pb-4 sm:pb-0 sm:pr-4 flex justify-center">
 				<CalendarGrid
 					mode="single"
 					selected={draftDate}
@@ -217,7 +217,7 @@ export function DateTimePicker({
 
 			{/* The time of day */}
 			<div className="w-full sm:w-auto flex flex-col items-center sm:items-start gap-2 pt-1">
-				<span className="text-xs font-semibold text-on-surface-variant text-center sm:text-left">
+				<span className="font-semibold text-caption text-on-surface-variant text-center sm:text-left">
 					{timePickerLabel}
 				</span>
 				<TimePicker
@@ -266,21 +266,13 @@ export function DateTimePicker({
 			value={formattedText}
 			placeholder={placeholder}
 			onClick={() => !disabled && handleOpenChange(true)}
-			leadingIcon={<CalendarClock className="w-4 h-4 text-on-surface-variant" />}
+			leadingIcon={<CalendarClock className="size-4 text-on-surface-variant" />}
 			trailingIcon={
 				// A button inside the field answers by itself: the field being disabled doesn't stop it.
 				clearable && value && !disabled ? (
-					<button
-						type="button"
-						{...pressable("button")}
-						onClick={handleClear}
-						className="p-1 rounded-pill text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
-						aria-label={t("dateTimePicker.clear")}
-					>
-						<XCircle className="w-4 h-4" />
-					</button>
+					<ClearButton label={t("dateTimePicker.clear")} onClick={handleClear} />
 				) : (
-					<ChevronDown className="w-4 h-4 text-on-surface-variant" />
+					<ChevronDown className="size-4 text-on-surface-variant" />
 				)
 			}
 			className={cn("cursor-pointer select-none", className)}

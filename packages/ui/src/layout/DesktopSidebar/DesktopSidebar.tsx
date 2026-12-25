@@ -3,6 +3,8 @@ import { ChevronRight, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { type ComponentType, type ReactNode, useEffect, useState } from "react";
 import { brandStorageKey } from "../../brand/brand.js";
 import { pressable } from "../../press/index.js";
+import { QUIET_BUTTON, QUIET_BUTTON_TEXT } from "../../primitives/actions/quiet-button.js";
+import { COUNT_TEXT, IconCount } from "../../primitives/display/Count/index.js";
 import { Logo } from "../../primitives/display/Logo/index.js";
 import { cn } from "../../utils/cn.js";
 import { isFilled, renderSlot } from "../slot.js";
@@ -19,6 +21,11 @@ export interface NavModuleItem {
 	icon: ComponentType<{ className?: string }>;
 	tabs?: NavTabItem[];
 	badge?: string | number;
+	/**
+	 * What the number says: `count`, the default, only counts; `signal` calls to look, and is red
+	 * wherever it stands, such as the new messages.
+	 */
+	badgeTone?: "count" | "signal";
 }
 
 export interface NavWorkspaceItem {
@@ -171,7 +178,7 @@ export function DesktopSidebar({
 				<div className="flex-1" />
 			) : (
 				<div className="flex-1 overflow-y-auto p-3 space-y-2">
-					{workspaces.map((workspace) => {
+					{workspaces.map((workspace, index) => {
 						const WsIcon = workspace.icon;
 						const isWsActive = workspace.id === activeWorkspaceId;
 						// With one workspace the level is degenerate: there is no header, and nothing for the
@@ -183,51 +190,39 @@ export function DesktopSidebar({
 
 						return (
 							<div key={workspace.id} className="space-y-1">
-								{/* The header of the workspace: it folds the accordion and navigates nowhere */}
-								{isWorkspaceLevelShown && (
+								{/* The header of the workspace: it folds the accordion and navigates nowhere. In the
+								    rail there is no room for its name and nothing to fold: a hairline sets one
+								    workspace apart from another. */}
+								{isWorkspaceLevelShown && isCollapsed && index > 0 && (
+									<hr aria-label={workspace.label} className="mx-2 my-2.5 border-0 border-t" />
+								)}
+								{isWorkspaceLevelShown && !isCollapsed && (
 									<button
 										type="button"
 										{...pressable("item")}
-										onClick={() => {
-											toggleWorkspaceAccordion(workspace.id);
-										}}
-										title={isCollapsed ? workspace.label : undefined}
-										className={cn(
-											"flex w-full items-center justify-between rounded-control px-3 py-2 text-xs font-extrabold uppercase tracking-wider transition-colors select-none",
-											isWsActive
-												? "text-primary bg-primary-container/40"
-												: "text-on-surface-variant hover:bg-surface-container-high",
-											isCollapsed && "justify-center px-0 py-2.5",
-										)}
+										onClick={() => toggleWorkspaceAccordion(workspace.id)}
+										aria-expanded={isAccordionOpen}
+										className="flex min-h-control w-full select-none items-center gap-2 rounded-control px-3 text-left font-semibold text-caption text-on-surface-variant transition-colors hover:bg-surface-container-high"
 									>
-										<div className="flex items-center gap-2 truncate">
-											{WsIcon && <WsIcon className="h-4 w-4 shrink-0 text-primary" />}
-											{!isCollapsed && <span className="truncate">{workspace.label}</span>}
-										</div>
-										{!isCollapsed && (
-											<ChevronRight
-												className={cn(
-													"h-3.5 w-3.5 transition-transform duration-200 shrink-0",
-													isAccordionOpen && "rotate-90",
-												)}
-											/>
-										)}
+										{WsIcon && <WsIcon className="size-4 shrink-0" />}
+										<span className="min-w-0 flex-1 truncate">{workspace.label}</span>
+										<ChevronRight
+											className={cn(
+												"size-3.5 shrink-0 transition-transform duration-near ease-enter",
+												isAccordionOpen && "rotate-90",
+											)}
+										/>
 									</button>
 								)}
 
 								{/* The modules inside the accordion of the workspace */}
 								{(isAccordionOpen || isCollapsed) && (
-									<div
-										className={cn(
-											"space-y-1",
-											!isCollapsed &&
-												isWorkspaceLevelShown &&
-												"pl-2 border-l border-outline-variant/50 ml-3",
-										)}
-									>
+									<div className="space-y-0.5">
 										{workspace.modules.map((module) => {
 											const Icon = module.icon;
 											const isActiveModule = isWsActive && module.id === activeModuleId;
+											const activeTab =
+												isActiveModule && module.tabs?.some((tab) => tab.id === activeTabId);
 
 											return (
 												<div key={module.id} className="space-y-1">
@@ -239,35 +234,29 @@ export function DesktopSidebar({
 															onSelectModule?.(workspace.id, module.id, module.tabs?.[0]?.id);
 														}}
 														title={isCollapsed ? module.label : undefined}
+														// The page itself is the tab, where the module has one open.
+														aria-current={
+															isActiveModule ? (activeTab ? "true" : "page") : undefined
+														}
 														className={cn(
-															"flex w-full items-center rounded-control px-3 py-2 text-sm font-medium transition-colors group relative",
-															isCollapsed ? "justify-center" : "justify-between",
+															"flex h-control w-full items-center gap-3 rounded-control text-body transition-colors",
+															isCollapsed ? "justify-center" : "px-3",
 															isActiveModule
-																? "bg-primary text-on-primary shadow-xs font-semibold"
-																: "text-on-surface hover:bg-surface-container-high",
+																? "bg-raised font-semibold text-on-surface shadow-panel"
+																: "font-medium text-on-surface hover:bg-surface-container-high",
 														)}
 													>
-														<div className="flex items-center gap-3 truncate">
-															<Icon className="h-4 w-4 shrink-0" />
-															{!isCollapsed && (
-																<span className="truncate text-xs font-semibold">
-																	{module.label}
-																</span>
-															)}
-														</div>
-
+														<Icon
+															className={cn("size-4 shrink-0", isActiveModule && "text-primary")}
+														/>
+														{!isCollapsed && (
+															<span className="min-w-0 flex-1 truncate text-left">
+																{module.label}
+															</span>
+														)}
 														{/* `Boolean`, not the count itself: React draws `0 && …` as a bare zero. */}
 														{!isCollapsed && Boolean(module.badge) && (
-															<span
-																className={cn(
-																	"rounded-compact px-2 py-0.5 text-[10px] font-bold",
-																	isActiveModule
-																		? "bg-on-primary/20 text-on-primary"
-																		: "bg-surface-container-highest text-on-surface-variant",
-																)}
-															>
-																{module.badge}
-															</span>
+															<NavBadge tone={module.badgeTone}>{module.badge}</NavBadge>
 														)}
 													</button>
 
@@ -276,7 +265,8 @@ export function DesktopSidebar({
 														isActiveModule &&
 														module.tabs &&
 														module.tabs.length > 0 && (
-															<div className="ml-6 space-y-1 border-l-2 border-primary/40 pl-2 my-1">
+															// A hairline ties the tabs to their module; a stroke on it marks the open one.
+															<div className="my-1 ml-5 space-y-0.5 border-l pl-2.25">
 																{module.tabs.map((tab) => {
 																	const isActiveTab = tab.id === activeTabId;
 																	return (
@@ -287,17 +277,16 @@ export function DesktopSidebar({
 																			onClick={() =>
 																				onSelectModule?.(workspace.id, module.id, tab.id)
 																			}
+																			aria-current={isActiveTab ? "page" : undefined}
 																			className={cn(
-																				"flex w-full items-center justify-between rounded-control px-2.5 py-1.5 text-xs font-medium transition-colors text-left",
+																				"flex min-h-touch w-full items-center gap-2 rounded-control px-2.5 text-left text-caption transition-colors mouse:min-h-8",
 																				isActiveTab
-																					? "bg-primary-container text-on-primary-container font-bold"
-																					: "text-on-surface-variant hover:bg-surface-container-high",
+																					? "font-semibold text-on-surface before:absolute before:inset-y-1.5 before:-left-2.75 before:w-0.75 before:rounded-pill before:bg-primary before:content-['']"
+																					: "font-medium text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface",
 																			)}
 																		>
-																			<span className="truncate">{tab.label}</span>
-																			{Boolean(tab.badge) && (
-																				<span className="text-[10px] opacity-75">{tab.badge}</span>
-																			)}
+																			<span className="min-w-0 flex-1 truncate">{tab.label}</span>
+																			{Boolean(tab.badge) && <NavBadge>{tab.badge}</NavBadge>}
 																		</button>
 																	);
 																})}
@@ -324,13 +313,13 @@ export function DesktopSidebar({
 					{...pressable("button")}
 					onClick={toggleCollapse}
 					title={isCollapsed ? t("sidebar.expand") : t("sidebar.collapse")}
-					className="flex w-full items-center justify-center gap-2 rounded-control border border-outline-variant bg-surface py-2 text-xs font-semibold text-on-surface hover:bg-surface-container transition-colors"
+					className={cn(QUIET_BUTTON, QUIET_BUTTON_TEXT, "w-full")}
 				>
 					{isCollapsed ? (
-						<PanelLeftOpen className="h-4 w-4 text-on-surface-variant" />
+						<PanelLeftOpen className="size-4" />
 					) : (
 						<>
-							<PanelLeftClose className="h-4 w-4 text-on-surface-variant" />
+							<PanelLeftClose className="size-4" />
 							<span>{t("sidebar.collapse")}</span>
 						</>
 					)}
@@ -338,4 +327,16 @@ export function DesktopSidebar({
 			</div>
 		</aside>
 	);
+}
+
+/** The number of a module or a tab: quiet by its name, and a red plate where it calls to look. */
+function NavBadge({
+	tone,
+	children,
+}: {
+	tone?: NavModuleItem["badgeTone"];
+	children: React.ReactNode;
+}): React.ReactElement {
+	if (tone === "signal") return <IconCount tone="signal">{children}</IconCount>;
+	return <span className={COUNT_TEXT}>{children}</span>;
 }

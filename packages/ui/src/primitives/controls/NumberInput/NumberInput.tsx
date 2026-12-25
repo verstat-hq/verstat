@@ -9,6 +9,7 @@ import {
 	useState,
 } from "react";
 import { pressable } from "../../../press/index.js";
+import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
 import { Input, type InputProps } from "../Input/index.js";
 
@@ -81,6 +82,26 @@ export interface NumberInputProps
 	suffixText?: string;
 }
 
+/** The side of a stepper: the field without 4 px at each edge. */
+const STEPPER_SIZE: Record<ControlSize, string> = {
+	sm: "size-[calc(var(--md-control-sm)-8px)]",
+	md: "size-[calc(var(--md-control)-8px)]",
+	lg: "size-[calc(var(--md-control-lg)-8px)]",
+};
+
+const CONTROL_HEIGHT: Record<ControlSize, string> = {
+	sm: "--md-control-sm",
+	md: "--md-control",
+	lg: "--md-control-lg",
+};
+
+/** The prefix and the suffix are as big as the number between them. */
+const AFFIX_TEXT: Record<ControlSize, string> = {
+	sm: "text-caption",
+	md: "text-body",
+	lg: "text-base",
+};
+
 /* ================================
  * The NumberInput component
  * ================================ */
@@ -112,6 +133,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 			onKeyDown,
 			className,
 			placeholder = "0",
+			style,
 			...props
 		},
 		ref,
@@ -242,89 +264,56 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 
 		const inputSize = props.size || "md";
 
-		const stepperBtnSizeClass =
-			inputSize === "sm" ? "h-5 w-5" : inputSize === "lg" ? "h-7 w-7" : "h-6 w-6";
-		const stepperIconSizeClass =
-			inputSize === "sm" ? "h-3 w-3" : inputSize === "lg" ? "h-4 w-4" : "h-3.5 w-3.5";
-
-		const stepperDecrementBtn = showSteppers && (
+		// A stepper is a square 4 px from the edges of the field, so it grows with it: under a finger, too.
+		const stepper = (direction: 1 | -1) => (
 			<button
 				type="button"
 				{...pressable("button")}
-				onClick={() => handleStepChange(-1)}
-				disabled={isMinusDisabled}
+				onClick={() => handleStepChange(direction)}
+				disabled={direction > 0 ? isPlusDisabled : isMinusDisabled}
 				tabIndex={-1}
-				title={t("numberInput.decrease")}
+				title={t(direction > 0 ? "numberInput.increase" : "numberInput.decrease")}
 				className={cn(
-					"flex items-center justify-center rounded-control text-on-surface-variant enabled:hover:text-on-surface enabled:hover:bg-surface-container-high disabled:opacity-disabled transition-colors",
-					stepperBtnSizeClass,
+					"flex shrink-0 items-center justify-center rounded-compact text-on-surface-variant transition-colors",
+					"enabled:hover:bg-surface-container-high enabled:hover:text-on-surface disabled:opacity-disabled",
+					// Under a finger it answers up to the edges of the field.
+					"before:absolute before:-inset-1 before:content-['']",
+					STEPPER_SIZE[inputSize],
+					direction > 0 ? "-mr-2" : "-ml-2",
 				)}
 			>
-				<Minus className={stepperIconSizeClass} />
+				{direction > 0 ? (
+					<Plus className="size-4" aria-hidden="true" />
+				) : (
+					<Minus className="size-4" aria-hidden="true" />
+				)}
 			</button>
 		);
 
-		const stepperIncrementBtn = showSteppers && (
-			<button
-				type="button"
-				{...pressable("button")}
-				onClick={() => handleStepChange(1)}
-				disabled={isPlusDisabled}
-				tabIndex={-1}
-				title={t("numberInput.increase")}
-				className={cn(
-					"flex items-center justify-center rounded-control text-on-surface-variant enabled:hover:text-on-surface enabled:hover:bg-surface-container-high disabled:opacity-disabled transition-colors",
-					stepperBtnSizeClass,
-				)}
-			>
-				<Plus className={stepperIconSizeClass} />
-			</button>
+		const affix = (text: string) => (
+			<span className={cn("text-on-surface-variant", AFFIX_TEXT[inputSize])}>{text}</span>
 		);
 
-		// The prefix and the suffix, together with the steppers
-		const hasLeadingContent = showSteppers || Boolean(prefixText);
-		const hasTrailingContent = showSteppers || Boolean(suffixText);
-
-		const leadingNode = hasLeadingContent && (
-			<span className="flex items-center gap-1.5 select-none">
-				{showSteppers && stepperDecrementBtn}
-				{prefixText && (
-					<span
-						className={cn(
-							"font-semibold text-on-surface-variant",
-							inputSize === "sm" ? "text-xs" : inputSize === "lg" ? "text-base" : "text-sm",
-						)}
-					>
-						{prefixText}
-					</span>
-				)}
+		const leadingNode = (showSteppers || prefixText) && (
+			<span className="flex select-none items-center gap-1.5">
+				{showSteppers && stepper(-1)}
+				{prefixText && affix(prefixText)}
 			</span>
 		);
 
-		const trailingNode = hasTrailingContent && (
-			<span className="flex items-center gap-1.5 select-none">
-				{suffixText && (
-					<span
-						className={cn(
-							"font-semibold text-on-surface-variant",
-							inputSize === "sm" ? "text-xs" : inputSize === "lg" ? "text-base" : "text-sm",
-						)}
-					>
-						{suffixText}
-					</span>
-				)}
-				{showSteppers && stepperIncrementBtn}
+		const trailingNode = (showSteppers || suffixText) && (
+			<span className="flex select-none items-center gap-1.5">
+				{suffixText && affix(suffixText)}
+				{showSteppers && stepper(1)}
 			</span>
 		);
 
-		const hasBothLeading = showSteppers && Boolean(prefixText);
-		const hasBothTrailing = showSteppers && Boolean(suffixText);
-
-		const leadingPadding =
-			hasBothLeading && (inputSize === "sm" ? "!pl-14" : inputSize === "lg" ? "!pl-20" : "!pl-16");
-
-		const trailingPadding =
-			hasBothTrailing && (inputSize === "sm" ? "!pr-14" : inputSize === "lg" ? "!pr-20" : "!pr-16");
+		/** The room for what stands at an edge: a stepper as wide as the field is high, and a text by its length. */
+		const room = (text: string | undefined): string | undefined => {
+			if (!showSteppers && !text) return undefined;
+			const edge = showSteppers ? `var(${CONTROL_HEIGHT[inputSize]})` : "0.75rem";
+			return text ? `calc(${edge} + ${text.length}ch + 0.5rem)` : `calc(${edge} + 0.25rem)`;
+		};
 
 		return (
 			<Input
@@ -340,7 +329,8 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 				leadingIcon={leadingNode || undefined}
 				trailingIcon={trailingNode || undefined}
 				showPasswordToggle={false}
-				className={cn("font-mono", leadingPadding, trailingPadding, className)}
+				className={className}
+				style={{ paddingLeft: room(prefixText), paddingRight: room(suffixText), ...style }}
 				{...props}
 			/>
 		);

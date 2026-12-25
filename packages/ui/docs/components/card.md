@@ -95,6 +95,8 @@ With `position="top"`, the media goes full-bleed to the edges of the card and co
 - `filled`: on `surface-container-highest`.
 - `outlined`: on `surface`, with a border.
 
+In a window — `Modal`, `SideDrawer`, `BottomSheet`, and so `PreviewShell` and `FormShell` — an `elevated` card turns the window into its ground: a window is white, and white panels wouldn't be seen on it. An `outlined` one leaves the window as it is.
+
 ## A clickable card
 
 With `interactive`, a press anywhere on the card calls its `onClick`, and the card answers it (`node_modules/@verstat/ui/docs/press.md`). The controls on it — buttons, links, fields — work by themselves: a press on one of them is not a press on the card, with no `stopPropagation`, and neither is a press in a menu that one of them has opened.

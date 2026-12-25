@@ -4,6 +4,7 @@ import { forwardRef, useEffect, useLayoutEffect, useRef, useState } from "react"
 import { cn } from "../../../utils/cn.js";
 import { isInScrollContainer } from "../../../utils/scroll-container.js";
 import { usePortalContainer } from "../../../utils/use-portal-container.js";
+import { IconCount } from "../../display/Count/index.js";
 import { Button } from "../Button/index.js";
 import { IconButton } from "../IconButton/index.js";
 import { ToolbarOverflowMenu } from "./ToolbarOverflowMenu.js";
@@ -159,15 +160,10 @@ export const FloatingToolbar = forwardRef<HTMLDivElement, FloatingToolbarProps>(
 			return (
 				<span key={key} className="relative inline-flex shrink-0">
 					{button}
-					<span
-						aria-hidden="true"
-						className={cn(
-							"pointer-events-none absolute -right-0.5 -top-0.5 h-4 min-w-4 px-1",
-							"rounded-compact bg-primary text-on-primary",
-							"text-center text-[10px] font-bold leading-4 tabular-nums",
-						)}
-					>
-						{action.badge > BADGE_MAX ? `${BADGE_MAX}+` : action.badge}
+					<span aria-hidden="true">
+						<IconCount className="absolute -top-0.5 -right-0.5">
+							{action.badge > BADGE_MAX ? `${BADGE_MAX}+` : action.badge}
+						</IconCount>
 					</span>
 				</span>
 			);
@@ -225,7 +221,7 @@ export const FloatingToolbar = forwardRef<HTMLDivElement, FloatingToolbarProps>(
 				{searchValue && (
 					<span
 						aria-hidden="true"
-						className="pointer-events-none absolute right-1.5 top-1.5 size-2 rounded-pill bg-primary ring-2 ring-surface"
+						className="pointer-events-none absolute right-1.5 top-1.5 size-2 rounded-pill bg-primary ring-2 ring-raised"
 					/>
 				)}
 			</span>
@@ -279,7 +275,7 @@ export const FloatingToolbar = forwardRef<HTMLDivElement, FloatingToolbarProps>(
 									{status && (
 										<span
 											role="status"
-											className="shrink-0 whitespace-nowrap px-2 text-sm font-semibold tabular-nums"
+											className="shrink-0 whitespace-nowrap px-2 font-semibold text-body"
 										>
 											{status}
 										</span>

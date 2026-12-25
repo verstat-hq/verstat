@@ -1,12 +1,13 @@
 import * as Popover from "@radix-ui/react-popover";
 import { useTranslation } from "@verstat/i18n";
-import { Check, ChevronDown, X } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 import { forwardRef, useId, useState } from "react";
 import { useLayoutMode } from "../../../environment/useLayoutMode.js";
 import { pressable } from "../../../press/index.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
 import { cva } from "../../../utils/variants.js";
+import { ClearButton } from "../../controls/ClearButton.js";
 import {
 	FormField,
 	type FormFieldProps,
@@ -15,6 +16,7 @@ import {
 } from "../../controls/FormField/index.js";
 import { FIELD_BOX, FIELD_SIZES, FIELD_VARIANTS } from "../../controls/field-variants.js";
 import { BottomSheet } from "../../feedback/BottomSheet/index.js";
+import { MENU_PANEL } from "../../menu/menu-variants.js";
 
 /* ================================
  * Types and constants
@@ -168,15 +170,13 @@ const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(
 				{value ? (
 					<>
 						<span
-							className="w-4 h-4 sm:w-5 sm:h-5 rounded-pill shrink-0 border border-outline-variant"
+							className="size-4 shrink-0 rounded-pill border border-outline-variant"
 							style={{ backgroundColor: value }}
 						/>
-						<span className="truncate font-mono text-xs sm:text-sm font-semibold uppercase text-on-surface">
-							{value}
-						</span>
+						<span className="truncate font-mono uppercase text-on-surface">{value}</span>
 					</>
 				) : (
-					<span className="truncate text-on-surface-variant/60">
+					<span className="truncate text-on-surface-variant">
 						{placeholder ?? t("colorPicker.placeholder")}
 					</span>
 				)}
@@ -196,21 +196,11 @@ const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(
 		const triggerClassName = cn(triggerVariants({ variant, triggerSize: size }), className);
 
 		const clearButton = showClearButton && (
-			<button
-				type="button"
-				{...pressable("button")}
+			<ClearButton
+				label={t("colorPicker.reset")}
 				onClick={() => onChange?.(null)}
-				className={cn(
-					"absolute top-1/2 -translate-y-1/2 right-9 z-10",
-					"flex h-5 w-5 items-center justify-center rounded-pill",
-					"bg-surface-container-highest text-on-surface-variant",
-					"hover:bg-outline-variant hover:text-on-surface transition-colors",
-				)}
-				title={t("colorPicker.reset")}
-				aria-label={t("colorPicker.reset")}
-			>
-				<X className="h-3.5 w-3.5" />
-			</button>
+				className="absolute top-1/2 right-9 z-10 -translate-y-1/2"
+			/>
 		);
 
 		const triggerProps = {
@@ -340,12 +330,7 @@ const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(
 						side="bottom"
 						align="start"
 						sideOffset={4}
-						className={cn(
-							"z-50 outline-none",
-							"bg-raised rounded-menu shadow-menu",
-							"animate-in fade-in-0 zoom-in-95",
-							"data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
-						)}
+						className={cn("z-50", MENU_PANEL)}
 					>
 						{renderPaletteGrid(false)}
 					</Popover.Content>

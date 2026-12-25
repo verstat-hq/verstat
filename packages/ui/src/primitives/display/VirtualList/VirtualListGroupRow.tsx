@@ -68,7 +68,7 @@ function VirtualListGroupRowInner<THeader>({
 		</>
 	);
 	const frame =
-		"flex h-full w-full min-w-0 items-center gap-1 text-left font-semibold text-on-surface text-sm";
+		"flex h-full w-full min-w-0 items-center gap-1 text-left font-semibold text-on-surface text-body";
 	const padding = { paddingLeft: 16 + group.depth * INDENT, paddingRight: 16 };
 	const box = "border-outline-variant border-b bg-surface-container-lowest";
 	const body = onToggle ? (

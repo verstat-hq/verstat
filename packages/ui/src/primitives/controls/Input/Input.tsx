@@ -1,20 +1,21 @@
 import { useTranslation } from "@verstat/i18n";
-import { Eye, EyeOff, X } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
 import { forwardRef, useId, useState } from "react";
 import { pressable } from "../../../press/index.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
 import { cva, type VariantProps } from "../../../utils/variants.js";
+import { ClearButton } from "../ClearButton.js";
 import {
 	FormField,
 	type FormFieldProps,
 	formatErrorMessage,
 	useFormField,
 } from "../FormField/index.js";
-import { FIELD_BOX, FIELD_SIZES, FIELD_VARIANTS } from "../field-variants.js";
+import { FIELD_BOX, FIELD_PLACEHOLDER, FIELD_SIZES, FIELD_VARIANTS } from "../field-variants.js";
 
 /** The variants of a text field. */
-const inputVariants = cva(cn(FIELD_BOX, "placeholder:text-on-surface-variant/60"), {
+const inputVariants = cva(cn(FIELD_BOX, FIELD_PLACEHOLDER), {
 	variants: {
 		variant: FIELD_VARIANTS,
 		inputSize: FIELD_SIZES,
@@ -129,16 +130,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
 		};
 
 		const clearButtonIcon = clearable && !effectiveDisabled && !props.readOnly && hasValue && (
-			<button
-				type="button"
-				{...pressable("button")}
-				onClick={handleClear}
-				className="flex h-5 w-5 shrink-0 items-center justify-center rounded-pill bg-surface-container-highest text-on-surface-variant hover:bg-outline-variant hover:text-on-surface transition-colors"
-				title={t("input.clear")}
-				tabIndex={-1}
-			>
-				<X className="h-3.5 w-3.5" />
-			</button>
+			<ClearButton label={t("input.clear")} onClick={handleClear} tabIndex={-1} />
 		);
 
 		const passwordToggleIcon = isPassword && showPasswordToggle && !trailingIcon && (

@@ -272,6 +272,7 @@ export {
 } from "./primitives/selectors/Select/index.js";
 export * from "./theme/ThemeContext.js";
 export type { ControlSize } from "./types/size.js";
+export type { Tone } from "./types/tone.js";
 export { cn } from "./utils/cn.js";
 export {
 	buildEnumOptions,

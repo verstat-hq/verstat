@@ -2,9 +2,10 @@ import { useCallback, useEffect, useId, useRef } from "react";
 import { pressable } from "../../../press/index.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
-import { cva } from "../../../utils/variants.js";
+import { renderIcon } from "../../../utils/render-icon.js";
 import { FormField, type FormFieldProps, useFormField } from "../../controls/FormField/index.js";
 import { Count, itemCountOf } from "../../display/Count/index.js";
+import { SEGMENT_TRACK, segmentVariants } from "../segment-variants.js";
 
 /* ================================
  * Types
@@ -23,7 +24,7 @@ export interface SegmentedControlProps<T extends Record<string, unknown> = Recor
 	/** The key of the displayed text (by default 'label', 'name' or 'title') */
 	itemLabel?: keyof T & string;
 
-	/** The key of the icon, optional (by default 'icon') */
+	/** The key of the icon, an icon of Lucide or a ready node (by default 'icon') */
 	itemIcon?: keyof T & string;
 
 	/** The key of whether an item is disabled, optional (by default 'disabled') */
@@ -58,7 +59,7 @@ export interface SegmentedControlProps<T extends Record<string, unknown> = Recor
 	/** Stretch the items to the width of the container */
 	fullWidthItems?: boolean;
 
-	/** The size of the items (sm: 28px / h-7, md: 36px / h-9, lg: 44px / h-11) */
+	/** The size: the track is as high as a control of it */
 	size?: ControlSize;
 
 	/** Allow resetting the choice to null by a click on the active item (in a single choice) */
@@ -67,41 +68,6 @@ export interface SegmentedControlProps<T extends Record<string, unknown> = Recor
 	/** An extra className of the container of the segments */
 	className?: string;
 }
-
-/* ================================
- * The styles of the items
- * ================================ */
-
-const itemVariants = cva(
-	"inline-flex items-center justify-center font-medium transition-colors select-none rounded-control shrink-0",
-	{
-		variants: {
-			size: {
-				sm: "h-7 px-2.5 text-xs gap-1.5",
-				md: "h-9 px-3.5 text-sm gap-2",
-				lg: "h-11 px-4 text-base gap-2.5",
-			},
-			isActive: {
-				true: "bg-track-chosen text-on-surface font-semibold shadow-control",
-				false: "text-on-surface-variant enabled:hover:text-on-surface",
-			},
-			disabled: {
-				true: "opacity-disabled",
-				false: "",
-			},
-			fullWidth: {
-				true: "flex-1 text-center",
-				false: "",
-			},
-		},
-		defaultVariants: {
-			size: "md",
-			isActive: false,
-			disabled: false,
-			fullWidth: false,
-		},
-	},
-);
 
 /* ================================
  * Helpers that read the fields of an item
@@ -150,10 +116,10 @@ function resolveItemIcon<T extends Record<string, unknown>>(
 	itemIconProp?: keyof T & string,
 ): React.ReactNode | null {
 	if (itemIconProp && itemIconProp in item) {
-		return item[itemIconProp] as React.ReactNode;
+		return renderIcon(item[itemIconProp]);
 	}
 	if ("icon" in item) {
-		return item.icon as React.ReactNode;
+		return renderIcon(item.icon);
 	}
 	return null;
 }
@@ -221,6 +187,25 @@ export function SegmentedControlInner<T extends Record<string, unknown> = Record
 		}
 	};
 
+	const enabledValues = items
+		.filter((item) => !effectiveDisabled && !resolveItemDisabled(item, itemDisabled))
+		.map((item) => resolveItemValue(item, itemValue, getItemValue));
+	const tabStop = enabledValues.find((val) => isChecked(val)) ?? enabledValues[0];
+
+	/** The arrows of a radio group: they move and choose at once, around the edge, past the disabled. */
+	const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+		const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+		if (!step || enabledValues.length < 2) return;
+		event.preventDefault();
+		const from = enabledValues.indexOf(tabStop!);
+		const next = enabledValues[(from + step + enabledValues.length) % enabledValues.length]!;
+		onChange?.(next);
+		const buttons = event.currentTarget.querySelectorAll<HTMLElement>(
+			'[role="radio"]:not(:disabled)',
+		);
+		buttons[enabledValues.indexOf(next)]?.focus();
+	};
+
 	const containerRef = useRef<HTMLDivElement>(null);
 	const activeItemRef = useRef<HTMLButtonElement>(null);
 
@@ -248,17 +233,20 @@ export function SegmentedControlInner<T extends Record<string, unknown> = Record
 
 	const containerLayoutClasses =
 		layout === "wrap"
-			? "flex flex-wrap gap-1.5"
-			: "flex flex-nowrap gap-1 overflow-x-auto scrollbar-none scroll-smooth py-0.5 px-0.5";
+			? "flex flex-wrap gap-0.5"
+			: "flex flex-nowrap gap-0.5 overflow-x-auto no-scrollbar scroll-smooth";
 
 	let hasAttachedActiveRef = false;
 
 	return (
 		// biome-ignore lint/a11y/useAriaPropsSupportedByRole: `aria-required` goes only with the role `radiogroup`, which takes it
+		// biome-ignore lint/a11y/noStaticElementInteractions: the role is `radiogroup` or `group`, and the arrows are its own
 		<div
 			ref={containerRef}
 			id={controlId}
 			role={isMulti ? "group" : "radiogroup"}
+			aria-labelledby={formFieldCtx?.labelId}
+			onKeyDown={isMulti ? undefined : handleKeyDown}
 			aria-disabled={effectiveDisabled}
 			aria-required={(!isMulti && formFieldCtx?.required) || undefined}
 			// A group takes no `aria-required`: the asterisk of the label describes it instead.
@@ -267,7 +255,7 @@ export function SegmentedControlInner<T extends Record<string, unknown> = Record
 				undefined
 			}
 			className={cn(
-				"bg-track p-1 rounded-menu transition-colors",
+				SEGMENT_TRACK,
 				containerLayoutClasses,
 				effectiveError && "ring-1 ring-error",
 				className,
@@ -296,19 +284,19 @@ export function SegmentedControlInner<T extends Record<string, unknown> = Record
 						{...pressable(layout === "wrap" ? "cell" : "item")}
 						role={isMulti ? "checkbox" : "radio"}
 						aria-checked={active}
+						// One stop of `Tab` for the whole choice: inside it, the arrows move. Each option of a
+						// multiple one is a checkbox, with a stop of its own.
+						tabIndex={isMulti || val === tabStop ? 0 : -1}
 						aria-disabled={isItemDisabled || effectiveDisabled}
 						disabled={isItemDisabled || effectiveDisabled}
 						onClick={() => handleItemClick(val, isItemDisabled)}
-						className={itemVariants({
-							size,
-							isActive: active,
-							disabled: isItemDisabled || effectiveDisabled,
-							fullWidth: fullWidthItems,
-						})}
+						className={segmentVariants({ size, isActive: active, fullWidth: fullWidthItems })}
 					>
 						{iconContent && <span className="shrink-0 flex items-center">{iconContent}</span>}
 						<span>{labelContent}</span>
-						{count !== undefined && <Count value={count} />}
+						{count !== undefined && (
+							<Count value={count} className={active ? "text-on-surface" : undefined} />
+						)}
 					</button>
 				);
 			})}

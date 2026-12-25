@@ -2,8 +2,9 @@ import { useTranslation } from "@verstat/i18n";
 import { type PlainDate, type SemanticPeriod, semanticPeriodDays } from "@verstat/values";
 import type React from "react";
 import { useEffect, useRef } from "react";
-import { pressable } from "../../../press/index.js";
 import { cn } from "../../../utils/cn.js";
+import { Button } from "../../actions/Button/index.js";
+import { MenuRow } from "../../menu/MenuRow.js";
 import {
 	formatPeriodDays,
 	SEMANTIC_PERIOD_GROUP,
@@ -91,26 +92,21 @@ export function SemanticPeriodList({
 			<fieldset
 				ref={chipsRef}
 				aria-label={title}
-				className="flex gap-2 overflow-x-auto pb-1 m-0 p-0 border-0 min-w-0"
+				className="m-0 flex min-w-0 gap-2 overflow-x-auto border-0 p-0.5 pb-1.5"
 			>
 				{periods.map((period) => {
 					const active = period === selected;
 					return (
-						<button
+						<Button
 							key={period}
-							type="button"
-							{...pressable("item")}
+							size="sm"
+							variant={active ? "filled" : "outlined"}
 							aria-pressed={active}
 							onClick={() => onSelect(period)}
-							className={cn(
-								"shrink-0 h-8 px-3 rounded-pill text-sm whitespace-nowrap transition-colors",
-								active
-									? "bg-primary text-on-primary font-semibold"
-									: "bg-surface-container-lowest text-on-surface ring-1 ring-inset ring-outline-variant hover:bg-surface-container",
-							)}
+							className="shrink-0 whitespace-nowrap"
 						>
 							{t(SEMANTIC_PERIOD_LABEL_KEYS[period])}
-						</button>
+						</Button>
 					);
 				})}
 			</fieldset>
@@ -126,7 +122,7 @@ export function SemanticPeriodList({
 			aria-label={title}
 			className="w-full h-full overflow-y-auto flex flex-col pr-3 border-r"
 		>
-			<span className="px-2.5 pb-1.5 text-[0.6875rem] font-semibold uppercase tracking-wide text-on-surface-variant select-none">
+			<span className="select-none px-2.5 pb-1.5 font-semibold text-caption text-on-surface-variant">
 				{title}
 			</span>
 			{groupByUnit(periods).map((group, index) => (
@@ -135,29 +131,20 @@ export function SemanticPeriodList({
 						const active = period === selected;
 						const { from, to } = semanticPeriodDays(period, today);
 						return (
-							<button
+							<MenuRow
 								key={period}
-								type="button"
-								{...pressable("item")}
+								size="sm"
 								aria-pressed={active}
+								chosen={active}
 								onClick={() => onSelect(period)}
-								className={cn(
-									"flex items-baseline justify-between gap-3 px-2.5 py-1 rounded-control text-sm text-left transition-colors",
-									active
-										? "bg-primary-container text-on-primary-container font-semibold"
-										: "text-on-surface hover:bg-surface-container",
-								)}
+								trailing={
+									<span className="shrink-0 whitespace-nowrap font-normal text-caption text-on-surface-variant leading-5">
+										{formatPeriodDays(from, to, today)}
+									</span>
+								}
 							>
-								<span className="whitespace-nowrap">{t(SEMANTIC_PERIOD_LABEL_KEYS[period])}</span>
-								<span
-									className={cn(
-										"text-xs tabular-nums whitespace-nowrap",
-										active ? "text-on-primary-container" : "text-on-surface-variant",
-									)}
-								>
-									{formatPeriodDays(from, to, today)}
-								</span>
-							</button>
+								{t(SEMANTIC_PERIOD_LABEL_KEYS[period])}
+							</MenuRow>
 						);
 					})}
 				</div>

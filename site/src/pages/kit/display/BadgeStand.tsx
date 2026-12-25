@@ -1,10 +1,12 @@
 import { useTranslation } from "@verstat/i18n";
-import { Badge } from "@verstat/ui";
+import { Badge, type BadgeProps } from "@verstat/ui";
 import { CircleCheck, CircleDot, CircleSlash, Loader } from "@verstat/ui/icons";
 import { useMemo } from "react";
 import { ComponentShowcase, type ShowcaseControl } from "../../../showcase/ComponentShowcase";
 import { ShowcasePanel } from "../../../showcase/ShowcasePanel";
 import { StandHeader } from "../../../showcase/StandHeader";
+
+const TONES = ["info", "success", "warning", "error", "neutral"] as const;
 
 export default function BadgeStand(): React.ReactElement {
 	const { t } = useTranslation("kitDisplay");
@@ -13,18 +15,11 @@ export default function BadgeStand(): React.ReactElement {
 		() => [
 			{ name: "label", type: "input", label: "label", defaultValue: t("badge.sample") },
 			{
-				name: "color",
+				name: "tone",
 				type: "select",
-				label: t("badge.controls.color"),
-				options: [
-					"text-success",
-					"text-error",
-					"text-warning",
-					"text-primary",
-					"text-tertiary",
-					"text-on-surface-variant",
-				],
-				defaultValue: "text-success",
+				label: "tone",
+				options: [...TONES],
+				defaultValue: "success",
 			},
 			{
 				name: "withIcon",
@@ -37,26 +32,26 @@ export default function BadgeStand(): React.ReactElement {
 	);
 
 	// This is how the dictionaries of enumerations look: the statuses of an employee and of an order.
-	const examples = [
-		{ id: "active", label: t("badge.examples.active"), icon: CircleCheck, color: "text-success" },
+	const examples: (BadgeProps & { id: string })[] = [
+		{ id: "active", label: t("badge.examples.active"), icon: CircleCheck, tone: "success" },
 		{
 			id: "dismissed",
 			label: t("badge.examples.dismissed"),
 			icon: CircleSlash,
-			color: "text-on-surface-variant",
+			tone: "neutral",
 		},
-		{ id: "fresh", label: t("badge.examples.fresh"), icon: CircleDot, color: "text-primary" },
+		{ id: "fresh", label: t("badge.examples.fresh"), icon: CircleDot, tone: "info" },
 		{
 			id: "inProgress",
 			label: t("badge.examples.inProgress"),
 			icon: Loader,
-			color: "text-tertiary",
+			tone: "warning",
 		},
 		{
 			id: "cancelled",
 			label: t("badge.examples.cancelled"),
 			icon: CircleSlash,
-			color: "text-error",
+			tone: "error",
 		},
 	];
 
@@ -71,7 +66,7 @@ export default function BadgeStand(): React.ReactElement {
 				renderPreview={(props) => (
 					<Badge
 						label={String(props.label)}
-						color={String(props.color)}
+						tone={props.tone as BadgeProps["tone"]}
 						icon={props.withIcon ? CircleCheck : undefined}
 					/>
 				)}
@@ -82,8 +77,18 @@ export default function BadgeStand(): React.ReactElement {
 				lead={t("badge.examples.lead")}
 				className="flex flex-wrap gap-2"
 			>
-				{examples.map((example) => (
-					<Badge key={example.id} label={example.label} icon={example.icon} color={example.color} />
+				{examples.map(({ id, ...example }) => (
+					<Badge key={id} {...example} />
+				))}
+			</ShowcasePanel>
+
+			<ShowcasePanel
+				title={t("badge.colors.title")}
+				lead={t("badge.colors.lead")}
+				className="flex flex-wrap gap-2"
+			>
+				{["text-primary", "text-tertiary", "text-chart-1", "text-chart-2"].map((color) => (
+					<Badge key={color} label={color} color={color} />
 				))}
 			</ShowcasePanel>
 		</div>

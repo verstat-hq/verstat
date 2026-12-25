@@ -30,7 +30,7 @@ function changed() {
   open={open} onClose={onClose} onExited={onExited}
   onChanged={changed}
   title={item?.name ?? ""}
-  subtitle={<Badge label={t("active")} color="text-success" />}
+  subtitle={<Badge label={t("active")} tone="success" />}
   isLoading={isLoadingItem}
   error={error}
   notFound={isLoadedItem && !item}
@@ -40,6 +40,8 @@ function changed() {
   <PreviewSection title={t("main")}>…</PreviewSection>
 </PreviewShell>
 ```
+
+Sections of a longer record go into cards, `<Card><PreviewSection>…</PreviewSection></Card>`: with one inside, the preview becomes the ground its panels lie on.
 
 `PreviewSection`: `node_modules/@verstat/ui/docs/components/preview-section.md`; the actions: `node_modules/@verstat/ui/docs/components/preview-action-bar.md`.
 

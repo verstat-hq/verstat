@@ -1,5 +1,6 @@
 import { useTranslation } from "@verstat/i18n";
 import { type CSSProperties, useCallback, useImperativeHandle, useMemo, useRef } from "react";
+import { useHand } from "../../../environment/useHand.js";
 import { isOwnControl, isTextSelected } from "../../../press/controls.js";
 import { cn } from "../../../utils/cn.js";
 import { OWN_SCREEN_SCROLL } from "../virtual/own-screen-scroll.js";
@@ -44,7 +45,7 @@ export function Table<TRow, THeader = unknown>({
 	rows,
 	rowKey,
 	columns,
-	density = "standard",
+	density: givenDensity,
 	sort,
 	onSortRequest,
 	onRowClick,
@@ -76,6 +77,9 @@ export function Table<TRow, THeader = unknown>({
 	// a ref of its own rather than the same object.
 	useImperativeHandle(ref, () => scrollRef.current as HTMLDivElement);
 	const areaWidth = useElementWidth(scrollRef);
+	// By the hand: a row of 36 px is for a mouse, and a finger presses a row of 48.
+	const hand = useHand();
+	const density = givenDensity ?? (hand === "mouse" ? "compact" : "standard");
 	const preset = TABLE_DENSITY[density];
 
 	// The column of the group: its own, the first, stuck to the left; it exists only while there are groups.
@@ -362,7 +366,7 @@ export function Table<TRow, THeader = unknown>({
 						<SkeletonRows height={baseHeight} />
 					) : (
 						<div
-							className="sticky left-0 flex flex-1 items-center justify-center px-4 py-12 text-on-surface-variant text-sm"
+							className="sticky left-0 flex flex-1 items-center justify-center px-4 py-12 text-on-surface-variant text-body"
 							style={{ width: areaWidth || "100%" }}
 						>
 							{emptyText ?? t("records.empty")}

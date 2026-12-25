@@ -38,7 +38,8 @@ const VIEW_COMPONENT: Record<ViewKind, string> = { table: "Table", list: "Virtua
 const ROW_COUNTS: readonly number[] = [0, 20, 2_000, 20_000];
 const COLUMN_COUNTS: readonly number[] = [6, 20, 80];
 const GROUPINGS: readonly LabGrouping[] = Object.values(LabGrouping);
-const DENSITIES: readonly TableDensity[] = ["standard", "compact"];
+/** `auto` is no density given: the table takes it by the hand. */
+const DENSITIES: readonly (TableDensity | "auto")[] = ["auto", "standard", "compact"];
 
 /**
  * The stand of the table and the list: something like a collection, with its own data and buttons
@@ -69,7 +70,7 @@ export default function TableStand(): React.ReactElement {
 	const [sort, setSort] = useState<TableSort[]>([]);
 	const [grouping, setGrouping] = useState(LabGrouping.None);
 	const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(new Set());
-	const [density, setDensity] = useState<TableDensity>("standard");
+	const [density, setDensity] = useState<TableDensity | "auto">("auto");
 	const [pinStart, setPinStart] = useState(true);
 	const [pinEnd, setPinEnd] = useState(true);
 	const [viewKind, setViewKind] = useState<ViewKind>("table");
@@ -329,7 +330,7 @@ export default function TableStand(): React.ReactElement {
 								aria-label={t("table.tableLabel")}
 								{...shared}
 								columns={columns}
-								density={density}
+								density={density === "auto" ? undefined : density}
 								sort={sort}
 								onSortRequest={(column, { additive }) => {
 									setSort((current) => nextSort(current, column, additive));

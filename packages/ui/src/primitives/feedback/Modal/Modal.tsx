@@ -2,13 +2,14 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { useTranslation } from "@verstat/i18n";
 import { X } from "lucide-react";
 import { forwardRef, useCallback, useEffect, useId, useRef, useState } from "react";
-import { pressable } from "../../../press/index.js";
 import { cn } from "../../../utils/cn.js";
 import { useHasPointerFine } from "../../../utils/use-has-pointer-fine.js";
 import { IconButton } from "../../actions/IconButton/index.js";
+import { OverlayActions } from "../OverlayActions.js";
 import type { OverlayAction } from "../overlay-types.js";
 import { useExited } from "../use-exited.js";
 import { useReturnFocus } from "../use-return-focus.js";
+import { WINDOW_GROUND } from "../window-ground.js";
 
 /* ================================
  * Types
@@ -149,7 +150,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(
 			}, 400);
 		}, []);
 
-		useExited(open, onExited, 200); // duration-200
+		useExited(open, onExited, 160); // the shade under the window goes the last, `duration-near`
 		const returnFocus = useReturnFocus(open);
 
 		/* --------------------------------
@@ -194,40 +195,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(
 			if (actions) return actions;
 			if (!primaryAction && !secondaryAction) return null;
 
-			return (
-				<div className="flex gap-3 justify-end">
-					{secondaryAction && (
-						<button
-							type="button"
-							{...pressable("button")}
-							onClick={secondaryAction.onClick}
-							disabled={secondaryAction.disabled || secondaryAction.loading}
-							className={cn(
-								"px-6 h-10 rounded-control text-sm font-semibold transition-all duration-200 cursor-pointer",
-								"text-primary bg-transparent hover:bg-primary/8",
-								"disabled:opacity-[0.38] disabled:pointer-events-none",
-							)}
-						>
-							{secondaryAction.loading ? <Spinner /> : secondaryAction.label}
-						</button>
-					)}
-					{primaryAction && (
-						<button
-							type="button"
-							{...pressable("button")}
-							onClick={primaryAction.onClick}
-							disabled={primaryAction.disabled || primaryAction.loading}
-							className={cn(
-								"px-6 h-10 rounded-control text-sm font-semibold transition-all duration-200 cursor-pointer",
-								"bg-primary text-on-primary shadow-control-filled enabled:hover:bg-primary/90",
-								"disabled:opacity-[0.38] disabled:pointer-events-none",
-							)}
-						>
-							{primaryAction.loading ? <Spinner /> : primaryAction.label}
-						</button>
-					)}
-				</div>
-			);
+			return <OverlayActions primary={primaryAction} secondary={secondaryAction} />;
 		}
 
 		return (
@@ -239,7 +207,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(
 							"fixed inset-0 z-50 bg-scrim",
 							"data-[state=open]:animate-in data-[state=open]:fade-in-0",
 							"data-[state=closed]:animate-out data-[state=closed]:fade-out-0",
-							"duration-200",
+							"duration-near ease-linear",
 						)}
 					/>
 
@@ -257,15 +225,16 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(
 							// Size
 							SIZE_CLASS[size],
 							// The look of the surface
-							"flex flex-col bg-surface rounded-container shadow-window outline-none",
+							"flex flex-col rounded-container shadow-window outline-none",
+							WINDOW_GROUND,
 							// The limit of the height
 							"max-h-[85vh]",
 							// Entry animations (off after a shake, so that they don't restart when modal-shake is removed)
 							!hasShaken &&
-								"data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
+								"data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-97 data-[state=open]:slide-in-from-bottom-2",
 							// Exit animations
-							"data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
-							"duration-200",
+							"data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-98",
+							"duration-near ease-enter data-[state=closed]:duration-quick data-[state=closed]:ease-exit",
 							// The shake animation on an attempt to close a persistent modal
 							isShaking && "animate-[modal-shake_0.4s_ease-in-out]",
 						)}
@@ -321,29 +290,6 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(
 );
 
 Modal.displayName = "Modal";
-
-/* ================================
- * Spinner — built in for the buttons (mirrors BottomSheet)
- * ================================ */
-
-function Spinner(): React.ReactElement {
-	return (
-		<svg
-			className="animate-spin h-4 w-4"
-			xmlns="http://www.w3.org/2000/svg"
-			fill="none"
-			viewBox="0 0 24 24"
-			aria-hidden="true"
-		>
-			<circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-			<path
-				className="opacity-75"
-				fill="currentColor"
-				d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-			/>
-		</svg>
-	);
-}
 
 /* ================================
  * Shake keyframes

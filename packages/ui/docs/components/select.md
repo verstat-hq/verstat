@@ -88,6 +88,7 @@ A new property of the look added to `SelectBaseProps` reaches every wrapper by i
 | `itemValue` | `keyof T & string` | required | The key of an item's value |
 | `itemLabel` | `keyof T & string` | required | The key of an item's displayed text |
 | `itemCaption` | `keyof T & string` | — | The key of an item's second line, such as a phone or a price |
+| `itemIcon` | `keyof T & string` | — | The key of an item's icon before its label: an icon of `@verstat/ui/icons`, as `EnumOption` holds it, or a ready node. Not named, no icon |
 | `itemCount` | `keyof T & string` | — | The key of the number by the label: how many records the option has. `Count` draws it as a quiet figure at the end of a row of the list, left of the column of the check mark: `node_modules/@verstat/ui/docs/components/count.md`. The place of the check mark is kept in an unselected row too, so the numbers and the check marks stand in even columns. The field shows no number for the selected item. Not named, no number |
 
 ### `SelectBaseProps` — everything else
@@ -148,7 +149,7 @@ The action is **nameless in its meaning**: the component doesn't know whether it
 
 The list is rendered by `@tanstack/react-virtual`: only the visible rows are in the DOM. No pagination on the server is needed: the size of the list is limited by the data, not by the rendering. The height of a row is measured as it is, so a second line (`itemCaption`) doesn't break the positions.
 
-The label of an option and its second line take one line each, and so does the chosen value in the field: a longer text ends in an ellipsis.
+The label of an option takes up to two lines, and its caption, `itemCaption`, one under it; a longer text ends in an ellipsis, and so does the chosen value in the field, which has one line. The icon and the check mark stand at the first line. The chosen option has the check mark and a heavier text, and no fill: a filled row is the one under the pointer.
 
 ## The keyboard
 

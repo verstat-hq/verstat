@@ -162,7 +162,7 @@ export function Logo({
 			{showName && (
 				<span
 					className={cn(
-						"font-extrabold tracking-tight text-on-surface transition-opacity duration-200",
+						"font-bold tracking-tight text-on-surface transition-opacity duration-200",
 						variants.text,
 					)}
 				>

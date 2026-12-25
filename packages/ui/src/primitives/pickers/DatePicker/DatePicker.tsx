@@ -1,12 +1,12 @@
 import { useTranslation } from "@verstat/i18n";
 import { type PlainDate, toPlainDate } from "@verstat/values";
-import { Calendar as CalendarIcon, ChevronDown, XCircle } from "lucide-react";
+import { Calendar as CalendarIcon, ChevronDown } from "lucide-react";
 import type React from "react";
 import { useId, useMemo, useState } from "react";
-import { pressable } from "../../../press/index.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
 import { useDateFormatter } from "../../../utils/use-date-formatter.js";
+import { ClearButton } from "../../controls/ClearButton.js";
 import { FormField, type FormFieldProps, useFormField } from "../../controls/FormField/index.js";
 import { Input } from "../../controls/Input/index.js";
 import { CalendarGrid } from "../CalendarGrid/index.js";
@@ -199,21 +199,13 @@ export function DatePicker({
 			value={formattedText}
 			placeholder={placeholder}
 			onClick={() => !disabled && handleOpenChange(true)}
-			leadingIcon={<CalendarIcon className="w-4 h-4 text-on-surface-variant" />}
+			leadingIcon={<CalendarIcon className="size-4 text-on-surface-variant" />}
 			trailingIcon={
 				// A button inside the field answers by itself: the field being disabled doesn't stop it.
 				clearable && value && !disabled ? (
-					<button
-						type="button"
-						{...pressable("button")}
-						onClick={handleClear}
-						className="p-1 rounded-pill text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
-						aria-label={t("datePicker.clear")}
-					>
-						<XCircle className="w-4 h-4" />
-					</button>
+					<ClearButton label={t("datePicker.clear")} onClick={handleClear} />
 				) : (
-					<ChevronDown className="w-4 h-4 text-on-surface-variant" />
+					<ChevronDown className="size-4 text-on-surface-variant" />
 				)
 			}
 			className={cn("cursor-pointer select-none", className)}

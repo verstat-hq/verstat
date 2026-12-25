@@ -132,4 +132,6 @@ The strip wraps itself in `FormField` when it has a `label`, a `helperText` or a
 - **A single choice**, the default: `onChange` gets one value, `string | number`; with `clearable`, a click on the selected segment gives `null`.
 - **A multiple choice**, with `multiple` or an array in `value`: `onChange` gets an array, `(string | number)[]`; clearing every segment gives `[]`.
 - **Items** are objects only. Their value, label, icon and disabled state are found by the keys named above, by default or explicitly, or by `getItemValue` and `getItemLabel`.
-- **Accessibility**: in a single choice the strip is a `radiogroup` of `radio` buttons, in a multiple choice a `group` of `checkbox` buttons, each with `aria-checked`.
+- **The strip is as high as a control** of the same `size`, so it stands in one row with a field and a button. The label of a segment takes one line: a strip that doesn't fit scrolls.
+- **Accessibility**: in a single choice the strip is a `radiogroup` of `radio` buttons, in a multiple choice a `group` of `checkbox` buttons, each with `aria-checked`. In a `FormField`, the label of the field is its name.
+- **The keyboard**: a single choice is one stop of `Tab`, the chosen segment, and the arrows move the choice, past the disabled segments and around the edge. In a multiple choice each segment is a stop of its own.

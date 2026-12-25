@@ -2,10 +2,12 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { AppLanguage, setupI18n } from "@verstat/i18n";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { detectEnvironmentState, EnvironmentContext } from "../../../environment/index.js";
 import { uiLocales } from "../../../locales/index.js";
 import type { RowGroup } from "../virtual/types.js";
+import { TABLE_DENSITY } from "./density.js";
 import { Table } from "./Table.js";
-import type { TableColumn } from "./types.js";
+import type { TableColumn, TableDensity } from "./types.js";
 
 interface Row {
 	id: string;
@@ -221,5 +223,40 @@ describe("Table — a click on a row", () => {
 		fireEvent.click(to);
 		expect(onRowClick).not.toHaveBeenCalled();
 		document.getSelection()?.removeAllRanges();
+	});
+});
+
+describe("Table — the density", () => {
+	const heights = (type: "desktop" | "tablet", density?: TableDensity) => {
+		giveHeight();
+		const state = detectEnvironmentState();
+		const { container } = render(
+			<EnvironmentContext.Provider
+				value={{ ...state, device: { ...state.device, type }, layoutMode: "desktop" }}
+			>
+				<Table
+					rows={[
+						{ id: "a", name: "A" },
+						{ id: "b", name: "B" },
+					]}
+					rowKey="id"
+					columns={columns}
+					density={density}
+				/>
+			</EnvironmentContext.Provider>,
+		);
+		const table = container.querySelector<HTMLElement>('[style*="--vt-head"]');
+		return table?.style.getPropertyValue("--vt-head");
+	};
+	const header = (density: TableDensity) => `${TABLE_DENSITY[density].header}px`;
+
+	it("goes by the hand: compact under a mouse, standard under a finger", () => {
+		expect(heights("desktop")).toBe(header("compact"));
+		cleanup();
+		expect(heights("tablet")).toBe(header("standard"));
+	});
+
+	it("is the product's where the product gives one", () => {
+		expect(heights("desktop", "standard")).toBe(header("standard"));
 	});
 });

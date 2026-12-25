@@ -26,3 +26,9 @@ export const FIELD_SIZES = {
 	md: "h-control px-3.5 text-body",
 	lg: "h-control-lg px-4 text-base",
 } as const;
+
+/**
+ * A hint in an empty field is read, so it is as strong as a caption: by a transparency it fell to
+ * 2.8:1. A value is told from it by its color, twice as dark.
+ */
+export const FIELD_PLACEHOLDER = "placeholder:text-on-surface-variant";

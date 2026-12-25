@@ -93,7 +93,10 @@ export interface TableProps<TRow, THeader = unknown>
 	/** The name of the field with the identifier of a row, like `itemValue` of `Select`. */
 	rowKey: KeysWithStringValue<TRow>;
 	columns: readonly TableColumn<TRow>[];
-	/** The name of a preset of density. "standard" by default. */
+	/**
+	 * The name of a preset of density. By default it goes by the hand: `compact`, a row of 36 px, under a
+	 * mouse, and `standard`, 48 px, under a finger.
+	 */
 	density?: TableDensity;
 
 	/** What the arrows in the header show; the order of the array is the priority of the keys. */

@@ -374,7 +374,7 @@ export function TimeSeriesChart({
 					<span
 						key={scale.key}
 						className={cn(
-							"pointer-events-none absolute top-0 truncate pr-1.5 text-right text-xs leading-4",
+							"pointer-events-none absolute top-0 truncate pr-1.5 text-right text-counter font-medium",
 							own ? TEXT_CLASS[own] : "text-on-surface-variant",
 						)}
 						style={{ left: (scaleList.length - 1 - i) * AXIS_SIZE, width: AXIS_SIZE }}
@@ -385,7 +385,7 @@ export function TimeSeriesChart({
 			})}
 			{cursor && at !== undefined && (
 				<div
-					className="pointer-events-none absolute top-2 z-10 min-w-44 rounded-menu bg-raised px-3 py-2 text-xs shadow-menu"
+					className="pointer-events-none absolute top-2 z-10 min-w-44 rounded-menu bg-raised px-3 py-2 text-caption shadow-menu"
 					style={{
 						left: cursor.left + overLeft,
 						transform: flip ? "translateX(calc(-100% - 12px))" : "translateX(12px)",
@@ -403,7 +403,7 @@ export function TimeSeriesChart({
 							{row.tone !== undefined && (
 								<span className={cn("h-2 w-3 shrink-0 rounded-compact", TONE_CLASS[row.tone])} />
 							)}
-							<strong className="text-sm text-on-surface tabular-nums">{row.value}</strong>
+							<strong className="text-body text-on-surface">{row.value}</strong>
 							<span className="text-on-surface-variant">{row.label}</span>
 						</div>
 					))}

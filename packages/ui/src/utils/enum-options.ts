@@ -1,4 +1,5 @@
 import type { LucideIcon } from "lucide-react";
+import type { Tone } from "../types/tone.js";
 
 /**
  * The shape of a dictionary of the values of an enum: the contract between the primitives and
@@ -28,7 +29,10 @@ export type EnumOption<V extends string> = {
 	/** The icon for a row of a list, a badge, a card */
 	icon?: LucideIcon;
 
-	/** A class of a color from the tokens of the theme (`text-primary`, `text-success`, …), not a hex */
+	/** What the value means, if it is a status: `<Badge label={title} icon={icon} tone={tone} />` */
+	tone?: Tone;
+
+	/** A class of a color from the tokens of the theme (`text-primary`, `text-chart-1`, …), not a hex: for a value that isn't a status */
 	color?: string;
 
 	/** A clarification under the label, if the value needs an explanation */

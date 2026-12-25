@@ -4,6 +4,8 @@ import { pressable } from "../../../press/index.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
 import { cva } from "../../../utils/variants.js";
+import { COUNT_TEXT } from "../../display/Count/index.js";
+import { SEGMENT_TRACK, segmentVariants } from "../../selectors/segment-variants.js";
 import { tabButtonId, tabPanelId } from "./ids.js";
 
 export type TabValue = string | number;
@@ -46,87 +48,23 @@ export interface TabsProps<T = Record<string, unknown>> {
 	id?: string;
 }
 
-const tabItemVariants = cva(
-	"inline-flex items-center justify-center font-semibold transition-colors select-none shrink-0 disabled:opacity-disabled",
+/** A tab with a line under the active one. A segmented tab is a segment, as in `SegmentedControl`. */
+const underlineVariants = cva(
+	"inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-t-compact font-medium transition-colors min-h-touch mouse:min-h-0 disabled:opacity-disabled",
 	{
 		variants: {
-			variant: {
-				underline: "rounded-t-compact border-b-0",
-				segmented: "rounded-pill",
-			},
 			size: {
-				sm: "text-xs gap-1.5",
-				md: "text-sm gap-2",
-				lg: "text-base gap-2.5",
+				sm: "gap-1.5 px-1 py-2 text-caption",
+				md: "gap-2 px-1.5 py-2.5 text-body",
+				lg: "gap-2.5 px-2 py-3 text-base",
 			},
 			isActive: {
-				true: "",
-				false: "",
+				true: "font-semibold text-primary after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-pill after:bg-primary",
+				false: "text-on-surface-variant enabled:hover:text-on-surface",
 			},
-			fullWidth: {
-				true: "flex-1 text-center",
-				false: "",
-			},
+			fullWidth: { true: "flex-1", false: "" },
 		},
-		compoundVariants: [
-			{
-				variant: "underline",
-				size: "sm",
-				className: "py-2 px-1",
-			},
-			{
-				variant: "underline",
-				size: "md",
-				className: "py-2.5 px-1.5",
-			},
-			{
-				variant: "underline",
-				size: "lg",
-				className: "py-3 px-2",
-			},
-			{
-				variant: "segmented",
-				size: "sm",
-				className: "h-7 px-3",
-			},
-			{
-				variant: "segmented",
-				size: "md",
-				className: "h-9 px-4",
-			},
-			{
-				variant: "segmented",
-				size: "lg",
-				className: "h-11 px-5",
-			},
-			{
-				variant: "underline",
-				isActive: true,
-				className:
-					"text-primary font-bold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:rounded-pill after:bg-primary",
-			},
-			{
-				variant: "underline",
-				isActive: false,
-				className: "text-on-surface-variant hover:text-on-surface",
-			},
-			{
-				variant: "segmented",
-				isActive: true,
-				className: "bg-track-chosen text-on-surface font-semibold shadow-control",
-			},
-			{
-				variant: "segmented",
-				isActive: false,
-				className: "text-on-surface-variant enabled:hover:text-on-surface",
-			},
-		],
-		defaultVariants: {
-			variant: "underline",
-			size: "md",
-			isActive: false,
-			fullWidth: false,
-		},
+		defaultVariants: { size: "md", isActive: false, fullWidth: false },
 	},
 );
 
@@ -247,11 +185,7 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
 		<div
 			ref={ref}
 			id={containerId}
-			className={cn(
-				"w-full select-none",
-				isUnderline ? "border-b border-outline-variant/40" : "",
-				className,
-			)}
+			className={cn("w-full select-none", isUnderline && "border-b", className)}
 		>
 			<div
 				ref={containerRef}
@@ -260,7 +194,7 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
 				onKeyDown={handleKeyDown}
 				className={cn(
 					"flex items-center overflow-x-auto no-scrollbar scroll-smooth",
-					isUnderline ? "gap-6" : "gap-1 rounded-pill bg-track p-1",
+					isUnderline ? "gap-6" : cn("gap-0.5", SEGMENT_TRACK),
 				)}
 			>
 				{items.map((tab) => {
@@ -287,25 +221,17 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
 							// the keyboard would stop at every tab on its way to the content.
 							tabIndex={isActive ? 0 : -1}
 							onClick={() => handleTabClick(tab)}
-							className={tabItemVariants({
-								variant,
+							className={(isUnderline ? underlineVariants : segmentVariants)({
 								size,
 								isActive,
 								fullWidth,
 							})}
 						>
-							{Icon && <Icon className="h-4 w-4 shrink-0" />}
+							{Icon && <Icon className="size-4 shrink-0" />}
 							<span>{tab.label}</span>
 							{/* `Boolean`, not the counter itself: React renders `0 && …` as a bare zero. */}
 							{Boolean(tab.badge) && (
-								<span
-									className={cn(
-										"flex h-4 min-w-4 items-center justify-center rounded-pill px-1 text-[9px] font-extrabold",
-										isActive
-											? "bg-primary/15 text-primary"
-											: "bg-surface-container-high text-on-surface-variant",
-									)}
-								>
+								<span className={cn(COUNT_TEXT, isActive && !isUnderline && "text-on-surface")}>
 									{tab.badge}
 								</span>
 							)}

@@ -2,10 +2,11 @@ import * as Popover from "@radix-ui/react-popover";
 import { useTranslation } from "@verstat/i18n";
 import { MoreHorizontal } from "lucide-react";
 import { useState } from "react";
-import { pressable } from "../../../press/index.js";
 import { cn } from "../../../utils/cn.js";
 import { Button } from "../../actions/Button/index.js";
 import { IconButton } from "../../actions/IconButton/index.js";
+import { MenuRow } from "../../menu/MenuRow.js";
+import { MENU_PANEL, MENU_ROWS } from "../../menu/menu-variants.js";
 import type { PreviewAction } from "../PreviewShell/preview-types.js";
 
 /** How many ordinary actions fit into the row; the rest go into the menu. */
@@ -46,7 +47,13 @@ export function PreviewActionBar({ actions, onSelect }: PreviewActionBarProps): 
 	}
 
 	return (
-		<div className="flex flex-wrap items-center gap-2 pt-3">
+		// A text button begins with its padding: moved by it, its icon stands on the line of the title.
+		<div
+			className={cn(
+				"flex flex-wrap items-center gap-2 pt-3",
+				inline[0] && inline[0].kind !== "primary" && "-ml-3.5",
+			)}
+		>
 			{inline.map((action) => {
 				const Icon = action.icon;
 				return (
@@ -79,31 +86,20 @@ export function PreviewActionBar({ actions, onSelect }: PreviewActionBarProps): 
 							// the start" would take the menu beyond the border of the panel.
 							align="end"
 							sideOffset={4}
-							className={cn(
-								"z-[60] min-w-48 py-1 rounded-menu",
-								"bg-raised shadow-menu outline-none",
-							)}
+							className={cn("z-[60] min-w-48", MENU_PANEL, MENU_ROWS)}
 						>
 							{hidden.map((action) => {
 								const Icon = action.icon;
 								return (
-									<button
+									<MenuRow
 										key={action.id}
-										type="button"
-										{...pressable("item")}
+										icon={Icon && <Icon aria-hidden="true" />}
+										danger={action.kind === "destructive"}
 										onClick={() => choose(action)}
 										disabled={action.disabled || action.loading}
-										className={cn(
-											"w-full flex items-center gap-2 px-4 h-10 text-left",
-											"text-sm font-medium transition-colors disabled:opacity-disabled",
-											action.kind === "destructive"
-												? "text-error enabled:hover:bg-error/8"
-												: "text-on-surface enabled:hover:bg-raised-hover",
-										)}
 									>
-										{Icon && <Icon className="size-4" aria-hidden="true" />}
 										{action.label}
-									</button>
+									</MenuRow>
 								);
 							})}
 						</Popover.Content>

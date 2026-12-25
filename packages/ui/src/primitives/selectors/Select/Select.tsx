@@ -6,8 +6,10 @@ import { useLayoutMode } from "../../../environment/useLayoutMode.js";
 import { pressable } from "../../../press/index.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
+import { renderIcon } from "../../../utils/render-icon.js";
 import { usePortalContainer } from "../../../utils/use-portal-container.js";
 import { cva } from "../../../utils/variants.js";
+import { ClearButton } from "../../controls/ClearButton.js";
 import {
 	FormField,
 	type FormFieldProps,
@@ -17,6 +19,9 @@ import {
 import { FIELD_BOX, FIELD_SIZES, FIELD_VARIANTS } from "../../controls/field-variants.js";
 import { Count, itemCountOf } from "../../display/Count/index.js";
 import { BottomSheet } from "../../feedback/BottomSheet/index.js";
+import { MenuRow } from "../../menu/MenuRow.js";
+import { MenuSearch } from "../../menu/MenuSearch.js";
+import { MENU_PANEL, MENU_ROWS } from "../../menu/menu-variants.js";
 
 /* ================================
  * Types
@@ -124,6 +129,9 @@ export interface SelectProps<T extends Record<string, unknown>> extends SelectBa
 	/** The key of the second line of an item (a phone, a price, a category) */
 	itemCaption?: keyof T & string;
 
+	/** The key of the icon before the label: an icon of Lucide, or a ready node */
+	itemIcon?: keyof T & string;
+
 	/** The key of the number by the label: how many records the option has. Not named, no number */
 	itemCount?: keyof T & string;
 }
@@ -150,7 +158,7 @@ const triggerVariants = cva(
 );
 
 const actionVariants = cva(
-	"shrink-0 flex items-center justify-center rounded-control border border-outline text-primary transition-colors enabled:hover:bg-primary/8 disabled:opacity-disabled",
+	"shrink-0 flex items-center justify-center rounded-control bg-surface text-on-surface shadow-control transition-colors enabled:hover:bg-surface-hover disabled:opacity-disabled",
 	{
 		variants: {
 			actionSize: {
@@ -166,7 +174,7 @@ const actionVariants = cva(
 );
 
 /** The height of a row of the list: one line or two. The virtualizer refines it by measuring. */
-const ROW_HEIGHT = { single: 44, withCaption: 60 } as const;
+const ROW_HEIGHT = { single: 36, withCaption: 54 } as const;
 
 /**
  * From which size of the list `searchable: "auto"` shows the search line.
@@ -209,6 +217,7 @@ function Select<T extends Record<string, unknown>>({
 	itemValue,
 	itemLabel,
 	itemCaption,
+	itemIcon,
 	itemCount,
 	value,
 	multiple = false,
@@ -303,6 +312,9 @@ function Select<T extends Record<string, unknown>>({
 		count: visibleItems.length,
 		getScrollElement: () => scrollEl,
 		estimateSize: () => (itemCaption ? ROW_HEIGHT.withCaption : ROW_HEIGHT.single),
+		// The measured heights go by the item, not by its place: after a search another item stands in
+		// the place, and with the height of the former one the rows lay one over another.
+		getItemKey: (index) => String(visibleItems[index]?.[itemValue] ?? index),
 		overscan: 8,
 	});
 
@@ -432,7 +444,7 @@ function Select<T extends Record<string, unknown>>({
 	 * Shared option list
 	 * -------------------------------- */
 	function renderStatusRow(text: string): React.ReactElement {
-		return <div className="px-4 py-3 text-sm text-on-surface-variant italic">{text}</div>;
+		return <div className="px-2.5 py-2 text-body text-on-surface-variant">{text}</div>;
 	}
 
 	function renderOptionList(): React.ReactElement {
@@ -460,73 +472,24 @@ function Select<T extends Record<string, unknown>>({
 					const selected = isSelected(val);
 
 					return (
-						<button
+						<MenuRow
 							key={String(val)}
 							ref={virtualizer.measureElement}
 							data-index={virtualRow.index}
-							type="button"
-							{...pressable("item")}
 							role="option"
 							aria-selected={selected}
 							tabIndex={-1}
-							className={cn(
-								"absolute top-0 left-0 w-full text-left px-4 py-3 text-sm transition-colors",
-								"flex items-center justify-between gap-2",
-								"focus:outline-none focus:bg-raised-hover",
-								selected
-									? "bg-primary-container text-on-primary-container"
-									: "text-on-surface hover:bg-raised-hover",
-							)}
+							icon={itemIcon ? renderIcon(item[itemIcon]) : undefined}
+							caption={caption === undefined || caption === null ? undefined : String(caption)}
+							trailing={count !== undefined && <Count value={count} className="leading-5" />}
+							chosen={selected}
+							className="absolute top-0 left-0"
 							style={{ transform: `translateY(${virtualRow.start}px)` }}
 							onClick={() => handleSelect(val)}
 							onFocus={() => setFocusedIndex(virtualRow.index)}
 						>
-							{/* With a number, the label takes the whole line: the number and the check
-							    mark stand at the right edge. */}
-							<span className={cn("min-w-0", count !== undefined && "flex-1")}>
-								<span className="block truncate">{text}</span>
-								{caption !== undefined && caption !== null && caption !== "" && (
-									<span
-										className={cn(
-											"block truncate text-xs",
-											selected ? "text-on-primary-container/70" : "text-on-surface-variant",
-										)}
-									>
-										{String(caption)}
-									</span>
-								)}
-							</span>
-							{count !== undefined && (
-								<Count
-									value={count}
-									className={selected ? "text-on-primary-container/70" : undefined}
-								/>
-							)}
-							{selected ? (
-								<svg
-									width="16"
-									height="16"
-									viewBox="0 0 16 16"
-									fill="none"
-									aria-hidden="true"
-									className="shrink-0"
-								>
-									<path
-										d="M3 8.5L6 11.5L13 4.5"
-										stroke="currentColor"
-										strokeWidth="2"
-										strokeLinecap="round"
-										strokeLinejoin="round"
-									/>
-								</svg>
-							) : (
-								// The check mark has its own column at the right edge, as in a select without
-								// numbers. With numbers, its place is kept in an unselected row too: otherwise
-								// the number would shift with the selection, and the column of numbers would
-								// go in steps.
-								count !== undefined && <span aria-hidden="true" className="w-4 shrink-0" />
-							)}
-						</button>
+							{text}
+						</MenuRow>
 					);
 				})}
 			</div>
@@ -545,30 +508,22 @@ function Select<T extends Record<string, unknown>>({
 		if (!showSearch || loading) return null;
 
 		return (
-			<div className="px-2 pt-2 pb-1 border-b border-outline-variant/60">
-				<input
-					type="text"
-					value={search}
-					onChange={(event) => {
-						setSearch(event.target.value);
-						// The focus is on the line, and the list under it is filtered anew: the old
-						// index would point to another item.
-						setFocusedIndex(-1);
-					}}
-					onKeyDown={(event) => {
-						// The arrows and Enter go to the list: typing is here, choosing is there.
-						if (event.key === "ArrowDown" || event.key === "ArrowUp" || event.key === "Enter") {
-							handleKeyDown(event);
-						}
-					}}
-					placeholder={searchPlaceholder ?? t("select.searchPlaceholder")}
-					aria-label={searchPlaceholder ?? t("select.searchPlaceholder")}
-					className={cn(
-						"w-full h-9 px-3 rounded-control bg-raised-hover text-sm text-on-surface",
-						"placeholder:text-on-surface-variant/60",
-					)}
-				/>
-			</div>
+			<MenuSearch
+				value={search}
+				onChange={(event) => {
+					setSearch(event.target.value);
+					// The focus is on the line, and the list under it is filtered anew: the old
+					// index would point to another item.
+					setFocusedIndex(-1);
+				}}
+				onKeyDown={(event) => {
+					// The arrows and Enter go to the list: typing is here, choosing is there.
+					if (event.key === "ArrowDown" || event.key === "ArrowUp" || event.key === "Enter") {
+						handleKeyDown(event);
+					}
+				}}
+				label={searchPlaceholder ?? t("select.searchPlaceholder")}
+			/>
 		);
 	}
 
@@ -578,7 +533,7 @@ function Select<T extends Record<string, unknown>>({
 				{renderSearchRow()}
 				<div
 					ref={setScrollEl}
-					className={cn("overflow-y-auto overscroll-contain py-1", maxHeightClassName)}
+					className={cn("overflow-y-auto overscroll-contain", MENU_ROWS, maxHeightClassName)}
 				>
 					{renderOptionList()}
 				</div>
@@ -616,7 +571,7 @@ function Select<T extends Record<string, unknown>>({
 
 	const triggerContent = (
 		<>
-			<span className={cn("truncate", !displayText && "text-on-surface-variant/60")}>
+			<span className={cn("truncate", !displayText && "text-on-surface-variant")}>
 				{triggerText}
 			</span>
 			{/* Room for the clear button: it is positioned absolutely, and without a spacer
@@ -660,30 +615,13 @@ function Select<T extends Record<string, unknown>>({
 	};
 
 	const clearButton = showClearButton && (
-		<button
-			type="button"
-			{...pressable("button")}
+		<ClearButton
+			label={t("select.clear")}
 			// A multiple choice is cleared to an empty array: `null` would make every caller
 			// write a separate branch for "nothing selected".
 			onClick={() => onChange?.((isMulti ? [] : null) as never)}
-			className={cn(
-				"absolute top-1/2 -translate-y-1/2 right-9 z-10",
-				"flex h-5 w-5 items-center justify-center rounded-pill",
-				"bg-surface-container-highest text-on-surface-variant",
-				"hover:bg-outline-variant hover:text-on-surface transition-colors",
-			)}
-			title={t("select.clear")}
-			aria-label={t("select.clear")}
-		>
-			<svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-				<path
-					d="M5 5L15 15M15 5L5 15"
-					stroke="currentColor"
-					strokeWidth="2"
-					strokeLinecap="round"
-				/>
-			</svg>
-		</button>
+			className="absolute top-1/2 right-9 z-10 -translate-y-1/2"
+		/>
 	);
 
 	/* --------------------------------
@@ -725,12 +663,7 @@ function Select<T extends Record<string, unknown>>({
 					align="start"
 					sideOffset={4}
 					onKeyDown={handleContentKeyDown}
-					className={cn(
-						"z-50",
-						"bg-raised rounded-menu shadow-menu",
-						"animate-in fade-in-0 zoom-in-95",
-						"data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
-					)}
+					className={cn("z-50", MENU_PANEL)}
 					style={{
 						width: "var(--radix-popover-trigger-width)",
 					}}

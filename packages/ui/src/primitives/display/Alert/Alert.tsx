@@ -3,14 +3,17 @@ import { cn } from "../../../utils/cn.js";
 import { cva, type VariantProps } from "../../../utils/variants.js";
 
 const alertVariants = cva(
-	"relative w-full rounded-container border p-4 [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg]:text-foreground",
+	"relative w-full rounded-container p-4 text-body [&>svg~*]:pl-7 [&>svg]:absolute [&>svg]:top-4 [&>svg]:left-4 [&>svg]:mt-0.5 [&>svg]:size-4",
 	{
 		variants: {
 			variant: {
-				default: "bg-surface-container-low text-on-surface border-outline-variant",
-				error: "bg-error-container text-on-error-container border-error [&>svg]:text-error",
-				primary:
-					"bg-primary-container text-on-primary-container border-primary [&>svg]:text-primary",
+				default: "bg-surface text-on-surface shadow-panel [&>svg]:text-on-surface-variant",
+				// The four tones of a status, the same as those of `Badge`.
+				info: "bg-info-container text-on-info-container",
+				success: "bg-success-container text-on-success-container",
+				warning: "bg-warning-container text-on-warning-container",
+				error: "bg-error-container text-on-error-container",
+				primary: "bg-primary-container text-on-primary-container",
 			},
 		},
 		defaultVariants: {
@@ -37,11 +40,7 @@ Alert.displayName = "Alert";
 
 const AlertTitle = forwardRef<HTMLHeadingElement, React.HTMLAttributes<HTMLHeadingElement>>(
 	({ className, ...props }, ref) => (
-		<h5
-			ref={ref}
-			className={cn("mb-1 font-medium leading-none tracking-tight", className)}
-			{...props}
-		/>
+		<h5 ref={ref} className={cn("font-semibold text-body", className)} {...props} />
 	),
 );
 AlertTitle.displayName = "AlertTitle";
@@ -50,7 +49,7 @@ const AlertDescription = forwardRef<
 	HTMLParagraphElement,
 	React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, ...props }, ref) => (
-	<div ref={ref} className={cn("text-sm [&_p]:leading-relaxed", className)} {...props} />
+	<div ref={ref} className={cn("text-body", className)} {...props} />
 ));
 AlertDescription.displayName = "AlertDescription";
 

@@ -50,5 +50,6 @@ const modules = [
 - **The handle `—`** at the top tells the user that the panel can be swiped up. A swipe up of more than 40 px, or a tap on the handle, opens the system menu, `SystemMenuSheet`.
 - **A short vibration** confirms the swipe on a phone that supports it, `navigator.vibrate(15)`.
 - **The name of a module** takes one line of 64 px, and a longer one ends in an ellipsis.
-- **A counter** of `0` is not drawn.
+- **A counter** of `0` is not drawn. It is in the main color, and red with `badgeTone: "signal"`, for a number that calls to look.
+- **The active module** has `aria-current="page"`.
 - The handle is labeled for a screen reader by `nav.openSystemMenuSwipe` of the kit's dictionary.

@@ -1,6 +1,8 @@
 import { useTranslation } from "@verstat/i18n";
 import { useEffect, useRef } from "react";
 import { pressable } from "../../press/index.js";
+import { COUNT_TEXT } from "../../primitives/display/Count/index.js";
+import { SEGMENT_TRACK, segmentVariants } from "../../primitives/selectors/segment-variants.js";
 import { cn } from "../../utils/cn.js";
 import type { NavTabItem } from "../DesktopSidebar/index.js";
 
@@ -74,7 +76,7 @@ export function MobileSubTabBar({
 				aria-label={t("nav.moduleTabs")}
 				className={cn(
 					"flex w-full items-center overflow-x-auto no-scrollbar",
-					isUnderline ? "gap-6" : "gap-1 rounded-pill bg-track p-1",
+					isUnderline ? "gap-6" : cn("gap-0.5", SEGMENT_TRACK),
 					className,
 				)}
 			>
@@ -88,34 +90,22 @@ export function MobileSubTabBar({
 							type="button"
 							{...pressable("item")}
 							onClick={() => onSelectTab(tab.id)}
-							className={cn(
-								"flex shrink-0 items-center gap-1.5 transition-colors",
+							aria-current={isActive ? "page" : undefined}
+							className={
 								isUnderline
 									? cn(
-											"rounded-t-compact py-2.5 text-xs font-semibold [--press-inset:0px_-0.5rem]",
+											"flex min-h-touch shrink-0 items-center gap-1.5 whitespace-nowrap rounded-t-compact text-body transition-colors [--press-inset:0px_-0.5rem]",
 											isActive
-												? "text-primary after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:rounded-pill after:bg-primary"
-												: "text-on-surface-variant hover:text-on-surface",
+												? "font-semibold text-primary after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-pill after:bg-primary"
+												: "font-medium text-on-surface-variant hover:text-on-surface",
 										)
-									: cn(
-											"rounded-pill px-3 py-1.5 text-xs font-semibold",
-											isActive
-												? "bg-track-chosen text-on-surface font-semibold shadow-control"
-												: "text-on-surface-variant hover:text-on-surface",
-										),
-							)}
+									: segmentVariants({ size: "md", isActive })
+							}
 						>
 							<span>{tab.label}</span>
 							{/* `Boolean`, not the count itself: React draws `0 && …` as a bare zero. */}
 							{Boolean(tab.badge) && (
-								<span
-									className={cn(
-										"flex h-4 min-w-4 items-center justify-center rounded-pill px-1 text-[9px] font-extrabold",
-										isActive
-											? "bg-primary/15 text-primary"
-											: "bg-surface-container-high text-on-surface-variant",
-									)}
-								>
+								<span className={cn(COUNT_TEXT, isActive && !isUnderline && "text-on-surface")}>
 									{tab.badge}
 								</span>
 							)}

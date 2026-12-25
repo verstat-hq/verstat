@@ -65,7 +65,7 @@ Without `itemCount` there is no number, even if the record of the option holds a
 
 ## Decisions
 
-**Quiet:** a muted color (`text-on-surface-variant`) and a regular weight, whatever the label next to it: a chosen option becomes bold and colored, the number doesn't. The number takes the size of its font from the line it stands in.
+**Quiet:** grey (`text-on-surface-variant`), 12 px and without a ground, whatever the label next to it: a chosen option becomes heavier, the number doesn't. The counters of `Tabs` and of the tabs of a phone look the same.
 
 **Figures of one width** (`tabular-nums`), **digit groups by the language of the interface:** `58 831` in Ukrainian, `58,831` in English. The numbers in a column of options stand digit under digit and don't twitch when a value changes.
 
@@ -77,4 +77,4 @@ Without `itemCount` there is no number, even if the record of the option holds a
 
 ## What there is not yet
 
-- **A plate:** a number on a colored background, as on tabs and the buttons of a toolbar. There the number is still drawn in place, by the code of each component.
+- **A number on an icon,** as on a module of the bottom navigation and on a button of a toolbar: there it has a ground, since there is no name to stand by. Those components draw it themselves, by one part of the kit, which isn't exported.

@@ -70,7 +70,7 @@ const picker = useOverlayState<string>();
 
 - **The layout of a desktop:** `Modal`, at the center of the screen.
 - **The layout of a phone:** `BottomSheet`, at the bottom of the screen.
-- **The content scrolls; the title and the actions don't.** A search line above a long list is fixed inside the content: `sticky top-0` and the background of the shell's surface, `bg-surface-container-low`.
+- **The content scrolls; the title and the actions don't.** A search line above a long list is fixed inside the content: `sticky top-0` and the background of the shell's surface, `bg-surface`.
 - **Nesting.** A shell inside a shell works like a form inside a form: a stack of modals on a desktop, and on a phone the sheet learns about its parent from a context. The child shell is declared **inside** the parent one.
 
 ## What to take when

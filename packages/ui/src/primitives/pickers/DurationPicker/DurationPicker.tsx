@@ -7,16 +7,19 @@ import {
 	isoDurationToMs,
 	msToIsoDuration,
 } from "@verstat/values";
-import { ChevronDown, Clock, XCircle } from "lucide-react";
+import { ChevronDown, Clock } from "lucide-react";
 import type React from "react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { pressable } from "../../../press/index.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
 import { useDateFormatter } from "../../../utils/use-date-formatter.js";
+import { Button } from "../../actions/Button/index.js";
+import { ClearButton } from "../../controls/ClearButton.js";
 import { FormField, type FormFieldProps, useFormField } from "../../controls/FormField/index.js";
 import { Input } from "../../controls/Input/index.js";
 import { PickerWrapper } from "../PickerWrapper/index.js";
+import { pickerCellVariants } from "../picker-cell.js";
 
 const MS_PER_MINUTE = 60_000;
 
@@ -244,21 +247,13 @@ export function DurationPicker({
 			value={formattedText}
 			placeholder={placeholder}
 			onClick={() => !disabled && handleOpenChange(true)}
-			leadingIcon={<Clock className="w-4 h-4 text-on-surface-variant" />}
+			leadingIcon={<Clock className="size-4 text-on-surface-variant" />}
 			trailingIcon={
 				// A button inside the field answers by itself: the field being disabled doesn't stop it.
 				clearable && value && !disabled ? (
-					<button
-						type="button"
-						{...pressable("button")}
-						onClick={handleClear}
-						className="p-1 rounded-pill text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
-						aria-label={t("durationPicker.clear")}
-					>
-						<XCircle className="w-4 h-4" />
-					</button>
+					<ClearButton label={t("durationPicker.clear")} onClick={handleClear} />
 				) : (
-					<ChevronDown className="w-4 h-4 text-on-surface-variant" />
+					<ChevronDown className="size-4 text-on-surface-variant" />
 				)
 			}
 			className={cn("cursor-pointer select-none", className)}
@@ -282,20 +277,15 @@ export function DurationPicker({
 						{presets.map((preset) => {
 							const isSelected = draftMinutes === preset.minutes;
 							return (
-								<button
+								<Button
 									key={preset.minutes}
-									type="button"
-									{...pressable("button")}
+									size="sm"
+									variant={isSelected ? "filled" : "outlined"}
+									aria-pressed={isSelected}
 									onClick={() => setDraftMinutes(preset.minutes)}
-									className={cn(
-										"px-3 h-8 rounded-control text-xs font-medium transition-colors border",
-										isSelected
-											? "bg-primary text-on-primary border-primary font-semibold"
-											: "bg-surface-container border-outline-variant/60 text-on-surface hover:bg-on-surface/8",
-									)}
 								>
 									{preset.label}
-								</button>
+								</Button>
 							);
 						})}
 					</div>
@@ -303,7 +293,7 @@ export function DurationPicker({
 
 				{/* Two columns: the hours and the minutes */}
 				<div className="flex flex-col gap-2">
-					<div className="grid grid-cols-2 gap-2 text-center text-xs font-semibold text-on-surface-variant select-none">
+					<div className="grid grid-cols-2 gap-2 select-none text-center font-semibold text-caption text-on-surface-variant">
 						<span>{t("picker.hours")}</span>
 						<span>{t("picker.minutes")}</span>
 					</div>
@@ -326,12 +316,7 @@ export function DurationPicker({
 										role="option"
 										aria-selected={isSelected}
 										onClick={() => handleSelectHour(h)}
-										className={cn(
-											"h-8 rounded-control text-xs font-medium transition-colors text-center cursor-pointer shrink-0",
-											isSelected
-												? "bg-primary text-on-primary font-semibold"
-												: "hover:bg-on-surface/8 text-on-surface bg-surface-container-low",
-										)}
+										className={pickerCellVariants({ isChosen: isSelected })}
 									>
 										{hourLabel}
 									</button>
@@ -357,12 +342,7 @@ export function DurationPicker({
 										role="option"
 										aria-selected={isSelected}
 										onClick={() => handleSelectMinute(m)}
-										className={cn(
-											"h-8 rounded-control text-xs font-medium transition-colors text-center cursor-pointer shrink-0",
-											isSelected
-												? "bg-primary text-on-primary font-semibold"
-												: "hover:bg-on-surface/8 text-on-surface bg-surface-container-low",
-										)}
+										className={pickerCellVariants({ isChosen: isSelected })}
 									>
 										{minLabel}
 									</button>

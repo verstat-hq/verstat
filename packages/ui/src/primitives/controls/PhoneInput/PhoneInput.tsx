@@ -1,7 +1,7 @@
 import * as Popover from "@radix-ui/react-popover";
 import { useTranslation } from "@verstat/i18n";
 import type { CountryCode } from "libphonenumber-js/min";
-import { ChevronDown, Search } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import {
 	type ChangeEvent,
 	forwardRef,
@@ -16,6 +16,9 @@ import { pressable } from "../../../press/index.js";
 import { cn } from "../../../utils/cn.js";
 import { usePortalContainer } from "../../../utils/use-portal-container.js";
 import { BottomSheet } from "../../feedback/BottomSheet/index.js";
+import { MenuRow } from "../../menu/MenuRow.js";
+import { MenuSearch } from "../../menu/MenuSearch.js";
+import { MENU_PANEL, MENU_ROWS } from "../../menu/menu-variants.js";
 import { Input, type InputProps } from "../Input/index.js";
 import { getPhoneInputConfig, resolveDefaultCountry } from "./config.js";
 import { type CountryInfo, countryInfo, countryList, countryNames } from "./country-list.js";
@@ -334,54 +337,42 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
 		 * The list of countries for the selector
 		 * -------------------------------- */
 		const renderCountryList = () => (
-			<div className="flex flex-col max-h-72 overflow-y-auto">
-				{/* The search field */}
-				<div className="p-2 sticky top-0 bg-surface mouse:bg-raised z-10">
-					<div className="relative flex items-center">
-						<Search className="absolute left-2.5 h-3.5 w-3.5 text-on-surface-variant" />
-						<input
-							type="text"
-							value={searchQuery}
-							onChange={(e) => setSearchQuery(e.target.value)}
-							placeholder={t("phoneInput.searchPlaceholder")}
-							className="w-full bg-surface text-on-surface text-xs pl-8 pr-3 py-1.5 rounded-control border border-outline"
-						/>
-					</div>
-				</div>
-
-				{/* The list of countries */}
-				<div className="py-1">
+			<>
+				<MenuSearch
+					value={searchQuery}
+					onChange={(e) => setSearchQuery(e.target.value)}
+					label={t("phoneInput.searchPlaceholder")}
+				/>
+				<div
+					className={cn(
+						"overflow-y-auto overscroll-contain",
+						MENU_ROWS,
+						isMobile ? "h-[50vh]" : "max-h-72",
+					)}
+				>
 					{filteredCountries.length === 0 ? (
-						<p className="p-3 text-xs text-on-surface-variant text-center">
+						<p className="px-2.5 py-2 text-body text-on-surface-variant">
 							{t("phoneInput.notFound")}
 						</p>
 					) : (
-						filteredCountries.map((country) => {
-							const isSelected = country.code === selectedCountry.code;
-							return (
-								<button
-									key={country.code}
-									type="button"
-									{...pressable("item")}
-									onClick={() => handleCountrySelect(country)}
-									className={cn(
-										"w-full text-left px-3 py-2 text-xs flex items-center justify-between gap-2 transition-colors",
-										isSelected
-											? "bg-primary-container text-on-primary-container font-semibold"
-											: "text-on-surface hover:bg-raised-hover",
-									)}
-								>
-									<span className="flex items-center gap-2">
-										<span className="text-base">{country.flag}</span>
-										<span>{names.of(country.code)}</span>
+						filteredCountries.map((country) => (
+							<MenuRow
+								key={country.code}
+								icon={<span className="text-base leading-none">{country.flag}</span>}
+								trailing={
+									<span className="shrink-0 font-normal text-on-surface-variant">
+										{country.dialCode}
 									</span>
-									<span className="font-mono text-on-surface-variant">{country.dialCode}</span>
-								</button>
-							);
-						})
+								}
+								chosen={country.code === selectedCountry.code}
+								onClick={() => handleCountrySelect(country)}
+							>
+								{names.of(country.code)}
+							</MenuRow>
+						))
 					)}
 				</div>
-			</div>
+			</>
 		);
 
 		/* --------------------------------
@@ -398,7 +389,9 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
 				disabled={disabled}
 				onClick={() => setIsCountryOpen(true)}
 				className={cn(
-					"flex items-center gap-1.5 px-2 py-1 rounded-control enabled:hover:bg-surface-container-high text-on-surface transition-colors select-none disabled:text-on-surface-variant",
+					"-ml-2 flex select-none items-center gap-1.5 rounded-compact px-2 py-1 text-on-surface transition-colors enabled:hover:bg-surface-container-high disabled:text-on-surface-variant",
+					// Under a finger it answers over the whole height of the field.
+					"before:absolute before:inset-x-0 before:-inset-y-2 before:content-[''] mouse:before:-inset-y-1",
 				)}
 				title={t("phoneInput.chooseCountry")}
 				aria-label={t("phoneInput.countryCode", {
@@ -407,9 +400,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
 				})}
 			>
 				<span className="text-base leading-none">{selectedCountry.flag}</span>
-				<span className="text-xs font-mono font-semibold text-on-surface-variant">
-					{selectedCountry.dialCode}
-				</span>
+				<span className="text-body text-on-surface-variant">{selectedCountry.dialCode}</span>
 				<ChevronDown className="h-3 w-3 text-on-surface-variant shrink-0" />
 			</button>
 		);
@@ -436,10 +427,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
 						side="bottom"
 						align="start"
 						sideOffset={6}
-						className={cn(
-							"z-50 w-64 overflow-hidden bg-raised rounded-menu shadow-menu",
-							"animate-in fade-in-0 zoom-in-95",
-						)}
+						className={cn("z-50 w-72", MENU_PANEL)}
 					>
 						{renderCountryList()}
 					</Popover.Content>
@@ -470,7 +458,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
 				leadingIcon={leadingSelectorNode}
 				trailingIcon={trailingIcon}
 				showPasswordToggle={false}
-				className={cn("font-mono", className)}
+				className={className}
 				style={
 					selectorWidth
 						? { paddingLeft: SELECTOR_OFFSET + selectorWidth + SELECTOR_GAP }

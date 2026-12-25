@@ -68,7 +68,7 @@ export function SystemMenuSheet({
 				     switch. */}
 				{!hideNavigation && workspaces.length > 1 && (
 					<div className="space-y-2">
-						<span className="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant px-1">
+						<span className="font-semibold text-caption text-on-surface-variant">
 							{t("systemMenu.workspaces")}
 						</span>
 						<div className="grid grid-cols-2 gap-2">
@@ -78,19 +78,20 @@ export function SystemMenuSheet({
 									<button
 										key={ws.id}
 										type="button"
+										aria-current={isActive ? "true" : undefined}
 										{...pressable("item")}
 										onClick={() => {
 											onSelectWorkspace?.(ws.id);
 											onClose();
 										}}
 										className={cn(
-											"flex items-center justify-between rounded-control border p-3 text-left transition-colors",
+											"flex min-h-control-lg items-center justify-between gap-2 rounded-control border bg-surface px-3.5 text-left text-body text-on-surface transition-colors",
 											isActive
-												? "border-primary bg-primary-container text-on-primary-container font-bold"
-												: "border-outline-variant bg-surface text-on-surface hover:bg-surface-container",
+												? "border-primary font-semibold ring-1 ring-primary"
+												: "border-outline-variant font-medium hover:bg-surface-hover",
 										)}
 									>
-										<span className="truncate text-xs">{ws.label}</span>
+										<span className="truncate">{ws.label}</span>
 										{isActive && <Check className="h-4 w-4 text-primary shrink-0" />}
 									</button>
 								);

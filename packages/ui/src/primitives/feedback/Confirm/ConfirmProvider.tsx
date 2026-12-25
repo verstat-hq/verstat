@@ -105,7 +105,7 @@ export function ConfirmProvider({
 	 * only where there is none is there no padding of it.
 	 */
 	const content = options?.description ? (
-		<p className="text-sm text-on-surface-variant wrap-anywhere">{options.description}</p>
+		<p className="text-body text-on-surface-variant wrap-anywhere">{options.description}</p>
 	) : null;
 
 	return (

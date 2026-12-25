@@ -60,6 +60,11 @@ interface FormFieldContextValue {
 	 * `aria-required`, such as a group of checkboxes.
 	 */
 	requiredId?: string;
+	/**
+	 * The id of the label. A `<label for>` names a field and not a group, such as a set of segments: a
+	 * group takes its name by `aria-labelledby`.
+	 */
+	labelId?: string;
 }
 
 const FormFieldContext = createContext<FormFieldContextValue | null>(null);
@@ -108,9 +113,10 @@ export function FormField({
 	// The value of the context stays one and the same while its content doesn't change: otherwise
 	// every control inside would re-render on any render of the wrapper.
 	const requiredId = required && label ? `${fieldId}-required` : undefined;
+	const labelId = label ? `${fieldId}-label` : undefined;
 	const contextValue = useMemo<FormFieldContextValue>(
-		() => ({ id: fieldId, helperId, hasError, disabled, required, requiredId }),
-		[fieldId, helperId, hasError, disabled, required, requiredId],
+		() => ({ id: fieldId, helperId, hasError, disabled, required, requiredId, labelId }),
+		[fieldId, helperId, hasError, disabled, required, requiredId, labelId],
 	);
 
 	return (
@@ -121,6 +127,7 @@ export function FormField({
 				{/* The label */}
 				{label && (
 					<label
+						id={labelId}
 						htmlFor={fieldId}
 						className={cn(
 							"text-body font-semibold transition-colors flex items-center gap-1 select-none",

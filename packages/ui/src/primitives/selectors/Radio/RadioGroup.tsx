@@ -158,6 +158,7 @@ export function RadioGroupInner<T extends Record<string, unknown> = Record<strin
 		<div
 			id={groupId}
 			role="radiogroup"
+			aria-labelledby={formFieldCtx?.labelId}
 			aria-disabled={effectiveDisabled}
 			aria-required={formFieldCtx?.required || undefined}
 			aria-describedby={formFieldCtx?.helperId}

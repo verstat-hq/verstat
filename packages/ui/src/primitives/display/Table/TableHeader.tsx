@@ -55,7 +55,7 @@ function TableHeaderInner<TRow>({
 				{direction && (
 					<span className="flex shrink-0 items-center text-primary">
 						<Arrow aria-hidden className="size-3.5" />
-						{showPriority && <span className="text-xs tabular-nums">{sortIndex + 1}</span>}
+						{showPriority && <span className="text-counter">{sortIndex + 1}</span>}
 					</span>
 				)}
 			</>
@@ -81,7 +81,7 @@ function TableHeaderInner<TRow>({
 						type="button"
 						{...pressable("item")}
 						className={cn(
-							"flex min-w-0 flex-1 items-center gap-1 font-semibold text-on-surface-variant text-xs hover:text-on-surface",
+							"flex min-w-0 flex-1 items-center gap-1 font-semibold text-on-surface-variant text-caption hover:text-on-surface",
 							align,
 						)}
 						style={{ paddingInline: "var(--vt-px)" }}
@@ -92,7 +92,7 @@ function TableHeaderInner<TRow>({
 				) : (
 					<div
 						className={cn(
-							"flex min-w-0 flex-1 select-none items-center gap-1 font-semibold text-on-surface-variant text-xs",
+							"flex min-w-0 flex-1 select-none items-center gap-1 font-semibold text-on-surface-variant text-caption",
 							align,
 						)}
 						style={{ paddingInline: "var(--vt-px)" }}

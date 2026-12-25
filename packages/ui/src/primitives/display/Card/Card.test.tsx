@@ -154,3 +154,20 @@ describe("a plain card", () => {
 		expect(screen.getByTestId("card").hasAttribute("data-press")).toBe(false);
 	});
 });
+
+describe("Card in a window", () => {
+	// By this mark a window becomes the ground of the panels in it: white on white they wouldn't be seen.
+	it("only an elevated one says that it is a panel", () => {
+		render(
+			<>
+				<Card data-testid="default" />
+				<Card variant="outlined" data-testid="outlined" />
+				<Card variant="filled" data-testid="filled" />
+			</>,
+		);
+
+		expect(screen.getByTestId("default").hasAttribute("data-panel")).toBe(true);
+		expect(screen.getByTestId("outlined").hasAttribute("data-panel")).toBe(false);
+		expect(screen.getByTestId("filled").hasAttribute("data-panel")).toBe(false);
+	});
+});

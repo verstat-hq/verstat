@@ -75,6 +75,12 @@ The sheet is a container of three parts, one under another, below the handle by 
 
 `persistent: true` blocks every one of them.
 
+The sheet comes in 240 ms and goes in 160; with less motion asked for in the settings of the system, it fades instead.
+
+## The focus
+
+An open sheet takes the focus itself, so `Tab` and a screen reader begin in it. It doesn't give it to its first field: a field would raise the keyboard of the phone over the sheet. A field with `autoFocus` keeps it.
+
 On closing, the focus returns to the element that had it when the sheet opened.
 
 ## The swipe and the scrolling

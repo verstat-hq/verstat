@@ -5,9 +5,16 @@ import {
 	toAppLanguage,
 	useTranslation,
 } from "@verstat/i18n";
-import { Check, Globe } from "lucide-react";
+import { Globe } from "lucide-react";
 import { useState } from "react";
 import { pressable } from "../../press/index.js";
+import {
+	QUIET_BUTTON,
+	QUIET_BUTTON_ICON,
+	QUIET_BUTTON_TEXT,
+} from "../../primitives/actions/quiet-button.js";
+import { MenuRow } from "../../primitives/menu/MenuRow.js";
+import { MENU_PANEL, MENU_ROWS } from "../../primitives/menu/menu-variants.js";
 import { capitalizeFirst } from "../../utils/capitalize-first.js";
 import { cn } from "../../utils/cn.js";
 import { usePortalContainer } from "../../utils/use-portal-container.js";
@@ -130,13 +137,9 @@ export function LanguageToggle({
 					title={titleText}
 					aria-label={iconOnly ? `${titleText}: ${languageName(current)}` : titleText}
 					aria-haspopup="menu"
-					className={cn(
-						"flex items-center justify-center rounded-control border border-outline-variant bg-surface text-on-surface hover:bg-surface-container transition-colors shadow-xs",
-						iconOnly ? "h-9 w-9" : "gap-2 px-3 py-2 text-xs font-semibold select-none",
-						className,
-					)}
+					className={cn(QUIET_BUTTON, iconOnly ? QUIET_BUTTON_ICON : QUIET_BUTTON_TEXT, className)}
 				>
-					<Globe className="h-4 w-4 text-secondary shrink-0" />
+					<Globe className="h-4 w-4 shrink-0" />
 					{!iconOnly && (
 						<span>{variant === "full" ? languageName(current) : shortLabel(current)}</span>
 					)}
@@ -149,26 +152,19 @@ export function LanguageToggle({
 					align="start"
 					sideOffset={4}
 					collisionPadding={8}
-					className={cn("z-[60] min-w-40 py-1 rounded-menu", "bg-raised shadow-menu outline-none")}
+					className={cn("z-[60] min-w-40", MENU_PANEL, MENU_ROWS)}
 				>
 					{languages.map((lang) => (
-						<button
+						<MenuRow
 							key={lang}
-							type="button"
-							{...pressable("item")}
 							role="menuitemradio"
 							aria-checked={lang === current}
+							chosen={lang === current}
 							lang={lang}
 							onClick={() => choose(lang)}
-							className={cn(
-								"w-full flex items-center gap-2 px-4 h-10 text-left",
-								"text-sm font-medium transition-colors",
-								"text-on-surface hover:bg-on-surface/8",
-							)}
 						>
-							<span className="flex-1">{languageName(lang)}</span>
-							{lang === current && <Check className="size-4 text-primary" aria-hidden="true" />}
-						</button>
+							{languageName(lang)}
+						</MenuRow>
 					))}
 				</Popover.Content>
 			</Popover.Portal>

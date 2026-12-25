@@ -2,8 +2,9 @@ import * as Popover from "@radix-ui/react-popover";
 import { useTranslation } from "@verstat/i18n";
 import { MoreHorizontal } from "lucide-react";
 import { useState } from "react";
-import { pressable } from "../../../press/index.js";
 import { cn } from "../../../utils/cn.js";
+import { MenuRow } from "../../menu/MenuRow.js";
+import { MENU_PANEL, MENU_ROWS } from "../../menu/menu-variants.js";
 import { IconButton } from "../IconButton/index.js";
 import type { ToolbarAction } from "./types.js";
 
@@ -47,32 +48,22 @@ export function ToolbarOverflowMenu({
 					align="end"
 					sideOffset={8}
 					collisionPadding={8}
-					className={cn(
-						"z-[60] min-w-48 py-1 rounded-container",
-						"bg-raised shadow-menu outline-none",
-					)}
+					className={cn("z-[60] min-w-48", MENU_PANEL, MENU_ROWS)}
 				>
 					{actions.map((action) => {
 						const Icon = action.icon;
 						return (
-							<button
+							<MenuRow
 								key={action.label}
-								type="button"
-								{...pressable("item")}
+								icon={Icon && <Icon aria-hidden="true" />}
 								disabled={action.disabled}
 								onClick={() => {
 									setOpen(false);
 									action.onClick();
 								}}
-								className={cn(
-									"w-full flex items-center gap-2 px-4 h-10 text-left",
-									"text-sm font-medium text-on-surface transition-colors",
-									"enabled:hover:bg-raised-hover disabled:opacity-disabled",
-								)}
 							>
-								{Icon && <Icon className="size-4" aria-hidden="true" />}
 								{action.label}
-							</button>
+							</MenuRow>
 						);
 					})}
 				</Popover.Content>

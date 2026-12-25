@@ -1,7 +1,7 @@
 import { useTranslation } from "@verstat/i18n";
 import { useMemo } from "react";
 import { useLayoutMode } from "../../../environment/useLayoutMode.js";
-import { pressable } from "../../../press/index.js";
+import { Button } from "../../actions/Button/index.js";
 import { BottomSheet } from "../BottomSheet/index.js";
 import { useConfirm } from "../Confirm/index.js";
 import { PreviewActionBar } from "../PreviewActionBar/index.js";
@@ -118,7 +118,7 @@ export function PreviewShell({
 	const header = (
 		<>
 			{(leading || subtitle) && (
-				<div className="flex items-center gap-2 pt-1 text-sm text-on-surface-variant">
+				<div className="flex items-center gap-2 pt-1 text-body text-on-surface-variant">
 					{leading}
 					{subtitle}
 				</div>
@@ -131,26 +131,21 @@ export function PreviewShell({
 
 	const body = (
 		<>
-			{isLoading && <p className="py-6 text-sm text-on-surface-variant">{t("select.loading")}</p>}
+			{isLoading && <p className="py-6 text-body text-on-surface-variant">{t("select.loading")}</p>}
 
 			{/* No record isn't a failure: the preview was opened from an outdated list or by a
 			    link to a deleted record. There is no "Try again" button here, on purpose. */}
 			{!isLoading && notFound && (
-				<p className="py-6 text-sm text-on-surface-variant">{t("preview.notFound")}</p>
+				<p className="py-6 text-body text-on-surface-variant">{t("preview.notFound")}</p>
 			)}
 
 			{!isLoading && !notFound && error && (
 				<div className="flex items-center justify-between gap-3 py-6">
-					<p className="text-sm text-error">{error.message}</p>
+					<p className="text-body text-error">{error.message}</p>
 					{onRetry && (
-						<button
-							type="button"
-							{...pressable("button")}
-							onClick={onRetry}
-							className="shrink-0 rounded-control text-sm font-semibold text-primary hover:underline cursor-pointer [--press-inset:-0.25rem_-0.5rem]"
-						>
+						<Button variant="text" size="sm" onClick={onRetry}>
 							{t("preview.retry")}
-						</button>
+						</Button>
 					)}
 				</div>
 			)}
@@ -166,7 +161,7 @@ export function PreviewShell({
 	const passport = passportHref ? (
 		<a
 			href={passportHref}
-			className="inline-flex items-center text-sm font-semibold text-primary hover:underline"
+			className="inline-flex items-center text-body font-semibold text-primary hover:underline"
 		>
 			{t("preview.passport")}
 		</a>

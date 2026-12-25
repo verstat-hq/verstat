@@ -80,6 +80,7 @@ const workspaces: NavWorkspaceItem[] = [
 | | `icon` | `ComponentType<{ className?: string }>` | Its icon, required: a collapsed panel and the bottom navigation of a phone show it |
 | | `tabs` | `NavTabItem[]` | Its tabs, optional |
 | | `badge` | `string \| number` | A counter; a `0` or an empty string is not drawn |
+| | `badgeTone` | `"count" \| "signal"` | What the number on the icon says, on a phone and in the rail: `"count"`, the default, only counts, in the main color; `"signal"` calls to look, and is red. By the name, the number is always grey |
 | `NavTabItem` | `id`, `label` | `string` | The tab and its name |
 | | `badge` | `string \| number` | A counter; a `0` or an empty string is not drawn |
 
@@ -99,4 +100,5 @@ A name takes one line, and one too long for its place ends in an ellipsis: in th
 - **The logo stands on the line of the icons** in the rail, and at the left edge of the slot under it in the expanded panel. While the panel changes its width, the logo keeps its size and its place, and the edge of the panel uncovers it. Which logo it is: `node_modules/@verstat/ui/docs/components/logo.md`.
 - **A degenerate level is not drawn:** with one workspace there is no header of an accordion at all, and its modules take its place.
 - **The header of a workspace** folds and unfolds its modules, and navigates nowhere. The accordion of the active workspace is open, and the accordion of a workspace that becomes active opens.
+- **Where one is:** the active module lies on the ground as a raised panel, with the main color on its icon alone; a stroke marks its active tab. For a screen reader, the innermost of the two has `aria-current="page"`. In the rail, a hairline divides the workspaces.
 - **An empty slot takes no room:** a slot that draws nothing, such as a function that gives `null` in the rail, gets no wrapper and no margin.

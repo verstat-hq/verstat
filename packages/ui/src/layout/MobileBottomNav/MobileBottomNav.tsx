@@ -1,6 +1,7 @@
 import { useTranslation } from "@verstat/i18n";
 import { type TouchEvent, useRef } from "react";
 import { pressable } from "../../press/index.js";
+import { IconCount } from "../../primitives/display/Count/index.js";
 import { cn } from "../../utils/cn.js";
 import type { NavModuleItem } from "../DesktopSidebar/index.js";
 import { MODULE_LIMIT } from "../module-limit.js";
@@ -68,7 +69,7 @@ export function MobileBottomNav({
 			onTouchStart={handleTouchStart}
 			onTouchEnd={handleTouchEnd}
 			className={cn(
-				"flex shrink-0 flex-col border-t border-outline-variant/40 bg-surface/95 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md text-on-surface select-none transition-transform touch-none",
+				"flex shrink-0 flex-col border-t bg-surface/95 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md text-on-surface select-none touch-none",
 				className,
 			)}
 		>
@@ -80,7 +81,7 @@ export function MobileBottomNav({
 				aria-label={t("nav.openSystemMenuSwipe")}
 				className="group flex w-full items-center justify-center py-1.5"
 			>
-				<div className="h-1 w-10 rounded-pill bg-outline-variant group-hover:bg-primary transition-colors" />
+				<div className="h-1 w-9 rounded-pill bg-on-surface-variant/40 transition-colors group-hover:bg-on-surface-variant" />
 			</button>
 
 			{/* The buttons of the modules */}
@@ -95,11 +96,10 @@ export function MobileBottomNav({
 							type="button"
 							{...pressable("cell")}
 							onClick={() => onSelectModule(module.id)}
+							aria-current={isActive ? "page" : undefined}
 							className={cn(
-								"flex flex-1 flex-col items-center justify-center py-1 px-1 transition-colors rounded-control relative",
-								isActive
-									? "text-primary font-bold"
-									: "text-on-surface-variant hover:text-on-surface",
+								"flex min-w-0 flex-1 flex-col items-center justify-center rounded-control px-1 py-1 transition-colors",
+								isActive ? "text-primary" : "text-on-surface-variant hover:text-on-surface",
 							)}
 						>
 							<div className="relative">
@@ -111,12 +111,14 @@ export function MobileBottomNav({
 								/>
 								{/* `Boolean`, not the count itself: React draws `0 && …` as a bare zero. */}
 								{Boolean(module.badge) && (
-									<span className="absolute -top-1.5 -right-2.5 flex h-4 min-w-4 items-center justify-center rounded-compact bg-primary px-1 text-[9px] font-extrabold text-on-primary shadow-xs z-10 pointer-events-none">
+									<IconCount tone={module.badgeTone} className="absolute -top-1.5 -right-2.5 z-10">
 										{module.badge}
-									</span>
+									</IconCount>
 								)}
 							</div>
-							<span className="mt-1 text-[11px] leading-none tracking-tight truncate max-w-[64px]">
+							<span
+								className={cn("mt-1 max-w-full truncate text-counter", !isActive && "font-medium")}
+							>
 								{module.label}
 							</span>
 						</button>

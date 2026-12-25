@@ -1,15 +1,17 @@
 import { useTranslation } from "@verstat/i18n";
 import { type TimeString, toTimeString } from "@verstat/values";
-import { ChevronDown, Clock, XCircle } from "lucide-react";
+import { ChevronDown, Clock } from "lucide-react";
 import type React from "react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { pressable } from "../../../press/index.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
 import { useDateFormatter } from "../../../utils/use-date-formatter.js";
+import { ClearButton } from "../../controls/ClearButton.js";
 import { FormField, type FormFieldProps, useFormField } from "../../controls/FormField/index.js";
 import { Input } from "../../controls/Input/index.js";
 import { PickerWrapper } from "../PickerWrapper/index.js";
+import { pickerCellVariants } from "../picker-cell.js";
 
 export interface TimePickerProps extends FormFieldProps {
 	/** The time (TimeString, `HH:mm` or `HH:mm:ss`) */
@@ -194,7 +196,7 @@ export function TimePicker({
 	// The bare grid of the hours and the minutes (inline)
 	const renderGrid = () => (
 		<div className="flex flex-col gap-3 min-w-[280px]">
-			<div className="grid grid-cols-2 gap-2 text-center text-xs font-semibold text-on-surface-variant select-none">
+			<div className="grid grid-cols-2 gap-2 select-none text-center font-semibold text-caption text-on-surface-variant">
 				<span>{t("picker.hours")}</span>
 				<span>{t("picker.minutes")}</span>
 			</div>
@@ -216,12 +218,7 @@ export function TimePicker({
 								role="option"
 								aria-selected={isSelected}
 								onClick={() => handlePick({ ...selection, hour: h })}
-								className={cn(
-									"h-8 rounded-control text-sm font-medium transition-colors text-center cursor-pointer shrink-0",
-									isSelected
-										? "bg-primary text-on-primary font-semibold"
-										: "hover:bg-on-surface/8 text-on-surface",
-								)}
+								className={pickerCellVariants({ isChosen: isSelected })}
 							>
 								{String(h).padStart(2, "0")}
 							</button>
@@ -246,12 +243,7 @@ export function TimePicker({
 								role="option"
 								aria-selected={isSelected}
 								onClick={() => handlePick({ ...selection, minute: m })}
-								className={cn(
-									"h-8 rounded-control text-sm font-medium transition-colors text-center cursor-pointer shrink-0",
-									isSelected
-										? "bg-primary text-on-primary font-semibold"
-										: "hover:bg-on-surface/8 text-on-surface",
-								)}
+								className={pickerCellVariants({ isChosen: isSelected })}
 							>
 								{String(m).padStart(2, "0")}
 							</button>
@@ -279,21 +271,13 @@ export function TimePicker({
 			value={formattedText}
 			placeholder={placeholder}
 			onClick={() => !disabled && handleOpenChange(true)}
-			leadingIcon={<Clock className="w-4 h-4 text-on-surface-variant" />}
+			leadingIcon={<Clock className="size-4 text-on-surface-variant" />}
 			trailingIcon={
 				// A button inside the field answers by itself: the field being disabled doesn't stop it.
 				clearable && value && !disabled ? (
-					<button
-						type="button"
-						{...pressable("button")}
-						onClick={handleClear}
-						className="p-1 rounded-pill text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
-						aria-label={t("timePicker.clear")}
-					>
-						<XCircle className="w-4 h-4" />
-					</button>
+					<ClearButton label={t("timePicker.clear")} onClick={handleClear} />
 				) : (
-					<ChevronDown className="w-4 h-4 text-on-surface-variant" />
+					<ChevronDown className="size-4 text-on-surface-variant" />
 				)
 			}
 			className={cn("cursor-pointer select-none", className)}
