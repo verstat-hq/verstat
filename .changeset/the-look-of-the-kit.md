@@ -25,7 +25,7 @@ A new look: a product gives one color and gets a palette in both themes, panels 
 1. Its palette: the CSS that sets `--md-*`, imported after `@verstat/ui/globals.css`.
 2. Its pages: search the class names for `bg-surface` on what fills the screen, such as a page of a login outside of `AppShell`.
 3. Blocks that stood out of a panel by their grey: search for `bg-surface-container-low` and `bg-surface-container-lowest`, with `hover:` too.
-4. Panels with a border and a shadow at once: search for `shadow-elevation-` and for `border` beside it.
+4. Panels with a border and a shadow at once: search for `shadow-elevation-` and for `border` beside it. In the palette, `--md-shadow-elevation-1` to `-5`: nothing reads them any more.
 5. Elements of its own as high as a control of the kit: search for `h-8`, `h-10` and `h-12`.
 6. States written by hand: search for `focus-visible:`, `focus:ring`, `cursor-pointer` and `disabled:pointer-events-none`.
 7. A color of a role read in a script, by `getComputedStyle`.
@@ -42,7 +42,7 @@ A new look: a product gives one color and gets a palette in both themes, panels 
 3. To keep Nunito Sans: install `@fontsource-variable/nunito-sans`, import it, set `--font-sans: "Nunito Sans Variable", system-ui, sans-serif;` on `:root`, and its former weights in `@theme`: `--font-weight-medium: 500`, `--font-weight-semibold: 600`, `--font-weight-bold: 700`. An application with a font of its own sets the weights too, if its text looks too light.
 4. Make the ground of a page `bg-ground`. A card, a table or a form on it stays `bg-surface`.
 5. A grey block inside a panel becomes `bg-surface-container`, a row under the pointer `hover:bg-surface-hover`, a chosen one `bg-surface-selected`.
-6. Replace `shadow-elevation-1` by `shadow-panel`, `-2` and `-3` by `shadow-menu`, `-4` and `-5` by `shadow-window`, and remove the border beside them.
+6. Replace `shadow-elevation-1` by `shadow-panel`, `-2` and `-3` by `shadow-menu`, `-4` and `-5` by `shadow-window`, and remove the border beside them. A palette that sets the shadows of its own sets `--md-shadow-panel`, `--md-shadow-menu` and `--md-shadow-window` in place of `--md-shadow-elevation-*`, or drops them.
 7. Give what stands in one row with a control of the kit its height, `h-control`, or `h-control-sm` and `h-control-lg`, in place of `h-10`, `h-8` and `h-12`.
 8. Remove the focus, the cursor and the disabled look written by hand, where the kit's will do.
 9. A script that reads a derived role gets a color such as `oklch(0.957 0.004 258)`, not a hex: give it to a canvas or to CSS as it is, and don't parse it.
