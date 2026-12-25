@@ -24,6 +24,7 @@ The maintainer's words of 2026-12-24, retold:
 - Of the defects of finding 3: fix the focus that is lost after a window closes, the disabled picker that can be cleared, the button in a cell that opens the row, and the sheet that tells of its end before its animation. A form with no way out but saving is the mistake of who uses the kit, so it goes into the rules for projects, not into the code. The pickers that don't open from the keyboard and by their icons, and `required`, are to be shown first. Shown, they were to be fixed too. A release comes next, and the rest after it.
 
 - Of 2026-12-25, of what comes after the release: begin with the look. First an analysis of the decisions there are, what in them is outdated and what has to change; and everything it finds is shown, in a browser or in another way, not only told.
+- Of the same day, after the analysis: go through its sections one by one. They approve each, or ask for changes; a change is made in the sketch at once, and what is approved is marked.
 
 Out of this task until the maintainer decides: any change of the code of the kit but the answer to a press, with the clickable card, and the defects named above.
 
@@ -51,6 +52,29 @@ Seen while the defects were fixed, and not fixed:
 - However short the touch, the answer stays 200 to 320 ms and then fades. At the middle strength a filled button reaches a ΔE of 17 to 22 and is seen for about 0.3 to 0.5 s; the kit's own was never seen.
 - A scroll event can cancel the wait of a touch that still ends in a click, and then the answer is lost: the click has to bring it back.
 - A clickable card with buttons on it works when the card is not a button around buttons: its title is the button, stretched over the card by a pseudo-element, and the other buttons lie above it. (In the kit the card has a button apart from the title, which lets the pointer through, so that a card without a title is clickable too.) A press then answers on the innermost pressed element alone, the card's layer lies under its buttons, and Enter on a button of the card does only what the button says. The price is that the text of the card can't be selected.
+
+## The review of the look, section by section
+
+The sections are the rows of [the look of the kit](../../docs/research/look-of-the-kit.md), with their numbers; the last one is its list of what to keep. "Approved" means the proposal as the maintainer saw it in the sketch, with the changes named beside it. An approved section is not in the kit yet: it goes into a decision that changes 0045 or 0051, and then into the code.
+
+| Section | State |
+| --- | --- |
+| 1. Ground | waits |
+| 2. Palette | waits |
+| 3. Shadows | waits |
+| 4. Text | waits |
+| 5. Touch | waits |
+| 6. Rows | waits |
+| 7. Statuses | waits |
+| 8. Side panel | waits |
+| 9. Focus | waits |
+| 10. Disabled | waits |
+| 11. Floating panels | waits |
+| 12. Repeats | waits |
+| 13. Motion | waits |
+| 14. Font | waits |
+| 15. The model | waits |
+| 16. What to keep | waits |
 
 ## Findings
 
