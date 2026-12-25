@@ -9,6 +9,7 @@ import {
 	CircleAlert,
 	Coins,
 	Compass,
+	Database,
 	Download,
 	Handshake,
 	Hash,
@@ -20,11 +21,13 @@ import {
 	Play,
 	RefreshCw,
 	ScrollText,
+	Server,
 	Shapes,
 	Sparkles,
 	SquareStack,
 	Terminal,
 	TextCursorInput,
+	TriangleAlert,
 	Workflow,
 } from "@verstat/ui/icons";
 import { useMemo } from "react";
@@ -36,6 +39,7 @@ const WORKSPACE_ICONS: Readonly<Record<string, LucideIcon>> = {
 	values: Coins,
 	i18n: Languages,
 	contract: Handshake,
+	"api-client": Database,
 	kit: Shapes,
 };
 
@@ -58,6 +62,9 @@ const MODULE_ICONS: Readonly<Record<string, LucideIcon>> = {
 	"contract/model": Braces,
 	"contract/sync": RefreshCw,
 	"contract/errors": CircleAlert,
+	"api-client/records": Database,
+	"api-client/server": Server,
+	"api-client/errors": TriangleAlert,
 	"kit/foundations": Palette,
 	"kit/input": TextCursorInput,
 	"kit/dates": CalendarDays,

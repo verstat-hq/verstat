@@ -5,6 +5,7 @@
 		"values": "Значення",
 		"i18n": "i18n",
 		"contract": "Контракт",
+		"apiClient": "Дані",
 		"kit": "Компоненти"
 	},
 	"module": {
@@ -34,6 +35,11 @@
 		"contract": {
 			"model": "Моделі",
 			"sync": "Синхронізація",
+			"errors": "Помилки"
+		},
+		"apiClient": {
+			"records": "Записи",
+			"server": "Сервер",
 			"errors": "Помилки"
 		},
 		"kit": {

@@ -12,20 +12,24 @@ import { ProseList } from "../../../article/ProseList";
 /**
  * The packages of this build, the method first, then the packages of code from the bottom level up
  * (docs/package-boundaries.md): the method is a development dependency, the others are not; each
- * has its first page on this site.
+ * has its first page on this site. `key` is its name in the dictionary, in camelCase.
  */
 const PACKAGES = (
 	[
-		{ name: "method", dev: true, page: "/method/how-it-works" },
-		{ name: "values", dev: false, page: "/values/dates" },
-		{ name: "i18n", dev: false, page: "/i18n/languages" },
-		{ name: "contract", dev: false, page: "/contract/model" },
-		{ name: "ui", dev: false, page: "/kit/foundations/colors" },
+		{ name: "method", key: "method", dev: true, page: "/method/how-it-works" },
+		{ name: "values", key: "values", dev: false, page: "/values/dates" },
+		{ name: "i18n", key: "i18n", dev: false, page: "/i18n/languages" },
+		{ name: "contract", key: "contract", dev: false, page: "/contract/model" },
+		{ name: "ui", key: "ui", dev: false, page: "/kit/foundations/colors" },
+		{ name: "api-client", key: "apiClient", dev: false, page: "/api-client/records" },
 	] as const
 ).filter((pkg) => isShown(pkg.name));
 
-/** How each goes into a project without those above it, in the order of the levels. */
-const LEVELS = (["values", "i18n", "contract", "ui", "method"] as const).filter(isShown);
+/** How each goes into a project without those above it, in the order of the levels, the method last. */
+const LEVELS = [
+	...PACKAGES.filter((pkg) => pkg.name !== "method"),
+	...PACKAGES.filter((pkg) => pkg.name === "method"),
+];
 
 /**
  * The packages: what each gives, its level, its command and its documents. A package that waits for
@@ -38,9 +42,9 @@ export default function PackagesPage(): React.ReactElement {
 	return (
 		<ArticlePage title={t("packages.title")} lead={t("packages.lead", { version: SITE_VERSION })}>
 			{PACKAGES.map((pkg) => (
-				<ArticleSection key={pkg.name} title={t(`packages.${pkg.name}.title`)}>
-					<Prose text={t(`packages.${pkg.name}.gives`)} />
-					<Prose text={t(`packages.${pkg.name}.level`)} />
+				<ArticleSection key={pkg.name} title={t(`packages.${pkg.key}.title`)}>
+					<Prose text={t(`packages.${pkg.key}.gives`)} />
+					<Prose text={t(`packages.${pkg.key}.level`)} />
 					{isPublished(pkg.name) ? (
 						<CodeBlock code={installCommand(pkg.name, pkg.dev)} />
 					) : (
@@ -57,7 +61,7 @@ export default function PackagesPage(): React.ReactElement {
 
 			<ArticleSection title={t("packages.levels.title")}>
 				<Prose text={t("packages.levels.lead")} />
-				<ProseList items={LEVELS.map((name) => t(`packages.levels.${name}`))} />
+				<ProseList items={LEVELS.map((pkg) => t(`packages.levels.${pkg.key}`))} />
 			</ArticleSection>
 
 			<ArticleSection title={t("packages.version.title")}>

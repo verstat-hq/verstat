@@ -461,6 +461,9 @@ importers:
 
   site:
     dependencies:
+      '@verstat/api-client':
+        specifier: workspace:*
+        version: link:../packages/api-client
       '@verstat/contract':
         specifier: workspace:*
         version: link:../packages/contract

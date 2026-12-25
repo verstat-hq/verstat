@@ -11,6 +11,7 @@
 		"build": "vite build && node scripts/build-version.ts"
 	},
 	"dependencies": {
+		"@verstat/api-client": "workspace:*",
 		"@verstat/contract": "workspace:*",
 		"@verstat/i18n": "workspace:*",
 		"@verstat/ui": "workspace:*",

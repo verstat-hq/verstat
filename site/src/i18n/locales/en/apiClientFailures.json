@@ -1,0 +1,44 @@
+{
+	"failures": {
+		"title": "Errors and cancelling",
+		"lead": "Whatever has failed, a screen gets an `ApiError` with a code. An error of a field goes to its control, any other to the state of the hook and to one channel, and a cancelled request nowhere.",
+		"form": {
+			"title": "One form of an error",
+			"lead": "It is the hooks that bring an error to this form, and not the client, so the rules hold for a client of your own too. What to do with an error is said by its flags:",
+			"silent": "`isSilent` — the request was cancelled: show nothing;",
+			"validation": "`isValidation` — it belongs to the controls of a form;",
+			"retryable": "`isRetryable` — the network or the time: offer to try again."
+		},
+		"live": {
+			"title": "A failure, live",
+			"lead": "Choose what the server does, and read. Read twice in a row: the first reading is cancelled, and nothing is said of it.",
+			"server": "The server",
+			"answers": "Answers",
+			"refuses": "Refuses",
+			"unreachable": "Unreachable",
+			"once": "Read",
+			"twice": "Read twice in a row",
+			"state": "The state of the hook",
+			"channel": "The channel",
+			"requests": "The requests"
+		},
+		"where": {
+			"title": "Where an error goes",
+			"field": "An error of a field is in the map `mutationFieldErrors`, by the name of the field, with a code and its parameters:",
+			"channel": "Every other failure of every hook comes to `onError`, with what was being done and with which collection, so a screen writes no handler of its own:",
+			"message": "Write the error into a log there: a mistake in the code of the application, such as an exception in `mapEntity`, comes the same way, and only its `message` tells what it was."
+		},
+		"last": {
+			"title": "The last request wins",
+			"lead": "A person changes a filter twice, and the answers may come in the other order. Every reading cancels the one before it, and an answer that comes after all is dropped. A component that goes away cancels its readings.",
+			"writing": "A writing is never cancelled: nobody can say whether the server has already carried it out."
+		},
+		"next": {
+			"title": "Related pages",
+			"records": "Reading and saving records — the hook of a collection",
+			"server": "The server — what a client of your own has to throw",
+			"contract": "Errors and answers — the codes, and who gives them",
+			"document": "The document on errors, with the code of each failure"
+		}
+	}
+}

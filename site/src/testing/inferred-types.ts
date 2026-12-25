@@ -1,4 +1,6 @@
+import { useMutationRunner, useReadRunner } from "@verstat/api-client";
 import { type DateTimeRangeValue, useDateTimeRangeText } from "@verstat/ui";
+import { useServices } from "../pages/api-client/samples/services";
 import {
 	repairModel,
 	repairPartModel,
@@ -26,6 +28,13 @@ export const filters = { period: filter<DateTimeRangeValue | null>(null) };
 
 /** A hook of an application over a hook of the kit. */
 export const usePeriodText = () => useDateTimeRangeText();
+
+/** A hook of an entity with a method of its own, as an application writes it over the data hooks. */
+export const useServicesWithTotals = () => ({
+	...useServices(),
+	totals: useReadRunner<Record<string, string>>({}, "services", "custom"),
+	sending: useMutationRunner("services"),
+});
 
 /**
  * The registry of the models of a product, of every kind: the type of a model has to be written

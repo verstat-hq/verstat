@@ -1,0 +1,49 @@
+{
+	"records": {
+		"title": "Reading and saving records",
+		"lead": "A screen gets one hook for a collection: the records, the methods to read and to save them, the flags and the errors. The address, the method and the types come from the model of the entity.",
+		"declare": {
+			"title": "An entity in the application",
+			"lead": "The model is described once, on the page on models. The application adds a repository and a hook:",
+			"address": "`ApiModule` puts the address together from the place of the data and the name in the model, `/api/companies/1/services`. It takes the client at the moment of a request, so all of this may be declared before the application is set up."
+		},
+		"live": {
+			"section": "On a screen",
+			"moment": "Nothing is read by itself: the screen says when, and with which parameters. The methods keep their references, so `getList` may stand among the dependencies of an effect, and it changes exactly when the owner of the data does.",
+			"title": "A screen, live",
+			"lead": "The server lives in this page and thinks for 0.4 seconds. Change the company, and add a service: with a name, and without one.",
+			"company": "Company",
+			"companyName": "Company {{number}}",
+			"requests": "What the server was asked"
+		},
+		"screen": {
+			"loading": "Loading…",
+			"failed": "The list couldn't be loaded",
+			"empty": "There are no services yet",
+			"title": "Name of the service",
+			"required": "Fill in this field",
+			"wrong": "This name doesn't fit",
+			"add": "Add the service"
+		},
+		"rules": {
+			"returned": "Go on with what a method returned: a new state isn't seen until the next render, and `null` means that there is nothing to go on with.",
+			"again": "After a saving the hook reads nothing by itself: whoever shows the data reads them again. The answer tells of one record, and nothing of the rest.",
+			"noThrow": "`create`, `update` and `remove` don't throw: they give `null` or `false`, and the reason is in `mutationError` and `mutationFieldErrors`.",
+			"flags": "Each operation has a flag of its own, `isCreating`, `isUpdating`, `isDeleting`, so a deletion doesn't switch the button of saving off."
+		},
+		"owner": {
+			"title": "Whose the data are",
+			"lead": "The package doesn't know who the owner is: a company, the person who signed in, nobody at all. The application says it by an object of the type `PlaceOf`:",
+			"change": "When the owner changes, what was read is cleared in the same render, a reading on its way is cancelled, and the effect of the screen reads again. While the owner is `null`, nothing is sent."
+		},
+		"next": {
+			"title": "Related pages",
+			"server": "The server — your own, and a foreign one",
+			"errors": "Errors and cancelling — where a failure goes",
+			"model": "Describing a model — where the address and the types come from",
+			"document": "The document on reading and saving, with every flag and state of a screen",
+			"owner": "The document on the owner of the data",
+			"methods": "The document on a method of your own: a total, a summary, an action"
+		}
+	}
+}

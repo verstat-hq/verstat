@@ -1,5 +1,8 @@
 import { AppLanguage, setupI18n } from "@verstat/i18n";
 import { brandStorageKey, uiLocales } from "@verstat/ui";
+import enApiClientFailures from "./locales/en/apiClientFailures.json";
+import enApiClientRecords from "./locales/en/apiClientRecords.json";
+import enApiClientServer from "./locales/en/apiClientServer.json";
 import enCommon from "./locales/en/common.json";
 import enContractErrors from "./locales/en/contractErrors.json";
 import enContractModel from "./locales/en/contractModel.json";
@@ -27,6 +30,9 @@ import enVerstatAbout from "./locales/en/verstatAbout.json";
 import enVerstatPackages from "./locales/en/verstatPackages.json";
 import enVerstatStart from "./locales/en/verstatStart.json";
 import enVerstatWhatsNew from "./locales/en/verstatWhatsNew.json";
+import ukApiClientFailures from "./locales/uk/apiClientFailures.json";
+import ukApiClientRecords from "./locales/uk/apiClientRecords.json";
+import ukApiClientServer from "./locales/uk/apiClientServer.json";
 import ukCommon from "./locales/uk/common.json";
 import ukContractErrors from "./locales/uk/contractErrors.json";
 import ukContractModel from "./locales/uk/contractModel.json";
@@ -94,6 +100,9 @@ export const resources = {
 	contractModel: { en: enContractModel, uk: ukContractModel },
 	contractSync: { en: enContractSync, uk: ukContractSync },
 	contractErrors: { en: enContractErrors, uk: ukContractErrors },
+	apiClientRecords: { en: enApiClientRecords, uk: ukApiClientRecords },
+	apiClientServer: { en: enApiClientServer, uk: ukApiClientServer },
+	apiClientFailures: { en: enApiClientFailures, uk: ukApiClientFailures },
 	kitFoundations: { en: enKitFoundations, uk: ukKitFoundations },
 	kitInput: { en: enKitInput, uk: ukKitInput },
 	kitDates: { en: enKitDates, uk: ukKitDates },

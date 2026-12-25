@@ -1,0 +1,37 @@
+{
+	"server": {
+		"title": "The server",
+		"lead": "A server stands behind one interface, `ApiClient`. For a server that answers by the contract the client is ready; for somebody else's API a project writes a class of its own, and nothing else in the application changes.",
+		"own": {
+			"title": "Your own server",
+			"lead": "One call, when the application starts, before its first request:",
+			"order": "The order in which files are loaded doesn't matter: a collection takes the client at the moment of a request. `onUnauthorized` is called on a 401, sometimes more than once, so its second call has to do nothing.",
+			"asks": "The session is a cookie, which goes with every request. The server has to:",
+			"success": "answer every success with `{ data, meta }`, a deletion too: `{ data: { success: true }, meta: {} }`, and not an empty 204;",
+			"refusal": "answer every refusal with `{ error: { code, message, details } }`. A page of a proxy in its place is understood by its status;",
+			"cors": "on another address, allow the exact address of the application, cookies and the header `Content-Type` by CORS;",
+			"query": "take the method `QUERY`, by which lists with parameters are read, and name it among the allowed ones."
+		},
+		"foreign": {
+			"title": "A foreign API",
+			"lead": "An API that you don't control answers in its own way. The class has five methods: `get`, `query`, `post`, `patch` and `del`.",
+			"translates": "It translates all in which that API differs:",
+			"signIn": "the sign-in — a header of its own, such as `Authorization`;",
+			"address": "the addresses — a slash at the end, or another order of the parts;",
+			"envelope": "a bare answer — into `{ data, meta: {} }`;",
+			"pages": "a list by pages — into the whole list, since the hooks have no pages;",
+			"ids": "numbers for identifiers — into strings, the links to other records too;",
+			"check": "a refusal of a check — into `ApiError` with `VALIDATION_ERROR` and the details by fields, so that a form shows them at its controls;",
+			"others": "any other refusal — by `normalizeApiError(null, response)`, which finds the code by the status;",
+			"signal": "the cancelling — `options.signal` goes to `fetch`. Whatever else the client throws, the hooks bring to one form themselves.",
+			"whole": "A client whole:"
+		},
+		"next": {
+			"title": "Related pages",
+			"records": "Reading and saving records — what stands above the client",
+			"failures": "Errors and cancelling — where a failure goes",
+			"contract": "Errors and answers — the form of the contract",
+			"document": "The document on the server, with a second server and a request without a collection"
+		}
+	}
+}

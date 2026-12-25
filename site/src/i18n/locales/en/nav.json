@@ -5,6 +5,7 @@
 		"values": "Values",
 		"i18n": "i18n",
 		"contract": "Contract",
+		"apiClient": "Data",
 		"kit": "Kit"
 	},
 	"module": {
@@ -34,6 +35,11 @@
 		"contract": {
 			"model": "Models",
 			"sync": "Sync kinds",
+			"errors": "Errors"
+		},
+		"apiClient": {
+			"records": "Records",
+			"server": "Server",
 			"errors": "Errors"
 		},
 		"kit": {
