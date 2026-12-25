@@ -1,7 +1,7 @@
 ---
 type: guide
 description: The boundaries of the framework's packages — the four questions that decide where a part of code goes, the levels by which a package depends only on the packages below it, and a card of each package in the repository, with what it is for, what goes into it, what never goes into it, what it depends on and which question leads to it. Read before adding a package, a component or a dependency between packages, or moving code between them.
-related: [docs/decisions/0043-package-boundaries.md, docs/decisions/0031-code-in-layers.md, docs/packaging.md]
+related: [docs/decisions/0043-package-boundaries.md, docs/decisions/0031-code-in-layers.md, docs/decisions/0066-data-of-a-front-end.md, docs/packaging.md]
 ---
 
 # The boundaries of the packages
@@ -13,13 +13,13 @@ Every package of the framework has a boundary: what goes into it, and what never
 Ask the four questions in order; the first "yes" decides.
 
 1. **Does it carry the meaning of a product** — its statuses, its services, its countries? Then into the project: its domain package or an application.
-2. **Does it go to a server, or hold the session or the tenant?** Then into the layer of data, sign-in or tenancy: each is a package of its own, and only tenancy knows of tenants.
+2. **Does it go to a server, or hold the session or the tenant?** Then into the layer of data, `@verstat/api-client`, sign-in or tenancy: each is a package of its own, and only tenancy knows of tenants.
 3. **Does it work from the description of a model** — its fields, types and constraints? Then into the UI by model.
 4. **Otherwise it takes values and gives events through its props:** then into the kit, `@verstat/ui`. It may be complex, such as a picker of dates or a table; it may not know of data.
 
 Beside them stand `@verstat/values`, the values without the meaning of a product, such as a duration or an amount of money; `@verstat/contract`, what a server and a front end have to agree on, such as the language of models and the form of an error; and `@verstat/i18n`, the languages. The method, `@verstat/method`, holds no code of an application: its question is whether something is a rule of the agent's work or a check of the documentation and the gate.
 
-The layer of data, sign-in, tenancy and the UI by model are places, not packages of the framework yet: their code is still in the repository the framework came from. Each gets its card here when it moves. The decision on the layers of code names three of them, `api-client`, `auth` and `tenancy` ([0031](decisions/0031-code-in-layers.md)), and the package of the UI by model gets its name then, by what it knows.
+Sign-in, tenancy and the UI by model are places, not packages of the framework yet: their code is still in the repository the framework came from. Each gets its card here when it moves. The decision on the layers of code names two of them, `auth` and `tenancy` ([0031](decisions/0031-code-in-layers.md)), and the package of the UI by model gets its name then, by what it knows.
 
 Tenants are a part that a project can leave out. So no package but `tenancy` demands a tenant or names one as something every project has, and a project without tenants needs no workaround to use the others.
 
@@ -33,7 +33,10 @@ A package depends only on the packages below it, and the packages of one level k
 | `@verstat/i18n` | 1 |
 | `@verstat/contract` | 2 |
 | `@verstat/ui` | 2 |
+| `@verstat/api-client` | 3 |
 | `@verstat/method` | apart |
+
+A level says what a package may take, and not what it takes. Where a package has to take less than its level allows, its card says so, and a test of the package holds it: `@verstat/api-client` stands above the kit, and may not know of it.
 
 The test of the boundaries, `tools/package-boundaries`, reads this table, and fails in the gate when a `@verstat` package of `packages/`:
 
@@ -79,6 +82,16 @@ Private until its first publication: [0065](decisions/0065-moving-the-contract.m
 - **Never:** models, entities, a backend, a session, a tenant or permissions: it gets its data through props and gives events out. Nor a value of a product: the product declares its brand, time zone, currency and countries ([0042](decisions/0042-the-kit-in-a-product.md)), and brings its palette in its own CSS ([0051](decisions/0051-palette-of-a-product.md)).
 - **Depends on:** `@verstat/values` and `@verstat/i18n`.
 - **The question:** the fourth — it takes values and gives events through its props.
+
+### `@verstat/api-client`
+
+Private until its first publication: [0066](decisions/0066-data-of-a-front-end.md).
+
+- **For:** reading and saving the records of a front end through an API, the project's own or a foreign one.
+- **Holds:** the interface of a client and the client of a server that answers by the contract; the requests to a collection by its model, the repository, the hook of a collection with its flags, its cancelling and its errors, and the one channel of errors; the socket by which a project says whose the data are, and the key that changes with the owner.
+- **Never:** a session, a request of sign-in, a tenant or a permission, nor a place of data that names one of them: such a place comes with its own package. Nor a component, a style or a word for a person; nor an entity of a product or a client of a certain foreign API.
+- **Depends on:** `@verstat/contract` alone, by a test of its own, though its level allows more; React and zod come from the project. One of its tests takes a value of `@verstat/values`.
+- **The question:** the second — it goes to a server.
 
 ### `@verstat/method`
 

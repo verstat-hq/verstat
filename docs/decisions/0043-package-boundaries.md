@@ -3,7 +3,7 @@ type: decision
 description: Where a part of code goes, and what holds it there — four questions in order, the first "yes" deciding — the meaning of a product to the project, a server, a session or a tenant to the layer of data, sign-in and tenancy, the description of a model to the UI by model, values and events through props to the kit — with values, the contract and i18n beside them; a package depends only on the packages below it, and the packages of one level know nothing of each other; a card of the boundaries of each package, a short section of it in the package's document, and a test in the gate that holds the levels. Read before adding a package, a component or a dependency between packages, or moving code between them.
 status: accepted
 date: 2026-12-22
-related: [docs/package-boundaries.md, docs/decisions/0031-code-in-layers.md, docs/decisions/0042-the-kit-in-a-product.md, docs/decisions/0044-rules-a-package-brings.md, docs/packaging.md]
+related: [docs/package-boundaries.md, docs/decisions/0031-code-in-layers.md, docs/decisions/0042-the-kit-in-a-product.md, docs/decisions/0044-rules-a-package-brings.md, docs/decisions/0066-data-of-a-front-end.md, docs/packaging.md]
 ---
 
 # 0043. The boundaries of the packages: four questions, levels, a card of each package, and a test that holds them
@@ -39,7 +39,7 @@ The agent proposed, and the maintainer accepted on 2026-12-22, boundaries in wor
   Beside them stand `@verstat/values`, the values without the meaning of a product; `@verstat/contract`, what a server and a front end have to agree on; and `@verstat/i18n`, the languages.
 - **Levels:** a package depends only on the packages below it, and the packages of one level know nothing of each other.
 - **A card of each package:** what it is for, what goes into it, what never goes into it, what it depends on, and which question leads to it.
-- **The map of the packages** is an internal document of the framework, `docs/package-boundaries.md`: the levels, the four questions, and the cards of the packages in the repository — the method, values, i18n, contract and ui. The layer of data, sign-in, tenancy and the UI by model are named in the questions as places; their cards are written when they move into the framework. The name of the package of the UI by model is chosen when it moves, by what it knows.
+- **The map of the packages** is an internal document of the framework, `docs/package-boundaries.md`: the levels, the four questions, and the cards of the packages in the repository — the method, values, i18n, contract, ui and api-client. Sign-in, tenancy and the UI by model are named in the questions as places; their cards are written when they move into the framework. The name of the package of the UI by model is chosen when it moves, by what it knows.
 - **For a project,** the document of each package — `values.md`, `i18n.md`, `ui.md` — has a short section from its card: what the package gives, and what it never does. For the kit: it knows no models, entities, backend, session or permissions, and gets its data through props.
 - **A test in the gate** checks every `@verstat` package of the repository: the dependencies in its `package.json` and the imports in its sources, against the levels; it fails on a violation.
 
@@ -50,8 +50,9 @@ Not chosen: boundaries in words alone, without a check.
 - An agent that adds a component asks the four questions first: a component that needs data goes out of the kit, whatever its size.
 - A dependency or an import that goes up, or between neighbors, fails the gate. To make one legal, the map has to change, and that is a decision.
 - A new package gets its level and its card when it is added: the test fails on a package that the map doesn't place ([packaging](../packaging.md)).
-- The layer of data, sign-in, tenancy and the UI by model stay without cards until they move; until then the questions name them as places, and their code stays where it is.
+- Sign-in, tenancy and the UI by model stay without cards until they move; until then the questions name them as places, and their code stays where it is.
 
 ## History
 
 - 2026-12-25: the contract of data moved here and got its card ([0065](0065-moving-the-contract.md)); sign-in became a place of its own, apart from tenancy ([0031](0031-code-in-layers.md)).
+- 2026-12-25: the layer of data of a front end moved here as `@verstat/api-client` and got its card ([0066](0066-data-of-a-front-end.md)). Until then the second question named it as a place. It takes less than its level allows, and a test of its own holds that.

@@ -1,0 +1,63 @@
+{
+	"name": "@verstat/api-client",
+	"version": "0.2.0",
+	"private": true,
+	"description": "The data of a front end of Verstat: reading and saving records through an API, your own or a foreign one, from the description of an entity to the state of a screen in React.",
+	"license": "MIT",
+	"homepage": "https://github.com/verstat-hq/verstat/tree/main/packages/api-client#readme",
+	"bugs": "https://github.com/verstat-hq/verstat/issues",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/verstat-hq/verstat.git",
+		"directory": "packages/api-client"
+	},
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		}
+	},
+	"files": [
+		"dist",
+		"docs",
+		"README.md",
+		"LICENSE",
+		"CHANGELOG.md"
+	],
+	"engines": {
+		"node": ">=24"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "tsc -p tsconfig.build.json",
+		"check": "tsc",
+		"prepack": "tsc -p tsconfig.build.json",
+		"test": "vitest run"
+	},
+	"dependencies": {
+		"@verstat/contract": "workspace:*"
+	},
+	"peerDependencies": {
+		"react": "^19.0.0",
+		"zod": "^4.4.3"
+	},
+	"devDependencies": {
+		"@testing-library/dom": "^10.4.1",
+		"@testing-library/react": "^16.3.2",
+		"@types/node": "^24.19.5",
+		"@types/react": "^19.2.17",
+		"@types/react-dom": "^19.2.3",
+		"@verstat/values": "workspace:*",
+		"happy-dom": "^21.0.4",
+		"react": "^19.2.7",
+		"react-dom": "^19.2.7",
+		"typescript": "^7.0.2",
+		"vite": "^8.4.2",
+		"vitest": "^5.1.2",
+		"zod": "^4.4.3"
+	}
+}
