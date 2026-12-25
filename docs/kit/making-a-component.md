@@ -1,6 +1,6 @@
 ---
 type: guide
-description: How a component of the kit, @verstat/ui, is made in this repository — the boundary by the four questions first; the anatomy, for which one looks in Vuetify first, the parts of a component, their names and their paddings, with the three parts of the windows and where they depart from it; the prohibitions, from the roles of the kit instead of raw colors and radii, texts from the props or the kit's dictionary, no outer margin, semantics and a touch area of 44 px, native attributes and forwardRef, one component to a file, the portal of a panel inside a modal, to the content of a product shown as it is; the folders, the steps, with a check on content that isn't yours, a sample component, and its document, checklist and stand. Read before adding a component to the kit or changing one.
+description: How a component of the kit, @verstat/ui, is made in this repository — the boundary by the four questions first; the anatomy, for which one looks in Vuetify first, the parts of a component, their names and their paddings, with the three parts of the windows and where they depart from it; the prohibitions, from the roles of the kit instead of raw colors and radii, texts from the props or the kit's dictionary, no outer margin, semantics and a touch area of 44 px, native attributes and forwardRef, one component to a file, the portal of a panel inside a modal, the content of a product shown as it is, to the cursor that says what will happen; the folders, the steps, with a check on content that isn't yours, a sample component, and its document, checklist and stand. Read before adding a component to the kit or changing one.
 related: [docs/kit/README.md, docs/kit/stands.md, docs/finishing-a-task.md, docs/package-boundaries.md, docs/decisions/0034-strings-of-the-kit.md, docs/decisions/0043-package-boundaries.md, docs/decisions/0045-design-system.md, docs/decisions/0058-own-logo-of-a-product.md]
 ---
 
@@ -75,6 +75,20 @@ Where the windows depart from Vuetify:
    - a name in a place of one line, such as a title of `Card.Header`, an item of the navigation, an option and the value of `Select`, a cell of `Table` or the value of `Chip`, which ends in an ellipsis when it is too long.
 9. **What is pressed answers by `pressable(kind)`,** of `packages/ui/src/press/`, and draws no pressed state of its own, no `active:` class ([0060](../decisions/0060-answer-to-a-press.md)). The kinds are in [the document of the package](../../packages/ui/docs/press.md#the-kinds): `"button"` for what stands by itself, `"cell"` for one of several side by side, `"item"` for one of those in what scrolls, `"card"` for a clickable card. It stands before `{...props}`. A field that opens a panel or takes text doesn't answer: its focus and its panel do. `packages/ui/test/press.test.ts` fails on a `<button>` without it; a pressed element that is no `<button>`, such as a label or a row, it can't see.
 10. **A caption can't be selected, data can.** What names a part of the interface — the label of a field, the head of a column, the caption of a panel, the value of a field that is chosen from a list — has `select-none`; what `pressable()` marks has it from the kit's CSS. What a person copies stays selectable: a value, a text, a title of a record, a hint, an error. The border, with its reasons: [0048](../decisions/0048-input-and-gestures.md).
+11. **The cursor says what will happen.** Whatever can be interacted with shows by its cursor how, before it is pressed; an arrow says that nothing will happen ([0048](../decisions/0048-input-and-gestures.md)).
+
+    | What will happen | Cursor | Where |
+    |---|---|---|
+    | A press | `pointer` | A button, a link, an item of a navigation or a menu, a tab, a checkbox with its label, a row or a card that is clicked, a field that opens a panel |
+    | Typing, or selecting text | `text` | A field; text that is there to be copied |
+    | Taking and dragging | `grab`, and `grabbing` while it is held | The handle of a row, the thumb of a slider, the handle of a sheet |
+    | A change of size | `col-resize`, `row-resize`, or `nwse-resize` at a corner | The edge of a column or of a panel |
+    | Choosing an area | `crosshair` | A chart that zooms by dragging |
+    | Nothing | `default` | A caption, a ground, a row that isn't clicked |
+
+    - Set it yourself: Tailwind 4 leaves an arrow over a `<button>`, which had a hand in Tailwind 3, and `pressable()` sets no cursor.
+    - It is the cursor of what the mouse is over, so check the middle of the element and its edges: a child or a layer over it may have a cursor of its own.
+    - The cursor of a disabled element isn't settled: the components differ, some have `not-allowed` and some an arrow.
 
 ## The folders
 
@@ -120,8 +134,8 @@ import { cn } from "../../../utils/cn.js";
 import { cva, type VariantProps } from "../../../utils/variants.js";
 
 const exampleVariants = cva(
-	// The radius by its role: rounded-control, not rounded-md or rounded-full.
-	"inline-flex items-center justify-center font-semibold rounded-control transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-40 disabled:pointer-events-none",
+	// The radius by its role: rounded-control, not rounded-md or rounded-full. The cursor of a press: Tailwind sets none.
+	"inline-flex items-center justify-center font-semibold rounded-control cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-40 disabled:pointer-events-none",
 	{
 		variants: {
 			variant: {
