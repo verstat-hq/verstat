@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { globSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
@@ -127,5 +127,39 @@ describe("the guard of the roles", () => {
 describe("the components of the kit", () => {
 	it.each(COMPONENTS)("%s writes radii and colors only by the roles of the kit", (file) => {
 		expect(violations(readFileSync(join(sourceDir, file), "utf8"))).toEqual([]);
+	});
+});
+
+/**
+ * The step `touch` is 44 px under a finger and `100%` under a mouse: a pseudo-element then covers its
+ * button exactly, and an element in the flow takes the height of its parent. The cards of a choice
+ * grew over the next field that way.
+ */
+function stretchedByMouse(source: string): string[] {
+	return [...source.matchAll(COMMENT_OR_STRING)]
+		.map(([text]) => text)
+		.filter((text) => !text.startsWith("/"))
+		.filter((text) => /(?<![\w:-])(?:min-h|h|size)-touch(?![\w-])/.test(text))
+		.filter((text) => !/(?<![\w:-])mouse:(?:min-h|h|size)-/.test(text));
+}
+
+describe("the height for a finger", () => {
+	it("is noticed in the flow without a size for the mouse, and not on a pseudo-element", () => {
+		expect(stretchedByMouse('"flex min-h-touch px-2"')).toHaveLength(1);
+		expect(stretchedByMouse('"flex min-h-touch mouse:min-h-8"')).toEqual([]);
+		expect(stretchedByMouse('"size-control before:size-touch"')).toEqual([]);
+	});
+
+	it("comes with a size for the mouse everywhere in the kit", () => {
+		const files = globSync("**/*.{ts,tsx}", { cwd: sourceDir }).filter(
+			(file) => !file.includes(".test."),
+		);
+
+		expect(files.length).toBeGreaterThan(100);
+		expect(
+			files.flatMap((file) =>
+				stretchedByMouse(readFileSync(join(sourceDir, file), "utf8")).map((text) => [file, text]),
+			),
+		).toEqual([]);
 	});
 });

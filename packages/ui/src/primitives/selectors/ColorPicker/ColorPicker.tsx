@@ -330,6 +330,7 @@ const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(
 						side="bottom"
 						align="start"
 						sideOffset={4}
+						collisionPadding={8}
 						className={cn("z-50", MENU_PANEL)}
 					>
 						{renderPaletteGrid(false)}

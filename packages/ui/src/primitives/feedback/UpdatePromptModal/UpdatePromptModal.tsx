@@ -65,7 +65,7 @@ export function UpdatePromptModal({
 	const laterText = laterLabel ?? t("pwa.later");
 
 	return (
-		<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-scrim backdrop-blur-xs animate-in fade-in duration-near ease-linear">
+		<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-scrim animate-in fade-in duration-near ease-linear">
 			<div
 				role="dialog"
 				aria-modal="true"

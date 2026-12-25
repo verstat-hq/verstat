@@ -61,7 +61,8 @@ function TableTotalsRowInner<TRow>({
 					"flex min-w-0 items-center overflow-hidden font-semibold text-body tabular-nums",
 					isLabel ? "justify-start text-on-surface-variant" : "text-on-surface",
 					!isLabel && ALIGN_CLASS[column.align ?? "start"],
-					isPinned(position, pinning) && "bg-surface-container-low",
+					// It covers the ground of the row, so it draws the line of the row over itself.
+					isPinned(position, pinning) && "border-outline-variant border-t bg-surface-container-low",
 				)}
 				style={{
 					...pinStyle(position, pinning),

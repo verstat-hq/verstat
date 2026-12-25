@@ -94,7 +94,7 @@ export function MobileSubTabBar({
 							className={
 								isUnderline
 									? cn(
-											"flex min-h-touch shrink-0 items-center gap-1.5 whitespace-nowrap rounded-t-compact text-body transition-colors [--press-inset:0px_-0.5rem]",
+											"flex min-h-touch mouse:min-h-control shrink-0 items-center gap-1.5 whitespace-nowrap rounded-t-compact text-body transition-colors [--press-inset:0px_-0.5rem]",
 											isActive
 												? "font-semibold text-primary after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-pill after:bg-primary"
 												: "font-medium text-on-surface-variant hover:text-on-surface",
