@@ -1,0 +1,44 @@
+{
+	"model": {
+		"title": "Describing a model",
+		"lead": "`defineModel` turns one description of an entity into the schemas and the types that a server and a front end share. Start here before declaring the first entity of a product.",
+		"declare": {
+			"title": "One description of an entity",
+			"lead": "A model lives in the domain package of the product, which both sides import. It names the collection, lists the business fields as schemas of zod, and says how the collection is synchronized. This is the whole file of a model:",
+			"name": "`name` is the last segment of the address of the collection. The contract takes any string; the product keeps the closed list, and the literal reaches the type of the model: `serviceModel.name` is `Collection.Services`. `enumValues` turns an enum of TypeScript into the list that `z.enum` takes."
+		},
+		"derived": {
+			"title": "What is derived",
+			"create": "`createSchema` — exactly `fields`: the body of a creation.",
+			"patch": "`patchSchema` — the same fields, all optional and without their defaults: a field that wasn't sent is left alone. A default comes off only when `.default()` is the last call of the field.",
+			"schema": "`schema` — the whole record: `fields`, `managed` and the system fields `id`, `createdAt` and `updatedAt`.",
+			"query": "`querySchema` — the parameters of a list. Only the kind `Mutable` has it.",
+			"sample": "The sample runs here, on the code of this release: the comment after each call is what the call gave."
+		},
+		"options": {
+			"title": "What else a description can say",
+			"managed": "`managed` — the fields no form owns: the server sets them. They come in an answer, and neither a creation nor a change takes them.",
+			"restricted": "`restricted` — a map from a field to the permission without which its value is masked. The model declares it; the product's server masks the value, and its interface doesn't let the field be edited.",
+			"naturalKey": "`naturalKey` — the field by which a record is known in another system. Its column needs a `UNIQUE` constraint.",
+			"readonly": "`readonly` — the records are made by an import or a computation. It is a declaration: the schemas of writing are derived all the same, and the code that mounts a route or opens a form checks the flag.",
+			"softDelete": "`softDelete` — a deleted record stays, marked: `deletedAt` is added to it.",
+			"parent": "`parent` — the collection this one is nested under.",
+			"contradiction": "A description that contradicts itself makes `defineModel` throw: a field both in `fields` and in `managed`, a permission or a natural key on a field that doesn't exist."
+		},
+		"never": {
+			"title": "What never goes into a model",
+			"secret": "A secret or an internal column, such as the hash of a password: the fields are the public contract of the API, and the table may have more columns.",
+			"outside": "A check that asks the database, such as whether a number is taken: a model runs in a browser too, so the server checks it.",
+			"tenant": "A tenant: whose data these are is said by the address, which the server gives. A product without tenants describes its entities the same way.",
+			"look": "A label or a look of a field: they are said where the form is."
+		},
+		"next": {
+			"title": "Related pages",
+			"sync": "Sync kinds and nesting — how the collection is read",
+			"errors": "Errors and answers — what a refused field looks like",
+			"money": "Money — an amount as a decimal string",
+			"dates": "Dates and time — the six types of dates",
+			"document": "The document on models, with every rule"
+		}
+	}
+}

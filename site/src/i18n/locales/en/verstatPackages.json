@@ -1,7 +1,7 @@
 {
 	"packages": {
 		"title": "Packages",
-		"lead": "The four packages of Verstat {{version}}: what each gives, where it stands among the others, and the command that adds it to a project at its exact version.",
+		"lead": "The packages of Verstat {{version}}: what each gives, where it stands among the others, and the command that adds it to a project at its exact version.",
 		"method": {
 			"title": "The method",
 			"gives": "`@verstat/method` — the rules by which the agent of a project works and keeps the project's documentation, the gate before a push, the templates, the procedures to install and update Verstat, and the command `verstat` with its checks. It holds no code of an application.",
@@ -17,6 +17,11 @@
 			"gives": "`@verstat/i18n` — the languages of a React application: `setupI18n` with the product's set of languages, its default and its fallback, the dictionaries of every namespace and the refusal of a missing one, and the hooks of react-i18next.",
 			"level": "Level 1: it depends on no package of the framework. i18next 26, react-i18next 17 and React 19 come from the application."
 		},
+		"contract": {
+			"title": "The contract of data",
+			"gives": "`@verstat/contract` — what a server and a front end have to agree on, written once: `defineModel`, by which an entity is described for both, with the schemas and the types derived from it; the form of the answers and the errors of an API; the common codes of errors, and the issues of zod turned into them. It knows no tenant, no session and no permission, and holds no entity of a product.",
+			"level": "Level 2: it depends on `@verstat/values`. zod 4 comes from the project."
+		},
 		"ui": {
 			"title": "The kit",
 			"gives": "`@verstat/ui` — the shell of an application and every basic component, the complex ones included, such as the pickers of dates, the table and the chart; a light and a dark theme of semantic tokens on Tailwind CSS 4, the kit's own dictionary, and the formatters of dates and money on screen. It gets its data through props, and gives events out.",
@@ -29,7 +34,8 @@
 			"lead": "A package depends only on the packages below it, and the packages of one level know nothing of each other. So a package goes into a project without those above it:",
 			"values": "`@verstat/values` alone, in a server or a domain package;",
 			"i18n": "`@verstat/i18n` alone, in a React application;",
-			"ui": "the kit, with the two packages below it;",
+			"contract": "the contract of data with `@verstat/values`, in a server, a domain package or a front end;",
+			"ui": "the kit, with the two packages below it, the values and the languages;",
 			"method": "the method, with any of them or with none."
 		},
 		"version": {

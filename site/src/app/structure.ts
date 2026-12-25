@@ -18,6 +18,8 @@ export interface ModuleShape {
 
 export interface WorkspaceShape {
 	readonly id: string;
+	/** The package the workspace describes, without its scope; the framework as a whole has none. */
+	readonly package?: string;
 	readonly modules: readonly ModuleShape[];
 }
 
@@ -37,18 +39,27 @@ export const STRUCTURE: readonly WorkspaceShape[] = [
 	},
 	{
 		id: "method",
+		package: "method",
 		modules: [{ id: "how-it-works" }, { id: "rules" }, { id: "command" }, { id: "install" }],
 	},
 	{
 		id: "values",
+		package: "values",
 		modules: [{ id: "dates" }, { id: "money" }, { id: "other" }],
 	},
 	{
 		id: "i18n",
+		package: "i18n",
 		modules: [{ id: "languages" }, { id: "dictionaries" }, { id: "text" }, { id: "rules" }],
 	},
 	{
+		id: "contract",
+		package: "contract",
+		modules: [{ id: "model" }, { id: "sync" }, { id: "errors" }],
+	},
+	{
 		id: KIT_WORKSPACE,
+		package: "ui",
 		modules: [
 			{
 				id: "foundations",
@@ -137,6 +148,15 @@ export const STRUCTURE: readonly WorkspaceShape[] = [
 		],
 	},
 ];
+
+/**
+ * The structure of one build: the workspaces of the packages that `isShown` takes, and the framework
+ * as a whole. A release shows only what it gives, so a package that waits for its first publication
+ * is left out of it; `next` shows them all (docs/decisions/0056-framework-site.md, point 4).
+ */
+export function structureOf(isShown: (packageName: string) => boolean): readonly WorkspaceShape[] {
+	return STRUCTURE.filter((workspace) => !workspace.package || isShown(workspace.package));
+}
 
 /** Where the first page of the site and every unknown address lead. */
 export const DEFAULT_PATH = "/verstat/about";

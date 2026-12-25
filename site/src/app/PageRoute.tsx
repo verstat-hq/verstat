@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import { Navigate, useParams } from "react-router";
 import { KIT_PAGES, TEXT_PAGES } from "../pages/registry";
-import { DEFAULT_PATH, STRUCTURE } from "./structure";
+import { SITE_STRUCTURE } from "./site";
+import { DEFAULT_PATH } from "./structure";
 
 /**
  * The page of an address: `/<workspace>/<module>`, and in the kit `/kit/<module>/<tab>`. An address
@@ -12,7 +13,7 @@ import { DEFAULT_PATH, STRUCTURE } from "./structure";
  */
 export function PageRoute(): React.ReactElement {
 	const { workspaceId = "", moduleId = "", tabId } = useParams();
-	const workspace = STRUCTURE.find((item) => item.id === workspaceId);
+	const workspace = SITE_STRUCTURE.find((item) => item.id === workspaceId);
 	const module = workspace?.modules.find((item) => item.id === moduleId);
 
 	if (!module) return <Navigate to={DEFAULT_PATH} replace />;
@@ -48,7 +49,7 @@ export function PageRoute(): React.ReactElement {
 /** The address of a workspace alone leads to its first module. */
 export function WorkspaceRoute(): React.ReactElement {
 	const { workspaceId = "" } = useParams();
-	const first = STRUCTURE.find((item) => item.id === workspaceId)?.modules[0];
+	const first = SITE_STRUCTURE.find((item) => item.id === workspaceId)?.modules[0];
 
 	return <Navigate to={first ? `/${workspaceId}/${first.id}` : DEFAULT_PATH} replace />;
 }

@@ -1,0 +1,49 @@
+{
+	"errors": {
+		"title": "Errors and answers",
+		"lead": "An API sends codes and parameters, and the interface has the words. The contract gives one form for every answer and one for every refusal.",
+		"shape": {
+			"title": "One form",
+			"lead": "An answer with data is `{ data, meta }`, the type `ApiResponse`. A refusal is `{ error: { code, details, message } }`, the type `ApiErrorResponse`:",
+			"code": "`code` — what happened, such as `VALIDATION_ERROR` or `ENTITY_NOT_FOUND`;",
+			"details": "`details` — which fields are at fault: the address of the field, a code, and `params`, the numbers and the names a phrase needs;",
+			"message": "`message` — a note for a developer, never shown to a person."
+		},
+		"check": {
+			"title": "A refusal, live",
+			"lead": "The body of a creation goes through the schema of `serviceModel`, from the page on models. Below is what a server would answer; the text under a field is chosen by its code.",
+			"name": "Name of the service",
+			"price": "Price",
+			"refused": "The refusal",
+			"accepted": "The body is accepted",
+			"texts": {
+				"required": "Fill in this field",
+				"tooLong": "No longer than {{max}} characters",
+				"invalidMoney": "Write an amount with a point, such as 800.50",
+				"other": "This value doesn't fit"
+			}
+		},
+		"zod": {
+			"title": "From zod to codes",
+			"lead": "`formatZodIssues` turns what zod found into the details of a refusal:",
+			"input": "The second argument is what was checked, whole. zod gives one issue for an empty field and for one filled in wrongly; by the input the function tells `REQUIRED` from `INVALID_TYPE`.",
+			"message": "In a check of your own, the message is a code: `.refine(…, { message: \"END_BEFORE_START\" })`. A phrase in its place is lost, and the detail says `CUSTOM_VALIDATION_ERROR`.",
+			"address": "A nested field is addressed by a dot, and an element of a list by its index in brackets: `parts[1].price`. Rules that check one entity of several don't know its place; whoever puts the answer together adds it:"
+		},
+		"codes": {
+			"title": "Whose codes",
+			"common": "`ErrorCode` — what any server may answer: `UNAUTHORIZED`, `FORBIDDEN`, `ENTITY_NOT_FOUND`, `ENTITY_IN_USE`, `RATE_LIMITED` and others.",
+			"fields": "`ValidationErrorCode` — what is wrong with a field: `REQUIRED`, `TOO_LONG`, `INVALID_OPTION` and others.",
+			"values": "`ValidationErrorCode` of `@verstat/values` — three more, given by the schemas of values: `INVALID_MONEY`, `INVALID_DURATION`, `INVALID_WEEK`. Where a file needs both enums, rename one on import.",
+			"transport": "`TransportErrorCode` — what happened before a proper answer came: `NETWORK_ERROR`, `TIMEOUT`, `ABORTED` and others. A server never gives them.",
+			"own": "The code of an answer is a string, not a member of an enum, so a product adds its own codes in its domain package."
+		},
+		"next": {
+			"title": "Related pages",
+			"model": "Describing a model — where the schema comes from",
+			"formField": "FormField — a label, a control and the text of an error",
+			"dictionaries": "Dictionaries — where the texts of the codes live",
+			"document": "The document on errors, with every code and its parameters"
+		}
+	}
+}

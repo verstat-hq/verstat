@@ -1,0 +1,37 @@
+{
+	"sync": {
+		"title": "Sync kinds and nesting",
+		"lead": "A model says two independent things about the place of its collection among the others: `sync` — whose cache a change makes stale, and `parent` — under which collection it is addressed.",
+		"kinds": {
+			"title": "Four kinds",
+			"lead": "The kind is always written: there is no default.",
+			"catalog": "`SyncKind.Catalog` — a small collection, read as a whole: services, employees, customers.",
+			"mutable": "`SyncKind.Mutable` — a collection that grows without an end and is read in slices, such as repairs by a period. It declares `query`, the parameters of the list, and `filters`, the columns they apply to.",
+			"child": "`SyncKind.Child` — records that live inside a parent and lie in its answer: the parts of a repair. `parent` is required.",
+			"none": "`SyncKind.None` — none of these: read from the network every time, with no parameters.",
+			"shape": "The types hold the form of a description: `Mutable` without `query` and `filters`, `Child` without `parent`, and `query` with any other kind don't compile.",
+			"report": "A report, such as the turnover of a month, has no model: it has no row with an `id`, and nobody creates or deletes it."
+		},
+		"method": {
+			"title": "The method that reads the list",
+			"rule": "`listMethodOf` gives it by the kind: `GET` for `Catalog` and `Child`, which take no parameters, and `QUERY` with a body of JSON for `Mutable` and `None`. Both sides ask the same function, so a route and a request can't disagree.",
+			"search": "`search` came into the parameters by itself: the model declares a search on the server in `filters`.",
+			"around": "The server of the product has to let `QUERY` through: CORS names it among the allowed methods, and a client sends `Content-Type: application/json` with a body every time, `{}` when there are no parameters."
+		},
+		"nesting": {
+			"title": "Nesting",
+			"address": "`parent` puts a collection under another one: `…/repairs/:parentId/repair-parts`. It doesn't depend on the kind. A nested record lives only inside its parent, and whether the children go into the answer of the parent is decided for each entity:",
+			"child": "they do — `Child`. Then they are in every answer of the parent: in the list, in one record, and in the answers to its creation and its change;",
+			"none": "they don't — `None` with a `parent`. They are read only by their own address.",
+			"limits": "The types don't catch two mistakes, so a product keeps a test over its models:",
+			"catalog": "a `Catalog` can't be nested under a parent that isn't a catalog: to read it whole, one would have to go over every parent, and there is no whole list of them;",
+			"level": "there is one level: a parent has no parent of its own."
+		},
+		"next": {
+			"title": "Related pages",
+			"model": "Describing a model — everything a description can say",
+			"errors": "Errors and answers — what the server sends back",
+			"document": "The document on models, with every rule of nesting"
+		}
+	}
+}

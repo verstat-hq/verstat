@@ -4,10 +4,13 @@ import {
 	BookA,
 	BookOpen,
 	Boxes,
+	Braces,
 	CalendarDays,
+	CircleAlert,
 	Coins,
 	Compass,
 	Download,
+	Handshake,
 	Hash,
 	Languages,
 	LayoutGrid,
@@ -15,6 +18,7 @@ import {
 	type LucideIcon,
 	Palette,
 	Play,
+	RefreshCw,
 	ScrollText,
 	Shapes,
 	Sparkles,
@@ -24,13 +28,14 @@ import {
 	Workflow,
 } from "@verstat/ui/icons";
 import { useMemo } from "react";
-import { STRUCTURE } from "./structure";
+import { SITE_STRUCTURE } from "./site";
 
 const WORKSPACE_ICONS: Readonly<Record<string, LucideIcon>> = {
 	verstat: Compass,
 	method: ListChecks,
 	values: Coins,
 	i18n: Languages,
+	contract: Handshake,
 	kit: Shapes,
 };
 
@@ -50,6 +55,9 @@ const MODULE_ICONS: Readonly<Record<string, LucideIcon>> = {
 	"i18n/dictionaries": BookA,
 	"i18n/text": TextCursorInput,
 	"i18n/rules": ListChecks,
+	"contract/model": Braces,
+	"contract/sync": RefreshCw,
+	"contract/errors": CircleAlert,
 	"kit/foundations": Palette,
 	"kit/input": TextCursorInput,
 	"kit/dates": CalendarDays,
@@ -76,7 +84,7 @@ export const navKeys = {
  * of the dictionary `nav`, the names of the components among them.
  */
 export function buildNav(label: (key: string) => string): NavWorkspaceItem[] {
-	return STRUCTURE.map((workspace) => ({
+	return SITE_STRUCTURE.map((workspace) => ({
 		id: workspace.id,
 		label: label(navKeys.workspace(workspace.id)),
 		icon: WORKSPACE_ICONS[workspace.id],

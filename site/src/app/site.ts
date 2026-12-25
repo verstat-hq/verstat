@@ -1,11 +1,38 @@
 import methodPackage from "../../../packages/method/package.json";
+import { structureOf } from "./structure";
 
 /** The version of the release this site belongs to: all the packages of a release share it. */
 export const SITE_VERSION: string = methodPackage.version;
 
+/** The manifests of the packages of the repository, by their paths. */
+const MANIFESTS = import.meta.glob<{ private?: boolean }>("../../../packages/*/package.json", {
+	eager: true,
+	import: "default",
+});
+
+/**
+ * Whether a package is on npm. A package waits for its first publication private: it is in the
+ * repository, and a project can't install it.
+ */
+export function isPublished(packageName: string): boolean {
+	const path = Object.keys(MANIFESTS).find((it) => it.endsWith(`/${packageName}/package.json`));
+	return path !== undefined && MANIFESTS[path]?.private !== true;
+}
+
 /** A build of a release, or `next`, the state of `main`, for the development of the framework. */
 export const SITE_CHANNEL: "release" | "next" =
 	import.meta.env.VITE_SITE_CHANNEL === "release" ? "release" : "next";
+
+/**
+ * Whether this build shows a package: a release only what is on npm, `next` everything the
+ * repository has. The build of a version asks the same of its addresses: `scripts/build-version.ts`.
+ */
+export function isShown(packageName: string): boolean {
+	return SITE_CHANNEL === "next" || isPublished(packageName);
+}
+
+/** The workspaces of this build. */
+export const SITE_STRUCTURE = structureOf(isShown);
 
 /** The commit this build comes from, when the build was given one. */
 export const SITE_COMMIT: string = import.meta.env.VITE_SITE_COMMIT ?? "";

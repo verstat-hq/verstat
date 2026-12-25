@@ -1,1 +1,3 @@
-{}
+{
+	"notPublished": "`@verstat/{{name}}` is in the repository of the framework, and is not published yet: a project can't install it from npm."
+}

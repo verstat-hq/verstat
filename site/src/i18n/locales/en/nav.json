@@ -4,6 +4,7 @@
 		"method": "Method",
 		"values": "Values",
 		"i18n": "i18n",
+		"contract": "Contract",
 		"kit": "Kit"
 	},
 	"module": {
@@ -29,6 +30,11 @@
 			"dictionaries": "Dictionaries",
 			"text": "Text in components",
 			"rules": "Rules of text"
+		},
+		"contract": {
+			"model": "Models",
+			"sync": "Sync kinds",
+			"errors": "Errors"
 		},
 		"kit": {
 			"foundations": "Foundations",

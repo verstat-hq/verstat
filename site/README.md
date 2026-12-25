@@ -16,7 +16,7 @@ An application of its own, on the shell of the kit, with no backend: the stands 
 
 ## The structure
 
-- `src/app/structure.ts` — the workspaces, their modules and, in the kit, their tabs, by identifier: the one source of the addresses, `/<workspace>/<module>`, and in the kit `/kit/<module>/<tab>`. A workspace has three to five modules; only the modules of the kit have tabs, and a group of components starts with its overview. `src/app/nav.test.ts` holds it.
+- `src/app/structure.ts` — the workspaces, their modules and, in the kit, their tabs, by identifier: the one source of the addresses, `/<workspace>/<module>`, and in the kit `/kit/<module>/<tab>`. A workspace has three to five modules; only the modules of the kit have tabs, and a group of components starts with its overview. `src/app/nav.test.ts` holds it. A workspace names the package it describes: the build of a release leaves out the workspace of a package that waits for its first publication, private in its `package.json`, and `next` shows it with a note.
 - `src/app/nav.ts` — the navigation built from the structure, with its labels in the dictionary `nav`.
 - `src/pages/<workspace>/<module>/` — the pages: `index.ts` of a module exports its `page`, or, in the kit, its `tabs`; `src/pages/registry.ts` gathers them.
 - `src/article/` — the blocks of a page of text; `src/showcase/` — the frame of a stand: its header, which links to the document of the component and to its checklist, its showcase of props and its panels of examples.

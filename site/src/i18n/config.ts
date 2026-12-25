@@ -1,6 +1,9 @@
 import { AppLanguage, setupI18n } from "@verstat/i18n";
 import { brandStorageKey, uiLocales } from "@verstat/ui";
 import enCommon from "./locales/en/common.json";
+import enContractErrors from "./locales/en/contractErrors.json";
+import enContractModel from "./locales/en/contractModel.json";
+import enContractSync from "./locales/en/contractSync.json";
 import enI18nDictionaries from "./locales/en/i18nDictionaries.json";
 import enI18nLanguages from "./locales/en/i18nLanguages.json";
 import enI18nRules from "./locales/en/i18nRules.json";
@@ -25,6 +28,9 @@ import enVerstatPackages from "./locales/en/verstatPackages.json";
 import enVerstatStart from "./locales/en/verstatStart.json";
 import enVerstatWhatsNew from "./locales/en/verstatWhatsNew.json";
 import ukCommon from "./locales/uk/common.json";
+import ukContractErrors from "./locales/uk/contractErrors.json";
+import ukContractModel from "./locales/uk/contractModel.json";
+import ukContractSync from "./locales/uk/contractSync.json";
 import ukI18nDictionaries from "./locales/uk/i18nDictionaries.json";
 import ukI18nLanguages from "./locales/uk/i18nLanguages.json";
 import ukI18nRules from "./locales/uk/i18nRules.json";
@@ -85,6 +91,9 @@ export const resources = {
 	i18nDictionaries: { en: enI18nDictionaries, uk: ukI18nDictionaries },
 	i18nText: { en: enI18nText, uk: ukI18nText },
 	i18nRules: { en: enI18nRules, uk: ukI18nRules },
+	contractModel: { en: enContractModel, uk: ukContractModel },
+	contractSync: { en: enContractSync, uk: ukContractSync },
+	contractErrors: { en: enContractErrors, uk: ukContractErrors },
 	kitFoundations: { en: enKitFoundations, uk: ukKitFoundations },
 	kitInput: { en: enKitInput, uk: ukKitInput },
 	kitDates: { en: enKitDates, uk: ukKitDates },

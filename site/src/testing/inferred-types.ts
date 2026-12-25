@@ -1,7 +1,13 @@
 import { type DateTimeRangeValue, useDateTimeRangeText } from "@verstat/ui";
+import {
+	repairModel,
+	repairPartModel,
+	repairPhotoModel,
+} from "../pages/contract/samples/repair-models";
+import { serviceModel } from "../pages/contract/samples/service-model";
 
 /**
- * Types an application lets TypeScript infer from the kit, exported with no annotation.
+ * Types an application lets TypeScript infer from the packages, exported with no annotation.
  *
  * The type check is the test: the site compiles with `declaration: true`, as an application may, and
  * for an export like these TypeScript has to write the type by a name of a public entry. A type
@@ -20,3 +26,14 @@ export const filters = { period: filter<DateTimeRangeValue | null>(null) };
 
 /** A hook of an application over a hook of the kit. */
 export const usePeriodText = () => useDateTimeRangeText();
+
+/**
+ * The registry of the models of a product, of every kind: the type of a model has to be written
+ * whole, with its generic parameters.
+ */
+export const models = {
+	services: serviceModel,
+	repairs: repairModel,
+	repairParts: repairPartModel,
+	repairPhotos: repairPhotoModel,
+};
