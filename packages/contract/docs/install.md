@@ -1,6 +1,6 @@
 ---
 type: guide
-description: How the agent adds @verstat/contract to a project — the package at the exact version of the project's other Verstat packages, with @verstat/values and zod, where the models of the project live, and how to check that it works. Read when the user asks to add the contract of data of Verstat to a project.
+description: How the agent adds @verstat/contract to a project — the package at the exact version of the project's other Verstat packages, with @verstat/values and zod, the import of the digest of its rules, where the models of the project live, and how to check that it works. Read when the user asks to add the contract of data of Verstat to a project.
 related: [node_modules/@verstat/contract/docs/contract.md, node_modules/@verstat/values/docs/install.md]
 ---
 
@@ -14,6 +14,7 @@ related: [node_modules/@verstat/contract/docs/contract.md, node_modules/@verstat
 2. Add `@verstat/values` too, by `node_modules/@verstat/values/docs/install.md`, where the project doesn't have it: the fields of a model are written with its schemas, such as `zPrice` and `zPlainDate`.
 3. zod comes from the project: it is a peer dependency, so that the project's schemas and the package's are of one copy of zod. If a package that uses `@verstat/contract` doesn't have zod 4, add it: `pnpm add zod@4`.
 4. The package is ES modules with their types. TypeScript finds them with `"moduleResolution": "bundler"` or `"nodenext"` in the project's `tsconfig.json`. The project needs `"strict": true` there, as zod asks: without it the types of a model come out wrong, with required fields among the optional ones.
+5. Import the digest of its rules into the project's `AGENTS.md`: the line `@node_modules/@verstat/contract/AGENTS.md`, on a line of its own, outside code spans and code blocks, next to the import of the digest of `@verstat/method`. Every session of the project then reads how an entity and an error are described; where `@verstat/method` is installed, `verstat check` fails without the line.
 
 ## 2. The place of the models
 

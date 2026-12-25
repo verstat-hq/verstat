@@ -41,7 +41,7 @@ A default is a rule of a creation. `patchSchema` takes `.default()` off, or a ch
 
 The fields a creation takes, and nothing else. They are the public contract of the API, not the columns of the table:
 
-- **Never put a secret or an internal column into a model:** the hash of a password, a token, the identifier of a customer in a payment service. It would get into the types of the front end and into the body of a creation. The table may have more columns than the model has fields.
+- **Never put a secret or an internal column into a model,** neither into `fields` nor into `managed`: the hash of a password, a token, the identifier of a customer in a payment service. It would get into the types of the front end, and into the body of a creation or into an answer, and nothing would fail. Keep it in the table alone: the table may have more columns than the model has fields.
 - **Write only checks that need nothing from outside:** a form, a length, a bound, a pattern, a rule over two fields. Whether a number is taken or a slot is free is checked by the server, not by a schema: a model runs in a browser too.
 - **Don't write the system fields** — `id`, `createdAt`, `updatedAt`, `deletedAt`: they are added.
 - **A message of a check is a code, not a phrase:** `node_modules/@verstat/contract/docs/errors.md`.

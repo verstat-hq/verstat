@@ -14,7 +14,7 @@ In a project that already exists, add the method at an exact version as in step 
 
 To update Verstat in a project, follow `node_modules/@verstat/method/docs/update.md` in that project.
 
-Published: `@verstat/method` — the agent's rules, the rules of documentation, the gate before a push, templates, the procedures to install and update Verstat, and the command `verstat`, which checks the documentation, builds its maps and runs the gate; from 0.1.2, `@verstat/values` (value types), `@verstat/i18n` (internationalization) and `@verstat/ui` (the React kit). Later: `@verstat/contract` (the contract of data) and `@verstat/tenancy` (tenants and access).
+Published: `@verstat/method` — the agent's rules, the rules of documentation, the gate before a push, templates, the procedures to install and update Verstat, and the command `verstat`, which checks the documentation, builds its maps and runs the gate; from 0.1.2, `@verstat/values` (value types), `@verstat/i18n` (internationalization) and `@verstat/ui` (the React kit). In the repository, not published yet: `@verstat/contract` (the contract of data). Later: `@verstat/api-client` (the data layer of a front end), `@verstat/auth` (sign-in) and `@verstat/tenancy` (tenants and access).
 
 ## Working on Verstat
 
@@ -23,6 +23,7 @@ If `node_modules/@verstat/method/AGENTS.md` does not exist, run `pnpm install` f
 Where a rule of this repository contradicts a rule of Verstat, the rule of this repository wins.
 
 @node_modules/@verstat/method/AGENTS.md
+@node_modules/@verstat/contract/AGENTS.md
 @node_modules/@verstat/i18n/AGENTS.md
 @node_modules/@verstat/ui/AGENTS.md
 @node_modules/@verstat/values/AGENTS.md

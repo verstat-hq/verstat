@@ -24,6 +24,7 @@
 		}
 	},
 	"files": [
+		"AGENTS.md",
 		"dist",
 		"docs",
 		"README.md",
