@@ -3,7 +3,7 @@ type: task
 description: The refresh of the kit, @verstat/ui, which the maintainer opened on 2026-12-24 — what they asked, what the audit and the measurements of the kit found, the parts of the work with a proposed order, what a project should be told about building on the kit, and the questions that wait for the maintainer. Nothing of it is decided yet. Read before working on the look of the kit, its answer to a press, its missing components or its guidance for projects.
 branch: refresh-ui
 snapshot: main@cdeb99e 2026-12-24
-related: [docs/research/design-systems/README.md, docs/research/press-feedback.md, docs/research/kit-audit.md, docs/decisions/0045-design-system.md, docs/decisions/0048-input-and-gestures.md, docs/kit/making-a-component.md]
+related: [docs/research/design-systems/README.md, docs/research/press-feedback.md, docs/research/kit-audit.md, docs/research/look-of-the-kit.md, docs/decisions/0045-design-system.md, docs/decisions/0048-input-and-gestures.md, docs/kit/making-a-component.md]
 ---
 
 # The refresh of the kit
@@ -23,6 +23,8 @@ The maintainer's words of 2026-12-24, retold:
 
 - Of the defects of finding 3: fix the focus that is lost after a window closes, the disabled picker that can be cleared, the button in a cell that opens the row, and the sheet that tells of its end before its animation. A form with no way out but saving is the mistake of who uses the kit, so it goes into the rules for projects, not into the code. The pickers that don't open from the keyboard and by their icons, and `required`, are to be shown first. Shown, they were to be fixed too. A release comes next, and the rest after it.
 
+- Of 2026-12-25, of what comes after the release: begin with the look. First an analysis of the decisions there are, what in them is outdated and what has to change; and everything it finds is shown, in a browser or in another way, not only told.
+
 Out of this task until the maintainer decides: any change of the code of the kit but the answer to a press, with the clickable card, and the defects named above.
 
 ## Where it stands
@@ -31,6 +33,8 @@ The research and the audit are done, and the first part of the work, the answer 
 
 Both parts are released in 0.2.0, on 2026-12-24. Since 2026-12-25 the work goes on in the branch `refresh-ui`, in a working copy of its own beside the repository, because other packages are moved into the framework in `main` at the same time. The maintainer decided so. The branch is pushed, and joins `main`, only on their word; proposed is to join it part by part, each once they have seen it.
 
+The third part, the foundation of the look, is analysed since 2026-12-25 and waits for the maintainer: [the look of the kit](../../docs/research/look-of-the-kit.md) holds each decision against the code, with what to keep, what is outdated and what is proposed. Each finding was shown to them as a pair, "now" and "proposed", on the kit's own components, with a working screen in both looks. The code of the kit isn't changed for it.
+
 Seen while the defects were fixed, and not fixed:
 
 - The label of a group of choices, `RadioGroup`, `CheckboxGroup` and `SegmentedControl`, isn't its name for a screen reader: `htmlFor` names only a field, not a `div`. It needs `aria-labelledby`.
@@ -38,6 +42,7 @@ Seen while the defects were fixed, and not fixed:
 
 - The research: [design systems](../../docs/research/design-systems/README.md), with the trial of three looks, and [the answer to a press](../../docs/research/press-feedback.md), with the measurements of the kit.
 - The state of the kit, element by element: [the audit](../../docs/research/kit-audit.md).
+- The decisions about the look, held against the code: [the look of the kit](../../docs/research/look-of-the-kit.md).
 
 **The trial of the answer to a press,** made on 2026-12-24 for the maintainer to press on a phone: one screen, with buttons, rows, chips, switches, a calendar, a bottom navigation and clickable cards with buttons of their own, that answers in four ways, each in three strengths, 10, 17 and 25 % of `currentColor`. The ways are the kit as it is, a wave from the finger, an even layer, and the layer with separate buttons shrinking to .97. The page is outside the repository. The maintainer chose all of the three new ways, as a setting of a product. What its mechanism showed, in Chrome with the emulation of a phone and in Safari of iOS 27.0 on the simulator:
 
@@ -73,8 +78,10 @@ As the audit found them; what is fixed since is in "Where it stands".
 
 ## Questions for the maintainer
 
-- Whether the third look of the trial becomes the direction of the kit.
-- Whether the defects are fixed now, apart from the refresh.
+- Whether the sketch of the look, which carries the third look of the trial over to the components of the kit, is the direction. Recommended.
+- Whether a palette is derived from one main color, with any role still set by hand. Recommended.
+- Whether a row of a table is 36 px by default on a desktop. Recommended.
+- Which font is the default: Inter is recommended, and it is a matter of taste.
 
 <a id="before-deletion"></a>
 ## Before deleting this directory

@@ -23,16 +23,13 @@ Built by `verstat map` from the headers of the documents. Don't edit it by hand:
 
 - `docs/decisions/MAP.md` — The decisions of the framework — why its packages, its method, its repository and its releases are as they are, and what else was considered — a record for each decision or group of related ones, in one sequence of numbers. Read before changing something a decision settled, or to find out why the framework is as it is.
 - `docs/kit/MAP.md` — The documents of the kit, @verstat/ui, for whoever develops it in this repository, which projects don't get — the checklists of manual testing of its components, the stands they run on, on the framework's site in site/, built for each release, and how a component of the kit is made. Read before changing or adding a component of the kit, or when checking one by hand.
-- `docs/research/MAP.md` — 10 documents
+- `docs/research/MAP.md` — 11 documents
 - `site/MAP.md` — The framework's site, verstat-site — the stands of the kit and the pages of the packages of a release, built for each release at an address of its own — how to run it, how its pages and its navigation are laid out, how a page is added, how a build of a version is made and why it doesn't know its address, how the site is published on GitHub Pages and what lies at its root, and what its tests hold. Read before adding or changing a page of the site, building it, or changing how it is published.
 - `work/MAP.md` — 2 documents
 
 ## Verstat packages
 
-- `node_modules/@verstat/api-client/docs/MAP.md` — Every document of @verstat/api-client, with what it is about and when to read it. Read it to find the document you need.
-- `node_modules/@verstat/contract/docs/MAP.md` — Every document of @verstat/contract, with what it is about and when to read it. Read it to find the document you need.
 - `node_modules/@verstat/i18n/docs/MAP.md` — Every document of @verstat/i18n, with what it is about and when to read it. Read it to find the document you need.
 - `node_modules/@verstat/method/docs/MAP.md` — Every document of @verstat/method, with what it is about and when to read it. Read it to find the document you need.
-- `node_modules/@verstat/server/docs/MAP.md` — Every document of @verstat/server, with what it is about and when to read it. Read it to find the document you need.
 - `node_modules/@verstat/ui/docs/MAP.md` — Every document of @verstat/ui, with what it is about and when to read it. Read it to find the document you need.
 - `node_modules/@verstat/values/docs/MAP.md` — Every document of @verstat/values, with what it is about and when to read it. Read it to find the document you need.
