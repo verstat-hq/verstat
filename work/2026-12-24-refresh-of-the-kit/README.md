@@ -62,7 +62,7 @@ The sections are the rows of [the look of the kit](../../docs/research/look-of-t
 | 1. Ground | approved, 2026-12-25: the page has a ground of its own, slightly tinted by the main color; cards, tables and windows are always lighter than it, in the dark theme too; a hairline and a light shadow in place of the visible border |
 | 2. Palette | approved, 2026-12-25: a product gives one color; the kit derives from it the ground, the greys, the borders, the selection and the colors of the dark theme; a color too light for a text to be read is darkened, which they were told turns yellow into brown on a button; one dark enough stays exact; any role can still be set by hand |
 | 3. Shadows | approved, 2026-12-25: three levels by meaning, a panel, a menu, a window, each a hairline and a soft shadow downwards; in the dark theme a menu is also lighter than the panel under it; the pointer over a button or a clickable card changes its color, never its level. They asked whether three are enough. They are: every shadow of the kit falls on one of the three; a toast and a dragged card, when they come, take the level of a menu; a level is easy to add later and hard to take away |
-| 4. Text | waits |
+| 4. Text | waits, changed on their word of 2026-12-25: 12 px is allowed where it does no harm not to make the text out, as in the red number on the icon of notifications, while everything that is read keeps 13 or more |
 | 5. Touch | waits |
 | 6. Rows | waits |
 | 7. Statuses | waits |
