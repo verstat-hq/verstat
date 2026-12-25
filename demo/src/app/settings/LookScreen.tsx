@@ -19,9 +19,11 @@ import {
 	ThemeToggle,
 	TouchSwitch,
 	useTheme,
+	useToast,
 } from "@verstat/ui";
 import { Bell, Pencil, Star, Trash2 } from "@verstat/ui/icons";
 import { useState } from "react";
+import { useMessagesSettings } from "../shell/Messages";
 import { PageHeader } from "../shell/PageHeader";
 
 const EFFECTS: readonly PressEffect[] = ["wave", "fill", "squeeze"];
@@ -32,6 +34,8 @@ const SIZES: readonly ControlSize[] = ["sm", "md", "lg"];
 export function LookScreen(): React.ReactElement {
 	const { t } = useTranslation("settings");
 	const { theme, isDark, setTheme } = useTheme();
+	const { timer, setTimer } = useMessagesSettings();
+	const toast = useToast();
 	const [effect, setEffect] = useState<PressEffect>("wave");
 	const [strength, setStrength] = useState<PressStrength>("medium");
 	const [size, setSize] = useState<ControlSize>("md");
@@ -48,24 +52,53 @@ export function LookScreen(): React.ReactElement {
 		<div className="flex max-w-4xl flex-col gap-4">
 			<PageHeader title={t("lookTitle")} summary={t("lookHint")} />
 			<div className="grid items-start gap-4 lg:grid-cols-2">
-				<Card padding="lg">
-					<FormSection title={t("themeAndLanguage")}>
-						<div className="flex items-center justify-between gap-3">
-							<Logo size="lg" />
-							<div className="flex items-center gap-2">
-								<LanguageToggle variant="icon" />
-								<ThemeToggle variant="icon" />
+				<div className="flex flex-col gap-4">
+					<Card padding="lg">
+						<FormSection title={t("themeAndLanguage")}>
+							<div className="flex items-center justify-between gap-3">
+								<Logo size="lg" />
+								<div className="flex items-center gap-2">
+									<LanguageToggle variant="icon" />
+									<ThemeToggle variant="icon" />
+								</div>
 							</div>
-						</div>
-						<TouchSwitch
-							variant="card"
-							label={t("darkTheme")}
-							description={t(theme === "dark" ? "darkNow" : "lightNow")}
-							checked={isDark}
-							onChange={(dark) => setTheme(dark ? "dark" : "light")}
-						/>
-					</FormSection>
-				</Card>
+							<TouchSwitch
+								variant="card"
+								label={t("darkTheme")}
+								description={t(theme === "dark" ? "darkNow" : "lightNow")}
+								checked={isDark}
+								onChange={(dark) => setTheme(dark ? "dark" : "light")}
+							/>
+						</FormSection>
+					</Card>
+					<Card padding="lg">
+						<FormSection title={t("messages")} description={t("messagesHint")}>
+							<TouchSwitch
+								variant="card"
+								label={t("timer")}
+								description={t("timerHint")}
+								checked={timer}
+								onChange={(on) => setTimer(on === true)}
+							/>
+							<div className="flex flex-wrap items-center gap-2">
+								<Button variant="tonal" onClick={() => toast(t("sampleShort"))}>
+									{t("showShort")}
+								</Button>
+								<Button
+									variant="outlined"
+									onClick={() =>
+										toast({
+											text: t("sampleUndo"),
+											action: { label: t("undo"), onSelect: () => toast(t("sampleUndone")) },
+										})
+									}
+								>
+									{t("showUndo")}
+								</Button>
+							</div>
+						</FormSection>
+					</Card>
+				</div>
 				<Card padding="lg">
 					<FormSection title={t("press")} description={t("pressHint")}>
 						<SegmentedControl

@@ -28,7 +28,6 @@ const columns: TableColumn<Order>[] = [
 		format: (row) => row.items.join(", "),
 		render: (row) => <ItemList items={row.items} />,
 	},
-	{ key: "actions", header: "", width: 72, pinned: "end", render: (row) => <RowActions row={row} /> },
 ];
 
 <Table
@@ -39,6 +38,13 @@ const columns: TableColumn<Order>[] = [
 	sort={sort}
 	onSortRequest={(column, { additive }) => toggleSort(column, additive)}
 	onRowClick={(row) => preview.open(row.id)}
+	rowMenu={(row) => ({
+		label: row.customer,
+		items: [
+			{ label: "Open", onSelect: () => preview.open(row.id) },
+			{ items: [{ label: "Delete", danger: true, onSelect: () => remove(row) }] },
+		],
+	})}
 	activeKey={preview.openId}
 	loading={isLoading}
 	emptyText={emptyText}
@@ -74,6 +80,7 @@ The table takes the whole rectangle it is given and scrolls inside it on both ax
 | `density` | `"standard"` · `"compact"` | by the hand | The preset of density: the paddings and the heights; the font doesn't change. Not given, it is `"compact"` under a mouse, rows of 36 px, and `"standard"` under a finger, rows of 48. A change keeps the place: the first record under the header |
 | `sort` | `readonly TableSort[]` | — | What the arrows in the header show; the order is the priority of the keys. The number of the priority shows when there is more than one key |
 | `onSortRequest` | `(column, { additive }) => void` | — | A press on the header of a column with `sortable`; `additive`: the press was with Shift. The consumer counts the next state |
+| `rowMenu` | `(row: TRow) => MenuContent` | — | What can be done with a row, as the items of a menu: `node_modules/@verstat/ui/docs/components/menu.md`. It opens by a right click on the row, and by `⋯`, which the table draws in a column of its own, stuck to the right edge; in the layout of a phone, as a sheet. It is asked only for the row whose menu is open, so it needs no stable reference. `Tab` goes from the current row to its `⋯` |
 | `onRowClick` | `(row: TRow) => void` | — | A click on a row, or Enter on it. It doesn't fire for the click that ends a selection of text with the mouse; a click on text selected before does. A press on a button, a link or a field in a cell is theirs alone: they need no `stopPropagation` |
 | `activeKey` | `string \| null` | — | The key of the record to highlight, such as the one whose preview is open. All its rows are highlighted |
 | `insets` | `{ top?, bottom? }` | — | How much of the area the consumer covers with its own elements on top of it, px: chips at the top, a toolbar at the bottom. The space is left before the first row and after the last one; with `totals`, the row of totals stands above the covered bottom, and its ground goes on under it to the edge |

@@ -39,11 +39,12 @@ export interface PreviewAction {
 	loading?: boolean;
 
 	/**
-	 * The text of the question before running. A `destructive` action always asks for a
-	 * confirmation — with this text if it is given, with the common one if not.
+	 * The text of the question before running. A `destructive` action asks for a
+	 * confirmation — with this text if it is given, with the common one if not. `false`: it
+	 * doesn't ask, as it can be undone, and offers that itself, by a toast.
 	 *
 	 * The text lives here, not in the shell, because only the entity knows to ask "Delete
 	 * this document?".
 	 */
-	confirm?: string;
+	confirm?: string | false;
 }

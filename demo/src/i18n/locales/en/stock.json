@@ -48,5 +48,8 @@
 	"sendTitle_other": "Order {{count}} parts?",
 	"sendText": "The supplier will get an order for {{sum}}.",
 	"sentTitle": "The order is sent: {{count}}",
-	"sentText": "The parts are marked as coming"
+	"sentText": "The parts are marked as coming",
+	"sending": "Sending the order…",
+	"noAnswer": "The supplier doesn't answer, the order isn't sent",
+	"tryAgain": "Try again"
 }

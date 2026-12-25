@@ -37,7 +37,9 @@ export function App() {
 - `AppShell`, which draws the navigation of a phone or of a wide screen;
 - the components that take another form on a phone, a bottom sheet in place of a popover, a modal or a side drawer: `Select`, `ColorPicker`, `PhoneInput`, `PickerWrapper` with the pickers that open their panels through it, `DateTimeRangePicker`, `DialogShell` with `FormShell`, `PreviewShell`, and `ConfirmProvider`, whatever its `surface`.
 
-A product puts the provider at its root, above all of them, not only above `AppShell`; `ConfirmProvider` goes inside it. A test gives the state through `EnvironmentContext`, below.
+`Menu`, `ContextMenu`, `rowMenu` of `Table`, `LanguageToggle` and `ToastProvider` read it as well, and take the form of a wide screen without a provider, rather than throw.
+
+A product puts the provider at its root, above all of them, not only above `AppShell`; `ConfirmProvider` and `ToastProvider` go inside it. A test gives the state through `EnvironmentContext`, below.
 
 ```tsx
 import { useEnvironment, useLayoutMode } from "@verstat/ui";

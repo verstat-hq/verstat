@@ -1,3 +1,4 @@
+import type { MenuContent } from "../../menu/Menu/index.js";
 import type {
 	ContentInsets,
 	KeysWithStringValue,
@@ -112,6 +113,12 @@ export interface TableProps<TRow, THeader = unknown>
 	 * a link or a field in a cell is theirs alone.
 	 */
 	onRowClick?: (row: TRow) => void;
+	/**
+	 * What can be done with a row. It opens by a right click on the row, and by `⋯`, which the table
+	 * draws in a column of its own at the right edge; on a phone, as a sheet. It is asked for the row
+	 * whose menu is open, and again when the row changes.
+	 */
+	rowMenu?: (row: TRow) => MenuContent;
 	/**
 	 * The key of the record to show as active, such as the one whose preview is open.
 	 * If the record stands in several groups, all its rows are highlighted.

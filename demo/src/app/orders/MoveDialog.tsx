@@ -1,5 +1,12 @@
 import { useTranslation } from "@verstat/i18n";
-import { DatePicker, DialogShell, DurationPicker, TimePicker } from "@verstat/ui";
+import {
+	DatePicker,
+	DialogShell,
+	DurationPicker,
+	TimePicker,
+	useDateFormatter,
+	useToast,
+} from "@verstat/ui";
 import {
 	isoDurationToMs,
 	msToIsoDuration,
@@ -43,6 +50,8 @@ function OpenDialog({ order, open, onClose, onExited }: OpenDialogProps): React.
 	const { t } = useTranslation("orders");
 	const { changeOrder, today } = useWorkshop();
 	const texts = useTexts();
+	const toast = useToast();
+	const { formatDateTime } = useDateFormatter();
 	const [date, setDate] = useState<PlainDate | null>(order.date);
 	const [time, setTime] = useState<TimeString | null>(timeOf(order.minute));
 	const [duration, setDuration] = useState(msToIsoDuration(order.duration * 60_000));
@@ -50,13 +59,18 @@ function OpenDialog({ order, open, onClose, onExited }: OpenDialogProps): React.
 	function save(): void {
 		if (!date || !time) return;
 		const [hours = 0, minutes = 0] = time.split(":").map(Number);
+		const start = zonedWallTimeToUtc(date, time, TIME_ZONE);
 		changeOrder(order.id, {
 			date,
 			minute: hours * 60 + minutes,
-			start: zonedWallTimeToUtc(date, time, TIME_ZONE),
+			start,
 			duration: (isoDurationToMs(duration) ?? 3_600_000) / 60_000,
 		});
 		onClose();
+		toast({
+			text: t("moved", { when: formatDateTime(start) }),
+			action: { label: t("undo"), onSelect: () => changeOrder(order.id, order) },
+		});
 	}
 
 	return (

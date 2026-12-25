@@ -7,7 +7,7 @@ description: Popover — a popup panel at an activator, which opens next to an e
 
 A popup panel at an activator: a surface that opens next to an element and closes on a press outside or on Escape.
 
-Only a shell. What is inside, how much room it takes and when it is open is decided by the caller.
+Only a shell. What is inside, how much room it takes and when it is open is decided by the caller. A list of actions is a `Menu`, with its keyboard and its sheet on a phone: `node_modules/@verstat/ui/docs/components/menu.md`.
 
 ## Examples
 

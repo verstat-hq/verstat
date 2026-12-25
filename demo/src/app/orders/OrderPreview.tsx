@@ -12,11 +12,11 @@ import {
 	Textarea,
 	useDateFormatter,
 	usePreviewContext,
+	useToast,
 } from "@verstat/ui";
 import {
 	CalendarClock,
 	Check,
-	CircleCheck,
 	Clock,
 	Copy,
 	Hourglass,
@@ -34,16 +34,18 @@ import { useWorkshop } from "../data/store";
 import { useTexts } from "../data/texts";
 import type { Order } from "../data/types";
 import { LOOK } from "../look";
-import { go, patchParams, useRouteWindow } from "../route";
+import { patchParams, useRouteWindow } from "../route";
 import { ColorDot } from "../shell/ColorDot";
+import { useOrderActions } from "./use-order-actions";
 
 /** One order beside the list, by `open=<number>` in the address. */
 export function OrderPreview(): React.ReactElement | null {
 	const { t } = useTranslation("orders");
-	const { orders, master, changeOrder, removeOrder, addOrder } = useWorkshop();
+	const { orders, master } = useWorkshop();
 	const texts = useTexts();
 	const preview = useRouteWindow("open");
-	const [saved, setSaved] = useState(false);
+	const { remove, repeat, setStatus } = useOrderActions();
+	const toast = useToast();
 
 	if (!preview.canRender) return null;
 
@@ -56,7 +58,7 @@ export function OrderPreview(): React.ReactElement | null {
 					label: t("start"),
 					icon: Wrench,
 					kind: "primary",
-					onSelect: () => changeOrder(order.id, { status: "work" }),
+					onSelect: () => setStatus(order, "work"),
 				}
 			: order.status === "work"
 				? {
@@ -64,7 +66,7 @@ export function OrderPreview(): React.ReactElement | null {
 						label: t("finish"),
 						icon: Check,
 						kind: "primary",
-						onSelect: () => changeOrder(order.id, { status: "done" }),
+						onSelect: () => setStatus(order, "done"),
 					}
 				: null;
 
@@ -77,24 +79,17 @@ export function OrderPreview(): React.ReactElement | null {
 					icon: CalendarClock,
 					onSelect: () => patchParams({ move: order.id }),
 				},
-				{
-					id: "copy",
-					label: t("repeat"),
-					icon: Copy,
-					onSelect: () => {
-						const { id: _, ...copy } = order;
-						go("orders", { open: addOrder({ ...copy, status: "new", paid: false }) });
-					},
-				},
+				{ id: "copy", label: t("repeat"), icon: Copy, onSelect: () => repeat(order) },
 				{
 					id: "delete",
 					label: t("delete"),
 					icon: Trash2,
 					kind: "destructive",
-					confirm: t("deleteQuestion", { id: order.id }),
+					// It can be undone, from the toast.
+					confirm: false,
 					onSelect: () => {
-						removeOrder(order.id);
 						preview.close();
+						remove(order);
 					},
 				},
 			]
@@ -104,11 +99,8 @@ export function OrderPreview(): React.ReactElement | null {
 		<PreviewShell
 			open={preview.isActive}
 			onClose={preview.close}
-			onExited={() => {
-				setSaved(false);
-				preview.onExited();
-			}}
-			onChanged={() => setSaved(true)}
+			onExited={preview.onExited}
+			onChanged={() => toast(t("commentSaved"))}
 			title={order ? texts.order(order) : ""}
 			leading={order && <ColorDot color={master(order.masterId)?.color} />}
 			subtitle={
@@ -128,11 +120,6 @@ export function OrderPreview(): React.ReactElement | null {
 						<Alert variant="warning" icon={<Hourglass className="size-4" />}>
 							<AlertTitle>{t("waitingTitle")}</AlertTitle>
 							<AlertDescription>{t("waitingText")}</AlertDescription>
-						</Alert>
-					)}
-					{saved && (
-						<Alert variant="success" icon={<CircleCheck className="size-4" />}>
-							<AlertDescription>{t("commentSaved")}</AlertDescription>
 						</Alert>
 					)}
 					<Visit order={order} />

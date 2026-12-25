@@ -199,9 +199,28 @@ export {
 } from "./primitives/feedback/PreviewShell/index.js";
 export { SideDrawer, type SideDrawerProps } from "./primitives/feedback/SideDrawer/index.js";
 export {
+	type ToastFn,
+	type ToastHandle,
+	type ToastOptions,
+	ToastProvider,
+	type ToastProviderProps,
+	type ToastTone,
+	useToast,
+} from "./primitives/feedback/Toast/index.js";
+export {
 	UpdatePromptModal,
 	type UpdatePromptModalProps,
 } from "./primitives/feedback/UpdatePromptModal/index.js";
+export {
+	ContextMenu,
+	type ContextMenuProps,
+	Menu,
+	type MenuContent,
+	type MenuGroup,
+	type MenuItem,
+	type MenuItems,
+	type MenuProps,
+} from "./primitives/menu/Menu/index.js";
 export {
 	type TabItem,
 	Tabs,

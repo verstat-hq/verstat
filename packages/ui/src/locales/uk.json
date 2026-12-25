@@ -5,6 +5,9 @@
 	"confirm": {
 		"agree": "Підтвердити"
 	},
+	"toast": {
+		"region": "Сповіщення"
+	},
 	"formSection": {
 		"hiddenCount_one": "ще {{count}} поле",
 		"hiddenCount_few": "ще {{count}} поля",
@@ -22,7 +25,8 @@
 		"empty": "Немає записів",
 		"expandGroup": "Розгорнути групу",
 		"collapseGroup": "Згорнути групу",
-		"totals": "Разом"
+		"totals": "Разом",
+		"actions": "Дії"
 	},
 	"calendar": {
 		"prevMonth": "Попередній місяць",

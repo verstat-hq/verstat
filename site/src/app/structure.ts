@@ -135,9 +135,11 @@ export const STRUCTURE: readonly WorkspaceShape[] = [
 				tabs: [
 					OVERVIEW_TAB,
 					"popover",
+					"menu",
 					"bottom-sheet",
 					"modal",
 					"confirm",
+					"toast",
 					"dialog-shell",
 					"form-shell",
 					"side-drawer",

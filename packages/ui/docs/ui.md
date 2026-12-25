@@ -38,7 +38,8 @@ Other providers, for the components that need them:
 
 - `EnvironmentProvider`, at the root of the application: `AppShell` and every component that takes another form on a phone go by its layout mode, and throw without it — `Select`, `ColorPicker`, `PhoneInput`, the pickers that open a panel and `PickerWrapper`, `DateTimeRangePicker`, `DialogShell` and `FormShell`, `PreviewShell`, `ConfirmProvider` — and so do the hooks of the environment: `node_modules/@verstat/ui/docs/environment.md`;
 - `ThemeProvider` for the themes and `ThemeToggle`;
-- `ConfirmProvider` for `useConfirm`, inside `EnvironmentProvider`.
+- `ConfirmProvider` for `useConfirm`, inside `EnvironmentProvider`;
+- `ToastProvider` for `useToast`, inside `EnvironmentProvider` and above the shell: `node_modules/@verstat/ui/docs/components/toast.md`.
 
 ## The navigation of an application
 
@@ -204,13 +205,14 @@ Every role of the kit's CSS, and what a product's palette may set. A role of col
 
 **The brand,** `--md-brand`, is the one color a product gives. It is a value the roles are counted from, not a role: no class takes it.
 
-**Colors, 50 roles.** The pairs of Material Design 3: a role, and its `on-` role, the color of text and icons on it; a container is a quieter surface of the same hue, with its own `on-` role.
+**Colors, 51 roles.** The pairs of Material Design 3: a role, and its `on-` role, the color of text and icons on it; a container is a quieter surface of the same hue, with its own `on-` role.
 
 | Roles | For |
 |---|---|
 | `ground` | The page: what everything else lies on |
 | `surface`, `surface-hover`, `surface-selected` | A panel on the page, such as a card, a table or a window, and a row of it under the pointer and chosen |
 | `raised`, `raised-hover` | What floats over a panel, such as a menu, and its row under the pointer. In the light theme it is as white as a panel, and in the dark one a step lighter |
+| `toast` | The ground of a toast, dark in both themes. What stands on a toast takes colors for it by itself |
 | `track`, `track-chosen` | The track of a segmented switch, and the chosen segment on it |
 | `on-surface`, `on-surface-variant` | Text and icons on all of the above: the main, and the secondary |
 | `outline`, `outline-variant` | The border of a control, such as a field or a checkbox; dividers and the other borders, the default border of the kit |

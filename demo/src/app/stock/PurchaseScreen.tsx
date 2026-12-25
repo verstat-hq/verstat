@@ -10,9 +10,10 @@ import {
 	cn,
 	NumberInput,
 	useConfirm,
+	useToast,
 } from "@verstat/ui";
 import { CircleCheck, Info, Send } from "@verstat/ui/icons";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useWorkshop } from "../data/store";
 import { useTexts } from "../data/texts";
 import { LOOK } from "../look";
@@ -31,6 +32,9 @@ export function PurchaseScreen(): React.ReactElement {
 	const [left, setLeft] = useState<ReadonlySet<string>>(new Set());
 	const [counts, setCounts] = useState<Record<string, number>>({});
 	const [sent, setSent] = useState(0);
+	const toast = useToast();
+	/** The supplier answers at the second time, to show what a failure looks like. */
+	const isSecondTime = useRef(false);
 
 	const countOf = (id: string, min: number, count: number) => counts[id] ?? min * 2 - count;
 	const chosen = needed.filter((part) => !left.has(part.id));
@@ -46,10 +50,26 @@ export function PurchaseScreen(): React.ReactElement {
 			confirmLabel: t("send"),
 			tone: "neutral",
 		});
-		if (!isSure) return;
-		for (const part of chosen)
-			changePart(part.id, { ordered: countOf(part.id, part.min, part.count) });
-		setSent(chosen.length);
+		if (isSure) deliver();
+	}
+
+	function deliver(message = toast({ text: t("sending"), loading: true })): void {
+		// The time a server would take.
+		setTimeout(() => {
+			if (!isSecondTime.current) {
+				isSecondTime.current = true;
+				message.update({
+					text: t("noAnswer"),
+					tone: "error",
+					action: { label: t("tryAgain"), onSelect: () => deliver() },
+				});
+				return;
+			}
+			message.close();
+			for (const part of chosen)
+				changePart(part.id, { ordered: countOf(part.id, part.min, part.count) });
+			setSent(chosen.length);
+		}, 1200);
 	}
 
 	return (

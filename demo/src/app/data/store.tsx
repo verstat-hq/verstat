@@ -16,6 +16,8 @@ interface Workshop {
 	addOrder: (order: Omit<Order, "id">) => string;
 	changeOrder: (id: string, change: Partial<Order>) => void;
 	removeOrder: (id: string) => void;
+	/** Gives back an order that was removed, as it was. */
+	restoreOrder: (order: Order) => void;
 	addClient: (client: Omit<Client, "id" | "index">) => string;
 	changeMaster: (id: string, change: Partial<Master>) => void;
 	changePart: (id: string, change: Partial<Part>) => void;
@@ -71,6 +73,8 @@ export function WorkshopProvider({ children }: { children: React.ReactNode }): R
 			addOrder,
 			changeOrder: (id, change) => setOrders((list) => patched(list, id, change)),
 			removeOrder: (id) => setOrders((list) => list.filter((item) => item.id !== id)),
+			restoreOrder: (order) =>
+				setOrders((list) => [...list.filter((item) => item.id !== order.id), order]),
 			addClient,
 			changeMaster: (id, change) => setMasters((list) => patched(list, id, change)),
 			changePart: (id, change) => setParts((list) => patched(list, id, change)),

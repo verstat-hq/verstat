@@ -4,6 +4,7 @@ import { cn } from "../../../utils/cn.js";
 import { RowHighlightLayer } from "../virtual/row-highlight.js";
 import { ALIGN_CLASS, linesOf, type Pinning, pinStyle } from "./cell-style.js";
 import { gridTrackOf } from "./column-window.js";
+import { MENU_COLUMN_KEY, RowMenuButton } from "./menu-column.js";
 import type { TableColumn } from "./types.js";
 
 export interface TableRowProps<TRow> {
@@ -61,6 +62,7 @@ function TableRowInner<TRow>({
 }: TableRowProps<TRow>): React.ReactElement {
 	const cells: React.ReactNode[] = positions.map((position) => {
 		const column = columns[position]!;
+		const isMenu = column.key === MENU_COLUMN_KEY;
 		return (
 			// biome-ignore lint/a11y/useSemanticElements: divs with roles, since the rows are positioned absolutely, which the layout of a table can't do
 			// biome-ignore lint/a11y/useFocusableInteractive: the focus lives on the row, not on the cell: the keyboard goes by rows
@@ -80,10 +82,14 @@ function TableRowInner<TRow>({
 					...pinStyle(position, pinning),
 					gridColumnStart: gridTrackOf(position, fillerAt),
 					gridRowStart: 1,
-					paddingInline: "var(--vt-px)",
+					paddingInline: isMenu ? undefined : "var(--vt-px)",
 				}}
 			>
-				{cellContent(column, row)}
+				{isMenu ? (
+					<RowMenuButton label={column.header} focusable={focusable} />
+				) : (
+					cellContent(column, row)
+				)}
 			</div>
 		);
 	});

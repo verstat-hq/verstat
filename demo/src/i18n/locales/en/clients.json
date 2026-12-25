@@ -14,7 +14,6 @@
 	"business": "Business",
 	"home": "Private person",
 	"ordersOf": "Orders",
-	"more": "More",
 	"call": "Call",
 	"message": "Message",
 	"newOrder": "New order",
@@ -33,5 +32,9 @@
 	"missingPhone": "Check the phone number",
 	"phoneTaken": "There is a client with this phone already",
 	"save": "Save",
-	"cancel": "Cancel"
+	"cancel": "Cancel",
+	"actions": "Actions",
+	"copyAddress": "Copy the address",
+	"addressCopied": "The address is copied",
+	"notCopied": "The address couldn't be copied"
 }

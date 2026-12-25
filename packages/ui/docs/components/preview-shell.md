@@ -82,6 +82,6 @@ const { changed, close } = usePreviewContext();
 
 **"The record doesn't exist" is a state of its own, not an error.** The case is ordinary: the preview was opened from a list that went out of date. As an error of reading, it would look like a failure, though everything worked right; there is no "Try again" button there — there is nothing to repeat.
 
-**The shell asks for the confirmation**, not the author of the action: otherwise half of the previews would forget it. A destructive action always asks; the rest, if a text is given.
+**The shell asks for the confirmation**, not the author of the action: otherwise half of the previews would forget it. A destructive action asks, unless it says by `confirm: false` that it can be undone; the rest, if a text is given.
 
 **Why not `FormShell`.** The mechanism is the same, but it has `persistent: true`: a form doesn't close by accident, because of unsaved data. A preview has nothing to lose, and it must close on a click on the backdrop.

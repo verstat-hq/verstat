@@ -115,5 +115,14 @@
 	"sampleError": "The stock could not be read",
 	"blockBroken": "This block has broken",
 	"restore": "Bring it back",
-	"backToWork": "Back to work"
+	"backToWork": "Back to work",
+	"messagesHint": "Short messages about what is done",
+	"timer": "Show how much time is left",
+	"timerHint": "A line at the bottom of a message shrinks until it closes",
+	"showShort": "Show a message",
+	"showUndo": "With an undo",
+	"sampleShort": "The address is copied",
+	"sampleUndo": "The master is off the shift",
+	"undo": "Undo",
+	"sampleUndone": "The master is on the shift again"
 }

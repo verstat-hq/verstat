@@ -8,6 +8,7 @@ import {
 import { CURRENCY, TIME_ZONE } from "./data/generate";
 import { WorkshopProvider } from "./data/store";
 import { FrameLink } from "./shell/FrameLink";
+import { Messages } from "./shell/Messages";
 import { Shell } from "./shell/Shell";
 
 export function App(): React.ReactElement {
@@ -19,7 +20,9 @@ export function App(): React.ReactElement {
 						<WorkshopProvider>
 							<ConfirmProvider>
 								<FrameLink />
-								<Shell />
+								<Messages>
+									<Shell />
+								</Messages>
 							</ConfirmProvider>
 						</WorkshopProvider>
 					</MoneyFormatterProvider>

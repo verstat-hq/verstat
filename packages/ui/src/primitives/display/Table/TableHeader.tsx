@@ -4,6 +4,7 @@ import { pressable } from "../../../press/index.js";
 import { cn } from "../../../utils/cn.js";
 import { ALIGN_CLASS, type Pinning, pinStyle } from "./cell-style.js";
 import { gridTrackOf } from "./column-window.js";
+import { MENU_COLUMN_KEY } from "./menu-column.js";
 import type { TableColumn, TableSort } from "./types.js";
 
 export interface TableHeaderProps<TRow> {
@@ -51,7 +52,9 @@ function TableHeaderInner<TRow>({
 
 		const label = (
 			<>
-				<span className="truncate">{column.header}</span>
+				<span className={column.key === MENU_COLUMN_KEY ? "sr-only" : "truncate"}>
+					{column.header}
+				</span>
 				{direction && (
 					<span className="flex shrink-0 items-center text-primary">
 						<Arrow aria-hidden className="size-3.5" />

@@ -116,9 +116,9 @@ describe("the reference of the tokens in ui.md", () => {
 	const roles = [...globalsCss.matchAll(/^\s*--md-([a-z0-9-]+):/gm)].map((match) => match[1] ?? "");
 
 	it("reads the roles of the kit's CSS", () => {
-		// The brand, 50 of color, 12 of charts, 5 shadows, 5 radii, 3 sizes of a control and the title
+		// The brand, 51 of color, 12 of charts, 5 shadows, 5 radii, 3 sizes of a control and the title
 		// of a page.
-		expect(new Set(roles).size).toBe(77);
+		expect(new Set(roles).size).toBe(78);
 	});
 
 	it.each([...new Set(roles)])("names the role %s", (role) => {

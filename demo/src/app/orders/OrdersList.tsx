@@ -1,6 +1,6 @@
 import { useTranslation } from "@verstat/i18n";
-import { Card, cn, FloatingToolbar, VirtualList } from "@verstat/ui";
-import { Plus, SlidersHorizontal } from "@verstat/ui/icons";
+import { Card, cn, FloatingToolbar, IconButton, Menu, VirtualList } from "@verstat/ui";
+import { Ellipsis, Plus, SlidersHorizontal } from "@verstat/ui/icons";
 import { timeOf } from "../data/generate";
 import { StatusBadge } from "../data/StatusBadge";
 import { useWorkshop } from "../data/store";
@@ -8,6 +8,7 @@ import { useTexts } from "../data/texts";
 import { LOOK } from "../look";
 import { patchParams } from "../route";
 import { countFilters } from "./filters";
+import { useOrderMenu } from "./use-order-menu";
 import type { OrdersView } from "./use-orders";
 
 /** The height of a card: a name of one line, and the client with the status under it. */
@@ -18,6 +19,8 @@ export function OrdersList({ view }: { view: OrdersView }): React.ReactElement {
 	const { t } = useTranslation("orders");
 	const { client } = useWorkshop();
 	const texts = useTexts();
+
+	const menuOf = useOrderMenu();
 
 	const last = view.rows.at(-1);
 
@@ -63,6 +66,12 @@ export function OrdersList({ view }: { view: OrdersView }): React.ReactElement {
 											</span>
 											<StatusBadge status={row.status} />
 										</div>
+									</div>
+									<div className="-my-1 -mr-1 flex shrink-0 items-center">
+										<Menu
+											{...menuOf(row)}
+											trigger={<IconButton icon={Ellipsis} label={t("actions")} />}
+										/>
 									</div>
 								</div>
 							</Card>

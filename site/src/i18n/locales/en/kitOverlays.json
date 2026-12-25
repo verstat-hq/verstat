@@ -2,9 +2,11 @@
 	"overview": {
 		"lead": "What opens over the screen, the shell of an application around it, and the two switches an application puts into the shell. Each component has its stand, which links to its document.",
 		"popover": "A panel at its trigger, which closes on a press outside or on Escape: only a shell, its content is the caller's.",
+		"menu": "What can be done with a record: a menu at a button, by a right click, and a sheet on a phone.",
 		"bottomSheet": "The modal container of a phone, which slides up from the bottom of the screen and closes with a swipe.",
 		"modal": "The modal dialog of a wide screen, with the focus kept inside and the page behind it locked.",
 		"confirm": "The question “sure?” before an action that can't be undone, asked straight from a handler.",
+		"toast": "A short message about what is done, with an undo, called straight from a handler.",
 		"dialogShell": "A dialog that isn't a form: `Modal` on a wide screen, `BottomSheet` on a phone.",
 		"formShell": "The container of a form in an overlay, which doesn't close by accident.",
 		"sideDrawer": "The panel that slides in from the right, to show a record next to the list.",
@@ -41,6 +43,50 @@
 			"value": "New, Paid",
 			"remove": "Remove “Status”",
 			"body": "The content of a single filter goes here."
+		}
+	},
+	"menu": {
+		"lead": "What can be done with a record: at a button, by a right click, and as a sheet on a phone. One list of items for all of them.",
+		"description": "Give it a button and a list of items; the menu holds its own state. Try the arrows, `Home`, `End` and the first letters of an item.",
+		"actions": "Actions",
+		"last": "Chosen: {{value}}",
+		"nothing": "Nothing is chosen yet",
+		"repair": {
+			"label": "Repair No. 1042",
+			"edit": "Edit",
+			"copy": "Repeat",
+			"call": "Call the client",
+			"print": "Print the act",
+			"printReason": "The work isn’t done yet",
+			"delete": "Delete"
+		},
+		"context": {
+			"title": "By a right click",
+			"lead": "The same items at the pointer. On the link, on selected text and with Shift, the menu of the browser stays.",
+			"hint": "Press with the right button",
+			"link": "A link keeps the menu of the browser"
+		},
+		"choice": {
+			"title": "A choice",
+			"lead": "Marks leave the menu open; a choice of one closes it.",
+			"button": "Columns",
+			"columns": "Show",
+			"order": "Order by",
+			"always": "It is always shown",
+			"column": {
+				"number": "Number",
+				"date": "Date",
+				"client": "Client",
+				"sum": "Sum"
+			}
+		},
+		"long": {
+			"title": "Long and in a window",
+			"lead": "A menu is no higher than its room and scrolls; a long name takes two lines.",
+			"button": "A long menu",
+			"inWindow": "In a window",
+			"word": "A name with a long word {{link}}",
+			"item": "Item {{number}}"
 		}
 	},
 	"bottomSheet": {
@@ -229,6 +275,42 @@
 				"firstLog": "First (will be cancelled) → {{answer}}",
 				"secondLog": "Second → {{answer}}"
 			}
+		}
+	},
+	"toast": {
+		"lead": "A short message about what is done, with a way to undo it. Called from a handler, drawn by one provider.",
+		"description": "It leaves by itself, and its time stands under the pointer. `timer` shows how much of it is left.",
+		"show": "Show a toast",
+		"undo": "Undo",
+		"undone": "It is back",
+		"seconds": "Seconds",
+		"sample": {
+			"text": "Repair No. 1042 is deleted"
+		},
+		"work": {
+			"title": "Work that goes on",
+			"lead": "One toast: it turns, and then becomes the result. An error stays until it is closed.",
+			"succeed": "Prepare a report",
+			"fail": "Prepare, and fail",
+			"going": "Preparing the report…",
+			"ready": "The report is ready",
+			"failed": "The report isn’t ready: the server doesn’t answer",
+			"again": "Try again"
+		},
+		"several": {
+			"title": "Several at once",
+			"lead": "Up to three on a wide screen; on a phone the last one covers the others. Text takes three lines at most.",
+			"button": "Four in a row",
+			"text": "Repair No. {{number}} is deleted",
+			"long": "A long text",
+			"longText": "The link to the act is copied, send it to the client before the end of the day: {{link}}"
+		},
+		"window": {
+			"title": "Over a window",
+			"lead": "A press on a toast doesn’t close the window under it; F6 goes to the toast and back.",
+			"button": "Open a window",
+			"text": "Show a toast, then press its button: the window stays.",
+			"close": "Close"
 		}
 	},
 	"dialogShell": {

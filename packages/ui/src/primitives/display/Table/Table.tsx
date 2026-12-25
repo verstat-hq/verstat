@@ -1,8 +1,22 @@
 import { useTranslation } from "@verstat/i18n";
-import { type CSSProperties, useCallback, useImperativeHandle, useMemo, useRef } from "react";
+import {
+	type CSSProperties,
+	useCallback,
+	useImperativeHandle,
+	useMemo,
+	useRef,
+	useState,
+} from "react";
 import { useHand } from "../../../environment/useHand.js";
 import { isOwnControl, isTextSelected } from "../../../press/controls.js";
 import { cn } from "../../../utils/cn.js";
+import { MenuAt } from "../../menu/Menu/MenuAt.js";
+import {
+	beforeContextMenu,
+	type MenuPlace,
+	menuPlace,
+	takeContextMenu,
+} from "../../menu/Menu/menu-place.js";
 import { OWN_SCREEN_SCROLL } from "../virtual/own-screen-scroll.js";
 import { useRowHighlight } from "../virtual/row-highlight.js";
 import { buildSequence, ItemKind, itemKey, locateKey } from "../virtual/sequence.js";
@@ -21,6 +35,7 @@ import { linesOf, type Pinning } from "./cell-style.js";
 import { layoutColumns } from "./column-layout.js";
 import { shownPositions } from "./column-window.js";
 import { rowHeightOf, TABLE_DENSITY } from "./density.js";
+import { MENU_BUTTON, menuColumnOf } from "./menu-column.js";
 import { TableGroupRow } from "./TableGroupRow.js";
 import { TableHeader } from "./TableHeader.js";
 import { TableRow } from "./TableRow.js";
@@ -49,6 +64,7 @@ export function Table<TRow, THeader = unknown>({
 	sort,
 	onSortRequest,
 	onRowClick,
+	rowMenu,
 	activeKey,
 	insets,
 	isTopCovered,
@@ -84,10 +100,15 @@ export function Table<TRow, THeader = unknown>({
 
 	// The column of the group: its own, the first, stuck to the left; it exists only while there are groups.
 	const inColumn = groupDisplay === "column" && groups !== undefined && groups.length > 0;
+	const hasMenu = rowMenu !== undefined;
+	const menuHeader = t("records.actions");
 	const allColumns = useMemo(
-		() =>
-			inColumn ? [groupColumnOf<TRow>(groupColumnHeader, groupColumnWidth), ...columns] : columns,
-		[inColumn, groupColumnHeader, groupColumnWidth, columns],
+		() => [
+			...(inColumn ? [groupColumnOf<TRow>(groupColumnHeader, groupColumnWidth)] : []),
+			...columns,
+			...(hasMenu ? [menuColumnOf<TRow>(menuHeader, hand)] : []),
+		],
+		[inColumn, groupColumnHeader, groupColumnWidth, columns, hasMenu, menuHeader, hand],
 	);
 
 	// The order of showing depends only on the pinning, not on the width of the area,
@@ -135,6 +156,13 @@ export function Table<TRow, THeader = unknown>({
 	);
 
 	useCheckGroups("Table", rows.length, groups, keyOfRow);
+
+	// The menu of a row is one for the table, and holds the key: the row may change under it, as when
+	// something in the menu is marked, and it is gone with the row.
+	const [menuAt, setMenuAt] = useState<{ row: string; place: MenuPlace } | null>(null);
+	const menuRow = menuAt && rows.find((_, index) => keyOfRow(index) === menuAt.row);
+	// The row whose menu is open is lit, whichever is open beside the table.
+	const litKey = menuRow ? menuAt.row : activeKey;
 
 	// The height of a row: the largest number of lines of text among its cells. It is
 	// remembered by the object of the record: a new array of the old objects doesn't
@@ -301,11 +329,33 @@ export function Table<TRow, THeader = unknown>({
 		if (!target) return;
 		const index = Number(target.dataset.vtIndex);
 		keyboard.focusAt(index);
+		const menuButton = (event.target as HTMLElement).closest<HTMLElement>(`[${MENU_BUTTON}]`);
+		if (menuButton) {
+			// `Enter` and `Space` come as a click without a count.
+			const focus = event.detail === 0 ? "first" : "menu";
+			const row = keyOfRow(sequence.refs[index]!);
+			// A second press closes it; one while the menu of another row is open opens this one.
+			setMenuAt((now) =>
+				now?.place.owner === menuButton ? null : { row, place: menuPlace(menuButton, focus) },
+			);
+			return;
+		}
 		// A button, a link or a field in a cell was pressed, not the row it stands in.
 		if (isOwnControl(event.target, target)) return;
 		// The person was selecting text with the mouse, not pressing the row.
 		if (sequence.kinds[index] === ItemKind.Row && isTextSelected(target)) return;
 		activate(index);
+	};
+
+	const handleContextMenu = (event: React.MouseEvent<HTMLDivElement>): void => {
+		const target = (event.target as HTMLElement).closest<HTMLElement>("[data-vt-index]");
+		if (!target) return;
+		const index = Number(target.dataset.vtIndex);
+		if (sequence.kinds[index] !== ItemKind.Row) return;
+		const place = takeContextMenu(event, target);
+		if (!place) return;
+		keyboard.focusAt(index);
+		setMenuAt({ row: keyOfRow(sequence.refs[index]!), place });
 	};
 
 	const cssVars = useMemo(
@@ -384,6 +434,8 @@ export function Table<TRow, THeader = unknown>({
 						className={cn("relative isolate transition-opacity", loading && "opacity-55")}
 						style={{ height: view.totalSize }}
 						onClick={handleBodyClick}
+						onPointerDownCapture={hasMenu ? beforeContextMenu : undefined}
+						onContextMenu={hasMenu ? handleContextMenu : undefined}
 						onMouseOver={cellTooltip.onMouseOver}
 						onMouseLeave={cellTooltip.onMouseLeave}
 					>
@@ -450,7 +502,7 @@ export function Table<TRow, THeader = unknown>({
 									positions={shownColumns}
 									pinning={pinning}
 									fillerAt={fillerAt}
-									isActive={activeKey != null && keyOfRow(ref) === activeKey}
+									isActive={litKey != null && keyOfRow(ref) === litKey}
 									isClickable={onRowClick !== undefined}
 									highlightRun={
 										rowHighlight.highlighted?.key === keyOfRow(ref)
@@ -482,6 +534,12 @@ export function Table<TRow, THeader = unknown>({
 				)}
 			</div>
 			{cellTooltip.tooltip && <TableTooltip tooltip={cellTooltip.tooltip} />}
+			{rowMenu && (
+				<MenuAt
+					menu={menuRow ? { ...rowMenu(menuRow), place: menuAt.place } : null}
+					onClose={() => setMenuAt(null)}
+				/>
+			)}
 		</div>
 	);
 }

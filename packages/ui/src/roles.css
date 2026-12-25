@@ -78,6 +78,11 @@
 	inherits: true;
 	initial-value: #eff1f3;
 }
+@property --md-toast {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #23272b;
+}
 @property --md-track {
 	syntax: "<color>";
 	inherits: true;

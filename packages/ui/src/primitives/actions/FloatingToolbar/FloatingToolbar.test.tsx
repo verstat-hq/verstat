@@ -302,11 +302,11 @@ describe("FloatingToolbar — the ⋯ menu", () => {
 			/>,
 		);
 		fireEvent.click(screen.getByRole("button", { name: "Ще" }));
-		expect(screen.getByRole("button", { name: "Списати" })).toBeTruthy();
+		expect(screen.getByRole("menuitem", { name: "Списати" })).toBeTruthy();
 
-		fireEvent.click(screen.getByRole("button", { name: "Додати тег" }));
+		fireEvent.click(screen.getByRole("menuitem", { name: "Додати тег" }));
 		expect(onTag).toHaveBeenCalledOnce();
-		expect(screen.queryByRole("button", { name: "Списати" })).toBeNull();
+		expect(screen.queryByRole("menuitem", { name: "Списати" })).toBeNull();
 	});
 });
 

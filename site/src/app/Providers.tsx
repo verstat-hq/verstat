@@ -4,6 +4,7 @@ import {
 	EnvironmentProvider,
 	MoneyFormatterProvider,
 	ThemeProvider,
+	ToastProvider,
 } from "@verstat/ui";
 
 /**
@@ -21,9 +22,11 @@ export function Providers({ children }: { children: React.ReactNode }): React.Re
 			<ThemeProvider>
 				<DateFormatterProvider timeZone={DEMO_TIME_ZONE}>
 					<MoneyFormatterProvider currency={DEMO_CURRENCY}>
-						{/* One surface of confirmations for the whole application, above the router: a
-						    question outlives a move to another page. */}
-						<ConfirmProvider>{children}</ConfirmProvider>
+						{/* One surface of confirmations and one place of toasts for the whole application,
+						    above the router: they outlive a move to another page. */}
+						<ConfirmProvider>
+							<ToastProvider>{children}</ToastProvider>
+						</ConfirmProvider>
 					</MoneyFormatterProvider>
 				</DateFormatterProvider>
 			</ThemeProvider>

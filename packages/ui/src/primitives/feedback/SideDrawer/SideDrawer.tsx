@@ -5,6 +5,7 @@ import { useId } from "react";
 import { cn } from "../../../utils/cn.js";
 import { useHasPointerFine } from "../../../utils/use-has-pointer-fine.js";
 import { IconButton } from "../../actions/IconButton/index.js";
+import { useToastLandmark } from "../Toast/toast-place.js";
 import { useExited } from "../use-exited.js";
 import { useReturnFocus } from "../use-return-focus.js";
 import { WINDOW_GROUND } from "../window-ground.js";
@@ -51,6 +52,7 @@ export function SideDrawer({
 
 	useExited(open, onExited, 160); // it goes by `duration-near`
 	const returnFocus = useReturnFocus(open);
+	const footerRef = useToastLandmark("bar");
 
 	return (
 		<Dialog.Root open={open} onOpenChange={(next) => !next && onClose()}>
@@ -106,7 +108,12 @@ export function SideDrawer({
 
 					{/* The actions */}
 					{footer && (
-						<div className="shrink-0 px-6 pt-4 pb-6 border-t border-outline-variant">{footer}</div>
+						<div
+							ref={footerRef}
+							className="shrink-0 px-6 pt-4 pb-6 border-t border-outline-variant"
+						>
+							{footer}
+						</div>
 					)}
 				</Dialog.Content>
 			</Dialog.Portal>

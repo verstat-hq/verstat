@@ -89,15 +89,15 @@ export function PreviewShell({
 
 	/**
 	 * The confirmation is asked by **the shell**, not by the author of the action: otherwise
-	 * half of the previews would forget it. A destructive action always; the rest, if a text
-	 * is given.
+	 * half of the previews would forget it. A destructive action does, unless it says by
+	 * `confirm: false` that it can be undone; the rest, if a text is given.
 	 *
 	 * The question itself is drawn by `ConfirmProvider` — before it, the shell kept its own
 	 * copy of this mechanism, and that copy wasn't available to lists, which deleted records
 	 * without asking.
 	 */
 	async function select(action: PreviewAction): Promise<void> {
-		if (action.kind !== "destructive" && !action.confirm) {
+		if (action.confirm === false || (action.kind !== "destructive" && !action.confirm)) {
 			action.onSelect();
 			return;
 		}

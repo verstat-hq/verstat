@@ -5,9 +5,11 @@ import type { TabPages } from "../../types";
 export const tabs: TabPages = {
 	overview: lazy(() => import("./OverviewPage")),
 	popover: lazy(() => import("./PopoverStand")),
+	menu: lazy(() => import("./MenuStand")),
 	"bottom-sheet": lazy(() => import("./BottomSheetStand")),
 	modal: lazy(() => import("./ModalStand")),
 	confirm: lazy(() => import("./ConfirmStand")),
+	toast: lazy(() => import("./ToastStand")),
 	"dialog-shell": lazy(() => import("./DialogShellStand")),
 	"form-shell": lazy(() => import("./FormShellStand")),
 	"side-drawer": lazy(() => import("./SideDrawerStand")),

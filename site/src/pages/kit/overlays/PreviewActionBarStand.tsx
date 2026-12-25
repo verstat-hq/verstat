@@ -196,10 +196,10 @@ export default function PreviewActionBarStand(): React.ReactElement {
 
 	/**
 	 * What the shell of a preview does with a choice: a destructive action and an action with a
-	 * `confirm` text ask first, the rest run at once.
+	 * `confirm` text ask first, the rest run at once; so does one that says `confirm: false`.
 	 */
 	async function select(action: PreviewAction): Promise<void> {
-		if (action.kind !== "destructive" && !action.confirm) {
+		if (action.confirm === false || (action.kind !== "destructive" && !action.confirm)) {
 			action.onSelect();
 			return;
 		}

@@ -12,7 +12,7 @@ The component: [FloatingToolbar](../../../packages/ui/docs/components/floating-t
 | # | What we do | What should happen |
 |---|---|---|
 | 1 | «Список і мультивибір» (List and multi-selection): scroll the list to its end | The toolbar stands after the last row and doesn't cover it; the gap to the bottom edge of the container is the same as while scrolling |
-| 2 | «У шторці» (In a sheet): open the sheet, press ⋯, choose an item | The menu opens above the toolbar inside the sheet, the item works («Остання дія», the last action, changes), the menu closes, the sheet stays open |
+| 2 | «У шторці» (In a sheet): open the sheet, press ⋯, choose an item | On a wide screen the menu opens above the toolbar inside the sheet, on a phone as a sheet over it; the item works («Остання дія», the last action, changes), the menu closes, the sheet stays open |
 | 3 | iOS Safari: in the showcase, press the magnifier | The field expands, the keyboard appears, and the toolbar with the field is visible above it; the field has one cross, inside it, and no system one |
 
 ## Where the cases came from

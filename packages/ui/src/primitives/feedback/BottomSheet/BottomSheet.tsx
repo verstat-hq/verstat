@@ -6,6 +6,7 @@ import { cn } from "../../../utils/cn.js";
 import { useHasPointerFine } from "../../../utils/use-has-pointer-fine.js";
 import { IconButton } from "../../actions/IconButton/index.js";
 import { OverlayActions } from "../OverlayActions.js";
+import { useToastLandmark } from "../Toast/toast-place.js";
 import { useExited } from "../use-exited.js";
 import { useReturnFocus } from "../use-return-focus.js";
 import { WINDOW_GROUND } from "../window-ground.js";
@@ -116,6 +117,7 @@ const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
 		useKeyboardAvoidance(sheetRef, contentRef, open);
 		useExited(open, onExited, EXIT_DURATION);
 		const returnFocus = useReturnFocus(open);
+		const actionsRef = useToastLandmark("bar");
 
 		// A sheet inside a sheet is vaul's NestedRoot: it moves the parent back and scales it
 		// down, keeping it mounted, so that a parent form doesn't lose what was entered.
@@ -233,6 +235,7 @@ const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
 						{/* The actions */}
 						{hasActions && (
 							<div
+								ref={actionsRef}
 								className="shrink-0 px-4 pt-3 pb-4 border-t border-outline-variant"
 								style={{
 									paddingBottom: "max(1rem, env(safe-area-inset-bottom, 1rem))",

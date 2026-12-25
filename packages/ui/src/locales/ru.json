@@ -5,6 +5,9 @@
 	"confirm": {
 		"agree": "Подтвердить"
 	},
+	"toast": {
+		"region": "Уведомления"
+	},
 	"formSection": {
 		"hiddenCount_one": "ещё {{count}} поле",
 		"hiddenCount_few": "ещё {{count}} поля",
@@ -22,7 +25,8 @@
 		"empty": "Нет записей",
 		"expandGroup": "Развернуть группу",
 		"collapseGroup": "Свернуть группу",
-		"totals": "Итого"
+		"totals": "Итого",
+		"actions": "Действия"
 	},
 	"calendar": {
 		"prevMonth": "Предыдущий месяц",

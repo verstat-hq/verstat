@@ -60,6 +60,16 @@ export function isTextSelected(surface: Element): boolean {
 }
 
 /**
+ * Whether `node` lies in the text that was selected before the pointer went down and still is: what is
+ * pressed with the right button there is the selection, to be copied.
+ */
+export function isSelectionKept(node: Element): boolean {
+	const selected = endsOfSelection();
+	if (!selected?.every((end, index) => end === selectedBefore?.[index])) return false;
+	return document.getSelection()?.getRangeAt(0).intersectsNode(node) ?? false;
+}
+
+/**
  * Whether `node` belongs to a control of its own inside `surface`, such as a button on a clickable
  * card, or stands outside `surface` altogether, such as an item of a menu that a button on the card
  * opened: React hands its events to the card, though the menu is not in it.

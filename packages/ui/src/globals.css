@@ -165,6 +165,7 @@
 	/* What floats over a panel: a menu, a list of choices, a popover. */
 	--color-raised: var(--md-raised);
 	--color-raised-hover: var(--md-raised-hover);
+	--color-toast: var(--md-toast);
 	/* The track of segments, and the chosen one on it. */
 	--color-track: var(--md-track);
 	--color-track-chosen: var(--md-track-chosen);
@@ -371,6 +372,8 @@
 	--md-surface-selected: oklch(from var(--md-primary) 0.94 calc(c * 0.22) h);
 	--md-raised: #ffffff;
 	--md-raised-hover: oklch(from var(--md-primary) 0.957 calc(c * 0.04) h);
+	/* A toast is dark in both themes, or it would be lost among what is white. */
+	--md-toast: oklch(from var(--md-primary) 0.27 calc(c * 0.12) h);
 	--md-track: oklch(from var(--md-primary) 0.915 calc(c * 0.09) h);
 	--md-track-chosen: #ffffff;
 	--md-surface-dim: oklch(from var(--md-primary) 0.88 calc(c * 0.07) h);
@@ -518,6 +521,8 @@ html.dark,
 	--md-surface-selected: oklch(from var(--md-primary) 0.32 calc(c * 0.4) h);
 	--md-raised: oklch(from var(--md-primary) 0.305 calc(c * 0.09) h);
 	--md-raised-hover: oklch(from var(--md-primary) 0.37 calc(c * 0.1) h);
+	/* Lighter than all that floats: it stands over a window too. */
+	--md-toast: oklch(from var(--md-primary) 0.4 calc(c * 0.12) h);
 	--md-track: oklch(from var(--md-primary) 0.31 calc(c * 0.08) h);
 	--md-track-chosen: oklch(from var(--md-primary) 0.43 calc(c * 0.1) h);
 	--md-surface-dim: oklch(from var(--md-primary) 0.205 calc(c * 0.06) h);
@@ -574,6 +579,20 @@ html.dark,
 }
 
 /*
+ * A toast is dark in the light theme too, so what stands on it takes colors for that ground: its words,
+ * its action, its signs, and the outline of the focus.
+ */
+@layer base {
+	.bg-toast {
+		--color-on-surface: oklch(from var(--md-primary) 0.97 calc(c * 0.04) h);
+		--color-on-surface-variant: oklch(from var(--md-primary) 0.78 calc(c * 0.09) h);
+		--color-primary: oklch(from var(--md-primary) 0.83 min(c, 0.1) h);
+		--color-success: oklch(0.82 0.15 155);
+		--color-error: oklch(0.78 0.13 25);
+	}
+}
+
+/*
  * ========================================
  * The focus, the cursor and the disabled
  * ========================================
@@ -603,6 +622,10 @@ html.dark,
 	:focus-visible {
 		outline: 2px solid var(--md-primary);
 		outline-offset: 2px;
+	}
+
+	.bg-toast :focus-visible {
+		outline-color: var(--color-primary);
 	}
 
 	/* Inwards where the neighbors are close, or an area that scrolls would cut it: a row, a segment, an item. */

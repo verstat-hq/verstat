@@ -5,6 +5,9 @@
 	"confirm": {
 		"agree": "Confirm"
 	},
+	"toast": {
+		"region": "Notifications"
+	},
 	"formSection": {
 		"hiddenCount_one": "{{count}} more field",
 		"hiddenCount_other": "{{count}} more fields"
@@ -20,7 +23,8 @@
 		"empty": "No records",
 		"expandGroup": "Expand group",
 		"collapseGroup": "Collapse group",
-		"totals": "Total"
+		"totals": "Total",
+		"actions": "Actions"
 	},
 	"calendar": {
 		"prevMonth": "Previous month",

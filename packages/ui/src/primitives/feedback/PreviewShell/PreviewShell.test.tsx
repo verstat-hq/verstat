@@ -1,0 +1,68 @@
+// @vitest-environment happy-dom
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { AppLanguage, setupI18n } from "@verstat/i18n";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { detectEnvironmentState, EnvironmentContext } from "../../../environment/index.js";
+import { uiLocales } from "../../../locales/index.js";
+import { ConfirmProvider } from "../Confirm/index.js";
+import { PreviewShell } from "./PreviewShell.js";
+import type { PreviewAction } from "./preview-types.js";
+
+beforeEach(() => {
+	setupI18n({
+		supportedLngs: [AppLanguage.En],
+		defaultLng: AppLanguage.En,
+		fallbackLng: AppLanguage.En,
+		useLanguageDetector: false,
+		namespaces: [{ ns: "ui", resources: uiLocales }],
+		defaultNS: "ui",
+	});
+});
+
+afterEach(cleanup);
+
+/** The question of a preview whose action has no text of its own. */
+const COMMON = "Confirm the action?";
+
+/** Opens a preview with one action that destroys, chooses it from ⋯, and gives what it calls. */
+function removeWith(confirm: PreviewAction["confirm"]): () => void {
+	const onSelect = vi.fn();
+	render(
+		<EnvironmentContext.Provider value={{ ...detectEnvironmentState(), layoutMode: "desktop" }}>
+			<ConfirmProvider>
+				<PreviewShell
+					open
+					onClose={() => {}}
+					title="Record"
+					actions={[{ id: "delete", label: "Delete", kind: "destructive", confirm, onSelect }]}
+				>
+					<p>Content</p>
+				</PreviewShell>
+			</ConfirmProvider>
+		</EnvironmentContext.Provider>,
+	);
+	fireEvent.click(screen.getByRole("button", { name: "More" }));
+	fireEvent.click(screen.getByRole("menuitem", { name: "Delete" }));
+	return onSelect;
+}
+
+describe("PreviewShell — the question before what destroys", () => {
+	it.each([
+		["its own text", "Delete the record?"],
+		["the common text", undefined],
+	])("asks with %s, and does nothing until it is answered", async (_name, confirm) => {
+		const onSelect = removeWith(confirm);
+
+		// The question hides the preview under it from the tree of roles.
+		await waitFor(() => expect(screen.queryByRole("dialog", { name: "Record" })).toBeNull());
+		expect(screen.getByRole("dialog", { name: confirm ?? COMMON })).toBeTruthy();
+		expect(onSelect).not.toHaveBeenCalled();
+	});
+
+	it("doesn't ask about what can be undone", async () => {
+		const onSelect = removeWith(false);
+
+		await waitFor(() => expect(onSelect).toHaveBeenCalledOnce());
+		expect(screen.getByRole("dialog", { name: "Record" })).toBeTruthy();
+	});
+});

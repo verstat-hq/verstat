@@ -120,7 +120,7 @@ Whether to hide the label is the caller's decision: for example, when the middle
 
 **The keyboard follows the Toolbar pattern of WAI-ARIA APG.** One stop of Tab for the whole panel, then the arrows, Home and End; disabled buttons are skipped. Coming back to the panel, one lands where the focus was. When the search collapses, the focus returns to the magnifier.
 
-**The ⋯ menu opens upward** and goes by a portal into the content of the nearest modal (`usePortalContainer`): inside a sheet, a menu sent into `body` would stop scrolling.
+**The ⋯ menu opens upward,** as there is no room below the toolbar. It is the menu of the kit, `node_modules/@verstat/ui/docs/components/menu.md`: a panel on a wide screen, a sheet on a phone.
 
 ## What the component doesn't do
 

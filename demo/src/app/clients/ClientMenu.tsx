@@ -1,59 +1,61 @@
 import { useTranslation } from "@verstat/i18n";
-import { cn, IconButton, Popover, pressable } from "@verstat/ui";
-import { ClipboardList, Ellipsis, type LucideIcon, Phone, Plus } from "@verstat/ui/icons";
-import { useState } from "react";
+import { IconButton, Menu, type MenuContent, useToast } from "@verstat/ui";
+import { ClipboardList, Copy, Ellipsis, Phone, Plus } from "@verstat/ui/icons";
 import { useTexts } from "../data/texts";
 import type { Client } from "../data/types";
-import { LOOK } from "../look";
 import { go } from "../route";
 
-/** What can be done with a client right from the card. */
-export function ClientMenu({ client }: { client: Client }): React.ReactElement {
+/** What can be done with a client, by `⋯` on the card and by a right click on it. */
+export function useClientMenu(): (client: Client) => MenuContent {
 	const { t } = useTranslation("clients");
 	const texts = useTexts();
-	const [isOpen, setIsOpen] = useState(false);
+	const toast = useToast();
 
-	const items: { icon: LucideIcon; label: string; onSelect: () => void }[] = [
-		{ icon: Phone, label: t("call"), onSelect: () => window.open(`tel:${client.phone}`, "_self") },
-		{ icon: Plus, label: t("newOrder"), onSelect: () => go("orders", { form: "1" }) },
-		{
-			icon: ClipboardList,
-			label: t("showOrders"),
-			onSelect: () => go("orders", { q: texts.client(client) }),
-		},
-	];
+	return (client) => {
+		const address = texts.address(client);
+		return {
+			label: texts.client(client),
+			items: [
+				{
+					label: t("call"),
+					icon: Phone,
+					caption: client.phone,
+					onSelect: () => window.open(`tel:${client.phone}`, "_self"),
+				},
+				{
+					label: t("copyAddress"),
+					icon: Copy,
+					caption: address,
+					onSelect: () => {
+						// A page of a sandbox may have no clipboard.
+						navigator.clipboard?.writeText(address).then(
+							() => toast(t("addressCopied")),
+							() => toast({ text: t("notCopied"), tone: "error" }),
+						);
+					},
+				},
+				{
+					items: [
+						{ label: t("newOrder"), icon: Plus, onSelect: () => go("orders", { form: "1" }) },
+						{
+							label: t("showOrders"),
+							icon: ClipboardList,
+							onSelect: () => go("orders", { q: texts.client(client) }),
+						},
+					],
+				},
+			],
+		};
+	};
+}
 
+export function ClientMenu({ client }: { client: Client }): React.ReactElement {
+	const { t } = useTranslation("clients");
+	const menuOf = useClientMenu();
 	return (
-		<Popover
-			open={isOpen}
-			onOpenChange={setIsOpen}
-			label={texts.client(client)}
-			align="end"
-			className="w-56 p-1"
-			trigger={<IconButton size="sm" icon={Ellipsis} label={t("more")} />}
-		>
-			<ul>
-				{items.map(({ icon: Icon, label, onSelect }) => (
-					<li key={label}>
-						<button
-							type="button"
-							{...pressable("item")}
-							className={cn(
-								"flex w-full items-center gap-2.5 px-2.5 py-2 text-left",
-								LOOK.row,
-								LOOK.body,
-							)}
-							onClick={() => {
-								setIsOpen(false);
-								onSelect();
-							}}
-						>
-							<Icon aria-hidden="true" className="size-4 text-on-surface-variant" />
-							{label}
-						</button>
-					</li>
-				))}
-			</ul>
-		</Popover>
+		<Menu
+			{...menuOf(client)}
+			trigger={<IconButton size="sm" icon={Ellipsis} label={t("actions")} />}
+		/>
 	);
 }

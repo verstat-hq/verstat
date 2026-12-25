@@ -54,7 +54,7 @@ The test project, now the demo of the kit, `demo/`, showed what the stands could
 - A `Table` with totals and `insets.bottom` showed rows under its row of totals. The ground of that row goes down to the edge.
 - The numbers and the unit of an axis of `TimeSeriesChart` took the color of its line, and two of the colors were too pale for a text: 4.4:1 and 2.8:1. They are a quiet text, with a mark of the color beside the unit.
 - `RadioGroup` found the label and the value of an option by themselves, and dropped its description without a word when `itemDescription` wasn't given. It finds that too.
-- `Popover` wrapped its trigger in an `inline-flex` box, so a row as wide as its place couldn't open it. Nothing is around it now. A public menu is still missing: part 4.
+- `Popover` wrapped its trigger in an `inline-flex` box, so a row as wide as its place couldn't open it. Nothing is around it now. The public menu came with part 4.
 - `onChange` of `Select` and `SegmentedControl` gave `any`. It gives a value of the type of the state, and `RadioGroup` does the same.
 
 - The research: [design systems](../../docs/research/design-systems/README.md), with the trial of three looks, and [the answer to a press](../../docs/research/press-feedback.md), with the measurements of the kit.
@@ -119,13 +119,15 @@ As the audit found them; what is fixed since is in "Where it stands".
    - [x] The table: 36 px by default under a mouse, digits of one width in sums. The tones of a badge and a message.
    - [x] The navigation: the side panel, `aria-current`, the numbers on icons.
    - [x] A test project on every component of the kit, which compared the new look with that of 0.2.0 and then stayed as the demo of the kit, on the kit of the repository alone: `demo/README.md`, [0068](../../docs/decisions/0068-test-project-on-the-kit.md).
-4. **The missing components,** by what a screen needs first: a toast with an undo, a menu, an item of a list, a status with a name, an empty state, a skeleton, an avatar, a header of a page, a selection of rows. Begun on 2026-12-25 by the maintainer's word, in this order: a toast and a menu, first as a sketch they approve in a browser, as the look was; then an empty state, a skeleton and a selection of rows.
+4. **The missing components,** by what a screen needs first: a toast with an undo, a menu, an item of a list, a status with a name, an empty state, a skeleton, an avatar, a header of a page, a selection of rows. Begun on 2026-12-25 by the maintainer's word, in this order, each first as a sketch they approve in a browser, as the look was:
+   - [x] A toast and a menu: [0069](../../docs/decisions/0069-toast-and-menu.md), in the kit since 2026-12-26.
+   - [ ] An empty state, a skeleton and a selection of rows.
 5. **The guidance for projects:** one document of the package on choosing and composing, for the questions of finding 8, and the few rules that every session has to know in the digest. It is written together with the parts above, as each settles its question.
 6. **The libraries under the kit.** `Select`, the menus and the segmented control are made by hand and lack a part of the keyboard; vaul has no maintainer. React Aria or Base UI is chosen by a prototype on an iPhone, a range of dates in a sheet with the keyboard open. It can wait until the parts above, unless a missing component needs it first.
 
 ## The toast and the menu: the sketch
 
-Shown to the maintainer on 2026-12-25 as a page to try in a browser: both components inside a copy of the demo, in the rows of the orders, on the cards of the clients, by a right click, over an open window, on a desktop and on a phone. Nothing of it is in the kit, and nothing is decided until the maintainer has answered.
+Shown to the maintainer on 2026-12-25 as a page to try in a browser: both components inside a copy of the demo, in the rows of the orders, on the cards of the clients, by a right click, over an open window, on a desktop and on a phone. They approved it on 2026-12-26 as it was proposed, and asked for a line that shows the time left, optional. The decision is [0069](../../docs/decisions/0069-toast-and-menu.md); what follows is the proposal as it stood.
 
 Proposed for the toast:
 
@@ -154,7 +156,9 @@ Learned from the sketch, for the code:
 
 ## Questions for the maintainer
 
-Open since 2026-12-25, on the sketch of the toast and the menu: whether the toast is dark, stands at the left and shows up to three, and whether the menu is as it is there.
+None is open.
+
+Answered on 2026-12-26: the toast is dark, stands at the left and shows up to three, the menu is as it is in the sketch, and the toast may show the time it has left.
 
 Answered on 2026-12-25, in the review of the look above: the sketch is the direction, a palette is derived from one main color, a row of a table is 36 px by default on a desktop, and Onest is the default font.
 

@@ -5,7 +5,7 @@ description: ConfirmProvider and useConfirm — the confirmation of an action, t
 
 # Confirm
 
-The confirmation of an action: the question "sure?" before something the person won't be able to undo.
+The confirmation of an action: the question "sure?" before something the person won't be able to undo. What can be undone is done at once instead, with an undo in a toast: `node_modules/@verstat/ui/docs/components/toast.md`.
 
 It consists of a provider, which holds the question and draws it, and a hook, which asks it. There is no component to put next to a button, on purpose: see "Why a hook, not a component".
 

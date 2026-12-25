@@ -1,5 +1,5 @@
 import { useTranslation } from "@verstat/i18n";
-import { cn, FloatingToolbar, type RowGroup, Table, type TableColumn } from "@verstat/ui";
+import { cn, FloatingToolbar, type RowGroup, Table, type TableColumn, useToast } from "@verstat/ui";
 import {
 	ChevronsDownUp,
 	ChevronsUpDown,
@@ -19,6 +19,7 @@ import { patchParams, useRoute } from "../route";
 import { ColorDot } from "../shell/ColorDot";
 import { download } from "./export";
 import { countFilters } from "./filters";
+import { useOrderMenu } from "./use-order-menu";
 import type { DayHeader, OrdersView } from "./use-orders";
 
 /** The room the toolbar takes over the last rows, px. */
@@ -29,6 +30,8 @@ export function OrdersTable({ view }: { view: OrdersView }): React.ReactElement 
 	const { client, master } = useWorkshop();
 	const texts = useTexts();
 	const open = useRoute().params.get("open");
+	const menuOf = useOrderMenu();
+	const toast = useToast();
 	const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(new Set());
 	const [withTotals, setWithTotals] = useState(false);
 
@@ -101,6 +104,19 @@ export function OrdersTable({ view }: { view: OrdersView }): React.ReactElement 
 		});
 	};
 
+	const exportOrders = (): void => {
+		const { rows } = view;
+		const message = toast({ text: t("preparing"), loading: true });
+		// The time a server would take.
+		setTimeout(() => {
+			message.update({
+				text: t("prepared", { count: rows.length }),
+				tone: "success",
+				action: { label: t("download"), onSelect: () => download(rows, texts, client) },
+			});
+		}, 1500);
+	};
+
 	const header = (group: RowGroup<DayHeader>) => (
 		<span className="flex items-baseline gap-2">
 			{group.header.name}
@@ -120,6 +136,7 @@ export function OrdersTable({ view }: { view: OrdersView }): React.ReactElement 
 					sort={view.sort ? [view.sort] : undefined}
 					onSortRequest={sortBy}
 					onRowClick={(row) => patchParams({ open: row.id })}
+					rowMenu={menuOf}
 					activeKey={open}
 					insets={{ bottom: TOOLBAR }}
 					groups={view.groups}
@@ -155,11 +172,7 @@ export function OrdersTable({ view }: { view: OrdersView }): React.ReactElement 
 						},
 					]}
 					hiddenActions={[
-						{
-							icon: Download,
-							label: t("export"),
-							onClick: () => download(view.rows, texts, client),
-						},
+						{ icon: Download, label: t("export"), onClick: exportOrders },
 						{ icon: Printer, label: t("print"), onClick: () => window.print() },
 					]}
 				/>

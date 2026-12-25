@@ -1,7 +1,9 @@
 import { type CSSProperties, type ReactNode, useContext, useMemo, useRef, useState } from "react";
 import { useLayoutMode } from "../../environment/index.js";
+import { useToastLandmark } from "../../primitives/feedback/Toast/toast-place.js";
 import { cn } from "../../utils/cn.js";
 import { PageInsetsContext } from "../../utils/page-insets.js";
+import { useBothRefs } from "../../utils/use-both-refs.js";
 import {
 	DesktopSidebar,
 	type NavWorkspaceItem,
@@ -164,7 +166,10 @@ export function AppShell({
 	const pageScrolls = scroller === "page";
 
 	const [topRef, topHeight] = usePanelHeight();
-	const [bottomRef, bottomHeight] = usePanelHeight();
+	const [bottomPanelRef, bottomHeight] = usePanelHeight();
+	// A toast stands at the left of the working area, over the navigation of a phone.
+	const areaRef = useBothRefs(mainRef, useToastLandmark("area", !isNested));
+	const bottomRef = useBothRefs(bottomPanelRef, useToastLandmark("bar"));
 	const keyboardOpen = useKeyboardOpen(pageScrolls);
 	useStickyAfterKeyboard(keyboardOpen);
 	// What the fixed panels cover at this moment.
@@ -242,7 +247,7 @@ export function AppShell({
 			    panels: by the height of the navigation even while the keyboard hides it, so that the
 			    content doesn't jump. A screen that scrolls itself gets its height. */}
 			<main
-				ref={mainRef}
+				ref={areaRef}
 				data-own-scroll={(isPhone && screenOwnsScroll) || undefined}
 				className={cn(
 					// The sides keep clear of the camera of a phone turned sideways.

@@ -3,9 +3,9 @@ import {
 	Badge,
 	Button,
 	Card,
+	ContextMenu,
 	Count,
 	cn,
-	IconButton,
 	Input,
 	type RowGroup,
 	Tabs,
@@ -13,7 +13,7 @@ import {
 	useScreenReachesBottom,
 	VirtualList,
 } from "@verstat/ui";
-import { Building2, Phone, Search, UserPlus } from "@verstat/ui/icons";
+import { Building2, Search, UserPlus } from "@verstat/ui/icons";
 import { useMemo, useState } from "react";
 import { useWorkshop } from "../data/store";
 import { useTexts } from "../data/texts";
@@ -25,7 +25,7 @@ import { patchParams, useRoute } from "../route";
 import { PageHeader } from "../shell/PageHeader";
 import { ClientDialog } from "./ClientDialog";
 import { ClientForm } from "./ClientForm";
-import { ClientMenu } from "./ClientMenu";
+import { ClientMenu, useClientMenu } from "./ClientMenu";
 
 /** How many orders make a client a regular one. */
 const REGULAR = 3;
@@ -135,28 +135,31 @@ function Marks({ row }: { row: Row }): React.ReactElement | null {
 function ClientCards({ rows }: { rows: Row[] }): React.ReactElement {
 	const { t } = useTranslation("clients");
 	const texts = useTexts();
+	const menuOf = useClientMenu();
 
 	if (rows.length === 0) return <p className={cn("py-12 text-center", LOOK.body)}>{t("nobody")}</p>;
 	return (
 		<ul className="grid grid-cols-[repeat(auto-fill,minmax(17rem,1fr))] gap-3">
 			{rows.map((row) => (
-				<li key={row.id}>
-					<Card interactive className="h-full" onClick={() => patchParams({ client: row.id })}>
-						<Card.Header
-							title={row.title}
-							subtitle={texts.address(row)}
-							avatar={<Avatar row={row} />}
-							action={<ClientMenu client={row} />}
-						/>
-						<Card.Footer align="between">
-							<span className={LOOK.caption}>
-								{t("ordersOf")}
-								<Count value={row.orders} />
-							</span>
-							<Marks row={row} />
-						</Card.Footer>
-					</Card>
-				</li>
+				<ContextMenu key={row.id} {...menuOf(row)}>
+					<li>
+						<Card interactive className="h-full" onClick={() => patchParams({ client: row.id })}>
+							<Card.Header
+								title={row.title}
+								subtitle={texts.address(row)}
+								avatar={<Avatar row={row} />}
+								action={<ClientMenu client={row} />}
+							/>
+							<Card.Footer align="between">
+								<span className={LOOK.caption}>
+									{t("ordersOf")}
+									<Count value={row.orders} />
+								</span>
+								<Marks row={row} />
+							</Card.Footer>
+						</Card>
+					</li>
+				</ContextMenu>
 			))}
 		</ul>
 	);
@@ -203,11 +206,7 @@ function PhoneClients({ rows }: { rows: Row[] }): React.ReactElement {
 								<div className={cn("truncate font-semibold", LOOK.body)}>{row.title}</div>
 								<div className={cn("truncate", LOOK.caption)}>{texts.address(row)}</div>
 							</div>
-							<IconButton
-								icon={Phone}
-								label={t("call")}
-								onClick={() => window.open(`tel:${row.phone}`, "_self")}
-							/>
+							<ClientMenu client={row} />
 						</div>
 					</Card>
 				)}

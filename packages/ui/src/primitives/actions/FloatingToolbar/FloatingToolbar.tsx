@@ -3,8 +3,9 @@ import { Search } from "lucide-react";
 import { forwardRef, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { cn } from "../../../utils/cn.js";
 import { isInScrollContainer } from "../../../utils/scroll-container.js";
-import { usePortalContainer } from "../../../utils/use-portal-container.js";
+import { useBothRefs } from "../../../utils/use-both-refs.js";
 import { IconCount } from "../../display/Count/index.js";
+import { useToastLandmark } from "../../feedback/Toast/toast-place.js";
 import { Button } from "../Button/index.js";
 import { IconButton } from "../IconButton/index.js";
 import { ToolbarOverflowMenu } from "./ToolbarOverflowMenu.js";
@@ -93,7 +94,7 @@ export const FloatingToolbar = forwardRef<HTMLDivElement, FloatingToolbarProps>(
 		const { t } = useTranslation("ui");
 		const [searchOpen, setSearchOpen] = useState(false);
 		const [anchor, setAnchor] = useState<HTMLDivElement | null>(null);
-		const portalContainer = usePortalContainer(anchor);
+		const barRef = useBothRefs<HTMLDivElement>(setAnchor, useToastLandmark("bar"));
 
 		// Looked up at every render, not once: a container may begin to scroll later, such as at
 		// another width.
@@ -238,7 +239,7 @@ export const FloatingToolbar = forwardRef<HTMLDivElement, FloatingToolbarProps>(
 				{...props}
 			>
 				<div
-					ref={setAnchor}
+					ref={barRef}
 					role="toolbar"
 					aria-label={label ?? t("toolbar.label")}
 					aria-orientation="horizontal"
@@ -285,7 +286,6 @@ export const FloatingToolbar = forwardRef<HTMLDivElement, FloatingToolbarProps>(
 									{hiddenActions.length > 0 && (
 										<ToolbarOverflowMenu
 											actions={hiddenActions}
-											portalContainer={portalContainer}
 											triggerProps={roving.itemProps("more")}
 										/>
 									)}
