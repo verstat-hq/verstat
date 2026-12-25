@@ -1,5 +1,13 @@
 # @verstat/ui
 
+## 0.3.0
+
+### Patch Changes
+
+- Updated dependencies [cdbd9be]
+  - @verstat/values@0.3.0
+  - @verstat/i18n@0.3.0
+
 ## 0.2.0
 
 ### Minor Changes

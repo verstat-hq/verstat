@@ -1,5 +1,11 @@
 # @verstat/values
 
+## 0.3.0
+
+### Minor Changes
+
+- cdbd9be: Rename the enum of the codes of values, `ValidationErrorCode`, to `ValueErrorCode`.
+
 ## 0.2.0
 
 No changes in this release.

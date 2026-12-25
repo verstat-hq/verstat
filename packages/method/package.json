@@ -1,6 +1,6 @@
 {
 	"name": "@verstat/method",
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"description": "The Verstat method: the agent's rules, the rules of documentation, the gate before a push, templates, the procedures to install and update Verstat in a project, and the verstat command that checks the documentation, builds its maps and runs the gate.",
 	"license": "MIT",
 	"homepage": "https://github.com/verstat-hq/verstat/tree/main/packages/method#readme",
