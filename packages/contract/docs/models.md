@@ -99,7 +99,7 @@ The field by which a record brought from another system is known there, such as 
 
 ## `sync`: the kind of synchronization
 
-It says whose cache a change makes stale, and it is always written.
+It says whose cache a change makes stale, and it is always written. It describes the collection, and does nothing by itself: the package has no way to tell a front end that a collection has changed.
 
 | Kind | Choose it when | A list takes |
 |---|---|---|

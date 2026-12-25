@@ -30,7 +30,7 @@ There is nothing to run: a project imports the package. It is installed by `node
 | The description of an entity | `defineModel`, `SyncKind`, `systemFields`, `softDeleteField`, `enumValues` |
 | The types of a description and of a model | `AnyModel`, `CatalogModel`, `MutableModel`, `SyncConfig`, `FilterConfig`, `CollectionName` |
 | How the list of a collection is read | `listMethodOf`, `ListMethod` |
-| The form of an answer | `ApiResponse`, `ResponseMeta`, `SyncStatus`, `HealthResponse` |
+| The form of an answer | `ApiResponse`, `ResponseMeta`, `HealthResponse` |
 | The form of an error | `ApiErrorResponse`, `ValidationErrorDetail` |
 | The codes of errors | `ErrorCode`, `ValidationErrorCode`, `TransportErrorCode` |
 | The issues of zod as details of an error | `formatZodIssues`, `formatFieldPath`, `prefixIssues`, `indexedPrefix` |

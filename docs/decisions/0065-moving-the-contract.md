@@ -1,6 +1,6 @@
 ---
 type: decision
-description: How the contract of data moves into the framework, as @verstat/contract — before the packages of the server and of the front end that stand on it; with nothing of its public API changed but the names of two fields of a model for tests, held by a comparison of the built code and a count of the tests; with four rules in its digest; with the models for tests published as an entry of their own; and private until the maintainer decides to publish it — and what was settled before that. Read before changing the API of the package, or publishing it.
+description: How the contract of data moves into the framework, as @verstat/contract — before the packages of the server and of the front end that stand on it; with nothing of its public API changed but the names of two fields of a model for tests and the versions of collections, which are taken out, held by a comparison of the built code and a count of the tests; with four rules in its digest; with the models for tests published as an entry of their own; and private until the maintainer decides to publish it — and what was settled before that. Read before changing the API of the package, or publishing it.
 status: accepted
 date: 2026-12-25
 related: [docs/decisions/0031-code-in-layers.md, docs/decisions/0040-moving-values-and-i18n.md, docs/decisions/0041-packages-built-by-tsc.md, docs/decisions/0044-rules-a-package-brings.md, docs/decisions/0061-model-of-an-entity.md, docs/decisions/0062-managed-fields.md, docs/decisions/0063-kinds-of-synchronization.md, docs/decisions/0064-lists-by-query.md, packages/contract/docs/contract.md, docs/releasing.md]
@@ -34,9 +34,10 @@ By the first plan the contract waited for them. The maintainer decided on 2026-1
 ## Decision
 
 - **The contract moves now,** as `@verstat/contract`, on the second level: it depends on `@verstat/values` alone, and takes zod from the project.
-- **Nothing of its public API changes,** by the rule of [0040](0040-moving-values-and-i18n.md): the names, the signatures, the strings of the codes and the behavior are those of the source. Anything beyond it is a question to the maintainer. What was held by a comparison of the exports there is held here by a stronger one: both sources were built by one compiler with the comments left out, and the `.d.ts` and the code came out the same, file by file. Every case of the tests moved, and is counted. Two things changed after that comparison, on purpose:
+- **Nothing of its public API changes,** by the rule of [0040](0040-moving-values-and-i18n.md): the names, the signatures, the strings of the codes and the behavior are those of the source. Anything beyond it is a question to the maintainer. What was held by a comparison of the exports there is held here by a stronger one: both sources were built by one compiler with the comments left out, and the `.d.ts` and the code came out the same, file by file. Every case of the tests moved, and is counted. Three things changed after that comparison, on purpose:
   - two fields of `childFixture` came from the domain of a product, and got neutral names, `brand` and `isFragile`, with the same types, bounds, defaults and order;
-  - the test of nesting held a ban lifted before the move, on a `Child` under a parent that isn't kept, and now it holds the rule of [0063](0063-kinds-of-synchronization.md), that only a `Catalog` can't stand there. No fixture breaks the rule, or could be added for it, so the test goes over every kind under a parent of every kind.
+  - the test of nesting held a ban lifted before the move, on a `Child` under a parent that isn't kept, and now it holds the rule of [0063](0063-kinds-of-synchronization.md), that only a `Catalog` can't stand there. No fixture breaks the rule, or could be added for it, so the test goes over every kind under a parent of every kind;
+  - the versions of collections are taken out: [settled before it is published](#settled-before-it-is-published).
 - **Two entries.** `.` is the contract. `./testing` gives five made-up models that cover every kind of synchronization, both axes of nesting and everything a control can be derived from: the tests of the coming packages of the server and of the forms stand on them. It is an entry of its own because an application has no use for it.
 - **The tests check the types too,** by the typecheck of Vitest: half of what the package gives is types, and a nested model that is no longer told from a flat one breaks nothing at run time.
 - **Its digest has four rules,** which the maintainer accepted on 2026-12-25: an entity is described once, by its model; what the server changes is declared in `managed`; a model holds no secret and no internal column; an error is a code and not a phrase. What each says, and why these: [0044](0044-rules-a-package-brings.md). Their full text is in the documents of the package.
@@ -44,10 +45,10 @@ By the first plan the contract waited for them. The maintainer decided on 2026-1
 
 ### Settled before it is published
 
-After that, a change of either is a breaking one.
+After a publication either would be a breaking change of the contract.
 
 - **One name for one list.** Two lists were named `ValidationErrorCode`, one here and one of three codes in `@verstat/values`, and a file that needed both renamed one on import. The maintainer accepted on 2026-12-25 that the list of `values` is `ValueErrorCode`, with the same three codes, and the name stays here. `values` was on npm already, so there it is a breaking change, made with no alias for the old name.
-- **`SyncStatus` and `ResponseMeta.version`,** the versions of collections, go: no front end reads them (the maintainer, 2026-12-25). They are here until the layer of the server they belong to is freed from them in the repository the framework came from, so that both copies of the contract stay the same. Until then the rules of the package and the pages of the site don't lean on them.
+- **Collections have no versions** (the maintainer, 2026-12-25). `SyncStatus` and `ResponseMeta.version` are taken out: a server raised a number with every change of a catalog, so that a front end could compare its copy by it, and nobody ever read the number, as no front end keeps a copy. Published, a mechanism with no consumer would bind every project. `meta` stays in every answer, as an open place for what is known of the answer. When a copy on the front end has to be compared with the server, the way to do it is designed anew, together with what reads it.
 
 ## Consequences
 

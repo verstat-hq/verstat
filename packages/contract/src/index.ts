@@ -8,7 +8,6 @@ export type {
 	ApiErrorResponse,
 	ApiResponse,
 	ResponseMeta,
-	SyncStatus,
 	ValidationErrorDetail,
 } from "./api/response.js";
 export { ErrorCode, TransportErrorCode, ValidationErrorCode } from "./errors/codes.js";

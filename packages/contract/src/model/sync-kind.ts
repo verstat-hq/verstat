@@ -7,9 +7,12 @@
  * value is added here in advance: a value no entity needs attracts entities it doesn't fit. A
  * report, such as the turnover up to now, isn't described by a model at all: it has neither a row
  * with an `id` nor changes.
+ *
+ * It describes a collection, and does nothing: nothing in the contract tells a side that a
+ * collection has changed.
  */
 export enum SyncKind {
-	/** Read as a whole, with no parameters, and kept until it changes. */
+	/** Read as a whole, with no parameters, so a copy of it is good until the collection changes. */
 	Catalog = "catalog",
 	/** Read in slices by a required, bounded query, and never as a whole. */
 	Mutable = "mutable",

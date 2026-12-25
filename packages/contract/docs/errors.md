@@ -10,7 +10,7 @@ An API sends codes and parameters, and the interface has the words. **Don't writ
 
 ## The form of an answer
 
-Every answer with data has one form, `ApiResponse<T>`: `{ data, meta }`.
+Every answer with data has one form, `ApiResponse<T>`: `{ data, meta }`. `meta` is always there, and holds what is known of the answer itself and not of the data, such as the moment it was put together: `{}` when there is nothing to say, and what goes into it, the endpoint decides.
 
 Every refusal, from 400 up, has one form too, `ApiErrorResponse`:
 

@@ -63,6 +63,7 @@ Laid out by two questions, the kinds showed an empty cell:
 - **The kind is always written.** `None` isn't the default: "didn't think of it" must differ from "decided not to keep it".
 - **A `Mutable` entity declares its bounds.** There is no pagination and no limit: the volume is bounded by required parameters with limits of their own, such as "no more than three months", and a request outside them is refused before the database is touched. Each entity has its own limits.
 - **No value is added in advance.** A kind that nothing uses is worse than none.
+- **The kind describes, and does nothing.** By it the method of reading a list is chosen, nesting is checked, and it is known whether the children lie in the answer of the parent. How a front end learns that a collection has changed isn't designed yet ([0065](0065-moving-the-contract.md)).
 
 ### Nesting is an axis of its own
 
@@ -75,7 +76,7 @@ The maintainer, 2026-10-10:
 1. A child entity is one that lives only within its parent. It has no flat list of its own, and no parameters of its own. It is read and changed by the address of the parent, and the identifier of the parent is required in every request.
 2. The parent may be of any kind: a catalog, `Mutable` or `None`.
 3. Whether the children go into the answer of the parent is decided for each entity apart, when it is designed, and not by a rule.
-4. The version of the parent is raised only by a child whose records lie in the answer of a parent that is kept. The raise is there so that the cache with the changed records is read again. A parent that isn't kept has nothing to raise; a parent without the children in its answer has nothing to read again.
+4. A change of a child makes the parent stale only when the child's records lie in the answer of a parent that is kept: then the copy with the changed records has to be read again. A parent that isn't kept has no copy; a parent without the children in its answer has nothing to read again.
 
 | Declared as | The children in the parent's answer | What their change makes stale |
 |---|---|---|
@@ -87,8 +88,8 @@ The maintainer, 2026-10-10:
 
 ### What can't be nested
 
-- **A `Catalog` under a parent that isn't kept.** To read a catalog as a whole, one has to go over all the parents, and a parent that isn't kept has no whole list. The set would never be complete, and its version would lie.
-- **A second level.** An address has one parent. A child of a child has no address, and it isn't clear whose version it would raise.
+- **A `Catalog` under a parent that isn't kept.** To read a catalog as a whole, one has to go over all the parents, and a parent that isn't kept has no whole list. The set would never be complete.
+- **A second level.** An address has one parent. A child of a child has no address, and it isn't clear whose copy its change would make stale.
 - **A `Child` without a parent.** It doesn't compile.
 
 The types can't hold the first two: `defineModel` sees the name of the parent, not its model. They are held by a test over a list of models.
@@ -107,3 +108,4 @@ A resource is outside `defineModel` when any of these holds: it has no row of it
 ## History
 
 - 2026-10-10: a child entity may have a parent of any kind. Until then `Child` was defined by the cache, "lies in the cache of the parent and raises its version", so it was forbidden under a parent that isn't kept. The ban came from the wording and not from the mechanism: "lives only inside the parent" and "is kept together with the parent" had been glued into one definition, and the first was needed without the second.
+- 2026-12-25: collections have no versions ([0065](0065-moving-the-contract.md)). Until then a server raised a number for a catalog with every change of it, and this record spoke of whose number a change raises; it speaks of whose copy becomes stale now. The kinds and the rules of nesting are the same.

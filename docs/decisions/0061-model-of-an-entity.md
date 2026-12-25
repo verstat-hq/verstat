@@ -14,7 +14,7 @@ An application of a business has dozens of entities, and may come to a hundred. 
 
 With two entities this can be borne. With a hundred, each of these facts drifts on its own. It had already happened with two: the field of a soft deletion was in the schema and in the table, and was forgotten in the migration.
 
-A server and every front end need the same knowledge at once. The server decides by the kind of synchronization what a change makes stale, and a front end how to keep the data. And the code of the description has to run in any of them, so it can't depend on the framework of either.
+A server and every front end need the same knowledge at once. The server decides by the kind of synchronization how a list is read, and a front end whether a copy of it may be kept. And the code of the description has to run in any of them, so it can't depend on the framework of either.
 
 ## Options
 
