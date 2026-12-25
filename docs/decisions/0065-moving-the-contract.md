@@ -1,6 +1,6 @@
 ---
 type: decision
-description: How the contract of data moves into the framework, as @verstat/contract — before the packages of the server and of the front end that stand on it; with nothing of its public API changed but the names of two fields of a model for tests and the versions of collections, which are taken out, held by a comparison of the built code and a count of the tests; with four rules in its digest; with the models for tests published as an entry of their own; and private until the maintainer decides to publish it — and what was settled before that. Read before changing the API of the package, or publishing it.
+description: How the contract of data moves into the framework, as @verstat/contract — before the packages of the server and of the front end that stand on it; with nothing of its public API changed but the names of two fields of a model for tests and the versions of collections, which are taken out, held by a comparison of the built code and a count of the tests; with four rules in its digest; with the models for tests published as an entry of their own; and what was settled before its first publication, in 0.3.0. Read before changing the API of the package.
 status: accepted
 date: 2026-12-25
 related: [docs/decisions/0031-code-in-layers.md, docs/decisions/0040-moving-values-and-i18n.md, docs/decisions/0041-packages-built-by-tsc.md, docs/decisions/0044-rules-a-package-brings.md, docs/decisions/0061-model-of-an-entity.md, docs/decisions/0062-managed-fields.md, docs/decisions/0063-kinds-of-synchronization.md, docs/decisions/0064-lists-by-query.md, packages/contract/docs/contract.md, docs/releasing.md]
@@ -41,7 +41,7 @@ By the first plan the contract waited for them. The maintainer decided on 2026-1
 - **Two entries.** `.` is the contract. `./testing` gives five made-up models that cover every kind of synchronization, both axes of nesting and everything a control can be derived from: the tests of the coming packages of the server and of the forms stand on them. It is an entry of its own because an application has no use for it.
 - **The tests check the types too,** by the typecheck of Vitest: half of what the package gives is types, and a nested model that is no longer told from a flat one breaks nothing at run time.
 - **Its digest has four rules,** which the maintainer accepted on 2026-12-25: an entity is described once, by its model; what the server changes is declared in `managed`; a model holds no secret and no internal column; an error is a code and not a phrase. What each says, and why these: [0044](0044-rules-a-package-brings.md). Their full text is in the documents of the package.
-- **It is private** until the maintainer decides to publish it: [the first publication of a package](../releasing.md#the-first-publication-of-a-package).
+- **It is first published in 0.3.0,** as the maintainer decided on 2026-12-25; until then it was private: [the first publication of a package](../releasing.md#the-first-publication-of-a-package).
 
 ### Settled before it is published
 
@@ -54,5 +54,4 @@ After a publication each would be a breaking change of the contract.
 ## Consequences
 
 - The next packages have their bottom here, and their tests a set of models.
-- A project can't install the contract yet; the site shows it as not published.
-- Until the packages of the server move, they take the contract from npm once it is published, and a change of it waits for a release.
+- Until the packages of the server move, they take the contract from npm, and a change of it waits for a release.

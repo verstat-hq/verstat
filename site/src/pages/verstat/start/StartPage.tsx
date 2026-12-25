@@ -79,9 +79,10 @@ import { App } from "./App";
 createRoot(document.getElementById("root") as HTMLElement).render(<App />);`;
 
 /** The packages of code of a front end on the kit, in the order their procedures install them. */
-const CODE_COMMANDS = [installCommand("values"), installCommand("i18n"), installCommand("ui")].join(
-	"\n",
-);
+const KIT_COMMANDS = ["values", "i18n", "ui"].map((name) => installCommand(name)).join("\n");
+
+/** What a front end adds to read and to save its data. */
+const DATA_COMMANDS = ["contract", "api-client"].map((name) => installCommand(name)).join("\n");
 
 /**
  * Starting a project: the method first, by the conversation with the user and the procedure of
@@ -128,8 +129,11 @@ export default function StartPage(): React.ReactElement {
 
 			<ArticleSection title={t("start.code.title")}>
 				<Prose text={t("start.code.lead")} />
-				<CodeBlock code={CODE_COMMANDS} />
+				<CodeBlock code={KIT_COMMANDS} />
 				<ProseList items={[t("start.code.values"), t("start.code.i18n"), t("start.code.ui")]} />
+				<Prose text={t("start.code.data")} />
+				<CodeBlock code={DATA_COMMANDS} />
+				<ProseList items={[t("start.code.contract"), t("start.code.apiClient")]} />
 			</ArticleSection>
 
 			<ArticleSection title={t("start.minimal.title")}>

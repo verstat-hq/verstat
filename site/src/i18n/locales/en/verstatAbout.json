@@ -10,11 +10,13 @@
 		},
 		"release": {
 			"title": "What this release holds",
-			"lead": "Verstat {{version}} is four packages, all of one version:",
+			"lead": "Verstat {{version}} is six packages, all of one version:",
 			"method": "`@verstat/method` — the agent's rules, the rules of documentation, the gate before a push, the templates, the procedures to install and update Verstat, and the command `verstat`.",
 			"values": "`@verstat/values` — the value types: dates, moments and times of day in a time zone, weeks, months and periods, durations, money, phone numbers, colors and weights, each with its zod schema, and the codes of countries, currencies and time zones.",
 			"i18n": "`@verstat/i18n` — the languages of a React application: i18next set up with the languages the product declares, the dictionaries of its namespaces, and the hooks of react-i18next.",
 			"ui": "`@verstat/ui` — the React kit: the components, the shell of an application, and the themes and tokens of its design system, on Tailwind CSS 4.",
+			"contract": "`@verstat/contract` — the contract of data: an entity described once for the server and the front end, the form of the answers and the errors of an API, and the common codes of errors.",
+			"apiClient": "`@verstat/api-client` — the data of a front end: reading and saving records through an API, the project's own or a foreign one, with one hook for a collection.",
 			"more": "What each package gives, and how it is installed"
 		},
 		"choices": {

@@ -67,8 +67,6 @@ The test reads the table by its form: a row per package, its name in a code span
 
 ### `@verstat/contract`
 
-Private until its first publication: [0065](decisions/0065-moving-the-contract.md).
-
 - **For:** what a server and a front end have to agree on, so that an entity is described once for both.
 - **Holds:** `defineModel` and what it derives, the kinds of synchronization and the method a list is read by, the form of an answer and of an error, the common codes of errors, the issues of zod turned into codes; and, in the entry `./testing`, made-up models for tests.
 - **Never:** an entity of a product, or the list of its collections; a request, a route or a table: it says what is agreed, and the two sides carry it out; a tenant, a session or a check of a permission — a permission here is a string that somebody else checks; React, or how a field looks in a form.
@@ -84,8 +82,6 @@ Private until its first publication: [0065](decisions/0065-moving-the-contract.m
 - **The question:** the fourth — it takes values and gives events through its props.
 
 ### `@verstat/api-client`
-
-Private until its first publication: [0066](decisions/0066-data-of-a-front-end.md).
 
 - **For:** reading and saving the records of a front end through an API, the project's own or a foreign one.
 - **Holds:** the interface of a client and the client of a server that answers by the contract; the requests to a collection by its model, the repository, the hook of a collection with its flags, its cancelling and its errors, and the one channel of errors; the socket by which a project says whose the data are, and the key that changes with the owner.

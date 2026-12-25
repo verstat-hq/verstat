@@ -88,7 +88,7 @@ Decided on 2026-12-18, unless said otherwise:
 - **A type of value without the meaning of a product** goes to the framework at once, even when one product is its only user so far: weight in kilograms goes to `values`, and the prefixes of the errors of a check to `contract`. The first consumer is no argument.
 - **The arithmetic of money** stays in `values`, though only the framework's site calls it so far: safe arithmetic is the point of a type of money.
 - **At the move,** the detectors of the device and of the environment go to `ui`; a function that nobody calls is not moved; and a function needed only inside a package is not in its public entry.
-- **The order of the move.** `values` came first, with `i18n` and `ui`: the kit takes only values from the old kernel. `contract` is next, and moves without waiting for the packages of the server and of the screens (the maintainer, 2026-12-25): [0065](0065-moving-the-contract.md). `api-client` follows it the same day, freed from the session and the tenant: [0066](0066-data-of-a-front-end.md). Both are published on the maintainer's word. The others move later, each on the maintainer's word too.
+- **The order of the move.** `values` came first, with `i18n` and `ui`: the kit takes only values from the old kernel. `contract` is next, and moves without waiting for the packages of the server and of the screens (the maintainer, 2026-12-25): [0065](0065-moving-the-contract.md). `api-client` follows it the same day, freed from the session and the tenant: [0066](0066-data-of-a-front-end.md). Both are first published in 0.3.0, on the maintainer's word of the same day. The others move later, each on the maintainer's word too.
 
 ## Consequences
 

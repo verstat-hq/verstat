@@ -21,7 +21,9 @@
 			"lead": "Each package of code has a procedure of its own: the package at the exact version of the project's other `@verstat` packages, the libraries it takes from the project, the import of the digest of its rules, its setup, and how to check it.",
 			"values": "Installing `@verstat/values`",
 			"i18n": "Installing `@verstat/i18n`",
-			"ui": "Installing `@verstat/ui`"
+			"ui": "Installing `@verstat/ui`",
+			"contract": "Installing `@verstat/contract`",
+			"apiClient": "Installing `@verstat/api-client`"
 		},
 		"update": {
 			"title": "Updating",

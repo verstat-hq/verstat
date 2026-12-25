@@ -1,7 +1,6 @@
 {
 	"name": "@verstat/api-client",
 	"version": "0.2.0",
-	"private": true,
 	"description": "The data of a front end of Verstat: reading and saving records through an API, your own or a foreign one, from the description of an entity to the state of a screen in React.",
 	"license": "MIT",
 	"homepage": "https://github.com/verstat-hq/verstat/tree/main/packages/api-client#readme",
