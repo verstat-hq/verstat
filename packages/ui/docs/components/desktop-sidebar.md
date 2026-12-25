@@ -80,7 +80,7 @@ const workspaces: NavWorkspaceItem[] = [
 | | `icon` | `ComponentType<{ className?: string }>` | Its icon, required: a collapsed panel and the bottom navigation of a phone show it |
 | | `tabs` | `NavTabItem[]` | Its tabs, optional |
 | | `badge` | `string \| number` | A counter; a `0` or an empty string is not drawn |
-| | `badgeTone` | `"count" \| "signal"` | What the number on the icon says, on a phone and in the rail: `"count"`, the default, only counts, in the main color; `"signal"` calls to look, and is red. By the name, the number is always grey |
+| | `badgeTone` | `"count" \| "signal"` | What the number says: `"count"`, the default, only counts, grey by the name and in the main color on the icon; `"signal"` calls to look, and is red in both places |
 | `NavTabItem` | `id`, `label` | `string` | The tab and its name |
 | | `badge` | `string \| number` | A counter; a `0` or an empty string is not drawn |
 

@@ -142,8 +142,9 @@ A component's directory holds the component, `<Component>.tsx`, its export, `ind
 6. Write its description, `packages/ui/docs/components/<name>.md`, `type: component`, by the template of the method, `packages/method/templates/documents/component.md`: its purpose, its examples, its properties, its variants; then run `verstat map`.
 7. Write its checklist of manual testing, `docs/kit/manual-tests/<component>.md`, if a test in code can't hold its behavior: the keyboard of a phone, gestures, the scrolling of a page.
 8. Its stand is its tab in its group on the framework's site, `site/src/pages/kit/<group>/`, made or changed in the same commit as the component: a header with `component` that links to its document, its showcase, and the cases its checklist needs ([the stands](stands.md)).
-9. If it takes content of a product — a picture, an icon, a text — check it on content that isn't yours, not only on what the stand shows. The pictures: other proportions and formats, a tiny one and a huge one, an SVG without a `viewBox`, one that doesn't load. The text: a very long one, with a word that has no place to break. And nothing given at all. In both themes, in every state and layout of the component, in Chrome and in WebKit. What it has to stand goes into its checklist, as case 7 of [Logo](manual-tests/logo.md).
-10. Run `pnpm verify`, and finish the task as [finishing a task](../finishing-a-task.md) says.
+9. Give it its place in the test project, `demo/`, in work a person would do: its test fails while a public component isn't used there ([0068](../decisions/0068-test-project-on-the-kit.md)). Look at the screen it stands on, on a desktop and on a phone, in both themes.
+10. If it takes content of a product — a picture, an icon, a text — check it on content that isn't yours, not only on what the stand shows. The pictures: other proportions and formats, a tiny one and a huge one, an SVG without a `viewBox`, one that doesn't load. The text: a very long one, with a word that has no place to break. And nothing given at all. In both themes, in every state and layout of the component, in Chrome and in WebKit. What it has to stand goes into its checklist, as case 7 of [Logo](manual-tests/logo.md).
+11. Run `pnpm verify`, and finish the task as [finishing a task](../finishing-a-task.md) says.
 
 ## A sample component
 
