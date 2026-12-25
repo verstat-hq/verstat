@@ -1,4 +1,5 @@
 import { useId } from "react";
+import type { ChoiceValue, Chosen, EmitChoice } from "../../../types/choice.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
 import { FormField, type FormFieldProps, useFormField } from "../../controls/FormField/index.js";
@@ -9,10 +10,15 @@ import { Radio } from "./Radio.js";
  * Types
  * ================================ */
 
-export type RadioGroupValue = string | number;
+export type RadioGroupValue = ChoiceValue;
 
-export interface RadioGroupProps<T extends Record<string, unknown> = Record<string, unknown>>
-	extends FormFieldProps {
+type RadioGroupState = RadioGroupValue | null | undefined;
+
+export interface RadioGroupProps<
+	T extends Record<string, unknown> = Record<string, unknown>,
+	TState extends RadioGroupState = RadioGroupState,
+	TClearable extends boolean = boolean,
+> extends FormFieldProps {
 	/** The items of the group */
 	items: T[];
 
@@ -22,7 +28,7 @@ export interface RadioGroupProps<T extends Record<string, unknown> = Record<stri
 	/** The key of the displayed name (by default 'label', 'name' or 'title') */
 	itemLabel?: keyof T & string;
 
-	/** The key of the optional description; not named, no description */
+	/** The key of the optional description (by default 'description') */
 	itemDescription?: keyof T & string;
 
 	/** The key of whether an item is disabled (by default 'disabled') */
@@ -41,10 +47,10 @@ export interface RadioGroupProps<T extends Record<string, unknown> = Record<stri
 	getItemDescription?: (item: T) => React.ReactNode;
 
 	/** The value selected now, or null */
-	value?: RadioGroupValue | null;
+	value?: TState;
 
-	/** Called on a change (with null when the choice is reset) */
-	onChange?: (value: RadioGroupValue | null) => void;
+	/** Called on a change, with a value of the type that `value` has (null when the choice is reset) */
+	onChange?: (value: Chosen<TState, false, TClearable>) => void;
 
 	/** The direction of the list (vertical: a column, horizontal: a row) */
 	orientation?: "vertical" | "horizontal";
@@ -56,7 +62,7 @@ export interface RadioGroupProps<T extends Record<string, unknown> = Record<stri
 	size?: ControlSize;
 
 	/** Allow resetting the choice to null by a second click on the active option */
-	clearable?: boolean;
+	clearable?: TClearable;
 
 	/** The HTML name of the radio group */
 	name?: string;
@@ -101,6 +107,7 @@ function resolveItemDescription<T extends Record<string, unknown>>(
 ): React.ReactNode | null {
 	if (getItemDescFn) return getItemDescFn(item);
 	if (itemDescProp && itemDescProp in item) return item[itemDescProp] as React.ReactNode;
+	if ("description" in item) return item.description as React.ReactNode;
 	return null;
 }
 
@@ -117,7 +124,11 @@ function resolveItemDisabled<T extends Record<string, unknown>>(
  * The inner component
  * ================================ */
 
-export function RadioGroupInner<T extends Record<string, unknown> = Record<string, unknown>>({
+export function RadioGroupInner<
+	T extends Record<string, unknown>,
+	TState extends RadioGroupState,
+	TClearable extends boolean,
+>({
 	items,
 	itemValue,
 	itemLabel,
@@ -132,12 +143,14 @@ export function RadioGroupInner<T extends Record<string, unknown> = Record<strin
 	orientation = "vertical",
 	variant = "default",
 	size = "md",
-	clearable = false,
+	clearable,
 	disabled = false,
 	name,
 	className,
 	id,
-}: RadioGroupProps<T>) {
+}: RadioGroupProps<T, TState, TClearable>) {
+	// The caller knows the type of its state; in here a value is a string or a number.
+	const emit = onChange as EmitChoice | undefined;
 	const formFieldCtx = useFormField();
 	const effectiveDisabled = disabled || (formFieldCtx?.disabled ?? false);
 	const generatedId = useId();
@@ -148,9 +161,9 @@ export function RadioGroupInner<T extends Record<string, unknown> = Record<strin
 		if (effectiveDisabled || isItemDisabled) return;
 
 		if (clearable && value === val) {
-			onChange?.(null);
+			emit?.(null);
 		} else {
-			onChange?.(val);
+			emit?.(val);
 		}
 	};
 
@@ -207,7 +220,11 @@ export function RadioGroupInner<T extends Record<string, unknown> = Record<strin
  * Lays out vertically or horizontally, has the card variant `variant="card"`, takes items
  * of any shape, and resets to null with clearable.
  */
-export function RadioGroup<T extends Record<string, unknown> = Record<string, unknown>>({
+export function RadioGroup<
+	T extends Record<string, unknown> = Record<string, unknown>,
+	TState extends RadioGroupState = RadioGroupValue | null,
+	TClearable extends boolean = false,
+>({
 	label,
 	required,
 	helperText,
@@ -217,7 +234,7 @@ export function RadioGroup<T extends Record<string, unknown> = Record<string, un
 	containerClassName,
 	id,
 	...props
-}: RadioGroupProps<T>) {
+}: RadioGroupProps<T, TState, TClearable>) {
 	const hasWrapper = Boolean(label || errorMessage || helperText);
 
 	if (hasWrapper) {
@@ -232,12 +249,12 @@ export function RadioGroup<T extends Record<string, unknown> = Record<string, un
 				containerClassName={containerClassName}
 				id={id}
 			>
-				<RadioGroupInner<T> {...props} disabled={disabled} id={id} />
+				<RadioGroupInner {...props} disabled={disabled} id={id} />
 			</FormField>
 		);
 	}
 
-	return <RadioGroupInner<T> {...props} disabled={disabled} id={id} />;
+	return <RadioGroupInner {...props} disabled={disabled} id={id} />;
 }
 
 RadioGroup.displayName = "RadioGroup";

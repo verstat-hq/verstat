@@ -262,10 +262,12 @@ interface CardMediaProps extends React.HTMLAttributes<HTMLDivElement> {
 	src?: string;
 	/** The alt text */
 	alt?: string;
-	/** The height of the media area */
+	/** The height of the media area: 200 px for a picture, that of the content without one */
 	height?: number | string;
 	/** The position: at the top of the card, or inside the content */
 	position?: "top" | "inline";
+	/** What lies over the picture, such as a badge in its corner; without `src`, the media itself */
+	children?: React.ReactNode;
 }
 
 /**
@@ -280,28 +282,24 @@ const MEDIA_BLEED_MAP: Record<CardPadding, string> = {
 };
 
 const CardMedia = forwardRef<HTMLDivElement, CardMediaProps>(
-	({ className, src, alt = "", height = 200, position = "top", ...props }, ref) => {
+	({ className, src, alt = "", height, position = "top", style, children, ...props }, ref) => {
 		const { padding } = useContext(CardContext);
+		const size = height ?? (src ? 200 : undefined);
 
 		return (
 			<div
 				ref={ref}
 				className={cn(
-					"overflow-hidden",
+					"relative overflow-hidden",
 					position === "top" && MEDIA_BLEED_MAP[padding],
 					position === "inline" && "rounded-control",
 					className,
 				)}
+				style={{ height: size, ...style }}
 				{...props}
 			>
-				{src && (
-					<img
-						src={src}
-						alt={alt}
-						className="w-full object-cover"
-						style={{ height: typeof height === "number" ? `${height}px` : height }}
-					/>
-				)}
+				{src && <img src={src} alt={alt} className="size-full object-cover" />}
+				{children}
 			</div>
 		);
 	},

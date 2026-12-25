@@ -80,12 +80,15 @@ Takes the standard `HTMLAttributes<HTMLDivElement>`.
 |---|---|---|---|
 | `src` | `string` | — | The URL of the image |
 | `alt` | `string` | `""` | The alt text |
-| `height` | `number \| string` | `200` | The height |
+| `height` | `number \| string` | `200` with `src` | The height. Without a picture, that of the content |
 | `position` | `"top" \| "inline"` | `"top"` | The position |
+| `children` | `ReactNode` | — | What lies over the picture; without `src`, the media itself |
 
 With `position="top"`, the media goes full-bleed to the edges of the card and compensates the card's current `padding` by itself, through a context: the image is flush with the edges at any `padding`.
 
 `Card.Media` is for photos, and cuts them: the image takes the whole width of its place and the `height` given, keeps its proportions, and what doesn't fit is cut off evenly on both sides, as `object-fit: cover` does. A picture that has to be seen whole, such as a logo, a diagram or a scan of a document, goes into `Card.Content` as an `<img>` of your own.
+
+A mark over the photo, such as a badge in its corner, is a child with a place of its own: `<Card.Media src={photo}><div className="absolute top-3 left-3"><Badge label={t("new")} tone="info" /></div></Card.Media>`. Without `src`, a child is the media: a map, a video, a chart. It reaches the edges as a picture does, and is as high as it is, or as the `height` given.
 
 `cardVariants` gives the classes of the variants and the paddings.
 

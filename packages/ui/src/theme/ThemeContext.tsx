@@ -1,4 +1,4 @@
-import { createContext, type ReactNode, useContext, useEffect, useState } from "react";
+import { createContext, type ReactNode, useCallback, useContext, useEffect, useState } from "react";
 import { brandStorageKey } from "../brand/brand.js";
 
 export type Theme = "light" | "dark";
@@ -18,15 +18,13 @@ export const themeStorageKey = () => brandStorageKey("theme");
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-function getInitialTheme(): Theme {
-	if (typeof window === "undefined") return "light";
+/** What the person has chosen, else the default of the product, else the theme of the system. */
+function getInitialTheme(defaultTheme: Theme | undefined): Theme {
+	if (typeof window === "undefined") return defaultTheme ?? "light";
 	const stored = localStorage.getItem(themeStorageKey()) as Theme | null;
+	const system = window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 	const resolved: Theme =
-		stored === "light" || stored === "dark"
-			? stored
-			: window.matchMedia?.("(prefers-color-scheme: dark)").matches
-				? "dark"
-				: "light";
+		stored === "light" || stored === "dark" ? stored : (defaultTheme ?? system);
 
 	// The class .dark goes on <html> at once, synchronously, when the theme is first read.
 	if (resolved === "dark") {
@@ -40,11 +38,12 @@ function getInitialTheme(): Theme {
 
 export interface ThemeProviderProps {
 	children: ReactNode;
+	/** The theme until the person chooses one; by default, that of the system. */
 	defaultTheme?: Theme;
 }
 
 export function ThemeProvider({ children, defaultTheme }: ThemeProviderProps) {
-	const [theme, setThemeState] = useState<Theme>(() => defaultTheme ?? getInitialTheme());
+	const [theme, setThemeState] = useState<Theme>(() => getInitialTheme(defaultTheme));
 
 	useEffect(() => {
 		const root = document.documentElement;
@@ -53,7 +52,6 @@ export function ThemeProvider({ children, defaultTheme }: ThemeProviderProps) {
 		} else {
 			root.classList.remove("dark");
 		}
-		localStorage.setItem(themeStorageKey(), theme);
 	}, [theme]);
 
 	// Follows the changes of the theme made in other tabs (the storage event).
@@ -67,12 +65,14 @@ export function ThemeProvider({ children, defaultTheme }: ThemeProviderProps) {
 		return () => window.removeEventListener("storage", handleStorageChange);
 	}, []);
 
-	function setTheme(newTheme: Theme) {
+	// Only a choice is kept: a theme nobody chose goes on following the default and the system.
+	const setTheme = useCallback((newTheme: Theme) => {
+		localStorage.setItem(themeStorageKey(), newTheme);
 		setThemeState(newTheme);
-	}
+	}, []);
 
 	function toggleTheme() {
-		setThemeState((prev) => (prev === "dark" ? "light" : "dark"));
+		setTheme(theme === "dark" ? "light" : "dark");
 	}
 
 	return (

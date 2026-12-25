@@ -103,7 +103,7 @@ What differs between a phone and a desktop is set in the variables of the kit's 
 
 ### Two themes
 
-A light and a dark theme, from the start. The roles take their light values on `:root`, and their dark values on `html.dark` and `.dark`, under the class `dark`, which `ThemeProvider` sets on `<html>`. It starts from the theme a person chose, kept in `localStorage`, or else from the setting of the system, `prefers-color-scheme`; `ThemeToggle` switches it. The variant `dark:` of Tailwind follows the same class, not the setting of the system ([0035](0035-kit-before-its-first-release.md)).
+A light and a dark theme, from the start. The roles take their light values on `:root`, and their dark values on `html.dark` and `.dark`, under the class `dark`, which `ThemeProvider` sets on `<html>`. It starts from the theme a person chose, kept in `localStorage`, or else from the default of the product, if it gives one, or else from the setting of the system, `prefers-color-scheme`; `ThemeToggle` switches it. The variant `dark:` of Tailwind follows the same class, not the setting of the system ([0035](0035-kit-before-its-first-release.md)).
 
 ### The values are the product's
 

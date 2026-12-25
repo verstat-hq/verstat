@@ -139,7 +139,7 @@ export default function OtherValuesArticle(): React.ReactElement {
 							itemValue="value"
 							itemLabel="label"
 							value={schemaName}
-							onChange={(next: string) => {
+							onChange={(next) => {
 								setSchemaName(next);
 								setText(SCHEMAS[next]?.example ?? "");
 							}}

@@ -71,12 +71,12 @@ const categories = [
 
 The properties are split into two interfaces, and this is the one place where they are described:
 
-- **`SelectBaseProps`** — everything that is **not** about the data: the look, the value, the states, the action. A wrapper over `Select`, such as a select bound to a source of data, takes this type **whole** and doesn't declare its properties again.
-- **`SelectProps<T> extends SelectBaseProps`** — adds the data: `items`, `itemValue`, `itemLabel`, `itemCaption`, `itemCount`.
+- **`SelectBaseProps`** — everything that is **not** about the data: the look, the value, the states, the action. A wrapper over `Select`, such as a select bound to a source of data, takes this type **whole** and doesn't declare its properties again. It names the state it holds, so that its `onChange` gives a value of that type: `SelectBaseProps<string | null, false>` for one identifier or none, `SelectBaseProps<string[], true>` for several. The second place says whether the choice is multiple, the third, whether it can be reset; not named, either may be.
+- **`SelectProps<T>`**, which extends it — adds the data: `items`, `itemValue`, `itemLabel`, `itemCaption`, `itemCount`.
 
 A new property of the look added to `SelectBaseProps` reaches every wrapper by itself.
 
-`@verstat/ui` exports these types, `SelectAction` and `SelectValue`, and `triggerVariants`: the `cva` classes of the trigger, by `variant` and `triggerSize`.
+`@verstat/ui` exports these types, `SelectAction`, `SelectValue` and `Chosen`, the type of what `onChange` gives, and `triggerVariants`: the `cva` classes of the trigger, by `variant` and `triggerSize`.
 
 ## Properties
 
@@ -96,7 +96,7 @@ A new property of the look added to `SelectBaseProps` reaches every wrapper by i
 | Property | Type | Default | Meaning |
 |---|---|---|---|
 | `value` | `SelectValue \| SelectValue[] \| null` | — | The selected value, or the selected values in a multiple choice; `SelectValue` is `string \| number` |
-| `onChange` | `(value: any) => void` | — | Called with the new value: one value, `null`, or an array in a multiple choice |
+| `onChange` | `(value) => void` | — | Called with the new value, of the type of the state in `value`: with a `Status \| null` there, a `Status`, and `null` only with `clearable`; an array of them in a multiple choice |
 | `multiple` | `boolean` | `false` | Turns the multiple choice on; an array in `value` turns it on too |
 | `clearable` | `boolean` | `false` | Allows a reset: a button next to the trigger clears the value, to `null` or to `[]`, and in a single choice a second click on the selected item clears it too |
 | `placeholder` | `string` | `""` | The text when nothing is selected |

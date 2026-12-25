@@ -196,7 +196,7 @@ The ground and the greys go by `primary`: a product that sets `--md-primary` by 
 
 ### The dark theme
 
-`ThemeProvider` keeps the theme, light or dark, and sets the class `dark` on `<html>`; `ThemeToggle` switches it. The roles take their dark values under that class, and the variant `dark:` of Tailwind follows the same class, not the setting of the system.
+`ThemeProvider` keeps the theme, light or dark, and sets the class `dark` on `<html>`; `ThemeToggle` switches it. An application opens with the theme the person has chosen; until they choose one, with `defaultTheme` of the provider, if the product gives it, or with the theme of the system. The roles take their dark values under that class, and the variant `dark:` of Tailwind follows the same class, not the setting of the system.
 
 ### The tokens
 

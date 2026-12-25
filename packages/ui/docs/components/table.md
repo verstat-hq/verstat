@@ -76,7 +76,7 @@ The table takes the whole rectangle it is given and scrolls inside it on both ax
 | `onSortRequest` | `(column, { additive }) => void` | — | A press on the header of a column with `sortable`; `additive`: the press was with Shift. The consumer counts the next state |
 | `onRowClick` | `(row: TRow) => void` | — | A click on a row, or Enter on it. It doesn't fire for the click that ends a selection of text with the mouse; a click on text selected before does. A press on a button, a link or a field in a cell is theirs alone: they need no `stopPropagation` |
 | `activeKey` | `string \| null` | — | The key of the record to highlight, such as the one whose preview is open. All its rows are highlighted |
-| `insets` | `{ top?, bottom? }` | — | How much of the area the consumer covers with its own elements on top of it, px: chips at the top, a toolbar at the bottom. The space is left before the first row and after the last one |
+| `insets` | `{ top?, bottom? }` | — | How much of the area the consumer covers with its own elements on top of it, px: chips at the top, a toolbar at the bottom. The space is left before the first row and after the last one; with `totals`, the row of totals stands above the covered bottom, and its ground goes on under it to the edge |
 | `isTopCovered` | `boolean` | `insets.top > 0` | Whether the top is covered now. The header and the sticky headers of groups stand under the covered top |
 | `onScrollStateChange` | `(state: ScrollState) => void` | — | The direction of scrolling changed, or the scroll came to the start or left it. Not on every frame |
 | `groups` | `readonly RowGroup<THeader>[]` | — | The groups in the order they appear, a parent before the nested ones. Without the prop, there is no grouping |

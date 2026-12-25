@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { createRef } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Popover } from "./Popover.js";
 
@@ -99,5 +100,50 @@ describe("Popover", () => {
 		);
 
 		expect(screen.getByRole("dialog").className).toContain("w-80");
+	});
+});
+
+describe("the activator of a Popover", () => {
+	// A box around it made a row of a list as narrow as its words, whatever its own classes said.
+	it("stands in its place by itself, with nothing around it", () => {
+		const ref = createRef<HTMLButtonElement>();
+		render(
+			<div data-testid="row">
+				<Popover
+					open={false}
+					onOpenChange={() => {}}
+					label="Додати фільтр"
+					trigger={
+						<button ref={ref} type="button" className="w-full">
+							Фільтр
+						</button>
+					}
+				>
+					вміст
+				</Popover>
+			</div>,
+		);
+
+		const button = screen.getByRole("button", { name: "Фільтр" });
+		expect(button.parentElement).toBe(screen.getByTestId("row"));
+		expect(ref.current).toBe(button);
+	});
+
+	it("inside a modal, the panel goes into the modal", () => {
+		render(
+			<div role="dialog" aria-label="Вікно">
+				<Popover
+					open
+					onOpenChange={() => {}}
+					label="Меню"
+					trigger={<button type="button">Дії</button>}
+				>
+					вміст
+				</Popover>
+			</div>,
+		);
+
+		const panel = screen.getByRole("dialog", { name: "Меню" });
+		expect(screen.getByRole("dialog", { name: "Вікно" }).contains(panel)).toBe(true);
 	});
 });

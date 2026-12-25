@@ -1,8 +1,10 @@
 import { useTranslation } from "@verstat/i18n";
-import { Button, Card } from "@verstat/ui";
+import { Badge, Button, Card } from "@verstat/ui";
+import { ImageOff } from "@verstat/ui/icons";
 import { ComponentShowcase, type ShowcaseControl } from "../../../showcase/ComponentShowcase";
 import { ShowcasePanel } from "../../../showcase/ShowcasePanel";
 import { StandHeader } from "../../../showcase/StandHeader";
+import laptop from "../foundations/press/laptop.svg";
 import { CardListExample } from "./card/CardListExample";
 
 // The labels of the settings are the names of the props: they aren't translated, and the set
@@ -88,6 +90,31 @@ export default function CardStand(): React.ReactElement {
 					<Card.Content>
 						<p>border outline-variant</p>
 					</Card.Content>
+				</Card>
+			</ShowcasePanel>
+
+			{/* A child lies over the picture where it places itself, and is the media where there is none. */}
+			<ShowcasePanel
+				title={t("card.media.title")}
+				lead={t("card.media.lead")}
+				className="grid grid-cols-1 gap-4 sm:grid-cols-2"
+			>
+				<Card>
+					<Card.Media src={laptop} alt={t("card.media.picture")} height={140}>
+						<div className="absolute top-3 left-3">
+							<Badge label={t("card.media.badge")} tone="success" />
+						</div>
+					</Card.Media>
+					<Card.Header title={t("card.sample.title")} subtitle={t("card.sample.subtitle")} />
+				</Card>
+				<Card>
+					<Card.Media height={140}>
+						<div className="flex size-full flex-col items-center justify-center gap-2 bg-surface-container text-on-surface-variant">
+							<ImageOff aria-hidden className="size-6" />
+							<span className="text-caption">{t("card.media.none")}</span>
+						</div>
+					</Card.Media>
+					<Card.Header title={t("card.sample.title")} subtitle={t("card.sample.subtitle")} />
 				</Card>
 			</ShowcasePanel>
 

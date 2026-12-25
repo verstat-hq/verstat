@@ -103,7 +103,7 @@ export function WorkingDaysPicker() {
 | `getItemLabel` | `(item: T) => ReactNode` | — | Renders an item's label, in place of the key |
 | `value` | `SegmentedControlValue \| SegmentedControlValue[] \| null` | — | The selected value, or the selected values in a multiple choice; `SegmentedControlValue` is `string \| number` |
 | `multiple` | `boolean` | `false` | Turns the multiple choice on; an array in `value` turns it on too |
-| `onChange` | `(value: any) => void` | — | Called with the new value: one value in a single choice, an array in a multiple one |
+| `onChange` | `(value) => void` | — | Called with the new value, of the type of the state in `value`: one value in a single choice, an array in a multiple one |
 | `clearable` | `boolean` | `false` | In a single choice, a click on the selected segment resets the value to `null` |
 | `layout` | `"nowrap" \| "wrap"` | `"nowrap"` | One row that scrolls, or segments wrapped onto lines |
 | `fullWidthItems` | `boolean` | `false` | Stretches the segments evenly to the width of the strip |
@@ -129,8 +129,8 @@ The strip wraps itself in `FormField` when it has a `label`, a `helperText` or a
 
 ## Behavior
 
-- **A single choice**, the default: `onChange` gets one value, `string | number`; with `clearable`, a click on the selected segment gives `null`.
-- **A multiple choice**, with `multiple` or an array in `value`: `onChange` gets an array, `(string | number)[]`; clearing every segment gives `[]`.
+- **A single choice**, the default: `onChange` gets one value of the type that `value` has, a `View` for a state of `View` or `View | null`; with `clearable`, a click on the selected segment gives `null`, and only then the type has it.
+- **A multiple choice**, with `multiple` or an array in `value`: `onChange` gets an array of them, `View[]`; clearing every segment gives `[]`.
 - **Items** are objects only. Their value, label, icon and disabled state are found by the keys named above, by default or explicitly, or by `getItemValue` and `getItemLabel`.
 - **The strip is as high as a control** of the same `size`, so it stands in one row with a field and a button. The label of a segment takes one line: a strip that doesn't fit scrolls.
 - **Accessibility**: in a single choice the strip is a `radiogroup` of `radio` buttons, in a multiple choice a `group` of `checkbox` buttons, each with `aria-checked`. In a `FormField`, the label of the field is its name.

@@ -58,7 +58,7 @@ function RadioGroupPreview({
 				items={items}
 				itemValue="id"
 				itemLabel="name"
-				itemDescription={props.showDescription ? "description" : undefined}
+				getItemDescription={props.showDescription ? undefined : () => null}
 				itemCount={props.showCount ? "count" : undefined}
 				value={value}
 				onChange={handleChange}

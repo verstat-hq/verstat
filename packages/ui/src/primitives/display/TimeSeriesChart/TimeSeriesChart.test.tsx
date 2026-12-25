@@ -52,7 +52,7 @@ interface Fill {
  * `restore` keep. happy-dom has no canvas: with this one, uPlot builds the chart and draws
  * it, and the test sees what each fill was drawn with.
  */
-function recordingContext(fills: Fill[]): CanvasRenderingContext2D {
+function recordingContext(fills: Fill[], texts: string[] = []): CanvasRenderingContext2D {
 	let state: Fill = { fillStyle: "#000000", globalAlpha: 1 };
 	const saved: Fill[] = [];
 	const own: Record<PropertyKey, unknown> = {
@@ -62,6 +62,7 @@ function recordingContext(fills: Fill[]): CanvasRenderingContext2D {
 		},
 		fill: () => fills.push({ ...state }),
 		fillRect: () => fills.push({ ...state }),
+		fillText: () => texts.push(state.fillStyle),
 	};
 	return new Proxy(own, {
 		get: (target, key) => {
@@ -92,6 +93,8 @@ class SilentPath2D {
 
 describe("TimeSeriesChart on a canvas", () => {
 	const fills: Fill[] = [];
+	/** The color of every word drawn on the canvas. */
+	const texts: string[] = [];
 	let paletteStyle: HTMLStyleElement | null = null;
 
 	/**
@@ -107,8 +110,9 @@ describe("TimeSeriesChart on a canvas", () => {
 
 	beforeEach(() => {
 		fills.length = 0;
+		texts.length = 0;
 		vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(() =>
-			recordingContext(fills),
+			recordingContext(fills, texts),
 		);
 		vi.stubGlobal("Path2D", SilentPath2D);
 	});
@@ -164,5 +168,38 @@ describe("TimeSeriesChart on a canvas", () => {
 			(fill) => Object.values(palette).includes(fill.fillStyle) && fill.globalAlpha === 1,
 		);
 		expect(opaque).toEqual([]);
+	});
+
+	// The colors of lines are told apart as lines: as a text, some of them are 2.8:1 on a panel.
+	it("writes no number and no unit in the color of a line, and marks whose axis it is", async () => {
+		setPalette({
+			"--md-chart-1": "#c98500",
+			"--md-chart-2": "#1baf7a",
+			"--md-on-surface-variant": "#444746",
+		});
+
+		render(
+			<TimeSeriesChart
+				time={[1_700_000_000, 1_700_000_060, 1_700_000_120]}
+				lines={[
+					{ label: "Requests", color: 1, values: [120, 200, 340], scale: "rate" },
+					{ label: "Processor", color: 2, values: [10, 40, 80], scale: "cpu" },
+				]}
+				scales={[{ key: "rate", unit: "req/s" }, { key: "cpu" }]}
+				formatTime={(seconds) => String(seconds)}
+				timeZone="Europe/Kyiv"
+				ariaLabel="Load"
+			/>,
+		);
+		await new Promise((resolve) => setTimeout(resolve, 50));
+
+		expect(texts.length).toBeGreaterThan(0);
+		expect([...new Set(texts)]).toEqual(["#444746"]);
+
+		const chart = screen.getByRole("img", { name: "Load" });
+		expect(screen.getByText("req/s").closest("[class*='text-chart']")).toBeNull();
+		// A mark by each axis, that of the scale without a unit too.
+		expect(chart.querySelectorAll(".bg-chart-1")).toHaveLength(1);
+		expect(chart.querySelectorAll(".bg-chart-2")).toHaveLength(1);
 	});
 });

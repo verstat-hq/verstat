@@ -19,6 +19,7 @@ import { LabCard, labCardHeight } from "./table/LabCard";
 import { LabChoice } from "./table/LabChoice";
 import { LabToggle } from "./table/LabToggle";
 import { EXTRA_VALUES, labColumns } from "./table/lab-columns";
+import { money } from "./table/lab-format";
 import { nextSort } from "./table/next-sort";
 
 /** The height of the fake chips over the top of the table, and of the toolbar over its bottom, px. */
@@ -77,6 +78,7 @@ export default function TableStand(): React.ReactElement {
 	const [area, setArea] = useState<AreaWidth>("full");
 	const [loading, setLoading] = useState(false);
 	const [overlay, setOverlay] = useState(false);
+	const [withTotals, setWithTotals] = useState(false);
 	const [chipsShown, setChipsShown] = useState(true);
 	const [activeKey, setActiveKey] = useState<string | null>(null);
 	const [jumpKey, setJumpKey] = useState("");
@@ -114,6 +116,13 @@ export default function TableStand(): React.ReactElement {
 	const view = useMemo(
 		() => emulate(base, { search, sort, grouping, statusLabels: labels.status }),
 		[base, search, sort, grouping, labels],
+	);
+	const totals = useMemo(
+		() =>
+			withTotals
+				? { total: money.format(view.rows.reduce((sum, row) => sum + row.total, 0)) }
+				: undefined,
+		[withTotals, view],
 	);
 	const columns = useMemo(
 		() => labColumns({ count: columnCount, pinStart, pinEnd }, labels),
@@ -265,6 +274,11 @@ export default function TableStand(): React.ReactElement {
 						}
 						onChange={setArea}
 					/>
+					<LabToggle
+						label={t("table.controls.totals")}
+						value={withTotals}
+						onChange={setWithTotals}
+					/>
 					<LabToggle label={t("table.controls.cover")} value={overlay} onChange={setOverlay} />
 					<label className="flex items-center gap-1">
 						<span className="select-none text-on-surface-variant">
@@ -330,6 +344,7 @@ export default function TableStand(): React.ReactElement {
 								aria-label={t("table.tableLabel")}
 								{...shared}
 								columns={columns}
+								totals={totals}
 								density={density === "auto" ? undefined : density}
 								sort={sort}
 								onSortRequest={(column, { additive }) => {

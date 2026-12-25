@@ -132,7 +132,7 @@ export default function DatesArticle(): React.ReactElement {
 							itemValue="value"
 							itemLabel="label"
 							value={zone}
-							onChange={(next: string) => setZone(next)}
+							onChange={setZone}
 						/>
 						<DateTimePicker
 							label={t("dates.clock.moment")}

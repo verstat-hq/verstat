@@ -48,14 +48,13 @@ export function AccessScreen(): React.ReactElement {
 					<RadioGroup
 						label={t("roleLabel")}
 						variant="card"
-						itemDescription="description"
 						items={(["owner", "dispatcher", "master"] as const).map((value) => ({
 							value,
 							label: t(`role.${value}`),
 							description: t(`roleHint.${value}`),
 						}))}
 						value={role}
-						onChange={(value) => value && setRole(value as Role)}
+						onChange={setRole}
 					/>
 				</div>
 				<Card className="w-full min-w-0 flex-1">

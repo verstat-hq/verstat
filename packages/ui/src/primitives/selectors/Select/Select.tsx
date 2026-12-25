@@ -4,6 +4,7 @@ import { useTranslation } from "@verstat/i18n";
 import { useCallback, useEffect, useId, useMemo, useState } from "react";
 import { useLayoutMode } from "../../../environment/useLayoutMode.js";
 import { pressable } from "../../../press/index.js";
+import type { ChoiceState, ChoiceValue, Chosen, EmitChoice } from "../../../types/choice.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
 import { renderIcon } from "../../../utils/render-icon.js";
@@ -27,7 +28,7 @@ import { MENU_PANEL, MENU_ROWS } from "../../menu/menu-variants.js";
  * Types
  * ================================ */
 
-export type SelectValue = string | number;
+export type SelectValue = ChoiceValue;
 
 /**
  * An action by the trigger, nameless on purpose: the component doesn't know what the
@@ -54,18 +55,22 @@ export interface SelectAction {
 /**
  * Everything that is NOT about the data: the look, the states and the behavior.
  * The one place where these props are described: wrappers over Select don't declare them
- * again, they take this type whole.
+ * again, they take this type whole, and name the state they hold:
+ * `SelectBaseProps<string | null, false>` for one identifier or none.
  */
-export interface SelectBaseProps extends FormFieldProps {
+export interface SelectBaseProps<
+	TState extends ChoiceState = ChoiceState,
+	TMultiple extends boolean = boolean,
+	TClearable extends boolean = boolean,
+> extends FormFieldProps {
 	/** The value selected now: a single one, an array (multi-select), or null */
-	value?: SelectValue | SelectValue[] | null;
+	value?: TState;
 
 	/** Turns the multiple choice on explicitly (a reset gives [], and null in a single choice) */
-	multiple?: boolean;
+	multiple?: TMultiple;
 
-	/** Called on a selection */
-	// biome-ignore lint/suspicious/noExplicitAny: callback receives single value, null or array
-	onChange?: (value: any) => void;
+	/** Called on a selection, with a value of the type that `value` has: `Chosen` */
+	onChange?: (value: Chosen<TState, TMultiple, TClearable>) => void;
 
 	/** The placeholder when nothing is selected */
 	placeholder?: string;
@@ -77,7 +82,7 @@ export interface SelectBaseProps extends FormFieldProps {
 	size?: ControlSize;
 
 	/** Whether the value can be reset to null or [] */
-	clearable?: boolean;
+	clearable?: TClearable;
 
 	/**
 	 * The items are loading. The trigger is disabled, and the panel says so.
@@ -116,7 +121,12 @@ export interface SelectBaseProps extends FormFieldProps {
 }
 
 /** The base plus the data: the only part of the API that depends on the type of an item. */
-export interface SelectProps<T extends Record<string, unknown>> extends SelectBaseProps {
+export interface SelectProps<
+	T extends Record<string, unknown>,
+	TState extends ChoiceState = ChoiceState,
+	TMultiple extends boolean = boolean,
+	TClearable extends boolean = boolean,
+> extends SelectBaseProps<TState, TMultiple, TClearable> {
 	/** The items to choose from */
 	items: T[];
 
@@ -212,7 +222,12 @@ const SEARCH_THRESHOLD = 6;
  *   placeholder="Choose a category"
  * />
  */
-function Select<T extends Record<string, unknown>>({
+function Select<
+	T extends Record<string, unknown>,
+	TState extends ChoiceState = ChoiceValue | null,
+	TMultiple extends boolean = false,
+	TClearable extends boolean = false,
+>({
 	items,
 	itemValue,
 	itemLabel,
@@ -220,7 +235,7 @@ function Select<T extends Record<string, unknown>>({
 	itemIcon,
 	itemCount,
 	value,
-	multiple = false,
+	multiple,
 	onChange,
 	placeholder = "",
 	label,
@@ -229,7 +244,7 @@ function Select<T extends Record<string, unknown>>({
 	errorMessage,
 	variant = "outlined",
 	size = "md",
-	clearable = false,
+	clearable,
 	loading = false,
 	loadingText,
 	emptyText,
@@ -240,7 +255,9 @@ function Select<T extends Record<string, unknown>>({
 	fullWidth = true,
 	containerClassName,
 	id,
-}: SelectProps<T>): React.ReactElement {
+}: SelectProps<T, TState, TMultiple, TClearable>): React.ReactElement {
+	// The caller knows the type of its state; in here a value is a string or a number.
+	const emit = onChange as EmitChoice | undefined;
 	const { t } = useTranslation("ui");
 	const [isOpen, setIsOpen] = useState(false);
 	const isMobile = useLayoutMode() === "mobile";
@@ -258,7 +275,7 @@ function Select<T extends Record<string, unknown>>({
 	const helperTextContent = errorText || helperText;
 	const effectiveHelperId = helperTextContent ? `${triggerId}-helper` : formFieldContext?.helperId;
 
-	const isMulti = multiple || Array.isArray(value);
+	const isMulti = Boolean(multiple) || Array.isArray(value);
 
 	/* --------------------------------
 	 * Virtualization of the list
@@ -372,24 +389,24 @@ function Select<T extends Record<string, unknown>>({
 	const handleSelect = useCallback(
 		(itemVal: SelectValue) => {
 			if (isMulti) {
-				if (onChange) {
-					const currentValues = Array.isArray(value) ? [...value] : [];
+				if (emit) {
+					const currentValues: ChoiceValue[] = Array.isArray(value) ? [...value] : [];
 					const newValues = currentValues.includes(itemVal)
 						? currentValues.filter((v) => v !== itemVal)
 						: [...currentValues, itemVal];
-					onChange(newValues);
+					emit(newValues);
 				}
 				// Multi-select: the panel stays open
 			} else {
 				if (clearable && value === itemVal) {
-					onChange?.(null);
+					emit?.(null);
 				} else {
-					onChange?.(itemVal);
+					emit?.(itemVal);
 				}
 				setIsOpen(false);
 			}
 		},
-		[onChange, value, isMulti, clearable],
+		[emit, value, isMulti, clearable],
 	);
 
 	function handleKeyDown(event: React.KeyboardEvent): void {
@@ -619,7 +636,7 @@ function Select<T extends Record<string, unknown>>({
 			label={t("select.clear")}
 			// A multiple choice is cleared to an empty array: `null` would make every caller
 			// write a separate branch for "nothing selected".
-			onClick={() => onChange?.((isMulti ? [] : null) as never)}
+			onClick={() => emit?.(isMulti ? [] : null)}
 			className="absolute top-1/2 right-9 z-10 -translate-y-1/2"
 		/>
 	);

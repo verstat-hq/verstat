@@ -62,14 +62,14 @@ export function RolePicker() {
 | `items` | `T[]` | required | The items, as objects |
 | `itemValue` | `keyof T & string` | `value`, else `id` | The key of an item's value |
 | `itemLabel` | `keyof T & string` | `label`, else `name`, else `title` | The key of an item's label |
-| `itemDescription` | `keyof T & string` | — | The key of an item's description, shown under its label. Not named, no description |
+| `itemDescription` | `keyof T & string` | `description` | The key of an item's description, shown under its label. An item without it has none; to show none where the items have the field, give `getItemDescription={() => null}` |
 | `itemDisabled` | `keyof T & string` | `disabled` | The key of whether an item is disabled |
 | `itemCount` | `keyof T & string` | — | The key of the number by the label: how many records the option has. `Count` draws it as a quiet figure at the end of the line: `node_modules/@verstat/ui/docs/components/count.md`. Not named, no number. A single `Radio` takes it as `count` |
 | `getItemValue` | `(item: T) => RadioGroupValue` | — | Gets an item's value, in place of the key |
 | `getItemLabel` | `(item: T) => ReactNode` | — | Renders an item's label, in place of the key |
 | `getItemDescription` | `(item: T) => ReactNode` | — | Renders an item's description, in place of the key |
 | `value` | `RadioGroupValue \| null` | — | The selected value, or `null`; `RadioGroupValue` is `string \| number` |
-| `onChange` | `(value: RadioGroupValue \| null) => void` | — | Called with the chosen value, or with `null` when the choice is reset |
+| `onChange` | `(value) => void` | — | Called with the chosen value, of the type of the state in `value`, or with `null` when the choice is reset, by `clearable` |
 | `clearable` | `boolean` | `false` | A second click on the selected option resets the choice to `null` |
 | `name` | `string` | generated | The HTML name of the radio buttons |
 | `orientation` | `"vertical" \| "horizontal"` | `"vertical"` | A column, or a row that wraps |

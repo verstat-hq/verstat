@@ -31,6 +31,13 @@
 			"filled": "With a fill",
 			"outlined": "With a border"
 		},
+		"media": {
+			"title": "Media",
+			"lead": "A child of `Card.Media` lies over the picture where it places itself, and without a picture it is the media.",
+			"picture": "A laptop on a table",
+			"badge": "Ready",
+			"none": "No photo"
+		},
 		"list": {
 			"title": "Clickable cards in a list",
 			"lead": "`Card` with `interactive` as a row of `VirtualList`. Go over the cards by `Tab`: the ring of the focus is seen whole, though the list cuts what goes past the edges of a row.",
@@ -186,6 +193,7 @@
 			"pinEnd": "Pin at the end",
 			"area": "Area width",
 			"areaFull": "full",
+			"totals": "Totals",
 			"cover": "Chips and toolbar on top",
 			"search": "Search"
 		},
@@ -306,7 +314,7 @@
 		},
 		"scales": {
 			"title": "Series of different units",
-			"lead": "A scale is declared per unit, and a series points to it by key. Each scale has its own axis: the axes stand side by side on the left, the first one next to the plot, and the grid comes from it. An axis whose scale has one series takes that series' color; the unit is written above the axis and added to the value in the tooltip. The humidity scale is fixed by range, 0 to 100.",
+			"lead": "A scale is declared per unit, and a series points to it by key. Each scale has its own axis: the axes stand side by side on the left, the first one next to the plot, and the grid comes from it. The unit is written above its axis and added to the value in the tooltip; beside it, a scale with one series has a mark of that series' color. The humidity scale is fixed by range, 0 to 100.",
 			"ariaLabel": "Workshop over a day: temperature and humidity"
 		},
 		"sync": {

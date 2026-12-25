@@ -105,7 +105,7 @@ export default function MoneyArticle(): React.ReactElement {
 							itemValue="value"
 							itemLabel="label"
 							value={currency}
-							onChange={(next: string) => setCurrency(next)}
+							onChange={setCurrency}
 						/>
 					</div>
 					<CodeBlock code={check} />

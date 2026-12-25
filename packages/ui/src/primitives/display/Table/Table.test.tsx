@@ -260,3 +260,31 @@ describe("Table — the density", () => {
 		expect(heights("desktop", "standard")).toBe(header("standard"));
 	});
 });
+
+describe("Table — the totals over a covered bottom", () => {
+	// The rows showed again in the space under their totals, behind a toolbar that lies there.
+	it("the ground of the row of totals goes down to the edge, and the totals stand above what covers it", () => {
+		giveHeight();
+		render(
+			<Table
+				rows={[{ id: "r0", name: "Row 0" }]}
+				rowKey="id"
+				columns={columns}
+				density="compact"
+				totals={{ name: "One" }}
+				insets={{ bottom: 72 }}
+			/>,
+		);
+
+		const totals = screen.getAllByRole("row").at(-1) as HTMLElement;
+		const own = TABLE_DENSITY.compact.totals;
+		expect(totals.textContent).toBe("One");
+		expect(totals.style.bottom).toBe("0px");
+		expect(totals.style.height).toBe(`${own + 72}px`);
+		expect((totals.firstElementChild as HTMLElement).style.height).toBe(`${own + 72}px`);
+		expect(totals.style.gridTemplateRows).toBe(`${own}px`);
+
+		// The space is not kept twice, before the totals and under them: the one row takes its own 36 px.
+		expect((totals.previousElementSibling as HTMLElement).style.height).toBe("36px");
+	});
+});

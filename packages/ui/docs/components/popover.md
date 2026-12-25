@@ -33,7 +33,7 @@ const [open, setOpen] = useState(false);
 |---|---|---|---|
 | `open` | `boolean` | required | Whether the panel is open. The caller holds the state |
 | `onOpenChange` | `(open: boolean) => void` | required | The panel asks to open or to close: a press on the activator, a press outside the panel, Escape |
-| `trigger` | `React.ReactElement` | required | The activator. It must take a `ref` and the props of a button: a press on it toggles the panel |
+| `trigger` | `React.ReactElement` | required | The activator. It must take a `ref` and the props of a button: a press on it toggles the panel. Nothing is put around it: its place and its width are by its own classes, `w-full` for a whole row |
 | `label` | `string` | required | The accessible name of the panel. The caller gives the text |
 | `children` | `React.ReactNode` | required | The content of the panel |
 | `align` | `"start" \| "center" \| "end"` | `"start"` | Which edge of the panel is aligned with the activator |

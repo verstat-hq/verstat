@@ -60,7 +60,7 @@ The maintainer chose the axes side by side on the left on 2026-11-14.
 
 - A scale is made for a unit, in `scales`, and a line refers to it by its key, `scale`; the lines of one unit share a scale. A chart without `scales` has one scale, set by its `includeZero` and `range`.
 - Each scale has its own axis. All the axes are on the left, one after another, as uPlot itself lays out the axes of one side: the first scale is next to the chart, and only it draws the grid.
-- When there are several scales, the axis of a scale with one line takes the color of that line; the unit, `unit`, is written above the axis, and after the value in the tooltip.
+- The unit, `unit`, is written above the axis, and after the value in the tooltip. When there are several scales, a scale with one line has a mark of the color of that line beside its unit. The numbers of an axis and its unit are in the color of a quiet text, `on-surface-variant`: the colors of lines are chosen to be told apart as lines, and as a text two of them were 4.4:1 and 2.8:1.
 - Lanes one under another are not made in advance: they come as a mode of the chart, when a screen needs them, without breaking `scales`.
 
 The price is the width: an axis takes 56 px, and four axes take half of a chart on a phone.
@@ -82,3 +82,4 @@ The price is the width: an axis takes 56 px, and four axes take half of a chart 
 - 2026-12-22: moved to the framework with the kit.
 - 2026-12-22: the bands are translucent in any color of CSS, by the transparency of the canvas, with the findings fixed before the first release of the kit ([0035](0035-kit-before-its-first-release.md)). Until then a band was translucent only when its role was a hexadecimal of six digits, and opaque otherwise.
 - 2026-12-23: the labels of the time axis no longer depend on the clocks of the device, with the time zones of the kit ([0035](0035-kit-before-its-first-release.md)).
+- 2026-12-25: with the new look of the kit ([0067](0067-look-of-the-kit.md)), whose axis it is is said by a mark beside the unit. Until then the numbers of an axis and its unit were in the color of its line, and some of them couldn't be read.

@@ -249,7 +249,8 @@ export function Table<TRow, THeader = unknown>({
 		sizeOf,
 		keyOf,
 		startOffset,
-		endPadding: insetBottom,
+		// With totals, the space under the covered bottom is their row's: its ground goes down to the edge.
+		endPadding: totals ? 0 : insetBottom,
 		coverTop: headerTop + preset.header + stackHeight,
 		// The row of totals sticks to the bottom and covers the rows under it.
 		coverBottom: insetBottom + totalsHeight,
@@ -476,7 +477,7 @@ export function Table<TRow, THeader = unknown>({
 						fillerAt={fillerAt}
 						height={totalsHeight}
 						rowIndex={sequence.length + 2}
-						stickyBottom={insetBottom}
+						coveredBelow={insetBottom}
 					/>
 				)}
 			</div>

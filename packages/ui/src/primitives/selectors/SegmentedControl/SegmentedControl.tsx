@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useRef } from "react";
 import { pressable } from "../../../press/index.js";
+import type { ChoiceState, ChoiceValue, Chosen, EmitChoice } from "../../../types/choice.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
 import { renderIcon } from "../../../utils/render-icon.js";
@@ -11,10 +12,14 @@ import { SEGMENT_TRACK, segmentVariants } from "../segment-variants.js";
  * Types
  * ================================ */
 
-export type SegmentedControlValue = string | number;
+export type SegmentedControlValue = ChoiceValue;
 
-export interface SegmentedControlProps<T extends Record<string, unknown> = Record<string, unknown>>
-	extends FormFieldProps {
+export interface SegmentedControlProps<
+	T extends Record<string, unknown> = Record<string, unknown>,
+	TState extends ChoiceState = ChoiceState,
+	TMultiple extends boolean = boolean,
+	TClearable extends boolean = boolean,
+> extends FormFieldProps {
 	/** The items, as objects */
 	items: T[];
 
@@ -40,14 +45,16 @@ export interface SegmentedControlProps<T extends Record<string, unknown> = Recor
 	getItemLabel?: (item: T) => React.ReactNode;
 
 	/** The selected value (a single one, an array in a multiple choice, or null) */
-	value?: SegmentedControlValue | SegmentedControlValue[] | null;
+	value?: TState;
 
 	/** Turns the multiple choice on explicitly (a reset gives [], and null in a single choice) */
-	multiple?: boolean;
+	multiple?: TMultiple;
 
-	/** Called when the selection changes (a reset gives null in a single choice, [] in a multiple one) */
-	// biome-ignore lint/suspicious/noExplicitAny: callback receives single value, null or array
-	onChange?: (value: any) => void;
+	/**
+	 * Called when the selection changes, with a value of the type that `value` has: `Chosen`
+	 * (a reset gives null in a single choice, [] in a multiple one)
+	 */
+	onChange?: (value: Chosen<TState, TMultiple, TClearable>) => void;
 
 	/**
 	 * How the buttons are laid out:
@@ -63,7 +70,7 @@ export interface SegmentedControlProps<T extends Record<string, unknown> = Recor
 	size?: ControlSize;
 
 	/** Allow resetting the choice to null by a click on the active item (in a single choice) */
-	clearable?: boolean;
+	clearable?: TClearable;
 
 	/** An extra className of the container of the segments */
 	className?: string;
@@ -128,7 +135,12 @@ function resolveItemIcon<T extends Record<string, unknown>>(
  * The main component
  * ================================ */
 
-export function SegmentedControlInner<T extends Record<string, unknown> = Record<string, unknown>>({
+export function SegmentedControlInner<
+	T extends Record<string, unknown>,
+	TState extends ChoiceState,
+	TMultiple extends boolean,
+	TClearable extends boolean,
+>({
 	items,
 	itemValue,
 	itemLabel,
@@ -138,23 +150,25 @@ export function SegmentedControlInner<T extends Record<string, unknown> = Record
 	getItemValue,
 	getItemLabel,
 	value,
-	multiple = false,
+	multiple,
 	onChange,
 	layout = "nowrap",
 	fullWidthItems = false,
 	size = "md",
-	clearable = false,
+	clearable,
 	disabled = false,
 	className,
 	id,
-}: SegmentedControlProps<T>) {
+}: SegmentedControlProps<T, TState, TMultiple, TClearable>) {
+	// The caller knows the type of its state; in here a value is a string or a number.
+	const emit = onChange as EmitChoice | undefined;
 	const formFieldCtx = useFormField();
 	const effectiveDisabled = disabled || (formFieldCtx?.disabled ?? false);
 	const effectiveError = formFieldCtx?.hasError ?? false;
 	const generatedId = useId();
 	const controlId = id ?? formFieldCtx?.id ?? generatedId;
 
-	const isMulti = multiple || Array.isArray(value);
+	const isMulti = Boolean(multiple) || Array.isArray(value);
 
 	const isChecked = useCallback(
 		(val: SegmentedControlValue) => {
@@ -170,19 +184,19 @@ export function SegmentedControlInner<T extends Record<string, unknown> = Record
 		if (effectiveDisabled || isDisabled) return;
 
 		if (isMulti) {
-			const currentArray = Array.isArray(value) ? [...value] : [];
+			const currentArray: ChoiceValue[] = Array.isArray(value) ? [...value] : [];
 			const index = currentArray.indexOf(val);
 			if (index >= 0) {
 				currentArray.splice(index, 1);
 			} else {
 				currentArray.push(val);
 			}
-			onChange?.(currentArray);
+			emit?.(currentArray);
 		} else {
 			if (clearable && value === val) {
-				onChange?.(null);
+				emit?.(null);
 			} else {
-				onChange?.(val);
+				emit?.(val);
 			}
 		}
 	};
@@ -199,7 +213,7 @@ export function SegmentedControlInner<T extends Record<string, unknown> = Record
 		event.preventDefault();
 		const from = enabledValues.indexOf(tabStop!);
 		const next = enabledValues[(from + step + enabledValues.length) % enabledValues.length]!;
-		onChange?.(next);
+		emit?.(next);
 		const buttons = event.currentTarget.querySelectorAll<HTMLElement>(
 			'[role="radio"]:not(:disabled)',
 		);
@@ -309,7 +323,12 @@ export function SegmentedControlInner<T extends Record<string, unknown> = Record
  * A single choice (reset to null) or a multiple one (reset to []), one scrolling row or
  * wrapped lines, items of any shape, and FormField built in.
  */
-export function SegmentedControl<T extends Record<string, unknown> = Record<string, unknown>>({
+export function SegmentedControl<
+	T extends Record<string, unknown> = Record<string, unknown>,
+	TState extends ChoiceState = ChoiceValue | null,
+	TMultiple extends boolean = false,
+	TClearable extends boolean = false,
+>({
 	label,
 	required,
 	helperText,
@@ -319,7 +338,7 @@ export function SegmentedControl<T extends Record<string, unknown> = Record<stri
 	containerClassName,
 	id,
 	...props
-}: SegmentedControlProps<T>) {
+}: SegmentedControlProps<T, TState, TMultiple, TClearable>) {
 	const hasFieldWrapper = Boolean(label || errorMessage || helperText);
 
 	if (hasFieldWrapper) {
@@ -334,12 +353,12 @@ export function SegmentedControl<T extends Record<string, unknown> = Record<stri
 				containerClassName={containerClassName}
 				id={id}
 			>
-				<SegmentedControlInner<T> {...props} disabled={disabled} id={id} />
+				<SegmentedControlInner {...props} disabled={disabled} id={id} />
 			</FormField>
 		);
 	}
 
-	return <SegmentedControlInner<T> {...props} disabled={disabled} id={id} />;
+	return <SegmentedControlInner {...props} disabled={disabled} id={id} />;
 }
 
 SegmentedControl.displayName = "SegmentedControl";

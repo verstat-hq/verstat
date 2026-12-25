@@ -171,3 +171,37 @@ describe("Card in a window", () => {
 		expect(screen.getByTestId("filled").hasAttribute("data-panel")).toBe(false);
 	});
 });
+
+describe("Card.Media", () => {
+	it("draws what lies over the picture", () => {
+		render(
+			<Card.Media src="/photo.jpg" alt="A kitchen" height={120} data-testid="media">
+				<span>New</span>
+			</Card.Media>,
+		);
+
+		const media = screen.getByTestId("media");
+		expect(media.contains(screen.getByText("New"))).toBe(true);
+		expect(media.contains(screen.getByRole("img", { name: "A kitchen" }))).toBe(true);
+		expect(media.style.height).toBe("120px");
+	});
+
+	it("without a picture holds what it is given, as high as it is, unless a height is set", () => {
+		render(
+			<>
+				<Card.Media data-testid="own">
+					<canvas />
+				</Card.Media>
+				<Card.Media data-testid="set" height="8rem">
+					<canvas />
+				</Card.Media>
+				<Card.Media data-testid="photo" src="/photo.jpg" />
+			</>,
+		);
+
+		expect(screen.getByTestId("own").querySelector("canvas")).toBeTruthy();
+		expect(screen.getByTestId("own").style.height).toBe("");
+		expect(screen.getByTestId("set").style.height).toBe("8rem");
+		expect(screen.getByTestId("photo").style.height).toBe("200px");
+	});
+});

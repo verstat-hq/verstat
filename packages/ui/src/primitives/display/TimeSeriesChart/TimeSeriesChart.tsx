@@ -94,20 +94,11 @@ const COLOR_CLASS: Record<ChartSeriesColor, string> = {
 	6: "bg-chart-6",
 };
 
-const TEXT_CLASS: Record<ChartSeriesColor, string> = {
-	1: "text-chart-1",
-	2: "text-chart-2",
-	3: "text-chart-3",
-	4: "text-chart-4",
-	5: "text-chart-5",
-	6: "text-chart-6",
-};
-
 /** The width of one axis of values, px: the axes of the scales stand side by side, and the position of each is known in advance. */
 const AXIS_SIZE = 56;
 /** The height of the axis of time, px: one line of labels. uPlot leaves 50 of its own, and the rest was empty. */
 const TIME_AXIS_SIZE = 28;
-/** The space above the chart for the labels of units, px. */
+/** The space above the chart for the heads of the axes, the color of a line and the unit, px. */
 const UNIT_ROW = 22;
 /** The scale of a chart without `scales`. */
 const DEFAULT_SCALE = "y";
@@ -156,7 +147,7 @@ export function TimeSeriesChart({
 	const data = useMemo(() => chartData(time, lines), [time, lines]);
 	const scaleList: readonly TimeSeriesScale[] =
 		scales && scales.length > 0 ? scales : [{ key: DEFAULT_SCALE, includeZero, range }];
-	// The color of an axis only when there are several scales: on a single axis it tells nothing apart.
+	// The color by an axis only when there are several scales: on a single axis it tells nothing apart.
 	const axisColors =
 		scaleList.length > 1 ? scaleColors(lines, scaleList) : scaleList.map(() => null);
 	// The latest values are in refs: the hooks of uPlot live longer than one render.
@@ -240,23 +231,20 @@ export function TimeSeriesChart({
 		const valueAxes: uPlot.Axis[] = scaleList.map((scale, i) => ({
 			scale: scale.key,
 			side: 3,
-			stroke: () => {
-				const own = axisColors[i];
-				return own ? color(own) : axisColor();
-			},
+			stroke: axisColor,
 			grid: { show: i === 0, stroke: gridColor, width: 1 },
 			ticks: { show: false },
 			size: AXIS_SIZE,
 			values: (_u, splits) =>
 				splits.map((v) => (scalesRef.current[i]?.formatValue ?? formatRef.current)(v)),
 		}));
-		const hasUnits = scaleList.some((scale) => scale.unit);
+		const hasHeads = scaleList.some((scale, i) => scale.unit || axisColors[i]);
 
 		const plot = new uPlot(
 			{
 				width: Math.max(host.clientWidth, 100),
 				height,
-				padding: hasUnits ? [UNIT_ROW, null, null, null] : undefined,
+				padding: hasHeads ? [UNIT_ROW, null, null, null] : undefined,
 				legend: { show: false },
 				tzDate: (ts) => uPlot.tzDate(new Date(ts * 1000), timeZone),
 				cursor: {
@@ -370,19 +358,18 @@ export function TimeSeriesChart({
 		<div className={cn("relative w-full", className)} role="img" aria-label={ariaLabel}>
 			<div ref={hostRef} className="w-full" />
 			{scaleList.map((scale, i) => {
-				if (!scale.unit) return null;
 				const own = axisColors[i];
+				if (!scale.unit && !own) return null;
 				// The axes stand from the left edge: the first scale is the one nearest to the plot, that is, the rightmost.
 				return (
 					<span
 						key={scale.key}
-						className={cn(
-							"pointer-events-none absolute top-0 truncate pr-1.5 text-right text-counter font-medium",
-							own ? TEXT_CLASS[own] : "text-on-surface-variant",
-						)}
+						className="pointer-events-none absolute top-0 flex items-center justify-end gap-1 pr-1.5 font-medium text-counter text-on-surface-variant"
 						style={{ left: (scaleList.length - 1 - i) * AXIS_SIZE, width: AXIS_SIZE }}
 					>
-						{scale.unit}
+						{/* The color says whose axis it is by a mark, as in the tooltip: many a color of a line is too pale for a text. */}
+						{own && <span className={cn("h-0.5 w-3 shrink-0 rounded-pill", COLOR_CLASS[own])} />}
+						<span className="truncate">{scale.unit}</span>
 					</span>
 				);
 			})}

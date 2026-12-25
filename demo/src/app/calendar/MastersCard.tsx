@@ -18,8 +18,7 @@ export function MastersCard(): React.ReactElement {
 			<Card.Content>
 				<ul className="-mx-2">
 					{masters.map((master) => (
-						// The popover holds its trigger in an inline box: a row as wide as the card stretches it.
-						<li key={master.id} className="[&>span]:flex">
+						<li key={master.id}>
 							<MasterRow master={master} />
 						</li>
 					))}

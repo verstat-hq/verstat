@@ -22,11 +22,14 @@ export function FrameLink(): null {
 	const language = i18n.resolvedLanguage ?? i18n.language;
 	// What the frame has said last: only a difference from it is news.
 	const known = useRef<Partial<FrameState>>({});
+	const shown = useRef(theme);
+	shown.current = theme;
 
 	useEffect(() => {
 		const off = onSet((state) => {
 			known.current = state;
-			setTheme(state.theme);
+			// Only a difference is set: the kit keeps what is set as the choice of the person.
+			if (state.theme !== shown.current) setTheme(state.theme);
 			applyBrand(state.brand);
 			if (state.language !== i18n.resolvedLanguage) void i18n.changeLanguage(state.language);
 			if (state.hash !== window.location.hash) window.location.hash = state.hash;

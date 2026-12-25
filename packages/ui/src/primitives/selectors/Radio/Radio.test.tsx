@@ -2,6 +2,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Radio } from "./Radio.js";
+import { RadioGroup } from "./RadioGroup.js";
 
 /**
  * One press, one call of `onClick`.
@@ -83,5 +84,22 @@ describe("Radio — onClick", () => {
 		fireEvent.click(screen.getByRole("radio"));
 
 		expect(onClick).toHaveBeenCalledTimes(2);
+	});
+});
+
+describe("RadioGroup — the fields of an item by their usual names", () => {
+	const ITEMS = [{ id: "viewer", name: "Viewer", description: "Changes nothing" }];
+
+	it("shows the description too, as it does the label", () => {
+		render(<RadioGroup items={ITEMS} value="viewer" />);
+
+		expect(screen.getByText("Viewer")).toBeTruthy();
+		expect(screen.getByText("Changes nothing")).toBeTruthy();
+	});
+
+	it("shows none where the application says so", () => {
+		render(<RadioGroup items={ITEMS} value="viewer" getItemDescription={() => null} />);
+
+		expect(screen.queryByText("Changes nothing")).toBeNull();
 	});
 });

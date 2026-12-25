@@ -73,14 +73,14 @@ export function LookScreen(): React.ReactElement {
 							fullWidthItems
 							items={EFFECTS.map((value) => ({ value, label: t(`effect.${value}`) }))}
 							value={effect}
-							onChange={(value: PressEffect) => answer({ effect: value })}
+							onChange={(value) => answer({ effect: value })}
 						/>
 						<SegmentedControl
 							label={t("strengthLabel")}
 							fullWidthItems
 							items={STRENGTHS.map((value) => ({ value, label: t(`strength.${value}`) }))}
 							value={strength}
-							onChange={(value: PressStrength) => answer({ strength: value })}
+							onChange={(value) => answer({ strength: value })}
 						/>
 						<div className="flex flex-wrap items-center gap-2">
 							<Button>{t("tryMe")}</Button>
@@ -135,7 +135,7 @@ export function LookScreen(): React.ReactElement {
 								itemValue="value"
 								itemLabel="label"
 								value={size}
-								onChange={(value: ControlSize | null) => value && setSize(value)}
+								onChange={setSize}
 							/>
 						</div>
 						<div className="w-40">

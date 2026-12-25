@@ -43,7 +43,10 @@ export function Frame(): React.ReactElement {
 	});
 
 	// The bar follows the application: the theme and the language can be changed in it too.
-	useEffect(() => setTheme(state.theme), [state.theme, setTheme]);
+	// Only a difference is set: the kit keeps what is set as the choice of the person.
+	useEffect(() => {
+		if (state.theme !== theme) setTheme(state.theme);
+	}, [state.theme, theme, setTheme]);
 	useEffect(() => {
 		if (i18n.resolvedLanguage !== state.language) void i18n.changeLanguage(state.language);
 	}, [state.language, i18n]);

@@ -19,8 +19,8 @@ export interface TableTotalsRowProps<TRow> {
 	height: number;
 	/** The number of the row for the screen reader, from one. */
 	rowIndex: number;
-	/** The offset from the bottom the row sticks to, px: above what lies on top. */
-	stickyBottom: number;
+	/** How much of the area under the row is covered by what lies on top, px: the ground of the row fills it. */
+	coveredBelow: number;
 }
 
 /**
@@ -31,6 +31,10 @@ export interface TableTotalsRowProps<TRow> {
  * there are few rows: the table always takes the whole height, and the totals
  * don't jump. The consumer counts the totals; the row puts the ready text under
  * their columns.
+ *
+ * Where something lies on top of the bottom of the area, such as a toolbar, the
+ * totals stand above it, and the ground of the row goes on under it to the edge:
+ * otherwise the rows would show again below their totals.
  */
 function TableTotalsRowInner<TRow>({
 	totals,
@@ -42,7 +46,7 @@ function TableTotalsRowInner<TRow>({
 	fillerAt,
 	height,
 	rowIndex,
-	stickyBottom,
+	coveredBelow,
 }: TableTotalsRowProps<TRow>): React.ReactElement {
 	const cells: React.ReactNode[] = [];
 	for (const position of positions) {
@@ -84,8 +88,8 @@ function TableTotalsRowInner<TRow>({
 			aria-rowindex={rowIndex}
 			className="sticky z-20 mt-auto grid"
 			style={{
-				bottom: stickyBottom,
-				height,
+				bottom: 0,
+				height: height + coveredBelow,
 				width: "var(--vt-row-w)",
 				gridTemplateColumns: "var(--vt-cols)",
 				gridTemplateRows: `${height}px`,
@@ -94,7 +98,7 @@ function TableTotalsRowInner<TRow>({
 			<div
 				aria-hidden
 				className="border-outline-variant border-t bg-surface-container-low"
-				style={{ gridColumn: "1 / -1", gridRow: 1 }}
+				style={{ gridColumn: "1 / -1", gridRow: 1, height: height + coveredBelow }}
 			/>
 			{cells}
 		</div>

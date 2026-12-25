@@ -11,7 +11,8 @@ export interface PopoverProps {
 	onOpenChange: (open: boolean) => void;
 	/**
 	 * The activator — the element the panel opens from. It must accept a `ref` and the props
-	 * of a button: a press on it toggles the panel.
+	 * of a button: a press on it toggles the panel. Nothing is put around it, so it takes its
+	 * place by its own classes, the whole width of a row too.
 	 */
 	trigger: React.ReactElement;
 	/** The accessible name of the panel — what panel it is. The caller gives the text. */
@@ -51,14 +52,14 @@ export function Popover({
 }: PopoverProps): React.ReactElement {
 	// The anchor node is kept in state, not in a ref: the portal mounts in a commit of its own,
 	// and without a re-render the container wouldn't reach it.
-	const [anchor, setAnchor] = useState<HTMLSpanElement | null>(null);
+	const [anchor, setAnchor] = useState<HTMLElement | null>(null);
 	const portalContainer = usePortalContainer(anchor);
 
 	return (
 		<RadixPopover.Root open={open} onOpenChange={onOpenChange}>
-			<span ref={setAnchor} className="inline-flex">
-				<RadixPopover.Trigger asChild>{trigger}</RadixPopover.Trigger>
-			</span>
+			<RadixPopover.Trigger ref={setAnchor} asChild>
+				{trigger}
+			</RadixPopover.Trigger>
 
 			<RadixPopover.Portal container={portalContainer}>
 				<RadixPopover.Content
