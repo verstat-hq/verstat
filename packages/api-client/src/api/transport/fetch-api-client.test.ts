@@ -98,6 +98,66 @@ describe("a success whose body never comes whole", () => {
 	});
 });
 
+// Safari 27 throws an `AbortError` whatever has stopped the request; Chrome and Node.js throw the
+// reason of the signal, as the standard says.
+describe("a request stopped by its signal, in a browser that always throws AbortError", () => {
+	const client = new FetchApiClient({ baseUrl: "http://api.test" });
+	const timeOut = new DOMException("The operation timed out.", "TimeoutError");
+
+	function stoppedBy(reason?: unknown): AbortSignal {
+		const controller = new AbortController();
+		controller.abort(reason);
+		return controller.signal;
+	}
+
+	function fetchThrows(error: unknown) {
+		vi.stubGlobal("fetch", async () => {
+			throw error;
+		});
+	}
+
+	it("a limit of time is TIMEOUT, with the reason of the signal for its cause", async () => {
+		fetchThrows(new DOMException("Fetch is aborted", "AbortError"));
+
+		await expect(
+			client.get("/api/orders", undefined, { signal: stoppedBy(timeOut) }),
+		).rejects.toMatchObject({
+			code: TransportErrorCode.Timeout,
+			isSilent: false,
+			isRetryable: true,
+			cause: timeOut,
+		});
+	});
+
+	it("so it is when the time runs out in the middle of the body", async () => {
+		const answer = new Response(null, { status: 200 });
+		answer.json = async () => {
+			throw new DOMException("Fetch is aborted", "AbortError");
+		};
+		vi.stubGlobal("fetch", async () => answer);
+
+		await expect(
+			client.get("/api/orders", undefined, { signal: stoppedBy(timeOut) }),
+		).rejects.toMatchObject({ code: TransportErrorCode.Timeout });
+	});
+
+	it("a cancelling stays ABORTED, and silent", async () => {
+		fetchThrows(new DOMException("Fetch is aborted", "AbortError"));
+
+		await expect(
+			client.get("/api/orders", undefined, { signal: stoppedBy() }),
+		).rejects.toMatchObject({ code: TransportErrorCode.Aborted, isSilent: true });
+	});
+
+	it("a network that broke before the time ran out stays NETWORK_ERROR", async () => {
+		fetchThrows(new TypeError("Load failed"));
+
+		await expect(
+			client.get("/api/orders", undefined, { signal: stoppedBy(timeOut) }),
+		).rejects.toMatchObject({ code: TransportErrorCode.NetworkError });
+	});
+});
+
 describe("a success whose body isn't JSON", () => {
 	it.each([
 		["a page of HTML", new Response("<!doctype html>", { status: 200 })],

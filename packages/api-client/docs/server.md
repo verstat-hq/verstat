@@ -61,6 +61,8 @@ An API that you don't control answers in its own way. A class of the project wit
 
 The client may throw anything else as it is, a broken network or a cancelled request: the hooks bring it to one form. **Don't lose the signal:** without it a cancelled request still goes on to its end, and holds a connection.
 
+**A limit of time.** When your client joins the signal with a limit, such as `AbortSignal.any([options.signal, AbortSignal.timeout(20_000)])`, call `signal.throwIfAborted()` on that joined signal in the `catch` around `fetch` and the reading of the body, before you throw the error on. Safari throws the same `AbortError` for a limit and for a cancelling, and a cancelled request is shown nowhere: without the call a person there waits for an answer that never comes. `FetchApiClient` does it itself.
+
 A client whole, for an API with a token, a slash at the end of every address, bare records, pages with the whole address of the next one, and numbers for identifiers:
 
 ```ts

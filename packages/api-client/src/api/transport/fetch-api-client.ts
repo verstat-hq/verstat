@@ -1,5 +1,6 @@
 import type { ApiResponse } from "@verstat/contract";
 import { normalizeApiError } from "../error/index.js";
+import { isNamed } from "../error/normalize.js";
 import type { ApiClient, ApiClientOptions, RequestOptions } from "./types.js";
 
 /**
@@ -94,10 +95,20 @@ export class FetchApiClient implements ApiClient {
 			response = await fetch(url, { credentials: "include", ...init });
 			if (response.ok) return (await response.json()) as ApiResponse<T>;
 		} catch (err) {
-			throw await normalizeApiError(err, response);
+			throw await normalizeApiError(whatStopped(err, init.signal), response);
 		}
 		// Past the `try`, or the refusal would be caught above and brought to the form twice, with two
 		// calls of `onUnauthorized` for one answer.
 		throw await normalizeApiError(null, response, this.options.onUnauthorized);
 	}
+}
+
+/**
+ * Safari throws an `AbortError` whatever has stopped a request. A limit of time would then look like
+ * a cancelling, which nobody is told of, and a person would wait for an answer that never comes. The
+ * reason of the signal tells the two apart.
+ */
+function whatStopped(err: unknown, signal: AbortSignal | null | undefined): unknown {
+	const reason: unknown = signal?.reason;
+	return isNamed(err, "AbortError") && isNamed(reason, "TimeoutError") ? reason : err;
 }

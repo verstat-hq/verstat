@@ -143,7 +143,7 @@ async function readJsonEnvelope(res: Response): Promise<Partial<ApiErrorResponse
  * Known by its name, and not by its class: a browser throws a `DOMException`, and a library a class
  * of its own with the same name.
  */
-function isNamed(err: unknown, name: string): boolean {
+export function isNamed(err: unknown, name: string): boolean {
 	return (err instanceof Error || err instanceof DOMException) && err.name === name;
 }
 

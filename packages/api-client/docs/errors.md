@@ -10,7 +10,7 @@ related: [node_modules/@verstat/api-client/docs/api-client.md, node_modules/@ver
 
 Whatever has failed, a hook gives an `ApiError`: `code` for a program, `status` when the server has answered, `details` for the fields, `message` for a developer, never for a person, and `cause`, the exception it was made of, with its own stack. A refusal of the server has no `cause`: nothing was thrown.
 
-It is the hooks that bring an error to this form, by `normalizeApiError`, and not the client: a client of your own may throw the bare error of `fetch`, and the rules below hold for it all the same.
+It is the hooks that bring an error to this form, by `normalizeApiError`, and not the client: a client of your own may throw the bare error of `fetch`, and the rules below hold for it all the same, but for a limit of time in Safari: `node_modules/@verstat/api-client/docs/server.md`.
 
 | What happened | `code` |
 |---|---|
