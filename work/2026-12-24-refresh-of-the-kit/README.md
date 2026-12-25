@@ -65,7 +65,7 @@ The sections are the rows of [the look of the kit](../../docs/research/look-of-t
 | 4. Text | approved, 2026-12-25, with six roles: 24, 18, 16, 14, 13 and 12 px. The last one is their change: 12 px is allowed where it does no harm not to make the text out, as in the red number on the icon of notifications, while everything that is read, a status too, keeps 13 or more. The red of that number comes out pink in the dark theme: to be settled in section 7 |
 | 5. Touch | approved, 2026-12-25: three sizes of a control, 36, 44 and 52 px on a phone, 28, 36 and 44 on a desktop; on a phone a small one answers in 44, and the days of a calendar, segments and rows with a checkbox are 44. Found after it, and approved with section 6: a tablet takes the sizes of a phone in both orientations |
 | 6. Rows | approved, 2026-12-25: 36 px by default on a desktop, 48 on a tablet, a list on a phone, as before; a product can still turn `standard` on |
-| 7. Statuses | waits |
+| 7. Statuses | waits, changed after their question of 2026-12-25: a tone is named by its meaning, `info`, `warning`, `error`, `success` and `neutral`, and not by an example of a status, as "done" was; which status takes which tone is for the product to say |
 | 8. Side panel | waits |
 | 9. Focus | waits |
 | 10. Disabled | waits |
