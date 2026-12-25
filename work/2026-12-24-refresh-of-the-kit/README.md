@@ -59,7 +59,7 @@ The sections are the rows of [the look of the kit](../../docs/research/look-of-t
 
 | Section | State |
 | --- | --- |
-| 1. Ground | waits |
+| 1. Ground | approved, 2026-12-25: the page has a ground of its own, slightly tinted by the main color; cards, tables and windows are always lighter than it, in the dark theme too; a hairline and a light shadow in place of the visible border |
 | 2. Palette | waits |
 | 3. Shadows | waits |
 | 4. Text | waits |
