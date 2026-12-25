@@ -2,14 +2,13 @@
 	"name": "verstat-demo",
 	"version": "0.0.0",
 	"private": true,
-	"description": "A test project on the whole kit: the application of a repair workshop, the same source built on the kit of 0.2.0 and on the kit of the repository, and a page that switches between the two.",
+	"description": "The demo of the kit: the application of a repair workshop that uses every component of @verstat/ui, and a page that shows it on a desktop and in the size of a phone.",
 	"type": "module",
 	"scripts": {
 		"dev": "vite --port 5190 --strictPort",
-		"dev:old": "vite --mode old --port 5191 --strictPort",
 		"check": "tsc --noEmit -p tsconfig.json",
 		"test": "vitest run",
-		"build": "vite build && vite build --mode old"
+		"build": "vite build"
 	},
 	"dependencies": {
 		"@verstat/i18n": "workspace:*",
@@ -26,7 +25,6 @@
 		"@types/node": "^24.19.5",
 		"@types/react": "^19.2.17",
 		"@types/react-dom": "^19.2.3",
-		"verstat-ui-old": "npm:@verstat/ui@0.2.0",
 		"@vitejs/plugin-react": "~6.3.1",
 		"happy-dom": "^21.0.4",
 		"tailwindcss": "^4.3.5",

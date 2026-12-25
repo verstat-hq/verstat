@@ -13,7 +13,7 @@ import {
 	useOverlayState,
 } from "@verstat/ui";
 import { useState } from "react";
-import { LOOK } from "#kit-look";
+import { LOOK } from "../look";
 import { useNav } from "../shell/nav";
 import { PageHeader } from "../shell/PageHeader";
 
@@ -58,7 +58,7 @@ export function AccessScreen(): React.ReactElement {
 						onChange={(value) => value && setRole(value as Role)}
 					/>
 				</div>
-				<Card variant={LOOK.card} className="w-full min-w-0 flex-1">
+				<Card className="w-full min-w-0 flex-1">
 					<Tabs
 						items={[
 							{ id: "phone", label: t("onPhone") },

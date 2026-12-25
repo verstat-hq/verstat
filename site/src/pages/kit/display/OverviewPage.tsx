@@ -3,6 +3,7 @@ import { keyOf, navKeys } from "../../../app/nav";
 import { KIT_WORKSPACE, OVERVIEW_TAB, STRUCTURE } from "../../../app/structure";
 import { InlineText } from "../../../article/InlineText";
 import { PageLink } from "../../../article/PageLink";
+import { DemoNote } from "../../../showcase/DemoNote";
 import { StandHeader } from "../../../showcase/StandHeader";
 
 const GROUP = "display";
@@ -24,7 +25,10 @@ export default function OverviewPage(): React.ReactElement {
 
 	return (
 		<div className="space-y-8">
-			<StandHeader title={tNav("module.kit.display")} lead={t("overview.lead")} />
+			<div>
+				<StandHeader title={tNav("module.kit.display")} lead={t("overview.lead")} />
+				<DemoNote />
+			</div>
 
 			<ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
 				{COMPONENT_TABS.map((tab) => (

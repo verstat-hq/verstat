@@ -1,5 +1,5 @@
 import { AppLanguage, setupI18n } from "@verstat/i18n";
-import { brandStorageKey, uiLocales } from "@verstat/ui";
+import { uiLocales } from "@verstat/ui";
 import enCalendar from "./locales/en/calendar.json";
 import enClients from "./locales/en/clients.json";
 import enCommon from "./locales/en/common.json";
@@ -29,7 +29,15 @@ import ukSettings from "./locales/uk/settings.json";
 import ukStock from "./locales/uk/stock.json";
 
 export const SUPPORTED_LANGUAGES = [AppLanguage.Ru, AppLanguage.Uk, AppLanguage.En] as const;
-export const DEFAULT_LANGUAGE = AppLanguage.Ru;
+/** For a browser in none of the languages of the demo, as on the site of the framework. */
+export const DEFAULT_LANGUAGE = AppLanguage.En;
+
+/**
+ * One key for the page and the application, which are one demo. It is written out, not made of the
+ * brand by `brandStorageKey`: the build puts what both entries share into a chunk that runs before
+ * either of them names its brand.
+ */
+const LANGUAGE_KEY = "verstat-demo_language";
 
 /** The namespace of `t("key")` without a namespace: the keys every module shares. */
 export const DEFAULT_NAMESPACE = "common";
@@ -57,9 +65,7 @@ const i18n = setupI18n({
 	supportedLngs: [...SUPPORTED_LANGUAGES],
 	defaultLng: DEFAULT_LANGUAGE,
 	fallbackLng: DEFAULT_LANGUAGE,
-	// The language comes from the frame or from the switch, not from the browser: the demo starts alike everywhere.
-	useLanguageDetector: false,
-	storageKey: brandStorageKey("language"),
+	storageKey: LANGUAGE_KEY,
 	namespaces: Object.entries(resources).map(([ns, nsResources]) => ({
 		ns,
 		resources: nsResources,

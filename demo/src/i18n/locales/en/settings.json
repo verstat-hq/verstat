@@ -93,10 +93,6 @@
 	"version": "Version",
 	"checkUpdate": "Check for an update",
 	"kit": "Kit",
-	"kitName": {
-		"new": "new",
-		"old": "0.2.0"
-	},
 	"window": "Window",
 	"deviceName": "Device",
 	"deviceType": {

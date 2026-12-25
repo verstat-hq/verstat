@@ -1,8 +1,10 @@
 import { useTranslation } from "@verstat/i18n";
+import { demoUrl } from "../../../app/links";
 import { SITE_VERSION } from "../../../app/site";
 import { ArticleLinks } from "../../../article/ArticleLinks";
 import { ArticlePage } from "../../../article/ArticlePage";
 import { ArticleSection } from "../../../article/ArticleSection";
+import { ExternalLink } from "../../../article/ExternalLink";
 import { PageLink } from "../../../article/PageLink";
 import { Prose } from "../../../article/Prose";
 import { ProseList } from "../../../article/ProseList";
@@ -47,6 +49,10 @@ export default function AboutPage(): React.ReactElement {
 			<ArticleSection title={t("about.site.title")}>
 				<Prose text={t("about.site.version", version)} />
 				<Prose text={t("about.site.live")} />
+				<p className="text-on-surface leading-relaxed">
+					{t("about.site.together")}{" "}
+					<ExternalLink href={demoUrl()}>{t("about.site.demo")}</ExternalLink>
+				</p>
 				<ArticleLinks
 					links={[
 						{ to: "/verstat/start", label: t("about.site.start") },

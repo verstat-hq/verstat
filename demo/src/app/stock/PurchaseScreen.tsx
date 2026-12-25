@@ -13,9 +13,9 @@ import {
 } from "@verstat/ui";
 import { CircleCheck, Info, Send } from "@verstat/ui/icons";
 import { useMemo, useState } from "react";
-import { alertVariant, LOOK } from "#kit-look";
 import { useWorkshop } from "../data/store";
 import { useTexts } from "../data/texts";
+import { LOOK } from "../look";
 import { PageHeader } from "../shell/PageHeader";
 
 /** What to order: everything under its minimum, with the numbers a person can change. */
@@ -56,12 +56,12 @@ export function PurchaseScreen(): React.ReactElement {
 		<div className="flex max-w-3xl flex-col gap-4">
 			<PageHeader title={t("purchaseTitle")} summary={t("purchaseHint")} />
 			{sent > 0 ? (
-				<Alert variant={alertVariant("success")} icon={<CircleCheck className="size-4" />}>
+				<Alert variant="success" icon={<CircleCheck className="size-4" />}>
 					<AlertTitle>{t("sentTitle", { count: sent })}</AlertTitle>
 					<AlertDescription>{t("sentText")}</AlertDescription>
 				</Alert>
 			) : (
-				<Alert variant={alertVariant("info")} icon={<Info className="size-4" />}>
+				<Alert variant="info" icon={<Info className="size-4" />}>
 					<AlertDescription>{t("deliveryDay")}</AlertDescription>
 				</Alert>
 			)}
@@ -127,7 +127,7 @@ export function PurchaseScreen(): React.ReactElement {
 				)}
 			</section>
 			{needed.length > 0 && (
-				<Card variant={LOOK.card} className="flex flex-wrap items-center justify-between gap-3">
+				<Card className="flex flex-wrap items-center justify-between gap-3">
 					<div>
 						<p className={LOOK.caption}>{t("toPay")}</p>
 						<p className={LOOK.figure}>{texts.sum(total)}</p>

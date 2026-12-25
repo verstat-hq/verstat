@@ -1,7 +1,7 @@
 ---
 type: guide
 description: When a task that changes what a @verstat package publishes is finished — seven points, from its own defects fixed and a changeset that tells the outcome, through what it breaks and a rehearsed update, to the report — what falls away for a small change, and how the gate asks every commit for its changeset. Read before changing anything in packages/, when the gate asks for a changeset, and before reporting such a task as done.
-related: [docs/releasing.md, docs/git.md, docs/packaging.md, docs/kit/making-a-component.md, docs/decisions/0059-finished-whole.md, packages/method/docs/rules/work-report.md, packages/method/docs/rules/task-scope.md]
+related: [docs/releasing.md, docs/git.md, docs/packaging.md, docs/kit/making-a-component.md, docs/decisions/0059-finished-whole.md, demo/README.md, packages/method/docs/rules/work-report.md, packages/method/docs/rules/task-scope.md]
 ---
 
 # Finishing a task that changes a package
@@ -13,7 +13,7 @@ A release doesn't follow every task: changes gather on `main`, and the user deci
 1. **No known defect of its own is left.** What you made in this task and know to be wrong, you fix in this task. Don't write it down as an exception, and don't turn it into a demand on the project, such as a picture of a certain format. If it can't be fixed, or the way to fix it is a choice, ask the user before the report, not in its last line. A problem you only noticed nearby is still named and left alone: `node_modules/@verstat/method/docs/rules/task-scope.md`.
 2. **The changeset tells the outcome.** It is written in the commit of the change, and updated in every commit that reworks it. A project sees the difference from the last release and none of the steps between, so the note describes what the release will give, not what the first commit gave: [how a changeset is written](releasing.md#a-changeset-with-every-published-change).
 3. **It is decided what the change breaks.** Compare with the last release, not with yesterday's `main`: `git diff v<version> -- packages/<name>`. Look at the exports; the props and their defaults; the types, also the names an application's own types come out with; the roles and the CSS; the look and the paddings; the peer dependencies; the checks, the settings, the templates and the procedures of the method. When an existing project has to change something, the change is breaking: its size follows [the rules of the release](releasing.md#breaking-changes), its note has the steps for the agent of a project, and your report says so now, not at the release.
-4. **Everything that describes it says the same:** the documents of the package, its `install.md`, the stand and the pages of the site, the checklist of manual testing, the decision.
+4. **Everything that describes it says the same:** the documents of the package, its `install.md`, the stand and the pages of the site, the demo of the kit ([keeping it up to date](../demo/README.md#keeping-it-up-to-date)), the checklist of manual testing, the decision.
 5. **The update is rehearsed,** when a project has something to do, or gets something new to call, to set or to follow: [the rehearsal](#the-rehearsal).
 6. **It is on `main`, and checked there.** The commit is pushed once the gate has passed; the workflows CI, Release and Site have passed on it; and the release pull request has its note in it.
 7. **The report says what the release will bring:** what changes for the projects, whether it breaks anything, what they will have to do, and that it waits for the next release. Don't propose a release after a task: when to release, the user decides.
@@ -27,7 +27,7 @@ The points are asked by what the change does, not by its size: one line can brea
 | A typo or a clearer wording that changes no meaning | 3 and 5; instead of 2, the reason in the message of the commit |
 | A refactoring that a project can't see | 5; instead of 2, the reason. Point 3 stays: the comparison is what shows that a project can't see it |
 | A fix after which a project has nothing to do | 5 |
-| Only tests, the site, the tools or the documents of this repository | 2, 3 and 5, and the release pull request in 6: no package changes |
+| Only tests, the site, the demo, the tools or the documents of this repository | 2, 3 and 5, and the release pull request in 6: no package changes |
 | A package that waits for its first publication | 2 and 5: [the first publication](releasing.md#the-first-publication-of-a-package) |
 
 ## The gate asks every commit

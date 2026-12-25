@@ -20,10 +20,10 @@ import {
 } from "@verstat/ui";
 import { PackageX, Search, Truck } from "@verstat/ui/icons";
 import { useMemo, useRef, useState } from "react";
-import { alertVariant, badgeTone, LOOK } from "#kit-look";
 import { useWorkshop } from "../data/store";
 import { useTexts } from "../data/texts";
 import type { Part } from "../data/types";
+import { LOOK } from "../look";
 import { go, patchParams, useRoute } from "../route";
 import { PageHeader } from "../shell/PageHeader";
 import { PartDialog } from "./PartDialog";
@@ -72,9 +72,7 @@ export function PartsScreen(): React.ReactElement {
 				key: "level",
 				header: t("levelLabel"),
 				width: 170,
-				render: (part) => (
-					<Badge label={t(`level.${levelOf(part)}`)} {...badgeTone(TONE[levelOf(part)])} />
-				),
+				render: (part) => <Badge label={t(`level.${levelOf(part)}`)} tone={TONE[levelOf(part)]} />,
 			},
 			{
 				key: "coming",
@@ -126,7 +124,7 @@ export function PartsScreen(): React.ReactElement {
 		</PageHeader>
 	);
 	const alert = gone.length > 0 && (
-		<Alert variant={alertVariant("error")} icon={<PackageX className="size-4" />}>
+		<Alert variant="error" icon={<PackageX className="size-4" />}>
 			<AlertTitle>{t("goneTitle", { count: gone.length })}</AlertTitle>
 			<AlertDescription className="flex flex-wrap items-center justify-between gap-2">
 				<span>{gone.map((part) => texts.part(part)).join(", ")}</span>
@@ -193,7 +191,7 @@ function PartCards({ parts }: { parts: readonly Part[] }): React.ReactElement {
 	const texts = useTexts();
 
 	return (
-		<ul className={cn("flex flex-col", LOOK.list)} style={{ gap: LOOK.listGap }}>
+		<ul className={cn("flex flex-col", LOOK.list)}>
 			{parts.map((part, index) => (
 				<li key={part.id}>
 					<Card
@@ -214,7 +212,7 @@ function PartCards({ parts }: { parts: readonly Part[] }): React.ReactElement {
 							<span className={LOOK.caption}>
 								{part.shelf} · {texts.sum(part.price)}
 							</span>
-							<Badge label={t(`level.${levelOf(part)}`)} {...badgeTone(TONE[levelOf(part)])} />
+							<Badge label={t(`level.${levelOf(part)}`)} tone={TONE[levelOf(part)]} />
 						</div>
 					</Card>
 				</li>

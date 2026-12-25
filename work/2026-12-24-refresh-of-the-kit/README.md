@@ -46,7 +46,7 @@ The kit is held against the approved page by building that page, and its working
 
 The defects seen while those of finding 3 were fixed are gone with the look: the label of a group of choices is its name for a screen reader; an open `BottomSheet` takes the focus; a search in `Select` no longer lays rows of different heights over one another.
 
-The test project, `demo/`, showed what the stands couldn't: the cards of a choice that covered the next field, a row of totals without its line over a pinned column, pale days of another month inside a period. That was of the look, and is fixed. What it met that is older than the look is left as it was, for the parts below:
+The test project, now the demo of the kit, `demo/`, showed what the stands couldn't: the cards of a choice that covered the next field, a row of totals without its line over a pinned column, pale days of another month inside a period. That was of the look, and is fixed. What it met that is older than the look is left as it was, for the parts below:
 
 - `Card.Media` takes `children` by its type and doesn't draw them.
 - `defaultTheme` of `ThemeProvider` wins over the theme a person has chosen, at every reload.
@@ -117,7 +117,7 @@ As the audit found them; what is fixed since is in "Where it stands".
    - [x] Windows: `Button` in `Modal`, `BottomSheet`, `PickerWrapper` and `PreviewActionBar`, the motion of what appears.
    - [x] The table: 36 px by default under a mouse, digits of one width in sums. The tones of a badge and a message.
    - [x] The navigation: the side panel, `aria-current`, the numbers on icons.
-   - [x] A test project on every component of the kit, with a switch between the kit of 0.2.0 and the new one: `demo/README.md`, [0068](../../docs/decisions/0068-test-project-on-the-kit.md).
+   - [x] A test project on every component of the kit, which compared the new look with that of 0.2.0 and then stayed as the demo of the kit, on the kit of the repository alone: `demo/README.md`, [0068](../../docs/decisions/0068-test-project-on-the-kit.md).
 4. **The missing components,** by what a screen needs first: a toast with an undo, a menu, an item of a list, a status with a name, an empty state, a skeleton, an avatar, a header of a page, a selection of rows.
 5. **The guidance for projects:** one document of the package on choosing and composing, for the questions of finding 8, and the few rules that every session has to know in the digest. It is written together with the parts above, as each settles its question.
 6. **The libraries under the kit.** `Select`, the menus and the segmented control are made by hand and lack a part of the keyboard; vaul has no maintainer. React Aria or Base UI is chosen by a prototype on an iPhone, a range of dates in a sheet with the keyboard open. It can wait until the parts above, unless a missing component needs it first.

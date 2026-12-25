@@ -18,7 +18,6 @@ import {
 import { CircleCheck } from "@verstat/ui/icons";
 import { type TimeString, toIsoDuration, toTimeString } from "@verstat/values";
 import { useState } from "react";
-import { alertVariant, LOOK } from "#kit-look";
 import { BRAND_NAME, nameBrand } from "../configure";
 import { PageHeader } from "../shell/PageHeader";
 
@@ -59,11 +58,11 @@ export function CompanyScreen(): React.ReactElement {
 				<Logo key={shownName} />
 			</PageHeader>
 			{isSaved && (
-				<Alert variant={alertVariant("success")} icon={<CircleCheck className="size-4" />}>
+				<Alert variant="success" icon={<CircleCheck className="size-4" />}>
 					<AlertDescription>{t("saved")}</AlertDescription>
 				</Alert>
 			)}
-			<Card variant={LOOK.card} padding="lg">
+			<Card padding="lg">
 				<div className="flex flex-col gap-6">
 					<FormSection title={t("contacts")} columns={2}>
 						<Input

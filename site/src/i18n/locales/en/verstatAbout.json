@@ -27,6 +27,8 @@
 			"title": "This site",
 			"version": "Each release has a site of its own. This one is the site of Verstat {{version}}: its commands of installation name that exact version, and the switcher at the top leads to the sites of the other versions.",
 			"live": "The site is itself an application on the kit: its frame is the shell of `@verstat/ui`, its texts are in the dictionaries of `@verstat/i18n`, and every component of the kit has its stand here, a page where it works live.",
+			"together": "How the components look together is seen in the demo, the application of a repair workshop built on every one of them:",
+			"demo": "open the demo",
 			"start": "Start a project — what the agent asks, and what it installs",
 			"method": "How the method works",
 			"kit": "The kit — its foundations and its components, live"

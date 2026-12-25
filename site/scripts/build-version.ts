@@ -2,10 +2,11 @@
 // into a build opens on any static host, with no rule of rewriting there. The paths in a copy are
 // relative to its depth, as the build doesn't know its address. `routes.json` lists the addresses:
 // another build reads it to tell whether it has the same page. `build.json` holds the name of the
-// build, its version or `next`: the publishing checks it, as a release gets its site once.
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+// build, its version or `next`: the publishing checks it, as a release gets its site once. The demo of
+// the kit, built from the same code, joins the build at `demo/`.
+import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import methodPackage from "../../packages/method/package.json" with { type: "json" };
-import { sitePaths } from "../src/app/structure.ts";
+import { DEMO_PATH, sitePaths } from "../src/app/structure.ts";
 
 const dist = new URL("../dist/", import.meta.url);
 const index = readFileSync(new URL("index.html", dist), "utf8");
@@ -19,7 +20,14 @@ for (const path of paths) {
 	writeFileSync(new URL("index.html", directory), copy);
 }
 
-writeFileSync(new URL("routes.json", dist), `${JSON.stringify(paths)}\n`);
+// The demo is an application of its own, and its build knows no address either. It fails here when it
+// isn't built: a site without it would have links that lead nowhere.
+cpSync(new URL("../../demo/dist/", import.meta.url), new URL(`.${DEMO_PATH}/`, dist), {
+	recursive: true,
+});
+
+// The demo is listed too: an address without a version finds the page of the latest release by it.
+writeFileSync(new URL("routes.json", dist), `${JSON.stringify([...paths, DEMO_PATH])}\n`);
 
 // The same as BUILD_NAME of src/app/site.ts, which Vite builds into the code.
 const name = process.env.VITE_SITE_CHANNEL === "release" ? methodPackage.version : "next";

@@ -9,8 +9,7 @@
 		"declaration": true,
 		"resolveJsonModule": true,
 		"allowImportingTsExtensions": true,
-		"exactOptionalPropertyTypes": false,
-		"paths": { "#kit-look": ["./src/kit-look.ts"] }
+		"exactOptionalPropertyTypes": false
 	},
 	"include": ["src", "vite.config.ts"]
 }

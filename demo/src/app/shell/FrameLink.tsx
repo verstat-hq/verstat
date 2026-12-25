@@ -1,19 +1,25 @@
 import { useTranslation } from "@verstat/i18n";
 import { useTheme } from "@verstat/ui";
 import { useEffect, useRef } from "react";
-import { applyBrand } from "#kit-look";
 import { type FrameState, onSet, report } from "../bridge";
 import { useHash } from "../route";
 
+/** The color of a product: the kit derives the palette of both themes from it. */
+function applyBrand(color: string | null): void {
+	const root = document.documentElement;
+	if (color) root.style.setProperty("--md-brand", color);
+	else root.style.removeProperty("--md-brand");
+}
+
 /**
- * Keeps this application and the frame around it alike: takes the theme, the language, the color and
- * the screen from the frame, and tells it what a person has changed here. Without a frame it is silent.
+ * Keeps this application and the page around it alike: takes the theme, the language, the color and
+ * the screen from the page, and tells it what a person has changed here. Without a frame it is silent.
  */
 export function FrameLink(): null {
 	const { theme, setTheme } = useTheme();
 	const { i18n } = useTranslation();
 	const hash = useHash();
-	const language = i18n.language;
+	const language = i18n.resolvedLanguage ?? i18n.language;
 	// What the frame has said last: only a difference from it is news.
 	const known = useRef<Partial<FrameState>>({});
 
@@ -22,7 +28,7 @@ export function FrameLink(): null {
 			known.current = state;
 			setTheme(state.theme);
 			applyBrand(state.brand);
-			if (state.language !== i18n.language) void i18n.changeLanguage(state.language);
+			if (state.language !== i18n.resolvedLanguage) void i18n.changeLanguage(state.language);
 			if (state.hash !== window.location.hash) window.location.hash = state.hash;
 		});
 		report({ ready: true, state: {} });

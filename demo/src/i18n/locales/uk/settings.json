@@ -93,10 +93,6 @@
 	"version": "Версія",
 	"checkUpdate": "Перевірити оновлення",
 	"kit": "Набір",
-	"kitName": {
-		"new": "новий",
-		"old": "0.2.0"
-	},
 	"window": "Вікно",
 	"deviceName": "Пристрій",
 	"deviceType": {

@@ -12,4 +12,6 @@ What a project needs of the kit ships with the package: its documents are in `pa
 - `making-a-component.md` — how a component of the kit is made: the boundary by the four questions, the prohibitions, the folders, the steps, a sample component, and its document, checklist and stand.
 - `stands.md` — where the stands are, the tabs of the groups of the kit on the framework's site in `site/`; how to open one; and that a component and its stand change in one commit.
 
+The demo, where every component of the kit is at work in one application, is in `demo/`, and changes with the kit too: [the demo](../../demo/README.md).
+
 Run a component's checklist after a change of its behavior or its layout, and write in the report which cases passed, on which device and browser.

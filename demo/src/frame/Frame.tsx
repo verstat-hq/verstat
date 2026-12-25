@@ -10,11 +10,10 @@ import {
 } from "@verstat/ui";
 import { Monitor, Moon, Palette, Smartphone, Sun } from "@verstat/ui/icons";
 import { useEffect, useMemo, useState } from "react";
+import { BUILD_NAME } from "../build";
 import { Stage } from "./Stage";
-import { useApps } from "./use-apps";
+import { useApp } from "./use-app";
 
-/** What is seen: one of the kits, or both, with a curtain between them. */
-export type View = "old" | "new" | "curtain";
 export type Device = "computer" | "phone";
 
 /** Sample colors of a product: data, not a look. The yellow one is too light for a white text. */
@@ -29,35 +28,29 @@ const BRANDS = [
 	"#334155",
 ];
 
-/** The page around the two applications: which kit is seen, on what, and in what color. */
+/** The page around the application: which build it is of, on what it is seen, and in what color. */
 export function Frame(): React.ReactElement {
 	const { t, i18n } = useTranslation("frame");
 	const { theme, setTheme } = useTheme();
 	const isPhone = useLayoutMode() === "mobile";
-	const [view, setView] = useState<View>("new");
 	const [device, setDevice] = useState<Device>("computer");
 	const settings = useOverlayState();
-	const { state, change, refOf } = useApps({
+	const { state, change, frame } = useApp({
 		theme,
-		language: i18n.language,
+		language: i18n.resolvedLanguage ?? i18n.language,
 		brand: null,
 		hash: "#/orders",
 	});
 
-	// The bar follows the applications: the theme and the language can be changed in them too.
+	// The bar follows the application: the theme and the language can be changed in it too.
 	useEffect(() => setTheme(state.theme), [state.theme, setTheme]);
 	useEffect(() => {
-		if (i18n.language !== state.language) void i18n.changeLanguage(state.language);
-		document.documentElement.lang = state.language;
+		if (i18n.resolvedLanguage !== state.language) void i18n.changeLanguage(state.language);
 	}, [state.language, i18n]);
 	useEffect(() => {
 		document.title = t("title");
 	}, [t]);
 
-	const views = useMemo(
-		() => (["old", "new", "curtain"] as const).map((value) => ({ value, label: t(value) })),
-		[t],
-	);
 	const devices = useMemo(
 		() => [
 			{ value: "computer", label: t("computer"), icon: Monitor },
@@ -78,21 +71,13 @@ export function Frame(): React.ReactElement {
 			onChange={(brand) => change({ brand })}
 		/>
 	);
-	const themeButton = (
-		<IconButton
-			size={isPhone ? "md" : "sm"}
-			icon={isDark ? Sun : Moon}
-			label={isDark ? t("light") : t("dark")}
-			onClick={() => change({ theme: isDark ? "light" : "dark" })}
-		/>
-	);
 
 	return (
 		<div className="flex h-dvh flex-col bg-ground">
 			<header className="flex shrink-0 items-center gap-3 border-outline-variant border-b bg-ground px-3 py-1.5">
-				<nav aria-label={t("kit")} className="min-w-0">
-					<SegmentedControl items={views} value={view} onChange={setView} size="sm" />
-				</nav>
+				<p className="min-w-0 truncate text-body text-on-surface-variant">
+					<span className="font-semibold text-on-surface">@verstat/ui</span> {BUILD_NAME}
+				</p>
 				{!isPhone && (
 					<SegmentedControl items={devices} value={device} onChange={setDevice} size="sm" />
 				)}
@@ -104,10 +89,15 @@ export function Frame(): React.ReactElement {
 							{color}
 						</div>
 					)}
-					{themeButton}
+					<IconButton
+						size={isPhone ? "md" : "sm"}
+						icon={isDark ? Sun : Moon}
+						label={isDark ? t("light") : t("dark")}
+						onClick={() => change({ theme: isDark ? "light" : "dark" })}
+					/>
 				</div>
 			</header>
-			<Stage view={view} device={isPhone ? "computer" : device} hash={state.hash} refOf={refOf} />
+			<Stage device={isPhone ? "computer" : device} hash={state.hash} frame={frame} />
 			{settings.canRender && (
 				<BottomSheet
 					open={settings.isActive}

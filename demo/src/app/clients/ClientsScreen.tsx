@@ -15,10 +15,10 @@ import {
 } from "@verstat/ui";
 import { Building2, Phone, Search, UserPlus } from "@verstat/ui/icons";
 import { useMemo, useState } from "react";
-import { badgeTone, LOOK } from "#kit-look";
 import { useWorkshop } from "../data/store";
 import { useTexts } from "../data/texts";
 import type { Client } from "../data/types";
+import { LOOK } from "../look";
 import { MoveDialog } from "../orders/MoveDialog";
 import { OrderPreview } from "../orders/OrderPreview";
 import { patchParams, useRoute } from "../route";
@@ -127,8 +127,8 @@ function Avatar({ row }: { row: Row }): React.ReactElement {
 
 function Marks({ row }: { row: Row }): React.ReactElement | null {
 	const { t } = useTranslation("clients");
-	if (row.kind === "business") return <Badge label={t("business")} {...badgeTone("info")} />;
-	if (row.orders >= REGULAR) return <Badge label={t("regular")} {...badgeTone("success")} />;
+	if (row.kind === "business") return <Badge label={t("business")} tone="info" />;
+	if (row.orders >= REGULAR) return <Badge label={t("regular")} tone="success" />;
 	return null;
 }
 
@@ -141,12 +141,7 @@ function ClientCards({ rows }: { rows: Row[] }): React.ReactElement {
 		<ul className="grid grid-cols-[repeat(auto-fill,minmax(17rem,1fr))] gap-3">
 			{rows.map((row) => (
 				<li key={row.id}>
-					<Card
-						variant={LOOK.card}
-						interactive
-						className="h-full"
-						onClick={() => patchParams({ client: row.id })}
-					>
+					<Card interactive className="h-full" onClick={() => patchParams({ client: row.id })}>
 						<Card.Header
 							title={row.title}
 							subtitle={texts.address(row)}
@@ -190,7 +185,6 @@ function PhoneClients({ rows }: { rows: Row[] }): React.ReactElement {
 				rows={rows}
 				rowKey="id"
 				rowHeight={68}
-				gap={LOOK.listGap}
 				groups={groups}
 				renderGroupHeader={(group) => group.header}
 				emptyText={t("nobody")}

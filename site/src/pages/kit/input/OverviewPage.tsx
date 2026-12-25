@@ -24,6 +24,7 @@ import { useMemo } from "react";
 import { navKeys } from "../../../app/nav";
 import { InlineText } from "../../../article/InlineText";
 import { PageLink } from "../../../article/PageLink";
+import { DemoNote } from "../../../showcase/DemoNote";
 
 interface ControlItem {
 	/** The tab of the stand in this group; the name of the component is the label of the tab. */
@@ -146,6 +147,7 @@ export default function OverviewPage(): React.ReactElement {
 				<p className="text-sm text-on-surface-variant max-w-2xl">
 					<InlineText text={t("overview.lead")} />
 				</p>
+				<DemoNote />
 			</div>
 
 			<div className="space-y-8">

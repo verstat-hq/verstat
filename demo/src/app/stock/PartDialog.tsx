@@ -2,10 +2,10 @@ import { useTranslation } from "@verstat/i18n";
 import { Alert, AlertDescription, cn, DialogShell, NumberInput, Slider } from "@verstat/ui";
 import { CircleCheck, TriangleAlert } from "@verstat/ui/icons";
 import { useState } from "react";
-import { alertVariant, LOOK } from "#kit-look";
 import { useWorkshop } from "../data/store";
 import { useTexts } from "../data/texts";
 import type { Part } from "../data/types";
+import { LOOK } from "../look";
 import { useRouteWindow } from "../route";
 
 /** How many of a part there are and how few is too few, by `part=<id>` in the address. */
@@ -78,7 +78,7 @@ function OpenDialog({ part, open, onClose, onExited }: OpenDialogProps): React.R
 					showValue
 				/>
 				<Alert
-					variant={alertVariant(isLow ? "warning" : "success")}
+					variant={isLow ? "warning" : "success"}
 					icon={isLow ? <TriangleAlert className="size-4" /> : <CircleCheck className="size-4" />}
 				>
 					<AlertDescription>

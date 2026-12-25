@@ -8,11 +8,11 @@ import {
 	zonedWallTimeToUtc,
 } from "@verstat/values";
 import { useState } from "react";
-import { LOOK } from "#kit-look";
 import { TIME_ZONE, timeOf } from "../data/generate";
 import { useWorkshop } from "../data/store";
 import { useTexts } from "../data/texts";
 import type { Order } from "../data/types";
+import { LOOK } from "../look";
 import { useRouteWindow } from "../route";
 
 /** Another day, time or length for a visit, by `move=<number>` in the address. */
