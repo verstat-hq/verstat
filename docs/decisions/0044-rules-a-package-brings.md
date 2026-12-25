@@ -1,9 +1,9 @@
 ---
 type: decision
-description: A package that requires a way of working brings it into a project in four parts — the digest of its rules, AGENTS.md, which every session of the project imports; the full text of the rules in its documents; the details of a check where a machine can hold a rule; and the steps of installation that import the digest and turn the check on — with only what the agent of a project does or doesn't do in its product, and what holds in any project, in the digest; and what the digests of i18n, ui, values and contract say. Read before giving a package rules, or changing the digest of i18n, ui, values or contract.
+description: A package that requires a way of working brings it into a project in four parts — the digest of its rules, AGENTS.md, which every session of the project imports; the full text of the rules in its documents; the details of a check where a machine can hold a rule; and the steps of installation that import the digest and turn the check on — with only what the agent of a project does or doesn't do in its product, and what holds in any project, in the digest; and what the digests of i18n, ui, values, contract and api-client say. Read before giving a package rules, or changing the digest of one of them.
 status: accepted
 date: 2026-12-22
-related: [docs/decisions/0007-connecting-a-project.md, docs/decisions/0011-checks-and-the-gate-in-the-method.md, docs/decisions/0033-checks-as-parts.md, docs/decisions/0038-react-i18next.md, docs/decisions/0040-moving-values-and-i18n.md, docs/decisions/0043-package-boundaries.md, docs/decisions/0065-moving-the-contract.md, docs/packaging.md, docs/writing-rules.md]
+related: [docs/decisions/0007-connecting-a-project.md, docs/decisions/0011-checks-and-the-gate-in-the-method.md, docs/decisions/0033-checks-as-parts.md, docs/decisions/0038-react-i18next.md, docs/decisions/0040-moving-values-and-i18n.md, docs/decisions/0043-package-boundaries.md, docs/decisions/0065-moving-the-contract.md, docs/decisions/0066-data-of-a-front-end.md, docs/packaging.md, docs/writing-rules.md]
 ---
 
 # 0044. A package brings its rules: a digest, their full text, a check, and the steps that connect them
@@ -43,13 +43,14 @@ What the digests say:
 - **ui:** colors are written only by the semantic roles of the kit, with no hex, no `rgb()` and no raw palette of Tailwind; radii only by their roles. The full text is in the document of the kit, `ui.md`, with every role of its CSS — the 35 roles of color, the 12 colors of charts, the 4 radii, the 5 shadows, the curves of motion and the font — which is also the reference a product needs for its palette. The icons need no rule: the root of the kit doesn't export them.
 - **values:** a date for a person is shown in the tenant's time zone, not the device's. Its check is the plugin of Biome that the package already gives, described in the full text; the digest doesn't name it, since the message of the plugin says what to write instead.
 - **contract:** four rules, each on a mistake that no compiler catches. An entity is described once, by a model, and the checks and the types of its creation, its change and its answer are taken from it, or the server and the form drift apart. A field that the server changes, and not a person in a form, is declared in `managed` and not in `fields`, or an ordinary change of the record could replace it. A secret or an internal column doesn't go into a model at all: a model is the public contract of the API, and what is in it reaches the front end. An error is a code and not a phrase, and its text comes from a dictionary: a phrase in `.refine()` never reaches the screen, since the formatter puts `CUSTOM_VALIDATION_ERROR` instead of it. What the digest leaves to the documents: a natural key only on a field whose uniqueness the database holds, and one list of the names of the collections. A rule that a field not everybody may see is closed by `restricted`, and not hidden on a screen, waits for the package of the server, which puts the mask on: without it the declaration gives nothing.
+- **api-client:** four rules, on what neither the types nor a test of a project catch. A screen takes its data by the hook of the entity, and never from a repository, an `ApiModule` or the client: past the hook nothing cancels a reading, reports its error or clears it when the owner changes. The list is read again by whoever shows it, and the answer to a saving isn't put into it by hand. The result of a creation, a change and a deletion is checked: they don't throw. A foreign API is translated by its client alone. What the digest leaves to the documents: to go on with what a method returned and not with the state, and to build a method of one's own on the runners of the package, with its signal handed on.
 
 Not chosen: an installation that copies the rules into the project's own rules.
 
 ## Consequences
 
-- A project that installs i18n, ui, values or contract imports their digests, and `verstat check` requires the imports; the agent reads them at the start of every session, within `startup.maxCharacters`.
-- This repository installs its packages from the workspace, so its root `AGENTS.md` imports the four digests too.
+- A project that installs i18n, ui, values, contract or api-client imports their digests, and `verstat check` requires the imports; the agent reads them at the start of every session, within `startup.maxCharacters`.
+- This repository installs its packages from the workspace, so its root `AGENTS.md` imports the five digests too.
 - Until the check of translations comes, the digest of i18n is a rule without a check.
 - The rule of the kit has no check: none was decided.
 
@@ -57,3 +58,4 @@ Not chosen: an installation that copies the rules into the project's own rules.
 
 - 2026-12-22: the maintainer added the rules of keys to the digest of i18n, as the agent recommended: they say how the agent of a project writes keys in its product, and hold in any project. Until then the digest of i18n had the three rules of text alone.
 - 2026-12-25: the maintainer accepted the rules of contract, which moved here that day ([0065](0065-moving-the-contract.md)): three at first, and then the one of secrets, as the agent recommended. The one of `restricted` was put off.
+- 2026-12-25: the maintainer accepted the four rules of api-client, which moved here that day ([0066](0066-data-of-a-front-end.md)), out of six that the agent named: the two others stay in its documents.

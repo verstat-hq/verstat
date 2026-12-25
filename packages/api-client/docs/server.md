@@ -43,7 +43,7 @@ The order in which files are loaded doesn't matter: a collection takes the clien
 
 ## A foreign API
 
-An API that you don't control answers in its own way. A class of the project with the interface `ApiClient` — `get`, `query`, `post`, `patch`, `del` — translates everything in which it differs, and nothing above the client changes: the models, the repositories, the hooks and the screens are the same as with a server of your own.
+An API that you don't control answers in its own way. A class of the project with the interface `ApiClient` — `get`, `query`, `post`, `patch`, `del` — translates everything in which it differs, and nothing above the client changes: the models, the repositories, the hooks and the screens are the same as with a server of your own. Translate none of it there: every place above the client that knows the API is foreign is one more to find when that API changes.
 
 | What is foreign | What the client does |
 |---|---|
