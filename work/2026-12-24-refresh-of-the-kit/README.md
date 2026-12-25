@@ -71,7 +71,7 @@ The sections are the rows of [the look of the kit](../../docs/research/look-of-t
 | 9. Focus | approved, 2026-12-25: one outline for everything, 2 px of the main color; with a gap of 2 px around what stands by itself, on the border of a field, inwards in rows, segments and items; red in a field with an error |
 | 10. Disabled | approved, 2026-12-25: what is pressed fades, to .45 and once; words and values stay readable, with a contrast of 4.5 or more, the value of a field on a grey ground without a border; what is checked stays checked; the cursor is `not-allowed`, now in [rule 11](../../docs/kit/making-a-component.md#the-prohibitions) |
 | 11. Floating panels | approved, 2026-12-25: one panel, one row and one way to appear for every menu, the list of `Select` among them; the chosen row has a check and no fill; a sheet on a phone, as before. With their notes on `Select`: a line of search over the rows, rows of two and three lines, and icons. So a long name wraps to two lines, with a caption of one under it, instead of being cut; the icon and the check stand at the first line. An icon of an item is a new property of `Select`, for the code. They said they may come back to it |
-| 12. Repeats | waits |
+| 12. Repeats | approved, 2026-12-25: one track of segments as high as a control, its chosen segment lighter than the track in the dark theme too; one quiet number by a name, and a number on an icon red only where it calls to look; the buttons of windows and pickers are `Button`. At their word it is a rule for the whole kit as well: a component is built of the parts the kit has, [rule 12](../../docs/kit/making-a-component.md#the-prohibitions) |
 | 13. Motion | waits |
 | 14. Font | waits |
 | 15. The model | waits |
