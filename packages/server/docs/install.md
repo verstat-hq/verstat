@@ -1,6 +1,6 @@
 ---
 type: guide
-description: How the agent adds @verstat/server to a project — the package at the exact version of the project's other Verstat packages, with @verstat/contract, @verstat/values, Hono, Drizzle and zod, the driver of PostgreSQL, the questions to ask before — who signs in, whose the records are, where the database is — the first migration and the first entity, and how to check that it works. Read when the user asks to make a server on Verstat, or to add the base of a server to a project.
+description: How the agent adds @verstat/server to a project — the package at the exact version of the project's other Verstat packages, with @verstat/contract, @verstat/values, Hono, Drizzle and zod, the driver of PostgreSQL, the import of the digest of its rules, the questions to ask before — who signs in, whose the records are, where the database is — the first migration and the first entity, and how to check that it works. Read when the user asks to make a server on Verstat, or to add the base of a server to a project.
 related: [node_modules/@verstat/server/docs/server.md, node_modules/@verstat/server/docs/api.md, node_modules/@verstat/server/docs/owner.md, node_modules/@verstat/server/docs/migrations.md, node_modules/@verstat/server/docs/testing.md, node_modules/@verstat/contract/docs/install.md]
 ---
 
@@ -24,6 +24,7 @@ Ask the user, in one message and with your recommendations, what the project doe
 4. Add the driver of PostgreSQL: `pnpm add pg@8`, and its types, `pnpm add --save-dev @types/pg`. The package itself takes `pg` only in the stand for tests; a server on another driver of Drizzle for PostgreSQL needs it there alone.
 5. Add the runtime of Hono, such as `@hono/node-server` for Node.js. The package doesn't choose it.
 6. The package is ES modules with their types. TypeScript finds them with `"moduleResolution": "bundler"` or `"nodenext"` in the project's `tsconfig.json`, and `"strict": true` is needed for the types of the models. Set `"skipLibCheck": true`: the declarations of Drizzle name the drivers of every database it knows, and don't compile without them.
+7. Import the digest of its rules into the project's `AGENTS.md`: the line `@node_modules/@verstat/server/AGENTS.md`, on a line of its own, outside code spans and code blocks, next to the import of the digest of `@verstat/method`. Every session of the project then reads how a server is put together and how its records are kept apart; where `@verstat/method` is installed, `verstat check` fails without the line.
 
 ## 3. The setup
 

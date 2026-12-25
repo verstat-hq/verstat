@@ -35,6 +35,7 @@ Give your agent a link to the Verstat repository and ask it to add the base of a
 ## Contents
 
 - `dist/` — the code, ES modules with their types.
+- `AGENTS.md` — the digest of its rules, which a project imports into every session of its agent.
 - `docs/server.md` — what the package gives, and an entity written whole; `docs/api.md` — the frame of an API; `docs/owner.md` — whose the records are; `docs/repository-and-service.md` — the operations, the filters, the hooks and a unit of work; `docs/access.md` — permissions and masks; `docs/columns.md` — the columns; `docs/migrations.md` — the migrations; `docs/errors.md` — the errors; `docs/testing.md` — tests on a real database; `docs/install.md` — how the agent installs it; `docs/upgrades/` — the upgrade note of every version.
 - `docs/MAP.md` — the map of the package's documents.
 
