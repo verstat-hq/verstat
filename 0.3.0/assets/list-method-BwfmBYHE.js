@@ -1,0 +1,1 @@
+import{i as e}from"./service-model-BIncqzcD.js";function t(t){let n=t.sync.kind;switch(n){case e.Catalog:case e.Child:return`GET`;case e.Mutable:case e.None:return`QUERY`;default:throw Error(`Unknown sync kind: ${String(n)}`)}}export{t};
