@@ -45,7 +45,7 @@ Each layer knows only the one below it. A screen calls the hook of an entity, an
 | The types derived from a model | `InferEntity`, `InferCreate`, `InferPatch`, `InferQuery`, `ListIds`, `ItemIds` |
 | The repository | `BaseRepository`, `RepositoryOptions`, `RepositoryRequestOptions`, `EntityMapper`, `COMPUTED_KEY`, `Computed` |
 | The hook of a collection | `useEntity`, `UseEntityOptions`, `UseEntityResult` |
-| The hooks for a method of your own | `useReadRunner`, `ReadRunner`, `useMutationRunner`, `MutationRunner`, `MutationFlags`, `MutationKind` |
+| The hooks for a method of your own | `useReadRunner`, `ReadRunner`, `useMutationRunner`, `MutationRunner`, `MutationFlags`, `MutationKind`, `useResetOnKeyChange` |
 | Errors | `ApiError`, `normalizeApiError`, `toFieldErrors`, `reportApiError`, `ApiErrorHandler`, `ApiErrorReport`, `DataOperation` |
 | A reason to read again | `DataKeyProvider`, `DataKeyProviderProps`, `useDataKey` |
 

@@ -193,4 +193,4 @@ export async function readTurnover(companyId: string, month: string, signal: Abo
 }
 ```
 
-`useReadRunner` gives it the flags, the cancelling and the channel of errors: `node_modules/@verstat/api-client/docs/methods.md`.
+`useReadRunner` gives it the flags, the cancelling and the channel of errors, and `useResetOnKeyChange` clears it for another company: `node_modules/@verstat/api-client/docs/methods.md`.

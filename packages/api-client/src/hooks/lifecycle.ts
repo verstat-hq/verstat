@@ -18,7 +18,8 @@ import { type ApiError, normalizeApiError, reportApiError, toFieldErrors } from 
 //
 // Both are public, for a method of an entity that isn't one of the usual ones. A hook of the project
 // takes one of them, and the method gets the same flags, the same cancelling and the same channel of
-// errors as the rest. Otherwise every such method would invent a state of loading of its own.
+// errors as the rest. Otherwise every such method would invent a state of loading of its own. With
+// them goes `useResetOnKeyChange`, below: the data of one owner are never drawn under another.
 
 /** What was read, for the channel of errors. `custom` is a method beside the usual ones. */
 type ReadOperation = "list" | "item" | "custom";
@@ -209,7 +210,12 @@ export function useMutationRunner(collection: CollectionName): MutationRunner {
  * old data under the new address would be drawn, and an effect that fills a form in would take the
  * former record.
  *
- * @param reset May only call the setters of the same component.
+ * Public, as the runners are: `useEntity` resets its own records alone, and what a method of a
+ * project has read is reset by the hook that holds it.
+ *
+ * @param key The address as a string: whose the data are, and of which parent.
+ * @param reset It runs in the middle of a render, so it may only call the setters of the same
+ *   component: `reset` of the runners taken there, and nothing outside.
  */
 export function useResetOnKeyChange(key: string | null, reset: () => void): void {
 	const [prevKey, setPrevKey] = useState(key);

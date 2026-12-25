@@ -76,7 +76,7 @@ A person goes from one company to another without leaving the screen. The hooks 
 - a reading on its way is cancelled;
 - the methods get new references, and the effect of the screen that has `getList` among its dependencies reads again.
 
-So a screen does nothing for it. A method of your own needs one line: `node_modules/@verstat/api-client/docs/methods.md`. A component that loads without a hook of an entity takes `useDataKey`: `node_modules/@verstat/api-client/docs/reading-and-saving.md`.
+So a screen does nothing for it. A method of your own needs `useResetOnKeyChange`: `node_modules/@verstat/api-client/docs/methods.md`. A component that loads without a hook of an entity takes `useDataKey`: `node_modules/@verstat/api-client/docs/reading-and-saving.md`.
 
 ## The data of another owner
 

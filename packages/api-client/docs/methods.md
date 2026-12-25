@@ -75,9 +75,9 @@ export const ordersRepository = new OrdersRepository(new OrdersApi(orderModel, c
 `useReadRunner` for a method that reads, `useMutationRunner` for one that writes. They give the flags, the cancelling and the channel of errors that the usual methods have, so don't keep a `useState` of loading beside them.
 
 ```ts
-import { useEntity, useMutationRunner, useReadRunner } from "@verstat/api-client";
+import { useEntity, useMutationRunner, useReadRunner, useResetOnKeyChange } from "@verstat/api-client";
 import { Collection } from "@acme/domain";
-import { useCallback, useEffect } from "react";
+import { useCallback } from "react";
 
 const NO_TOTALS: OrderTotals = {};
 
@@ -87,8 +87,6 @@ export function useOrders() {
 
 	const totals = useReadRunner<OrderTotals>(NO_TOTALS, Collection.Orders, "custom");
 	const { run: runTotals, reset: resetTotals } = totals;
-	// biome-ignore lint/correctness/useExhaustiveDependencies: another company, other totals
-	useEffect(() => resetTotals, [companyId, resetTotals]);
 
 	const getTotals = useCallback(
 		async (customerIds: string[]) =>
@@ -99,7 +97,7 @@ export function useOrders() {
 	);
 
 	const sending = useMutationRunner(Collection.Orders);
-	const { run: runSending } = sending;
+	const { run: runSending, reset: resetSending } = sending;
 
 	const send = useCallback(
 		async (orderId: string) =>
@@ -108,6 +106,12 @@ export function useOrders() {
 				: null,
 		[companyId, runSending],
 	);
+
+	// another company, other totals
+	useResetOnKeyChange(companyId ?? null, () => {
+		resetTotals();
+		resetSending();
+	});
 
 	return {
 		...base,
@@ -123,7 +127,7 @@ export function useOrders() {
 - **`run` of a reading** gives the signal, returns the result and puts it into `data`; a newer call cancels the one before it. `null` means that it failed or was cancelled.
 - **`run` of a writing** always resolves: `null` means a failure, and the reason is in `error` and in the channel. Its first argument is the flag it raises. Choose it by the meaning, and not by the method of HTTP: to send an order is an `update`.
 - **Don't take `useReadRunner` for a writing.** It cancels the one before it, and tells the channel that a reading has failed.
-- **Clear a reading of your own when the owner changes,** by the effect above: `useEntity` does it for its own records alone.
+- **Clear what you hold when the owner changes,** by `useResetOnKeyChange`: `useEntity` does it for its own records alone. It clears during the render, so the totals of one company are never drawn under another, and a reading on its way is cancelled. An effect would be a frame late. The key is a string: when the method belongs to a parent too, put both into it, such as `` `${companyId}/${orderId}` ``.
 - **Wrap the method into `useCallback`,** or an effect that depends on it never stops.
 - The screen puts the result together with the records by their `id`, `totals[order.customerId]`, and reads again after a writing, as after any other.
 
