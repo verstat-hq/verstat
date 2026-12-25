@@ -22,7 +22,6 @@ import {
 } from "@verstat/ui";
 import { Bell, Pencil, Star, Trash2 } from "@verstat/ui/icons";
 import { useState } from "react";
-import { LOOK } from "#kit-look";
 import { PageHeader } from "../shell/PageHeader";
 
 const EFFECTS: readonly PressEffect[] = ["wave", "fill", "squeeze"];
@@ -49,7 +48,7 @@ export function LookScreen(): React.ReactElement {
 		<div className="flex max-w-4xl flex-col gap-4">
 			<PageHeader title={t("lookTitle")} summary={t("lookHint")} />
 			<div className="grid items-start gap-4 lg:grid-cols-2">
-				<Card variant={LOOK.card} padding="lg">
+				<Card padding="lg">
 					<FormSection title={t("themeAndLanguage")}>
 						<div className="flex items-center justify-between gap-3">
 							<Logo size="lg" />
@@ -67,7 +66,7 @@ export function LookScreen(): React.ReactElement {
 						/>
 					</FormSection>
 				</Card>
-				<Card variant={LOOK.card} padding="lg">
+				<Card padding="lg">
 					<FormSection title={t("press")} description={t("pressHint")}>
 						<SegmentedControl
 							label={t("effectLabel")}
@@ -94,7 +93,7 @@ export function LookScreen(): React.ReactElement {
 					</FormSection>
 				</Card>
 			</div>
-			<Card variant={LOOK.card} padding="lg">
+			<Card padding="lg">
 				<FormSection title={t("sizes")} description={t("sizesHint")}>
 					{/* Each choice is of the size it names; a RadioGroup has one size for all of them. */}
 					<div

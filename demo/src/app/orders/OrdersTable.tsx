@@ -9,12 +9,12 @@ import {
 	SlidersHorizontal,
 } from "@verstat/ui/icons";
 import { useCallback, useMemo, useState } from "react";
-import { LOOK } from "#kit-look";
 import { timeOf } from "../data/generate";
 import { StatusBadge } from "../data/StatusBadge";
 import { useWorkshop } from "../data/store";
 import { useTexts } from "../data/texts";
 import type { Order } from "../data/types";
+import { LOOK } from "../look";
 import { patchParams, useRoute } from "../route";
 import { ColorDot } from "../shell/ColorDot";
 import { download } from "./export";

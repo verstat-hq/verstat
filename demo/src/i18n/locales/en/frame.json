@@ -1,9 +1,6 @@
 {
-	"title": "The Verstat kit: the old look and the new one",
-	"kit": "Kit",
-	"old": "Old",
-	"new": "New",
-	"curtain": "Curtain",
+	"title": "Verstat UI: demo",
+	"application": "The application of a workshop",
 	"computer": "Computer",
 	"phone": "Phone",
 	"device": "Device",
@@ -11,6 +8,5 @@
 	"neutral": "The kit's color",
 	"light": "Light theme",
 	"dark": "Dark theme",
-	"moveCurtain": "Move the curtain",
 	"settings": "Set up the view"
 }

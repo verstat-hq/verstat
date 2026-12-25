@@ -15,7 +15,8 @@ import {
 } from "@verstat/ui";
 import { Bomb, Download, RotateCcw } from "@verstat/ui/icons";
 import { useState } from "react";
-import { alertVariant, KIT, LOOK } from "#kit-look";
+import { BUILD_NAME } from "../../build";
+import { LOOK } from "../look";
 import { patchParams, useRoute } from "../route";
 import { PageHeader } from "../shell/PageHeader";
 
@@ -28,7 +29,7 @@ export function ServiceScreen(): React.ReactElement {
 	const [isWhole, setIsWhole] = useState(false);
 
 	const facts = [
-		[t("kit"), t(`kitName.${KIT}`)],
+		[t("kit"), BUILD_NAME],
 		[t("window"), `${environment.viewport.width} × ${environment.viewport.height}`],
 		[t("deviceName"), t(`deviceType.${environment.device.type}`)],
 		[t("layout"), t(`layoutMode.${layout}`)],
@@ -40,7 +41,7 @@ export function ServiceScreen(): React.ReactElement {
 			<PageHeader title={t("serviceTitle")} summary={t("serviceHint")}>
 				<Logo collapsed size="sm" />
 			</PageHeader>
-			<Card variant={LOOK.card} padding="lg">
+			<Card padding="lg">
 				<Card.Header
 					title={t("version")}
 					action={
@@ -66,7 +67,7 @@ export function ServiceScreen(): React.ReactElement {
 			</Card>
 			<ErrorBoundary
 				fallback={(error, reset) => (
-					<Alert variant={alertVariant("error")} icon={<Bomb className="size-4" />}>
+					<Alert variant="error" icon={<Bomb className="size-4" />}>
 						<AlertTitle>{t("blockBroken")}</AlertTitle>
 						<AlertDescription>
 							<p>{error.message}</p>
@@ -110,7 +111,7 @@ function Fragile({ onShowWhole }: { onShowWhole: () => void }): React.ReactEleme
 	if (isBroken) throw new Error(t("sampleError"));
 
 	return (
-		<Card variant={LOOK.card} padding="lg">
+		<Card padding="lg">
 			<Card.Header title={t("errors")} subtitle={t("errorsHint")} />
 			<Card.Footer align="start" className="flex-wrap pt-4">
 				<Button

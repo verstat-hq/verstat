@@ -93,10 +93,6 @@
 	"version": "Версия",
 	"checkUpdate": "Проверить обновление",
 	"kit": "Кит",
-	"kitName": {
-		"new": "новый",
-		"old": "0.2.0"
-	},
 	"window": "Окно",
 	"deviceName": "Устройство",
 	"deviceType": {

@@ -1,7 +1,7 @@
 import { useTranslation } from "@verstat/i18n";
 import { cn, pressable, useFormField } from "@verstat/ui";
 import { ChevronsUp, ChevronUp, Equal } from "@verstat/ui/icons";
-import { LOOK } from "#kit-look";
+import { LOOK } from "../look";
 
 export type Urgency = "usual" | "soon" | "now";
 

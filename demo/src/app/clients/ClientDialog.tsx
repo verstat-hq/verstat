@@ -9,11 +9,11 @@ import {
 	useDateFormatter,
 } from "@verstat/ui";
 import { MessageSquare, Phone, Plus } from "@verstat/ui/icons";
-import { LOOK } from "#kit-look";
 import { StatusBadge } from "../data/StatusBadge";
 import { useWorkshop } from "../data/store";
 import { useTexts } from "../data/texts";
 import type { Client } from "../data/types";
+import { LOOK } from "../look";
 import { go, useRouteWindow } from "../route";
 
 /** A client with everything the workshop did for them, by `client=<id>` in the address. */

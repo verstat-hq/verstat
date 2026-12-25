@@ -12,11 +12,11 @@ import {
 import { TrendingDown, TrendingUp } from "@verstat/ui/icons";
 import { addDaysToPlainDate, SemanticPeriod, startOfDayUtc, toIsoDateTime } from "@verstat/values";
 import { useMemo, useState } from "react";
-import { badgeTone, LOOK } from "#kit-look";
 import { TIME_ZONE } from "../data/generate";
 import { useWorkshop } from "../data/store";
 import { useTexts } from "../data/texts";
 import type { Order } from "../data/types";
+import { LOOK } from "../look";
 import { daysOf } from "../orders/filters";
 import { ColorDot } from "../shell/ColorDot";
 import { PageHeader } from "../shell/PageHeader";
@@ -98,14 +98,14 @@ export function MoneyScreen(): React.ReactElement {
 					const isGood = key === "unpaid" ? change < 0 : change > 0;
 					return (
 						<li key={key}>
-							<Card variant={LOOK.card} className="h-full gap-1">
+							<Card className="h-full gap-1">
 								<p className={LOOK.caption}>{t(`total.${key}`)}</p>
 								<p className={LOOK.figure}>{value}</p>
 								<div className="mt-1">
 									<Badge
 										label={t("percent", { value: `${change > 0 ? "+" : "−"}${Math.abs(change)}` })}
 										icon={change > 0 ? TrendingUp : TrendingDown}
-										{...badgeTone(isGood ? "success" : "warning")}
+										tone={isGood ? "success" : "warning"}
 									/>
 								</div>
 							</Card>
@@ -114,7 +114,7 @@ export function MoneyScreen(): React.ReactElement {
 				})}
 			</ul>
 			<div className="grid gap-4 xl:grid-cols-[2fr_1fr]">
-				<Card variant={LOOK.card} className="min-w-0">
+				<Card className="min-w-0">
 					<Card.Header title={t("byDay")} action={<Legend />} />
 					<Card.Content className="pt-3">
 						<TimeSeriesChart
@@ -134,7 +134,7 @@ export function MoneyScreen(): React.ReactElement {
 						/>
 					</Card.Content>
 				</Card>
-				<Card variant={LOOK.card}>
+				<Card>
 					<Card.Header title={t("byMaster")} />
 					<Card.Content className="pt-3">
 						<ul className="flex flex-col gap-3">

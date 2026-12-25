@@ -2,5 +2,7 @@
 	"settings": "Settings",
 	"value": "Value",
 	"document": "Document",
-	"checklist": "Checklist of manual testing"
+	"checklist": "Checklist of manual testing",
+	"demo": "All the components of the kit at work together, in the application of a repair workshop:",
+	"openDemo": "the demo"
 }

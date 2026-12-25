@@ -3,9 +3,9 @@ import { Button, CalendarGrid, Count, cn, IconButton, useLayoutMode } from "@ver
 import { ChevronLeft, ChevronRight, Plus } from "@verstat/ui/icons";
 import { addDaysToPlainDate, type PlainDate, toPlainDate } from "@verstat/values";
 import { useMemo } from "react";
-import { LOOK } from "#kit-look";
 import { useDayName } from "../data/days";
 import { useWorkshop } from "../data/store";
+import { LOOK } from "../look";
 import { MoveDialog } from "../orders/MoveDialog";
 import { OrderForm } from "../orders/OrderForm";
 import { OrderPreview } from "../orders/OrderPreview";

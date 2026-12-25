@@ -1,5 +1,4 @@
 import { Badge } from "@verstat/ui";
-import { badgeTone } from "#kit-look";
 import { useStatusOptions } from "./statuses";
 import type { OrderStatus } from "./types";
 
@@ -8,10 +7,6 @@ export function StatusBadge({ status }: { status: OrderStatus }): React.ReactEle
 	const { optionsByValue } = useStatusOptions();
 	const option = optionsByValue.get(status);
 	return (
-		<Badge
-			label={option?.title ?? status}
-			icon={option?.icon}
-			{...badgeTone(option?.tone ?? "neutral")}
-		/>
+		<Badge label={option?.title ?? status} icon={option?.icon} tone={option?.tone ?? "neutral"} />
 	);
 }

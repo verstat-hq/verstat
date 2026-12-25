@@ -1,4 +1,5 @@
-// The storage first, then the brand: the key under which the language is kept is made of its prefix.
+import "../styles.css";
+// The storage first: the language and the theme are read from it.
 import "./storage";
 import "./configure";
 import "../i18n/config";

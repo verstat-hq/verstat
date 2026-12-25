@@ -12,7 +12,7 @@ import type { Client, Device, Master, Order, OrderStatus, Part } from "./types";
 export const TIME_ZONE = "Europe/Kyiv";
 export const CURRENCY = "UAH";
 
-/** Numbers that look random and are the same at every start: both kits show the same workshop. */
+/** Numbers that look random and are the same at every start: the workshop is always the same one. */
 function sequence(seed: number): () => number {
 	let state = seed;
 	return () => {

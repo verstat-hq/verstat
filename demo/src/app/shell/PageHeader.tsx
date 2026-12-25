@@ -1,5 +1,5 @@
 import { cn } from "@verstat/ui";
-import { LOOK } from "#kit-look";
+import { LOOK } from "../look";
 
 export interface PageHeaderProps {
 	title: string;

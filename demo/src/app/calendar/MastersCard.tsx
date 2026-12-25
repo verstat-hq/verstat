@@ -1,10 +1,10 @@
 import { useTranslation } from "@verstat/i18n";
 import { Card, ColorPicker, cn, Popover, pressable } from "@verstat/ui";
 import { useState } from "react";
-import { LOOK } from "#kit-look";
 import { useWorkshop } from "../data/store";
 import { useTexts } from "../data/texts";
 import type { Master } from "../data/types";
+import { LOOK } from "../look";
 import { ColorDot } from "../shell/ColorDot";
 
 /** Who is who in the calendar; a press on a name changes the color. */
@@ -13,7 +13,7 @@ export function MastersCard(): React.ReactElement {
 	const { masters } = useWorkshop();
 
 	return (
-		<Card variant={LOOK.card} padding="md">
+		<Card padding="md">
 			<Card.Header title={t("masters")} subtitle={t("mastersHint")} />
 			<Card.Content>
 				<ul className="-mx-2">

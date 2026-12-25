@@ -29,11 +29,11 @@ import {
 } from "@verstat/ui/icons";
 import { formatDurationHuman, msToIsoDuration } from "@verstat/values";
 import { useState } from "react";
-import { alertVariant, LOOK } from "#kit-look";
 import { StatusBadge } from "../data/StatusBadge";
 import { useWorkshop } from "../data/store";
 import { useTexts } from "../data/texts";
 import type { Order } from "../data/types";
+import { LOOK } from "../look";
 import { go, patchParams, useRouteWindow } from "../route";
 import { ColorDot } from "../shell/ColorDot";
 
@@ -125,19 +125,19 @@ export function OrderPreview(): React.ReactElement | null {
 			{order && (
 				<div className="flex flex-col gap-3">
 					{order.status === "wait" && (
-						<Alert variant={alertVariant("warning")} icon={<Hourglass className="size-4" />}>
+						<Alert variant="warning" icon={<Hourglass className="size-4" />}>
 							<AlertTitle>{t("waitingTitle")}</AlertTitle>
 							<AlertDescription>{t("waitingText")}</AlertDescription>
 						</Alert>
 					)}
 					{saved && (
-						<Alert variant={alertVariant("success")} icon={<CircleCheck className="size-4" />}>
+						<Alert variant="success" icon={<CircleCheck className="size-4" />}>
 							<AlertDescription>{t("commentSaved")}</AlertDescription>
 						</Alert>
 					)}
 					<Visit order={order} />
 					<Bill order={order} />
-					<Card variant={LOOK.card}>
+					<Card>
 						<PreviewSection title={t("comment")}>
 							<Comment key={order.id} order={order} />
 						</PreviewSection>
@@ -166,7 +166,7 @@ function Visit({ order }: { order: Order }): React.ReactElement {
 	const note = texts.note(order);
 
 	return (
-		<Card variant={LOOK.card}>
+		<Card>
 			<PreviewSection title={t("visit")}>
 				<div className="flex flex-col gap-2.5">
 					<Line icon={Clock}>
@@ -212,7 +212,7 @@ function Bill({ order }: { order: Order }): React.ReactElement {
 	];
 
 	return (
-		<Card variant={LOOK.card}>
+		<Card>
 			<PreviewSection title={t("bill")}>
 				<dl className={cn("flex flex-col gap-2", LOOK.body)}>
 					{lines.map((line) => (

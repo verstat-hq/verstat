@@ -16,9 +16,9 @@ import {
 import { CircleCheck, FileCheck, Refrigerator } from "@verstat/ui/icons";
 import { startOfDayUtc, toIsoDateTime } from "@verstat/values";
 import { useMemo, useState } from "react";
-import { alertVariant, badgeTone, LOOK } from "#kit-look";
 import { TIME_ZONE } from "../data/generate";
 import { useWorkshop } from "../data/store";
+import { LOOK } from "../look";
 import { PageHeader } from "../shell/PageHeader";
 import fridge from "./fridge.svg";
 import { makeTestRun } from "./test-run";
@@ -66,12 +66,12 @@ export function TestScreen(): React.ReactElement {
 				/>
 			</PageHeader>
 			<div className="flex flex-col items-start gap-4 xl:flex-row">
-				<Card variant={LOOK.card} className="w-full overflow-hidden xl:w-80 xl:shrink-0">
+				<Card className="w-full overflow-hidden xl:w-80 xl:shrink-0">
 					<Card.Media src={fridge} height={176} className="bg-secondary-container" />
 					<Card.Header
 						title={t("fridge")}
 						subtitle={moment(run.time[0] ?? 0)}
-						action={<Badge label={t("passed")} icon={CircleCheck} {...badgeTone("success")} />}
+						action={<Badge label={t("passed")} icon={CircleCheck} tone="success" />}
 					/>
 					<Card.Content className="pt-3">
 						<dl className={cn("flex flex-col gap-2", LOOK.body)}>
@@ -95,7 +95,7 @@ export function TestScreen(): React.ReactElement {
 					</Card.Footer>
 				</Card>
 				<div className="flex w-full min-w-0 flex-1 flex-col gap-4">
-					<Card variant={LOOK.card}>
+					<Card>
 						<Card.Header title={t("temperature")} subtitle={t("temperatureHint")} />
 						<Card.Content className="pt-3">
 							<TimeSeriesChart
@@ -127,7 +127,7 @@ export function TestScreen(): React.ReactElement {
 							</ul>
 						</Card.Content>
 					</Card>
-					<Card variant={LOOK.card}>
+					<Card>
 						<Card.Header title={t("power")} />
 						<Card.Content className="pt-3">
 							<TimeSeriesChart
@@ -156,7 +156,7 @@ export function TestScreen(): React.ReactElement {
 					secondaryAction={{ label: t("close"), onClick: report.close }}
 				>
 					<div className="flex flex-col gap-4">
-						<Alert variant={alertVariant("success")} icon={<Refrigerator className="size-4" />}>
+						<Alert variant="success" icon={<Refrigerator className="size-4" />}>
 							<AlertTitle>{t("passed")}</AlertTitle>
 							<AlertDescription>{t("actText")}</AlertDescription>
 						</Alert>

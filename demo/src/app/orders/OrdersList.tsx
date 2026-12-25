@@ -1,11 +1,11 @@
 import { useTranslation } from "@verstat/i18n";
 import { Card, cn, FloatingToolbar, VirtualList } from "@verstat/ui";
 import { Plus, SlidersHorizontal } from "@verstat/ui/icons";
-import { LOOK } from "#kit-look";
 import { timeOf } from "../data/generate";
 import { StatusBadge } from "../data/StatusBadge";
 import { useWorkshop } from "../data/store";
 import { useTexts } from "../data/texts";
+import { LOOK } from "../look";
 import { patchParams } from "../route";
 import { countFilters } from "./filters";
 import type { OrdersView } from "./use-orders";
@@ -31,7 +31,6 @@ export function OrdersList({ view }: { view: OrdersView }): React.ReactElement {
 						rows={view.rows}
 						rowKey="id"
 						rowHeight={CARD}
-						gap={LOOK.listGap}
 						insets={{ bottom: TOOLBAR }}
 						groups={view.groups}
 						renderGroupHeader={(group) => (

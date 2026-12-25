@@ -171,6 +171,9 @@ export function structureOf(isShown: (packageName: string) => boolean): readonly
 /** Where the first page of the site and every unknown address lead. */
 export const DEFAULT_PATH = "/verstat/about";
 
+/** Where a build holds the demo of the kit: an application beside the pages of the site, not one of them. */
+export const DEMO_PATH = "/demo";
+
 /** Every address of the site, such as `/verstat/about` and `/kit/input/button`. */
 export function sitePaths(structure: readonly WorkspaceShape[] = STRUCTURE): string[] {
 	return structure.flatMap((workspace) =>

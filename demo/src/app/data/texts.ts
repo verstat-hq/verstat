@@ -25,10 +25,10 @@ export interface Texts {
 export function useTexts(): Texts {
 	const { i18n } = useTranslation();
 	const { currency, locale } = useMoneyFormatter();
-	const language = i18n.language;
+	const language = i18n.resolvedLanguage ?? i18n.language;
 
 	return useMemo(() => {
-		const records = RECORDS[language] ?? ru;
+		const records = RECORDS[language] ?? en;
 		// `formatPrice` of the kit writes kopecks and "грн."; a list of whole sums reads better with the sign alone.
 		const money = new Intl.NumberFormat(locale, {
 			style: "currency",

@@ -10,12 +10,12 @@ import {
 } from "@verstat/ui";
 import { CalendarClock, CalendarPlus, GripVertical } from "@verstat/ui/icons";
 import { zonedWallTimeToUtc } from "@verstat/values";
-import { LOOK } from "#kit-look";
 import { TIME_ZONE, timeOf } from "../data/generate";
 import { StatusBadge } from "../data/StatusBadge";
 import { useWorkshop } from "../data/store";
 import { useTexts } from "../data/texts";
 import type { Order } from "../data/types";
+import { LOOK } from "../look";
 import { patchParams } from "../route";
 
 /** The visits of a day in the order of the road; dragged, they change their hours. */

@@ -3,7 +3,7 @@ import { useEffect, useMemo, useSyncExternalStore } from "react";
 
 /**
  * Where a person is, in the hash of the address: `#/orders?open=1042`, `#/reports/test`. An open
- * window is a part of it, so the same address opens the same screen on both kits.
+ * window is a part of it, so an address opens the screen whole.
  */
 export interface Route {
 	module: string;

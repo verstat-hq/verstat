@@ -2,9 +2,9 @@ import { useTranslation } from "@verstat/i18n";
 import { cn, IconButton, Popover, pressable } from "@verstat/ui";
 import { ClipboardList, Ellipsis, type LucideIcon, Phone, Plus } from "@verstat/ui/icons";
 import { useState } from "react";
-import { LOOK } from "#kit-look";
 import { useTexts } from "../data/texts";
 import type { Client } from "../data/types";
+import { LOOK } from "../look";
 import { go } from "../route";
 
 /** What can be done with a client right from the card. */

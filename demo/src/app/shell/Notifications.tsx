@@ -2,9 +2,9 @@ import { useTranslation } from "@verstat/i18n";
 import { cn, IconButton, Popover, pressable } from "@verstat/ui";
 import { Bell, Hourglass, PackageCheck, PackageX } from "@verstat/ui/icons";
 import { useState } from "react";
-import { LOOK } from "#kit-look";
 import { useWorkshop } from "../data/store";
 import { useTexts } from "../data/texts";
+import { LOOK } from "../look";
 import { go } from "../route";
 
 /** What asks for attention: orders that wait, parts that ran out, and a delivery. */
