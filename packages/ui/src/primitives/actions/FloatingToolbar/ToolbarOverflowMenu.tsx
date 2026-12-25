@@ -49,7 +49,7 @@ export function ToolbarOverflowMenu({
 					collisionPadding={8}
 					className={cn(
 						"z-[60] min-w-48 py-1 rounded-container",
-						"bg-surface-container-high shadow-elevation-3 outline-none",
+						"bg-raised shadow-menu outline-none",
 					)}
 				>
 					{actions.map((action) => {
@@ -66,9 +66,8 @@ export function ToolbarOverflowMenu({
 								}}
 								className={cn(
 									"w-full flex items-center gap-2 px-4 h-10 text-left",
-									"text-sm font-medium text-on-surface transition-colors cursor-pointer",
-									"hover:bg-on-surface/8 focus-visible:bg-on-surface/8 focus-visible:outline-none",
-									"disabled:opacity-[0.38] disabled:pointer-events-none",
+									"text-sm font-medium text-on-surface transition-colors",
+									"enabled:hover:bg-raised-hover disabled:opacity-disabled",
 								)}
 							>
 								{Icon && <Icon className="size-4" aria-hidden="true" />}

@@ -54,6 +54,8 @@ export function computeThemeValues(variables: readonly string[]): ThemeValues {
 		const style = root.ownerDocument.createElement("style");
 		style.textContent = pageRules();
 		(root.ownerDocument.head ?? root).append(style);
+		// The color tried on the site (`use-brand.ts`) is on `<html>` itself, not in a rule.
+		root.style.cssText = document.documentElement.style.cssText;
 
 		// A computed style is live, so the light values are copied out before the class changes them.
 		const light = readVariables(view.getComputedStyle(root), variables);
@@ -72,15 +74,20 @@ export function computeThemeValues(variables: readonly string[]): ThemeValues {
  * The values of the variables in both themes, read as the page opens, before it is drawn. Where
  * they can't be read, as in a test without styles, there are none, and a sample is left unpainted.
  * The CSS of the page doesn't change while it is open, and these values don't depend on its theme.
+ * Only the color tried on the site changes them: with another `brand` they are read again.
  *
  * `variables` is a constant of a module: a new array each render would read them again each time.
  */
-export function useThemeValues(variables: readonly string[]): ThemeValues {
+export function useThemeValues(
+	variables: readonly string[],
+	brand: string | null = null,
+): ThemeValues {
 	const [values, setValues] = useState<ThemeValues>(UNREAD);
 
+	// biome-ignore lint/correctness/useExhaustiveDependencies: the color is read from the page, and its change is the reason to read again
 	useLayoutEffect(() => {
 		setValues(computeThemeValues(variables));
-	}, [variables]);
+	}, [variables, brand]);
 
 	return values;
 }

@@ -1,0 +1,145 @@
+/*
+ * The roles of color that the kit derives from the color of a product, registered as colors.
+ *
+ * Without it the value of such a role is its formula, `oklch(from … )`: a browser works it out where
+ * the role paints, but a script that reads it, as a chart on a canvas does, gets the text of the
+ * formula. A registered role is read as a color.
+ *
+ * The rule asks for a value to begin with. It is the neutral default of the light theme, and stands
+ * only where `globals.css` gives none.
+ */
+@property --md-primary {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #42618f;
+}
+@property --md-on-primary {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #ffffff;
+}
+@property --md-primary-container {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #dde7f6;
+}
+@property --md-on-primary-container {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #1b2e4b;
+}
+@property --md-secondary {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #545e6e;
+}
+@property --md-on-secondary {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #ffffff;
+}
+@property --md-secondary-container {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #d7e4f7;
+}
+@property --md-on-secondary-container {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #141d2b;
+}
+@property --md-ground {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #eff1f4;
+}
+@property --md-surface {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #ffffff;
+}
+@property --md-surface-hover {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #f4f6f8;
+}
+@property --md-surface-selected {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #e4ecf8;
+}
+@property --md-raised {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #ffffff;
+}
+@property --md-raised-hover {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #eff1f3;
+}
+@property --md-track {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #e0e3e8;
+}
+@property --md-track-chosen {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #ffffff;
+}
+@property --md-surface-dim {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #d5d8db;
+}
+@property --md-surface-bright {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #ffffff;
+}
+@property --md-surface-container-lowest {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #ffffff;
+}
+@property --md-surface-container-low {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #ffffff;
+}
+@property --md-surface-container {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #eff1f3;
+}
+@property --md-surface-container-high {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #e7eaed;
+}
+@property --md-surface-container-highest {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #dfe1e5;
+}
+@property --md-on-surface {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #1c1e22;
+}
+@property --md-on-surface-variant {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #55585d;
+}
+@property --md-outline {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #85898f;
+}
+@property --md-outline-variant {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: rgb(46 46 55 / 0.11);
+}

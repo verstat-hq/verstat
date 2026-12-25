@@ -21,7 +21,7 @@ export function StandHeader({ title, lead, component }: StandHeaderProps): React
 
 	return (
 		<div>
-			<h2 className="text-2xl font-semibold text-on-surface mb-1">{title}</h2>
+			<h2 className="font-title text-page-title text-on-surface mb-1">{title}</h2>
 			<p className="text-on-surface-variant">{lead}</p>
 			{component && (
 				<p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">

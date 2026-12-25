@@ -41,7 +41,7 @@ export interface SliderProps
 	/** The function that formats the value (such as v => `×${v}`) */
 	formatValue?: (value: number) => string;
 
-	/** The size of the slider (sm: 32px, md: 40px, lg: 48px) */
+	/** The size of the slider (sm, md, lg) */
 	size?: ControlSize;
 
 	/** Whether the field is disabled */
@@ -53,7 +53,7 @@ export interface SliderProps
  * ================================ */
 
 const sliderVariants = cva(
-	"w-full appearance-none bg-transparent cursor-pointer disabled:opacity-[0.38] disabled:pointer-events-none focus:outline-none rounded-pill transition-all [&::-webkit-slider-runnable-track]:appearance-none [&::-webkit-slider-runnable-track]:bg-transparent",
+	"w-full appearance-none bg-transparent disabled:opacity-disabled rounded-pill [&::-webkit-slider-runnable-track]:appearance-none [&::-webkit-slider-runnable-track]:bg-transparent",
 	{
 		variants: {
 			size: {
@@ -161,12 +161,9 @@ const Slider = forwardRef<HTMLInputElement, SliderProps>(
 					style={trackBackgroundStyle}
 					className={cn(
 						sliderVariants({ size }),
-						"rounded-pill transition-all",
 						// The styles of the thumb
-						"[&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-pill [&::-webkit-slider-thumb]:bg-primary [&::-webkit-slider-thumb]:shadow-elevation-1 [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:hover:scale-110",
-						"[&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:rounded-pill [&::-moz-range-thumb]:bg-primary [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:shadow-elevation-1 [&::-moz-range-thumb]:transition-transform [&::-moz-range-thumb]:cursor-pointer [&::-moz-range-thumb]:hover:scale-110",
-						"focus-visible:[&::-webkit-slider-thumb]:ring-2 focus-visible:[&::-webkit-slider-thumb]:ring-primary focus-visible:[&::-webkit-slider-thumb]:ring-offset-2",
-						"focus-visible:[&::-moz-range-thumb]:ring-2 focus-visible:[&::-moz-range-thumb]:ring-primary focus-visible:[&::-moz-range-thumb]:ring-offset-2",
+						"[&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-pill [&::-webkit-slider-thumb]:bg-primary [&::-webkit-slider-thumb]:shadow-control enabled:[&::-webkit-slider-thumb]:hover:scale-110 [&::-webkit-slider-thumb]:transition-transform",
+						"[&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:rounded-pill [&::-moz-range-thumb]:bg-primary [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:shadow-control enabled:[&::-moz-range-thumb]:hover:scale-110 [&::-moz-range-thumb]:transition-transform",
 						hasError && "[&::-webkit-slider-thumb]:bg-error [&::-moz-range-thumb]:bg-error",
 						className,
 					)}

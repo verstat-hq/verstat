@@ -14,6 +14,7 @@ import {
 	formatErrorMessage,
 	useFormField,
 } from "../../controls/FormField/index.js";
+import { FIELD_BOX, FIELD_SIZES, FIELD_VARIANTS } from "../../controls/field-variants.js";
 import { Count, itemCountOf } from "../../display/Count/index.js";
 import { BottomSheet } from "../../feedback/BottomSheet/index.js";
 
@@ -67,7 +68,7 @@ export interface SelectBaseProps extends FormFieldProps {
 	/** The look */
 	variant?: "outlined" | "filled";
 
-	/** The size of the select (sm: 32px, md: 40px, lg: 48px) */
+	/** The size of the select, by the hand: `ControlSize` */
 	size?: ControlSize;
 
 	/** Whether the value can be reset to null or [] */
@@ -128,24 +129,18 @@ export interface SelectProps<T extends Record<string, unknown>> extends SelectBa
 }
 
 /* ================================
- * The styles of the trigger (on a par with Input)
+ * The styles of the trigger: the box of a field, as Input has
  * ================================ */
 
 const triggerVariants = cva(
-	"w-full text-left text-on-surface font-sans transition-colors duration-200 focus:outline-none disabled:opacity-[0.38] disabled:pointer-events-none cursor-pointer select-none flex items-center justify-between gap-2",
+	cn(
+		FIELD_BOX,
+		"text-left enabled:cursor-pointer select-none flex items-center justify-between gap-2",
+	),
 	{
 		variants: {
-			variant: {
-				outlined:
-					"bg-transparent border border-outline rounded-control focus:border-primary focus:ring-1 focus:ring-primary",
-				filled:
-					"bg-surface-container-highest border-b-2 border-on-surface-variant/40 rounded-t-control focus:border-primary focus:bg-surface-container-high",
-			},
-			triggerSize: {
-				sm: "h-8 px-3 text-xs",
-				md: "h-10 px-3.5 text-sm",
-				lg: "h-12 px-4 text-base",
-			},
+			variant: FIELD_VARIANTS,
+			triggerSize: FIELD_SIZES,
 		},
 		defaultVariants: {
 			variant: "outlined",
@@ -155,13 +150,13 @@ const triggerVariants = cva(
 );
 
 const actionVariants = cva(
-	"shrink-0 flex items-center justify-center rounded-control border border-outline text-primary transition-colors cursor-pointer focus:outline-none focus:ring-1 focus:ring-primary hover:bg-primary/8 disabled:opacity-[0.38] disabled:pointer-events-none",
+	"shrink-0 flex items-center justify-center rounded-control border border-outline text-primary transition-colors enabled:hover:bg-primary/8 disabled:opacity-disabled",
 	{
 		variants: {
 			actionSize: {
-				sm: "h-8 w-8",
-				md: "h-10 w-10",
-				lg: "h-12 w-12",
+				sm: "size-control-sm",
+				md: "size-control",
+				lg: "size-control-lg",
 			},
 		},
 		defaultVariants: {
@@ -475,12 +470,12 @@ function Select<T extends Record<string, unknown>>({
 							aria-selected={selected}
 							tabIndex={-1}
 							className={cn(
-								"absolute top-0 left-0 w-full text-left px-4 py-3 text-sm transition-colors cursor-pointer",
+								"absolute top-0 left-0 w-full text-left px-4 py-3 text-sm transition-colors",
 								"flex items-center justify-between gap-2",
-								"focus:outline-none focus:bg-surface-container-high",
+								"focus:outline-none focus:bg-raised-hover",
 								selected
 									? "bg-primary-container text-on-primary-container"
-									: "text-on-surface hover:bg-surface-container-high",
+									: "text-on-surface hover:bg-raised-hover",
 							)}
 							style={{ transform: `translateY(${virtualRow.start}px)` }}
 							onClick={() => handleSelect(val)}
@@ -569,9 +564,8 @@ function Select<T extends Record<string, unknown>>({
 					placeholder={searchPlaceholder ?? t("select.searchPlaceholder")}
 					aria-label={searchPlaceholder ?? t("select.searchPlaceholder")}
 					className={cn(
-						"w-full h-9 px-3 rounded-control bg-surface-container text-sm text-on-surface",
+						"w-full h-9 px-3 rounded-control bg-raised-hover text-sm text-on-surface",
 						"placeholder:text-on-surface-variant/60",
-						"focus:outline-none focus:ring-1 focus:ring-primary",
 					)}
 				/>
 			</div>
@@ -635,7 +629,7 @@ function Select<T extends Record<string, unknown>>({
 				fill="none"
 				aria-hidden="true"
 				className={cn(
-					"shrink-0 text-on-surface-variant transition-transform duration-200",
+					"shrink-0 text-on-surface-variant transition-transform duration-near ease-enter",
 					isOpen && "rotate-180",
 				)}
 			>
@@ -650,12 +644,6 @@ function Select<T extends Record<string, unknown>>({
 		</>
 	);
 
-	const triggerClassName = cn(
-		triggerVariants({ variant, triggerSize: size }),
-		hasError && variant === "outlined" && "border-error focus:border-error focus:ring-error/20",
-		hasError && variant === "filled" && "border-error focus:border-error",
-	);
-
 	const triggerProps = {
 		id: triggerId,
 		type: "button" as const,
@@ -668,7 +656,7 @@ function Select<T extends Record<string, unknown>>({
 		"aria-busy": loading || undefined,
 		"aria-describedby": effectiveHelperId,
 		disabled: effectiveDisabled,
-		className: triggerClassName,
+		className: triggerVariants({ variant, triggerSize: size }),
 	};
 
 	const clearButton = showClearButton && (
@@ -682,7 +670,7 @@ function Select<T extends Record<string, unknown>>({
 				"absolute top-1/2 -translate-y-1/2 right-9 z-10",
 				"flex h-5 w-5 items-center justify-center rounded-pill",
 				"bg-surface-container-highest text-on-surface-variant",
-				"hover:bg-outline-variant hover:text-on-surface transition-colors cursor-pointer",
+				"hover:bg-outline-variant hover:text-on-surface transition-colors",
 			)}
 			title={t("select.clear")}
 			aria-label={t("select.clear")}
@@ -739,8 +727,7 @@ function Select<T extends Record<string, unknown>>({
 					onKeyDown={handleContentKeyDown}
 					className={cn(
 						"z-50",
-						"bg-surface-container-low rounded-container shadow-elevation-2",
-						"border border-outline-variant",
+						"bg-raised rounded-menu shadow-menu",
 						"animate-in fade-in-0 zoom-in-95",
 						"data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
 					)}

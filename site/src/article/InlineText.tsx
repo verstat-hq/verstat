@@ -20,7 +20,7 @@ export function InlineText({ text }: { text: string }): React.ReactElement {
 				return index % 2 === 1 ? (
 					<code
 						key={key}
-						className="rounded-compact border border-outline-variant/40 bg-surface-container-high px-1.5 py-0.5 font-mono text-[0.85em] text-primary"
+						className="rounded-compact border border-outline-variant/40 bg-surface-container px-1.5 py-0.5 font-mono text-[0.85em] text-primary"
 					>
 						{part}
 					</code>

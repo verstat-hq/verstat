@@ -68,7 +68,7 @@ export function SideDrawer({
 					onCloseAutoFocus={returnFocus}
 					className={cn(
 						"fixed inset-y-0 right-0 z-50 w-[min(30rem,100vw)]",
-						"flex flex-col bg-surface-container-low shadow-elevation-4 outline-none",
+						"flex flex-col bg-surface shadow-window outline-none",
 						"data-[state=open]:animate-in data-[state=open]:slide-in-from-right",
 						"data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right",
 						"duration-300",
@@ -82,7 +82,7 @@ export function SideDrawer({
 								// a name is one long word
 								<Dialog.Title
 									id={titleId}
-									className="text-lg font-semibold text-on-surface wrap-anywhere"
+									className="font-title text-window-title text-on-surface wrap-anywhere"
 								>
 									{title}
 								</Dialog.Title>

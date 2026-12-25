@@ -125,5 +125,5 @@ The other properties are the native attributes of `<input type="checkbox">`.
 ## Behavior
 
 - `indeterminate` is not only a look: the same property is set on the `<input>` itself, so assistive technologies hear a partial state, not "checked" or "not checked".
-- A disabled checkbox is dimmed once, on its whole label, and not again on the box.
+- A disabled checkbox fades its box alone: the words stay readable, and what is checked stays checked.
 - The group is an element with `role="group"`, described by the hint of its field.

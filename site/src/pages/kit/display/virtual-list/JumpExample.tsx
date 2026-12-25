@@ -79,7 +79,7 @@ export function JumpExample(): React.ReactElement {
 						handleRef={listRef}
 					/>
 				</div>
-				<pre className="min-h-24 min-w-0 flex-1 overflow-auto rounded-container bg-surface-container-low p-3 font-mono text-xs">
+				<pre className="min-h-24 min-w-0 flex-1 overflow-auto rounded-container bg-surface-container p-3 font-mono text-xs">
 					{log.join("\n")}
 				</pre>
 			</div>

@@ -336,7 +336,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
 		const renderCountryList = () => (
 			<div className="flex flex-col max-h-72 overflow-y-auto">
 				{/* The search field */}
-				<div className="p-2 sticky top-0 bg-surface-container-low border-b border-outline-variant z-10">
+				<div className="p-2 sticky top-0 bg-surface mouse:bg-raised z-10">
 					<div className="relative flex items-center">
 						<Search className="absolute left-2.5 h-3.5 w-3.5 text-on-surface-variant" />
 						<input
@@ -344,7 +344,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
 							value={searchQuery}
 							onChange={(e) => setSearchQuery(e.target.value)}
 							placeholder={t("phoneInput.searchPlaceholder")}
-							className="w-full bg-surface text-on-surface text-xs pl-8 pr-3 py-1.5 rounded-control border border-outline focus:outline-none focus:border-primary"
+							className="w-full bg-surface text-on-surface text-xs pl-8 pr-3 py-1.5 rounded-control border border-outline"
 						/>
 					</div>
 				</div>
@@ -365,10 +365,10 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
 									{...pressable("item")}
 									onClick={() => handleCountrySelect(country)}
 									className={cn(
-										"w-full text-left px-3 py-2 text-xs flex items-center justify-between gap-2 transition-colors cursor-pointer",
+										"w-full text-left px-3 py-2 text-xs flex items-center justify-between gap-2 transition-colors",
 										isSelected
 											? "bg-primary-container text-on-primary-container font-semibold"
-											: "text-on-surface hover:bg-surface-container-high",
+											: "text-on-surface hover:bg-raised-hover",
 									)}
 								>
 									<span className="flex items-center gap-2">
@@ -398,8 +398,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
 				disabled={disabled}
 				onClick={() => setIsCountryOpen(true)}
 				className={cn(
-					"flex items-center gap-1.5 px-2 py-1 rounded-control hover:bg-surface-container-high text-on-surface transition-colors focus:outline-none select-none",
-					disabled && "opacity-40 cursor-not-allowed",
+					"flex items-center gap-1.5 px-2 py-1 rounded-control enabled:hover:bg-surface-container-high text-on-surface transition-colors select-none disabled:text-on-surface-variant",
 				)}
 				title={t("phoneInput.chooseCountry")}
 				aria-label={t("phoneInput.countryCode", {
@@ -438,7 +437,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
 						align="start"
 						sideOffset={6}
 						className={cn(
-							"z-50 w-64 overflow-hidden bg-surface-container-low rounded-container shadow-elevation-2 border border-outline-variant",
+							"z-50 w-64 overflow-hidden bg-raised rounded-menu shadow-menu",
 							"animate-in fade-in-0 zoom-in-95",
 						)}
 					>

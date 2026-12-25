@@ -40,7 +40,7 @@ export function MobileTopHeader({
 	return (
 		<header
 			className={cn(
-				"flex h-14 w-full shrink-0 items-center justify-between border-b border-outline-variant/40 bg-surface/90 pr-[max(0.75rem,env(safe-area-inset-right))] pl-[max(0.75rem,env(safe-area-inset-left))] backdrop-blur-md text-on-surface select-none touch-none",
+				"flex h-14 w-full shrink-0 items-center justify-between bg-ground/90 pr-[max(0.75rem,env(safe-area-inset-right))] pl-[max(0.75rem,env(safe-area-inset-left))] backdrop-blur-md text-on-surface select-none touch-none",
 				className,
 			)}
 		>

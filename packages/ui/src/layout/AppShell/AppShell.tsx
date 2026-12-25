@@ -183,7 +183,7 @@ export function AppShell({
 	return (
 		<div
 			className={cn(
-				"flex bg-surface text-on-surface",
+				"flex bg-ground text-on-surface",
 				// A column exactly as high as the screen, where the page doesn't scroll on a phone: `dvh`,
 				// not `vh` — on iOS `100vh` is higher than the visible area while the bars of Safari are
 				// expanded, and the navigation at the bottom of the column would go past the edge.

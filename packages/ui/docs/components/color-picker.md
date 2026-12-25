@@ -50,7 +50,7 @@ const MY_PALETTE = ["#1E88E5", "#43A047", "#FDD835", "#E53935"];
 | `palette` | `string[]` | `CALENDAR_PALETTE` | The HEX colors to choose from |
 | `placeholder` | `string` | `ui:colorPicker.placeholder` | The text when nothing is selected |
 | `variant` | `"outlined" \| "filled"` | `"outlined"` | The look of the trigger |
-| `size` | `"sm" \| "md" \| "lg"` | `"md"` | The size of the field: 32, 40 or 48 px high |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | The height of the field: 28, 36 or 44 px under a mouse, 36, 44 or 52 under a finger, by itself |
 | `clearable` | `boolean` | `false` | Allows a reset to `null`: by a button next to the trigger, or by a second click on the selected color |
 | `disabled` | `boolean` | `false` | Disables the field |
 | `fullWidth` | `boolean` | `true` | Stretches the field to the width of its container |

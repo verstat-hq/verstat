@@ -19,7 +19,7 @@ description: Switch, also TouchSwitch — a toggle switch of true, false and nul
 3. **The placement, `switchPosition`:**
    - `switchPosition="right"`, the default: the label on the left, the switch on the right;
    - `switchPosition="left"`: the switch on the left, the label on the right.
-4. **A card, `variant="card"`:** a clickable block with a border that lights up, at least 48 px high.
+4. **A card, `variant="card"`:** a clickable block with a border that lights up, at least 44 px high under a finger.
 
 For a screen reader it is a checkbox of the role `switch`, and `null` is `aria-checked="mixed"`.
 

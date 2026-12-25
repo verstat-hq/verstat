@@ -1,6 +1,7 @@
 import type {
 	DeviceType,
 	EnvironmentState,
+	Hand,
 	LayoutMode,
 	OperatingSystem,
 	Orientation,
@@ -106,6 +107,15 @@ export function calculateLayoutMode(
 	}
 
 	return "desktop";
+}
+
+/**
+ * What presses, a finger or a mouse, by which the styles take the sizes of controls. Not the layout:
+ * a tablet on its side has the layout of a desktop, and is pressed by a finger. A desktop in a window
+ * as narrow as a phone's has the layout of a phone, and its sizes go with it.
+ */
+export function detectHand(deviceType: DeviceType, layoutMode: LayoutMode): Hand {
+	return deviceType === "desktop" && layoutMode === "desktop" ? "mouse" : "finger";
 }
 
 /**

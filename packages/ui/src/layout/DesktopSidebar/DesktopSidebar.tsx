@@ -143,20 +143,20 @@ export function DesktopSidebar({
 	return (
 		<aside
 			className={cn(
-				"relative flex flex-col h-screen border-r border-outline-variant bg-surface-container-low transition-all duration-300 ease-in-out select-none",
+				"relative flex flex-col h-screen bg-ground transition-[width] duration-far ease-enter motion-reduce:transition-none select-none",
 				isCollapsed ? "w-18" : "w-64",
 			)}
 		>
 			{/* 1. The header: the logo, and the top slot under it */}
-			<div className="border-b border-outline-variant pb-4">
-				{/* The row is as wide as the panel will be, less its border, not as it is while it changes its
+			<div className="pb-4">
+				{/* The row is as wide as the panel will be, not as it is while it changes its
 				    width: the logo keeps its size and its place, and the edge of the panel uncovers it. In
 				    the rail it stands on the center line of the icons, and is no wider than their buttons. */}
 				<div className="overflow-x-clip">
 					<div
 						className={cn(
 							"flex items-center pt-4",
-							isCollapsed ? "w-[calc(4.5rem-1px)] justify-center px-3" : "w-[calc(16rem-1px)] px-4",
+							isCollapsed ? "w-18 justify-center px-3" : "w-64 px-4",
 						)}
 					>
 						<Logo collapsed={isCollapsed} size="md" />
@@ -315,7 +315,7 @@ export function DesktopSidebar({
 			)}
 
 			{/* 3. The footer: the bottom slot, then the collapse */}
-			<div className="border-t border-outline-variant p-3 flex flex-col gap-2">
+			<div className="p-3 flex flex-col gap-2">
 				{isFilled(bottomContent) && <div>{bottomContent}</div>}
 
 				{/* The button that collapses the panel into a navigation rail */}

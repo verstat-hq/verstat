@@ -116,16 +116,19 @@ describe("the reference of the tokens in ui.md", () => {
 	const roles = [...globalsCss.matchAll(/^\s*--md-([a-z0-9-]+):/gm)].map((match) => match[1] ?? "");
 
 	it("reads the roles of the kit's CSS", () => {
-		// 35 of color, 12 of charts, 5 shadows and 4 radii; the dark theme sets all but the radii.
-		expect(new Set(roles).size).toBe(56);
+		// The brand, 50 of color, 12 of charts, 5 shadows, 5 radii, 3 sizes of a control and the title
+		// of a page.
+		expect(new Set(roles).size).toBe(77);
 	});
 
 	it.each([...new Set(roles)])("names the role %s", (role) => {
 		const named = role.startsWith("radius-")
 			? `rounded-${role.slice("radius-".length)}`
-			: role.startsWith("shadow-")
+			: role.startsWith("shadow-") || role.startsWith("text-")
 				? role
-				: `\`${role}\``;
+				: role === "brand" || role.startsWith("control")
+					? `--md-${role}`
+					: `\`${role}\``;
 		expect(ui).toContain(named);
 	});
 });
@@ -240,7 +243,22 @@ describe("globals.css", () => {
 
 	it("brings the styles of uPlot and the font", () => {
 		expect(globalsCss).toContain('@import "uplot/dist/uPlot.min.css";');
-		expect(globalsCss).toContain('@import "@fontsource-variable/nunito-sans";');
+		expect(globalsCss).toContain('@import "@fontsource-variable/onest";');
+		expect(manifest.dependencies?.["@fontsource-variable/onest"]).toBeDefined();
+	});
+
+	it("registers every derived role as a color, so that a script reads a color, not a formula", () => {
+		// A chart on a canvas takes the value of a role from the computed style, and an unregistered
+		// one comes as it is written: `oklch(from var(--md-primary) ...)`, which a canvas refuses.
+		const rolesCss = read(join(packageDir, "src", "roles.css"));
+		const registered = [...rolesCss.matchAll(/@property --md-([a-z0-9-]+)/g)].map(
+			([, name]) => name,
+		);
+		const derived = [...globalsCss.matchAll(/^\s*--md-([a-z0-9-]+):\s*(?:oklch|color)\(/gm)].map(
+			([, name]) => name,
+		);
+		expect(globalsCss).toContain('@import "./roles.css";');
+		expect(derived.filter((name) => !registered.includes(name))).toEqual([]);
 	});
 });
 

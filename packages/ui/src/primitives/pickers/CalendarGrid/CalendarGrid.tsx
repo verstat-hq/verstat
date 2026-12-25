@@ -343,9 +343,8 @@ export function CalendarGrid({
 								"h-9 w-9 text-center text-sm p-0 relative flex items-center justify-center focus-within:relative focus-within:z-20",
 							),
 							day_button: cn(
-								"h-9 w-9 p-0 font-normal rounded-pill transition-colors cursor-pointer flex items-center justify-center text-on-surface",
+								"h-9 w-9 p-0 font-normal rounded-pill transition-colors flex items-center justify-center text-on-surface",
 								"hover:bg-on-surface/8",
-								"focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
 							),
 							selected: cn(
 								"[&>button]:bg-primary [&>button]:!text-on-primary [&>button]:font-semibold",
@@ -407,7 +406,7 @@ export function CalendarGrid({
 
 			{/* The quick overlay of choosing the month and the year */}
 			{isSelectorOpen && (
-				<div className="absolute inset-0 z-30 bg-surface-container-lowest rounded-container p-3 flex flex-col justify-between border border-outline-variant/60 shadow-elevation-2 animate-in fade-in-0 zoom-in-95">
+				<div className="absolute inset-0 z-30 bg-raised rounded-container p-3 flex flex-col justify-between animate-in fade-in-0 zoom-in-95">
 					{/* The switch of the year: the arrows step by a year, and in the view of the grid by
 					    a page of twelve. The year itself is a button: it opens the grid. */}
 					<div className="flex items-center justify-between border-b border-outline-variant/30 pb-2">
@@ -432,7 +431,7 @@ export function CalendarGrid({
 							</span>
 							<ChevronDown
 								className={cn(
-									"h-3.5 w-3.5 text-on-surface-variant transition-transform duration-200",
+									"h-3.5 w-3.5 text-on-surface-variant transition-transform duration-near ease-enter",
 									selectorView === "years" && "rotate-180 text-primary",
 								)}
 							/>
@@ -465,7 +464,7 @@ export function CalendarGrid({
 										"h-10 rounded-control text-xs font-semibold transition-colors cursor-pointer flex items-center justify-center",
 										"disabled:opacity-[0.38] disabled:pointer-events-none",
 										year === selectorYear
-											? "bg-primary text-on-primary shadow-elevation-1"
+											? "bg-primary text-on-primary"
 											: "bg-surface-container-low hover:bg-primary-container/40 text-on-surface",
 									)}
 								>
@@ -490,7 +489,7 @@ export function CalendarGrid({
 											"h-10 rounded-control text-xs font-semibold transition-colors cursor-pointer flex items-center justify-center",
 											"disabled:opacity-[0.38] disabled:pointer-events-none",
 											isCurrentSelectedMonth
-												? "bg-primary text-on-primary shadow-elevation-1"
+												? "bg-primary text-on-primary"
 												: "bg-surface-container-low hover:bg-primary-container/40 text-on-surface",
 										)}
 									>
@@ -650,7 +649,7 @@ function GridMonthCaption({ calendarMonth }: MonthCaptionProps): React.ReactElem
 					<span>{monthLabel}</span>
 					<ChevronDown
 						className={cn(
-							"h-3.5 w-3.5 text-on-surface-variant transition-transform duration-200",
+							"h-3.5 w-3.5 text-on-surface-variant transition-transform duration-near ease-enter",
 							isSelectorOpen && "rotate-180 text-primary",
 						)}
 					/>

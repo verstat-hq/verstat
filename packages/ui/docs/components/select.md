@@ -106,7 +106,7 @@ A new property of the look added to `SelectBaseProps` reaches every wrapper by i
 | `searchPlaceholder` | `string` | `ui:select.searchPlaceholder` | The placeholder of the search line |
 | `action` | `SelectAction` | — | A button of an action next to the trigger |
 | `variant` | `"outlined" \| "filled"` | `"outlined"` | The look of the trigger |
-| `size` | `"sm" \| "md" \| "lg"` | `"md"` | The size of the field: 32, 40 or 48 px high |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | The height of the field: 28, 36 or 44 px under a mouse, 36, 44 or 52 under a finger, by itself |
 | `disabled` | `boolean` | `false` | Disables the field |
 | `fullWidth` | `boolean` | `true` | Stretches the field to the width of its container |
 | `id` | `string` | generated | The id of the trigger |

@@ -35,7 +35,7 @@ export function CodeBlock({ label, code, value, className }: CodeBlockProps): Re
 			)}
 			<pre
 				className={cn(
-					"overflow-auto rounded-control bg-surface-container-highest px-4 py-3 font-mono text-on-surface text-sm",
+					"overflow-auto rounded-control bg-surface-container px-4 py-3 font-mono text-on-surface text-sm",
 					className,
 				)}
 			>

@@ -3,14 +3,33 @@ import { extendTailwindMerge } from "tailwind-merge";
 
 /**
  * tailwind-merge knows the scale of Tailwind, not the kit's roles: without them it keeps a role of a
- * radius beside the class meant to replace it, and reads a shadow of elevation as a color of a
- * shadow. The roles are those of the kit's CSS (`packages/ui/docs/ui.md`, the tokens).
+ * radius beside the class meant to replace it, and reads a shadow or a size of text of the kit as a
+ * color. The roles are those of the kit's CSS (`packages/ui/docs/ui.md`, the tokens).
  */
 const twMerge = extendTailwindMerge({
 	extend: {
 		theme: {
-			radius: ["control", "container", "compact", "pill"],
-			shadow: ["elevation-1", "elevation-2", "elevation-3", "elevation-4", "elevation-5"],
+			ease: ["enter", "exit"],
+			font: ["title"],
+			radius: ["control", "container", "menu", "compact", "pill"],
+			shadow: [
+				"panel",
+				"menu",
+				"window",
+				"control",
+				"control-filled",
+				"elevation-1",
+				"elevation-2",
+				"elevation-3",
+				"elevation-4",
+				"elevation-5",
+			],
+			spacing: ["control-sm", "control", "control-lg", "touch"],
+			text: ["page-title", "window-title", "card-title", "body", "caption", "counter"],
+		},
+		classGroups: {
+			duration: [{ duration: ["quick", "near", "far"] }],
+			opacity: [{ opacity: ["disabled"] }],
 		},
 	},
 });

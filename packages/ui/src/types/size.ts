@@ -2,8 +2,10 @@
  * ControlSize — the one set of standard sizes for every button, input, selector and text area of
  * @verstat/ui.
  *
- * - "sm": small (height 32 px / h-8, font 12 px / text-xs)
- * - "md": standard (height 40 px / h-10, font 14 px / text-sm)
- * - "lg": large (height 48 px / h-12, font 16 px / text-base)
+ * The height goes by the hand, which `EnvironmentProvider` finds: under a mouse, and under a finger.
+ *
+ * - "sm": small, 28 px under a mouse and 36 under a finger, `h-control-sm`, with a text of 13 px
+ * - "md": standard, 36 and 44, `h-control`, with a text of 14 px
+ * - "lg": large, 44 and 52, `h-control-lg`, with a text of 16 px
  */
 export type ControlSize = "sm" | "md" | "lg";

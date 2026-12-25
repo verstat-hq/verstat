@@ -30,7 +30,7 @@ export const PreviewSection = forwardRef<HTMLElement, PreviewSectionProps>(
 			className={cn("[&:not(:has([data-preview-body]>*))]:hidden", className)}
 			{...props}
 		>
-			{title && <h3 className="text-base font-semibold text-on-surface pb-2">{title}</h3>}
+			{title && <h3 className="font-title text-card-title text-on-surface pb-2">{title}</h3>}
 			<div data-preview-body>{children}</div>
 		</section>
 	),

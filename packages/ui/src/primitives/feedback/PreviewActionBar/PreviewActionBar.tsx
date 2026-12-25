@@ -80,8 +80,8 @@ export function PreviewActionBar({ actions, onSelect }: PreviewActionBarProps): 
 							align="end"
 							sideOffset={4}
 							className={cn(
-								"z-[60] min-w-48 py-1 rounded-container",
-								"bg-surface-container-high shadow-elevation-3 outline-none",
+								"z-[60] min-w-48 py-1 rounded-menu",
+								"bg-raised shadow-menu outline-none",
 							)}
 						>
 							{hidden.map((action) => {
@@ -95,11 +95,10 @@ export function PreviewActionBar({ actions, onSelect }: PreviewActionBarProps): 
 										disabled={action.disabled || action.loading}
 										className={cn(
 											"w-full flex items-center gap-2 px-4 h-10 text-left",
-											"text-sm font-medium transition-colors cursor-pointer",
-											"disabled:opacity-[0.38] disabled:pointer-events-none",
+											"text-sm font-medium transition-colors disabled:opacity-disabled",
 											action.kind === "destructive"
-												? "text-error hover:bg-error/8"
-												: "text-on-surface hover:bg-on-surface/8",
+												? "text-error enabled:hover:bg-error/8"
+												: "text-on-surface enabled:hover:bg-raised-hover",
 										)}
 									>
 										{Icon && <Icon className="size-4" aria-hidden="true" />}

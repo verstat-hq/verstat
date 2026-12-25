@@ -32,15 +32,14 @@ function clickLabel(): void {
 }
 
 describe("Radio — a disabled option", () => {
-	// The defect: the circle got its opacity twice — its own and the label's.
-	it("is dimmed once, on the label, not on the circle", () => {
+	it("fades its circle alone: the words stay readable", () => {
 		const { container } = render(<Radio label="Так" disabled onChange={() => {}} />);
 
-		const dimmed = [...container.querySelectorAll("*")].filter((node) =>
-			node.classList.contains("opacity-40"),
+		const faded = [...container.querySelectorAll("*")].filter((node) =>
+			node.className.toString().includes("opacity-disabled"),
 		);
-		expect(dimmed).toHaveLength(1);
-		expect(dimmed[0]?.tagName).toBe("LABEL");
+		expect(faded).toHaveLength(1);
+		expect(faded[0]?.contains(screen.getByText("Так"))).toBe(false);
 	});
 });
 

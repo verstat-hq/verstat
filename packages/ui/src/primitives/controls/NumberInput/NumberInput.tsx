@@ -256,9 +256,8 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 				tabIndex={-1}
 				title={t("numberInput.decrease")}
 				className={cn(
-					"flex items-center justify-center rounded-control text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high focus:outline-none transition-colors",
+					"flex items-center justify-center rounded-control text-on-surface-variant enabled:hover:text-on-surface enabled:hover:bg-surface-container-high disabled:opacity-disabled transition-colors",
 					stepperBtnSizeClass,
-					isMinusDisabled && "opacity-40 cursor-not-allowed hover:bg-transparent",
 				)}
 			>
 				<Minus className={stepperIconSizeClass} />
@@ -274,9 +273,8 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 				tabIndex={-1}
 				title={t("numberInput.increase")}
 				className={cn(
-					"flex items-center justify-center rounded-control text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high focus:outline-none transition-colors",
+					"flex items-center justify-center rounded-control text-on-surface-variant enabled:hover:text-on-surface enabled:hover:bg-surface-container-high disabled:opacity-disabled transition-colors",
 					stepperBtnSizeClass,
-					isPlusDisabled && "opacity-40 cursor-not-allowed hover:bg-transparent",
 				)}
 			>
 				<Plus className={stepperIconSizeClass} />

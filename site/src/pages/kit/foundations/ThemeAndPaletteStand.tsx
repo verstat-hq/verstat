@@ -1,5 +1,5 @@
 import { useTranslation } from "@verstat/i18n";
-import { ThemeToggle, useTheme } from "@verstat/ui";
+import { ColorPicker, ThemeToggle, useTheme } from "@verstat/ui";
 import { useSyncExternalStore } from "react";
 import { ArticleLinks } from "../../../article/ArticleLinks";
 import { InlineText } from "../../../article/InlineText";
@@ -17,6 +17,7 @@ import {
 	useThemeValues,
 	valueIn,
 } from "./palette/theme-values";
+import { useBrand } from "./palette/use-brand";
 import { DocumentLink } from "./shared/DocumentLink";
 
 // The CSS of a product, as the documents of the kit write it: code, one for both languages.
@@ -24,19 +25,38 @@ const PRODUCT_CSS = `@import "tailwindcss";
 @import "@verstat/ui/globals.css";
 @import "@fontsource-variable/inter";
 
-/* The palette of the product: its roles in the light theme… */
+/* The color of the product, from which the roles of both themes come, and its font. */
 :root {
-  --md-primary: #8a5100;
-  --md-on-primary: #ffffff;
+  --md-brand: #8a5100;
   --font-sans: "Inter Variable", system-ui, sans-serif;
 }
 
-/* …and in the dark one, on the kit's own selector of the dark theme. */
+/* A role set by hand has its value for the dark theme too, on the kit's own selector of it. */
+:root {
+  --md-tertiary: #705575;
+  --md-on-tertiary: #ffffff;
+}
 html.dark,
 .dark {
-  --md-primary: #ffb870;
-  --md-on-primary: #4a2800;
+  --md-tertiary: #ddbce0;
+  --md-on-tertiary: #3f2844;
 }`;
+
+/**
+ * Colors to try, of no product: of every part of the circle of hues, a bright and a dark one, and
+ * two hard ones, a yellow too light for a white text and a grey without a hue.
+ */
+const BRANDS = [
+	"#2457d6",
+	"#0b7a5c",
+	"#c2410c",
+	"#b4235a",
+	"#6d3fd1",
+	"#0e7490",
+	"#1f2a44",
+	"#facc15",
+	"#5b5b5b",
+];
 
 /** A role painting a part of the sample, and the role of the text on it. */
 interface Pairing {
@@ -53,7 +73,8 @@ const ACCENTS: readonly Pairing[] = [
 const STATUSES: readonly Pairing[] = [
 	{ background: "error-container", text: "on-error-container" },
 	{ background: "warning-container", text: "on-warning-container" },
-	{ background: "success", text: "on-success" },
+	{ background: "success-container", text: "on-success-container" },
+	{ background: "info-container", text: "on-info-container" },
 ];
 
 /** A chip of the sample in a role, labelled with its name. */
@@ -83,7 +104,7 @@ function PaletteSample({ values }: { values: RoleValues }): React.ReactElement {
 		<div
 			className="space-y-3 rounded-container border p-3"
 			style={{
-				backgroundColor: color("surface-container-low"),
+				backgroundColor: color("surface"),
 				borderColor: color("outline-variant"),
 			}}
 		>
@@ -129,7 +150,8 @@ function useDocumentDark(): boolean {
 
 export default function ThemeAndPaletteStand(): React.ReactElement {
 	const { t } = useTranslation("kitFoundations");
-	const values = useThemeValues(ROLE_VARIABLES);
+	const [brand, setBrand] = useBrand();
+	const values = useThemeValues(ROLE_VARIABLES, brand);
 	const { theme } = useTheme();
 	const documentDark = useDocumentDark();
 
@@ -146,8 +168,25 @@ export default function ThemeAndPaletteStand(): React.ReactElement {
 					title={t("themeAndPalette.title")}
 					lead={<InlineText text={t("themeAndPalette.lead")} />}
 				/>
-				<DocumentLink document="ui.md#the-palette-and-the-font-of-a-product" />
+				<DocumentLink document="ui.md#the-color-and-the-font-of-a-product" />
 			</div>
+
+			<ShowcasePanel
+				title={t("themeAndPalette.brand.title")}
+				lead={t("themeAndPalette.brand.lead")}
+				className="space-y-4"
+			>
+				<ColorPicker
+					label={t("themeAndPalette.brand.choose")}
+					placeholder={t("themeAndPalette.brand.reset")}
+					palette={BRANDS}
+					value={brand}
+					onChange={setBrand}
+					clearable
+					fullWidth={false}
+				/>
+				<p className="text-body text-on-surface-variant">{t("themeAndPalette.brand.note")}</p>
+			</ShowcasePanel>
 
 			<ShowcasePanel
 				title={t("themeAndPalette.sample.title")}

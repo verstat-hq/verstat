@@ -288,9 +288,9 @@ export function DurationPicker({
 									{...pressable("button")}
 									onClick={() => setDraftMinutes(preset.minutes)}
 									className={cn(
-										"px-3 h-8 rounded-control text-xs font-medium transition-all cursor-pointer border",
+										"px-3 h-8 rounded-control text-xs font-medium transition-colors border",
 										isSelected
-											? "bg-primary text-on-primary border-primary shadow-elevation-1 font-semibold"
+											? "bg-primary text-on-primary border-primary font-semibold"
 											: "bg-surface-container border-outline-variant/60 text-on-surface hover:bg-on-surface/8",
 									)}
 								>

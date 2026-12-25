@@ -73,7 +73,7 @@ export interface SegmentedControlProps<T extends Record<string, unknown> = Recor
  * ================================ */
 
 const itemVariants = cva(
-	"inline-flex items-center justify-center font-medium transition-all duration-200 select-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 rounded-control shrink-0",
+	"inline-flex items-center justify-center font-medium transition-colors select-none rounded-control shrink-0",
 	{
 		variants: {
 			size: {
@@ -82,11 +82,11 @@ const itemVariants = cva(
 				lg: "h-11 px-4 text-base gap-2.5",
 			},
 			isActive: {
-				true: "bg-surface text-primary font-semibold shadow-elevation-1 dark:bg-surface-container-high dark:text-primary",
-				false: "text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low/50",
+				true: "bg-track-chosen text-on-surface font-semibold shadow-control",
+				false: "text-on-surface-variant enabled:hover:text-on-surface",
 			},
 			disabled: {
-				true: "opacity-40 cursor-not-allowed pointer-events-none",
+				true: "opacity-disabled",
 				false: "",
 			},
 			fullWidth: {
@@ -267,10 +267,9 @@ export function SegmentedControlInner<T extends Record<string, unknown> = Record
 				undefined
 			}
 			className={cn(
-				"bg-surface-container-highest/60 p-1 rounded-control border border-outline-variant/30 transition-colors",
+				"bg-track p-1 rounded-menu transition-colors",
 				containerLayoutClasses,
-				effectiveError && "border-error/60 ring-1 ring-error/30",
-				effectiveDisabled && "opacity-50 pointer-events-none",
+				effectiveError && "ring-1 ring-error",
 				className,
 			)}
 		>

@@ -96,7 +96,13 @@ As the audit found them; what is fixed since is in "Where it stands".
 
 1. **The answer to a press.** Done, but for the last sentence of this item: the hand-made buttons of the windows got the answer and kept their look. One shared mechanism for everything that is pressed, by which each component stops drawing its own states: it answers in the frame of the touch, stays seen for about 250 ms however short the touch, doesn't light a row while the page scrolls, answers on the innermost pressed element alone, as on a button of a clickable card, and is quieter under reduced motion. The shape of it, a wave from the finger or an even layer with a slight shrink, is chosen by feel on a phone. The hand-made buttons of the windows become `Button`.
 2. **The defects** of finding 3. They need no choice of a look, and can go beside the first part.
-3. **The foundation of the look:** the tokens of the ground and the panels, `success` with its container, a scale of text, one focus, one opacity of a disabled element, durations, sizes that grow on a phone. Then the components take them, a group at a time. It needs the maintainer's choice of the look, and a decision that changes 0045.
+3. **The look.** Decided in [0067](../../docs/decisions/0067-look-of-the-kit.md), and brought to the code in this order, each group shown to the maintainer on the stands before the next one:
+   - [x] The foundation: the colors from one color of a product, the shadows, the radii, the text, the sizes by the hand, the font, the durations and the curves, the focus, the cursor, the disabled look, less motion. The grounds and the shadows of every panel, menu and window took their new roles with it.
+   - [ ] Buttons and fields: the placeholder, which is too pale at 2.8:1 in the light theme and 3.8:1 in the dark one, the sizes of text and the paddings in them, the numbers by a name, the labels of segments that wrap.
+   - [ ] Choice and menus: one panel and one row for every menu, `Select` with its search, names of two lines, icons and captions, the arrows in `SegmentedControl`, the days of a calendar for a finger.
+   - [ ] Windows: `Button` in `Modal`, `BottomSheet`, `PickerWrapper` and `PreviewActionBar`, the motion of what appears.
+   - [ ] The table: 36 px by default under a mouse, digits of one width in sums.
+   - [ ] The navigation: the side panel, `aria-current`, the numbers on icons.
 4. **The missing components,** by what a screen needs first: a toast with an undo, a menu, an item of a list, a status with a name, an empty state, a skeleton, an avatar, a header of a page, a selection of rows.
 5. **The guidance for projects:** one document of the package on choosing and composing, for the questions of finding 8, and the few rules that every session has to know in the digest. It is written together with the parts above, as each settles its question.
 6. **The libraries under the kit.** `Select`, the menus and the segmented control are made by hand and lack a part of the keyboard; vaul has no maintainer. React Aria or Base UI is chosen by a prototype on an iPhone, a range of dates in a sheet with the keyboard open. It can wait until the parts above, unless a missing component needs it first.
@@ -109,7 +115,7 @@ Answered on 2026-12-25, in the review of the look above: the sketch is the direc
 ## Before deleting this directory
 
 - [x] The mechanism of the answer to a press, and why its shape was chosen, are in a decision, and 0045 and 0048 agree with it.
-- [ ] The direction of the look is in a decision, or its refusal is.
+- [x] The direction of the look is in a decision, or its refusal is.
 - [ ] Every defect of the audit is fixed, or is refused with its reason.
 - [ ] The guidance for projects is in the documents of the package, and its short rules in the digest.
 - [ ] Every number of this task that is referred to from elsewhere has a new address, and the references are rewritten in the same change.

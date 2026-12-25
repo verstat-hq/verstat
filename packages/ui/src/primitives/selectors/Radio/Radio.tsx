@@ -3,6 +3,13 @@ import { pressable } from "../../../press/index.js";
 import { cn } from "../../../utils/cn.js";
 import { cva } from "../../../utils/variants.js";
 import { Count } from "../../display/Count/index.js";
+import {
+	CHOICE_CARD,
+	CHOICE_CARD_CHOSEN,
+	CHOICE_LABEL,
+	CHOICE_LINE,
+	CHOICE_MARK,
+} from "../choice-variants.js";
 
 export interface RadioProps
 	extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size" | "onClick"> {
@@ -29,7 +36,7 @@ export interface RadioProps
 }
 
 const radioCircleVariants = cva(
-	"relative rounded-pill border transition-all duration-200 shrink-0 flex items-center justify-center bg-surface",
+	"relative rounded-pill border transition-colors shrink-0 flex items-center justify-center bg-surface",
 	{
 		variants: {
 			size: {
@@ -39,15 +46,16 @@ const radioCircleVariants = cva(
 			},
 			checked: {
 				true: "border-primary bg-primary",
-				false: "border-outline group-hover:border-primary/70",
+				false: "border-outline",
 			},
 			disabled: {
-				// The label as a whole sets the opacity of a disabled option: a second one, on
-				// the circle itself, would multiply with it, and the circle almost disappeared.
-				true: "border-outline/50 bg-surface-container-low cursor-not-allowed",
-				false: "cursor-pointer",
+				true: "",
+				false: "",
 			},
 		},
+		compoundVariants: [
+			{ checked: false, disabled: false, className: "group-hover/choice:border-primary/70" },
+		],
 		defaultVariants: {
 			size: "md",
 			checked: false,
@@ -56,23 +64,26 @@ const radioCircleVariants = cva(
 	},
 );
 
-const dotVariants = cva("rounded-pill bg-on-primary transition-transform duration-200", {
-	variants: {
-		size: {
-			sm: "w-1.5 h-1.5",
-			md: "w-2 h-2",
-			lg: "w-2.5 h-2.5",
+const dotVariants = cva(
+	"rounded-pill bg-on-primary transition-transform duration-near ease-enter",
+	{
+		variants: {
+			size: {
+				sm: "w-1.5 h-1.5",
+				md: "w-2 h-2",
+				lg: "w-2.5 h-2.5",
+			},
+			checked: {
+				true: "scale-100 opacity-100",
+				false: "scale-0 opacity-0",
+			},
 		},
-		checked: {
-			true: "scale-100 opacity-100",
-			false: "scale-0 opacity-0",
+		defaultVariants: {
+			size: "md",
+			checked: false,
 		},
 	},
-	defaultVariants: {
-		size: "md",
-		checked: false,
-	},
-});
+);
 
 export function Radio({
 	label,
@@ -129,16 +140,8 @@ export function Radio({
 			htmlFor={radioId}
 			onClick={onClick ? handleClick : undefined}
 			className={cn(
-				"group relative flex items-start gap-3 select-none cursor-pointer transition-all duration-200",
-				isCard
-					? [
-							"p-3.5 rounded-container border border-outline-variant/60 bg-surface min-h-[44px]",
-							"hover:border-primary/60 hover:bg-surface-container-lowest",
-							checked &&
-								"border-primary bg-primary-container/15 ring-1 ring-primary shadow-elevation-1",
-						]
-					: "py-1 px-1.5 rounded-control hover:bg-surface-container-low/40",
-				disabled && "opacity-40 cursor-not-allowed pointer-events-none",
+				"group/choice relative flex items-start gap-3 select-none transition-colors",
+				isCard ? [CHOICE_CARD, checked && CHOICE_CARD_CHOSEN] : CHOICE_LINE,
 				containerClassName,
 			)}
 		>
@@ -148,17 +151,13 @@ export function Radio({
 				checked={checked}
 				disabled={disabled}
 				readOnly
-				className="peer sr-only"
+				className="sr-only"
 				{...props}
 			/>
 			<div className="flex items-center justify-center shrink-0 h-5 mt-0.5">
 				<div
 					aria-hidden="true"
-					className={cn(
-						radioCircleVariants({ size, checked, disabled }),
-						"peer-focus-visible:ring-2 peer-focus-visible:ring-primary peer-focus-visible:ring-offset-2",
-						className,
-					)}
+					className={cn(radioCircleVariants({ size, checked, disabled }), CHOICE_MARK, className)}
 				>
 					<span className={dotVariants({ size, checked })} />
 				</div>
@@ -171,10 +170,10 @@ export function Radio({
 					{(label || hasCount) && (
 						<span
 							className={cn(
-								"font-medium text-on-surface transition-colors leading-5",
-								size === "sm" && "text-xs leading-4",
-								size === "md" && "text-sm leading-5",
-								size === "lg" && "text-base leading-6 font-semibold",
+								CHOICE_LABEL,
+								size === "sm" && "text-caption",
+								size === "md" && "text-body",
+								size === "lg" && "text-base font-semibold",
 								checked && "text-primary font-semibold",
 								hasCount && "flex items-baseline gap-2",
 							)}
@@ -190,9 +189,7 @@ export function Radio({
 						</span>
 					)}
 					{description && (
-						<span className="text-xs text-on-surface-variant mt-0.5 leading-normal">
-							{description}
-						</span>
+						<span className="text-caption text-on-surface-variant mt-0.5">{description}</span>
 					)}
 				</div>
 			)}

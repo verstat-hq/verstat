@@ -78,7 +78,7 @@ export function MobileBottomNav({
 				{...pressable("cell")}
 				onClick={onOpenSystemMenu}
 				aria-label={t("nav.openSystemMenuSwipe")}
-				className="group flex w-full items-center justify-center py-1.5 focus:outline-none"
+				className="group flex w-full items-center justify-center py-1.5"
 			>
 				<div className="h-1 w-10 rounded-pill bg-outline-variant group-hover:bg-primary transition-colors" />
 			</button>
@@ -96,7 +96,7 @@ export function MobileBottomNav({
 							{...pressable("cell")}
 							onClick={() => onSelectModule(module.id)}
 							className={cn(
-								"flex flex-1 flex-col items-center justify-center py-1 px-1 transition-all rounded-control relative",
+								"flex flex-1 flex-col items-center justify-center py-1 px-1 transition-colors rounded-control relative",
 								isActive
 									? "text-primary font-bold"
 									: "text-on-surface-variant hover:text-on-surface",
@@ -105,7 +105,7 @@ export function MobileBottomNav({
 							<div className="relative">
 								<Icon
 									className={cn(
-										"h-6 w-6 transition-transform duration-200",
+										"h-6 w-6 transition-transform duration-near ease-enter",
 										isActive && "scale-110 stroke-[2.3]",
 									)}
 								/>

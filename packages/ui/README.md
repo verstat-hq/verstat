@@ -4,7 +4,7 @@ The React kit of the [Verstat](https://github.com/verstat-hq/verstat) framework:
 
 - Actions, form controls, pickers of dates, times, durations and ranges, a phone input, selectors, tables and virtual lists, charts of time series, dialogs, sheets, drawers and previews.
 - The shell of an application: a sidebar on a desktop, a bottom navigation and a system menu on a phone, with slots for the product's own controls; the switches of the theme and of the language, which a product puts there.
-- A light and a dark theme of semantic tokens, which a product's palette overrides, and the font Nunito Sans, which it may replace.
+- A light and a dark theme of semantic tokens, derived from one color that a product gives, and the font Onest, which it may replace.
 - The words of the interface in the kit's own dictionary, in Ukrainian, English and Russian; the names of languages, countries, months and days come from `Intl`, in any language.
 
 The kit knows no product: the time zone, the currency, the countries and the brand come from the product.

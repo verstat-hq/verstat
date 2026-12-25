@@ -149,10 +149,7 @@ export function LanguageToggle({
 					align="start"
 					sideOffset={4}
 					collisionPadding={8}
-					className={cn(
-						"z-[60] min-w-40 py-1 rounded-container",
-						"bg-surface-container-high shadow-elevation-3 outline-none",
-					)}
+					className={cn("z-[60] min-w-40 py-1 rounded-menu", "bg-raised shadow-menu outline-none")}
 				>
 					{languages.map((lang) => (
 						<button
@@ -165,7 +162,7 @@ export function LanguageToggle({
 							onClick={() => choose(lang)}
 							className={cn(
 								"w-full flex items-center gap-2 px-4 h-10 text-left",
-								"text-sm font-medium transition-colors cursor-pointer",
+								"text-sm font-medium transition-colors",
 								"text-on-surface hover:bg-on-surface/8",
 							)}
 						>

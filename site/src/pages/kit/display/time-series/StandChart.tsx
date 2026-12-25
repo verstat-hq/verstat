@@ -14,7 +14,7 @@ export function StandChart(props: TimeSeriesChartProps): React.ReactElement {
 	if (!hasCanvas) {
 		return (
 			<div
-				className="flex w-full items-center justify-center rounded-container bg-surface-container-low px-4 text-center text-on-surface-variant text-sm"
+				className="flex w-full items-center justify-center rounded-container bg-surface-container px-4 text-center text-on-surface-variant text-sm"
 				style={{ height: props.height ?? 200 }}
 			>
 				{t("timeSeriesChart.noCanvas")}

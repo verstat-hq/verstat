@@ -20,24 +20,22 @@ import {
 	formatErrorMessage,
 	useFormField,
 } from "../FormField/index.js";
+import { FIELD_BOX, FIELD_VARIANTS } from "../field-variants.js";
 
 /* ================================
  * The CVA styles of Textarea
  * ================================ */
 export const textareaVariants = cva(
-	"w-full rounded-control border text-sm transition-colors duration-150 focus:outline-none resize-none overflow-hidden",
+	cn(FIELD_BOX, "resize-none overflow-hidden placeholder:text-on-surface-variant/60"),
 	{
 		variants: {
-			variant: {
-				outlined:
-					"bg-transparent text-on-surface border-outline focus:border-primary focus:ring-1 focus:ring-primary placeholder:text-on-surface-variant/50",
-				filled:
-					"bg-surface-container text-on-surface border-transparent focus:border-primary focus:bg-surface focus:ring-1 focus:ring-primary placeholder:text-on-surface-variant/50",
-			},
+			variant: FIELD_VARIANTS,
+			// The padding above and below makes one line exactly as high as a control of that size, so a
+			// text area stands level with a field, and its text on the same line.
 			size: {
-				sm: "px-3 py-1.5 text-xs leading-5 min-h-[32px]",
-				md: "px-3.5 py-2 text-sm leading-6 min-h-[40px]",
-				lg: "px-4 py-2.5 text-base leading-7 min-h-[48px]",
+				sm: "px-3 py-[calc((var(--md-control-sm)-20px)/2)] text-caption",
+				md: "px-3.5 py-[calc((var(--md-control)-22px)/2)] text-body",
+				lg: "px-4 py-[calc((var(--md-control-lg)-26px)/2)] text-base",
 			},
 		},
 		defaultVariants: {
@@ -54,7 +52,7 @@ export interface TextareaProps
 	extends Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, "size" | "disabled" | "id">,
 		Omit<VariantProps<typeof textareaVariants>, "size">,
 		FormFieldProps {
-	/** The size of the field (sm: min 32px, md: min 40px, lg: min 48px) */
+	/** The size of the field in one line, by the hand: `ControlSize` */
 	size?: ControlSize;
 	/** The smallest number of rows (1 by default) */
 	minRows?: number;
@@ -191,7 +189,9 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
 			const scrollHeight = textarea.scrollHeight;
 			const targetHeight = Math.min(Math.max(scrollHeight, minHeight), maxHeight);
 
-			textarea.style.height = `${targetHeight}px`;
+			// The box is counted with its border, which `scrollHeight` leaves out.
+			const border = textarea.offsetHeight - textarea.clientHeight;
+			textarea.style.height = `${targetHeight + border}px`;
 			textarea.style.overflowY = scrollHeight > maxHeight ? "auto" : "hidden";
 		}, [minRows, maxRows]);
 
@@ -248,7 +248,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
 				type="button"
 				{...pressable("button")}
 				onClick={handleClear}
-				className="absolute right-2 top-2 flex h-5 w-5 shrink-0 items-center justify-center rounded-pill bg-surface-container-highest text-on-surface-variant hover:bg-outline-variant hover:text-on-surface focus:outline-none transition-colors cursor-pointer"
+				className="absolute right-2 top-2 flex h-5 w-5 shrink-0 items-center justify-center rounded-pill bg-surface-container-highest text-on-surface-variant hover:bg-outline-variant hover:text-on-surface transition-colors"
 				title={t("input.clear")}
 				tabIndex={-1}
 			>
@@ -272,14 +272,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
 					aria-invalid={hasError || undefined}
 					aria-required={required || formFieldContext?.required || undefined}
 					aria-describedby={describedBy}
-					className={cn(
-						textareaVariants({ variant, size }),
-						hasError &&
-							"border-error focus:border-error focus:ring-error text-error placeholder:text-error/50",
-						effectiveDisabled &&
-							"opacity-50 cursor-not-allowed bg-surface-container-high border-outline-variant",
-						className,
-					)}
+					className={cn(textareaVariants({ variant, size }), className)}
 					{...props}
 				/>
 

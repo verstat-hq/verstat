@@ -91,7 +91,7 @@ With `position="top"`, the media goes full-bleed to the edges of the card and co
 
 ## Variants
 
-- `elevated`: on `surface-container-low`, with a shadow.
+- `elevated`: on `surface`, with the shadow of a panel.
 - `filled`: on `surface-container-highest`.
 - `outlined`: on `surface`, with a border.
 

@@ -74,7 +74,7 @@ export default function CardStand(): React.ReactElement {
 				<Card variant="elevated">
 					<Card.Header title="Elevated" subtitle={t("card.variants.elevated")} />
 					<Card.Content>
-						<p>shadow-elevation-1</p>
+						<p>shadow-panel</p>
 					</Card.Content>
 				</Card>
 				<Card variant="filled">

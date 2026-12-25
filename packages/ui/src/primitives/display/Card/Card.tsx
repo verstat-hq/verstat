@@ -25,10 +25,10 @@ interface CardContextValue {
 
 const CardContext = createContext<CardContextValue>({ padding: "md" });
 
-const cardVariants = cva("rounded-container overflow-hidden transition-shadow duration-200", {
+const cardVariants = cva("rounded-container overflow-hidden transition-colors", {
 	variants: {
 		variant: {
-			elevated: "bg-surface-container-low shadow-elevation-1",
+			elevated: "bg-surface shadow-panel",
 			filled: "bg-surface-container-highest",
 			outlined: "bg-surface border border-outline-variant",
 		},
@@ -147,7 +147,11 @@ const CardRoot = forwardRef<HTMLDivElement, CardProps>(
 					{...(interactive && pressable("card"))}
 					className={cn(
 						cardVariants({ variant, padding }),
-						interactive && ["cursor-pointer hover:shadow-elevation-2", FOCUS_RING],
+						// The color changes under the pointer, not the shadow: a deeper one is that of a menu.
+						interactive && [
+							variant === "filled" ? "hover:bg-surface-container-high" : "hover:bg-surface-hover",
+							FOCUS_RING,
+						],
 						className,
 					)}
 					{...props}
@@ -191,7 +195,7 @@ const CardHeader = forwardRef<HTMLDivElement, CardHeaderProps>(
 
 				<div className="flex-1 min-w-0">
 					{title && (
-						<h3 id={titleId} className="text-base font-semibold text-on-surface truncate">
+						<h3 id={titleId} className="font-title text-card-title text-on-surface truncate">
 							{title}
 						</h3>
 					)}

@@ -1,6 +1,8 @@
 export type DeviceType = "mobile" | "tablet" | "desktop";
 export type Orientation = "portrait" | "landscape";
 export type LayoutMode = "mobile" | "desktop";
+/** What presses: a control is higher under a finger than under a mouse. */
+export type Hand = "finger" | "mouse";
 export type OperatingSystem = "ios" | "android" | "mac" | "windows" | "linux" | "unknown";
 
 export interface EnvironmentState {
