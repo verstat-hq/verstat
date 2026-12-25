@@ -20,7 +20,7 @@ describe("patchSchema doesn't fill in the defaults", () => {
 	it("so do a boolean with the default `false` and a number with a default", () => {
 		const parsed = childFixture.patchSchema.parse({ name: "Second" });
 
-		expect("isAggressive" in parsed).toBe(false);
+		expect("isFragile" in parsed).toBe(false);
 		expect("priceCoefficient" in parsed).toBe(false);
 	});
 

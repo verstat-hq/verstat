@@ -115,12 +115,12 @@ export const childFixture = defineModel({
 		// A choice: the values are in the schema, their labels aren't.
 		kind: z.enum(["alpha", "beta", "gamma"]),
 		name: z.string().trim().min(1).max(100),
-		breed: z.string().trim().max(100).nullish(),
+		brand: z.string().trim().max(100).nullish(),
 		// A domain tag on a number: an ordinary control, and its unit comes from one place.
 		weightKg: zWeightKg.nullish(),
 		// The bounds and the step come from the schema, and not from the settings of a slider.
 		priceCoefficient: z.number().min(0.5).max(1.5).multipleOf(0.1).default(1),
-		isAggressive: z.boolean().default(false),
+		isFragile: z.boolean().default(false),
 	},
 	sync: { kind: SyncKind.Child },
 	parent: "catalogItems",

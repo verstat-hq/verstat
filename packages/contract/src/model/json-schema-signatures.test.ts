@@ -81,7 +81,7 @@ describe("the signatures of the JSON Schema of the models", () => {
 	describe("the signatures a control is derived from", () => {
 		it("a boolean with a default: the default is seen, and isn't about a true value", () => {
 			expect(catalog.isActive).toMatchObject({ type: "boolean", default: true });
-			expect(child.isAggressive).toMatchObject({ type: "boolean", default: false });
+			expect(child.isFragile).toMatchObject({ type: "boolean", default: false });
 		});
 
 		it("a number with a range and a default: the bounds come from the schema, not from a form", () => {

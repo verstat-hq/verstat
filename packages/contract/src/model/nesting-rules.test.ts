@@ -31,8 +31,28 @@ const models = Object.values(fixtures as Record<string, unknown>).filter(isModel
 const byName = new Map(models.map((m) => [m.name, m]));
 const nested = models.filter((m) => m.parent !== undefined);
 
-/** The kinds that are kept: they have a catalog that a nested entity can be a part of. */
-const CACHEABLE = new Set<SyncKind>([SyncKind.Catalog, SyncKind.Child]);
+/** What the rule of the kinds looks at in a model. */
+type Placed = Pick<AnyModel, "name" | "parent"> & { sync: { kind: SyncKind } };
+
+/** The kinds that aren't kept: a collection of theirs has no whole list. */
+const NOT_KEPT = new Set<SyncKind>([SyncKind.Mutable, SyncKind.None]);
+
+/**
+ * The names of the models that stand under a parent they can't have. A catalog is read as a whole,
+ * and under a parent that isn't kept one would have to go over every parent, of which there is no
+ * whole list. A nested entity of any other kind may have a parent of any kind.
+ */
+function misplaced(list: readonly Placed[]): string[] {
+	const kinds = new Map<string, SyncKind>(list.map((m) => [m.name, m.sync.kind]));
+	return list
+		.filter((m) => {
+			const parentKind = m.parent === undefined ? undefined : kinds.get(m.parent);
+			return (
+				m.sync.kind === SyncKind.Catalog && parentKind !== undefined && NOT_KEPT.has(parentKind)
+			);
+		})
+		.map((m) => m.name);
+}
 
 describe("the rules of nesting of the models", () => {
 	// A check of the check: if the form of a model changed and models were no longer recognized, every
@@ -43,24 +63,30 @@ describe("the rules of nesting of the models", () => {
 		expect(nested.length).toBeGreaterThan(0);
 	});
 
-	it("both branches are covered: nesting with a cache and without one", () => {
-		// Otherwise the rule "a kept child only under a kept parent" would be checked for nothing:
-		// without a `Child` its condition never holds.
-		expect(nested.some((m) => m.sync.kind === SyncKind.Child)).toBe(true);
-		expect(nested.some((m) => !CACHEABLE.has(m.sync.kind))).toBe(true);
+	it("both branches are covered: a catalog is refused under a parent that isn't kept, and nothing else is", () => {
+		// No fixture is a nested catalog, so on the fixtures alone the rule would hold for nothing:
+		// here it goes over every kind under a parent of every kind.
+		const kinds = Object.values(SyncKind);
+		const refused = kinds.flatMap((parentKind) =>
+			misplaced([
+				{ name: "parent", parent: undefined, sync: { kind: parentKind } },
+				...kinds.map((kind) => ({
+					name: `${kind} under ${parentKind}`,
+					parent: "parent",
+					sync: { kind },
+				})),
+			]),
+		);
+
+		expect(refused).toEqual(["catalog under mutable", "catalog under none"]);
 	});
 
 	it.each(nested)("$name: its parent is an existing model", (model) => {
 		expect(byName.get(model.parent as never)).toBeDefined();
 	});
 
-	// Stricter than the rule: only a `Catalog` can't stand under a parent that isn't kept, and a
-	// `Child` may have a parent of any kind. The fixtures keep to the stricter form.
-	it.each(nested)("$name: a kept child only under a kept parent", (model) => {
-		if (!CACHEABLE.has(model.sync.kind)) return; // any parent will do for one that isn't kept
-
-		const parent = byName.get(model.parent as never);
-		expect(parent && CACHEABLE.has(parent.sync.kind)).toBe(true);
+	it.each(nested)("$name: a catalog doesn't stand under a parent that isn't kept", (model) => {
+		expect(misplaced(models)).not.toContain(model.name);
 	});
 
 	it.each(nested)(
