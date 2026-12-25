@@ -362,8 +362,10 @@ export function CalendarGrid({
 								"[&[aria-selected=true]>button]:ring-1 [&[aria-selected=true]>button]:ring-inset [&[aria-selected=true]>button]:ring-on-primary/80",
 								"[&.day-range-middle>button]:!text-on-primary-container [&.day-range-middle>button]:ring-1 [&.day-range-middle>button]:ring-inset [&.day-range-middle>button]:ring-primary",
 							),
-							outside: "text-on-surface-variant/40 opacity-50 aria-selected:opacity-30",
-							disabled: "text-on-surface-variant/30 opacity-40 cursor-not-allowed",
+							// Grey, but readable: a day of the next month can be chosen as well.
+							outside:
+								"[&:not([aria-selected=true])>button]:text-on-surface-variant aria-selected:opacity-50",
+							disabled: "opacity-disabled cursor-not-allowed",
 							hidden: "invisible",
 							range_start: cn(
 								"day-range-start",

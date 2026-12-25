@@ -11,8 +11,8 @@ import { StandHeader } from "../../../showcase/StandHeader";
 function ValueDisplay({ value }: { value: string | null | undefined }): React.ReactElement {
 	return (
 		<div className="px-3 py-2 rounded-control bg-surface-container text-xs font-mono text-on-surface-variant">
-			<span className="text-on-surface-variant/60 mr-1.5">isoDuration:</span>
-			<span className={value ? "text-primary font-bold" : "text-on-surface-variant/40 italic"}>
+			<span className="text-on-surface-variant mr-1.5">isoDuration:</span>
+			<span className={value ? "text-primary font-bold" : "text-on-surface-variant italic"}>
 				{value ?? "null"}
 			</span>
 		</div>

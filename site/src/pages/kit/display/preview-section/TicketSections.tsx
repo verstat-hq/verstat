@@ -20,9 +20,7 @@ export function TicketSections({ caption, notes }: TicketSectionsProps): React.R
 
 	return (
 		<div className="flex flex-col gap-3">
-			<p className="font-semibold text-on-surface-variant text-xs uppercase tracking-wider">
-				{caption}
-			</p>
+			<p className="font-semibold text-on-surface-variant text-caption">{caption}</p>
 			<div className="space-y-6 rounded-container border border-outline-variant p-4">
 				<PreviewSection title={t("previewSection.examples.general")}>
 					<TicketFacts />

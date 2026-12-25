@@ -34,7 +34,7 @@ export function ThemePane({
 			}}
 		>
 			<p
-				className="mb-2 text-xs font-semibold uppercase text-on-surface-variant"
+				className="mb-2 text-caption font-semibold text-on-surface-variant"
 				style={{ color: valueIn(values, variableOf("on-surface-variant")) }}
 			>
 				{label}

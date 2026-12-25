@@ -12,8 +12,8 @@ import { EventRecordExample } from "./date-time-picker/EventRecordExample";
 function ValueDisplay({ value }: { value: IsoDateTime | null | undefined }): React.ReactElement {
 	return (
 		<div className="px-3 py-2 rounded-control bg-surface-container text-xs font-mono text-on-surface-variant overflow-x-auto">
-			<span className="text-on-surface-variant/60 mr-1.5">isoDateTime:</span>
-			<span className={value ? "text-primary font-bold" : "text-on-surface-variant/40 italic"}>
+			<span className="text-on-surface-variant mr-1.5">isoDateTime:</span>
+			<span className={value ? "text-primary font-bold" : "text-on-surface-variant italic"}>
 				{value ?? "null"}
 			</span>
 		</div>

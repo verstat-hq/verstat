@@ -14,7 +14,7 @@ function ValueDisplay({ value }: { value: string | null }): React.ReactElement {
 
 	return (
 		<div className="px-3 py-2 rounded-control bg-surface-container text-xs font-mono text-on-surface-variant flex items-center gap-2">
-			<span className="text-on-surface-variant/60">value:</span>
+			<span className="text-on-surface-variant">value:</span>
 			<span className="text-primary font-bold">{value || t("colorPicker.empty")}</span>
 			{value && (
 				<span
