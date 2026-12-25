@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join, relative } from "node:path";
+import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
@@ -58,8 +58,10 @@ function withoutComments(code: string): string {
 
 /** The packages that the published code imports; its own files are left out. */
 function importedPackages(): string[] {
+	// With the separator: without it a directory such as `src/testing` would be left out too.
+	const testHelpers = join(packageDir, "src", "test") + sep;
 	const published = filesOf(join(packageDir, "src"), /\.tsx?$/).filter(
-		(path) => !/\.test\.tsx?$/.test(path) && !path.startsWith(join(packageDir, "src", "test")),
+		(path) => !/\.test\.tsx?$/.test(path) && !path.startsWith(testHelpers),
 	);
 	const specifiers = published.flatMap((path) =>
 		[
