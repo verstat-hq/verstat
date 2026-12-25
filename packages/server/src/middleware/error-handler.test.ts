@@ -75,4 +75,9 @@ describe("an exception with an answer of its own", () => {
 			{ error: { code: ErrorCode.Forbidden, message: "No" } },
 		]);
 	});
+
+	it("leaves the message out when the exception has none, and doesn't send an empty one", async () => {
+		const response = await throwing(new HTTPException(403)).request("/");
+		expect(await response.json()).toEqual({ error: { code: ErrorCode.Forbidden } });
+	});
 });

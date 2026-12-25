@@ -60,7 +60,10 @@ export function createErrorHandler(): ErrorHandler {
 			if (err.res) keepHeaders(c, err.res);
 			return c.json(
 				{
-					error: { code: codeOfStatus(err.status), message: err.message },
+					error: {
+						code: codeOfStatus(err.status),
+						...(err.message ? { message: err.message } : {}),
+					},
 				} satisfies ApiErrorResponse,
 				err.status,
 			);
