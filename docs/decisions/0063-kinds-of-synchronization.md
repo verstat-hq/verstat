@@ -84,7 +84,7 @@ The maintainer, 2026-10-10:
 | `Child` with a `parent`, `Mutable` or `None` | yes | nothing: the parent isn't kept |
 | `None` with a `parent` of any kind | no, only their own address | nothing |
 
-"In the answer of the parent" means in all of its answers: in the list, in a single record, and in the answers to its creation and change. A front end puts the answer to a change in the place of the record, and a parent without its children would wipe them out there.
+"In the answer of the parent" means in all of its answers: in the list, in a single record, and in the answers to its creation and change. Nothing in an answer says that the children were left out of it: whoever goes on with the parent that a change returned would take it for one that has none.
 
 ### What can't be nested
 
@@ -109,3 +109,4 @@ A resource is outside `defineModel` when any of these holds: it has no row of it
 
 - 2026-10-10: a child entity may have a parent of any kind. Until then `Child` was defined by the cache, "lies in the cache of the parent and raises its version", so it was forbidden under a parent that isn't kept. The ban came from the wording and not from the mechanism: "lives only inside the parent" and "is kept together with the parent" had been glued into one definition, and the first was needed without the second.
 - 2026-12-25: collections have no versions ([0065](0065-moving-the-contract.md)). Until then a server raised a number for a catalog with every change of it, and this record spoke of whose number a change raises; it speaks of whose copy becomes stale now. The kinds and the rules of nesting are the same.
+- 2026-12-25: the reason why the children are in every answer of the parent is another one. Until then the record said that a front end puts the answer to a change in the place of the record; the hooks of `@verstat/api-client` don't ([0066](0066-data-of-a-front-end.md)). The rule is the same.

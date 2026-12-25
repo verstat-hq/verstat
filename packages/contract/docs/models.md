@@ -169,7 +169,7 @@ export const orderLineModel = defineModel({
 
 A child entity lives only inside its parent: it is read and changed by the parent's address, and has no list of its own across the parents. The parent may be of any kind. Whether the children go into the answer of the parent is decided for each entity when it is designed:
 
-- **they do: `Child`.** Then they are in **every** answer of the parent — in the list, in one record, and in the answers to its creation and its change. A front end puts the answer to a change in the place of the record, and a parent without its children would wipe them out there. When the parent is a catalog, a change of a child makes the parent's cache stale;
+- **they do: `Child`.** Then they are in **every** answer of the parent — in the list, in one record, and in the answers to its creation and its change. Nothing in an answer says that the children were left out of it: whoever goes on with the parent that a creation or a change returned would take it for one that has none. When the parent is a catalog, a change of a child makes the parent's cache stale;
 - **they don't: `None` with a `parent`.** They are read only by their own address, and their change touches nothing else.
 
 What can't be nested, and the types don't catch:
