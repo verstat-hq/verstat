@@ -11,7 +11,8 @@ import { ApiError } from "./api-error.js";
  *  1. a refusal in the form of the contract, `{ error: { code, message, details } }`;
  *  2. an HTTP answer in another form, such as a page of HTML that a proxy gives for 401, 403, 404
  *     or 5xx;
- *  3. a failure without an answer: a cancelled request (`AbortError`), a broken network (`TypeError`).
+ *  3. a failure without an answer: a cancelled request (`AbortError`), a limit of time that ran out
+ *     (`TimeoutError`), a broken network (`TypeError`).
  *
  * What was thrown stays in `cause`. The code can't tell a mistake in the code of the application
  * from a broken network, as both throw a `TypeError`; the cause has the stack that can.
@@ -51,6 +52,11 @@ async function failureOf(
 	// Level 3: the request was cancelled on purpose.
 	if (isNamed(err, "AbortError")) {
 		return { code: TransportErrorCode.Aborted, message: "Request was aborted" };
+	}
+
+	// Level 3: the time ran out, by the signal of `AbortSignal.timeout()`.
+	if (isNamed(err, "TimeoutError")) {
+		return { code: TransportErrorCode.Timeout, message: "Request timed out" };
 	}
 
 	// Levels 1 and 2: there is an HTTP answer.

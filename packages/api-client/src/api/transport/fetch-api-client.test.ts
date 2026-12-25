@@ -1,4 +1,4 @@
-import { ErrorCode } from "@verstat/contract";
+import { ErrorCode, TransportErrorCode } from "@verstat/contract";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { FetchApiClient } from "./fetch-api-client.js";
 
@@ -53,6 +53,39 @@ describe("FetchApiClient.query", () => {
 		const { init } = sent(fetchMock);
 		expect(init.body).toBe("{}");
 		expect(init.headers).toMatchObject({ "Content-Type": "application/json" });
+	});
+});
+
+describe("a success whose body never comes whole", () => {
+	const client = new FetchApiClient({ baseUrl: "http://api.test" });
+
+	/** The headers have come, and the body fails midway with this error. */
+	function failMidway(error: unknown) {
+		const body = new ReadableStream({
+			start(controller) {
+				controller.enqueue(new TextEncoder().encode('{"data":['));
+			},
+			pull(controller) {
+				controller.error(error);
+			},
+		});
+		vi.stubGlobal("fetch", async () => new Response(body, { status: 200 }));
+	}
+
+	it("a cancelling is ABORTED", async () => {
+		failMidway(new DOMException("", "AbortError"));
+
+		await expect(client.get("/api/orders")).rejects.toMatchObject({
+			code: TransportErrorCode.Aborted,
+		});
+	});
+
+	it("a limit of time that ran out is TIMEOUT", async () => {
+		failMidway(new DOMException("", "TimeoutError"));
+
+		await expect(client.get("/api/orders")).rejects.toMatchObject({
+			code: TransportErrorCode.Timeout,
+		});
 	});
 });
 

@@ -71,6 +71,15 @@ describe("normalizeApiError", () => {
 		expect(result.isRetryable).toBe(false);
 	});
 
+	it("level 3: maps TimeoutError to a retryable Timeout", async () => {
+		// What `fetch` throws when the signal of `AbortSignal.timeout()` runs out.
+		const result = await normalizeApiError(new DOMException("signal timed out", "TimeoutError"));
+
+		expect(result.code).toBe(TransportErrorCode.Timeout);
+		expect(result.isRetryable).toBe(true);
+		expect(result.isSilent).toBe(false);
+	});
+
 	it("level 3: maps a network TypeError to a retryable NetworkError", async () => {
 		const result = await normalizeApiError(new TypeError("Failed to fetch"));
 

@@ -22,6 +22,7 @@ It is the hooks that bring an error to this form, by `normalizeApiError`, and no
 | the same, any other status from 500 up | `NETWORK_ERROR` |
 | no answer at all: the network is broken, or CORS forbids the request | `NETWORK_ERROR` |
 | the request was cancelled | `ABORTED` |
+| a limit of time ran out, such as that of `AbortSignal.timeout()` | `TIMEOUT` |
 | anything else: another status, a success whose body isn't JSON, an exception | `INTERNAL_ERROR` |
 
 What to do with an error is said by its three flags:
