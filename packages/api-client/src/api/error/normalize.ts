@@ -1,4 +1,9 @@
-import { type ApiErrorResponse, ErrorCode, TransportErrorCode } from "@verstat/contract";
+import {
+	type ApiErrorResponse,
+	ErrorCode,
+	TransportErrorCode,
+	type ValidationErrorDetail,
+} from "@verstat/contract";
 import { ApiError } from "./api-error.js";
 
 /**
@@ -7,6 +12,9 @@ import { ApiError } from "./api-error.js";
  *  2. an HTTP answer in another form, such as a page of HTML that a proxy gives for 401, 403, 404
  *     or 5xx;
  *  3. a failure without an answer: a cancelled request (`AbortError`), a broken network (`TypeError`).
+ *
+ * What was thrown stays in `cause`. The code can't tell a mistake in the code of the application
+ * from a broken network, as both throw a `TypeError`; the cause has the stack that can.
  *
  * `onUnauthorized` is called when the status is 401, on whatever level.
  */
@@ -21,9 +29,28 @@ export async function normalizeApiError(
 		return err;
 	}
 
+	const { code, message, status, details } = await failureOf(err, res, onUnauthorized);
+	// A refusal of the server comes with `null` for an error: nothing was thrown, and there is no cause.
+	const options = err === null || err === undefined ? undefined : { cause: err };
+	return new ApiError(code, message, status, details, options);
+}
+
+/** What an `ApiError` says of a failure, before it is made. */
+interface Failure {
+	code: string;
+	message: string;
+	status?: number;
+	details?: ValidationErrorDetail[];
+}
+
+async function failureOf(
+	err: unknown,
+	res: Response | undefined,
+	onUnauthorized: (() => void) | undefined,
+): Promise<Failure> {
 	// Level 3: the request was cancelled on purpose.
-	if (isAbortError(err)) {
-		return new ApiError(TransportErrorCode.Aborted, "Request was aborted");
+	if (isNamed(err, "AbortError")) {
+		return { code: TransportErrorCode.Aborted, message: "Request was aborted" };
 	}
 
 	// Levels 1 and 2: there is an HTTP answer.
@@ -32,53 +59,48 @@ export async function normalizeApiError(
 
 		const envelope = await readJsonEnvelope(res);
 		if (envelope?.error?.code) {
-			return new ApiError(
-				envelope.error.code,
-				envelope.error.message || res.statusText || `HTTP Error ${res.status}`,
-				res.status,
-				envelope.error.details,
-			);
+			const { code, message, details } = envelope.error;
+			return {
+				code,
+				message: message || res.statusText || `HTTP Error ${res.status}`,
+				status: res.status,
+				details,
+			};
 		}
 
-		return fromHttpStatus(res);
+		return { ...fromHttpStatus(res), status: res.status };
 	}
 
 	// Level 3: the network failed, and there is no answer: `fetch` throws a TypeError.
-	if (isTypeError(err)) {
-		return new ApiError(
-			TransportErrorCode.NetworkError,
-			(err as Error).message || "Network request failed",
-		);
+	if (err instanceof TypeError || isNamed(err, "TypeError")) {
+		return {
+			code: TransportErrorCode.NetworkError,
+			message: messageOf(err) || "Network request failed",
+		};
 	}
 
-	const message = err instanceof Error ? err.message : String(err);
-	return new ApiError(ErrorCode.Internal, message || "Unknown error occurred");
+	return { code: ErrorCode.Internal, message: messageOf(err) || "Unknown error occurred" };
 }
 
 /** The codes of a bare HTTP status, when the body isn't in the form of the contract. */
-function fromHttpStatus(res: Response): ApiError {
+function fromHttpStatus(res: Response): Pick<Failure, "code" | "message"> {
 	switch (res.status) {
 		case 401:
-			return new ApiError(ErrorCode.Unauthorized, "Unauthorized", 401);
+			return { code: ErrorCode.Unauthorized, message: "Unauthorized" };
 		case 403:
-			return new ApiError(ErrorCode.Forbidden, "Forbidden", 403);
+			return { code: ErrorCode.Forbidden, message: "Forbidden" };
 		case 404:
-			return new ApiError(ErrorCode.RouteNotFound, "Not Found", 404);
+			return { code: ErrorCode.RouteNotFound, message: "Not Found" };
 		case 504:
-			return new ApiError(TransportErrorCode.Timeout, "Gateway Timeout", 504);
+			return { code: TransportErrorCode.Timeout, message: "Gateway Timeout" };
 		default:
 			if (res.status >= 500) {
-				return new ApiError(
-					TransportErrorCode.NetworkError,
-					res.statusText || `Server Error ${res.status}`,
-					res.status,
-				);
+				return {
+					code: TransportErrorCode.NetworkError,
+					message: res.statusText || `Server Error ${res.status}`,
+				};
 			}
-			return new ApiError(
-				ErrorCode.Internal,
-				res.statusText || `HTTP Error ${res.status}`,
-				res.status,
-			);
+			return { code: ErrorCode.Internal, message: res.statusText || `HTTP Error ${res.status}` };
 	}
 }
 
@@ -96,13 +118,14 @@ async function readJsonEnvelope(res: Response): Promise<Partial<ApiErrorResponse
 	}
 }
 
-function isAbortError(err: unknown): boolean {
-	return (
-		(err instanceof DOMException && err.name === "AbortError") ||
-		(err instanceof Error && err.name === "AbortError")
-	);
+/**
+ * Known by its name, and not by its class: a browser throws a `DOMException`, and a library a class
+ * of its own with the same name.
+ */
+function isNamed(err: unknown, name: string): boolean {
+	return (err instanceof Error || err instanceof DOMException) && err.name === name;
 }
 
-function isTypeError(err: unknown): boolean {
-	return err instanceof TypeError || (err instanceof Error && err.name === "TypeError");
+function messageOf(err: unknown): string {
+	return err instanceof Error || err instanceof DOMException ? err.message : String(err);
 }

@@ -20,7 +20,7 @@ const CHANNEL_SAMPLE = `configureApiClient({
 	client,
 	onError: ({ error, operation, collection }) => {
 		snackbar.error(t([\`errors.\${error.code}\`, "errors.UNKNOWN"]));
-		log.warn(\`\${operation} of \${collection} failed\`, error);
+		log.warn(\`\${operation} of \${collection} failed\`, error, error.cause);
 	},
 });`;
 

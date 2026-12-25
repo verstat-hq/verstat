@@ -8,7 +8,7 @@ related: [node_modules/@verstat/api-client/docs/api-client.md, node_modules/@ver
 
 ## One form of an error
 
-Whatever has failed, a hook gives an `ApiError`: `code` for a program, `status` when the server has answered, `details` for the fields, and `message` for a developer, never for a person.
+Whatever has failed, a hook gives an `ApiError`: `code` for a program, `status` when the server has answered, `details` for the fields, `message` for a developer, never for a person, and `cause`, the exception it was made of, with its own stack. A refusal of the server has no `cause`: nothing was thrown.
 
 It is the hooks that bring an error to this form, by `normalizeApiError`, and not the client: a client of your own may throw the bare error of `fetch`, and the rules below hold for it all the same.
 
@@ -56,7 +56,7 @@ configureApiClient({
 	client,
 	onError: ({ error, operation, collection }) => {
 		snackbar.error(t([`errors.${error.code}`, "errors.UNKNOWN"]));
-		log.warn(`${operation} of ${collection} failed`, error);
+		log.warn(`${operation} of ${collection} failed`, error, error.cause);
 	},
 });
 ```
@@ -78,7 +78,7 @@ A person changes a filter twice, and the answers may come in the other order. Ev
 
 An exception in `mapEntity`, in a client of your own or in the address of a collection comes the same way as a refusal: into the state and into the channel, and not into the console as an unhandled one. Two things to know while you look for a reason:
 
-- **`TypeError` means a broken network,** since `fetch` throws it, so "Cannot read properties of undefined" in `mapEntity` is a `NETWORK_ERROR`. Read `message`.
+- **`TypeError` means a broken network,** since `fetch` throws it, so "Cannot read properties of undefined" in `mapEntity` is a `NETWORK_ERROR`. `error.cause` tells them apart: it is the exception itself, and its stack leads to the line.
 - **`INTERNAL_ERROR` without `status`** never came from the server: a nested collection was read without its parent, a read-only one was written into, or the owner of the data wasn't known.
 
-Write `message` into the log of `onError`, as above, or such a mistake is seen only as "something went wrong".
+Write the error itself into the log of `onError`, with its `cause`, as above. The `message` alone says that something is undefined, and not where; and the stack of the `ApiError` leads only to the place where it was made.

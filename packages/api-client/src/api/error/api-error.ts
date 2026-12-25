@@ -9,6 +9,9 @@ import { ErrorCode, TransportErrorCode, type ValidationErrorDetail } from "@vers
  *
  * `details` stay as the server sent them: whoever shows an error picks the words by `detail.code`
  * and `detail.params`.
+ *
+ * `cause` is what was thrown, when the error was made of an exception: with its own stack, which
+ * leads to a mistake in the code of the application. A refusal of the server has none.
  */
 export class ApiError extends Error {
 	constructor(
@@ -16,8 +19,9 @@ export class ApiError extends Error {
 		message: string,
 		public readonly status?: number,
 		public readonly details?: ValidationErrorDetail[],
+		options?: ErrorOptions,
 	) {
-		super(message);
+		super(message, options);
 		this.name = "ApiError";
 	}
 

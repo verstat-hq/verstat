@@ -26,7 +26,7 @@
 			"title": "Where an error goes",
 			"field": "An error of a field is in the map `mutationFieldErrors`, by the name of the field, with a code and its parameters:",
 			"channel": "Every other failure of every hook comes to `onError`, with what was being done and with which collection, so a screen writes no handler of its own:",
-			"message": "Write the error into a log there: a mistake in the code of the application, such as an exception in `mapEntity`, comes the same way, and only its `message` tells what it was."
+			"message": "Write the error into a log there, with its `cause`: a mistake in the code of the application, such as an exception in `mapEntity`, comes the same way, and only the cause has the stack that leads to it."
 		},
 		"last": {
 			"title": "The last request wins",

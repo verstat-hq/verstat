@@ -78,4 +78,30 @@ describe("normalizeApiError", () => {
 		expect(result.isRetryable).toBe(true);
 		expect(result.isSilent).toBe(false);
 	});
+
+	it.each([
+		["a mistake in the code of the application", new TypeError("x is undefined")],
+		["a cancelled request", new DOMException("", "AbortError")],
+		["any other exception", new Error("boom")],
+		["something that isn't an error", "boom"],
+	])("keeps what was thrown in cause: %s", async (_, thrown) => {
+		const result = await normalizeApiError(thrown);
+
+		expect(result.cause).toBe(thrown);
+	});
+
+	it("keeps what was thrown in cause when there is an answer too", async () => {
+		const thrown = new Error("boom");
+
+		const result = await normalizeApiError(thrown, new Response("", { status: 502 }));
+
+		expect(result.status).toBe(502);
+		expect(result.cause).toBe(thrown);
+	});
+
+	it("a refusal of a server has no cause: nothing was thrown", async () => {
+		const result = await normalizeApiError(null, new Response("", { status: 403 }));
+
+		expect("cause" in result).toBe(false);
+	});
 });

@@ -63,5 +63,5 @@ The maintainer accepted the package, its name and its arrangement on 2026-12-25,
 - A project with a foreign API owns its client, and a test of it: nothing else in the project knows that the API is foreign.
 - What a package of tenants or of sign-in adds to the data comes through `PlaceOf` and `DataKeyProvider`, and this package never names them.
 - The hooks have no pages: a client reads a list whole, and a list that is too long for it has to be bounded by its parameters.
-- A mistake in the code of an application, thrown inside a reading or a writing, comes to the same channel as a failure of the network: the message has to be logged there, or it is lost.
+- A mistake in the code of an application, thrown inside a reading or a writing, comes to the same channel as a failure of the network, and with its code. The error keeps the exception in `cause`, with its stack: the application logs both there, or the mistake is lost.
 - A copy of the data in the browser, when one is needed, is a decision of its own; the repository is the layer where it would stand.
