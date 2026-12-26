@@ -43,6 +43,7 @@ The third. The reasons of `Table` and `VirtualList` are in [0054](0054-table-and
 - **A panel goes into the content of the nearest window, not into `body`,** by `usePortalContainer`: the window blocks the scroll by the wheel outside of itself. `Popover` has the role `dialog` for the same reason: what opens inside it finds it as its container.
 - **`Popover` keeps no state:** a panel with two views closes and switches by events from outside.
 - **`PreviewShell` is the provider of its context itself,** without a second wrapper as a form has: the object of a form is made outside, and a preview has none. The threshold of the row of its actions is in the bar, as the author of a preview shouldn't have to know of it.
+- **How many actions stand in the row of a preview is asked of the browser, not added up:** the row is laid out with all of them, and one fewer is drawn while `…` stands on the next line, before the paint. Until 2026-12-26 it was always three, and on a phone three long labels left `…` alone in a second line. It isn't counted anew at every render, as the spinner of `loading` makes a button wider, and an action mustn't go into the menu from under the finger; but it is when a font comes, as an address may open a preview before it.
 - **`SideDrawer` has no `persistent`,** as there is nothing to lose in a preview.
 
 ### The confirmation

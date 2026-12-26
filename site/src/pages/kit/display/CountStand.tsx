@@ -106,6 +106,7 @@ export default function CountStand(): React.ReactElement {
 				<CountExample title="Select">
 					<div className="max-w-xs">
 						<Select
+							aria-label="Select"
 							placeholder={t("count.statusPlaceholder")}
 							items={statuses}
 							itemValue="key"

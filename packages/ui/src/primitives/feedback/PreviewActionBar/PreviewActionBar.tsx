@@ -5,8 +5,9 @@ import { Button } from "../../actions/Button/index.js";
 import { IconButton } from "../../actions/IconButton/index.js";
 import { Menu, type MenuItem } from "../../menu/Menu/index.js";
 import type { PreviewAction } from "../PreviewShell/preview-types.js";
+import { useRowFit } from "./use-row-fit.js";
 
-/** How many ordinary actions fit into the row; the rest go into the menu. */
+/** The most ordinary actions the row takes, however wide it is; the rest go into the menu. */
 const INLINE_LIMIT = 3;
 
 export interface PreviewActionBarProps {
@@ -27,8 +28,10 @@ export interface PreviewActionBarProps {
  * **A destructive action is always in the `…` menu**, even when the row has room. It isn't
  * an action that needs quick access, and standing next to "Edit" invites a miss.
  *
- * The menu also solves the overflow: what didn't fit into the row goes there too. The
- * threshold lives here; the author of a preview doesn't know about it and shouldn't have to.
+ * The menu also solves the overflow: what doesn't fit into one line of the row goes there
+ * too, the last action first, and one always stays. How many fit is found here; the author
+ * of a preview doesn't know about it and shouldn't have to, but gives the actions in the
+ * order of their use.
  */
 export function PreviewActionBar({
 	title,
@@ -40,8 +43,13 @@ export function PreviewActionBar({
 	const safe = actions.filter((action) => action.kind !== "destructive");
 	const destructive = actions.filter((action) => action.kind === "destructive");
 
-	const inline = safe.slice(0, INLINE_LIMIT);
-	const hasMenu = safe.length > INLINE_LIMIT || destructive.length > 0;
+	const candidates = safe.slice(0, INLINE_LIMIT);
+	const { rowRef, count } = useRowFit(
+		candidates.length,
+		candidates.map(({ label, icon }) => `${label} ${Boolean(icon)}`).join("\n"),
+	);
+	const inline = candidates.slice(0, count);
+	const hasMenu = safe.length > inline.length || destructive.length > 0;
 
 	const menuItem = (action: PreviewAction): MenuItem => ({
 		label: action.label,
@@ -54,6 +62,7 @@ export function PreviewActionBar({
 	return (
 		// A text button begins with its padding: moved by it, its icon stands on the line of the title.
 		<div
+			ref={rowRef}
 			className={cn(
 				"flex flex-wrap items-center gap-2 pt-3",
 				inline[0] && inline[0].kind !== "primary" && "-ml-3.5",
@@ -91,7 +100,7 @@ export function PreviewActionBar({
 						<IconButton label={t("preview.more")} icon={MoreHorizontal} className="ml-auto" />
 					}
 					items={[
-						{ items: safe.slice(INLINE_LIMIT).map(menuItem) },
+						{ items: safe.slice(inline.length).map(menuItem) },
 						{ items: destructive.map(menuItem) },
 					]}
 				/>

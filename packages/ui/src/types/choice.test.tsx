@@ -1,6 +1,8 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, expectTypeOf, it, vi } from "vitest";
+import { detectEnvironmentState, EnvironmentContext } from "../environment/index.js";
+import { FormField } from "../primitives/controls/FormField/index.js";
 import { CheckboxGroup } from "../primitives/selectors/Checkbox/index.js";
 import { RadioGroup } from "../primitives/selectors/Radio/index.js";
 import { SegmentedControl } from "../primitives/selectors/SegmentedControl/index.js";
@@ -144,6 +146,37 @@ describe("the name of a group of choice without a visible label", () => {
 		expect(names("radiogroup")).toEqual(["Order of the list", null]);
 		expect(names("group")).toEqual(["Statuses"]);
 		expect(screen.getByRole("radiogroup", { name: "Who it is" })).toBeTruthy();
+	});
+});
+
+function Environment({ children }: { children: React.ReactNode }) {
+	return (
+		<EnvironmentContext.Provider value={{ ...detectEnvironmentState(), layoutMode: "desktop" }}>
+			{children}
+		</EnvironmentContext.Provider>
+	);
+}
+
+describe("the name of Select", () => {
+	const props = { items: ITEMS, itemValue: "value", itemLabel: "label", value: "done" } as const;
+
+	it("is aria-label where no label is seen, and what is chosen stays its value", () => {
+		render(<Select {...props} aria-label="Status" />, { wrapper: Environment });
+		expect(screen.getByRole("combobox", { name: "Status" }).textContent).toBe("Done");
+	});
+
+	it("is the visible label where there is one, its own or that of a field around it", () => {
+		render(
+			<>
+				<Select {...props} aria-label="Not said" label="Its own" />
+				<FormField label="Of the field">
+					<Select {...props} aria-label="Not said" />
+				</FormField>
+			</>,
+			{ wrapper: Environment },
+		);
+		expect(screen.getByRole("combobox", { name: "Its own" })).toBeTruthy();
+		expect(screen.getByRole("combobox", { name: "Of the field" })).toBeTruthy();
 	});
 });
 

@@ -60,5 +60,5 @@ What can be undone is not asked about: it says `confirm: false`, and gives the u
 ## Behavior
 
 - **The bar is in the header of the preview, on a phone too.** At the bottom stands only the way to the passport, the record's own page.
-- **Three ordinary actions fit into the row;** the rest go into the `…` menu.
+- **Up to three ordinary actions stand in the row, in one line:** those that its width doesn't take, the last ones first, go into the `…` menu, and one always stays. So give the actions in the order of their use. A narrower or a wider bar counts them anew.
 - **A destructive action is always in the `…` menu**, even when the row has room, and stands last in it, after a line. The menu is that of the kit, `node_modules/@verstat/ui/docs/components/menu.md`: on a phone it opens as a sheet.

@@ -118,6 +118,12 @@ export interface SelectBaseProps<
 
 	/** Overrides the placeholder of the search line */
 	searchPlaceholder?: string;
+
+	/**
+	 * The name for a screen reader, where no `label` is seen: what is chosen here, such as
+	 * "Status". The chosen value is read after it. On a phone it is the title of the sheet.
+	 */
+	"aria-label"?: string;
 }
 
 /** The base plus the data: the only part of the API that depends on the type of an item. */
@@ -255,6 +261,7 @@ function Select<
 	fullWidth = true,
 	containerClassName,
 	id,
+	"aria-label": ariaLabel,
 }: SelectProps<T, TState, TMultiple, TClearable>): React.ReactElement {
 	// The caller knows the type of its state; in here a value is a string or a number.
 	const emit = onChange as EmitChoice | undefined;
@@ -620,6 +627,8 @@ function Select<
 		id: triggerId,
 		type: "button" as const,
 		role: "combobox",
+		// Beside a visible label it would win over it.
+		"aria-label": label || formFieldContext?.labelId ? undefined : ariaLabel,
 		"aria-expanded": isOpen,
 		"aria-haspopup": "listbox" as const,
 		"aria-controls": isOpen ? listboxId : undefined,
@@ -657,7 +666,7 @@ function Select<
 			<BottomSheet
 				open={isOpen}
 				onClose={() => handleOpenChange(false)}
-				title={label || placeholder}
+				title={label || ariaLabel || placeholder}
 			>
 				{renderScrollArea("max-h-[60vh]")}
 			</BottomSheet>

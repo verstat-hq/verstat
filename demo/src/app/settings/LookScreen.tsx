@@ -192,6 +192,7 @@ export function LookScreen(): React.ReactElement {
 						</div>
 						<div className="w-40">
 							<Select
+								aria-label={t("sizes")}
 								size={size}
 								items={SIZES.map((value) => ({ value, label: t(`size.${value}`) }))}
 								itemValue="value"

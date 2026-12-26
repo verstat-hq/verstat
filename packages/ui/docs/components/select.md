@@ -112,6 +112,7 @@ A new property of the look added to `SelectBaseProps` reaches every wrapper by i
 | `fullWidth` | `boolean` | `true` | Stretches the field to the width of its container |
 | `id` | `string` | generated | The id of the trigger |
 | `label` | `string` | — | The label of the field |
+| `aria-label` | `string` | — | The name for a screen reader where no `label` is seen, such as "Status" over a list; what is chosen is read after it. On a phone it is the title of the sheet. A visible `label` wins |
 | `required` | `boolean` | `false` | Marks the field as required, with a red `*` |
 | `helperText` | `string` | — | A hint under the field |
 | `errorMessage` | `string \| string[]` | — | The text of an error; its presence is the error state |
