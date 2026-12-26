@@ -3,10 +3,10 @@ type: decision
 description: The kit has a toast and a menu of its own. The toast tells what is done and offers to undo it, dark, at the bottom left, up to three at once, with a line that shows the time left where the application asks for it; what can be undone is done at once, and only what can't be is asked about. The menu is one list of items for a button, for a right click and for a row of a table, a panel on a desktop and a sheet on a phone. Read before changing Toast, Menu, ContextMenu or rowMenu of Table, or before asking a person to confirm what could be undone.
 status: accepted
 date: 2026-12-26
-related: [docs/decisions/0067-look-of-the-kit.md, docs/decisions/0045-design-system.md, docs/decisions/0048-input-and-gestures.md, docs/kit/making-a-component.md, work/2026-12-24-refresh-of-the-kit/README.md]
+related: [docs/decisions/0072-look-of-the-kit.md, docs/decisions/0045-design-system.md, docs/decisions/0048-input-and-gestures.md, docs/kit/making-a-component.md, work/2026-12-24-refresh-of-the-kit/README.md]
 ---
 
-# 0069. A toast that undoes, and one menu for a button, a right click and a row
+# 0074. A toast that undoes, and one menu for a button, a right click and a row
 
 ## Context
 
@@ -47,7 +47,7 @@ What others do was read first, Vuetify before the rest: `v-snackbar` with its qu
 ### The menu
 
 - **One list of items, `items`,** drawn by `Menu` at a button, by `ContextMenu` at the pointer on a right click, and by `rowMenu` of `Table` in both ways for a row, whose button `⋯` the table draws itself.
-- **On a phone it is a sheet** with the same rows, titled by whose menu it is ([0067](0067-look-of-the-kit.md), section 11). A right click has no pair there: a long press belongs to the selection of text and of rows.
+- **On a phone it is a sheet** with the same rows, titled by whose menu it is ([0072](0072-look-of-the-kit.md), section 11). A right click has no pair there: a long press belongs to the selection of text and of rows.
 - **An item:** an icon, a name, a second line, a short text at the right edge. A group: a title, and a choice of one or marks; marks leave the menu open.
 - **What can't be done now keeps its place,** is reached by the arrows, and says why in its second line.
 - **What destroys is red,** and stands last in a group of its own.

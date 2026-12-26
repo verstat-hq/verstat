@@ -3,14 +3,14 @@ type: decision
 description: The repository keeps a demo of the kit, demo/ — the application of a repair workshop that uses every public component of @verstat/ui in work a person would do; it is kept up to date by the gate, whose tests fail when a component is left out or a screen breaks, by the rule that a change of the kit changes the demo in the same commit, and by the framework's site, which holds the demo of each release and of main at /<version>/demo/. It stood on two kits at first, the one of the repository and 0.2.0, to compare their looks, and stands on one since. Read before changing demo/, adding a component to the kit, or changing how the demo is built or shown.
 status: accepted
 date: 2026-12-25
-related: [docs/decisions/0067-look-of-the-kit.md, docs/decisions/0056-framework-site.md, docs/decisions/0059-finished-whole.md, docs/kit/stands.md, docs/kit/making-a-component.md]
+related: [docs/decisions/0072-look-of-the-kit.md, docs/decisions/0056-framework-site.md, docs/decisions/0059-finished-whole.md, docs/kit/stands.md, docs/kit/making-a-component.md]
 ---
 
-# 0068. A demo uses every component of the kit, and is kept up to date with it
+# 0073. A demo uses every component of the kit, and is kept up to date with it
 
 ## Context
 
-The kit had stands: a page for each component, with its properties and its cases. A stand shows a component alone, and can't show whether the parts agree: a table beside its filters, a form in a sheet over a list, a preview with statuses and sums, the same screen in the hand and on a desktop. For the new look ([0067](0067-look-of-the-kit.md)) that agreement is the point.
+The kit had stands: a page for each component, with its properties and its cases. A stand shows a component alone, and can't show whether the parts agree: a table beside its filters, a form in a sheet over a list, a preview with statuses and sums, the same screen in the hand and on a desktop. For the new look ([0072](0072-look-of-the-kit.md)) that agreement is the point.
 
 On 2026-12-25, having approved the look, the maintainer asked for a small test project on the kit: think of an application whose functions put absolutely every component to use, to show what the kit makes, and perhaps with a switch between the old kit and the new one. The same day, having seen it, the maintainer decided that it stays: "all the components are there, and one can see them not in a sterile sandbox, but how the whole picture looks. There is no sense in keeping the old version all the time, but an up-to-date demo is a cool thing. Save it, and make it so that it can be kept up to date."
 

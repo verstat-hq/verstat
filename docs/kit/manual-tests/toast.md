@@ -5,7 +5,7 @@ description: The checklist of manual testing of Toast on its stand — the line 
 
 # Toast — the checklist of manual testing
 
-The component: [Toast](../../../packages/ui/docs/components/toast.md). Why it is as it is: [0069](../../decisions/0069-toast-and-menu.md).
+The component: [Toast](../../../packages/ui/docs/components/toast.md). Why it is as it is: [0074](../../decisions/0074-toast-and-menu.md).
 
 **The stand:** the framework's site, the page `/kit/overlays/toast`. The place of a toast is checked in the demo, on the orders.
 

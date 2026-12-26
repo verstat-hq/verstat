@@ -114,24 +114,24 @@ As the audit found them; what is fixed since is in "Where it stands".
 
 1. **The answer to a press.** Done, but for the last sentence of this item: the hand-made buttons of the windows got the answer and kept their look. One shared mechanism for everything that is pressed, by which each component stops drawing its own states: it answers in the frame of the touch, stays seen for about 250 ms however short the touch, doesn't light a row while the page scrolls, answers on the innermost pressed element alone, as on a button of a clickable card, and is quieter under reduced motion. The shape of it, a wave from the finger or an even layer with a slight shrink, is chosen by feel on a phone. The hand-made buttons of the windows become `Button`.
 2. **The defects** of finding 3. They need no choice of a look, and can go beside the first part.
-3. **The look.** Decided in [0067](../../docs/decisions/0067-look-of-the-kit.md), and brought to the code in this order, each group shown to the maintainer on the stands before the next one:
+3. **The look.** Decided in [0072](../../docs/decisions/0072-look-of-the-kit.md), and brought to the code in this order, each group shown to the maintainer on the stands before the next one:
    - [x] The foundation: the colors from one color of a product, the shadows, the radii, the text, the sizes by the hand, the font, the durations and the curves, the focus, the cursor, the disabled look, less motion. The grounds and the shadows of every panel, menu and window took their new roles with it.
    - [x] Buttons and fields: the placeholder, which was too pale at 2.8:1 in the light theme and 3.8:1 in the dark one, the sizes of text and the paddings in them, the numbers by a name, the labels of segments that wrap.
    - [x] Choice and menus: one panel and one row for every menu, `Select` with its search, names of two lines, icons and captions, the arrows in `SegmentedControl`, the days of a calendar for a finger.
    - [x] Windows: `Button` in `Modal`, `BottomSheet`, `PickerWrapper` and `PreviewActionBar`, the motion of what appears.
    - [x] The table: 36 px by default under a mouse, digits of one width in sums. The tones of a badge and a message.
    - [x] The navigation: the side panel, `aria-current`, the numbers on icons.
-   - [x] A test project on every component of the kit, which compared the new look with that of 0.2.0 and then stayed as the demo of the kit, on the kit of the repository alone: `demo/README.md`, [0068](../../docs/decisions/0068-test-project-on-the-kit.md).
+   - [x] A test project on every component of the kit, which compared the new look with that of 0.2.0 and then stayed as the demo of the kit, on the kit of the repository alone: `demo/README.md`, [0073](../../docs/decisions/0073-test-project-on-the-kit.md).
 4. **The missing components,** by what a screen needs first: a toast with an undo, a menu, an item of a list, a status with a name, an empty state, a skeleton, an avatar, a header of a page, a selection of rows. Begun on 2026-12-25 by the maintainer's word, in this order, each first as a sketch they approve in a browser, as the look was:
-   - [x] A toast and a menu: [0069](../../docs/decisions/0069-toast-and-menu.md), in the kit since 2026-12-26.
-   - [x] An empty state and a skeleton: approved by a sketch, and in the kit since 2026-12-26 ([0070](../../docs/decisions/0070-empty-state-and-skeleton.md)).
+   - [x] A toast and a menu: [0074](../../docs/decisions/0074-toast-and-menu.md), in the kit since 2026-12-26.
+   - [x] An empty state and a skeleton: approved by a sketch, and in the kit since 2026-12-26 ([0075](../../docs/decisions/0075-empty-state-and-skeleton.md)).
    - [ ] A selection of rows. Put off by the maintainer on 2026-12-26, until they come back to it.
-5. **The guidance for projects.** Done on 2026-12-26: `packages/ui/docs/choosing.md`, a section of the digest, and [0071](../../docs/decisions/0071-choosing-a-component.md). An agent tried it on an application of its own; `Button` with `asChild`, which threw, is mended on the way. As it was proposed: one document of the package on choosing and composing, for the questions of finding 8, and the few rules that every session has to know in the digest. It is written together with the parts above, as each settles its question.
+5. **The guidance for projects.** Done on 2026-12-26: `packages/ui/docs/choosing.md`, a section of the digest, and [0076](../../docs/decisions/0076-choosing-a-component.md). An agent tried it on an application of its own; `Button` with `asChild`, which threw, is mended on the way. As it was proposed: one document of the package on choosing and composing, for the questions of finding 8, and the few rules that every session has to know in the digest. It is written together with the parts above, as each settles its question.
 6. **The libraries under the kit.** `Select`, the menus and the segmented control are made by hand and lack a part of the keyboard; vaul has no maintainer. React Aria or Base UI is chosen by a prototype on an iPhone, a range of dates in a sheet with the keyboard open. It can wait until the parts above, unless a missing component needs it first.
 
 ## The toast and the menu: the sketch
 
-Shown to the maintainer on 2026-12-25 as a page to try in a browser: both components inside a copy of the demo, in the rows of the orders, on the cards of the clients, by a right click, over an open window, on a desktop and on a phone. They approved it on 2026-12-26 as it was proposed, and asked for a line that shows the time left, optional. The decision is [0069](../../docs/decisions/0069-toast-and-menu.md); what follows is the proposal as it stood.
+Shown to the maintainer on 2026-12-25 as a page to try in a browser: both components inside a copy of the demo, in the rows of the orders, on the cards of the clients, by a right click, over an open window, on a desktop and on a phone. They approved it on 2026-12-26 as it was proposed, and asked for a line that shows the time left, optional. The decision is [0074](../../docs/decisions/0074-toast-and-menu.md); what follows is the proposal as it stood.
 
 Proposed for the toast:
 
@@ -145,7 +145,7 @@ Proposed for the toast:
 
 Proposed for the menu:
 
-- One list of groups of items, drawn as a panel at a button, a panel at the pointer by a right click, and a sheet on a phone, as [0067](../../docs/decisions/0067-look-of-the-kit.md) says of every menu. It is made of `MenuRow` and `MENU_PANEL`.
+- One list of groups of items, drawn as a panel at a button, a panel at the pointer by a right click, and a sheet on a phone, as [0072](../../docs/decisions/0072-look-of-the-kit.md) says of every menu. It is made of `MenuRow` and `MENU_PANEL`.
 - An item: an icon, a name, a second line, a key at the right edge. A group: a title, a choice of one or marks; marks leave the menu open.
 - What can't be done now stays in its place, can be reached by the arrows, and says why in its second line.
 - What destroys stands last, after a line, in red.
@@ -160,7 +160,7 @@ Learned from the sketch, for the code:
 
 ## The empty state and the skeleton: the sketch
 
-Made on 2026-12-26 as a page to try in a browser: a copy of the demo on a copy of the kit, where the records of each screen can be arriving, read again, absent or failed to load, on a desktop and on a phone. The maintainer approved it the same day, with the way a skeleton moves made a parameter, and it is in the kit: [0070](../../docs/decisions/0070-empty-state-and-skeleton.md).
+Made on 2026-12-26 as a page to try in a browser: a copy of the demo on a copy of the kit, where the records of each screen can be arriving, read again, absent or failed to load, on a desktop and on a phone. The maintainer approved it the same day, with the way a skeleton moves made a parameter, and it is in the kit: [0075](../../docs/decisions/0075-empty-state-and-skeleton.md).
 
 What there is now: `emptyText` of `Table` and `VirtualList`, a line of grey text; private placeholders in both, three bars in every row whatever its columns; a line of text in `PreviewShell` for loading, for an error and for a record that isn't found. [0054](../../docs/decisions/0054-table-and-virtual-list.md) says that the look of loading was never confirmed.
 

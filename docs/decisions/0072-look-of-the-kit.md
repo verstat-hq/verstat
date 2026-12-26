@@ -6,7 +6,7 @@ date: 2026-12-25
 related: [docs/research/look-of-the-kit.md, docs/research/kit-audit.md, docs/decisions/0045-design-system.md, docs/decisions/0051-palette-of-a-product.md, docs/decisions/0047-environment-and-device.md, docs/decisions/0060-answer-to-a-press.md, docs/kit/making-a-component.md, packages/ui/docs/ui.md, work/2026-12-24-refresh-of-the-kit/README.md]
 ---
 
-# 0067. The look of the kit is its own: a tinted ground, one color of a product, three shadows, sizes by the hand, and the font Onest
+# 0072. The look of the kit is its own: a tinted ground, one color of a product, three shadows, sizes by the hand, and the font Onest
 
 ## Context
 
@@ -119,3 +119,4 @@ A kit of its own on Radix UI and Tailwind CSS 4; colors, radii and shadows only 
 - The contrast of a field's border is close to its limit in the light theme, 3.07:1 against 3, so `outline` can't get lighter.
 - No outside guide describes the look, so a new component is drawn by this record and the kit's own documents, and an open question is settled here.
 - Not checked when it was decided: Safari, and most of it on a phone in a hand.
+- 2026-12-26: it took the number 0072, as `main` had given 0067 to another decision meanwhile. Two commits of the refresh, made before, call it 0067.

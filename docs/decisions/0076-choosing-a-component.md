@@ -3,10 +3,10 @@ type: decision
 description: A project is told which component of the kit to take and how a screen is put together by one document of the package, by the question a person building a screen has, and by two rules of the digest. It settles what no document answered — one filled button, "Cancel" as a text, tabs for what is shown and segments for a value, errors of a form at its save and not before, an undo rather than a question, a toast for what is done and an alert for what lasts. Read before you change packages/ui/docs/choosing.md or the digest of the kit, or add a component that could be taken for another.
 status: accepted
 date: 2026-12-26
-related: [packages/ui/docs/choosing.md, docs/research/kit-audit.md, docs/writing-rules.md, docs/kit/making-a-component.md, docs/decisions/0046-navigation.md, docs/decisions/0069-toast-and-menu.md, docs/decisions/0070-empty-state-and-skeleton.md, work/2026-12-24-refresh-of-the-kit/README.md]
+related: [packages/ui/docs/choosing.md, docs/research/kit-audit.md, docs/writing-rules.md, docs/kit/making-a-component.md, docs/decisions/0046-navigation.md, docs/decisions/0074-toast-and-menu.md, docs/decisions/0075-empty-state-and-skeleton.md, work/2026-12-24-refresh-of-the-kit/README.md]
 ---
 
-# 0071. A project is told which component to take, by one document and two rules of the digest
+# 0076. A project is told which component to take, by one document and two rules of the digest
 
 ## Context
 

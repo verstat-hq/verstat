@@ -5,7 +5,7 @@ description: The checklist of manual testing of EmptyState on its stand and in t
 
 # EmptyState — the checklist of manual testing
 
-The component: [EmptyState](../../../packages/ui/docs/components/empty-state.md). Why it is as it is: [0070](../../decisions/0070-empty-state-and-skeleton.md).
+The component: [EmptyState](../../../packages/ui/docs/components/empty-state.md). Why it is as it is: [0075](../../decisions/0075-empty-state-and-skeleton.md).
 
 **The stand:** the framework's site, the page `/kit/display/empty-state`. Cases 3 to 6 are in the demo, where «Дані» (Data) in the bar above the application holds the records at a state.
 

@@ -3,10 +3,10 @@ type: decision
 description: The kit has an empty state and a skeleton of its own. The empty state says what isn't here, why, and what to do, with an icon in a circle and one tonal action, and tells nothing yet from nothing found and from a failure. The skeleton comes after 200 ms in the shape of what it stands for, and breathes, gleams or stands by a setting of the application. Records that are read again stay bright under a thin line, and a shade stands at the edge of a pinned column while something lies under it. Read before changing EmptyState, Skeleton, LoadingBar, or how Table, VirtualList and PreviewShell look while they are loading or empty.
 status: accepted
 date: 2026-12-26
-related: [docs/decisions/0054-table-and-virtual-list.md, docs/decisions/0067-look-of-the-kit.md, docs/decisions/0060-answer-to-a-press.md, docs/decisions/0069-toast-and-menu.md, docs/kit/making-a-component.md, work/2026-12-24-refresh-of-the-kit/README.md]
+related: [docs/decisions/0054-table-and-virtual-list.md, docs/decisions/0072-look-of-the-kit.md, docs/decisions/0060-answer-to-a-press.md, docs/decisions/0074-toast-and-menu.md, docs/kit/making-a-component.md, work/2026-12-24-refresh-of-the-kit/README.md]
 ---
 
-# 0070. What stands in place of the records: an empty state, a skeleton, and a line while they are read again
+# 0075. What stands in place of the records: an empty state, a skeleton, and a line while they are read again
 
 ## Context
 
@@ -59,7 +59,7 @@ They stay as they are, bright and pressed as before, and a line runs at the top,
 
 ### The edge of a pinned column
 
-A hairline and a soft shade stand at the edge of a pinned column only while something lies under it. It adds to the look of the table that [0067](0067-look-of-the-kit.md) describes.
+A hairline and a soft shade stand at the edge of a pinned column only while something lies under it. It adds to the look of the table that [0072](0072-look-of-the-kit.md) describes.
 
 ## Consequences
 

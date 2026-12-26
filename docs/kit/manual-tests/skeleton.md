@@ -5,7 +5,7 @@ description: The checklist of manual testing of Skeleton, SkeletonGroup and Load
 
 # Skeleton — the checklist of manual testing
 
-The component: [Skeleton](../../../packages/ui/docs/components/skeleton.md). Why it is as it is: [0070](../../decisions/0070-empty-state-and-skeleton.md).
+The component: [Skeleton](../../../packages/ui/docs/components/skeleton.md). Why it is as it is: [0075](../../decisions/0075-empty-state-and-skeleton.md).
 
 **The stand:** the framework's site, the page `/kit/display/skeleton`. Cases 4 to 6 are in the demo, where «Дані» (Data) in the bar above the application holds the records at a state.
 

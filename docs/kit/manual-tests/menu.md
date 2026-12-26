@@ -5,7 +5,7 @@ description: The checklist of manual testing of Menu, ContextMenu and the menu o
 
 # Menu — the checklist of manual testing
 
-The component: [Menu](../../../packages/ui/docs/components/menu.md). Why it is as it is: [0069](../../decisions/0069-toast-and-menu.md).
+The component: [Menu](../../../packages/ui/docs/components/menu.md). Why it is as it is: [0074](../../decisions/0074-toast-and-menu.md).
 
 **The stand:** the framework's site, the page `/kit/overlays/menu`. Cases 2, 3 and 7 are in the demo, on the orders.
 

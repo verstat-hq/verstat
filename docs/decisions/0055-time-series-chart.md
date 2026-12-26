@@ -82,4 +82,4 @@ The price is the width: an axis takes 56 px, and four axes take half of a chart 
 - 2026-12-22: moved to the framework with the kit.
 - 2026-12-22: the bands are translucent in any color of CSS, by the transparency of the canvas, with the findings fixed before the first release of the kit ([0035](0035-kit-before-its-first-release.md)). Until then a band was translucent only when its role was a hexadecimal of six digits, and opaque otherwise.
 - 2026-12-23: the labels of the time axis no longer depend on the clocks of the device, with the time zones of the kit ([0035](0035-kit-before-its-first-release.md)).
-- 2026-12-25: with the new look of the kit ([0067](0067-look-of-the-kit.md)), whose axis it is is said by a mark beside the unit. Until then the numbers of an axis and its unit were in the color of its line, and some of them couldn't be read.
+- 2026-12-25: with the new look of the kit ([0072](0072-look-of-the-kit.md)), whose axis it is is said by a mark beside the unit. Until then the numbers of an axis and its unit were in the color of its line, and some of them couldn't be read.

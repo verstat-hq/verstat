@@ -1,7 +1,7 @@
 ---
 type: module
 description: The demo of the kit, verstat-demo — an application of an appliance repair workshop built on every component of @verstat/ui, shown on the framework's site at /<version>/demo/ — how it runs, how it is kept up to date with the kit and what of that no test holds, how it gets onto the site, how the page around it and the application talk, how a screen is added, and what its tests hold. Read before adding or changing a screen of the demo, after changing a component of the kit, or when a test of the demo says that a component isn't used.
-related: [docs/decisions/0068-test-project-on-the-kit.md, docs/decisions/0045-design-system.md, docs/kit/stands.md, docs/kit/making-a-component.md, site/README.md]
+related: [docs/decisions/0073-test-project-on-the-kit.md, docs/decisions/0045-design-system.md, docs/kit/stands.md, docs/kit/making-a-component.md, site/README.md]
 ---
 
 # The demo of the kit
