@@ -151,7 +151,7 @@ export default function PreviewActionBarStand(): React.ReactElement {
 							label: String(props.firstLabel),
 							icon: ACTION_ICONS[id],
 							kind: props.firstKind as "normal" | "primary",
-							disabled: Boolean(props.firstDisabled),
+							disabled: Boolean(props.firstDisabled) && t("previewActionBar.reason"),
 							loading: Boolean(props.firstLoading),
 							onSelect,
 						}
@@ -227,10 +227,10 @@ export default function PreviewActionBarStand(): React.ReactElement {
 
 	const overflowActions: PreviewAction[] = [
 		exampleAction("edit"),
-		exampleAction("print", { disabled: true }),
+		exampleAction("print", { disabled: t("previewActionBar.reason") }),
 		exampleAction("link", { loading: true }),
 		exampleAction("call"),
-		exampleAction("note", { disabled: true }),
+		exampleAction("note", { disabled: t("previewActionBar.reason") }),
 		exampleAction("assign", { loading: true }),
 		exampleAction("delete", { kind: "destructive" }),
 	];

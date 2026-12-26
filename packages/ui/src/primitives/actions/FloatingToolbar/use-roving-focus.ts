@@ -20,8 +20,8 @@ interface RovingFocus {
  * `tabIndex={-1}`. Coming back to the panel, the user lands where they were, not always at
  * the start.
  *
- * @param keys — the keys of the available buttons, in their order on the panel. Disabled
- *   ones aren't passed: a native `disabled` doesn't take the focus.
+ * @param keys — the keys of the buttons that take the focus, in their order on the panel. One
+ *   with a native `disabled` doesn't, and isn't passed; one that says why it is disabled is.
  */
 export function useRovingFocus(keys: string[]): RovingFocus {
 	const [activeKey, setActiveKey] = useState<string | null>(null);

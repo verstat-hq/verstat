@@ -67,6 +67,7 @@ function Statuses({ view }: { view: OrdersView }): React.ReactElement {
 
 	return (
 		<SegmentedControl
+			aria-label={t("statusLabel")}
 			items={items}
 			itemCount="count"
 			value={view.filters.status}

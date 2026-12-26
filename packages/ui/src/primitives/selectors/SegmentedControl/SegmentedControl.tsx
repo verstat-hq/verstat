@@ -15,7 +15,7 @@ import { SEGMENT_TRACK, segmentVariants } from "../segment-variants.js";
 export type SegmentedControlValue = ChoiceValue;
 
 export interface SegmentedControlProps<
-	T extends Record<string, unknown> = Record<string, unknown>,
+	T extends object = Record<string, unknown>,
 	TState extends ChoiceState = ChoiceState,
 	TMultiple extends boolean = boolean,
 	TClearable extends boolean = boolean,
@@ -74,13 +74,16 @@ export interface SegmentedControlProps<
 
 	/** An extra className of the container of the segments */
 	className?: string;
+
+	/** The name for a screen reader, where no `label` is seen: what is chosen here, such as "Status" */
+	"aria-label"?: string;
 }
 
 /* ================================
  * Helpers that read the fields of an item
  * ================================ */
 
-function resolveItemValue<T extends Record<string, unknown>>(
+function resolveItemValue<T extends object>(
 	item: T,
 	itemValueProp?: keyof T & string,
 	getItemValueFn?: (item: T) => SegmentedControlValue,
@@ -92,7 +95,7 @@ function resolveItemValue<T extends Record<string, unknown>>(
 	return String(item);
 }
 
-function resolveItemLabel<T extends Record<string, unknown>>(
+function resolveItemLabel<T extends object>(
 	item: T,
 	itemLabelProp?: keyof T & string,
 	getItemLabelFn?: (item: T) => React.ReactNode,
@@ -105,7 +108,7 @@ function resolveItemLabel<T extends Record<string, unknown>>(
 	return String(item);
 }
 
-function resolveItemDisabled<T extends Record<string, unknown>>(
+function resolveItemDisabled<T extends object>(
 	item: T,
 	itemDisabledProp?: keyof T & string,
 ): boolean {
@@ -118,7 +121,7 @@ function resolveItemDisabled<T extends Record<string, unknown>>(
 	return false;
 }
 
-function resolveItemIcon<T extends Record<string, unknown>>(
+function resolveItemIcon<T extends object>(
 	item: T,
 	itemIconProp?: keyof T & string,
 ): React.ReactNode | null {
@@ -136,7 +139,7 @@ function resolveItemIcon<T extends Record<string, unknown>>(
  * ================================ */
 
 export function SegmentedControlInner<
-	T extends Record<string, unknown>,
+	T extends object,
 	TState extends ChoiceState,
 	TMultiple extends boolean,
 	TClearable extends boolean,
@@ -159,6 +162,7 @@ export function SegmentedControlInner<
 	disabled = false,
 	className,
 	id,
+	"aria-label": ariaLabel,
 }: SegmentedControlProps<T, TState, TMultiple, TClearable>) {
 	// The caller knows the type of its state; in here a value is a string or a number.
 	const emit = onChange as EmitChoice | undefined;
@@ -259,6 +263,7 @@ export function SegmentedControlInner<
 			ref={containerRef}
 			id={controlId}
 			role={isMulti ? "group" : "radiogroup"}
+			aria-label={formFieldCtx?.labelId ? undefined : ariaLabel}
 			aria-labelledby={formFieldCtx?.labelId}
 			onKeyDown={isMulti ? undefined : handleKeyDown}
 			aria-disabled={effectiveDisabled}
@@ -324,7 +329,7 @@ export function SegmentedControlInner<
  * wrapped lines, items of any shape, and FormField built in.
  */
 export function SegmentedControl<
-	T extends Record<string, unknown> = Record<string, unknown>,
+	T extends object = Record<string, unknown>,
 	TState extends ChoiceState = ChoiceValue | null,
 	TMultiple extends boolean = false,
 	TClearable extends boolean = false,

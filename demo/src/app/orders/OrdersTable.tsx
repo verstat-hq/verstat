@@ -129,6 +129,8 @@ export function OrdersTable({ view }: { view: OrdersView }): React.ReactElement 
 		</span>
 	);
 	const isAllCollapsed = view.groups !== undefined && collapsed.size >= view.groups.length;
+	// Sorted by anything but the time, the orders have no days. Until they come, there is nothing to say.
+	const withoutDays = !view.groups && (!view.records.hasRows || t("noDays"));
 
 	return (
 		<div className="relative min-h-0 flex-1">
@@ -172,18 +174,23 @@ export function OrdersTable({ view }: { view: OrdersView }): React.ReactElement 
 							icon: Sigma,
 							label: withTotals ? t("hideDayTotals") : t("showDayTotals"),
 							onClick: () => setWithTotals((shown) => !shown),
-							disabled: !view.groups,
+							disabled: withoutDays,
 						},
 						{
 							icon: isAllCollapsed ? ChevronsUpDown : ChevronsDownUp,
 							label: isAllCollapsed ? t("expandDays") : t("collapseDays"),
 							onClick: () =>
 								setCollapsed(new Set(isAllCollapsed ? [] : view.groups?.map((group) => group.key))),
-							disabled: !view.groups,
+							disabled: withoutDays,
 						},
 					]}
 					hiddenActions={[
-						{ icon: Download, label: t("export"), onClick: exportOrders, disabled: isExporting },
+						{
+							icon: Download,
+							label: t("export"),
+							onClick: exportOrders,
+							disabled: isExporting && t("preparing"),
+						},
 						{ icon: Printer, label: t("print"), onClick: () => window.print() },
 					]}
 				/>

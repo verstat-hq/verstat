@@ -31,7 +31,7 @@ The third. The reasons of `Table` and `VirtualList` are in [0054](0054-table-and
 - **`icon` of `IconButton` is a `LucideIcon`, not a node:** with a node every author would set the size of the icon by hand. There is no `asChild`: `Slot` gives the content to the child, and here the content belongs to the component, so the icon wouldn't be drawn.
 - **The area of a press is a pseudo-element outside of the flow,** so that a button keeps its size in a row and is still pressed by a finger. The cross of a `Chip` does the same.
 - **A button inside a control isn't an `IconButton`:** it is out of the order of Tab, smaller than 44 px by construction, and named by `title`, as the field has a name already.
-- **A hint on a disabled button is held by a wrapper, not by `aria-disabled` in place of `disabled`:** a button that looks disabled and stays in the focus and in the form has to block the press and the sending of the form by Enter itself.
+- **A hint on a disabled button is held by a wrapper, not by `aria-disabled` in place of `disabled`:** a button that looks disabled and stays in the focus and in the form has to block the press and the sending of the form by Enter itself. Only the toolbar does it, for the sake of its arrows: [0053](0053-floating-toolbar.md).
 - **Every `Tooltip` has a provider of its own,** so that an application needn't remember one. The shared delay between neighbors is lost, and the kit doesn't promise it. Its colors are the surface turned over: tokens of an inverse surface for one plate aren't worth it.
 
 ### Windows, sheets and panels
@@ -59,6 +59,8 @@ The third. The reasons of `Table` and `VirtualList` are in [0054](0054-table-and
 - **Its countries are a setting, not a prop:** the field stands deep in the forms of other packages, and a prop would go through each of them.
 - **One source of truth for an error and for a clearing:** no flag `error` beside `errorMessage`, no `onClear` beside `onChange`, no `e164` beside the value. Two would drift apart.
 - **`Count` draws the number for every component of choice,** and one function reads the field with the number, so that they agree on whether an option has one. In `Select` the check mark has a column of its own at the edge: after a number of any width, the marks would zigzag.
+- **The items of a choice are any objects, `T extends object`,** and not `Record<string, unknown>`: an interface has no index signature, so a record of an application, which is usually written as one, was refused.
+- **A strip of segments doesn't give way before its neighbors in a row.** A large `flex-shrink` would keep a button beside it in one line, and it would also take the whole strip away beside a long text that is cut by `truncate`, as in the header of the demo. Which of the two is narrowed only the row knows, so its author says it, by `shrink-0`.
 - **The palette of `ColorPicker` is a `listbox`, not a `radiogroup`:** the role `radio` would need a native radio button under each swatch.
 - **A picker takes its branded type alone.** When `| string | Date` was taken out of the types, the compiler found an error inside the kit: `DateTimeRangePicker` gave a `Date` to its nested `DatePicker`.
 - **The columns of `TimePicker` scroll themselves,** not by `scrollIntoView`, which drags every ancestor along; a second pass follows the animation of the panel.
@@ -81,3 +83,4 @@ The third. The reasons of `Table` and `VirtualList` are in [0054](0054-table-and
 ## History
 
 - 2026-12-26: made of what stood in the documents of the package, when the maintainer asked to check the boundary.
+- 2026-12-26: the items of a choice, and the strip in a row, added with the defects mended after the look had joined `main`.

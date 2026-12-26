@@ -17,8 +17,6 @@ import type { Tone } from "../types/tone.js";
  * keys. Otherwise every list, preview and badge would repeat the same gluing of a key, and sooner
  * or later one of them would glue it differently.
  */
-// A type rather than an interface, on purpose: `Select` takes `Record<string, unknown>`, and an
-// interface has no implicit index signature — the options simply wouldn't fit into the primitive.
 export type EnumOption<V extends string> = {
 	/** The value of the enum, which is also the identifier of the option */
 	value: V;

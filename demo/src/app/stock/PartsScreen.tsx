@@ -197,6 +197,7 @@ export function PartsScreen(): React.ReactElement {
 					<div className="flex items-center justify-end gap-3">
 						<span className={LOOK.caption}>{t("density")}</span>
 						<SegmentedControl
+							aria-label={t("density")}
 							size="sm"
 							items={[
 								{ value: "auto", label: t("densityAuto") },

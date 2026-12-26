@@ -93,11 +93,12 @@
 			"search": "Search (onSearch)",
 			"actions": "Visible actions",
 			"badge": "Badge on the first action",
-			"firstDisabled": "First action disabled",
+			"firstDisabled": "First action disabled, with a reason",
 			"hidden": "Actions under “⋯”",
 			"primary": "Primary action",
 			"primaryIconOnly": "Primary action as an icon only"
 		},
+		"reason": "No book is on the shelf",
 		"actions": {
 			"filters": "Filters",
 			"sorting": "Sorting",

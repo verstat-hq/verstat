@@ -68,3 +68,23 @@ describe("SegmentedControl in a FormField", () => {
 		expect(segment("Month").querySelector("svg")).toBeTruthy();
 	});
 });
+
+describe("the name of SegmentedControl", () => {
+	it.each([
+		["radiogroup", false],
+		["group", true],
+	])("is aria-label where no label is seen: %s", (role, multiple) => {
+		render(<SegmentedControl aria-label="Period" items={ITEMS} multiple={multiple} />);
+		expect(screen.getByRole(role, { name: "Period" })).toBeTruthy();
+	});
+
+	it("is aria-label beside a hint too, and the visible label where there is one", () => {
+		const { rerender } = render(
+			<SegmentedControl aria-label="Period" helperText="Of the report" items={ITEMS} />,
+		);
+		expect(screen.getByRole("radiogroup", { name: "Period" })).toBeTruthy();
+
+		rerender(<SegmentedControl aria-label="Period" label="Days" items={ITEMS} />);
+		expect(screen.getByRole("radiogroup", { name: "Days" })).toBeTruthy();
+	});
+});

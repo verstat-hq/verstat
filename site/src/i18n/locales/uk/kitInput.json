@@ -95,11 +95,12 @@
 			"search": "Пошук (onSearch)",
 			"actions": "Видимих дій",
 			"badge": "Бейдж першої дії",
-			"firstDisabled": "Перша дія вимкнена",
+			"firstDisabled": "Перша дія вимкнена, з причиною",
 			"hidden": "Дій у «⋯»",
 			"primary": "Головна дія",
 			"primaryIconOnly": "Головна дія лише іконкою"
 		},
+		"reason": "На полиці немає жодної книги",
 		"actions": {
 			"filters": "Фільтри",
 			"sorting": "Сортування",

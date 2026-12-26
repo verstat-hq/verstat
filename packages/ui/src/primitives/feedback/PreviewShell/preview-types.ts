@@ -33,7 +33,11 @@ export interface PreviewAction {
 
 	onSelect: () => void;
 
-	disabled?: boolean;
+	/**
+	 * It can't be done now, and a string says why: in a hint of the button, or under the name in the
+	 * `…` menu.
+	 */
+	disabled?: boolean | string;
 
 	/** In progress: the shell itself shows an indicator and blocks the button. */
 	loading?: boolean;

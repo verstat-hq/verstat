@@ -56,8 +56,8 @@ If the content is shorter than the container, the toolbar stands right under it,
   leadingAction={{ icon: ArrowLeft, label: t("backToList"), onClick: back }}
   status={`${index + 1} of ${total}`}
   actions={[
-    { icon: ChevronLeft, label: t("previous"), onClick: prev, disabled: index === 0 },
-    { icon: ChevronRight, label: t("next"), onClick: next, disabled: index === total - 1 },
+    { icon: ChevronLeft, label: t("previous"), onClick: prev, disabled: index === 0 && t("isFirst") },
+    { icon: ChevronRight, label: t("next"), onClick: next, disabled: index === total - 1 && t("isLast") },
   ]}
 />
 ```
@@ -90,7 +90,7 @@ With nothing given, the toolbar isn't drawn.
 | `icon` | `LucideIcon` | — | The component of the icon. Required in `leadingAction` and `actions` (`ToolbarIconAction`), not in `hiddenActions` and `primaryAction` |
 | `onClick` | `() => void` | required | What happens |
 | `badge` | `number` | — | A number on the button. Zero isn't shown; above 99, "99+" |
-| `disabled` | `boolean` | — | The button is disabled and drops out of the moves of the arrows |
+| `disabled` | `boolean \| string` | — | It can't be done now. A string says why: in a hint of the button, by a hover, by the focus and by a press, or under the name in the ⋯ menu. Such a button stays in the moves of the arrows; one with `true` drops out of them |
 
 ### `ToolbarPrimaryAction`
 
@@ -116,7 +116,7 @@ Whether to hide the label is the caller's decision: for example, when the middle
 
 **What doesn't fit, scrolls in the middle, and the edges are fixed.** "Back" and the primary action stay in place; the text of the state, the magnifier, the actions and ⋯ move sideways. Nothing hints that the row goes on, so it is a way out, not a way to fit more: first move the extra into `hiddenActions`, or hide the label of the primary action, `iconOnly`.
 
-**The keyboard:** one stop of Tab for the whole panel, then the arrows, Home and End; disabled buttons are skipped. Coming back to the panel, one lands where the focus was. When the search collapses, the focus returns to the magnifier.
+**The keyboard:** one stop of Tab for the whole panel, then the arrows, Home and End; a disabled button is skipped, unless it says why. Coming back to the panel, one lands where the focus was. When the search collapses, the focus returns to the magnifier.
 
 **The ⋯ menu opens upward.** It is the menu of the kit, `node_modules/@verstat/ui/docs/components/menu.md`: a panel on a wide screen, a sheet on a phone.
 

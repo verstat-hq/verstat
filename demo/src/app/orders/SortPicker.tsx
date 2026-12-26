@@ -40,11 +40,13 @@ export function SortPicker({ sort }: { sort: TableSort | null }): React.ReactEle
 		>
 			<div className="flex w-full flex-col gap-3 sm:w-72">
 				<RadioGroup
+					aria-label={t("sorting")}
 					items={KEYS.map((value) => ({ value, label: t(`sortBy.${value}`) }))}
 					value={draft.column}
 					onChange={(column) => setDraft((now) => ({ ...now, column: String(column ?? "time") }))}
 				/>
 				<SegmentedControl
+					aria-label={t("direction")}
 					fullWidthItems
 					items={[
 						{ value: "asc", label: t("ascending") },

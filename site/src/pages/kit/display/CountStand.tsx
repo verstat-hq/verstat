@@ -62,6 +62,7 @@ export default function CountStand(): React.ReactElement {
 				<CountExample title="CheckboxGroup">
 					<div className="max-w-xs">
 						<CheckboxGroup
+							aria-label="CheckboxGroup"
 							items={statuses}
 							itemValue="key"
 							itemLabel="label"
@@ -75,6 +76,7 @@ export default function CountStand(): React.ReactElement {
 				<CountExample title="RadioGroup">
 					<div className="max-w-xs">
 						<RadioGroup
+							aria-label="RadioGroup"
 							items={statuses}
 							itemValue="key"
 							itemLabel="label"
@@ -88,6 +90,7 @@ export default function CountStand(): React.ReactElement {
 				<CountExample title="SegmentedControl">
 					<div className="max-w-xs">
 						<SegmentedControl
+							aria-label="SegmentedControl"
 							items={answers}
 							itemValue="key"
 							itemLabel="label"

@@ -10,6 +10,8 @@ import type { PreviewAction } from "../PreviewShell/preview-types.js";
 const INLINE_LIMIT = 3;
 
 export interface PreviewActionBarProps {
+	/** Whose actions these are: the name of the `…` menu, and the title of its sheet on a phone. */
+	title?: string;
 	actions: PreviewAction[];
 	/** The shell intercepts the choice: a destructive action asks for a confirmation first. */
 	onSelect: (action: PreviewAction) => void;
@@ -28,7 +30,11 @@ export interface PreviewActionBarProps {
  * The menu also solves the overflow: what didn't fit into the row goes there too. The
  * threshold lives here; the author of a preview doesn't know about it and shouldn't have to.
  */
-export function PreviewActionBar({ actions, onSelect }: PreviewActionBarProps): React.ReactElement {
+export function PreviewActionBar({
+	title,
+	actions,
+	onSelect,
+}: PreviewActionBarProps): React.ReactElement {
 	const { t } = useTranslation("ui");
 
 	const safe = actions.filter((action) => action.kind !== "destructive");
@@ -60,7 +66,8 @@ export function PreviewActionBar({ actions, onSelect }: PreviewActionBarProps): 
 						key={action.id}
 						variant={action.kind === "primary" ? "filled" : "text"}
 						onClick={() => onSelect(action)}
-						disabled={action.disabled}
+						disabled={Boolean(action.disabled)}
+						tooltip={typeof action.disabled === "string" ? action.disabled : undefined}
 						loading={action.loading}
 						icon={Icon && <Icon className="size-4" aria-hidden="true" />}
 					>
@@ -71,7 +78,7 @@ export function PreviewActionBar({ actions, onSelect }: PreviewActionBarProps): 
 
 			{hasMenu && (
 				<Menu
-					label={t("preview.more")}
+					label={title ?? t("preview.more")}
 					// From the right edge: the button is pressed to the right, and a menu that opens "from the
 					// start" would go beyond the border of the panel.
 					align="end"

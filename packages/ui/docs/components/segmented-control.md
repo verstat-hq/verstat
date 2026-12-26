@@ -111,6 +111,7 @@ export function WorkingDaysPicker() {
 | `disabled` | `boolean` | `false` | Disables the whole strip |
 | `className` | `string` | — | Classes of the strip of segments |
 | `id` | `string` | generated | The id of the strip |
+| `aria-label` | `string` | — | The name for a screen reader where no `label` is seen, such as "Status" over a list. A visible `label` wins |
 | `label` | `string` | — | The label of the field |
 | `required` | `boolean` | — | Marks the field as required |
 | `helperText` | `string` | — | A hint under the field |
@@ -119,6 +120,8 @@ export function WorkingDaysPicker() {
 | `containerClassName` | `string` | — | Classes of the field's wrapper |
 
 The strip wraps itself in `FormField` when it has a `label`, a `helperText` or an `errorMessage`; `required`, `fullWidth` and `containerClassName` act in that wrapper. Inside a `FormField`, its own or a parent's, the strip takes its id, its hint, its disabled state and its error from it: an error marks the border of the strip.
+
+**Give it a name:** a `label`, a `FormField` around it, or `aria-label` where neither is seen. Without one a screen reader says the options, and not what they are about.
 
 ## Variants
 
@@ -131,7 +134,15 @@ The strip wraps itself in `FormField` when it has a `label`, a `helperText` or a
 
 - **A single choice**, the default: `onChange` gets one value of the type that `value` has, a `View` for a state of `View` or `View | null`; with `clearable`, a click on the selected segment gives `null`, and only then the type has it.
 - **A multiple choice**, with `multiple` or an array in `value`: `onChange` gets an array of them, `View[]`; clearing every segment gives `[]`.
-- **Items** are objects only. Their value, label, icon and disabled state are found by the keys named above, by default or explicitly, or by `getItemValue` and `getItemLabel`.
+- **Items** are objects only, of a type or of an interface. Their value, label, icon and disabled state are found by the keys named above, by default or explicitly, or by `getItemValue` and `getItemLabel`.
 - **The strip is as high as a control** of the same `size`, so it stands in one row with a field and a button. The label of a segment takes one line: a strip that doesn't fit scrolls.
+- **In a row, the neighbors decide how narrow it gets.** The strip gives way as any element of a flex row does, and so does a button beside it, whose label then goes onto two lines. Give what has to keep its width `shrink-0`, and the strip scrolls in what is left:
+
+```tsx
+<div className="flex items-center gap-2">
+  <SegmentedControl aria-label="Status" items={statuses} value={status} onChange={setStatus} />
+  <Button variant="outlined" className="shrink-0">Export</Button>
+</div>
+```
 - **Accessibility**: in a single choice the strip is a `radiogroup` of `radio` buttons, in a multiple choice a `group` of `checkbox` buttons, each with `aria-checked`. In a `FormField`, the label of the field is its name.
 - **The keyboard**: a single choice is one stop of `Tab`, the chosen segment, and the arrows move the choice, past the disabled segments and around the edge. In a multiple choice each segment is a stop of its own.

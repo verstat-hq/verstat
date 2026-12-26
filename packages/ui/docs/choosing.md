@@ -32,7 +32,7 @@ By the question you have, the component to take. How each of them works is in it
 - **The first press on a record opens it.** What else can be done with it is in its menu, `rowMenu` of `Table` or `Menu` at `⋯`, not in a row of buttons in every line.
 - **The search** stands at the right of the header, or in the row of the filters: an `Input` with the icon of a search, a `placeholder` that says what is looked for, and `aria-label` in place of a `label`.
 - **Leave `density` of `Table` out:** it goes by the hand, 36 px under a mouse and 48 under a finger.
-- **Filters:** the one that is used every day, such as a status, stands over the list as a `SegmentedControl`, on a phone too. The rest are behind one button, in a `SideDrawer`, or a `BottomSheet` on a phone, and each one that is on is a `Chip` in a `ChipRow`, with its cross.
+- **Filters:** the one that is used every day, such as a status, stands over the list as a `SegmentedControl` with an `aria-label`, on a phone too. The rest are behind one button, in a `SideDrawer`, or a `BottomSheet` on a phone, and each one that is on is a `Chip` in a `ChipRow`, with its cross.
 
 ## What opens
 
@@ -63,7 +63,7 @@ By the question you have, the component to take. How each of them works is in it
 - **The label is a verb with what it does:** "Create order", "Delete", not "OK" or "Yes".
 - **In a window the main button is the last,** and "Cancel" before it, as `primaryAction` and `secondaryAction` put them.
 - **What destroys isn't a red button on the page.** It is the last in the menu of the record: `kind: "destructive"` of a `PreviewAction`, `danger` of an item of `Menu`. What destroys and belongs to no record, such as clearing an archive, is an `outlined` button in the last panel of the settings, and asks by `useConfirm`.
-- **What can't be done now stays in its place, disabled, and says why:** by `tooltip` of `Button`, or a string in `disabled` of an item of `Menu`. The actions of `FloatingToolbar` and of a preview have no place for a reason: leave out the one that can't be done, or say why on the screen. The save of a form isn't such a button: see "Forms".
+- **What can't be done now stays in its place, disabled, and says why:** by `tooltip` of `Button`, or by a string in `disabled` of an item of `Menu`, an action of `FloatingToolbar` and an action of a preview. The save of a form isn't such a button: see "Forms".
 - **An icon alone,** `IconButton`, is for what everybody knows by its sign: close, search, more. Anything else has a word.
 - **Leave `size` out.** `sm` is for a row, a card and a dense toolbar; `lg` for a screen with one action, such as a sign-in.
 

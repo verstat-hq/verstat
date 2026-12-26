@@ -134,7 +134,11 @@ export function PreviewShell({
 				</div>
 			)}
 			{ready && actions && actions.length > 0 && (
-				<PreviewActionBar actions={actions} onSelect={(action) => void select(action)} />
+				<PreviewActionBar
+					title={title}
+					actions={actions}
+					onSelect={(action) => void select(action)}
+				/>
 			)}
 		</>
 	);

@@ -48,6 +48,8 @@ The other props are the native attributes of the `<div>` of the hint itself, and
 - it joins the tab order, so the reason can be learned from the keyboard;
 - it opens the hint on a press, as a phone has no hover. The hint of an ordinary trigger closes on a press: there the press performs the action.
 
+**An element with `aria-disabled`** in place of `disabled` keeps its events, so it needs no `disabledTrigger`: its hint opens on a press as well. Whoever gives `aria-disabled` holds the action off.
+
 **Don't write the native `title` in its place:** the browser doesn't show it on a disabled button, from the keyboard or on a phone.
 
 **No provider is needed** at the root of the application.

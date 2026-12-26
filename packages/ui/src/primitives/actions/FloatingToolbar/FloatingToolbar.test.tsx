@@ -358,3 +358,52 @@ describe("FloatingToolbar — keyboard", () => {
 		expect(stops.map((b) => b.getAttribute("aria-label"))).toEqual(["Експорт"]);
 	});
 });
+
+describe("FloatingToolbar — a disabled action that says why", () => {
+	const REASON = "Немає жодної книги";
+	const books = vi.fn();
+	const lend = vi.fn();
+	const show = () =>
+		render(
+			<FloatingToolbar
+				actions={[
+					{ label: "Фільтри", icon: SlidersHorizontal, onClick: vi.fn() },
+					{ label: "Експорт", icon: Download, onClick: books, disabled: REASON },
+				]}
+				hiddenActions={[{ label: "Тег", icon: Tag, onClick: vi.fn(), disabled: REASON }]}
+				primaryAction={{ label: "Видати", onClick: lend, disabled: REASON }}
+			/>,
+		);
+
+	it("is reached by the arrows, and its reason is read there", async () => {
+		show();
+		const [filters, exportAll] = toolbarButtons() as [HTMLElement, HTMLElement];
+		act(() => filters.focus());
+		act(() => void fireEvent.keyDown(filters, { key: "ArrowRight" }));
+
+		expect(document.activeElement).toBe(exportAll);
+		expect(exportAll.getAttribute("aria-disabled")).toBe("true");
+		expect((await screen.findByRole("tooltip")).textContent).toBe(REASON);
+		expect(toolbarButtons().filter((button) => button.tabIndex === 0)).toEqual([exportAll]);
+	});
+
+	it.each([
+		["Експорт", books],
+		["Видати", lend],
+	])("says it by a press too, and does nothing: %s", async (name, onClick) => {
+		show();
+		fireEvent.click(screen.getByRole("button", { name }));
+
+		expect((await screen.findByRole("tooltip")).textContent).toBe(REASON);
+		expect(onClick).not.toHaveBeenCalled();
+	});
+
+	it("says it in the ⋯ menu, under the name of the item", () => {
+		show();
+		fireEvent.click(screen.getByRole("button", { name: "Ще" }));
+
+		const item = screen.getByRole("menuitem", { name: /Тег/ });
+		expect(item.getAttribute("aria-disabled")).toBe("true");
+		expect(item.textContent).toContain(REASON);
+	});
+});

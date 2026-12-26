@@ -26,6 +26,12 @@ const actions: PreviewAction[] = [
 ];
 ```
 
+An action that can't be done now stays in its place and says why:
+
+```tsx
+{ id: "print", label: "Print the act", icon: Printer, disabled: !order.isDone && t("notDoneYet"), onSelect: print }
+```
+
 What can be undone is not asked about: it says `confirm: false`, and gives the undo in a toast, `node_modules/@verstat/ui/docs/components/toast.md`.
 
 ## Properties
@@ -33,7 +39,10 @@ What can be undone is not asked about: it says `confirm: false`, and gives the u
 | Property | Type | Default | Meaning |
 |---|---|---|---|
 | `actions` | `PreviewAction[]` | required | The actions of the preview |
+| `title` | `string` | `ui:preview.more` | Whose actions these are: the name of the `…` menu, and the title of its sheet on a phone. `PreviewShell` gives the title of the record |
 | `onSelect` | `(action: PreviewAction) => void` | required | Called with the chosen action. The shell intercepts the choice: a destructive action asks for a confirmation first |
+
+`ui:` names a key of the kit's dictionary.
 
 ### `PreviewAction`
 
@@ -44,7 +53,8 @@ What can be undone is not asked about: it says `confirm: false`, and gives the u
 | `icon` | `LucideIcon` | — | Optional |
 | `kind` | `"primary" \| "normal" \| "destructive"` | `"normal"` | Decides the look, the place, and whether a confirmation is needed |
 | `onSelect` | `() => void` | required | What happens |
-| `disabled`, `loading` | `boolean` | — | The shell blocks the button and shows an indicator itself |
+| `disabled` | `boolean \| string` | — | It can't be done now. A string says why: in a hint of the button, or under the name in the `…` menu |
+| `loading` | `boolean` | — | In progress: the button is blocked and shows an indicator itself |
 | `confirm` | `string \| false` | — | The text of the question. A `destructive` action without it asks a common one; with `false` it doesn't ask, as it can be undone |
 
 ## Behavior

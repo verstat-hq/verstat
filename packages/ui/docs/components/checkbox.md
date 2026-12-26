@@ -90,6 +90,7 @@ import { Checkbox } from "@verstat/ui";
 | `disabled` | `boolean` | `false` | Disables the whole group |
 | `className` | `string` | — | Classes of the group |
 | `id` | `string` | generated | The id of the group |
+| `aria-label` | `string` | — | The name for a screen reader where no `label` is seen, such as "Status" over a list. A visible `label` wins |
 | `label` | `string` | — | The label of the field |
 | `required` | `boolean` | — | Marks the field as required |
 | `helperText` | `string` | — | A hint under the field |

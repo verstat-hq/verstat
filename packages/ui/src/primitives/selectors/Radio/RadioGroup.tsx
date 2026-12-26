@@ -15,7 +15,7 @@ export type RadioGroupValue = ChoiceValue;
 type RadioGroupState = RadioGroupValue | null | undefined;
 
 export interface RadioGroupProps<
-	T extends Record<string, unknown> = Record<string, unknown>,
+	T extends object = Record<string, unknown>,
 	TState extends RadioGroupState = RadioGroupState,
 	TClearable extends boolean = boolean,
 > extends FormFieldProps {
@@ -69,13 +69,16 @@ export interface RadioGroupProps<
 
 	/** Extra CSS classes of the group's wrapper */
 	className?: string;
+
+	/** The name for a screen reader, where no `label` is seen: what is chosen here, such as "Status" */
+	"aria-label"?: string;
 }
 
 /* ================================
  * Reading the fields of an item
  * ================================ */
 
-function resolveItemValue<T extends Record<string, unknown>>(
+function resolveItemValue<T extends object>(
 	item: T,
 	itemValueProp?: keyof T & string,
 	getItemValueFn?: (item: T) => RadioGroupValue,
@@ -87,7 +90,7 @@ function resolveItemValue<T extends Record<string, unknown>>(
 	return String(item);
 }
 
-function resolveItemLabel<T extends Record<string, unknown>>(
+function resolveItemLabel<T extends object>(
 	item: T,
 	itemLabelProp?: keyof T & string,
 	getItemLabelFn?: (item: T) => React.ReactNode,
@@ -100,7 +103,7 @@ function resolveItemLabel<T extends Record<string, unknown>>(
 	return String(item);
 }
 
-function resolveItemDescription<T extends Record<string, unknown>>(
+function resolveItemDescription<T extends object>(
 	item: T,
 	itemDescProp?: keyof T & string,
 	getItemDescFn?: (item: T) => React.ReactNode,
@@ -111,7 +114,7 @@ function resolveItemDescription<T extends Record<string, unknown>>(
 	return null;
 }
 
-function resolveItemDisabled<T extends Record<string, unknown>>(
+function resolveItemDisabled<T extends object>(
 	item: T,
 	itemDisabledProp?: keyof T & string,
 ): boolean {
@@ -125,7 +128,7 @@ function resolveItemDisabled<T extends Record<string, unknown>>(
  * ================================ */
 
 export function RadioGroupInner<
-	T extends Record<string, unknown>,
+	T extends object,
 	TState extends RadioGroupState,
 	TClearable extends boolean,
 >({
@@ -148,6 +151,7 @@ export function RadioGroupInner<
 	name,
 	className,
 	id,
+	"aria-label": ariaLabel,
 }: RadioGroupProps<T, TState, TClearable>) {
 	// The caller knows the type of its state; in here a value is a string or a number.
 	const emit = onChange as EmitChoice | undefined;
@@ -171,6 +175,7 @@ export function RadioGroupInner<
 		<div
 			id={groupId}
 			role="radiogroup"
+			aria-label={formFieldCtx?.labelId ? undefined : ariaLabel}
 			aria-labelledby={formFieldCtx?.labelId}
 			aria-disabled={effectiveDisabled}
 			aria-required={formFieldCtx?.required || undefined}
@@ -221,7 +226,7 @@ export function RadioGroupInner<
  * of any shape, and resets to null with clearable.
  */
 export function RadioGroup<
-	T extends Record<string, unknown> = Record<string, unknown>,
+	T extends object = Record<string, unknown>,
 	TState extends RadioGroupState = RadioGroupValue | null,
 	TClearable extends boolean = false,
 >({

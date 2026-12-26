@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, expectTypeOf, it, vi } from "vitest";
+import { CheckboxGroup } from "../primitives/selectors/Checkbox/index.js";
 import { RadioGroup } from "../primitives/selectors/Radio/index.js";
 import { SegmentedControl } from "../primitives/selectors/SegmentedControl/index.js";
 import { Select, type SelectBaseProps } from "../primitives/selectors/Select/index.js";
@@ -14,6 +15,14 @@ const ITEMS = [
 	{ value: "done", label: "Done" },
 ];
 const state = <T,>(value: T): T => value;
+
+/** A record of the application, as most of them are written: an interface has no index signature. */
+interface Client {
+	id: string;
+	name: string;
+	orders: number;
+}
+const CLIENTS: Client[] = [{ id: "1", name: "Anna", orders: 3 }];
 
 afterEach(cleanup);
 
@@ -104,6 +113,45 @@ const CHECKED = [
 		onChange={(next: number) => next.toFixed()}
 	/>,
 ];
+
+/** The items of an interface, and their keys checked by it. */
+const OF_AN_INTERFACE = [
+	<Select key="select" items={CLIENTS} itemValue="id" itemLabel="name" itemCount="orders" />,
+	<SegmentedControl
+		key="segments"
+		items={CLIENTS}
+		itemCount="orders"
+		getItemLabel={(client) => client.name}
+	/>,
+	<RadioGroup key="radio" items={CLIENTS} itemDescription="orders" />,
+	<CheckboxGroup key="checkbox" items={CLIENTS} itemLabel="name" />,
+	// @ts-expect-error — a client has no title
+	<Select key="wrong" items={CLIENTS} itemValue="id" itemLabel="title" />,
+];
+
+describe("the name of a group of choice without a visible label", () => {
+	it("is its aria-label", () => {
+		render(
+			<>
+				<RadioGroup aria-label="Order of the list" items={ITEMS} />
+				<CheckboxGroup aria-label="Statuses" items={ITEMS} />
+				<RadioGroup aria-label="Not said" label="Who it is" items={ITEMS} />
+			</>,
+		);
+		const names = (role: string) =>
+			screen.getAllByRole(role).map((group) => group.getAttribute("aria-label"));
+
+		expect(names("radiogroup")).toEqual(["Order of the list", null]);
+		expect(names("group")).toEqual(["Statuses"]);
+		expect(screen.getByRole("radiogroup", { name: "Who it is" })).toBeTruthy();
+	});
+});
+
+describe("the items of a choice", () => {
+	it("may be of an interface", () => {
+		expect(OF_AN_INTERFACE).toHaveLength(5);
+	});
+});
 
 describe("the components take the type of the state from value", () => {
 	it("in a single choice, in a multiple one, and through a select of the application's own", () => {

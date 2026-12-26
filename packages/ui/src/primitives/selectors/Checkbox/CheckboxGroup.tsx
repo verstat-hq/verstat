@@ -11,7 +11,7 @@ import { Checkbox } from "./Checkbox.js";
 
 export type CheckboxGroupValue = string | number;
 
-export interface CheckboxGroupProps<T extends Record<string, unknown> = Record<string, unknown>>
+export interface CheckboxGroupProps<T extends object = Record<string, unknown>>
 	extends FormFieldProps {
 	/** The items of the group */
 	items: T[];
@@ -57,13 +57,16 @@ export interface CheckboxGroupProps<T extends Record<string, unknown> = Record<s
 
 	/** Extra CSS classes of the group's wrapper */
 	className?: string;
+
+	/** The name for a screen reader, where no `label` is seen: what is chosen here, such as "Status" */
+	"aria-label"?: string;
 }
 
 /* ================================
  * Reading the fields of an item
  * ================================ */
 
-function resolveItemValue<T extends Record<string, unknown>>(
+function resolveItemValue<T extends object>(
 	item: T,
 	itemValueProp?: keyof T & string,
 	getItemValueFn?: (item: T) => CheckboxGroupValue,
@@ -75,7 +78,7 @@ function resolveItemValue<T extends Record<string, unknown>>(
 	return String(item);
 }
 
-function resolveItemLabel<T extends Record<string, unknown>>(
+function resolveItemLabel<T extends object>(
 	item: T,
 	itemLabelProp?: keyof T & string,
 	getItemLabelFn?: (item: T) => React.ReactNode,
@@ -88,7 +91,7 @@ function resolveItemLabel<T extends Record<string, unknown>>(
 	return String(item);
 }
 
-function resolveItemDescription<T extends Record<string, unknown>>(
+function resolveItemDescription<T extends object>(
 	item: T,
 	itemDescProp?: keyof T & string,
 	getItemDescFn?: (item: T) => React.ReactNode,
@@ -98,7 +101,7 @@ function resolveItemDescription<T extends Record<string, unknown>>(
 	return null;
 }
 
-function resolveItemDisabled<T extends Record<string, unknown>>(
+function resolveItemDisabled<T extends object>(
 	item: T,
 	itemDisabledProp?: keyof T & string,
 ): boolean {
@@ -111,7 +114,7 @@ function resolveItemDisabled<T extends Record<string, unknown>>(
  * The inner component
  * ================================ */
 
-export function CheckboxGroupInner<T extends Record<string, unknown> = Record<string, unknown>>({
+export function CheckboxGroupInner<T extends object = Record<string, unknown>>({
 	items,
 	itemValue,
 	itemLabel,
@@ -129,6 +132,7 @@ export function CheckboxGroupInner<T extends Record<string, unknown> = Record<st
 	disabled = false,
 	className,
 	id,
+	"aria-label": ariaLabel,
 }: CheckboxGroupProps<T>) {
 	const formFieldCtx = useFormField();
 	const effectiveDisabled = disabled || (formFieldCtx?.disabled ?? false);
@@ -153,6 +157,7 @@ export function CheckboxGroupInner<T extends Record<string, unknown> = Record<st
 		<div
 			id={groupId}
 			role="group"
+			aria-label={formFieldCtx?.labelId ? undefined : ariaLabel}
 			aria-labelledby={formFieldCtx?.labelId}
 			aria-disabled={effectiveDisabled}
 			// A group takes no `aria-required`: the asterisk of the label describes it instead.
@@ -200,7 +205,7 @@ export function CheckboxGroupInner<T extends Record<string, unknown> = Record<st
  * Lays out vertically or horizontally, has the card variant `variant="card"`, takes items
  * of any shape, and always gives an array: `[]` when every mark is cleared.
  */
-export function CheckboxGroup<T extends Record<string, unknown> = Record<string, unknown>>({
+export function CheckboxGroup<T extends object = Record<string, unknown>>({
 	label,
 	required,
 	helperText,

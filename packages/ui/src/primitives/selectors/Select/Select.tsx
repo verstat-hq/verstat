@@ -122,7 +122,7 @@ export interface SelectBaseProps<
 
 /** The base plus the data: the only part of the API that depends on the type of an item. */
 export interface SelectProps<
-	T extends Record<string, unknown>,
+	T extends object,
 	TState extends ChoiceState = ChoiceState,
 	TMultiple extends boolean = boolean,
 	TClearable extends boolean = boolean,
@@ -223,7 +223,7 @@ const SEARCH_THRESHOLD = 6;
  * />
  */
 function Select<
-	T extends Record<string, unknown>,
+	T extends object,
 	TState extends ChoiceState = ChoiceValue | null,
 	TMultiple extends boolean = false,
 	TClearable extends boolean = false,

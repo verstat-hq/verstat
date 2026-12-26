@@ -192,6 +192,7 @@
 			"description": "Choose the options under the example, then press anything on this page, by a mouse, a finger or the keyboard."
 		},
 		"elements": {
+			"period": "Period",
 			"save": "Save",
 			"more": "More",
 			"day": "Day",

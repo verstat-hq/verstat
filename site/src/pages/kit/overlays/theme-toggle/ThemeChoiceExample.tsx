@@ -23,6 +23,7 @@ export function ThemeChoiceExample(): React.ReactElement {
 	return (
 		<div className="w-full max-w-xs space-y-2">
 			<SegmentedControl
+				aria-label={t("themeToggle.own.theme")}
 				items={items}
 				value={theme}
 				onChange={(next) => {

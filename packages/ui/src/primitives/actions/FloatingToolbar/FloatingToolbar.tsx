@@ -38,6 +38,17 @@ export interface FloatingToolbarProps
 const BADGE_MAX = 99;
 
 /**
+ * A button of the panel by the state of its action. One that says why it is disabled is disabled by
+ * `aria-disabled` alone: a native `disabled` would take it out of the moves of the arrows, and the
+ * reason with it.
+ */
+function stateOf({ disabled, onClick }: ToolbarAction) {
+	return typeof disabled === "string" && disabled
+		? { "aria-disabled": true, tooltip: disabled }
+		: { disabled: Boolean(disabled), onClick };
+}
+
+/**
  * A floating panel of actions. The component that needs it plugs it in — a card, a list,
  * a sheet, a form — and it stands **at the bottom of that component**.
  *
@@ -117,14 +128,14 @@ export const FloatingToolbar = forwardRef<HTMLDivElement, FloatingToolbarProps>(
 			}
 		}, [showField]);
 
-		const enabled = (action: ToolbarAction | undefined): boolean =>
-			action !== undefined && !action.disabled;
+		const reachable = (action: ToolbarAction | undefined): boolean =>
+			action !== undefined && action.disabled !== true;
 		const keys = [
-			...(enabled(leadingAction) ? ["leading"] : []),
+			...(reachable(leadingAction) ? ["leading"] : []),
 			...(hasSearch ? ["search"] : []),
-			...actions.flatMap((action, index) => (enabled(action) ? [`action-${index}`] : [])),
+			...actions.flatMap((action, index) => (reachable(action) ? [`action-${index}`] : [])),
 			...(hiddenActions.length > 0 ? ["more"] : []),
-			...(enabled(primaryAction) ? ["primary"] : []),
+			...(reachable(primaryAction) ? ["primary"] : []),
 		];
 		const roving = useRovingFocus(keys);
 
@@ -152,8 +163,7 @@ export const FloatingToolbar = forwardRef<HTMLDivElement, FloatingToolbarProps>(
 							: action.label
 					}
 					icon={action.icon}
-					disabled={action.disabled}
-					onClick={action.onClick}
+					{...stateOf(action)}
 					{...roving.itemProps(key)}
 				/>
 			);
@@ -181,8 +191,7 @@ export const FloatingToolbar = forwardRef<HTMLDivElement, FloatingToolbarProps>(
 						className="ml-1"
 						label={text}
 						icon={action.icon}
-						disabled={action.disabled}
-						onClick={action.onClick}
+						{...stateOf(action)}
 						{...roving.itemProps("primary")}
 					/>
 				);
@@ -192,8 +201,7 @@ export const FloatingToolbar = forwardRef<HTMLDivElement, FloatingToolbarProps>(
 				<Button
 					variant="filled"
 					className="ml-1 shrink-0"
-					disabled={action.disabled}
-					onClick={action.onClick}
+					{...stateOf(action)}
 					icon={Icon && <Icon className="size-4" aria-hidden="true" />}
 					{...roving.itemProps("primary")}
 				>

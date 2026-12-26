@@ -136,3 +136,44 @@ describe("PreviewShell — while there is no record to show", () => {
 		expect(shell.textContent).toContain(uiLocales.en.preview.notFound);
 	});
 });
+
+describe("PreviewShell — the actions of the record", () => {
+	const REASON = "The work isn't finished";
+	const show = (actions: PreviewAction[], layoutMode: LayoutMode = "desktop") =>
+		render(
+			<EnvironmentContext.Provider value={{ ...detectEnvironmentState(), layoutMode }}>
+				<ConfirmProvider>
+					<PreviewShell open onClose={() => {}} title="Order 1042" actions={actions}>
+						<p>Content</p>
+					</PreviewShell>
+				</ConfirmProvider>
+			</EnvironmentContext.Provider>,
+		);
+
+	it.each(["desktop", "mobile"] as const)("⋯ is a menu of the record, on a %s", (layoutMode) => {
+		show([{ id: "delete", label: "Delete", kind: "destructive", onSelect: vi.fn() }], layoutMode);
+		fireEvent.click(screen.getByRole("button", { name: "More" }));
+
+		expect(screen.getByRole("menu", { name: "Order 1042" })).toBeTruthy();
+	});
+
+	it("a disabled one says why, in the row", async () => {
+		const onSelect = vi.fn();
+		show([{ id: "print", label: "Print", disabled: REASON, onSelect }]);
+		const print = screen.getByRole<HTMLButtonElement>("button", { name: "Print" });
+		expect(print.disabled).toBe(true);
+		fireEvent.click(print.parentElement as HTMLElement);
+
+		expect((await screen.findByRole("tooltip")).textContent).toBe(REASON);
+		expect(onSelect).not.toHaveBeenCalled();
+	});
+
+	it("a disabled one says why, in the menu", () => {
+		show([
+			{ id: "delete", label: "Delete", kind: "destructive", disabled: REASON, onSelect: vi.fn() },
+		]);
+		fireEvent.click(screen.getByRole("button", { name: "More" }));
+
+		expect(screen.getByRole("menuitem", { name: /Delete/ }).textContent).toContain(REASON);
+	});
+});

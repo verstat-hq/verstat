@@ -512,9 +512,10 @@
 			"firstKind": "kind of the first action",
 			"actionCount": "Number of actions (excluding the destructive one)",
 			"withDestructive": "Destructive action",
-			"firstDisabled": "disabled on the first action",
+			"firstDisabled": "disabled of the first action, with a reason",
 			"firstLoading": "loading on the first action"
 		},
+		"reason": "The work isn't finished yet",
 		"actions": {
 			"edit": "Edit",
 			"print": "Print",
@@ -534,7 +535,7 @@
 			"lead": "Here onSelect does what the preview shell does: it asks first when the action is destructive or carries a confirm text, then runs the action's own onSelect. The log shows the outcome.",
 			"pair": "Two actions: nothing is hidden, so there is no menu. An action of the primary kind gets a filled button.",
 			"confirm": "The destructive action sits in the menu although the row has room; an action with a confirm text stays in the row.",
-			"overflow": "Six actions and a destructive one: three stay in the row, the rest go to the menu. In the row loading puts a spinner on the button; in the menu a loading item is simply disabled.",
+			"overflow": "Six actions and a destructive one: three stay in the row, the rest go to the menu. In the row loading puts a spinner on the button; in the menu a loading item is simply disabled. A disabled action says why: in the row by a hint, in the menu under its name.",
 			"emptyLog": "Nothing selected yet",
 			"ran": "{{label}} → ran",
 			"declined": "{{label}} → declined"
@@ -599,6 +600,7 @@
 	},
 	"shell": {
 		"frame": {
+			"layout": "Layout",
 			"desktop": "Wide screen",
 			"mobile": "Phone"
 		},
@@ -777,6 +779,7 @@
 			"collapsed": "collapsed (icon only, same as icon)"
 		},
 		"own": {
+			"theme": "Theme",
 			"title": "Your own control on the same context",
 			"lead": "useTheme gives the theme and setTheme. This control and every ThemeToggle on the page change together: the state is one, in the provider.",
 			"light": "Light",

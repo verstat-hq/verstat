@@ -133,6 +133,7 @@ export function ClientsScreen(): React.ReactElement {
 					<div className="flex flex-wrap items-center gap-3">
 						<div className="w-full sm:w-auto">
 							<SegmentedControl
+								aria-label={t("who")}
 								items={kinds}
 								itemCount="count"
 								value={kind}

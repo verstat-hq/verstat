@@ -23,6 +23,12 @@ export interface TooltipProps
 	triggerClassName?: string;
 }
 
+/** Disabled for a person, and still taking the focus and the events. */
+function isAriaDisabled(element: React.ReactElement): boolean {
+	const { "aria-disabled": disabled } = element.props as React.AriaAttributes;
+	return disabled === true || disabled === "true";
+}
+
 /**
  * Tooltip: a short hint for an element; it appears on hover and on focus.
  *
@@ -31,7 +37,8 @@ export interface TooltipProps
  * open — exactly where a person most needs to learn why the action is not
  * available. With `disabledTrigger`, a wrapper holds the tooltip; the native `title`
  * won't do for the same reason, and besides, it can't be seen from the keyboard or
- * on a phone.
+ * on a phone. An element with `aria-disabled` keeps its events and needs no wrapper; its
+ * tooltip opens on a press as well.
  *
  * Every tooltip has its own provider: an application needn't remember to put one
  * at its root. The portal goes into the content of the nearest modal
@@ -63,10 +70,21 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
 
 		if (content === null || content === undefined || content === "") return children;
 
+		// Radix closes the tooltip on a press. On what is disabled, the press is exactly the question
+		// "why can't I", on a phone especially.
+		const answerPress = (event: React.MouseEvent): void => {
+			event.preventDefault();
+			setOpen(true);
+		};
+
 		return (
 			<RadixTooltip.Provider delayDuration={delay}>
 				<RadixTooltip.Root open={open} onOpenChange={setOpen}>
-					<RadixTooltip.Trigger asChild ref={setAnchor as React.Ref<HTMLButtonElement>}>
+					<RadixTooltip.Trigger
+						asChild
+						ref={setAnchor as React.Ref<HTMLButtonElement>}
+						onClick={isAriaDisabled(children) ? answerPress : undefined}
+					>
 						{disabledTrigger ? (
 							// The wrapper of a disabled element is the technique from the documentation of
 							// Radix Tooltip: the element itself takes no events. Three rules of a11y argue
@@ -82,12 +100,7 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
 									"inline-flex cursor-not-allowed rounded-control *:pointer-events-none",
 									triggerClassName,
 								)}
-								// Radix closes the tooltip on a press; for a disabled element, the press is
-								// exactly the question "why can't I", on a phone especially.
-								onClick={(event) => {
-									event.preventDefault();
-									setOpen(true);
-								}}
+								onClick={answerPress}
 							>
 								{children}
 							</span>

@@ -248,7 +248,7 @@ function ShowcasePreview(props: Record<string, unknown>): React.ReactElement {
 			? {
 					...action,
 					badge: Number(props.badge) || undefined,
-					disabled: Boolean(props.firstDisabled),
+					disabled: Boolean(props.firstDisabled) && t("floatingToolbar.reason"),
 				}
 			: action,
 	);

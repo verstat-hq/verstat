@@ -27,6 +27,7 @@
 	"hideDayTotals": "Hide totals by day",
 	"expandDays": "Expand the days",
 	"collapseDays": "Collapse the days",
+	"noDays": "The orders are not in the order of time",
 	"export": "Export to a spreadsheet",
 	"print": "Print",
 	"sorting": "Order of the list",
@@ -37,6 +38,7 @@
 		"master": "By master",
 		"status": "By status"
 	},
+	"direction": "Direction",
 	"ascending": "Ascending",
 	"descending": "Descending",
 	"cancel": "Cancel",

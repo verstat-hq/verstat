@@ -85,6 +85,7 @@ function Elements(): React.ReactElement {
 				<IconButton label={t("press.elements.more")} icon={MoreHorizontal} />
 			</div>
 			<SegmentedControl
+				aria-label={t("press.elements.period")}
 				items={[
 					{ value: "day", label: t("press.elements.day") },
 					{ value: "week", label: t("press.elements.week") },

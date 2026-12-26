@@ -15,7 +15,11 @@ export interface ToolbarAction {
 	onClick: () => void;
 	/** A number on the button — for example, how many filters are on. Zero isn't shown. */
 	badge?: number;
-	disabled?: boolean;
+	/**
+	 * It can't be done now, and a string says why: in a hint of the button, or under the name in the
+	 * ⋯ menu. Such a button can still be reached by the arrows, to read the reason.
+	 */
+	disabled?: boolean | string;
 }
 
 /**

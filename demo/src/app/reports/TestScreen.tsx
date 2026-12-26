@@ -59,6 +59,7 @@ export function TestScreen(): React.ReactElement {
 		<div className="flex flex-col gap-4">
 			<PageHeader title={t("testTitle")} summary={t("testHint")}>
 				<SegmentedControl
+					aria-label={t("period")}
 					items={[6, 12, 24].map((value) => ({ value, label: t("hours", { count: value }) }))}
 					value={hours}
 					onChange={setHours}

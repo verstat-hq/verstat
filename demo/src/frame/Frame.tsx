@@ -98,7 +98,13 @@ export function Frame(): React.ReactElement {
 					<span className="font-semibold text-on-surface">@verstat/ui</span> {BUILD_NAME}
 				</p>
 				{!isPhone && (
-					<SegmentedControl items={devices} value={device} onChange={setDevice} size="sm" />
+					<SegmentedControl
+						aria-label={t("device")}
+						items={devices}
+						value={device}
+						onChange={setDevice}
+						size="sm"
+					/>
 				)}
 				{!isPhone && (
 					<div className="flex items-center gap-2">

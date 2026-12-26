@@ -67,6 +67,7 @@ export function ShellFrame({
 		<div className="flex w-full min-w-0 flex-col items-center gap-4">
 			{!fixedLayout && (
 				<SegmentedControl
+					aria-label={t("shell.frame.layout")}
 					size="sm"
 					items={layouts}
 					itemValue="value"

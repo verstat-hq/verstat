@@ -74,6 +74,7 @@ function TableExample(): React.ReactElement {
 	return (
 		<div className="flex flex-col gap-3">
 			<SegmentedControl
+				aria-label={t("skeleton.table.title")}
 				items={STATES.map((value) => ({ value, label: t(`skeleton.table.state.${value}`) }))}
 				value={state}
 				onChange={setState}
