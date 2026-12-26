@@ -77,6 +77,6 @@ const { changed, close } = usePreviewContext();
 ## Behavior
 
 - **It reads nothing.** The preview reads its record itself, and gives the shell the states.
-- **"The record doesn't exist" is a state of its own, not an error.** The case is ordinary: the preview was opened from a list that went out of date. There is no "Try again" button there.
+- **"The record doesn't exist" is a state of its own, not an error.** The case is ordinary: the preview was opened from a list that went out of date. There is no "Try again" button there. A record that is deleted from its own preview may go at once: while the preview closes, it doesn't say that the record isn't found.
 - **The shell asks for the confirmation**, not the author of the action. A destructive action asks, unless it says by `confirm: false` that it can be undone; the rest, if a text is given.
 - **It closes on a click on the backdrop and by Esc:** a preview has nothing to lose. A form goes into `FormShell`, which doesn't close by accident.

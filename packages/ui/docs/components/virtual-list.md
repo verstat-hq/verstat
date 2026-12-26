@@ -46,6 +46,8 @@ const cardHeight = (row: Order): number => (row.items.length > 3 ? 96 : 76);
 
 By default the list takes the whole rectangle it is given and scrolls inside it: the parent gives it its height.
 
+**It has the ground of a panel,** `bg-surface`, and no corners or edge of its own: rows divided by lines lie in it as in a panel. Where each row is a card with a ground of its own, right on the page, give the list `className="bg-ground"`. A row cuts off what goes past it, the edge and the shadow of a card included: leave room for them inside the row, such as `px-px pt-px pb-2`, and count it into `rowHeight`.
+
 ## Scrolling with the page
 
 With `scroll="page"` the list has no scroll area: it is as tall as all its rows, and the page scrolls. On a phone the bars of the browser then collapse while a person reads the records, and a tap on the status bar goes to the top. A screen of `AppShell` with such a list:
@@ -58,7 +60,7 @@ function OrdersScreen() {
 	return (
 		<div className="flex flex-1 flex-col">
 			{/* Stuck under the header of the shell: its height is `pinnedTop` */}
-			<div ref={summaryRef} className="sticky top-[var(--app-shell-top,0px)] z-20 bg-surface">
+			<div ref={summaryRef} className="sticky top-[var(--app-shell-top,0px)] z-20 bg-ground">
 				<FilterSummary />
 			</div>
 			{/* On top of the list: sticks as well, and takes no room. Its height is `insets.top`, and

@@ -83,7 +83,7 @@ The texts are the product's: the kit doesn't know why there is nothing.
 ## Behavior
 
 - **Its button is `tonal`, and the second one is a text.** The filled button of the screen stays the only one.
-- **It takes the width of its place,** with its text in the middle, in lines of up to 448 px. By height the place puts it: a list, a table and a preview do it themselves; on a screen of your own, `flex flex-1 items-center justify-center`.
+- **It takes the width of its place,** with its text in the middle, in lines of up to 448 px. By height the place puts it: a list, a table and a preview do it themselves; on a screen of your own, a box around it, `flex min-h-[60dvh] items-center justify-center`. In a column that has a height, such as `main` of `AppShell` with `useScreenReachesBottom()`, `flex-1` in place of `min-h-[60dvh]`.
 - **The focus isn't lost when it goes.** "Try again" disappears by being pressed. A focus that was in it goes to the nearest box that stays, and `Tab` leads on from there; while the button is `loading`, the block itself holds it. To choose the box, mark it with the attribute `data-focus-home`; the areas of `Table` and `VirtualList` are marked.
 - **A screen reader.** `Table` and `VirtualList` tell of what has come in place of the rows. On a screen of your own, put it into a box that is always there, with `aria-live="polite"`: what comes together with its box may not be read out. An error is read by itself.
 - **In a list of choices,** such as that of `Select`, a line of text is enough: `emptyText`.

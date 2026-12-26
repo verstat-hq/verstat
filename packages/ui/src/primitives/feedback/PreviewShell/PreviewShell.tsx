@@ -1,6 +1,6 @@
 import { useTranslation } from "@verstat/i18n";
 import { SearchX } from "lucide-react";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useLayoutMode } from "../../../environment/useLayoutMode.js";
 import { EmptyState } from "../../display/EmptyState/index.js";
 import { BottomSheet } from "../BottomSheet/index.js";
@@ -115,6 +115,14 @@ export function PreviewShell({
 		if (agreed) action.onSelect();
 	}
 
+	/**
+	 * A record deleted from its own preview is gone while the shell is still on its way out. That
+	 * it can't be found is no news to whoever has just deleted it, so what comes after the closing
+	 * isn't said; what was said before it stays.
+	 */
+	const [saysMissing, setSaysMissing] = useState(notFound);
+	if (open && saysMissing !== notFound) setSaysMissing(notFound);
+
 	const ready = !isLoading && !notFound && !error;
 
 	const header = (
@@ -137,7 +145,7 @@ export function PreviewShell({
 
 			{/* No record isn't a failure: the preview was opened from an outdated list or by a
 			    link to a deleted record. There is no "Try again" button here, on purpose. */}
-			{!isLoading && notFound && (
+			{!isLoading && notFound && saysMissing && (
 				<EmptyState
 					icon={SearchX}
 					title={t("preview.notFound")}

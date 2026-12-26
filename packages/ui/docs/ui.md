@@ -1,6 +1,6 @@
 ---
 type: module
-description: What @verstat/ui gives and how a front end uses it — the components and the shell of an application, with what the frame of its navigation draws itself, a typical assembly of the four slots a product fills and the rule of five modules in a workspace; the themes and semantic tokens on Tailwind CSS 4, with the rules of styling a product by the roles, the one color a product gives and the reference of every role, size, shadow and motion, and the focus, the cursor and the disabled look, which come by themselves; the kit's dictionary, the formatters of dates and money, the providers the components need, and what the product declares for the kit, such as its brand, time zone, currency, countries and labels of languages. Read before you build a screen or the navigation of an application on the kit, or style one.
+description: What @verstat/ui gives and how a front end uses it — the components and the shell of an application, with what the frame of its navigation draws itself, a typical assembly of the four slots a product fills and the rule of five modules in a workspace; the themes and semantic tokens on Tailwind CSS 4, with the rules of styling a product by the roles, the one color a product gives and the reference of every role, size, shadow and motion, and the focus and the cursor, which come by themselves; the kit's dictionary, the formatters of dates and money, the providers the components need, and what the product declares for the kit, such as its brand, time zone, currency, countries and labels of languages. Read before you build a screen or the navigation of an application on the kit, or style one.
 related: [node_modules/@verstat/ui/docs/install.md, node_modules/@verstat/ui/docs/choosing.md, node_modules/@verstat/ui/docs/pickers.md, node_modules/@verstat/ui/docs/icons.md, node_modules/@verstat/ui/docs/environment.md]
 ---
 
@@ -144,7 +144,7 @@ Every session of a project that installs the kit reads the short form of these r
 - **Radii only by roles:** `rounded-control`, `rounded-container`, `rounded-menu`, `rounded-compact` and `rounded-pill`, never a size — no `rounded-md` or `rounded-lg` of the scale beneath them, and no `rounded-[6px]`. A role keeps the same things alike everywhere, and a product may set it.
 - **No pressed state of an element's own.** An element of a product that is pressed takes the answer of the kit by `{...pressable(kind)}`, and no `active:` class: `node_modules/@verstat/ui/docs/press.md`.
 
-- **No focus, no cursor and no disabled look of an element's own,** where the kit's will do: "The focus, the cursor and the disabled", below.
+- **No focus and no cursor of an element's own,** where the kit's will do, and no fading but the kit's: "The focus, the cursor and the disabled", below.
 
 The roles, and what each is for, are below, in the tokens.
 
@@ -267,7 +267,7 @@ What is pressed doesn't rise under the pointer: it changes its color.
 
 `min-h-*`, `w-*` and `size-*` take them too. What the application is worked with is known by itself: `node_modules/@verstat/ui/docs/environment.md`. For anything else that is smaller under a mouse, there is the variant `mouse:`, as in `py-3 mouse:py-1`.
 
-**What is pressed is at least 44 × 44 px under a finger.** The components of the kit are. An element of your own that is smaller by its design keeps its size, and gets the area from a pseudo-element: `relative before:absolute before:top-1/2 before:left-1/2 before:size-touch before:-translate-1/2 before:content-['']`. The step `touch` is 44 px under a finger, and under a mouse the size of the element itself.
+**What is pressed is at least 44 × 44 px under a finger.** The components of the kit are. An element of your own that is smaller by its design keeps its size, and gets the area from a pseudo-element: `relative before:absolute before:top-1/2 before:left-1/2 before:size-touch before:min-h-full before:min-w-full before:-translate-1/2 before:content-['']`. The step `touch` is 44 px under a finger, and under a mouse the size of the element itself.
 
 **Text, 6 sizes** with their lines and weights:
 
@@ -292,11 +292,11 @@ A field on a phone writes at 16 px, or iOS zooms into it.
 
 ### The focus, the cursor and the disabled
 
-The kit's CSS gives them to everything on the page, what a product builds itself included, so an element of a product writes none of its own:
+The kit's CSS gives the focus and the cursor to everything on the page, what a product builds itself included, so an element of a product writes none of its own. The fading of the disabled is a class:
 
 - **The focus from the keyboard** is one outline, 2 px of `primary`, with a gap of 2 px around what stands by itself. It goes inside where neighbors are close or a scroll would cut it: a cell, an item, a row, a tab, an option. Around a field it lies on its border, and it is red where the field has `aria-invalid`. A slider shows it around its thumb.
 - **The cursor** is a hand over everything with `{...pressable(kind)}`, a `select`, a `summary`, a checkbox and a radio, a grabbing hand over the thumb of a slider, and `not-allowed` over anything `disabled` or `aria-disabled`.
-- **A disabled field** keeps its value readable: it turns grey, and doesn't fade. A button, and the mark of a checkbox, a radio or a switch, fade by `opacity-disabled`.
+- **A disabled field** keeps its value readable: it turns grey, and doesn't fade. A button, and the mark of a checkbox, a radio or a switch, fade by `opacity-disabled`. The components of the kit do it themselves; a button of your own takes `disabled:opacity-disabled`, or it looks enabled.
 
 All of it is in the layer `base` of Tailwind, so a utility on an element wins, such as `outline-none` on a window that has the focus while it is open.
 

@@ -2,7 +2,11 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { AppLanguage, setupI18n } from "@verstat/i18n";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { detectEnvironmentState, EnvironmentContext } from "../../../environment/index.js";
+import {
+	detectEnvironmentState,
+	EnvironmentContext,
+	type LayoutMode,
+} from "../../../environment/index.js";
 import { uiLocales } from "../../../locales/index.js";
 import { ConfirmProvider } from "../Confirm/index.js";
 import { PreviewShell } from "./PreviewShell.js";
@@ -68,8 +72,11 @@ describe("PreviewShell — the question before what destroys", () => {
 });
 
 describe("PreviewShell — while there is no record to show", () => {
-	const preview = (props: Partial<React.ComponentProps<typeof PreviewShell>>) => (
-		<EnvironmentContext.Provider value={{ ...detectEnvironmentState(), layoutMode: "desktop" }}>
+	const preview = (
+		props: Partial<React.ComponentProps<typeof PreviewShell>>,
+		layoutMode: LayoutMode = "desktop",
+	) => (
+		<EnvironmentContext.Provider value={{ ...detectEnvironmentState(), layoutMode }}>
 			<ConfirmProvider>
 				<PreviewShell open onClose={() => {}} title="Record" {...props}>
 					<p>Content</p>
@@ -104,5 +111,28 @@ describe("PreviewShell — while there is no record to show", () => {
 		expect(dialog().textContent).toContain(uiLocales.en.preview.notFound);
 		expect(screen.queryByRole("alert")).toBeNull();
 		expect(screen.queryByRole("button", { name: uiLocales.en.preview.retry })).toBeNull();
+	});
+
+	// On a phone: happy-dom knows of the exit animation only by the styles of vaul, and without one the
+	// shell is gone at once.
+	it("doesn't say so of a record deleted from its own preview, on the way out", () => {
+		const { rerender } = render(preview({}, "mobile"));
+		const shell = dialog();
+
+		rerender(preview({ open: false, notFound: true }, "mobile"));
+
+		expect(shell.isConnected).toBe(true);
+		expect(shell.textContent).toContain("Record");
+		expect(shell.textContent).not.toContain(uiLocales.en.preview.notFound);
+	});
+
+	it("keeps saying so on the way out, where it said so before", () => {
+		const { rerender } = render(preview({ notFound: true }, "mobile"));
+		const shell = dialog();
+
+		rerender(preview({ open: false, notFound: true }, "mobile"));
+
+		expect(shell.isConnected).toBe(true);
+		expect(shell.textContent).toContain(uiLocales.en.preview.notFound);
 	});
 });

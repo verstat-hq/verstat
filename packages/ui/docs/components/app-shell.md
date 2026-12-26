@@ -124,7 +124,7 @@ On a phone the panels lie over the edges of the page. Whatever a screen sticks t
 | `--app-shell-bottom` | The height of the bottom navigation; zero while the keyboard hides it |
 
 ```tsx
-<div className="sticky top-[var(--app-shell-top,0px)] bg-surface">{/* the filters of a list */}</div>
+<div className="sticky top-[var(--app-shell-top,0px)] bg-ground">{/* the filters of a list */}</div>
 ```
 
 - Both are `0px` where nothing covers the page: on a wide screen, for a screen that scrolls itself, in a shell inside another one. So one class serves both layouts.

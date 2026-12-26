@@ -29,6 +29,8 @@ The maintainer's words of 2026-12-24, retold:
 - Of 2026-12-26, after the toast and the menu: go on with the sketch of an empty state and a skeleton, for now without a selection of rows.
 - Of the same day, of that sketch: it is fine as a whole, and can be made. How a skeleton moves has to be a parameter, with all three of the ways, and breathing by default. In an empty state the icon stands in a circle. They agree with the rest.
 - Of the same day, after that: do the fifth part, the document for projects on which component to choose when, with short rules in the digest, and then stop.
+- Of the same day, after the fifth part: bring `main` into the branch, solve the conflicts, and check that the documentation of the packages keeps the boundary between what is internal and what a consumer reads.
+- Of the same day, after that: prepare the release of the new version. Of the preparation they agreed to begin with what is done in the branch, without a push to `main`: the notes, the rehearsal of the update, and a guide to updating an application.
 
 Out of this task until the maintainer decides: any change of the code of the kit but the answer to a press, with the clickable card, and the defects named above.
 
@@ -71,6 +73,21 @@ The test project, now the demo of the kit, `demo/`, showed what the stands could
 - However short the touch, the answer stays 200 to 320 ms and then fades. At the middle strength a filled button reaches a ΔE of 17 to 22 and is seen for about 0.3 to 0.5 s; the kit's own was never seen.
 - A scroll event can cancel the wait of a touch that still ends in a click, and then the answer is lost: the click has to bring it back.
 - A clickable card with buttons on it works when the card is not a button around buttons: its title is the button, stretched over the card by a pseudo-element, and the other buttons lie above it. (In the kit the card has a button apart from the title, which lets the pointer through, so that a card without a title is clickable too.) A press then answers on the innermost pressed element alone, the card's layer lies under its buttons, and Enter on a button of the card does only what the button says. The price is that the text of the card can't be selected.
+
+<a id="release"></a>
+## Before it is released
+
+`main` with 0.3.0 is in the branch since 2026-12-26, by a merge commit; the decisions of the branch are 0072 to 0077. The version will be 0.4.0, since the notes name breaking changes.
+
+- [x] The documents of the packages hold what a project uses: [0077](../../docs/decisions/0077-small-choices-in-components.md).
+- [x] The guide to updating an application, which stood only in [0050](../../docs/decisions/0050-update-of-an-application.md): `packages/ui/docs/updating-an-application.md`.
+- [x] The update from 0.3.0 is rehearsed by the notes alone, on 2026-12-26: an application on 0.3.0 from npm, with a palette, a translation of the kit, menus and messages of its own and tests, moved by an agent that knew nothing but the packages. Its gate passed, and the notes were mended by what it met: a script that parsed the hex of a role drew in black, a disabled button of its own no longer faded, a list of cards became a white block, and the steps came in an order in which some were done twice. The notes now go from the types to the look, and the preview no longer says "Record not found" of a record just deleted from it.
+- [ ] The maintainer has looked at the demo on a phone of their own.
+- [ ] The branch joins `main` by a rebase, without the merge commit. Tried in a clone: three files conflict, `pnpm-lock.yaml`, 0056 and `site/scripts/build-version.ts`; the tree comes out the same, and the check of the changesets passes.
+- [ ] `@verstat/contract` and `@verstat/api-client` have a trusted publisher, attached by the maintainer when the release is ready ([releasing](../../docs/releasing.md#the-release)).
+- [ ] The release pull request is read whole, and merged on the maintainer's word.
+
+`@verstat/server` stays private in this release; proposed is to publish it by itself, with the next one.
 
 ## The review of the look, section by section
 
