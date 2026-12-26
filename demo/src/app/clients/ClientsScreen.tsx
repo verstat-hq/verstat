@@ -28,9 +28,9 @@ import { MoveDialog } from "../orders/MoveDialog";
 import { OrderPreview } from "../orders/OrderPreview";
 import { patchParams, useRoute } from "../route";
 import { PageHeader } from "../shell/PageHeader";
-import { ClientDialog } from "./ClientDialog";
 import { ClientForm } from "./ClientForm";
 import { ClientMenu, useClientMenu } from "./ClientMenu";
+import { ClientPreview } from "./ClientPreview";
 import { CARDS, ClientCardsSkeleton, ClientRowSkeleton } from "./ClientsSkeleton";
 
 /** How many orders make a client a regular one. */
@@ -159,7 +159,7 @@ export function ClientsScreen(): React.ReactElement {
 					)}
 				</>
 			)}
-			<ClientDialog />
+			<ClientPreview />
 			<ClientForm />
 			<OrderPreview />
 			<MoveDialog />

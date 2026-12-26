@@ -195,7 +195,9 @@ Learned from the sketch, for the code:
 
 ## Questions for the maintainer
 
-- In the demo a client opens in a window in the middle of the screen, `DialogShell`. By the document on choosing, a record is looked at in `PreviewShell`, a panel at the side that leaves the list in sight. Whether to change it: it alters a screen they have seen and liked.
+None is open.
+
+Answered on 2026-12-26, of the client in the demo: it opens in `PreviewShell`, a panel at the side, and not in a window in the middle of the screen.
 
 Answered on 2026-12-26, of the empty state and the skeleton: they go into the kit as proposed, with the way a skeleton moves a parameter.
 

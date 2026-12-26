@@ -47,7 +47,7 @@ A screen is added in the directory of its module, with its place in `src/app/she
 
 ## What the tests hold
 
-- `src/coverage.test.ts` — the application imports every component and every hook that the kit exports, and uses every part of a compound one, such as `Card.Footer`.
+- `src/coverage.test.ts` — the application imports every component and every hook that the kit exports, and uses every part of a compound one, such as `Card.Footer`. A component that another one draws by itself, such as `PreviewActionBar` in `PreviewShell`, counts by the one that draws it: `DRAWN_BY` in the test names them.
 - `src/app/screens.test.tsx` — every address opens in each language with no error, and its records come; and in every state of the records, where the screens that have some show it.
 - `src/i18n/keys.test.ts` — the languages have the same keys, in camelCase.
 

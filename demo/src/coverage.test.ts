@@ -23,6 +23,9 @@ const imported = new Set(
 	),
 );
 
+/** What a component of the kit draws by itself, so that a screen has no need of it: the one that draws it. */
+const DRAWN_BY: Readonly<Record<string, string>> = { PreviewActionBar: "PreviewShell" };
+
 /** A function, or what `forwardRef` and `memo` make. A context of React isn't one: its provider is. */
 const isComponent = (value: unknown): value is object =>
 	typeof value === "function" ||
@@ -42,7 +45,7 @@ describe("the application is built on the whole kit", () => {
 	});
 
 	it.each(components.map(([name]) => name))("uses the component %s", (name) => {
-		expect(imported).toContain(name);
+		expect(imported).toContain(DRAWN_BY[name] ?? name);
 	});
 
 	it.each(Object.keys(kit).filter((name) => /^use[A-Z]/.test(name)))("uses the hook %s", (name) => {

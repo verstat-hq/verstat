@@ -42,5 +42,6 @@
 	"notFoundText": "No clients match “{{query}}”",
 	"showAll": "Show everyone",
 	"failedTitle": "Couldn't load the clients",
+	"failedOne": "Couldn't load the client",
 	"noOrdersText": "All that you do for them will be here"
 }

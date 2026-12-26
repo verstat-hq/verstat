@@ -1,16 +1,15 @@
 import { useTranslation } from "@verstat/i18n";
 import {
 	cn,
-	DialogShell,
 	EmptyState,
 	type PreviewAction,
-	PreviewActionBar,
+	PreviewShell,
 	pressable,
 	TabView,
 	useDateFormatter,
 } from "@verstat/ui";
 import { MessageSquare, Phone, Plus, Wrench } from "@verstat/ui/icons";
-import { useRecordsState } from "../data/records";
+import { useRecords, useRecordsState } from "../data/records";
 import { StatusBadge } from "../data/StatusBadge";
 import { useWorkshop } from "../data/store";
 import { useTexts } from "../data/texts";
@@ -18,48 +17,54 @@ import type { Client } from "../data/types";
 import { LOOK } from "../look";
 import { go, useRouteWindow } from "../route";
 
-/** A client with everything the workshop did for them, by `client=<id>` in the address. */
-export function ClientDialog(): React.ReactElement | null {
+/** A client beside the list, with everything the workshop did for them, by `client=<id>` in the address. */
+export function ClientPreview(): React.ReactElement | null {
 	const { t } = useTranslation("clients");
 	const { client: clientOf } = useWorkshop();
 	const texts = useTexts();
-	const dialog = useRouteWindow("client");
-	const client = dialog.data ? clientOf(dialog.data) : undefined;
+	const preview = useRouteWindow("client");
+	const records = useRecords(`client ${preview.data ?? ""}`, 0.5);
 
-	if (!dialog.canRender || !client) return null;
+	if (!preview.canRender) return null;
 
-	const actions: PreviewAction[] = [
-		{
-			id: "order",
-			label: t("newOrder"),
-			icon: Plus,
-			kind: "primary",
-			onSelect: () => go("orders", { form: "1" }),
-		},
-		{
-			id: "call",
-			label: t("call"),
-			icon: Phone,
-			onSelect: () => window.open(`tel:${client.phone}`, "_self"),
-		},
-		{
-			id: "message",
-			label: t("message"),
-			icon: MessageSquare,
-			onSelect: () => window.open(`sms:${client.phone}`, "_self"),
-		},
-	];
+	const client = preview.data ? clientOf(preview.data) : undefined;
+	const actions: PreviewAction[] = client
+		? [
+				{
+					id: "order",
+					label: t("newOrder"),
+					icon: Plus,
+					kind: "primary",
+					onSelect: () => go("orders", { form: "1" }),
+				},
+				{
+					id: "call",
+					label: t("call"),
+					icon: Phone,
+					onSelect: () => window.open(`tel:${client.phone}`, "_self"),
+				},
+				{
+					id: "message",
+					label: t("message"),
+					icon: MessageSquare,
+					onSelect: () => window.open(`sms:${client.phone}`, "_self"),
+				},
+			]
+		: [];
 
 	return (
-		<DialogShell
-			open={dialog.isActive}
-			onClose={dialog.close}
-			onExited={dialog.onExited}
-			title={texts.client(client)}
-			persistent={false}
+		<PreviewShell
+			open={preview.isActive}
+			onClose={preview.close}
+			onExited={preview.onExited}
+			title={client ? texts.client(client) : ""}
+			isLoading={records.isFirst}
+			error={records.isFailed ? { message: t("failedOne") } : null}
+			onRetry={records.retry}
+			notFound={!client}
+			actions={actions}
 		>
-			<div className="flex flex-col gap-4">
-				<PreviewActionBar actions={actions} onSelect={(action) => action.onSelect()} />
+			{client && (
 				<TabView
 					items={[
 						{ id: "history", label: t("history") },
@@ -73,8 +78,8 @@ export function ClientDialog(): React.ReactElement | null {
 						<Contacts client={client} />
 					</TabView.Panel>
 				</TabView>
-			</div>
-		</DialogShell>
+			)}
+		</PreviewShell>
 	);
 }
 
