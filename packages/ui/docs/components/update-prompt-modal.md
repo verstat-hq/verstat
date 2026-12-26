@@ -7,7 +7,7 @@ description: UpdatePromptModal — the window that tells a person a new version 
 
 A window over the screen that says a new version of the application is ready, with a button to reload now and, if the product gives one, a button to put it off.
 
-**The kit only shows the window.** When a new version is ready, and what the reload does — activating the waiting service worker, reloading the page — are the product's: it opens the window by `open`, and passes its reload in `onReload`.
+**The kit only shows the window.** When a new version is ready, and what the reload does — activating the waiting service worker, reloading the page — are the product's: it opens the window by `open`, and passes its reload in `onReload`. The code of it, to copy: `node_modules/@verstat/ui/docs/updating-an-application.md`.
 
 ## Examples
 

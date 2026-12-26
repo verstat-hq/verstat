@@ -7,7 +7,7 @@ description: ErrorBoundary and DefaultErrorFallback — the boundary that catche
 
 A boundary of errors of React: it catches an error in the tree under it and shows a screen of the error — the default fallback, or the caller's `fallback`.
 
-**The kit only shows the error.** How the application recovers is the product's: what its reload does, and whether there is a reset and what it clears — a service worker, caches, storage. The product passes them in `onReload` and `onResetCache`; the kit clears nothing itself.
+**The kit only shows the error.** How the application recovers is the product's: what its reload does, and whether there is a reset and what it clears — a service worker, caches, storage. The product passes them in `onReload` and `onResetCache`; the kit clears nothing itself. A file of the build that is gone after a release has a recovery of its own, before the boundary: `node_modules/@verstat/ui/docs/updating-an-application.md`.
 
 ## Examples
 

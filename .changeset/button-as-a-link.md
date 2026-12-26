@@ -2,7 +2,7 @@
 "@verstat/ui": patch
 ---
 
-`Button` with `asChild` is drawn: it threw "Slot failed to slot onto its children" in 0.2.0.
+`Button` with `asChild` is drawn: it threw "Slot failed to slot onto its children".
 
 **What changes.** `<Button asChild><a href="…">…</a></Button>` is the link itself with the look of the button, its `icon` and the spinner of `loading` inside it, as its document says. Before, it threw as soon as it was drawn, whatever the child was.
 

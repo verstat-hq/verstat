@@ -75,7 +75,7 @@ The product has the rest:
 - the recovery from a stale chunk;
 - what the screen of an error does: its reset, given as `onResetCache`, and its reload, given as `onReload` where a reload of the page at its address is not enough.
 
-The headers of caching belong to the server that serves the static files of the product. The framework gives no provider of the update and no recovery from a stale chunk: each product keeps its own.
+The headers of caching belong to the server that serves the static files of the product. The framework gives no provider of the update and no recovery from a stale chunk as code: each product keeps its own, copied from the guide that ships with the kit, [updating an application](../../packages/ui/docs/updating-an-application.md).
 
 ### The life cycle of an update
 
@@ -83,7 +83,7 @@ The headers of caching belong to the server that serves the static files of the 
 2. **Checks.** A new version is checked for at load, every 60 minutes by `setInterval`, and when the application gets the focus or its tab is shown again, by `visibilitychange` of `document` and `focus` of `window`.
 3. **Waiting.** The new worker precaches the new files and waits in the state `waiting`.
 4. **The window.** The hook sets `needRefresh` to `true`, and the product opens `UpdatePromptModal`.
-5. **Activation.** On "Reload now", the product calls `updateServiceWorker(true)`, which sends the message `SKIP_WAITING` to the waiting worker. When the controller changes, `controllerchange`, the page goes to `window.location.pathname + '?v=' + Date.now()`, an address that gets past the HTTP cache of iOS. If `controllerchange` doesn't come within 500 ms — in Safari on iOS, in the mode standalone, it doesn't always come — the page goes there anyway. On "Later", the product closes the window.
+5. **Activation.** On "Reload now", the product calls `updateServiceWorker(true)`, which sends the message `SKIP_WAITING` to the waiting worker. When the controller changes, `controllerchange`, the page goes to its address with `v=` and the time in the query, which gets past the HTTP cache of iOS; the rest of the query and the hash stay. Only the tab where the person agreed goes there: the plugin would reload every tab the new worker takes, a half-filled form included, so the product gives it `onNeedReload`, and the other tabs open the window again. If `controllerchange` doesn't come within 500 ms — in Safari on iOS, in the mode standalone, it doesn't always come — the page goes there anyway. On "Later", the product closes the window.
 
 ### What the worker caches
 
@@ -116,7 +116,7 @@ Where the server serves only the directory of the active release, as the server 
 - An unexpected error in the interface shows a screen of the error, not an empty page.
 - An application can be installed on a phone as a PWA.
 - The configuration of the PWA in the build of Vite and the headers of caching on the server have to be maintained.
-- The kit gives the window and the screen of an error, but not the provider of the update or the recovery: each product that connects the update writes them or copies them. In the repository the framework came from, two products keep nearly the same provider and two different recoveries.
+- The kit gives the window and the screen of an error, but not the provider of the update or the recovery: each product that connects the update writes them or copies them. In the repository the framework came from, two products keep nearly the same provider and two different recoveries; a new product takes both from the guide.
 - After "Later", the application goes on at the version it holds in memory, until the page is reloaded or the window opens again.
 
 ## History
@@ -129,3 +129,4 @@ Where the server serves only the directory of the active release, as the server 
 - 2026-12-22: moved to the framework with the kit. What the boundary catches is said as its code does it: an error in the tree of React under it, where the record said any error of syntax or of run time. What the record said of the manifest and the host of one product, and of the files of the products, is left out.
 - 2026-12-22: without the name of a brand, the description of `UpdatePromptModal` names no product, with the findings fixed before the first release of the kit ([0035](0035-kit-before-its-first-release.md)). Until then it left a gap where the name was.
 - 2026-12-22: the shell no longer shows the version of an application, `appVersion`: a product that shows it puts it into a slot of the shell, with the navigation made anew ([0046](0046-navigation.md)).
+- 2026-12-26: the mechanism became a guide that ships with the kit, since a project couldn't find it: the provider, the recovery, the settings of the plugin and the headers. Its code was tried on `vite-plugin-pwa` 2.0.0 and Vite 8.4 in Chrome, with three releases and two tabs. It differs from the two products in three things. The other tabs aren't reloaded when one of them agrees, which the plugin does by itself. The query and the hash of the address are kept. And the recovery listens to `vite:preloadError` alone, which comes for every failed `import()` in every browser, so no texts of errors are compared; it resets the worker, restarts at most once in 10 seconds, and then leaves the error to the boundary. Also new: a missing file of `/assets/` is a 404, for a page given in its place would be kept for a year. Not tried: Safari, on iOS above all.
