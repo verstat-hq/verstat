@@ -1,6 +1,6 @@
 ---
 type: task
-description: The refresh of the kit, @verstat/ui, which the maintainer opened on 2026-12-24 — what they asked, what the audit and the measurements of the kit found, the parts of the work with a proposed order, what a project should be told about building on the kit, and when the finished look goes into `main`. The answer to a press is released, and the look is in `main` since 2026-12-26, for the release of 0.4.0. Read before working on the look of the kit, its answer to a press, its missing components or its guidance for projects.
+description: The refresh of the kit, @verstat/ui, which the maintainer opened on 2026-12-24 — what they asked, what the audit and the measurements of the kit found, the parts of the work with a proposed order, what a project should be told about building on the kit, and when the finished look goes into `main`. The answer to a press is released, and so is the look, in 0.4.0, on 2026-12-26. Read before working on the look of the kit, its answer to a press, its missing components or its guidance for projects.
 branch: main
 snapshot: main@cdeb99e 2026-12-24
 related: [docs/research/design-systems/README.md, docs/research/press-feedback.md, docs/research/kit-audit.md, docs/research/look-of-the-kit.md, docs/decisions/0045-design-system.md, docs/decisions/0048-input-and-gestures.md, docs/kit/making-a-component.md]
@@ -79,17 +79,17 @@ The test project, now the demo of the kit, `demo/`, showed what the stands could
 <a id="release"></a>
 ## Before it is released
 
-The branch joined `main` on 2026-12-26; its decisions are 0072 to 0077. The version will be 0.4.0, since the notes name breaking changes.
+The branch joined `main` on 2026-12-26; its decisions are 0072 to 0077. It is released in 0.4.0 the same day: the middle number rose, since the notes name breaking changes.
 
 - [x] The documents of the packages hold what a project uses: [0077](../../docs/decisions/0077-small-choices-in-components.md).
 - [x] The guide to updating an application, which stood only in [0050](../../docs/decisions/0050-update-of-an-application.md): `packages/ui/docs/updating-an-application.md`.
 - [x] The update from 0.3.0 is rehearsed by the notes alone, on 2026-12-26: an application on 0.3.0 from npm, with a palette, a translation of the kit, menus and messages of its own and tests, moved by an agent that knew nothing but the packages. Its gate passed, and the notes were mended by what it met: a script that parsed the hex of a role drew in black, a disabled button of its own no longer faded, a list of cards became a white block, and the steps came in an order in which some were done twice. The notes now go from the types to the look, and the preview no longer says "Record not found" of a record just deleted from it.
-- [ ] The maintainer has looked at the demo on a phone of their own.
+- [x] The maintainer has looked at the demo, and accepted it on 2026-12-26.
 - [x] The branch joined `main` by a rebase, without its merge commit, and with the same files.
-- [ ] `@verstat/contract` and `@verstat/api-client` have a trusted publisher, attached by the maintainer when the release is ready ([releasing](../../docs/releasing.md#the-release)).
-- [ ] The release pull request is read whole, and merged on the maintainer's word.
+- [x] `@verstat/contract` and `@verstat/api-client` have a trusted publisher, attached on 2026-12-26 with the maintainer's agreement when the release was ready ([releasing](../../docs/releasing.md#the-release)). The workflow published both through them.
+- [x] The release pull request is read whole, and merged on the maintainer's word, on 2026-12-26.
 - [x] `@verstat/server` is made public with the changeset of its first release. On 2026-12-26 it was installed from its archive in a clean project by its `install.md`, with the code of its documents as it stands there: the type check, the migrations, the tests on a real PostgreSQL, a running server, a sign-in and the records of two people, and the check of its digest all did what the documents say.
-- [ ] `@verstat/server` is published by hand, before the pull request is merged ([the first publication](../../docs/releasing.md#the-first-publication-of-a-package)).
+- [x] `@verstat/server` is published by hand, on the maintainer's word of the same day, before the pull request was merged ([the first publication](../../docs/releasing.md#the-first-publication-of-a-package)).
 
 ## The review of the look, section by section
 
