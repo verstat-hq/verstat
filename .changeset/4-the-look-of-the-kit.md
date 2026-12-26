@@ -18,6 +18,7 @@ A new look: a product gives one color and gets a palette in both themes, panels 
 - **`Select`** shows an icon of an option, by `itemIcon`, and its labels wrap to two lines. **`SegmentedControl`** in a single choice is one stop of `Tab`, and the arrows move the choice.
 - **A number of the navigation** on an icon is in the main color, and red only with `badgeTone: "signal"` of the module.
 - **The windows** go in 160 ms, a sheet too; an open sheet takes the focus itself. A window with an `elevated` `Card` in it takes the tint of a page, so that the card is seen.
+- **The motion** of the application's own elements, in two cases. `transition-*` without a `duration-*` beside it takes 100 ms: it took 150, the default of Tailwind. And for a person who asks the system for less motion, what comes and goes by `animate-in` and `animate-out` only fades, without its slide and its zoom.
 - **The browsers.** The derived colors need Chrome or Edge 122, Safari 18 or Firefox 128. An older browser paints no derived color.
 
 **Where to find it.** Every application with the kit:
@@ -34,6 +35,7 @@ A new look: a product gives one color and gets a palette in both themes, panels 
 10. Tables and lists: `<Table`, those without `density` and those that lie right on the page, and `<VirtualList` whose rows are cards.
 11. The numbers of modules: `badge` in the items of the navigation.
 12. Tests that wait for a window to go, press `Tab` through segments, or look for a class of the kit, such as `h-10`.
+13. Motion of its own: search for `transition` without a `duration-` in the same class names, and for `animate-in` and `animate-out`.
 
 **What to do.** First show the user a screen of the application before and after, and settle three things with them: whether the browsers above are enough; the one color of the product; and whether it takes Onest or keeps its font. Then, by the same numbers:
 
@@ -49,6 +51,7 @@ A new look: a product gives one color and gets a palette in both themes, panels 
 10. A `Table` right on the page is a white block with sharp corners now: put it into a panel, `<div className="overflow-hidden rounded-container bg-surface shadow-panel">`, with the height the table had. Where rows of 48 px were chosen for a desktop on purpose, set `density="standard"`. A `VirtualList` is white too: with cards as its rows, right on the page, give it `className="bg-ground"`, and leave a pixel around each card in its row, `px-px pt-px`, for the row cuts off the edge of the card.
 11. Give `badgeTone: "signal"` to a module whose number calls to look, such as unread notifications: `node_modules/@verstat/ui/docs/components/desktop-sidebar.md`.
 12. In a test, an arrow moves through segments in place of `Tab`, a window has gone after 160 ms, and a height of the kit is `h-control`.
+13. Nothing is required: 100 ms is what a change of a color takes in the kit. What moves or opens takes `duration-near`, 160 ms, or `duration-far`, 240 ms, where it crosses the screen; where the former time is wanted, `duration-150`.
 
 The roles, the sizes and the rules in full: `node_modules/@verstat/ui/docs/ui.md`.
 
