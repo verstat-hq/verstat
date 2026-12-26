@@ -1,0 +1,1 @@
+var e=`https://example.com/repairs/photos/0123456789abcdef0123456789abcdef0123456789abcdef`;export{e as t};

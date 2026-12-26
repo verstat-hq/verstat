@@ -1,0 +1,1 @@
+import{T as e,_t as t,ar as n,ct as r,sr as i,ur as a}from"./index-C93s8gDQ.js";var o=i(),s=(0,a(n(),1).forwardRef)(({modalSize:n,children:i,...a},s)=>r()===`mobile`?(0,o.jsx)(t,{ref:s,...a,children:i}):(0,o.jsx)(e,{ref:s,size:n,...a,children:i}));s.displayName=`DialogShell`;export{s as t};

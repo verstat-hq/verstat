@@ -1,0 +1,1 @@
+function e(e,t){if(!t)return;let n=e[t];return typeof n==`number`&&Number.isFinite(n)?n:void 0}export{e as t};

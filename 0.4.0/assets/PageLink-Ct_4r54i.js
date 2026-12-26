@@ -1,0 +1,1 @@
+import{m as e,sr as t}from"./index-C93s8gDQ.js";var n=t();function r({to:t,children:r}){return(0,n.jsx)(e,{to:t,className:`font-semibold text-primary underline-offset-4 hover:underline focus-visible:underline`,children:r})}export{r as t};

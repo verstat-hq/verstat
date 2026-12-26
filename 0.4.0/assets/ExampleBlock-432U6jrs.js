@@ -1,0 +1,1 @@
+import{sr as e}from"./index-C93s8gDQ.js";var t=e();function n({title:e,children:n}){return(0,t.jsxs)(`div`,{className:`flex flex-col gap-2`,children:[(0,t.jsx)(`h4`,{className:`text-sm font-semibold text-on-surface-variant`,children:e}),n]})}export{n as t};

@@ -1,0 +1,10 @@
+import{Jn as e,ar as t,dt as n,sr as r,ur as i,ut as a}from"./index-C93s8gDQ.js";import{t as o}from"./ComponentShowcase-BReW2_A1.js";import{t as s}from"./ShowcasePanel-BZ71kXzu.js";import{t as c}from"./StandHeader-DxX_ildr.js";import{t as l}from"./StandNotes-rodSmFv0.js";import{t as u}from"./SegmentedControl-DYYT4eTF.js";import{t as d}from"./ExampleValue-B9Dfg3Kx.js";var f=i(t(),1),p=r();function m(){let{t}=e(`kitOverlays`),{theme:r,setTheme:i}=n(),a=(0,f.useMemo)(()=>[{value:`light`,label:t(`themeToggle.own.light`)},{value:`dark`,label:t(`themeToggle.own.dark`)}],[t]);return(0,p.jsxs)(`div`,{className:`w-full max-w-xs space-y-2`,children:[(0,p.jsx)(u,{"aria-label":t(`themeToggle.own.theme`),items:a,value:r,onChange:e=>{(e===`light`||e===`dark`)&&i(e)},fullWidthItems:!0}),(0,p.jsx)(d,{name:`theme`,value:r})]})}var h=`import { ThemeProvider, ThemeToggle } from "@verstat/ui";
+
+export function App() {
+  return (
+    <ThemeProvider>
+      {/* anywhere below the provider */}
+      <ThemeToggle variant="full" />
+    </ThemeProvider>
+  );
+}`;function g(){let{t}=e(`kitOverlays`),{theme:r,isDark:i}=n(),u=(0,f.useMemo)(()=>[{name:`variant`,type:`select`,label:`variant`,options:[`button`,`icon`,`full`],defaultValue:`button`},{name:`collapsed`,type:`switch`,label:t(`themeToggle.controls.collapsed`),defaultValue:!1}],[t]);return(0,p.jsxs)(`div`,{className:`space-y-8`,children:[(0,p.jsx)(c,{title:`ThemeToggle`,lead:t(`themeToggle.lead`),component:`theme-toggle`}),(0,p.jsx)(o,{title:`ThemeToggle`,description:t(`themeToggle.description`),controls:u,renderPreview:e=>(0,p.jsx)(a,{variant:e.variant,collapsed:!!e.collapsed}),renderValue:()=>({theme:r,isDark:i})}),(0,p.jsx)(s,{title:t(`themeToggle.own.title`),lead:t(`themeToggle.own.lead`),children:(0,p.jsx)(m,{})}),(0,p.jsx)(l,{title:t(`themeToggle.notes.title`),notes:[t(`themeToggle.notes.provider`),t(`themeToggle.notes.initial`),t(`themeToggle.notes.apply`),t(`themeToggle.notes.tabs`),t(`themeToggle.notes.shell`)],code:h})]})}export{g as default};
