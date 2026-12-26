@@ -3,6 +3,8 @@ import {
 	Button,
 	Input,
 	SegmentedControl,
+	Skeleton,
+	SkeletonGroup,
 	useDateFormatter,
 	useLayoutMode,
 	useScreenOwnsScroll,
@@ -22,6 +24,7 @@ import { writeFilters } from "./filters";
 import { MoveDialog } from "./MoveDialog";
 import { OrderForm } from "./OrderForm";
 import { OrderPreview } from "./OrderPreview";
+import { NoOrdersYet } from "./OrdersEmpty";
 import { OrdersList } from "./OrdersList";
 import { OrdersTable } from "./OrdersTable";
 import { SortPicker } from "./SortPicker";
@@ -52,11 +55,11 @@ function Statuses({ view }: { view: OrdersView }): React.ReactElement {
 
 	const items = useMemo(
 		() => [
-			{ value: "all", label: t("allStatuses"), count: view.counts.all },
+			{ value: "all", label: t("allStatuses"), count: view.counts?.all },
 			...STATUSES.map((value) => ({
 				value,
 				label: optionsByValue.get(value)?.title ?? value,
-				count: view.counts[value],
+				count: view.counts?.[value],
 			})),
 		],
 		[t, optionsByValue, view.counts],
@@ -73,7 +76,7 @@ function Statuses({ view }: { view: OrdersView }): React.ReactElement {
 	);
 }
 
-function useSummary(): string {
+function useSummary(view: OrdersView): React.ReactNode {
 	const { t } = useTranslation("orders");
 	const { orders, today } = useWorkshop();
 	const isPhone = useLayoutMode() === "mobile";
@@ -81,6 +84,13 @@ function useSummary(): string {
 	const mine = orders.filter((order) => order.date === today);
 	const count = (status: string) => mine.filter((order) => order.status === status).length;
 
+	if (view.records.isFirst)
+		return (
+			<SkeletonGroup label={t("loading")}>
+				<Skeleton className="w-64 max-w-full" />
+			</SkeletonGroup>
+		);
+	if (!view.records.hasRows) return formatDate(today, "fullDate");
 	return t(isPhone ? "summaryShort" : "summary", {
 		date: formatDate(today, "fullDate"),
 		count: mine.length,
@@ -91,7 +101,7 @@ function useSummary(): string {
 
 function DeskOrders({ view }: { view: OrdersView }): React.ReactElement {
 	const { t } = useTranslation("orders");
-	const summary = useSummary();
+	const summary = useSummary(view);
 	useScreenOwnsScroll();
 
 	return (
@@ -112,23 +122,29 @@ function DeskOrders({ view }: { view: OrdersView }): React.ReactElement {
 					{t("create")}
 				</Button>
 			</PageHeader>
-			<div className="flex items-center justify-between gap-3">
-				<div className="min-w-0">
-					<Statuses view={view} />
-				</div>
-				<div className="shrink-0">
-					<SortPicker sort={view.sort} />
-				</div>
-			</div>
-			<FilterChips filters={view.filters} onChange={setFilters} />
-			<OrdersTable view={view} />
+			{view.records.isEmpty ? (
+				<NoOrdersYet />
+			) : (
+				<>
+					<div className="flex items-center justify-between gap-3">
+						<div className="min-w-0">
+							<Statuses view={view} />
+						</div>
+						<div className="shrink-0">
+							<SortPicker sort={view.sort} />
+						</div>
+					</div>
+					<FilterChips filters={view.filters} onChange={setFilters} />
+					<OrdersTable view={view} />
+				</>
+			)}
 		</div>
 	);
 }
 
 function PhoneOrders({ view }: { view: OrdersView }): React.ReactElement {
 	const { t } = useTranslation("orders");
-	const summary = useSummary();
+	const summary = useSummary(view);
 	useScreenReachesBottom();
 
 	return (
@@ -136,9 +152,15 @@ function PhoneOrders({ view }: { view: OrdersView }): React.ReactElement {
 			<PageHeader title={t("title")} summary={summary}>
 				<SortPicker sort={view.sort} />
 			</PageHeader>
-			<Statuses view={view} />
-			<FilterChips filters={view.filters} onChange={setFilters} />
-			<OrdersList view={view} />
+			{view.records.isEmpty ? (
+				<NoOrdersYet />
+			) : (
+				<>
+					<Statuses view={view} />
+					<FilterChips filters={view.filters} onChange={setFilters} />
+					<OrdersList view={view} />
+				</>
+			)}
 		</div>
 	);
 }

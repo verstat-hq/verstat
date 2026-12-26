@@ -5,6 +5,7 @@ import {
 	ChevronsUpDown,
 	Download,
 	Printer,
+	RefreshCw,
 	Sigma,
 	SlidersHorizontal,
 } from "@verstat/ui/icons";
@@ -19,6 +20,7 @@ import { patchParams, useRoute } from "../route";
 import { ColorDot } from "../shell/ColorDot";
 import { download } from "./export";
 import { countFilters } from "./filters";
+import { NoRows } from "./OrdersEmpty";
 import { useOrderMenu } from "./use-order-menu";
 import type { DayHeader, OrdersView } from "./use-orders";
 
@@ -144,13 +146,19 @@ export function OrdersTable({ view }: { view: OrdersView }): React.ReactElement 
 					collapsedGroupKeys={collapsed}
 					onGroupToggle={toggle}
 					groupTotals={withTotals ? (group) => ({ sum: texts.sum(group.header.sum) }) : undefined}
-					emptyText={t("nothingFound")}
+					loading={view.records.isLoading}
+					empty={<NoRows view={view} />}
 				/>
 			</div>
 			<div className="pointer-events-none absolute inset-x-0 bottom-0">
 				<FloatingToolbar
-					status={t("found", { count: view.rows.length, sum: texts.sum(view.total) })}
+					status={
+						view.rows.length > 0
+							? t("found", { count: view.rows.length, sum: texts.sum(view.total) })
+							: undefined
+					}
 					actions={[
+						{ icon: RefreshCw, label: t("refresh"), onClick: view.records.reload },
 						{
 							icon: SlidersHorizontal,
 							label: t("filters"),

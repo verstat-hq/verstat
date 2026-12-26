@@ -58,6 +58,7 @@
 	"preview": {
 		"passport": "Passport",
 		"notFound": "Record not found",
+		"notFoundText": "It may have been deleted",
 		"retry": "Try again",
 		"confirmTitle": "Confirm the action?",
 		"more": "More"

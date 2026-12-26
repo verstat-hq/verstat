@@ -1,3 +1,5 @@
+import type { DataMode } from "./data/records";
+
 /**
  * The talk of an application with the frame around it, by messages alone: the frame and the
  * application may have different origins, and then neither can look into the other.
@@ -8,6 +10,8 @@ export interface FrameState {
 	/** The color of the product, a hex, or null for the neutral one of the kit. */
 	brand: string | null;
 	hash: string;
+	/** What the records are like. */
+	data: DataMode;
 }
 
 /** From the frame to an application: what to be like. */

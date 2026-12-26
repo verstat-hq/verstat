@@ -1,6 +1,6 @@
 import { useTranslation } from "@verstat/i18n";
-import { Card, cn, FloatingToolbar, IconButton, Menu, VirtualList } from "@verstat/ui";
-import { Ellipsis, Plus, SlidersHorizontal } from "@verstat/ui/icons";
+import { Card, cn, FloatingToolbar, IconButton, Menu, Skeleton, VirtualList } from "@verstat/ui";
+import { Ellipsis, Plus, RefreshCw, SlidersHorizontal } from "@verstat/ui/icons";
 import { timeOf } from "../data/generate";
 import { StatusBadge } from "../data/StatusBadge";
 import { useWorkshop } from "../data/store";
@@ -8,6 +8,7 @@ import { useTexts } from "../data/texts";
 import { LOOK } from "../look";
 import { patchParams } from "../route";
 import { countFilters } from "./filters";
+import { NoRows } from "./OrdersEmpty";
 import { useOrderMenu } from "./use-order-menu";
 import type { OrdersView } from "./use-orders";
 
@@ -42,7 +43,20 @@ export function OrdersList({ view }: { view: OrdersView }): React.ReactElement {
 								<span className={LOOK.caption}>{texts.sum(group.header.sum)}</span>
 							</span>
 						)}
-						emptyText={t("nothingFound")}
+						loading={view.records.isLoading}
+						empty={<NoRows view={view} />}
+						renderSkeleton={(index) => (
+							<div className="flex gap-3 text-sm">
+								<Skeleton className="w-9" />
+								<div className="min-w-0 flex-1">
+									<Skeleton className={["w-4/5", "w-3/5", "w-11/12", "w-2/3"][index % 4]} />
+									<div className={cn("mt-1 flex justify-between gap-6", LOOK.caption)}>
+										<Skeleton className={["w-2/5", "w-1/2", "w-1/3"][index % 3]} />
+										<Skeleton className="w-16" />
+									</div>
+								</div>
+							</div>
+						)}
 						renderRow={(row) => (
 							<Card
 								variant="outlined"
@@ -86,6 +100,7 @@ export function OrdersList({ view }: { view: OrdersView }): React.ReactElement {
 						searchValue={view.filters.query}
 						searchPlaceholder={t("search")}
 						actions={[
+							{ icon: RefreshCw, label: t("refresh"), onClick: view.records.reload },
 							{
 								icon: SlidersHorizontal,
 								label: t("filters"),

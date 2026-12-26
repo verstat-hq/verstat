@@ -158,8 +158,13 @@ export interface TableProps<TRow, THeader = unknown>
 
 	/** The data is being read. The table decides how to show it. */
 	loading?: boolean;
-	/** The text when `rows` is empty. Without it, the common one from the kit's dictionary. */
+	/** A line of text when `rows` is empty. Without it, the common one from the kit's dictionary. */
 	emptyText?: string;
+	/**
+	 * What stands in place of the rows when there are none, instead of `emptyText`: an `EmptyState`. It
+	 * says that nothing was found, and as well that the records couldn't be read.
+	 */
+	empty?: React.ReactNode;
 	/** The methods the consumer calls itself. */
 	handleRef?: React.Ref<TableHandle>;
 	/**

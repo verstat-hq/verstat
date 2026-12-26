@@ -66,3 +66,43 @@ describe("PreviewShell — the question before what destroys", () => {
 		expect(screen.getByRole("dialog", { name: "Record" })).toBeTruthy();
 	});
 });
+
+describe("PreviewShell — while there is no record to show", () => {
+	const preview = (props: Partial<React.ComponentProps<typeof PreviewShell>>) => (
+		<EnvironmentContext.Provider value={{ ...detectEnvironmentState(), layoutMode: "desktop" }}>
+			<ConfirmProvider>
+				<PreviewShell open onClose={() => {}} title="Record" {...props}>
+					<p>Content</p>
+				</PreviewShell>
+			</ConfirmProvider>
+		</EnvironmentContext.Provider>
+	);
+	const dialog = () => screen.getByRole("dialog", { name: "Record" });
+
+	it("shows its skeleton and not the content", () => {
+		render(preview({ isLoading: true }));
+
+		expect(dialog().querySelector("[data-skeleton]")).not.toBeNull();
+		expect(screen.queryByText("Content")).toBeNull();
+	});
+
+	it("offers to try again after an error, when there is a way to", () => {
+		const onRetry = vi.fn();
+		const error = { message: "The server doesn't answer" };
+		const { rerender } = render(preview({ error, onRetry }));
+		expect(screen.getByRole("alert").textContent).toContain(error.message);
+		fireEvent.click(screen.getByRole("button", { name: uiLocales.en.preview.retry }));
+		expect(onRetry).toHaveBeenCalledOnce();
+
+		rerender(preview({ error }));
+		expect(screen.queryByRole("button", { name: uiLocales.en.preview.retry })).toBeNull();
+	});
+
+	it("offers nothing where the record isn't found: it isn't a failure", () => {
+		render(preview({ notFound: true, onRetry: () => {} }));
+
+		expect(dialog().textContent).toContain(uiLocales.en.preview.notFound);
+		expect(screen.queryByRole("alert")).toBeNull();
+		expect(screen.queryByRole("button", { name: uiLocales.en.preview.retry })).toBeNull();
+	});
+});

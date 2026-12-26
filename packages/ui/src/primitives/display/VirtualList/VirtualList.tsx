@@ -1,6 +1,8 @@
 import { useTranslation } from "@verstat/i18n";
 import { useCallback, useImperativeHandle, useMemo, useRef } from "react";
 import { cn } from "../../../utils/cn.js";
+import { EmptyState } from "../EmptyState/index.js";
+import { LoadingBar } from "../Skeleton/index.js";
 import { OWN_SCREEN_SCROLL } from "../virtual/own-screen-scroll.js";
 import { useRowHighlight } from "../virtual/row-highlight.js";
 import { useListScroll } from "../virtual/scroll-area.js";
@@ -15,6 +17,7 @@ import { useVirtualWindow, type VirtualWindow } from "../virtual/use-virtual-win
 import type { VirtualListProps } from "./types.js";
 import { VirtualListGroupRow } from "./VirtualListGroupRow.js";
 import { VirtualListRow } from "./VirtualListRow.js";
+import { VirtualListSkeleton } from "./VirtualListSkeleton.js";
 
 /**
  * The height of the header of a group, px. The table takes it from its preset of
@@ -56,6 +59,8 @@ export function VirtualList<TRow, THeader = unknown>({
 	onGroupToggle,
 	loading = false,
 	emptyText,
+	empty,
+	renderSkeleton,
 	handleRef,
 	ref,
 	className,
@@ -168,6 +173,7 @@ export function VirtualList<TRow, THeader = unknown>({
 		<div
 			ref={rootRef}
 			aria-busy={loading || undefined}
+			data-focus-home=""
 			className={cn(
 				"relative w-full bg-surface",
 				page
@@ -180,13 +186,12 @@ export function VirtualList<TRow, THeader = unknown>({
 			)}
 			{...props}
 		>
-			{loading && (
+			{loading && !isEmpty && (
 				<div
-					aria-hidden
 					className="pointer-events-none sticky left-0 z-30 h-0 w-full"
 					style={{ top: coveredTop }}
 				>
-					<div className="h-0.5 w-2/5 animate-pulse bg-primary" />
+					<LoadingBar />
 				</div>
 			)}
 
@@ -194,22 +199,26 @@ export function VirtualList<TRow, THeader = unknown>({
 				className={cn("flex flex-col", page ? "flex-1" : "min-h-full")}
 				style={{ paddingTop: insetTop }}
 			>
-				{isEmpty ? (
-					loading ? (
-						<ListSkeleton height={skeletonHeight} gap={gap} />
-					) : (
-						<div className="flex flex-1 items-center justify-center px-4 py-12 text-on-surface-variant text-body">
-							{emptyText ?? t("records.empty")}
-						</div>
-					)
-				) : (
+				{/* It is there with the rows too, with nothing in it: what comes into a live region is read
+				    out only when the region was there before. */}
+				<div aria-live="polite" className={cn(isEmpty && "flex flex-1 flex-col")}>
+					{isEmpty &&
+						(loading ? (
+							<VirtualListSkeleton height={skeletonHeight} gap={gap} renderRow={renderSkeleton} />
+						) : (
+							<div
+								className="flex flex-1 items-center justify-center"
+								style={{ paddingBottom: insetBottom }}
+							>
+								{empty ?? <EmptyState title={emptyText ?? t("records.empty")} />}
+							</div>
+						))}
+				</div>
+				{!isEmpty && (
 					<ul
 						// `isolate`: a sticky header pushed out of the top goes under what covers it, whatever
 						// the level of that, as the rows do.
-						className={cn(
-							"relative isolate m-0 list-none p-0 transition-opacity",
-							loading && "opacity-55",
-						)}
+						className="relative isolate m-0 list-none p-0"
 						style={{ height: view.totalSize }}
 					>
 						{groups &&
@@ -275,22 +284,3 @@ export function VirtualList<TRow, THeader = unknown>({
 }
 
 const NO_GROUPS = new Int32Array(0);
-
-/** Placeholders of rows on the first load, of the height of the promised row. */
-function ListSkeleton({ height, gap }: { height: number; gap: number }): React.ReactElement {
-	return (
-		<div aria-hidden className="flex flex-col px-4 py-2" style={{ gap }}>
-			{Array.from({ length: 8 }, (_, i) => (
-				<div
-					// biome-ignore lint/suspicious/noArrayIndexKey: the placeholders are never reordered
-					key={i}
-					className="flex flex-col justify-center gap-2 rounded-container bg-surface-container-low px-4"
-					style={{ height }}
-				>
-					<div className="h-2.5 w-40 animate-pulse rounded-compact bg-surface-container-high" />
-					<div className="h-2.5 w-24 animate-pulse rounded-compact bg-surface-container-high" />
-				</div>
-			))}
-		</div>
-	);
-}

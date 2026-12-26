@@ -57,7 +57,7 @@ Sections of a longer record go into cards, `<Card><PreviewSection>…</PreviewSe
 | `subtitle` | `ReactNode` | — | A detail: a state, a time, a role |
 | `leading` | `ReactNode` | — | The leading element of the meta line: a dot of color, an avatar |
 | `passportHref` | `string` | — | The address of the passport, the record's own page; without the prop, there is no link to it |
-| `isLoading` | `boolean` | `false` | Reading is going on |
+| `isLoading` | `boolean` | `false` | Reading is going on: the title stands, and the skeleton of a record is in place of the content |
 | `error` | `{ message: string } \| null` | `null` | An error of reading; with `onRetry`, it gives a button to try again |
 | `onRetry` | `() => void` | — | Try the reading again |
 | `notFound` | `boolean` | `false` | The record doesn't exist: **a state of its own**, not an error |

@@ -29,6 +29,7 @@ import {
 } from "@verstat/ui/icons";
 import { formatDurationHuman, msToIsoDuration } from "@verstat/values";
 import { useState } from "react";
+import { useRecords } from "../data/records";
 import { StatusBadge } from "../data/StatusBadge";
 import { useWorkshop } from "../data/store";
 import { useTexts } from "../data/texts";
@@ -46,6 +47,8 @@ export function OrderPreview(): React.ReactElement | null {
 	const preview = useRouteWindow("open");
 	const { remove, repeat, setStatus } = useOrderActions();
 	const toast = useToast();
+
+	const records = useRecords(`order ${preview.data ?? ""}`, 0.5);
 
 	if (!preview.canRender) return null;
 
@@ -111,6 +114,9 @@ export function OrderPreview(): React.ReactElement | null {
 					</span>
 				)
 			}
+			isLoading={records.isFirst}
+			error={records.isFailed ? { message: t("failedOne") } : null}
+			onRetry={records.retry}
 			notFound={!order}
 			actions={actions}
 		>

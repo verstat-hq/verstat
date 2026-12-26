@@ -6,7 +6,8 @@ const isSame = (a: FrameState | undefined, b: FrameState) =>
 	a.theme === b.theme &&
 	a.language === b.language &&
 	a.brand === b.brand &&
-	a.hash === b.hash;
+	a.hash === b.hash &&
+	a.data === b.data;
 
 /**
  * The application in its frame. What the page changes is told to the application, and what a person

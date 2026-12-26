@@ -1,10 +1,12 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { AppLanguage, setupI18n } from "@verstat/i18n";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { detectEnvironmentState, EnvironmentContext } from "../../../environment/index.js";
 import { uiLocales } from "../../../locales/index.js";
+import { EmptyState } from "../EmptyState/index.js";
 import type { RowGroup } from "../virtual/types.js";
+import { pinStyle } from "./cell-style.js";
 import { TABLE_DENSITY } from "./density.js";
 import { Table } from "./Table.js";
 import type { TableColumn, TableDensity } from "./types.js";
@@ -286,5 +288,131 @@ describe("Table — the totals over a covered bottom", () => {
 
 		// The space is not kept twice, before the totals and under them: the one row takes its own 36 px.
 		expect((totals.previousElementSibling as HTMLElement).style.height).toBe("36px");
+	});
+});
+
+describe("Table — loading, empty and failed", () => {
+	const wide: TableColumn<Row>[] = [
+		{ key: "name", header: "Name", width: 200, pinned: "start" },
+		{ key: "id", header: "Number", width: 100, align: "end" },
+	];
+	const some: Row[] = [
+		{ id: "a", name: "A" },
+		{ id: "b", name: "B" },
+	];
+	const table = (props: Partial<React.ComponentProps<typeof Table<Row>>>) => (
+		<Table rows={some} rowKey="id" columns={wide} density="compact" {...props} />
+	);
+	const skeleton = (container: HTMLElement) =>
+		container.querySelector<HTMLElement>("[data-skeleton]");
+
+	it("puts a block into each column, at its edge, in rows as high as the rows", () => {
+		giveHeight();
+		const { container, rerender } = render(table({ rows: [], loading: true }));
+
+		const row = skeleton(container)?.querySelector<HTMLElement>(".grid");
+		const cells = [...(row?.children ?? [])] as HTMLElement[];
+		expect(cells.map((cell) => cell.style.gridColumnStart)).toEqual(["1", "2"]);
+		expect(cells.map((cell) => cell.classList.contains("justify-end"))).toEqual([false, true]);
+		const height = row?.style.height;
+
+		rerender(table({}));
+		expect(skeleton(container)).toBeNull();
+		expect((screen.getByRole("row", { name: /^A/ }) as HTMLElement).style.height).toBe(height);
+	});
+
+	it("keeps the blocks of a pinned column under its header when the table is scrolled sideways", () => {
+		giveHeight();
+		// In an area without a width no column is pinned.
+		vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(600);
+		vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(600);
+		const { container } = render(table({ rows: [], loading: true }));
+
+		const cells = [...(skeleton(container)?.querySelector(".grid")?.children ?? [])];
+		expect(cells.map((cell) => (cell as HTMLElement).style.position)).toEqual(["sticky", ""]);
+		// The blocks of the other columns pass under it, not over it.
+		expect(cells.map((cell) => cell.classList.contains("bg-surface"))).toEqual([true, false]);
+	});
+
+	it("keeps the rows as they are while they are read again, under a line", () => {
+		giveHeight();
+		const open = vi.fn();
+		const { container } = render(table({ loading: true, onRowClick: open }));
+
+		expect(skeleton(container)).toBeNull();
+		expect(container.querySelector("[data-loading-bar]")).not.toBeNull();
+		expect(screen.getByRole("treegrid").getAttribute("aria-busy")).toBe("true");
+		fireEvent.click(screen.getByText("A"));
+		expect(open).toHaveBeenCalledOnce();
+	});
+
+	it("shows what it is given in a cell across the table, in a region that was there before", () => {
+		giveHeight();
+		const empty = <EmptyState title="Nothing found" />;
+		const { container, rerender } = render(table({ empty }));
+		const region = container.querySelector('[aria-live="polite"]');
+		expect(region?.textContent).toBe("");
+
+		rerender(table({ rows: [], empty }));
+
+		const cell = screen.getByRole("gridcell");
+		expect(cell).toBe(region);
+		expect(cell.textContent).toBe("Nothing found");
+		expect(cell.getAttribute("aria-colspan")).toBe("2");
+	});
+
+	it("shows a line of text without it, the common one by default", () => {
+		const { rerender } = render(table({ rows: [], emptyText: "No tickets" }));
+		expect(screen.getByRole("gridcell").textContent).toBe("No tickets");
+
+		rerender(table({ rows: [] }));
+		expect(screen.getByRole("gridcell").textContent).toBe(uiLocales.en.records.empty);
+	});
+
+	it("takes the focus of a button that goes with the empty state", async () => {
+		const empty = <EmptyState title="Failed" action={{ label: "Again", onClick: () => {} }} />;
+		const { rerender } = render(table({ rows: [], empty }));
+		screen.getByRole("button", { name: "Again" }).focus();
+
+		rerender(table({ rows: [], loading: true }));
+
+		await waitFor(() => expect(document.activeElement).toBe(screen.getByRole("treegrid")));
+	});
+});
+
+describe("Table — the edge of a pinned column", () => {
+	it("is marked only while something lies under it", () => {
+		giveHeight();
+		vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(300);
+		vi.spyOn(HTMLElement.prototype, "scrollWidth", "get").mockReturnValue(500);
+		render(<Table rows={[{ id: "a", name: "A" }]} rowKey="id" columns={columns} />);
+		const root = screen.getByRole("treegrid");
+		const marks = () => [
+			root.hasAttribute("data-vt-under-start"),
+			root.hasAttribute("data-vt-under-end"),
+		];
+		const scrollTo = (left: number) => {
+			root.scrollLeft = left;
+			fireEvent.scroll(root);
+			return marks();
+		};
+
+		expect(marks()).toEqual([false, true]);
+		expect(scrollTo(100)).toEqual([true, true]);
+		expect(scrollTo(200)).toEqual([true, false]);
+	});
+
+	it("is drawn by the cell next to what scrolls, and by no other", () => {
+		const pinning = { pinStart: 2, pinEnd: 1, count: 5 };
+
+		const drawn = [0, 1, 2, 3, 4].map((position) => pinStyle(position, pinning)?.boxShadow);
+
+		expect(drawn).toEqual([
+			undefined,
+			"var(--vt-edge-start, none)",
+			undefined,
+			undefined,
+			"var(--vt-edge-end, none)",
+		]);
 	});
 });

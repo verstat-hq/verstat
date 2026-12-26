@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, Plus } from "@verstat/ui/icons";
 import { addDaysToPlainDate, type PlainDate, toPlainDate } from "@verstat/values";
 import { useMemo } from "react";
 import { useDayName } from "../data/days";
+import { useRecords } from "../data/records";
 import { useWorkshop } from "../data/store";
 import { LOOK } from "../look";
 import { MoveDialog } from "../orders/MoveDialog";
@@ -33,6 +34,7 @@ export function CalendarScreen(): React.ReactElement {
 	const isPhone = useLayoutMode() === "mobile";
 	const asked = useRoute().params.get("day");
 	const day = asked ? toPlainDate(asked) : today;
+	const records = useRecords(`day ${day}`, 0.5);
 	const show = (date: PlainDate) => patchParams({ day: date === today ? null : date });
 
 	const visits = useMemo(
@@ -81,7 +83,9 @@ export function CalendarScreen(): React.ReactElement {
 					<div className="mb-3 flex items-center gap-1">
 						<h2 className={cn("min-w-0 flex-1 truncate", LOOK.blockTitle)}>
 							{dayName(day)}
-							{visits.length > 0 && <Count value={visits.length} className="ml-1" />}
+							{records.hasRows && visits.length > 0 && (
+								<Count value={visits.length} className="ml-1" />
+							)}
 						</h2>
 						<IconButton
 							size="sm"
@@ -96,7 +100,7 @@ export function CalendarScreen(): React.ReactElement {
 							onClick={() => show(addDaysToPlainDate(day, 1))}
 						/>
 					</div>
-					<DayVisits key={day} visits={visits} />
+					<DayVisits key={day} day={day} visits={visits} />
 				</section>
 			</div>
 			<OrderPreview />

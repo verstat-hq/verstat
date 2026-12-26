@@ -1,11 +1,13 @@
 import { useTranslation } from "@verstat/i18n";
+import { SearchX } from "lucide-react";
 import { useMemo } from "react";
 import { useLayoutMode } from "../../../environment/useLayoutMode.js";
-import { Button } from "../../actions/Button/index.js";
+import { EmptyState } from "../../display/EmptyState/index.js";
 import { BottomSheet } from "../BottomSheet/index.js";
 import { useConfirm } from "../Confirm/index.js";
 import { PreviewActionBar } from "../PreviewActionBar/index.js";
 import { SideDrawer } from "../SideDrawer/index.js";
+import { PreviewSkeleton } from "./PreviewSkeleton.js";
 import { PreviewContext, type PreviewContextValue } from "./preview-context.js";
 import type { PreviewAction } from "./preview-types.js";
 
@@ -131,23 +133,24 @@ export function PreviewShell({
 
 	const body = (
 		<>
-			{isLoading && <p className="py-6 text-body text-on-surface-variant">{t("select.loading")}</p>}
+			{isLoading && <PreviewSkeleton />}
 
 			{/* No record isn't a failure: the preview was opened from an outdated list or by a
 			    link to a deleted record. There is no "Try again" button here, on purpose. */}
 			{!isLoading && notFound && (
-				<p className="py-6 text-body text-on-surface-variant">{t("preview.notFound")}</p>
+				<EmptyState
+					icon={SearchX}
+					title={t("preview.notFound")}
+					description={t("preview.notFoundText")}
+				/>
 			)}
 
 			{!isLoading && !notFound && error && (
-				<div className="flex items-center justify-between gap-3 py-6">
-					<p className="text-body text-error">{error.message}</p>
-					{onRetry && (
-						<Button variant="text" size="sm" onClick={onRetry}>
-							{t("preview.retry")}
-						</Button>
-					)}
-				</div>
+				<EmptyState
+					tone="error"
+					title={error.message}
+					action={onRetry && { label: t("preview.retry"), onClick: onRetry }}
+				/>
 			)}
 
 			{ready && (

@@ -19,6 +19,16 @@ export interface Pinning {
 }
 
 /**
+ * The edge of what is pinned, on the cells next to what scrolls. The variables are set while something
+ * lies under the edge, by the marks of `useUnderEdges`; the shadow is cut at the top and the bottom of
+ * the row, so that the rows have one even shade: `globals.css`.
+ */
+const EDGE = {
+	start: { boxShadow: "var(--vt-edge-start, none)", clipPath: "inset(0 -12px 0 0)" },
+	end: { boxShadow: "var(--vt-edge-end, none)", clipPath: "inset(0 0 0 -12px)" },
+} as const satisfies Record<string, CSSProperties>;
+
+/**
  * The sticking style of a cell: on the left, at the sum of the widths before it;
  * on the right, at the sum of those after it.
  *
@@ -27,10 +37,20 @@ export interface Pinning {
  */
 export function pinStyle(position: number, pinning: Pinning): CSSProperties | undefined {
 	if (position < pinning.pinStart) {
-		return { position: "sticky", left: `var(--vt-l${position})`, zIndex: 1 };
+		return {
+			position: "sticky",
+			left: `var(--vt-l${position})`,
+			zIndex: 1,
+			...(position === pinning.pinStart - 1 && EDGE.start),
+		};
 	}
 	if (position >= pinning.count - pinning.pinEnd) {
-		return { position: "sticky", right: `var(--vt-r${position})`, zIndex: 1 };
+		return {
+			position: "sticky",
+			right: `var(--vt-r${position})`,
+			zIndex: 1,
+			...(position === pinning.count - pinning.pinEnd && EDGE.end),
+		};
 	}
 	return undefined;
 }

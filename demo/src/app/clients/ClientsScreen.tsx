@@ -6,15 +6,20 @@ import {
 	ContextMenu,
 	Count,
 	cn,
+	EmptyState,
 	Input,
+	LoadingBar,
 	type RowGroup,
+	Skeleton,
+	SkeletonGroup,
 	Tabs,
 	useLayoutMode,
 	useScreenReachesBottom,
 	VirtualList,
 } from "@verstat/ui";
-import { Building2, Search, UserPlus } from "@verstat/ui/icons";
+import { Building2, Search, SearchX, UserPlus, Users } from "@verstat/ui/icons";
 import { useMemo, useState } from "react";
+import { type Records, useRecords } from "../data/records";
 import { useWorkshop } from "../data/store";
 import { useTexts } from "../data/texts";
 import type { Client } from "../data/types";
@@ -26,6 +31,7 @@ import { PageHeader } from "../shell/PageHeader";
 import { ClientDialog } from "./ClientDialog";
 import { ClientForm } from "./ClientForm";
 import { ClientMenu, useClientMenu } from "./ClientMenu";
+import { CARDS, ClientCardsSkeleton, ClientRowSkeleton } from "./ClientsSkeleton";
 
 /** How many orders make a client a regular one. */
 const REGULAR = 3;
@@ -38,12 +44,13 @@ interface Row extends Client {
 }
 
 export function ClientsScreen(): React.ReactElement {
-	const { t } = useTranslation("clients");
+	const { t } = useTranslation(["clients", "common"]);
 	const { clients, orders } = useWorkshop();
 	const texts = useTexts();
 	const isPhone = useLayoutMode() === "mobile";
 	const kind = (useRoute().params.get("kind") as Kind | null) ?? "all";
 	const [query, setQuery] = useState("");
+	const records = useRecords("clients");
 	useScreenReachesBottom();
 
 	const all = useMemo<Row[]>(
@@ -60,46 +67,98 @@ export function ClientsScreen(): React.ReactElement {
 	const isOf = (row: Row, value: Kind) =>
 		value === "all" || (value === "regular" ? row.orders >= REGULAR : row.kind === "business");
 	const words = query.trim().toLocaleLowerCase();
-	const rows = all.filter(
+	const found = all.filter(
 		(row) =>
 			isOf(row, kind) &&
 			`${row.title} ${row.phone} ${texts.address(row)}`.toLocaleLowerCase().includes(words),
 	);
 
+	const rows = records.hasRows ? found : [];
+
 	const tabs = (["all", "regular", "business"] as const).map((id) => ({
 		id,
 		label: t(`kind.${id}`),
-		badge: all.filter((row) => isOf(row, id)).length,
+		badge: records.hasRows ? all.filter((row) => isOf(row, id)).length : undefined,
 	}));
+
+	const nothing = records.isFailed ? (
+		<EmptyState
+			tone="error"
+			title={t("failedTitle")}
+			description={t("common:failedText")}
+			action={{ label: t("common:retry"), onClick: records.retry }}
+		/>
+	) : (
+		<EmptyState
+			icon={SearchX}
+			title={t("notFoundTitle")}
+			description={query ? t("notFoundText", { query }) : undefined}
+			action={
+				query
+					? { label: t("common:clearSearch"), onClick: () => setQuery("") }
+					: { label: t("showAll"), onClick: () => patchParams({ kind: null }) }
+			}
+		/>
+	);
 
 	return (
 		<div className="flex flex-1 flex-col gap-4 pb-4">
-			<PageHeader title={t("title")} summary={t("summary", { count: clients.length })}>
+			<PageHeader
+				title={t("title")}
+				summary={
+					records.isFirst ? (
+						<SkeletonGroup>
+							<Skeleton className="w-40" />
+						</SkeletonGroup>
+					) : records.hasRows ? (
+						t("summary", { count: clients.length })
+					) : undefined
+				}
+			>
 				<Button icon={<UserPlus className="size-4" />} onClick={() => patchParams({ add: "1" })}>
 					{t("add")}
 				</Button>
 			</PageHeader>
-			<div className="flex flex-wrap items-center gap-3">
-				<div className="w-full sm:w-auto">
-					<Tabs
-						variant="segmented"
-						items={tabs}
-						value={kind}
-						onChange={(id) => patchParams({ kind: id === "all" ? null : String(id) })}
+			{records.isEmpty ? (
+				<div className={cn(LOOK.panel, "flex flex-1 items-center justify-center pb-10")}>
+					<EmptyState
+						icon={Users}
+						title={t("noneTitle")}
+						description={t("noneText")}
+						action={{ label: t("add"), icon: UserPlus, onClick: () => patchParams({ add: "1" }) }}
 					/>
 				</div>
-				<div className="w-full sm:ml-auto sm:w-64">
-					<Input
-						clearable
-						value={query}
-						onChange={(event) => setQuery(event.target.value)}
-						placeholder={t("search")}
-						aria-label={t("search")}
-						leadingIcon={<Search className="size-4" />}
-					/>
-				</div>
-			</div>
-			{isPhone ? <PhoneClients rows={rows} /> : <ClientCards rows={rows} />}
+			) : (
+				<>
+					<div className="flex flex-wrap items-center gap-3">
+						<div className="w-full sm:w-auto">
+							<Tabs
+								variant="segmented"
+								items={tabs}
+								value={kind}
+								onChange={(id) => patchParams({ kind: id === "all" ? null : String(id) })}
+							/>
+						</div>
+						<div className="w-full sm:ml-auto sm:w-64">
+							<Input
+								clearable
+								value={query}
+								onChange={(event) => setQuery(event.target.value)}
+								placeholder={t("search")}
+								aria-label={t("search")}
+								leadingIcon={<Search className="size-4" />}
+							/>
+						</div>
+					</div>
+					{!records.isFirst && rows.length === 0 ? (
+						<div className={cn(LOOK.panel, "py-4")}>{nothing}</div>
+					) : isPhone ? (
+						<PhoneClients rows={rows} records={records} />
+					) : (
+						<ClientCards rows={rows} records={records} />
+					)}
+				</>
+			)}
 			<ClientDialog />
 			<ClientForm />
 			<OrderPreview />
@@ -132,14 +191,19 @@ function Marks({ row }: { row: Row }): React.ReactElement | null {
 	return null;
 }
 
-function ClientCards({ rows }: { rows: Row[] }): React.ReactElement {
+function ClientCards({ rows, records }: { rows: Row[]; records: Records }): React.ReactElement {
 	const { t } = useTranslation("clients");
 	const texts = useTexts();
 	const menuOf = useClientMenu();
 
-	if (rows.length === 0) return <p className={cn("py-12 text-center", LOOK.body)}>{t("nobody")}</p>;
+	if (records.isFirst) return <ClientCardsSkeleton />;
 	return (
-		<ul className="grid grid-cols-[repeat(auto-fill,minmax(17rem,1fr))] gap-3">
+		<ul className={cn("relative", CARDS)} aria-busy={records.isAgain || undefined}>
+			{records.isAgain && (
+				<li aria-hidden="true" className="absolute inset-x-0 -top-2.5">
+					<LoadingBar className="rounded-pill" />
+				</li>
+			)}
 			{rows.map((row) => (
 				<ContextMenu key={row.id} {...menuOf(row)}>
 					<li>
@@ -165,7 +229,7 @@ function ClientCards({ rows }: { rows: Row[] }): React.ReactElement {
 	);
 }
 
-function PhoneClients({ rows }: { rows: Row[] }): React.ReactElement {
+function PhoneClients({ rows, records }: { rows: Row[]; records: Records }): React.ReactElement {
 	const { t } = useTranslation("clients");
 	const texts = useTexts();
 
@@ -190,7 +254,8 @@ function PhoneClients({ rows }: { rows: Row[] }): React.ReactElement {
 				rowHeight={68}
 				groups={groups}
 				renderGroupHeader={(group) => group.header}
-				emptyText={t("nobody")}
+				loading={records.isLoading}
+				renderSkeleton={(index) => <ClientRowSkeleton index={index} />}
 				renderRow={(row) => (
 					<Card
 						variant="outlined"

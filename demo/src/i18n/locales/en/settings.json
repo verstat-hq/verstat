@@ -124,5 +124,13 @@
 	"sampleShort": "The address is copied",
 	"sampleUndo": "The master is off the shift",
 	"undo": "Undo",
-	"sampleUndone": "The master is on the shift again"
+	"sampleUndone": "The master is on the shift again",
+	"waiting": "While it loads",
+	"waitingHint": "Placeholders stand in place of the records until they come",
+	"motionLabel": "How the placeholders move",
+	"motion": {
+		"breathe": "Breathe",
+		"gleam": "Gleam",
+		"still": "Stand"
+	}
 }

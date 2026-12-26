@@ -13,5 +13,7 @@
 	"mastersHint": "Press to change the color",
 	"visits_one": "{{count}} visit",
 	"visits_other": "{{count}} visits",
-	"color": "Color in the calendar"
+	"color": "Color in the calendar",
+	"freeText": "Book a client, or leave the masters a day off",
+	"failedTitle": "Couldn't load the day"
 }

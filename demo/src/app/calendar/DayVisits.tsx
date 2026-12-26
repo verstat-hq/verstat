@@ -1,16 +1,20 @@
 import { useTranslation } from "@verstat/i18n";
 import {
-	Button,
 	Card,
 	cn,
+	EmptyState,
 	IconButton,
+	LoadingBar,
 	pressable,
+	Skeleton,
+	SkeletonGroup,
 	useDragOrder,
 	useHasPointerFine,
 } from "@verstat/ui";
-import { CalendarClock, CalendarPlus, GripVertical } from "@verstat/ui/icons";
+import { CalendarClock, CalendarPlus, GripVertical, Plus } from "@verstat/ui/icons";
 import { zonedWallTimeToUtc } from "@verstat/values";
 import { TIME_ZONE, timeOf } from "../data/generate";
+import { useRecords } from "../data/records";
 import { StatusBadge } from "../data/StatusBadge";
 import { useWorkshop } from "../data/store";
 import { useTexts } from "../data/texts";
@@ -19,11 +23,12 @@ import { LOOK } from "../look";
 import { patchParams } from "../route";
 
 /** The visits of a day in the order of the road; dragged, they change their hours. */
-export function DayVisits({ visits }: { visits: Order[] }): React.ReactElement {
-	const { t } = useTranslation("calendar");
+export function DayVisits({ visits, day }: { visits: Order[]; day: string }): React.ReactElement {
+	const { t } = useTranslation(["calendar", "common"]);
 	const { client, master, changeOrder } = useWorkshop();
 	const texts = useTexts();
 	const hasMouse = useHasPointerFine();
+	const records = useRecords(`day ${day}`, 0.5);
 
 	/** The hours of the day stay, and go to the visits in their new order. */
 	function reorder(ids: string[]): void {
@@ -40,20 +45,33 @@ export function DayVisits({ visits }: { visits: Order[] }): React.ReactElement {
 	}
 	const drag = useDragOrder(visits, reorder);
 
-	if (visits.length === 0)
+	if (records.isFirst) return <DayVisitsSkeleton />;
+	if (records.isFailed)
 		return (
-			<div className="flex flex-col items-center gap-3 py-12">
-				<CalendarPlus aria-hidden="true" className="size-8 text-on-surface-variant" />
-				<p className={LOOK.body}>{t("freeDay")}</p>
-				<Button variant="tonal" onClick={() => patchParams({ form: "1" })}>
-					{t("create")}
-				</Button>
-			</div>
+			<EmptyState
+				tone="error"
+				title={t("failedTitle")}
+				action={{ label: t("common:retry"), onClick: records.retry }}
+			/>
+		);
+	if (visits.length === 0 || records.isEmpty)
+		return (
+			<EmptyState
+				icon={CalendarPlus}
+				title={t("freeDay")}
+				description={t("freeText")}
+				action={{ label: t("create"), icon: Plus, onClick: () => patchParams({ form: "1" }) }}
+			/>
 		);
 
 	return (
 		<>
-			<ul className="flex flex-col gap-2">
+			<ul className="relative flex flex-col gap-2" aria-busy={records.isAgain || undefined}>
+				{records.isAgain && (
+					<li aria-hidden="true" className="absolute inset-x-0 -top-2">
+						<LoadingBar className="rounded-pill" />
+					</li>
+				)}
 				{drag.items.map((visit) => {
 					const color = master(visit.masterId)?.color;
 					const isDragged = drag.draggingId === visit.id;
@@ -115,5 +133,33 @@ export function DayVisits({ visits }: { visits: Order[] }): React.ReactElement {
 				{hasMouse ? t("dragHintMouse") : t("dragHintFinger")}
 			</p>
 		</>
+	);
+}
+
+const CLIENTS = ["w-3/5", "w-2/5", "w-1/2", "w-2/3"] as const;
+const ADDRESSES = ["w-1/3", "w-1/2", "w-2/5", "w-1/4"] as const;
+
+/** The visits that haven't come yet, in the same cards. */
+function DayVisitsSkeleton(): React.ReactElement {
+	return (
+		<SkeletonGroup className="flex flex-col gap-2">
+			{CLIENTS.map((width, index) => (
+				<Card key={width} variant="outlined" padding="none">
+					<div className="flex items-center gap-3 px-4 py-2.5">
+						<div className="text-body">
+							<Skeleton className="w-10" />
+						</div>
+						<div className="min-w-0 flex-1">
+							<div className="text-body">
+								<Skeleton className={width} />
+							</div>
+							<div className="text-caption">
+								<Skeleton className={ADDRESSES[index]} />
+							</div>
+						</div>
+					</div>
+				</Card>
+			))}
+		</SkeletonGroup>
 	);
 }

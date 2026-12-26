@@ -11,12 +11,16 @@ import {
 	Wrench,
 } from "@verstat/ui/icons";
 import { useMemo } from "react";
+import { useRecordsState } from "../data/records";
 import { useWorkshop } from "../data/store";
 
 /** The two workspaces and their modules; a module with several pages has tabs. */
 export function useNav(): NavWorkspaceItem[] {
 	const { t } = useTranslation("nav");
-	const { orders, parts } = useWorkshop();
+	const workshop = useWorkshop();
+	const isNone = useRecordsState().mode === "empty";
+	const orders = isNone ? [] : workshop.orders;
+	const parts = isNone ? [] : workshop.parts;
 	const open = orders.filter((order) => ["new", "work", "wait"].includes(order.status)).length;
 	const low = parts.filter((part) => part.count < part.min && part.ordered === 0).length;
 
@@ -30,7 +34,7 @@ export function useNav(): NavWorkspaceItem[] {
 				label: t("workshop"),
 				icon: Wrench,
 				modules: [
-					{ id: "orders", label: t("orders"), icon: ClipboardList, badge: open },
+					{ id: "orders", label: t("orders"), icon: ClipboardList, badge: open || undefined },
 					{ id: "calendar", label: t("calendar"), icon: CalendarDays },
 					{ id: "clients", label: t("clients"), icon: Users },
 					{

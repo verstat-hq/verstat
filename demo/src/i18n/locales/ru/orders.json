@@ -26,7 +26,6 @@
 	"ordersCount_few": "{{count}} заявки",
 	"ordersCount_many": "{{count}} заявок",
 	"ordersCount_other": "{{count}} заявки",
-	"nothingFound": "По этим условиям заявок нет",
 	"filters": "Фильтры",
 	"showDayTotals": "Показать итоги по дням",
 	"hideDayTotals": "Скрыть итоги по дням",
@@ -172,5 +171,15 @@
 	"prepared_few": "Таблица готова: {{count}} заявки",
 	"prepared_many": "Таблица готова: {{count}} заявок",
 	"prepared_other": "Таблица готова: {{count}} заявки",
-	"download": "Скачать"
+	"download": "Скачать",
+	"refresh": "Обновить",
+	"noneTitle": "Заявок пока нет",
+	"noneText": "Создайте первую: клиент, техника и время визита. Она появится здесь и в календаре.",
+	"notFoundTitle": "Ничего не нашлось",
+	"notFoundQuery": "Нет заявок по словам «{{query}}»",
+	"notFoundFilters": "Ни одна заявка не подходит под выбранные условия",
+	"clearAll": "Сбросить условия",
+	"failedTitle": "Не удалось загрузить заявки",
+	"loading": "Загружаем заявки",
+	"failedOne": "Не удалось загрузить заявку"
 }

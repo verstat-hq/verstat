@@ -7,5 +7,10 @@
 		"waiting": "An order of today waits for a part",
 		"gone": "A part has run out",
 		"coming": "On its way from the supplier"
-	}
+	},
+	"allSeen": "No new notifications",
+	"allSeenText": "We'll tell you when something waits for you",
+	"retry": "Try again",
+	"failedText": "The server doesn't answer. Your data is safe, try again.",
+	"clearSearch": "Clear the search"
 }

@@ -1,6 +1,7 @@
 import type { RowGroup, TableSort } from "@verstat/ui";
 import { useMemo } from "react";
 import { useDayName } from "../data/days";
+import { type Records, useRecords } from "../data/records";
 import { useWorkshop } from "../data/store";
 import { useTexts } from "../data/texts";
 import type { Order, OrderStatus } from "../data/types";
@@ -20,8 +21,10 @@ export interface OrdersView {
 	rows: readonly Order[];
 	/** The days, while the orders go by time; another order mixes the days. */
 	groups: readonly RowGroup<DayHeader>[] | undefined;
-	counts: Record<OrderStatus | "all", number>;
+	/** Unknown until the orders have come. */
+	counts: Record<OrderStatus | "all", number> | undefined;
 	total: number;
+	records: Records;
 }
 
 /** The orders as the address asks for them: filtered, sorted, and put into days. */
@@ -30,8 +33,9 @@ export function useOrders(): OrdersView {
 	const { orders, today, client, master } = useWorkshop();
 	const texts = useTexts();
 	const dayName = useDayName();
+	const records = useRecords("orders");
 
-	return useMemo(() => {
+	const view = useMemo(() => {
 		const filters = readFilters(params);
 		const sort = readSort(params);
 		const words = (order: Order) =>
@@ -88,4 +92,11 @@ export function useOrders(): OrdersView {
 			total: rows.reduce((sum, order) => sum + order.sum, 0),
 		};
 	}, [params, orders, today, client, master, texts, dayName]);
+	return useMemo(
+		() =>
+			records.hasRows
+				? { ...view, records }
+				: { ...view, records, rows: [], groups: undefined, counts: undefined, total: 0 },
+		[view, records],
+	);
 }

@@ -8,5 +8,13 @@
 	"neutral": "The kit's color",
 	"light": "Light theme",
 	"dark": "Dark theme",
-	"settings": "Set up the view"
+	"settings": "Set up the view",
+	"data": "Data",
+	"mode": {
+		"live": "Come from the server",
+		"loading": "Loading",
+		"again": "Being refreshed",
+		"empty": "Nothing yet",
+		"failed": "Couldn't load"
+	}
 }

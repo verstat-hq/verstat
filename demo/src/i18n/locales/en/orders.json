@@ -22,7 +22,6 @@
 	"sum": "Sum",
 	"ordersCount_one": "{{count}} order",
 	"ordersCount_other": "{{count}} orders",
-	"nothingFound": "No orders match",
 	"filters": "Filters",
 	"showDayTotals": "Show totals by day",
 	"hideDayTotals": "Hide totals by day",
@@ -164,5 +163,15 @@
 	"preparing": "Preparing the spreadsheet…",
 	"prepared_one": "The spreadsheet is ready: {{count}} order",
 	"prepared_other": "The spreadsheet is ready: {{count}} orders",
-	"download": "Download"
+	"download": "Download",
+	"refresh": "Refresh",
+	"noneTitle": "No orders yet",
+	"noneText": "Create the first one: a client, an appliance and the time of a visit. It will show here and in the calendar.",
+	"notFoundTitle": "Nothing found",
+	"notFoundQuery": "No orders match “{{query}}”",
+	"notFoundFilters": "No order fits the chosen conditions",
+	"clearAll": "Clear the conditions",
+	"failedTitle": "Couldn't load the orders",
+	"loading": "Loading the orders",
+	"failedOne": "Couldn't load the order"
 }

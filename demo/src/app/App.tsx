@@ -6,6 +6,7 @@ import {
 	ThemeProvider,
 } from "@verstat/ui";
 import { CURRENCY, TIME_ZONE } from "./data/generate";
+import { RecordsProvider } from "./data/records";
 import { WorkshopProvider } from "./data/store";
 import { FrameLink } from "./shell/FrameLink";
 import { Messages } from "./shell/Messages";
@@ -18,12 +19,14 @@ export function App(): React.ReactElement {
 				<DateFormatterProvider timeZone={TIME_ZONE}>
 					<MoneyFormatterProvider currency={CURRENCY}>
 						<WorkshopProvider>
-							<ConfirmProvider>
-								<FrameLink />
-								<Messages>
-									<Shell />
-								</Messages>
-							</ConfirmProvider>
+							<RecordsProvider>
+								<ConfirmProvider>
+									<FrameLink />
+									<Messages>
+										<Shell />
+									</Messages>
+								</ConfirmProvider>
+							</RecordsProvider>
 						</WorkshopProvider>
 					</MoneyFormatterProvider>
 				</DateFormatterProvider>

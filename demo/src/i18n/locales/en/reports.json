@@ -39,5 +39,8 @@
 	"actText": "The fridge has worked for a night and keeps 3 to 5 °C.",
 	"actGuarantee": "The work and the part have a warranty of 6 months.",
 	"print": "Print",
-	"close": "Close"
+	"close": "Close",
+	"noneTitle": "No revenue in this period",
+	"noneText": "It will show once you close the first order.",
+	"failedTitle": "Couldn't build the report"
 }

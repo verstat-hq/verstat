@@ -51,5 +51,10 @@
 	"sentText": "The parts are marked as coming",
 	"sending": "Sending the order…",
 	"noAnswer": "The supplier doesn't answer, the order isn't sent",
-	"tryAgain": "Try again"
+	"tryAgain": "Try again",
+	"noneTitle": "The stock is empty",
+	"noneText": "Parts will show here after the first purchase.",
+	"notFoundTitle": "There is no such part",
+	"notFoundText": "No parts match “{{query}}”",
+	"failedTitle": "Couldn't load the stock"
 }

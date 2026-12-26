@@ -2,13 +2,15 @@ import { useTranslation } from "@verstat/i18n";
 import {
 	cn,
 	DialogShell,
+	EmptyState,
 	type PreviewAction,
 	PreviewActionBar,
 	pressable,
 	TabView,
 	useDateFormatter,
 } from "@verstat/ui";
-import { MessageSquare, Phone, Plus } from "@verstat/ui/icons";
+import { MessageSquare, Phone, Plus, Wrench } from "@verstat/ui/icons";
+import { useRecordsState } from "../data/records";
 import { StatusBadge } from "../data/StatusBadge";
 import { useWorkshop } from "../data/store";
 import { useTexts } from "../data/texts";
@@ -81,11 +83,21 @@ function History({ client }: { client: Client }): React.ReactElement {
 	const { orders } = useWorkshop();
 	const { formatDate } = useDateFormatter();
 	const texts = useTexts();
+	const isNone = useRecordsState().mode === "empty";
 	const mine = orders
 		.filter((order) => order.clientId === client.id)
 		.sort((a, b) => b.start.localeCompare(a.start));
 
-	if (mine.length === 0) return <p className={cn("py-6", LOOK.body)}>{t("noOrders")}</p>;
+	if (mine.length === 0 || isNone)
+		return (
+			<EmptyState
+				size="sm"
+				icon={Wrench}
+				title={t("noOrders")}
+				description={t("noOrdersText")}
+				action={{ label: t("newOrder"), icon: Plus, onClick: () => go("orders", { form: "1" }) }}
+			/>
+		);
 	return (
 		<ul className="-mx-2 pt-2">
 			{mine.map((order) => (

@@ -17,6 +17,8 @@ import {
 	menuPlace,
 	takeContextMenu,
 } from "../../menu/Menu/menu-place.js";
+import { EmptyState } from "../EmptyState/index.js";
+import { LoadingBar } from "../Skeleton/index.js";
 import { OWN_SCREEN_SCROLL } from "../virtual/own-screen-scroll.js";
 import { useRowHighlight } from "../virtual/row-highlight.js";
 import { buildSequence, ItemKind, itemKey, locateKey } from "../virtual/sequence.js";
@@ -39,10 +41,12 @@ import { MENU_BUTTON, menuColumnOf } from "./menu-column.js";
 import { TableGroupRow } from "./TableGroupRow.js";
 import { TableHeader } from "./TableHeader.js";
 import { TableRow } from "./TableRow.js";
+import { TableSkeleton } from "./TableSkeleton.js";
 import { TableTooltip } from "./TableTooltip.js";
 import { TableTotalsRow } from "./TableTotalsRow.js";
 import type { TableColumn, TableProps } from "./types.js";
 import { useCellTooltip } from "./use-cell-tooltip.js";
+import { useUnderEdges } from "./use-under-edges.js";
 
 /**
  * A table of records: the lowest layer of showing them.
@@ -81,6 +85,7 @@ export function Table<TRow, THeader = unknown>({
 	totalsLabel,
 	loading = false,
 	emptyText,
+	empty,
 	handleRef,
 	ref,
 	className,
@@ -291,6 +296,7 @@ export function Table<TRow, THeader = unknown>({
 		: [];
 
 	useScrollState(scrollRef, onScrollStateChange);
+	useUnderEdges(scrollRef, layout);
 	useKeepAnchor(scrollRef, view, headerTop + preset.header + stackHeight, heights);
 
 	// The full text of a clipped cell: the `format` of the column, and without it the text of the cell.
@@ -383,6 +389,7 @@ export function Table<TRow, THeader = unknown>({
 			aria-rowcount={sequence.length + 1 + (totals ? 1 : 0)}
 			aria-colcount={ordered.length}
 			aria-busy={loading || undefined}
+			data-focus-home=""
 			onKeyDown={keyboard.onKeyDown}
 			className={cn(
 				"relative h-full w-full overflow-auto bg-surface",
@@ -392,9 +399,9 @@ export function Table<TRow, THeader = unknown>({
 			style={rootStyle}
 			{...props}
 		>
-			{loading && (
-				<div aria-hidden className="pointer-events-none sticky top-0 left-0 z-30 h-0 w-full">
-					<div className="h-0.5 w-2/5 animate-pulse bg-primary" />
+			{loading && !isEmpty && (
+				<div className="pointer-events-none sticky top-0 left-0 z-30 h-0 w-full">
+					<LoadingBar />
 				</div>
 			)}
 
@@ -412,18 +419,39 @@ export function Table<TRow, THeader = unknown>({
 					stickyTop={headerTop}
 				/>
 
-				{isEmpty ? (
-					loading ? (
-						<SkeletonRows height={baseHeight} />
-					) : (
-						<div
-							className="sticky left-0 flex flex-1 items-center justify-center px-4 py-12 text-on-surface-variant text-body"
-							style={{ width: areaWidth || "100%" }}
-						>
-							{emptyText ?? t("records.empty")}
-						</div>
-					)
-				) : (
+				{/* It is there with the rows too, with nothing in it: what comes into a live region is read
+				    out only when the region was there before. */}
+				<div role={isEmpty ? "row" : undefined} className={cn(isEmpty && "flex flex-1 flex-col")}>
+					<div
+						{...(isEmpty && { role: "gridcell", "aria-colspan": ordered.length })}
+						aria-live="polite"
+						className={cn(isEmpty && "flex flex-1 flex-col")}
+					>
+						{isEmpty &&
+							(loading ? (
+								<TableSkeleton
+									height={baseHeight}
+									columns={ordered}
+									positions={shownColumns}
+									pinning={pinning}
+									fillerAt={fillerAt}
+								/>
+							) : (
+								<div
+									className="sticky left-0 flex flex-1 items-center justify-center"
+									style={{
+										width: areaWidth || "100%",
+										// The row of totals takes this space itself.
+										paddingBottom: totals ? 0 : insetBottom,
+									}}
+								>
+									{empty ?? <EmptyState title={emptyText ?? t("records.empty")} />}
+								</div>
+							))}
+					</div>
+				</div>
+
+				{!isEmpty && (
 					// biome-ignore lint/a11y/useKeyWithClickEvents: the rows are reached from the keyboard through the focus of the row
 					// biome-ignore lint/a11y/useKeyWithMouseEvents: the tooltip of clipped text is for the mouse only: a screen reader reads the full text anyway
 					// biome-ignore lint/a11y/useSemanticElements: divs with roles, since the rows are positioned absolutely, which the layout of a table can't do
@@ -431,7 +459,7 @@ export function Table<TRow, THeader = unknown>({
 						role="rowgroup"
 						// `isolate`: a sticky header of a group pushed out of the top goes under what covers it,
 						// whatever the level of that, as the rows do.
-						className={cn("relative isolate transition-opacity", loading && "opacity-55")}
+						className="relative isolate"
 						style={{ height: view.totalSize }}
 						onClick={handleBodyClick}
 						onPointerDownCapture={hasMenu ? beforeContextMenu : undefined}
@@ -608,24 +636,4 @@ function columnVars(
 		vars[`--vt-r${position}`] = `${stickyRight[position]}px`;
 	});
 	return vars;
-}
-
-/** Placeholder rows for the first load: the header stands, the area isn't empty. */
-function SkeletonRows({ height }: { height: number }): React.ReactElement {
-	return (
-		<div aria-hidden className="sticky left-0 flex flex-col">
-			{Array.from({ length: 12 }, (_, i) => (
-				<div
-					// biome-ignore lint/suspicious/noArrayIndexKey: the placeholders are never reordered
-					key={i}
-					className="flex items-center gap-6 border-outline-variant border-b px-4"
-					style={{ height }}
-				>
-					<div className="h-2.5 w-24 animate-pulse rounded-compact bg-surface-container-high" />
-					<div className="h-2.5 w-40 animate-pulse rounded-compact bg-surface-container-high" />
-					<div className="h-2.5 w-16 animate-pulse rounded-compact bg-surface-container-high" />
-				</div>
-			))}
-		</div>
-	);
 }

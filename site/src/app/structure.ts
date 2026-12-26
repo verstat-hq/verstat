@@ -123,6 +123,8 @@ export const STRUCTURE: readonly WorkspaceShape[] = [
 					"tooltip",
 					"table",
 					"virtual-list",
+					"empty-state",
+					"skeleton",
 					"time-series-chart",
 					"preview-section",
 					"logo",

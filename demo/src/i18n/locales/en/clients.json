@@ -9,7 +9,6 @@
 		"regular": "Regular",
 		"business": "Businesses"
 	},
-	"nobody": "Nobody found",
 	"regular": "Regular",
 	"business": "Business",
 	"home": "Private person",
@@ -36,5 +35,12 @@
 	"actions": "Actions",
 	"copyAddress": "Copy the address",
 	"addressCopied": "The address is copied",
-	"notCopied": "The address couldn't be copied"
+	"notCopied": "The address couldn't be copied",
+	"noneTitle": "No clients yet",
+	"noneText": "Add the first one, or they will appear when you create an order.",
+	"notFoundTitle": "Nobody found",
+	"notFoundText": "No clients match “{{query}}”",
+	"showAll": "Show everyone",
+	"failedTitle": "Couldn't load the clients",
+	"noOrdersText": "All that you do for them will be here"
 }

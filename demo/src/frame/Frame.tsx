@@ -4,12 +4,14 @@ import {
 	ColorPicker,
 	IconButton,
 	SegmentedControl,
+	Select,
 	useLayoutMode,
 	useOverlayState,
 	useTheme,
 } from "@verstat/ui";
 import { Monitor, Moon, Palette, Smartphone, Sun } from "@verstat/ui/icons";
 import { useEffect, useMemo, useState } from "react";
+import { DATA_MODES, type DataMode } from "../app/data/records";
 import { BUILD_NAME } from "../build";
 import { Stage } from "./Stage";
 import { useApp } from "./use-app";
@@ -28,7 +30,7 @@ const BRANDS = [
 	"#334155",
 ];
 
-/** The page around the application: which build it is of, on what it is seen, and in what color. */
+/** The page around the application: which build it is of, on what it is seen, with what data and color. */
 export function Frame(): React.ReactElement {
 	const { t, i18n } = useTranslation("frame");
 	const { theme, setTheme } = useTheme();
@@ -40,6 +42,7 @@ export function Frame(): React.ReactElement {
 		language: i18n.resolvedLanguage ?? i18n.language,
 		brand: null,
 		hash: "#/orders",
+		data: "live",
 	});
 
 	// The bar follows the application: the theme and the language can be changed in it too.
@@ -75,6 +78,19 @@ export function Frame(): React.ReactElement {
 		/>
 	);
 
+	const data = (
+		<Select
+			size={isPhone ? "md" : "sm"}
+			label={isPhone ? t("data") : undefined}
+			aria-label={t("data")}
+			items={DATA_MODES.map((mode) => ({ value: mode, label: t(`mode.${mode}`) }))}
+			itemValue="value"
+			itemLabel="label"
+			value={state.data}
+			onChange={(mode: DataMode | null) => change({ data: mode ?? "live" })}
+		/>
+	);
+
 	return (
 		<div className="flex h-dvh flex-col bg-ground">
 			<header className="flex shrink-0 items-center gap-3 border-outline-variant border-b bg-ground px-3 py-1.5">
@@ -83,6 +99,12 @@ export function Frame(): React.ReactElement {
 				</p>
 				{!isPhone && (
 					<SegmentedControl items={devices} value={device} onChange={setDevice} size="sm" />
+				)}
+				{!isPhone && (
+					<div className="flex items-center gap-2">
+						<span className="text-caption text-on-surface-variant max-lg:hidden">{t("data")}</span>
+						<div className="w-48">{data}</div>
+					</div>
 				)}
 				<div className="ml-auto flex items-center gap-1.5">
 					{isPhone ? (
@@ -108,7 +130,10 @@ export function Frame(): React.ReactElement {
 					onExited={settings.onExited}
 					title={t("settings")}
 				>
-					{color}
+					<div className="flex flex-col gap-4">
+						{data}
+						{color}
+					</div>
 				</BottomSheet>
 			)}
 		</div>

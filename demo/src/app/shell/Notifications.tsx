@@ -1,7 +1,8 @@
 import { useTranslation } from "@verstat/i18n";
-import { cn, IconButton, Popover, pressable } from "@verstat/ui";
-import { Bell, Hourglass, PackageCheck, PackageX } from "@verstat/ui/icons";
+import { cn, EmptyState, IconButton, Popover, pressable } from "@verstat/ui";
+import { Bell, BellOff, Hourglass, PackageCheck, PackageX } from "@verstat/ui/icons";
 import { useState } from "react";
+import { useRecordsState } from "../data/records";
 import { useWorkshop } from "../data/store";
 import { useTexts } from "../data/texts";
 import { LOOK } from "../look";
@@ -13,6 +14,7 @@ export function Notifications(): React.ReactElement {
 	const { orders, parts, today } = useWorkshop();
 	const texts = useTexts();
 	const [isOpen, setIsOpen] = useState(false);
+	const hasNews = useRecordsState().mode !== "empty";
 
 	const waiting = orders.find((order) => order.status === "wait" && order.date === today);
 	const gone = parts.find((part) => part.count === 0 && part.ordered === 0);
@@ -40,6 +42,7 @@ export function Notifications(): React.ReactElement {
 			open: () => go("stock/parts", { part: coming.id }),
 		},
 	].filter((item) => item !== undefined);
+	const shown = hasNews ? items : [];
 
 	return (
 		<Popover
@@ -50,8 +53,11 @@ export function Notifications(): React.ReactElement {
 			className="w-80 p-1"
 			trigger={<IconButton label={t("notifications")} icon={Bell} />}
 		>
+			{shown.length === 0 && (
+				<EmptyState size="sm" icon={BellOff} title={t("allSeen")} description={t("allSeenText")} />
+			)}
 			<ul>
-				{items.map(({ key, icon: Icon, title, text, open }) => (
+				{shown.map(({ key, icon: Icon, title, text, open }) => (
 					<li key={key}>
 						<button
 							type="button"

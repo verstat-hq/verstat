@@ -7,8 +7,12 @@ import {
 	Button,
 	Card,
 	cn,
+	EmptyState,
 	Input,
+	LoadingBar,
 	SegmentedControl,
+	Skeleton,
+	SkeletonGroup,
 	Table,
 	type TableColumn,
 	type TableDensity,
@@ -18,8 +22,9 @@ import {
 	useLayoutMode,
 	useScreenOwnsScroll,
 } from "@verstat/ui";
-import { PackageX, Search, Truck } from "@verstat/ui/icons";
+import { Boxes, PackageX, Search, SearchX, Truck } from "@verstat/ui/icons";
 import { useMemo, useRef, useState } from "react";
+import { useRecords } from "../data/records";
 import { useWorkshop } from "../data/store";
 import { useTexts } from "../data/texts";
 import type { Part } from "../data/types";
@@ -39,7 +44,7 @@ export function levelOf(part: Part): Level {
 
 /** What lies on the shelves, and what has run out. */
 export function PartsScreen(): React.ReactElement {
-	const { t } = useTranslation("stock");
+	const { t } = useTranslation(["stock", "common"]);
 	const { parts } = useWorkshop();
 	const texts = useTexts();
 	const isPhone = useLayoutMode() === "mobile";
@@ -47,11 +52,13 @@ export function PartsScreen(): React.ReactElement {
 	const [query, setQuery] = useState("");
 	const asked = useRoute().params.get("part");
 	const table = useRef<TableHandle>(null);
+	const records = useRecords("parts");
 
 	const words = query.trim().toLocaleLowerCase();
-	const rows = parts.filter((part) =>
+	const found = parts.filter((part) =>
 		`${texts.part(part)} ${part.code}`.toLocaleLowerCase().includes(words),
 	);
+	const rows = records.hasRows ? found : [];
 	const gone = parts.filter((part) => part.count === 0 && part.ordered === 0);
 	const worth = parts.reduce((sum, part) => sum + part.count * part.price, 0);
 
@@ -104,7 +111,15 @@ export function PartsScreen(): React.ReactElement {
 	const header = (
 		<PageHeader
 			title={t("title")}
-			summary={t("summary", { count: parts.length, sum: texts.sum(worth) })}
+			summary={
+				records.isFirst ? (
+					<SkeletonGroup>
+						<Skeleton className="w-56" />
+					</SkeletonGroup>
+				) : records.hasRows ? (
+					t("summary", { count: parts.length, sum: texts.sum(worth) })
+				) : undefined
+			}
 		>
 			{!isPhone && (
 				<Input
@@ -123,7 +138,7 @@ export function PartsScreen(): React.ReactElement {
 			)}
 		</PageHeader>
 	);
-	const alert = gone.length > 0 && (
+	const alert = records.hasRows && gone.length > 0 && (
 		<Alert variant="error" icon={<PackageX className="size-4" />}>
 			<AlertTitle>{t("goneTitle", { count: gone.length })}</AlertTitle>
 			<AlertDescription className="flex flex-wrap items-center justify-between gap-2">
@@ -135,13 +150,45 @@ export function PartsScreen(): React.ReactElement {
 		</Alert>
 	);
 
+	const nothing = records.isFailed ? (
+		<EmptyState
+			tone="error"
+			title={t("failedTitle")}
+			description={t("common:failedText")}
+			action={{ label: t("common:retry"), onClick: records.retry }}
+		/>
+	) : records.isEmpty ? (
+		<EmptyState
+			icon={Boxes}
+			title={t("noneTitle")}
+			description={t("noneText")}
+			action={{ label: t("toPurchase"), onClick: () => go("stock/purchase") }}
+		/>
+	) : (
+		<EmptyState
+			icon={SearchX}
+			title={t("notFoundTitle")}
+			description={t("notFoundText", { query })}
+			action={{ label: t("common:clearSearch"), onClick: () => setQuery("") }}
+		/>
+	);
+
 	return (
 		<>
 			{isPhone ? (
 				<div className="flex flex-col gap-3">
 					{header}
 					{alert}
-					<PartCards parts={rows} />
+					{records.isFirst ? (
+						<PartCardsSkeleton />
+					) : rows.length === 0 ? (
+						<div className={cn(LOOK.panel, "py-4")}>{nothing}</div>
+					) : (
+						<div className="relative" aria-busy={records.isAgain || undefined}>
+							{records.isAgain && <LoadingBar className="absolute inset-x-0 -top-2 rounded-pill" />}
+							<PartCards parts={rows} />
+						</div>
+					)}
 				</div>
 			) : (
 				<Desk>
@@ -170,7 +217,13 @@ export function PartsScreen(): React.ReactElement {
 							onRowClick={(part) => patchParams({ part: part.id })}
 							activeKey={asked}
 							handleRef={table}
-							totals={{ count: String(rows.reduce((sum, part) => sum + part.count, 0)) }}
+							loading={records.isLoading}
+							empty={nothing}
+							totals={
+								rows.length > 0
+									? { count: String(rows.reduce((sum, part) => sum + part.count, 0)) }
+									: undefined
+							}
 						/>
 					</div>
 				</Desk>
@@ -184,6 +237,29 @@ export function PartsScreen(): React.ReactElement {
 function Desk({ children }: { children: React.ReactNode }): React.ReactElement {
 	useScreenOwnsScroll();
 	return <div className="flex min-h-0 flex-1 flex-col gap-4">{children}</div>;
+}
+
+const NAMES = ["w-3/5", "w-4/5", "w-1/2"] as const;
+
+/** The parts of a phone that haven't come yet, in rows as high as theirs. */
+function PartCardsSkeleton(): React.ReactElement {
+	return (
+		<SkeletonGroup className={LOOK.list}>
+			{Array.from({ length: 7 }, (_, index) => (
+				// biome-ignore lint/suspicious/noArrayIndexKey: the placeholders are never reordered
+				<div key={index} className="border-outline-variant border-b p-3">
+					<div className="flex justify-between gap-8 text-body">
+						<Skeleton className={NAMES[index % NAMES.length]} />
+						<Skeleton className="w-12" />
+					</div>
+					<div className="mt-1.5 flex h-[22px] items-center justify-between gap-8 text-caption">
+						<Skeleton className="w-24" />
+						<Skeleton className="w-16" />
+					</div>
+				</div>
+			))}
+		</SkeletonGroup>
+	);
 }
 
 function PartCards({ parts }: { parts: readonly Part[] }): React.ReactElement {

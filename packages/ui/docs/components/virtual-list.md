@@ -26,7 +26,8 @@ const cardHeight = (row: Order): number => (row.items.length > 3 ? 96 : 76);
 	isTopCovered={chipsShown}
 	onScrollStateChange={(state) => setChipsShown(state.atStart || state.direction === "up")}
 	loading={isLoading}
-	emptyText={emptyText}
+	empty={<EmptyState icon={SearchX} title={t("notFound")} action={{ label: t("clear"), onClick: clear }} />}
+	renderSkeleton={(index) => <OrderCardSkeleton index={index} />}
 	handleRef={listRef}
 />
 
@@ -120,8 +121,10 @@ function OrdersScreen() {
 | `renderGroupHeader` | `(group) => ReactNode` | — | The content of the header of a group. Required together with `groups` |
 | `collapsedGroupKeys` | `ReadonlySet<string>` | — | The collapsed groups: their rows and nested groups are not drawn |
 | `onGroupToggle` | `(key: string) => void` | — | A press on the header of a group. Without the prop, the groups don't collapse, and there is no arrow |
-| `loading` | `boolean` | `false` | The data is being read. A thin bar at the top and muting; without rows, placeholder cards |
-| `emptyText` | `string` | `t("records.empty")` | The text of an empty set. The consumer knows why it is empty |
+| `loading` | `boolean` | `false` | The data is being read. Over the rows, a thin line at the top; without rows, their skeleton |
+| `renderSkeleton` | `(index: number) => ReactNode` | — | The skeleton of a row, of `Skeleton`s, for the first load; the list gives it the height of a row and puts it into a group. Without it, two lines of text: `node_modules/@verstat/ui/docs/components/skeleton.md` |
+| `empty` | `ReactNode` | — | What stands in place of the rows when there are none, an `EmptyState`: nothing found, or an error of reading. The consumer knows why it is empty: `node_modules/@verstat/ui/docs/components/empty-state.md` |
+| `emptyText` | `string` | `t("records.empty")` | A line of text in its place, where there is nothing to do about it |
 | `handleRef` | `Ref<VirtualListHandle>` | — | The methods `scrollToTop` and `scrollToKey`: the same as the table's, described in its section Methods |
 | `ref` | `Ref<HTMLDivElement>` | — | The root of the list; with `scroll="own"`, also its scroll area. A prop, as in `Table` |
 

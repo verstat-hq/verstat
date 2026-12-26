@@ -1,5 +1,6 @@
 import { useTranslation } from "@verstat/i18n";
 import {
+	EmptyState,
 	type RowGroup,
 	type ScrollState,
 	Table,
@@ -8,6 +9,7 @@ import {
 	type TableSort,
 	VirtualList,
 } from "@verstat/ui";
+import { SearchX } from "@verstat/ui/icons";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { StandHeader } from "../../../showcase/StandHeader";
 import { emulate, LabGrouping } from "./table/emulate";
@@ -224,6 +226,17 @@ export default function TableStand(): React.ReactElement {
 		isTopCovered: overlay ? chipsShown : undefined,
 		onScrollStateChange,
 		loading,
+		empty: (
+			<EmptyState
+				icon={SearchX}
+				title={t("emptyState.notFound.title")}
+				action={
+					search
+						? { label: t("emptyState.notFound.action"), onClick: () => setSearch("") }
+						: undefined
+				}
+			/>
+		),
 		handleRef: tableRef,
 	};
 

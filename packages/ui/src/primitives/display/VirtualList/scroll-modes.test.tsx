@@ -1,10 +1,11 @@
 // @vitest-environment happy-dom
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { AppLanguage, setupI18n } from "@verstat/i18n";
 import { createRef } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { uiLocales } from "../../../locales/index.js";
 import { type PageInsets, PageInsetsContext } from "../../../utils/page-insets.js";
+import { EmptyState } from "../EmptyState/index.js";
 import type { RowGroup, ScrollState } from "../virtual/types.js";
 import type { VirtualListHandle, VirtualListProps } from "./types.js";
 import { VirtualList } from "./VirtualList.js";
@@ -367,10 +368,43 @@ describe.each(["own", "page"] as const)("VirtualList — scroll=%s", (mode) => {
 		rerender(<List mode={mode} rows={[]} loading />);
 		expect(screen.queryByText("No tickets")).toBeNull();
 		expect(list().getAttribute("aria-busy")).toBe("true");
-		expect(list().querySelectorAll(".rounded-container").length).toBeGreaterThan(0);
+		expect(list().querySelector("[data-skeleton]")?.textContent).toBe("");
 
 		rerender(<List mode={mode} />);
 		expectNoGaps(mode);
+	});
+});
+
+describe.each(["own", "page"] as const)("VirtualList — loading, empty and failed: %s", (mode) => {
+	it("draws the skeleton of the consumer's row, each of the height of a row", () => {
+		render(<List mode={mode} rows={[]} loading renderSkeleton={(index) => <i>{index}</i>} />);
+
+		const drawnRows = [...list().querySelectorAll("i")];
+		expect(drawnRows.map((row) => row.textContent).slice(0, 3)).toEqual(["0", "1", "2"]);
+		expect(new Set(drawnRows.map((row) => row.parentElement?.style.height))).toEqual(
+			new Set([`${ROW}px`]),
+		);
+	});
+
+	it("keeps the rows while they are read again, with a line over them", () => {
+		render(<List mode={mode} loading />);
+
+		expect(list().querySelector("[data-loading-bar]")).not.toBeNull();
+		expect(list().querySelector("[data-skeleton]")).toBeNull();
+		expect(drawn()[0]?.text).toBe("Row 0");
+	});
+
+	it("shows what it is given in place of the rows, and takes the focus of its button", async () => {
+		const empty = <EmptyState title="Failed" action={{ label: "Again", onClick: () => {} }} />;
+		const { rerender } = render(
+			<List mode={mode} rows={[]} emptyText="No tickets" empty={empty} />,
+		);
+		expect(screen.queryByText("No tickets")).toBeNull();
+		screen.getByRole("button", { name: "Again" }).focus();
+
+		rerender(<List mode={mode} rows={[]} loading empty={empty} />);
+
+		await waitFor(() => expect(document.activeElement).toBe(list()));
 	});
 });
 

@@ -26,7 +26,6 @@
 	"ordersCount_few": "{{count}} заявки",
 	"ordersCount_many": "{{count}} заявок",
 	"ordersCount_other": "{{count}} заявки",
-	"nothingFound": "За цими умовами заявок немає",
 	"filters": "Фільтри",
 	"showDayTotals": "Показати підсумки за днями",
 	"hideDayTotals": "Сховати підсумки за днями",
@@ -172,5 +171,15 @@
 	"prepared_few": "Таблиця готова: {{count}} заявки",
 	"prepared_many": "Таблиця готова: {{count}} заявок",
 	"prepared_other": "Таблиця готова: {{count}} заявки",
-	"download": "Завантажити"
+	"download": "Завантажити",
+	"refresh": "Оновити",
+	"noneTitle": "Заявок ще немає",
+	"noneText": "Створіть першу: клієнт, техніка та час візиту. Вона з’явиться тут і в календарі.",
+	"notFoundTitle": "Нічого не знайшлося",
+	"notFoundQuery": "Немає заявок за словами «{{query}}»",
+	"notFoundFilters": "Жодна заявка не підходить під вибрані умови",
+	"clearAll": "Скинути умови",
+	"failedTitle": "Не вдалося завантажити заявки",
+	"loading": "Завантажуємо заявки",
+	"failedOne": "Не вдалося завантажити заявку"
 }

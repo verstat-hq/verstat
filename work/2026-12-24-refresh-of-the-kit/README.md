@@ -27,6 +27,7 @@ The maintainer's words of 2026-12-24, retold:
 - Of the same day, after the analysis: go through its sections one by one. They approve each, or ask for changes; a change is made in the sketch at once, and what is approved is marked.
 - Of the same day, with the look and the demo done: the branch goes to `origin`, and isn't merged yet, since other packages are on their way into the framework. **The look goes out before the UI by model moves here:** first the branch is merged and released, then the repository the framework came from updates to it, and only then the UI by model is moved, on top of the new kit.
 - Of 2026-12-26, after the toast and the menu: go on with the sketch of an empty state and a skeleton, for now without a selection of rows.
+- Of the same day, of that sketch: it is fine as a whole, and can be made. How a skeleton moves has to be a parameter, with all three of the ways, and breathing by default. In an empty state the icon stands in a circle. They agree with the rest.
 
 Out of this task until the maintainer decides: any change of the code of the kit but the answer to a press, with the clickable card, and the defects named above.
 
@@ -122,7 +123,7 @@ As the audit found them; what is fixed since is in "Where it stands".
    - [x] A test project on every component of the kit, which compared the new look with that of 0.2.0 and then stayed as the demo of the kit, on the kit of the repository alone: `demo/README.md`, [0068](../../docs/decisions/0068-test-project-on-the-kit.md).
 4. **The missing components,** by what a screen needs first: a toast with an undo, a menu, an item of a list, a status with a name, an empty state, a skeleton, an avatar, a header of a page, a selection of rows. Begun on 2026-12-25 by the maintainer's word, in this order, each first as a sketch they approve in a browser, as the look was:
    - [x] A toast and a menu: [0069](../../docs/decisions/0069-toast-and-menu.md), in the kit since 2026-12-26.
-   - [ ] An empty state and a skeleton: the sketch is made, and waits for the maintainer.
+   - [x] An empty state and a skeleton: approved by a sketch, and in the kit since 2026-12-26 ([0070](../../docs/decisions/0070-empty-state-and-skeleton.md)).
    - [ ] A selection of rows. Put off by the maintainer on 2026-12-26, until they come back to it.
 5. **The guidance for projects:** one document of the package on choosing and composing, for the questions of finding 8, and the few rules that every session has to know in the digest. It is written together with the parts above, as each settles its question.
 6. **The libraries under the kit.** `Select`, the menus and the segmented control are made by hand and lack a part of the keyboard; vaul has no maintainer. React Aria or Base UI is chosen by a prototype on an iPhone, a range of dates in a sheet with the keyboard open. It can wait until the parts above, unless a missing component needs it first.
@@ -158,7 +159,7 @@ Learned from the sketch, for the code:
 
 ## The empty state and the skeleton: the sketch
 
-Made on 2026-12-26 as a page to try in a browser: a copy of the demo on a copy of the kit, where the records of each screen can be arriving, read again, absent or failed to load, on a desktop and on a phone. The maintainer hasn't answered yet, and none of it is in the kit.
+Made on 2026-12-26 as a page to try in a browser: a copy of the demo on a copy of the kit, where the records of each screen can be arriving, read again, absent or failed to load, on a desktop and on a phone. The maintainer approved it the same day, with the way a skeleton moves made a parameter, and it is in the kit: [0070](../../docs/decisions/0070-empty-state-and-skeleton.md).
 
 What there is now: `emptyText` of `Table` and `VirtualList`, a line of grey text; private placeholders in both, three bars in every row whatever its columns; a line of text in `PreviewShell` for loading, for an error and for a record that isn't found. [0054](../../docs/decisions/0054-table-and-virtual-list.md) says that the look of loading was never confirmed.
 
@@ -181,7 +182,7 @@ Proposed for the skeleton, `Skeleton` in a `SkeletonGroup`:
 - `VirtualList` takes the skeleton of its row by `renderSkeleton`; a screen of its own layout builds one of the same cards.
 - When records are read again, they stay as they are, bright and pressed as before, and a thin line runs at the top. Now they fade to .55; that is there to compare. If the reading fails, a toast says so, and the records stay.
 
-Shown beside them, by the finding of the step before: **the edge of a pinned column** of `Table`. A hairline and a soft shade stand at it only while something lies under the column. Without it a number that is half covered reads as another one, "100" as "1". It changes the look of the table, which is approved, so it waits for the maintainer's word too.
+Shown beside them, by the finding of the step before: **the edge of a pinned column** of `Table`. A hairline and a soft shade stand at it only while something lies under the column. Without it a number that is half covered reads as another one, "100" as "1". It changes the look of the table, which had been approved, so it was asked about by itself.
 
 Learned from the sketch, for the code:
 
@@ -193,7 +194,9 @@ Learned from the sketch, for the code:
 
 ## Questions for the maintainer
 
-- The empty state and the skeleton as they are in the sketch: whether they go into the kit, and of the four choices, whether each stays as proposed: a skeleton that breathes, an icon in a circle, rows that stay bright while they are read again, a shade at the edge of a pinned column.
+None is open.
+
+Answered on 2026-12-26, of the empty state and the skeleton: they go into the kit as proposed, with the way a skeleton moves a parameter.
 
 Answered on 2026-12-26: the toast is dark, stands at the left and shows up to three, the menu is as it is in the sketch, and the toast may show the time it has left.
 

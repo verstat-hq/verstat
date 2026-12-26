@@ -632,6 +632,7 @@ html.dark,
 	:is(
 		[data-press="cell"],
 		[data-press="item"],
+		[data-focus-home],
 		[role="row"],
 		[role="option"],
 		[role="tab"],
@@ -944,4 +945,107 @@ body {
  */
 [data-radix-popper-content-wrapper] {
 	pointer-events: auto;
+}
+
+/*
+ * ========================================
+ * What is being read
+ * ========================================
+ *
+ * A skeleton and the line over records that are read again come after 200 ms: an answer that is
+ * quicker shows neither, and the records never wait for them. `SkeletonGroup` says its words after the
+ * same time. How a skeleton moves is set by `configureSkeleton`.
+ */
+@keyframes kit-come {
+	from {
+		opacity: 0;
+	}
+}
+@keyframes kit-breathe {
+	50% {
+		opacity: 0.45;
+	}
+}
+@keyframes kit-gleam {
+	from {
+		mask-position:
+			100% 0,
+			0 0;
+	}
+	to {
+		mask-position:
+			0% 0,
+			0 0;
+	}
+}
+@keyframes kit-run {
+	from {
+		transform: translateX(-100%);
+	}
+	to {
+		transform: translateX(300%);
+	}
+}
+
+[data-skeleton] {
+	--skeleton-come: kit-come 240ms var(--ease-enter) 200ms both;
+	mask-image: var(--skeleton-fade, none);
+	animation: var(--skeleton-come);
+}
+/* A variable alone, so that the gleam below keeps it: a mask of its own here would win over that one. */
+[data-skeleton][data-fade] {
+	--skeleton-fade: linear-gradient(#000 20%, transparent);
+}
+[data-skeleton="breathe"] {
+	animation:
+		var(--skeleton-come),
+		kit-breathe 1.8s ease-in-out 440ms infinite;
+}
+/* The gleam is a paler place in a mask that moves over the blocks: they have no color of their own to shine. */
+[data-skeleton="gleam"] {
+	mask-image:
+		linear-gradient(100deg, #000 40%, rgb(0 0 0 / 0.35) 50%, #000 60%),
+		var(--skeleton-fade, linear-gradient(#000, #000));
+	mask-size:
+		300% 100%,
+		100% 100%;
+	mask-repeat: no-repeat;
+	mask-composite: intersect;
+	animation:
+		var(--skeleton-come),
+		kit-gleam 1.8s linear infinite;
+}
+
+[data-loading-bar] {
+	animation: kit-come 160ms var(--ease-enter) 200ms both;
+}
+[data-loading-bar] > div {
+	animation: kit-run 1.3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-skeleton] {
+		animation: var(--skeleton-come);
+	}
+	/* The line still says that something is going on, without running. */
+	[data-loading-bar] > div {
+		width: 100%;
+		animation: kit-breathe 1.8s ease-in-out infinite;
+	}
+}
+
+/*
+ * ========================================
+ * The edge of a pinned column of a table
+ * ========================================
+ *
+ * A hairline and a shade beside it, only while something lies under the column: a number half covered
+ * reads as another number. The table marks its root, and the cells at the edge take the shadow. It is
+ * that of a taller box, cut at the edges of the row, or each row would have a spot of its own.
+ */
+[data-vt-under-start] {
+	--vt-edge-start: 1px 0 0 var(--md-outline-variant), -8px 0 12px 8px var(--kit-shade);
+}
+[data-vt-under-end] {
+	--vt-edge-end: -1px 0 0 var(--md-outline-variant), 8px 0 12px 8px var(--kit-shade);
 }

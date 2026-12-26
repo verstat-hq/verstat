@@ -96,6 +96,8 @@
 		"tooltip": "Tooltip",
 		"table": "Table",
 		"virtualList": "VirtualList",
+		"emptyState": "EmptyState",
+		"skeleton": "Skeleton",
 		"timeSeriesChart": "TimeSeriesChart",
 		"previewSection": "PreviewSection",
 		"logo": "Logo",

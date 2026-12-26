@@ -60,6 +60,7 @@
 	"preview": {
 		"passport": "Паспорт",
 		"notFound": "Запис не знайдено",
+		"notFoundText": "Можливо, його видалили",
 		"retry": "Спробувати ще раз",
 		"confirmTitle": "Підтвердити дію?",
 		"more": "Ще"

@@ -3,7 +3,7 @@ import { LOOK } from "../look";
 
 export interface PageHeaderProps {
 	title: string;
-	summary?: string;
+	summary?: React.ReactNode;
 	/** The actions of the page, at the right. */
 	children?: React.ReactNode;
 }
@@ -15,9 +15,12 @@ export function PageHeader({ title, summary, children }: PageHeaderProps): React
 			<div className="min-w-0 flex-1">
 				<h1 className={LOOK.pageTitle}>{title}</h1>
 				{summary && (
-					<p title={summary} className={cn(LOOK.body, "text-on-surface-variant md:truncate")}>
+					<div
+						title={typeof summary === "string" ? summary : undefined}
+						className={cn(LOOK.body, "text-on-surface-variant md:truncate")}
+					>
 						{summary}
-					</p>
+					</div>
 				)}
 			</div>
 			{children}

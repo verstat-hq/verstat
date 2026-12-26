@@ -47,7 +47,7 @@ const columns: TableColumn<Order>[] = [
 	})}
 	activeKey={preview.openId}
 	loading={isLoading}
-	emptyText={emptyText}
+	empty={<EmptyState icon={SearchX} title={t("notFound")} action={{ label: t("clear"), onClick: clear }} />}
 	handleRef={tableRef}
 />
 
@@ -96,8 +96,9 @@ The table takes the whole rectangle it is given and scrolls inside it on both ax
 | `groupTotals` | `(group) => TableTotals` | — | The totals of a group, as ready text by the key of a column. The consumer counts them; the table puts them under the columns. Without the function, groups have no totals |
 | `totals` | `TableTotals` | — | The bottom row of totals, stuck to the bottom of the area and pressed to the bottom even when there are few rows. Its label is in the first column, if there is no total under it, and with `"column"`, in the column of the group |
 | `totalsLabel` | `string` | `t("records.totals")` | The label of the bottom row of totals |
-| `loading` | `boolean` | `false` | The data is being read. A thin bar at the top and muted rows; without rows, placeholder rows |
-| `emptyText` | `string` | `t("records.empty")` | The text of an empty set. The consumer knows why it is empty |
+| `loading` | `boolean` | `false` | The data is being read. Over the rows, a thin line at the top; without rows, their skeleton |
+| `empty` | `ReactNode` | — | What stands in place of the rows when there are none, an `EmptyState`: nothing found, or an error of reading. The consumer knows why it is empty: `node_modules/@verstat/ui/docs/components/empty-state.md` |
+| `emptyText` | `string` | `t("records.empty")` | A line of text in its place, where there is nothing to do about it |
 | `handleRef` | `Ref<TableHandle>` | — | The methods `scrollToTop` and `scrollToKey`, described under Methods below |
 | `ref` | `Ref<HTMLDivElement>` | — | The root of the table, which is also its scroll area. A prop, not through `forwardRef`: that loses the type parameter of the row |
 
@@ -165,6 +166,8 @@ interface ScrollState { direction: "up" | "down"; atStart: boolean }
 - **What is pinned doesn't eat the area:** the scrolling part keeps no less than the widest unpinned column. When it isn't enough, the columns are unpinned one by one: first the right ones, then the left ones, in each group from the one nearest to the middle.
 - **The columns are virtualized like the rows:** a row and the header draw the pinned columns and those visible at the current sideways scroll, plus two in reserve on each side. With 80 columns in an area about 1,200 px wide, that is 11 to 16 cells in a row instead of 80, as measured on a stand. When all the columns fit, all are drawn. The cells have `aria-colindex`, and the table has `aria-colcount` for all the columns.
 - **Groups:** the headers of all the groups the top of the visible area is inside stand under the header as a stack, from the outer to the inner. The header of the next group is seen whole all its way up: it pushes out the stuck ones it meets, and sticks when it comes to its place. The label of a header sticks to the left edge when scrolling sideways. The row of a header lies on the grid of the columns: the totals of a group stand under their columns — as the second floor, or in the same row, by `groupDisplay`. The second floor is part of the height of the header, and the stack of sticky groups grows with it.
+- **While it is loading** without rows, the header stands, and the blocks of the skeleton lie in the columns, at the edge of each, in rows as high as a row of one line. With rows, they stay as they are and can be pressed: only a line runs at the top. Both come after 200 ms: `node_modules/@verstat/ui/docs/components/skeleton.md`.
+- **The edge of a pinned column** has a hairline and a soft shade while something lies under it: a number half covered by the column would read as another number.
 - **The row of totals** sticks to the bottom and covers the rows under it: going to a row and the keyboard take this into account. At the end of the scroll it stands after the last row and covers nothing.
 - **Text is always clipped:** as many lines as `lines` returned, the rest with an ellipsis; the header of a column takes one line. The full text of a clipped cell is shown by one tooltip for the whole table, after 400 ms of hovering with the mouse; the text is `format`, or the text of the cell.
 - **The keyboard goes by rows:** the table is one tab stop; the up and down arrows, Home, End, PageUp, PageDown; Enter does the same as a click; the right and left arrows expand and collapse a group. The focus holds to a record: after a search, a sort or a change of grouping, it is on the same record. The focused row stays in the markup even when it has left the window.

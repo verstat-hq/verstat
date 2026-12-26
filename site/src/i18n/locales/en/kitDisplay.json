@@ -9,6 +9,8 @@
 		"tooltip": "A short hint on hover and on focus from the keyboard, for a disabled button too.",
 		"table": "A table on the virtualization of rows and columns: tens of thousands of rows in one scroll area.",
 		"virtualList": "A virtual list of cards the consumer draws, with groups, sticky headers and going to a record.",
+		"emptyState": "What stands in place of records when there are none: what isn't here, why, and what to do.",
+		"skeleton": "The places of what hasn't come yet, in its shape, and a line over what is read again.",
 		"timeSeriesChart": "A chart of values over time, with several scales, bands, a tooltip, zoom and a shared cursor.",
 		"previewSection": "A section of a preview, a title and the content, which isn't drawn when it has no content.",
 		"logo": "The logo of the product, which it sets with `configureBrand`: its own drawing, or a mark and the name.",
@@ -289,6 +291,87 @@
 			"lead": "With `scroll=\"page\"` the list has no scroll area of its own: on a phone the page scrolls, and the browser's bars collapse. The list below is the last thing on this page. The bar above it is stuck by the stand, and `pinnedTop` tells the list its height; the heights of the header and the navigation the list takes from `AppShell` itself. On a wide screen the list scrolls with `main`.",
 			"show": "Show the list on the page",
 			"hide": "Hide the list"
+		}
+	},
+	"emptyState": {
+		"lead": "What stands in place of records when there are none: what isn't here, why, and what to do.",
+		"description": "A title, a line or two, one action and at most a quieter second one. In a list or on a screen it is `md`, in a card, a panel or a popover `sm`.",
+		"none": {
+			"title": "No orders yet",
+			"text": "Create the first one: a client, an appliance and the time of a visit.",
+			"action": "New order",
+			"secondary": "Import"
+		},
+		"notFound": {
+			"title": "Nothing found",
+			"text": "No order fits the chosen conditions",
+			"action": "Clear the conditions"
+		},
+		"failed": {
+			"title": "Couldn't load the orders",
+			"text": "The server doesn't answer. Your data is safe, try again.",
+			"action": "Try again"
+		},
+		"noAccess": {
+			"title": "The reports are closed for you",
+			"text": "Ask the owner of the workshop to open them."
+		},
+		"done": {
+			"title": "Everything is done for today",
+			"text": "New orders will show here by themselves."
+		},
+		"long": {
+			"title": "Nothing found by the words “{{query}}”",
+			"action": "Clear the search and show all the orders of the workshop"
+		},
+		"cases": {
+			"title": "The cases",
+			"lead": "Nothing yet, nothing found and a failure aren't alike: each says what to do about it. The last one holds a word that has no place to break."
+		},
+		"focus": {
+			"title": "The focus after a press",
+			"lead": "Press the button from the keyboard: it loads and goes, and the focus stays in the block, so `Tab` leads to what has come in its place.",
+			"loaded": "The orders are here",
+			"again": "Break it again"
+		}
+	},
+	"skeleton": {
+		"lead": "The places of what hasn't come yet, in its shape. It comes after 200 ms, so a quick answer shows nothing.",
+		"description": "How it moves is set for the whole application by `configureSkeleton({ motion })`; a group may have its own. With less motion asked of the system it stands still.",
+		"table": {
+			"title": "A table in every state",
+			"lead": "The header stays, and the blocks stand in the columns, in rows as high as the rows. Records that are read again stay bright. Scroll sideways: a shade stands at the edge of the pinned column while something lies under it.",
+			"state": {
+				"ready": "Records",
+				"first": "First load",
+				"again": "Read again",
+				"empty": "Nothing found",
+				"failed": "Failed"
+			},
+			"name": "Part",
+			"shelf": "Shelf",
+			"count": "In stock",
+			"price": "Price",
+			"part": {
+				"pump": "Drain pump",
+				"seal": "Door seal",
+				"heater": "Heating element",
+				"thermostat": "Thermostat",
+				"bearing": "Drum bearing",
+				"valve": "Water valve"
+			}
+		},
+		"shapes": {
+			"title": "As high as the text",
+			"lead": "A line takes the height of the text it stands in, so nothing jumps when the text comes. Beside it is what it stands for.",
+			"heading": "Revenue",
+			"text": "For the last seven days"
+		},
+		"bar": {
+			"lead": "`Table` and `VirtualList` draw it themselves by `loading`. A layout of your own puts it at the top of what is read again.",
+			"reload": "Read again",
+			"card": "Drain pump",
+			"cardText": "Shelf A-1, 7 in stock"
 		}
 	},
 	"timeSeriesChart": {
