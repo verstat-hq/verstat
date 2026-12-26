@@ -22,7 +22,7 @@ In a new project, talk to the user before you change a file or run anything that
 
 You may look at the repository of Verstat, at the project, and at the user's other projects on this machine, to base a recommendation on them, such as "the documentation of your other projects is in Russian". A recommendation is not the user's decision: take nothing from another project — an author of commits, a language, a license — without the user's word.
 
-With the answers, set everything up in one pass, by the steps below: each names the answer it uses, and doesn't ask again. Connecting Verstat to a project that already exists has no such step yet: there, ask the user the question of a step when you reach it.
+With the answers, set everything up in one pass, by the steps below: each names the answer it uses, and doesn't ask again. In a project that already exists there was no such conversation: ask the user the question of a step when you reach it.
 
 ## 1. The repository and the package
 

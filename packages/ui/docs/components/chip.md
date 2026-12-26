@@ -64,17 +64,12 @@ The other props are the native attributes of a `<button>`; they and `ref` go to 
 
 The other props are the native attributes of the `<div>`, and `ref` leads to it.
 
-## Decisions the code doesn't show
+## Behavior
 
-**A chip has two buttons, and they are different actions.** A press on the value opens what edits it; the cross removes the value entirely. What comes of either, the chip doesn't know.
-
-**`ref` and the native props go to the button with the value, not to the root.** Otherwise the chip couldn't be the trigger of a panel: the panel would open from the cross too.
-
-**The row doesn't wrap, it scrolls sideways.** The row has one height whatever the number of chips: nothing under it jumps when a new one appears. The scrollbar is hidden; at an edge beyond which something is hidden, the chips fade.
-
-**The mouse wheel scrolls the row sideways.** One line has no vertical scroll, and without this, a mouse with no horizontal wheel couldn't reach the hidden chips. The listener is not passive: otherwise the page would scroll along with the row.
-
-**The area to press the cross is 44 px,** while the cross itself stays small: the area is extended by a pseudo-element outside the flow.
+- **A chip has two buttons, for two actions:** a press on the value opens what edits it, and the cross removes the value entirely. What comes of either is the caller's.
+- **`ref` and the native props go to the button with the value, not to the root,** so that a chip can be the trigger of a panel.
+- **The row doesn't wrap, it scrolls sideways,** by the wheel of a mouse too. It has one height whatever the number of chips, and the chips fade at an edge beyond which something is hidden.
+- **The cross is pressed in an area of 44 px,** though it looks small.
 
 ## What the components don't do
 

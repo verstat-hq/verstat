@@ -69,7 +69,7 @@ const categories = [
 
 ## Two types of properties
 
-The properties are split into two interfaces, and this is the one place where they are described:
+The properties are split into two interfaces:
 
 - **`SelectBaseProps`** — everything that is **not** about the data: the look, the value, the states, the action. A wrapper over `Select`, such as a select bound to a source of data, takes this type **whole** and doesn't declare its properties again. It names the state it holds, so that its `onChange` gives a value of that type: `SelectBaseProps<string | null, false>` for one identifier or none, `SelectBaseProps<string[], true>` for several. The second place says whether the choice is multiple, the third, whether it can be reset; not named, either may be.
 - **`SelectProps<T>`**, which extends it — adds the data: `items`, `itemValue`, `itemLabel`, `itemCaption`, `itemCount`.
@@ -147,7 +147,7 @@ The action is **nameless in its meaning**: the component doesn't know whether it
 
 ## Virtualization
 
-The list is rendered by `@tanstack/react-virtual`: only the visible rows are in the DOM. No pagination on the server is needed: the size of the list is limited by the data, not by the rendering. The height of a row is measured as it is, so a second line (`itemCaption`) doesn't break the positions.
+Only the visible rows are in the DOM, so the size of the list is limited by the data and not by the rendering, and no pagination on the server is needed. The height of a row is measured as it is, so an option may have a second line, `itemCaption`.
 
 The label of an option takes up to two lines, and its caption, `itemCaption`, one under it; a longer text ends in an ellipsis, and so does the chosen value in the field, which has one line. The icon and the check mark stand at the first line. The chosen option has the check mark and a heavier text, and no fill: a filled row is the one under the pointer.
 
@@ -165,9 +165,9 @@ The search line filters **the loaded list**: there is no search on the server, a
 
 It matches the label and the second line at once: people search by a phone as often as by a name, and both lines are on the screen anyway.
 
-**It appears by the length of the list, not by the consumer's decision.** Whether a search is needed depends on the data: the same select may show three items in one place and three hundred in another. The threshold is six items, about what the panel shows without scrolling. `searchable` turns it on or off by force.
+**It appears by the length of the list,** from the seventh item. `searchable` turns it on or off by force.
 
-A query lives for one opening of the panel: coming back to the list and seeing yesterday's filter would be an "empty list" out of nowhere. An empty result of the search and an empty list are **different messages**: with the first, a person writes the query another way; with the second, they wait for the data to appear.
+A query lives for one opening of the panel. An empty result of the search and an empty list are **different messages**.
 
 ## Inside a modal dialog
 

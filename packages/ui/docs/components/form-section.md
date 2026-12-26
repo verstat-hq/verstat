@@ -111,5 +111,5 @@ The summary of the collapse shows how many fields are under it — "3 more field
 ## Behavior
 
 - **On a phone**, narrower than 768 px, there is always one column, whatever `columns` says; **on a desktop**, from 768 px, `columns={2}` gives a grid of two columns.
-- **A section with no visible field is not drawn**, its title included, whether it is collapsible or not. A field decides by itself, when it is drawn, whether to draw anything, and the section can't know it in advance: so it checks what was drawn, by CSS `:has` inside its grid, not a condition.
+- **A section with no visible field is not drawn**, its title included, whether it is collapsible or not. A field decides by itself, when it is drawn, whether to draw anything, and the section goes by what was drawn.
 - **A `FormSection.FullWidth` without content takes no row of the grid**: a field inside it that drew nothing leaves no empty cell across the grid.

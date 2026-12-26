@@ -54,6 +54,6 @@ The title of the panel is the kit's `ui:timePicker.placeholder`; `ui:` names a k
 ## Behavior
 
 - The hours go from 00 to 23; the minutes from 00 by `minuteStep`. A minute of the value that is not a multiple of the step, such as 23:59 at the bound of a period, is added to its column as an item of its own: otherwise the column would look empty, though a value is chosen.
-- On opening, the selected hour and minute are brought to the middle of their columns. The columns themselves scroll, not through `scrollIntoView`, which drags every ancestor along and jerks the page under the popover; a second pass follows the animation of the panel, while the sizes of the columns are not final yet.
+- On opening, the selected hour and minute are brought to the middle of their columns.
 - With no value, the draft is 09:00.
 - In the variant `"inline"` the grid shows the value it is given, and every tap gives out the new time at once: there is no "Apply".

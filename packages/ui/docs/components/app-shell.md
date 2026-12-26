@@ -26,7 +26,6 @@ The kit keeps the frame of the navigation, its behavior and its tree; everything
 | `main`, both | the working area, clear of the panels; on a wide screen, the area that scrolls | the screen, `children` |
 
 - **The frame draws no switch of the theme or of the language, no search, no tile of the user and no version.** What a product has of them goes into the slots: a switcher of a tenant, the tile of the user with its exit, `ThemeToggle` and `LanguageToggle`, which the kit gives as components of their own, the button of a search. Not every product has a light and a dark theme, or more than one language, so the frame draws no switch of its own. A typical assembly of the four slots: "The navigation of an application" in `node_modules/@verstat/ui/docs/ui.md`.
-- **The slots are named by their places, not by what goes into them:** what a product puts there is its own, and a name of a meaning, such as a switcher of tenants, would promise a content the kit doesn't know.
 - **A slot of the side panel** is a node, drawn as it is whether the panel is expanded or collapsed, or a function of the panel's state, `({ collapsed }) => …`, for content that takes another form in the rail of icons, or none: `SidebarSlot`, `node_modules/@verstat/ui/docs/components/desktop-sidebar.md`.
 - **The content of the system menu** is a node, or a function that gets the way to close the menu, `({ close }) => …`, for an item of the content that leads elsewhere, such as the tile of the user to the profile: `SystemMenuSlot`, `node_modules/@verstat/ui/docs/components/system-menu-sheet.md`.
 - **The right part of the header** is a node, in the height of the header.
@@ -111,7 +110,7 @@ A workspace has at most five modules. The bottom navigation of a phone shows the
 
 - **On a phone the page scrolls**, as any site does, so the bars of Safari collapse, a tap on the status bar takes the page to the top, and a pull refreshes it at its very top only. The header with the tabs, and the bottom navigation, are fixed to the window, and `main` keeps the content clear of them by their measured heights.
 - **On a wide screen `main` scrolls**, beside the side panel, in a root of `h-screen`. The page itself doesn't.
-- **A shell inside another shell**, such as a stand, is a column in the box it is given by `className`, and its `main` scrolls in either layout: nothing of it is fixed to the window.
+- **A shell inside another shell**, such as a preview of a screen on a page, is a column in the box it is given by `className`, and its `main` scrolls in either layout: nothing of it is fixed to the window.
 - **A change of the workspace, the module or the tab** opens the section from the top. "Back" of the browser returns to the place where the section was left: the browser puts the page back itself.
 - **A change of the layout keeps the screen.** When a tablet is turned or a window is narrowed, the panels change around `main`, and `main` stays the same with all that is in it: the text typed, the state of the components, the focus, and the place in the scroll, which the shell carries from the page to `main` and back. A screen has nothing to save for it. What a screen draws as another tree for a phone, by `useLayoutMode()` of its own, is made anew, as by any condition in React: keep its state above the condition.
 
@@ -137,13 +136,13 @@ On a phone the panels lie over the edges of the page. Whatever a screen sticks t
 ### The safe areas and the keyboard
 
 - **The shell keeps clear of the safe areas of the screen:** the navigation stays above the line of the system gesture at the bottom, and the panels and `main` beside the camera of a phone turned sideways. The browser gives these areas only to a page with `viewport-fit=cover` in its `<meta name="viewport">`: `node_modules/@verstat/ui/docs/install.md`. Without it, in an application on the home screen of an iPhone, the swipe up that opens the system menu minimizes the application.
-- **While the on-screen keyboard is open, the navigation hides,** and what sticks above it goes down to its place. The keyboard counts as open when a field has the focus and the visible area is much lower than the document's `clientHeight`. When it closes, the shell moves the page by a pixel and back: Safari on iOS otherwise leaves what is `sticky` drawn where it stood over the keyboard, such as a toolbar in the middle of the screen, until the next scroll.
+- **While the on-screen keyboard is open, the navigation hides,** and what sticks above it goes down to its place. The keyboard counts as open when a field has the focus and the visible area is much lower than the document's `clientHeight`.
 
 ## Behavior
 
 - **The shell takes no floating toolbar.** The component that needs one draws it.
-- **The shell draws no search.** An application that searches puts the button of its search into `mobileHeaderTrailing`, and its line into `systemMenuContent`. A control of the frame that looks working and searches nothing would promise a function that isn't there.
-- **The panels are the shell's own, not a registry as in Vuetify.** Vuetify computes the padding of `main` from the sizes of the panels registered with it (`--v-layout-*`), since its panels are any components anywhere in the tree. Here the shell draws both panels itself and measures them; an application adds no panels of its own, only the content of the slots.
+- **The shell draws no search.** An application that searches puts the button of its search into `mobileHeaderTrailing`, and its line into `systemMenuContent`.
+- **An application adds no panels of its own to the shell,** only the content of the slots: `main` keeps clear of the panels of the shell alone.
 - **Content wider than the screen of a phone moves the whole page sideways.** Give a wide block a scroll of its own, `overflow-x-auto`.
 - **While the page still moves by inertia, a swipe up over the bottom navigation scrolls the page further instead of opening the system menu;** once it has stopped, the swipe opens the menu. Safari on iOS gives the page no touch event during the inertia, so the navigation doesn't learn of the gesture.
 
@@ -168,7 +167,7 @@ function RecordsScreen() {
 - **While the component that called the hook is mounted,** `main` becomes a column (`flex flex-col overflow-hidden`) with the same padding; the root of the screen stretches to its height with `min-h-0 flex-1`. On a phone the shell is then a column exactly as high as the screen, `h-dvh`, with its panels in the flow, and the bars of Safari don't collapse.
 - **A pull at the top of an area shouldn't refresh the page:** `VirtualList` and `Table` keep the pull in themselves on such a screen of a phone. Give an area of your own `overscroll-y-contain`.
 - **A bottom without padding, at the screen's request:** with `useScreenOwnsScroll({ bottom: "edge" })`, the shell removes the bottom padding of `main` while the screen is there. So a list on a phone reaches down to the navigation under its floating toolbar. The screen doesn't measure the padding or undo it itself: the padding of `main` is the shell's business.
-- **The mode is set by the screen that needs it,** not by the application: the shell scrolls the screens that don't call the hook. It is not a flag of a route either: the kit doesn't know the router of the application.
+- **The mode is set by the screen that needs it,** not by the application or by a route: the shell scrolls the screens that don't call the hook.
 - **Several claims are counted:** when the screen changes, the new one may claim the mode before the old one releases it. Outside the shell, the hook does nothing.
 - Its user is a screen with a `Table`. A list of a phone doesn't need it: `VirtualList` scrolls with the page, and the bars of the browser collapse.
 

@@ -37,8 +37,8 @@ The first four have their names. The last three take a name, and are chained lik
 
 ## The columns every record has
 
-- **The values are made by the application,** and not by `now()` or `gen_random_uuid()` of the database: a system has one clock, and an identifier is known before the insertion. So a row put in by plain SQL has to bring them itself.
-- An identifier is a UUID v7: it begins with the time, so new records lie next to each other in the index. Take one beforehand by `newEntityId()`, when another record written in the same unit of work has to refer to it.
+- **The values are made by the application,** and not by `now()` or `gen_random_uuid()` of the database, so a row put in by plain SQL has to bring them itself.
+- An identifier is a UUID v7. Take one beforehand by `newEntityId()`, when another record written in the same unit of work has to refer to it.
 - `updatedAt` moves at every change made through Drizzle.
 - A service writes `createdAt` and `updatedAt` out as strings, in `toEntity`: `toIsoDateTime(row.createdAt.toISOString())`.
 

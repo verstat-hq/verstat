@@ -21,8 +21,6 @@ Documentation that the product gives its own users is part of the product, and i
 
 An agent writes more documents than a person can read: plans, decisions, notes, references. A document sent to the user for approval is approved unread, or the work waits for a reading that doesn't come. In practice the user follows the work and decides in the conversation. A document that also has to serve as a letter to the user is written for two readers and serves both badly: too long for the user, too loose for the agent.
 
-The method names no form of showing: the ways of showing things in a conversation change faster than the method, and the agent knows what it has at hand.
-
 ## Examples
 
 - Not "the plan is in `work/<task>/README.md`, please review it", but the plan in three lines in the conversation, with the one choice the user has to make and what each option costs.

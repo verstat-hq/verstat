@@ -1,6 +1,6 @@
 ---
 type: layer
-description: The pickers of @verstat/ui — CalendarGrid, DatePicker, DateTimePicker, DateTimeRangePicker, TimePicker, DurationPicker and PickerWrapper, the container they share — what each one chooses and gives, the time zone they work in, the provider of the environment they need, the draft that changes the value only on "Apply", and why a picker takes and gives only its own branded type. Read before you choose a picker for a field of a date, a time, a duration or a period, or before you change one.
+description: The pickers of @verstat/ui — CalendarGrid, DatePicker, DateTimePicker, DateTimeRangePicker, TimePicker, DurationPicker and PickerWrapper, the container they share — what each one chooses and gives, the time zone they work in, the provider of the environment they need, the draft that changes the value only on "Apply", and the one branded type each takes and gives. Read before you choose a picker for a field of a date, a time, a duration or a period.
 ---
 
 # The pickers
@@ -25,15 +25,15 @@ The pickers choose values of time: a calendar date, an exact moment, a period be
 - **A draft, then "Apply".** In the variant `"input"` a picker shows a read-only field, and its panel works on a draft: the value changes only on "Apply", "Reset" brings the draft back to the value the panel was opened with, and closing the panel past the buttons leaves the value as it was. The cross of `clearable` clears the value at once. The variant `"inline"` of `DatePicker`, `DateTimePicker`, `DateTimeRangePicker` and `TimePicker` is the bare panel without buttons: each choice is given out at once.
 - **A field of a form.** A picker takes the properties of `FormField` and wraps itself in one when it has a `label`, a `helperText`, an `errorMessage` or a `containerClassName`; `required` then marks the label, and `disabled` turns the field off in any case. `id` is the id of its field, so that a label of the form points at it; `fullWidth` and `containerClassName` act on the field and its container, as in `Input`. `PickerWrapper` takes none of them: the container is around it, and the field is its trigger.
 
-## Why it is built this way
+## What they take and give
 
 ### A picker takes and gives only its own branded type
 
 `value`, `onChange`, `minDate` and `maxDate` of a picker take its branded type and `null`, never `| string`, `| number` or `| Date`.
 
-Widening to `string` looks free, but it voids the branded types: the compiler stops catching exactly what the types were made for — a raw string of the wrong kind put in their place, `"2026-07-23"` instead of an `IsoDateTime`, a moment instead of a `PlainDate`. It was proven in practice: as soon as `| string | Date` was removed, the compiler found a real error inside the package — `DateTimeRangePicker` passed a `Date` to `minDate` of its nested `DatePicker`.
+Don't widen it to `string` in a type of your own around a picker: the compiler then stops catching a raw string of the wrong kind put in its place, `"2026-07-23"` instead of an `IsoDateTime`, a moment instead of a `PlainDate`.
 
-A value comes from a source without types, such as the input of a stand, `localStorage` or a URL? Brand it explicitly with its constructor of `@verstat/values`: `toPlainDate`, `toIsoDateTime`, `toTimeString`, `toIsoDuration`. A cast in one line at the source is better than a hole in the signature of a control.
+A value comes from a source without types, such as a plain field of text, `localStorage` or a URL? Brand it explicitly with its constructor of `@verstat/values`: `toPlainDate`, `toIsoDateTime`, `toTimeString`, `toIsoDuration`.
 
 ### A moment is computed in the tenant's zone, and given out in UTC
 
@@ -41,4 +41,4 @@ A value comes from a source without types, such as the input of a stand, `localS
 
 ### One container for every panel
 
-Every picker opens its panel through `PickerWrapper`: a popover by the field in the layout of a desktop, a bottom sheet in that of a phone, and one bar of "Reset" and "Apply" in both. The pickers don't repeat the adaptivity, the closing on `Esc` inside a form, or the opening of the panel by the trigger: the wrapper keeps them in one place.
+Every picker opens its panel through `PickerWrapper`: a popover by the field in the layout of a desktop, a bottom sheet in that of a phone, and one bar of "Reset" and "Apply" in both. A picker of your own can too: `node_modules/@verstat/ui/docs/components/picker-wrapper.md`.

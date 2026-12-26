@@ -76,7 +76,7 @@ A map from a field to the permission without which its value is masked. It is a 
 restricted: { phone: Permission.CustomerContactsRead },
 ```
 
-The declaration stands in the model, and not in a route, because two sides read it. What the project does by it:
+Both sides read the declaration. What the project does by it:
 
 - the server masks the value in one place on the way out, for every endpoint, those not written yet included;
 - a masked value is never written back: the server refuses a change of the field from whoever can't read it, or the mask would replace the value;

@@ -7,8 +7,6 @@ description: Count, the quiet number by a label — how many records an option h
 
 A number by a label, a quiet figure: how many records an option has, how many items a section holds.
 
-**One part for the whole kit.** The components of choice don't each draw the number in their own way: they put `Count`, each in its own place. The look of the number, its digit groups and its separation from the label are set here once.
-
 ## Examples
 
 `Count` is rarely needed directly: in the components of choice it is enough to name the field with the number.
@@ -63,18 +61,18 @@ import { Count } from "@verstat/ui";
 
 Without `itemCount` there is no number, even if the record of the option holds a field `count`: a number is shown only where it was asked for.
 
-## Decisions
+## Behavior
 
 **Quiet:** grey (`text-on-surface-variant`), 12 px and without a ground, whatever the label next to it: a chosen option becomes heavier, the number doesn't. The counters of `Tabs` and of the tabs of a phone look the same.
 
 **Figures of one width** (`tabular-nums`), **digit groups by the language of the interface:** `58 831` in Ukrainian, `58,831` in English. The numbers in a column of options stand digit under digit and don't twitch when a value changes.
 
-**A space goes before the number, and `Count` puts it itself.** The number stands inside the label of an option and is part of its name for a screen reader: without the space, "Paid" and "17" would merge into "Paid17". In a row with gaps the space isn't seen; in a line of text it separates the number from the word.
+**A space goes before the number, and `Count` puts it itself:** don't add one. The number is part of the name of an option for a screen reader, "Paid 17".
 
-**In `Select`, the check mark stands in its own column by the right edge, and the number to the left of it.** The place of the check mark is kept in a row that is not chosen too: the number doesn't move when the choice changes, and the check marks and the numbers stand in two even columns. With the number last and the check mark to the left of it, the place of the check mark would depend on the width of the number, and the check marks would zigzag.
+**In `Select`, the number stands to the left of the check mark,** whose place is kept in a row that is not chosen too: the numbers stand in one column, and don't move when the choice changes.
 
-**One function of the kit reads the field with the number**, so all the components of choice decide "does the option have a number" in the same way. When the field holds no number, such as `NaN` or a string, there is none.
+**When the field holds no number,** such as `NaN` or a string, none is shown, in every component of choice alike.
 
-## What there is not yet
+## What it isn't for
 
-- **A number on an icon,** as on a module of the bottom navigation and on a button of a toolbar: there it has a ground, since there is no name to stand by. Those components draw it themselves, by one part of the kit, which isn't exported.
+- **A number on an icon,** as on a module of the bottom navigation and on a button of a toolbar: those components draw it themselves, by `badge`.

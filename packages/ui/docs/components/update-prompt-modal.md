@@ -46,11 +46,11 @@ import { UpdatePromptModal } from "@verstat/ui";
 
 ## Behavior
 
-- The kit's text names the product by the `name` of `configureBrand`: "A new version of Acme is ready." Until the product sets a name, the name is empty, and the text is one of its own that names no product: "A new version is ready." It used to keep the place of the name, and read "A new version of  is ready", with a gap.
+- The kit's text names the product by the `name` of `configureBrand`: "A new version of Acme is ready." Until the product sets a name, the name is empty, and the text is one of its own that names no product: "A new version is ready."
 - A press on "Reload now" calls `onReload` once and disables both buttons, with the icon of the reload spinning: a second press doesn't start a second reload. When the window closes, it forgets the press, so a window opened again after a reload that didn't happen has its buttons enabled.
 - On a phone the window stands at the bottom of the screen, and from the width `sm`, 640 px, in its middle, over a dimmed background, `bg-scrim`.
 - It is a dialog for a screen reader, `role="dialog"` with `aria-modal`, named by its title; the title has an id of its own, so two windows on a page don't name each other.
 
 ## Limits
 
-It is not a Radix `Dialog`, as `Modal` is: it doesn't trap the focus, doesn't close by Escape or by a press on the dimmed background, and doesn't lock the scroll of the page. It closes only when the product sets `open` to `false`.
+It doesn't trap the focus, doesn't close by Escape or by a press on the dimmed background, and doesn't lock the scroll of the page. It closes only when the product sets `open` to `false`.

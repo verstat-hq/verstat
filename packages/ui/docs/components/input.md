@@ -47,7 +47,7 @@ import { Search, X } from "@verstat/ui/icons";
 
 | Property | Type | Default | Meaning |
 |---|---|---|---|
-| `variant` | `"outlined" \| "filled"` | `"outlined"` | The visual variant, after Material Design 3 |
+| `variant` | `"outlined" \| "filled"` | `"outlined"` | The visual variant |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | The height of the field: 28, 36 or 44 px under a mouse, 36, 44 or 52 under a finger, by itself |
 | `type` | `string` | `"text"` | The type of the field; `password` adds the eye |
 | `label` | `string` | — | The label of the field |
@@ -62,6 +62,6 @@ import { Search, X } from "@verstat/ui/icons";
 | `disabled` | `boolean` | `false` | The disabled state |
 | `containerClassName` | `string` | — | The classes of the wrapper |
 
-The button that clears the field gives the same `onChange`, with an empty string: there is no separate `onClear`, as a second channel of the same event would inevitably drift apart from the first. It is not shown on a disabled or read-only field.
+The button that clears the field gives the same `onChange`, with an empty string: there is no separate `onClear`. It is not shown on a disabled or read-only field.
 
 `inputVariants`, the classes of the field made by `cva`, is exported as well.

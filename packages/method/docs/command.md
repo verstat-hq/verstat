@@ -71,18 +71,17 @@ The checks, by the name in brackets:
 | `imports` | the import lines of `AGENTS.md` and `CLAUDE.md` |
 | `version-pin` | one exact version of the `@verstat` packages, the installed one |
 | `config` | the settings, `verstat.config.json` |
-| `packages` | what the packages of Verstat ship: only in the repository of Verstat, which installs the method from its own source; a project is asked for nothing |
 | `freshness` | a warning only: the code in a document's `code` field changed after the document |
 | `placeholders` | a warning only: a placeholder of the template, such as `<Project name>`, left in the project's `AGENTS.md` outside code |
 | `version-update` | a notice only: a newer version of Verstat is out |
 
 A warning and a notice don't fail the check; every other problem is an error. `headers`, `links`, `rule-paths` and `imports` give errors, and a warning in one case: a path that leads out of the project to something that is there.
 
-To learn whether a newer version is out, `verstat check` asks the npm registry about `@verstat/method`: the registry in the environment variable `npm_config_registry`, or else `https://registry.npmjs.org/`. It waits for an answer for 3 seconds at most; without one, it gives a notice and goes on. It doesn't ask in the repository of Verstat itself, which is the source of the versions.
+To learn whether a newer version is out, `verstat check` asks the npm registry about `@verstat/method`: the registry in the environment variable `npm_config_registry`, or else `https://registry.npmjs.org/`. It waits for an answer for 3 seconds at most; without one, it gives a notice and goes on.
 
 ## verstat map
 
-Builds the maps from the headers of the documents: the root map, `docs/MAP.md`, the map of each section, and, in the repository of Verstat, the map of each of its packages. Which maps there are and what they list: "The map" in the rule of documentation.
+Builds the maps from the headers of the documents: the root map, `docs/MAP.md`, and the map of each section. Which maps there are and what they list: "The map" in the rule of documentation.
 
 - It writes only the maps that differ from what it built, and removes the map of a section that has no documents left.
 - A file at the place of a map that is not a map, without `type: map` in its header, it leaves as it is, and says so.

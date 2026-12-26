@@ -22,7 +22,7 @@ The styles of uPlot come with the kit's `globals.css`, which a product imports a
 - **Zoom by dragging;** a double click brings back the whole series. New data doesn't reset the zoom.
 - **A tooltip:** the moment, the values of the lines and the spread; `tooltipRows` adds rows of its own, first.
 - **The theme:** the tokens are read again when the class of `<html>` changes, since a canvas doesn't see CSS variables by itself.
-- **Any color of CSS in the palette:** the chart gives a role `--md-chart-*` to the canvas as the palette wrote it, and makes the bands translucent by the transparency of the canvas (`globalAlpha`), not by rewriting the color. So a role may be a hexadecimal of three, four, six or eight digits, `rgb()`, `hsl()`, `oklch()`, a name, or any other color that the canvas of the browser draws; a color with a transparency of its own makes its band fainter still.
+- **Any color of CSS in the palette:** the chart gives a role `--md-chart-*` to the canvas as the palette wrote it, so it may be a hexadecimal of three, four, six or eight digits, `rgb()`, `hsl()`, `oklch()`, a name, or any other color that the canvas of the browser draws; a color with a transparency of its own makes its band fainter still.
 - **The time axis** is in the time zone `timeZone`, the zone of the tenant.
 - **It doesn't crash without a canvas:** where there is no drawing context (a test DOM, a browser with the canvas turned off), the chart is not built; its place stays empty, and the label `ariaLabel` stays.
 
@@ -92,5 +92,5 @@ The labels of the ticks of the time axis are the component's own: `14.11` at mid
 ## What it doesn't do
 
 - Columns, pies and other kinds: only lines over time.
-- Axes on the right, and lanes stacked one under another: all the scales stand side by side on the left. Lanes will come as a mode, when they are needed.
+- Axes on the right, and lanes stacked one under another: all the scales stand side by side on the left.
 - Thinning of its own: uPlot draws hundreds of thousands of points itself.

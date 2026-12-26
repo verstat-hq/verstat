@@ -139,28 +139,12 @@ Its own:
 - **The height is in pixels, not in lines of text:** a card doesn't stand on a grid, and the density doesn't apply to the list.
 - **The slot draws everything itself**, the areas to press included; the list has no events of rows. A row is a frame of the height `rowHeight` that clips: a card taller than promised doesn't run over the next one.
 - **The highlight of a row by `scrollToKey(key, { highlight: true })`** is as in the table: the primary color, transparent, over the row holds and fades in 1.8 s. The slot draws the card, so the layer is rounded like a container.
-- **The header of a group:** the list gives the frame (the indent by level, the arrow), the consumer gives the content, in one line: a longer text ends in an ellipsis. A header that collapses is a button with `aria-expanded`: the list has no keyboard by rows of its own, and a group can be expanded by tabbing.
+- **The header of a group:** the list gives the frame (the indent by level, the arrow), the consumer gives the content, in one line 40 px high: a longer text ends in an ellipsis. A header that collapses is a button with `aria-expanded`: the list has no keyboard by rows of its own, and a group can be expanded by tabbing.
 - **The markup is `ul` and `li`**, with `aria-setsize` and `aria-posinset` for the whole set: the markup holds only the visible window.
 
-## Decisions the code doesn't show
+## Limits
 
-**Why the core is shared with the table.** The sequence of groups and rows, the window on TanStack, the sticky stack, the event of scrolling and the check of the input work the same in both components: a collection connects them the same way, and their behavior doesn't drift apart.
-
-**Why `rowHeight` is required.** Measuring an unknown height is a second iteration: its price is a floating scrollbar thumb, an approximate jump to a distant record, and a new measurement when the width changes. While the height is known, the positions are exact, and going to a record lands precisely.
-
-**Why the height of the header of a group comes from the kit.** The table takes it from its preset of density; the list has no density. It is 40 px now: a provisional number, as the look of the header is settled on a prototype.
-
-**Speed.** Measured on a production build of a stand, with 20,000 cards, a width of 390 px and a 120 Hz screen: scrolling by 100 and by 500 px a frame, and jumping to a random place every frame, gave not one slow frame, up to 2.8 ms of work per scroll event, and 31 elements in the markup. Both modes were compared in Chrome on 20,000 and on 100,000 cards in groups of two levels, at 60 Hz: the same 31 elements, and no place without a row at jumps and at 100 and 500 px a frame.
-
-**How many rows.** A browser limits the height of a box: in Chrome, 33,554,432 px in either mode, about 430,000 cards of 70 px with their gaps, and the rows after that can't be reached. A hundred thousand such cards, 7.8 million pixels, were scrolled to the last one in Chrome and in Safari on iOS, in both modes.
-
-## Not verified
-
-- A real phone, Android and Firefox. The list that scrolls with the page was checked in the simulator of an iPhone 17 with iOS 26.5.
-- A screen reader.
-
-## What there is not yet
-
-- **Measuring an unknown height** (`estimatedRowHeight`): a second iteration.
-- **A keyboard by rows**, and keeping the focus: when the card with the focus leaves the window, the focus leaves the page.
-- **Tiles:** cards in several columns.
+- **The height of a row has to be known:** it isn't measured, which is what makes the way to a distant record exact.
+- **A browser limits the height of a box:** in Chrome, 33,554,432 px in either mode, about 430,000 cards of 70 px with their gaps. The rows after that can't be reached.
+- **There is no keyboard by rows.** When the card with the focus leaves the window, the focus leaves the page.
+- **One column:** cards don't stand as tiles.

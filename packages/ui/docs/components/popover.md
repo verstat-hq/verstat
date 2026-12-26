@@ -41,15 +41,12 @@ const [open, setOpen] = useState(false);
 | `sideOffset` | `number` | `6` | The gap between the activator and the panel, px |
 | `className` | `string` | — | Classes of the panel: its size and its inner padding |
 
-## Decisions the code doesn't show
+## Behavior
 
-**The panel isn't modal.** The page under it stays alive: the focus isn't trapped, the background isn't dimmed. For a choice that blocks everything else, there are `Modal` and `BottomSheet`.
-
-**The panel has no size and no padding of its own.** A list across the whole height, a form with a footer, two states of one size — every caller has its own; set here, they would only be in the way.
-
-**The portal goes into the content of the nearest modal** (`usePortalContainer`), not into `body`: a panel opened from a sheet or a dialog would otherwise stop scrolling by the wheel. For the same reason the panel has the role `dialog`: a panel nested in it — a select, a picker — finds it as its container.
-
-**The caller holds the state.** A panel with two views inside — a list, and the content of one item — closes and switches by events from outside, and a state of its own would only be in its way.
+- **The panel isn't modal.** The page under it stays alive: the focus isn't trapped, the background isn't dimmed. For a choice that blocks everything else, there are `Modal` and `BottomSheet`.
+- **It has no size and no padding of its own:** give them by `className`.
+- **Opened from a window or a sheet, it is drawn inside it,** so that it scrolls with the wheel there. A panel of your own on Radix, drawn in `body`, doesn't scroll over a window of the kit: take `Popover`.
+- **The caller holds the state,** so a panel with two views inside can close and switch by events from outside.
 
 ## What the component doesn't do
 

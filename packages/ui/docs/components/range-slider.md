@@ -51,11 +51,11 @@ const [range, setRange] = useState<RangeValue>([60, null]);
 
 The helpers: `isInRange(value, range)` — whether a number is in the range, the edges included; `isOpenRange(range)` — a range without bounds on both sides; `countInRange(values, range)` — how many of the values are in the range.
 
-## Decisions the code doesn't show
+## Behavior
 
 - **A thumb at the edge of the scale is an edge without a bound.** "From 0" and "from, with no limit" are one and the same; the thumb "to" at the end of the scale has no upper bound. Such a thumb has a dashed outline, and the field under it is empty, with the hint "no limit".
 - **The scale is a prop, and both kinds are supported.** On the compressed scale, 60 of 1500 is a fifth of the path, not a twenty-fifth: a thumb can reach the small values. The ticks stand at the quarters of the path, on round numbers, so on the compressed scale they are denser at the start.
 - **The thumbs don't pass each other:** "from" stops at "to". A number typed into a field past the other bound pulls that bound along — the range doesn't turn inside out.
 - **The thumbs are two native `input[type=range]`** over one track, each with its own label for a screen reader: the keyboard and touch work as with an ordinary slider. On a touch screen the thumbs are larger — 28 px instead of 20 (`pointer-coarse`).
-- **The quick buttons are the kit's own `SegmentedControl`**, `node_modules/@verstat/ui/docs/components/segmented-control.md`, not buttons of their own.
+- **The quick buttons are the kit's own `SegmentedControl`**, `node_modules/@verstat/ui/docs/components/segmented-control.md`.
 - **The component doesn't draw "N left"**: that caption belongs to the code around it, which knows what N counts, such as a panel of filters; `countInRange` gives the number.

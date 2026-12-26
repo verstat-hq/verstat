@@ -77,7 +77,7 @@ An `IsoDuration` is an ISO 8601 duration, such as `"PT1H30M"`: the unit is in th
 - Each of them takes the currency as an optional last argument, an ISO 4217 code: the number of its fraction digits comes from `Intl`, 0 for the yen, 3 for the Kuwaiti dinar. Without it, they count in two digits.
 - `formatMoney(value, { currency, locale })` writes it for a person with `Intl.NumberFormat` and the digits of the currency, such as `"800,50 ₴"`. A value that is not money shows as zero.
 
-A limit: `zPrice` doesn't know the currency, and its canonical form always has two fraction digits. For a currency with another number of digits, pass the currency to the functions above. A schema for the price in such a currency comes when a market needs one; there is none now.
+A limit: `zPrice` doesn't know the currency, and its canonical form always has two fraction digits. For a currency with another number of digits, pass the currency to the functions above. There is no schema for a price in such a currency.
 
 With a currency, an amount may have more fraction digits than the currency only when they are zeros, so that the two-digit form of `zPrice` reads in any currency: `moneyToMinor("800.00", "JPY")` is `800`, and `moneyToMinor("800.50", "JPY")` is `null`. A code that `Intl` doesn't take as a currency throws `RangeError`. Don't pass these functions to `map` as they are: the index would come as the currency. Write `values.map((value) => moneyToMinor(value))`.
 

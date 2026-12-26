@@ -1,6 +1,6 @@
 ---
 type: component
-description: PickerWrapper — the adaptive container of the pickers of dates, times and periods, a Radix popover by the trigger on a desktop and a bottom sheet on a phone, with one bar of "Reset" and "Apply", the opening by the trigger, a disabled state and Esc that closes only the panel inside a form. Read before you write a picker of your own, or change how the pickers open.
+description: PickerWrapper — the adaptive container of the pickers of dates, times and periods, a Radix popover by the trigger on a desktop and a bottom sheet on a phone, with one bar of "Reset" and "Apply", the opening by the trigger, a disabled state and Esc that closes only the panel inside a form. Read before you write a picker of your own.
 ---
 
 # PickerWrapper
@@ -61,5 +61,5 @@ export function CustomPicker() {
 ## Behavior
 
 - `disabled` acts in both branches, the sheet and the popover: neither a press on the trigger nor a key opens the panel. A panel opened before the wrapper was disabled can still be closed. How a disabled trigger looks is the trigger's own business: give `disabled` to it as well.
-- **`Esc` closes the panel, and only the panel.** A picker lives inside a form, and `FormShell` is `persistent` on purpose: the form swallows `Esc`, so as not to close by accident with what was entered. The popover closes on `Esc` itself and stops the event, so that the form doesn't answer with its shake animation an attempt to close a nested layer.
+- **`Esc` closes the panel, and only the panel,** not the form around it.
 - On a desktop the popover is drawn next to its trigger, not in a portal: inside a modal dialog the panel stays inside the dialog, and scrolls with the wheel.

@@ -164,15 +164,16 @@ interface ScrollState { direction: "up" | "down"; atStart: boolean }
 - **When `insets.top` changes:** at the very start, the rows move and make room; away from the start, the scroll moves by the same amount, and the rows stay in place on the screen. A change of `insets.bottom` moves nothing.
 - **The widths of the columns: fit in, or scroll.** While the minimums fit, there is no sideways scroll: the fixed columns stand at their `width`, the flexible ones share the rest in the proportions of `grow`. When they don't fit, the table scrolls sideways, and every column stands at its `width`. When the columns without `grow` are narrower than the area, the space on the right is empty, and the background and the dividers stretch over the whole width.
 - **What is pinned doesn't eat the area:** the scrolling part keeps no less than the widest unpinned column. When it isn't enough, the columns are unpinned one by one: first the right ones, then the left ones, in each group from the one nearest to the middle.
-- **The columns are virtualized like the rows:** a row and the header draw the pinned columns and those visible at the current sideways scroll, plus two in reserve on each side. With 80 columns in an area about 1,200 px wide, that is 11 to 16 cells in a row instead of 80, as measured on a stand. When all the columns fit, all are drawn. The cells have `aria-colindex`, and the table has `aria-colcount` for all the columns.
+- **The columns are virtualized like the rows:** a row and the header draw the pinned columns and those visible at the current sideways scroll, plus two in reserve on each side. When all the columns fit, all are drawn. The cells have `aria-colindex`, and the table has `aria-colcount` for all the columns.
 - **Groups:** the headers of all the groups the top of the visible area is inside stand under the header as a stack, from the outer to the inner. The header of the next group is seen whole all its way up: it pushes out the stuck ones it meets, and sticks when it comes to its place. The label of a header sticks to the left edge when scrolling sideways. The row of a header lies on the grid of the columns: the totals of a group stand under their columns — as the second floor, or in the same row, by `groupDisplay`. The second floor is part of the height of the header, and the stack of sticky groups grows with it.
 - **While it is loading** without rows, the header stands, and the blocks of the skeleton lie in the columns, at the edge of each, in rows as high as a row of one line. With rows, they stay as they are and can be pressed: only a line runs at the top. Both come after 200 ms: `node_modules/@verstat/ui/docs/components/skeleton.md`.
 - **The edge of a pinned column** has a hairline and a soft shade while something lies under it: a number half covered by the column would read as another number.
 - **The row of totals** sticks to the bottom and covers the rows under it: going to a row and the keyboard take this into account. At the end of the scroll it stands after the last row and covers nothing.
 - **Text is always clipped:** as many lines as `lines` returned, the rest with an ellipsis; the header of a column takes one line. The full text of a clipped cell is shown by one tooltip for the whole table, after 400 ms of hovering with the mouse; the text is `format`, or the text of the cell.
+- **For a screen reader** it is a `treegrid`: the rows have `aria-level`, and the table `aria-rowcount` for the whole set.
 - **The keyboard goes by rows:** the table is one tab stop; the up and down arrows, Home, End, PageUp, PageDown; Enter does the same as a click; the right and left arrows expand and collapse a group. The focus holds to a record: after a search, a sort or a change of grouping, it is on the same record. The focused row stays in the markup even when it has left the window.
 - **The direction of scrolling** changes after 8 px of travel, and the bounce past an edge doesn't count as a direction; the event fires only when the state changes.
-- **The check of the input.** A violation of the contract — a group outside `rows`, broken nesting, rows outside the groups of the lowest level or groups that overlap, a record repeated within a group — goes to the console as a warning. The check is always on: the kit doesn't know the mode of the build, and the check costs about a millisecond for 20 to 45 thousand rows.
+- **The check of the input.** A violation of the contract — a group outside `rows`, broken nesting, rows outside the groups of the lowest level or groups that overlap, a record repeated within a group — goes to the console as a warning. It does so in production too.
 
 ### What causes a rerender
 
@@ -188,38 +189,9 @@ interface ScrollState { direction: "up" | "down"; atStart: boolean }
 
 So `columns` is a constant of the module or a `useMemo`, and the object of a row changes only when the record itself changed.
 
-## Decisions the code doesn't show
+## Limits
 
-**Why `div`s with roles rather than a `<table>`.** The rows stand absolutely in one scroll area, and the header, the pinned columns and the headers of groups stick with `position: sticky`; the browser's layout of a table can't do that. A row is a CSS grid, and the template of the columns is one variable on the root: a change of the widths doesn't rerender the rows.
-
-**Why the role is `treegrid`, not `grid`.** The focus lives on a row, not in a cell, and the headers of groups expand: the rows have `aria-level`, and the table has `aria-rowcount` for the whole set.
-
-**Why the height is in lines of text, not in pixels.** The positions are counted before rendering: going to a record is exact, and there are no observers of the size and no corrections of the scroll. Pixels would break at the first change of the density.
-
-**Why the rows are positioned by `top`, not by `transform`.** The pinned cells stick inside a row, and sticking inside an ancestor with a transform flickered in Safari.
-
-**Why the cells are placed in the grid explicitly.** The template of a row still lists all the columns, and a drawn cell goes into its column through `grid-column-start`. The line of the grid is given as well, `grid-row-start: 1`: the empty filler comes last in the markup but stands before the columns pinned to the end, and the browser would otherwise put it on a second line and take height from the cells. The tracks of the invisible columns are empty but keep their place: no padding on the left and no recount of the widths is needed when the window moves, and the pinned cells stick as before.
-
-**Why TanStack is hidden.** The virtualization is `@tanstack/react-virtual`, at an exact version; the component sees it only through a narrow interface of its own — the range, the total size, the moves — so the core can be replaced without touching the table. The counts of the groups, the anchor, the focus and the columns are pure functions of the kit's own, with tests.
-
-**Why the check of the input is not only in development.** The kit doesn't know the mode of the build, and the price is a millisecond per change of the rows.
-
-**Why the active row is a prop, not a store with a subscription.** It is simpler, and the price is small: when `activeKey` changes, two rows are rerendered, though the table goes through the whole visible window. For a selection, when it comes, a store is still the plan.
-
-**Why a change of the density keeps the place by a share of the height of a row, not by pixels.** A tall row that had almost gone under the header would be hidden entirely in the compact density.
-
-**Why the positions are recounted during rendering when the heights change.** TanStack recounts them at once only for a new key function; `measure()` in an effect would recount them after the body was rendered at its old height, and near the end of the list the return to a record would hit the old limit of the scroll.
-
-## Not verified
-
-- Safari and Firefox: positioning the rows by `top` with sticking cells, the sticky stack of groups, the window of columns.
-- Dragging the scrollbars by hand: the measurement was programmatic; scrolling with a trackpad was checked.
-- The tooltip of a cell with `render`; keeping the place when the `lines` of the columns change.
-- The kit's `Select` on `@tanstack/react-virtual` 3.14.19 in a browser: only its tests pass.
-- A screen reader.
-
-## What there is not yet
-
-- **A selection.**
-- **A tooltip for a clipped total:** a total is cut with an ellipsis, and its full text can't be shown.
-- **A person changing the width of a column**, **the size of a control in a cell** in the preset of density, **keeping the place when the width of the area changes**.
+- **It has no selection of rows.**
+- **A clipped total can't be read in full:** it ends in an ellipsis, and has no tooltip.
+- **A person can't change the width of a column.**
+- **The place isn't kept when the width of the area changes.**

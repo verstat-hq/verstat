@@ -26,7 +26,4 @@ Most components of the kit that take an icon — a module of the navigation, a t
 
 **Only `@verstat/ui/icons` gives icons.** The root of the kit, `@verstat/ui`, doesn't re-export them: three icons of `lucide-react`, `Badge`, `Table` and `Radio`, have the names of components of the kit, and in the root a name is always a component.
 
-## Why it is built this way
-
-- **Every icon is a named export of an ES module,** so the bundle of an application holds only the icons it imports.
-- **One entry, apart from the root,** so that an icon never takes the name of a component: when the root re-exported the icons, `Badge`, `Table` and `Radio` from the root were the components, and the icons of those names could not be reached there.
+Every icon is an export of its own, so the bundle of an application holds only the icons it imports.

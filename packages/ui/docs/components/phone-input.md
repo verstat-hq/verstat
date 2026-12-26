@@ -44,7 +44,7 @@ configurePhoneInput({ countries: ["UA", "PL"] });
 - A code that `libphonenumber-js` doesn't know throws an error that names the code, in the setting and in `defaultCountry` alike.
 - **With neither `defaultCountry` nor the product's countries, the field throws** an error that names both. The kit knows no market, and doesn't start a number with somebody else's country.
 
-Why a setting and not a prop: the field is drawn deep inside the forms of other packages, where a prop would have to be passed through each of them, and a provider would be one more wrapper to forget. A product's countries are fixed for the product, like its languages. A field that needs another country, such as the country of a tenant, takes it as `defaultCountry` in place.
+It is a setting, not a prop: a product's countries are fixed for the product, like its languages. A field that needs another country, such as the country of a tenant, takes it as `defaultCountry`.
 
 The search of the list goes by the name in the language of the interface, by the calling code and by the ISO code.
 
@@ -112,7 +112,7 @@ It takes the other properties of `Input`, except `type` and `leadingIcon`: the s
 | `isValid` | `boolean` | Whether the number is complete |
 | `country` | `CountryCode` | The country of the selector, or the one recognized from the input |
 
-There is no separate `e164` in `meta`: it would repeat `value`, and two names for one value inevitably drift apart.
+There is no separate `e164` in `meta`: it is the value itself.
 
 ### `configurePhoneInput(config: PhoneInputConfig)`
 
@@ -120,20 +120,12 @@ There is no separate `e164` in `meta`: it would repeat `value`, and two names fo
 |---|---|---|
 | `countries` | `readonly CountryCode[]` | The product's countries, in its order: they open the list of the selector, the first of them is the country of a field without `defaultCountry`, and a shared calling code is the first of them with that code, unless the country chosen by hand or the field's own country has it |
 
-## Decisions the code doesn't show
+## Behavior
 
-**Why `value` is E.164, not what is on the screen.** The formatted string (`050 123 4567`) doesn't pass `zPhoneNumber` (`/^\+?[0-9]{7,15}$/`): spaces are not allowed. While the component gave out the mask, a phone couldn't be saved in any form. The schema is not to be loosened: it is one for the whole system, and the back end checks with it, so it is the control that brings the value to its form.
-
-**Why `onChange` isn't called on mount.** The component normalizes a value from the parent only for the display, and stays silent. Otherwise the form would get into its diff a field the user didn't touch — the same class of error as with derived values.
-
-**Why the caret is carried by the number of digits, not by the index of a character.** Formatting moves the separators, and after it the index of a character points somewhere other than where the user was looking. The digits left of the caret are counted, and the caret is put after the same digit.
-
-**Why an area code is not put in by itself.** For a country with one area code, such as Barbados, `libphonenumber-js` takes any national digits for a local number and puts the area code before them, so the first typed `2` became `2462`, and the rest of the number went after it. The field takes only the digits that were typed.
-
-**Why the room for the selector is measured, not set by a class.** Calling codes differ in length (`+1` against `+995`), and any fixed value either cuts a long code or leaves a hole after a short one. `ResizeObserver` measures the width of the button.
-
-**Why there is no placeholder by default.** The former one (`+380 (67) 123-45-67`) showed a calling code together with the number, which the field never does. There is nothing to generate an example for the chosen country with: libphonenumber formats only the digits that fall into its numbering plan, and arbitrary ones come back ungrouped — the hint would turn into a made-up number. If a hint is needed, pass `placeholder` explicitly.
+- **A value from outside is only shown:** `onChange` isn't called on mount, so a form doesn't take a field the person didn't touch for a changed one.
+- **Only the digits that were typed are taken:** the field puts in no area code, even for a country that has one alone, such as Barbados.
+- **There is no placeholder by default.** If a hint is needed, pass `placeholder`, without a calling code: the field never holds it.
 
 ## A known limit
 
-The validity is counted on the metadata of `libphonenumber-js/min`, which check the length of a number rather than its numbering plan. On an incomplete number, `isValid` can give a false positive: `+48` and 7 digits give `true`. A strict check needs the bundle `/mobile` or `/max`; no decision to change the metadata has been made.
+The validity is counted on the metadata of `libphonenumber-js/min`, which check the length of a number rather than its numbering plan. On an incomplete number, `isValid` can give a false positive: `+48` and 7 digits give `true`. So `isValid` says that a number is possible, not that it exists.

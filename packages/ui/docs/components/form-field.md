@@ -16,25 +16,6 @@ Two controls wrap themselves only sometimes:
 
 ## Examples
 
-### How a ready control uses FormField
-
-A new control of the kit, such as `SegmentedControl`, wraps its content in `FormField`:
-
-```tsx
-export function SegmentedControl({ label, required, errorMessage, helperText, ...props }: SegmentedControlProps) {
-  return (
-    <FormField label={label} required={required} errorMessage={errorMessage} helperText={helperText}>
-      <div className="flex gap-2">
-        {/* the control itself */}
-      </div>
-    </FormField>
-  );
-}
-
-// A form then writes a short call:
-<SegmentedControl label="Size" required items={sizeOptions} />
-```
-
 ### A wrapper for a widget of your own
 
 The label and the error of the system on any element, or on a widget of another library:
@@ -83,6 +64,6 @@ The asterisk is only for the eye: a control tells a screen reader that it is req
 | `id` | `string` | generated | The identifier that links the label with the control through `htmlFor` |
 | `children` | `ReactNode` | — | The control |
 
-There is no separate flag `error`, and there won't be one: two sources of truth — "the field is in error" and "the text of the error" — inevitably drift apart, and then one has to decide which of them wins. The state of error follows from `errorMessage`. An empty array is not an error: the shared helper `formatErrorMessage` brings the text to one string, and the kit exports it for the controls that lay out their error themselves.
+There is no separate flag `error`: the state of error follows from `errorMessage`. An empty array is not an error: the helper `formatErrorMessage` brings the text to one string, and the kit exports it for a control that lays out its error itself.
 
 The types: `FormFieldProps` — the properties above without `children`, which every control of input takes; `FormFieldContainerProps` — the properties of `FormField` itself.

@@ -97,4 +97,4 @@ If the dictionary didn't come up — and the screen may have appeared precisely 
 
 ## Limits
 
-**The default fallback takes the height of the screen** (`min-h-screen`) and centers its card: it is meant for a boundary at the root of the application. A nested boundary, around a part of the page, needs its own `fallback`, or its fallback stretches over the screen. There is no prop for it: it stays so until a product needs nested boundaries.
+**The default fallback takes the height of the screen** (`min-h-screen`) and centers its card: it is meant for a boundary at the root of the application. A nested boundary, around a part of the page, needs its own `fallback`, or its fallback stretches over the screen. There is no prop for it.

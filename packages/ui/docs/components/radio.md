@@ -114,6 +114,6 @@ The other properties are the native attributes of `<input type="radio">`, except
 
 ## Behavior
 
-- `onClick` of a `Radio` is called once per press. The browser forwards a click on the `label` to the `<input>`, and the forwarded click bubbles back up: the component swallows it. A press from the keyboard is born on the `<input>` and reaches the handler the same way, in one call.
+- `onClick` of a `Radio` is called once per press, by a pointer and by the keyboard alike.
 - A disabled option fades its circle alone: the words stay readable, and a chosen one stays chosen.
 - The group is an element with `role="radiogroup"`, described by the hint of its field; its radio buttons share one `name`.

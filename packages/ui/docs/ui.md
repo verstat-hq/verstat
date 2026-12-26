@@ -267,6 +267,8 @@ What is pressed doesn't rise under the pointer: it changes its color.
 
 `min-h-*`, `w-*` and `size-*` take them too. What the application is worked with is known by itself: `node_modules/@verstat/ui/docs/environment.md`. For anything else that is smaller under a mouse, there is the variant `mouse:`, as in `py-3 mouse:py-1`.
 
+**What is pressed is at least 44 × 44 px under a finger.** The components of the kit are. An element of your own that is smaller by its design keeps its size, and gets the area from a pseudo-element: `relative before:absolute before:top-1/2 before:left-1/2 before:size-touch before:-translate-1/2 before:content-['']`. The step `touch` is 44 px under a finger, and under a mouse the size of the element itself.
+
 **Text, 6 sizes** with their lines and weights:
 
 | Class | By default | For |
@@ -365,7 +367,7 @@ const drag = useDragOrder(rows, (ids) => save(ids));
 - The kit ships its dictionary in Ukrainian, English and Russian. For another language, the product brings a dictionary of `ui` itself.
 - What the platform knows comes from `Intl`, in any language: the names of languages in `LanguageToggle`, each in itself; the names of countries in `PhoneInput`, in the language of the interface; the months and days of the calendar; and the units of a duration in `DurationPicker`, through `@verstat/values`.
 - `LanguageToggle` lists the languages that the product declared in `setupI18n`, and isn't drawn for one language. The choice is remembered by the detector of i18next.
-- The week starts on Monday in every language, and the time of day has 24 hours: formats of one market, which open when another market needs them.
+- The week starts on Monday in every language, and the time of day has 24 hours.
 
 ## The parts of the kit
 

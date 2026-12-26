@@ -66,7 +66,7 @@ CREATE TABLE repairs (
 );
 ```
 
-- **A comment after code on the same line stops the run,** with the name of the file and the line. Otherwise the runner would have to cut lines, and a mistake there would make it blind to a change of the SQL.
+- **A comment after code on the same line stops the run,** with the name of the file and the line.
 - The same holds inside the body of a function, `$$ … $$`: put its comments on lines of their own.
 - Don't use `/* … */`: the runner takes it for SQL, so rewording it counts as a change, and an apostrophe in it, as in "it's", misleads the search for comments.
 

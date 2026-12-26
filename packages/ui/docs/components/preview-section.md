@@ -29,10 +29,9 @@ import { PreviewSection } from "@verstat/ui";
 
 The other props are the native attributes of the `<section>` (`React.HTMLAttributes<HTMLElement>`), and `ref` leads to it. The section's own `title` overrides the native one: a tooltip has nothing to do here.
 
-## Decisions the code doesn't show
+## Behavior
 
-**The content is reused, not the section.** The title belongs to the shell of the preview — its spacing and typography. What is taken out is the block inside: one and the same list of child records goes both into a section of a preview and into a tab of an editing form, where the panel of the tab gives the frame. Such a block has one rule: **it doesn't know where it stands**.
-
-**An empty section is not drawn**, its title included. The fields decide themselves whether to show, such as an empty value that is hidden, and a section may be left without a single one; a title over emptiness is the same case that `FormSection` already handles.
+- **What is reused is the block inside, not the section.** The title and its spacing belong to the preview, so the same list of child records goes into a section of a preview and into a tab of a form. Such a block doesn't know where it stands.
+- **An empty section is not drawn**, its title included, as when every field inside it is hidden.
 
 > ⚠️ The section tells it is empty by the **elements** inside its content, not by the text: a section holding a bare string without a wrapper counts as empty and is hidden. Put text into an element, such as `<p>` or `<span>`.

@@ -1,6 +1,6 @@
 ---
 type: component
-description: CalendarGrid — the grid of a calendar on react-day-picker 9, styled by the kit's tokens, with its own caption, the "Today" button, whose day is the one in the tenant's time zone, a quick choice of the month and the year, the edges of a range and swipes; its words written by Intl in any language, and the week from Monday. Read before you show a calendar, or change how the pickers of dates draw theirs.
+description: CalendarGrid — the grid of a calendar on react-day-picker 9, styled by the kit's tokens, with its own caption, the "Today" button, whose day is the one in the tenant's time zone, a quick choice of the month and the year, the edges of a range and swipes; its words written by Intl in any language, and the week from Monday. Read before you show a calendar, or limit the days of one.
 ---
 
 # CalendarGrid
@@ -62,7 +62,7 @@ The first three begin with a capital, by the rules of the language: only the fir
 
 The label of today and of a selected day wraps its full date in the words of the kit, `ui:calendar.todayDate` and `ui:calendar.selectedDate`: "Today, Monday, December 21, 2026, selected", «Сьогодні, понеділок, 21 грудня 2026 р., обрано». In a grid without a mode, whose days are not buttons, the label of the cell of today has the first of them. The words of `react-day-picker` itself are English in every language, so the grid doesn't take them.
 
-**The week starts on Monday in every language:** `WEEK_STARTS_ON` of `@verstat/values`. The first day of the week is a property of the country, not of the language: the semantic periods count the weeks by the same constant, and "this week" in their list matches the week of the grid. Taken from the language, the week of English would start on Sunday, and switching the language would shift the layout by a day.
+**The week starts on Monday in every language:** `WEEK_STARTS_ON` of `@verstat/values`. The semantic periods count their weeks by the same constant, so "this week" in their list matches the week of the grid.
 
 ## Today, and the time zone
 
@@ -76,21 +76,19 @@ The label of today and of a selected day wraps its full date in the words of the
 
 It turns to the current month, and in the mode `single` it also selects today — as the start of the day, the same value a cell of the grid gives. Which day that is: "Today, and the time zone", above. `showTodayButton={false}` hides it.
 
-**In the mode `single` the button obeys the edges of the range and the disabled days, as a cell does.** When today is closed by the matcher `disabled`, or its month is beyond `startMonth` / `endMonth`, the button is off. It used to select the day past the grid and ask neither: in a field with edges, the day was selected past them, and where a choice is saved at once, it was saved. In the modes `range` and `multiple` the button only turns the months, and the disabled days don't concern it.
+**In the mode `single` the button obeys the edges of the range and the disabled days, as a cell does.** When today is closed by the matcher `disabled`, or its month is beyond `startMonth` / `endMonth`, the button is off. In the modes `range` and `multiple` the button only turns the months, and the disabled days don't concern it.
 
 ## A quick choice of the month and the year
 
 The caption of the calendar is a button: it opens an overlay with a grid of months. The year in this overlay is **a button too**, and opens a grid of twelve years; in that view the arrows turn pages of twelve.
 
-The second level appeared after a check on a real scenario: a date of birth in 1990 took **36 presses** of the "previous year" arrow, one per year. For a field filled in while a person waits, that is a failure of the mechanism, not an inconvenience.
-
-The order stays the same — the year, then the month, then the day: choosing a year goes back to the months of the same overlay, not to the calendar, because without a month a year decides nothing yet. The next opening of the overlay starts with the months.
+The order is the year, then the month, then the day: choosing a year goes back to the months of the same overlay, not to the calendar. The next opening of the overlay starts with the months.
 
 ## The edges of the range in the overlay
 
 A month and a year go grey when they are wholly beyond `startMonth` / `endMonth`; the arrows of the overlay go out when not a single available year is left beyond them. For a field with `maxDate` today this means: the months after the current one are unavailable, the next year is unavailable as a whole, and the current year itself can be chosen, as some of its months are still in the range.
 
-**The edges come as properties of their own, not from `disabled`.** The matcher answers only the question "is this day disabled": it can't tell where the range ends, and the overlay needs the edges themselves. Without them it led into emptiness: a month opened, and every day in it was grey.
+**The edges come as properties of their own, not from `disabled`.** The matcher tells only whether a day is disabled: a grid given it alone opens months in which every day is grey. Give it `startMonth` and `endMonth` too.
 
 The active month is always inside the range: a month passed from outside, a swipe or a choice in the overlay beyond an edge is brought back to it.
 
@@ -98,4 +96,4 @@ The active month is always inside the range: a month passed from outside, a swip
 
 ## Swipes
 
-On a touch screen a swipe of more than 40 px across, wider than it is tall, turns the month: to the left the next, to the right the previous. At an edge of the range the turning stops. The swipe sets no state when the finger touches the screen, so that it doesn't break the taps on the days.
+On a touch screen a swipe of more than 40 px across, wider than it is tall, turns the month: to the left the next, to the right the previous. At an edge of the range the turning stops.

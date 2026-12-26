@@ -7,7 +7,7 @@ description: Modal — the modal container of a desktop, on Radix Dialog, with a
 
 The modal container of a desktop, with a trap of the focus, a locked scrolling of the background, animations of the entry and the exit, and stacking: nested modals work.
 
-Its contract mirrors `BottomSheet`, `node_modules/@verstat/ui/docs/components/bottom-sheet.md`: the same names of properties let `DialogShell`, and `FormShell` through it, switch between `Modal` and `BottomSheet` without conversions.
+Its properties have the names of those of `BottomSheet`, `node_modules/@verstat/ui/docs/components/bottom-sheet.md`. What has to be a window on a wide screen and a sheet on a phone is a `DialogShell` or a `FormShell`.
 
 ## Examples
 
@@ -95,7 +95,3 @@ interface OverlayAction {
 - The focus returns, on closing, to the element that had it when the modal opened, such as the button that was pressed. If the application has moved the focus on by then, it stays there
 - The scrolling of the background is blocked
 - Closing on Esc, except in `persistent`
-
-## Dependencies
-
-- `@radix-ui/react-dialog`

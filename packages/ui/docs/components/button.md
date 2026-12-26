@@ -5,7 +5,7 @@ description: Button — the main element of an action, with five variants of acc
 
 # Button
 
-The main element of an action. Five variants by the level of accent, after Material Design 3.
+The main element of an action. Five variants by the level of accent.
 
 ## Examples
 
@@ -56,7 +56,7 @@ With `asChild`, the attribute `disabled` isn't set, as it is invalid on an `<a>`
 
 A hint is **plain text**, `tooltip="…"`. There is no need to wrap the button in `Tooltip` yourself, `node_modules/@verstat/ui/docs/components/tooltip.md`: the button does it.
 
-The main case is **a disabled button**: the hint explains why the action is unavailable. A native `disabled` swallows the events of the mouse and the focus, so a hint on the button itself would never open, and the native `title` isn't shown for the same reason. So on a disabled button the hint is held by a wrapper: it catches the hover, takes a place in the order of Tab, and on a phone opens the hint on a tap. The caller doesn't need to know about it: `disabled` and `tooltip` are enough.
+The main case is **a disabled button**: the hint explains why the action is unavailable. `disabled` and `tooltip` are enough. A disabled button gets no events of the mouse and of the focus, so a wrapper around it holds the hint: it catches the hover, takes a place in the order of Tab, and on a phone opens the hint on a tap.
 
 ## Variants
 

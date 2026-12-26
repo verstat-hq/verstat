@@ -1,11 +1,11 @@
 ---
 type: component
-description: Tooltip, a short hint for an element that appears on hover and on focus from the keyboard, built on @radix-ui/react-tooltip, which also works for a disabled element through disabledTrigger. Read before giving an element a hint, especially a disabled button that should say why.
+description: Tooltip, a short hint for an element that appears on hover and on focus from the keyboard, which also works for a disabled element through disabledTrigger. Read before giving an element a hint, especially a disabled button that should say why.
 ---
 
 # Tooltip
 
-A short hint for an element: it appears on hover and on focus from the keyboard. It is built on `@radix-ui/react-tooltip`, the same library as the kit's modals and popup panels.
+A short hint for an element: it appears on hover and on focus from the keyboard.
 
 ## Examples
 
@@ -40,20 +40,16 @@ import { TriangleAlert } from "@verstat/ui/icons";
 
 The other props are the native attributes of the `<div>` of the hint itself, and `ref` leads to it.
 
-## Decisions the code doesn't show
+## Behavior
 
-**A disabled element is the main case.** The native `disabled` kills the events of the mouse and the focus, so a hint hung on the button itself would never open — exactly where a person most needs to learn why the action is not available. With `disabledTrigger`, the trigger is a wrapper, `<span tabIndex={0}>`:
+**On a disabled element give `disabledTrigger`.** It is where a person most needs to learn why the action is not available, and a disabled element gets no events of the mouse and of the focus. The trigger is then a wrapper, `<span tabIndex={0}>`:
 
-- it catches the hover instead of the button;
+- it catches the hover in place of the element;
 - it joins the tab order, so the reason can be learned from the keyboard;
-- it opens the hint on a press: a phone has no hover, and pressing a disabled button is the only way to ask "why can't I". For an ordinary trigger, Radix does the opposite and closes the hint on a press: there the press performs the action.
+- it opens the hint on a press, as a phone has no hover. The hint of an ordinary trigger closes on a press: there the press performs the action.
 
-**Not `title`.** The browser's own hint doesn't show on a disabled button for the same reason, it can't be seen from the keyboard or on a phone at all, and its look and delay are the browser's.
+**Don't write the native `title` in its place:** the browser doesn't show it on a disabled button, from the keyboard or on a phone.
 
-**Not `aria-disabled` instead of `disabled`.** A button that looks disabled but stays in the focus and in the form has to block the press and the submission of the form by Enter itself; the wrapper solves the same task without changing what `disabled` means for the button.
+**No provider is needed** at the root of the application.
 
-**Every hint has its own provider.** An application needn't remember a `Tooltip.Provider` at its root; the shared "warm" delay between neighboring hints doesn't work then, and the kit doesn't promise it.
-
-**The portal goes into the content of the nearest modal** (`usePortalContainer`), as for the kit's other panels.
-
-**The colors are the surface turned over, from the same tokens:** the background `bg-on-surface`, the text `text-surface`. The palette has no tokens of an "inverse surface", and there is no point in adding them for one plate. The rounding is `rounded-compact`, as for the other small plates.
+**It is dark in the light theme, and light in the dark one.**

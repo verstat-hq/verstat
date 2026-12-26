@@ -32,10 +32,13 @@ A project gets what it follows or uses. Into a package go:
 
 These stay in the repository and are not published:
 
-- the decisions of the framework and their reasons;
+- the decisions of the framework and their reasons, those of a single component too: `docs/decisions/0077-small-choices-in-components.md`;
+- how a component or a function works inside, what it replaced, how it was measured or checked, what isn't verified and what is planned;
 - this document, the release procedure, how to write a rule, and how to develop the command;
 - the checklists of manual testing of the kit's components, `docs/kit/manual-tests/`: they check the kit, not a project;
 - the sources and tests of the tools, `src/` and `test/`.
+
+A document of a package may give a reason where it changes what its reader does: it stops a wrong use, or explains a behavior they will meet. A reason that only defends how the package is made stays here. What is missing is said as a limit, "it has no selection of rows", not as a plan. Neither does a shipped document name a stand, a test or a path of this repository.
 
 A package's runtime dependencies are installed into every project with it: add one only when the package can't do without it, and name what it is for in the report. `@verstat/method` depends on `yaml` alone, to read the headers of documents as the YAML they are.
 

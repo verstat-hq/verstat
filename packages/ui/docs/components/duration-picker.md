@@ -7,7 +7,7 @@ description: DurationPicker — the field of a duration, an ISO 8601 IsoDuration
 
 The field of a duration: an `IsoDuration`, an ISO 8601 duration such as `"PT1H30M"` or `"PT45M"`.
 
-- **The type of the domain:** it takes and gives an `IsoDuration`. The control and the value of the form speak one language, so there is no adapter of conversion at the border of the control. What goes out is always **the canonical form**, `PT[nH][nM][nS]`: the diff of a form depends on it.
+- **The type of the domain:** it takes and gives an `IsoDuration`, so a form converts nothing. What goes out is always **the canonical form**, `PT[nH][nM][nS]`: equal durations compare equal.
 - **The minutes are the control's own business:** both columns of the choice are marked in minutes, but they don't go out of it.
 - **Quick chips of presets:** 30 and 45 minutes, 1, 1.5, 2 and 3 hours, labeled with the units of the language of the interface, such as «30 хв» and «1.5 год» in Ukrainian, "30 min" and "1.5 hr" in English.
 - **Two columns:** the hours, from 0 to the whole hours of `maxMinutes` and no more than 12, and the minutes, from 0 by `minuteStep`.
@@ -59,5 +59,5 @@ It takes the properties of `FormField` — `label`, `helperText`, `errorMessage`
 ## Behavior
 
 - The draft starts at the value, or at 60 minutes when there is none; a chip or a choice in a column changes only the draft, and the value changes on "Apply".
-- On opening, the selected hour and minute are scrolled to the middle of their columns, by `scrollIntoView` where the browser has it and by the scroll of the column otherwise.
+- On opening, the selected hour and minute are scrolled to the middle of their columns.
 - A zero duration shows as an empty field, like no value at all.

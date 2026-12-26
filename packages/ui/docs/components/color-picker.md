@@ -78,4 +78,4 @@ The ref goes to the trigger, a `<button>`. `ui:` names a key of the kit's dictio
 - **Choosing** a color closes the palette.
 - **Clearing**: with `clearable` and a color selected, a button next to the trigger resets the value to `null`. It stands beside the trigger, not inside it: a button can't be nested in a button. A second click on the selected color clears it too.
 - **The field**: outside a parent `FormField`, the picker wraps itself in one when it has a `label`, a `helperText`, an error, `required` or a `containerClassName`. Inside a `FormField`, it takes the id, the hint, the error and the disabled state from it.
-- **Accessibility**: the trigger is a `combobox` with `aria-expanded` and `aria-haspopup="dialog"`; the palette is a `listbox`, and each color is an `option` with `aria-selected`, named by its HEX code. A `listbox` rather than a `radiogroup`: the `radio` role would need a real `<input type="radio">` under each swatch.
+- **Accessibility**: the trigger is a `combobox` with `aria-expanded` and `aria-haspopup="dialog"`; the palette is a `listbox`, and each color is an `option` with `aria-selected`, named by its HEX code.

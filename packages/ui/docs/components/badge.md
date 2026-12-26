@@ -41,7 +41,7 @@ buildEnumOptions<OrderStatus>([
 | `color` | `string` | — | The class of a token, such as `text-chart-1`, for a value that isn't a status. A `tone` wins over it |
 | `className` | `string` | — | Extra classes of the root |
 
-The other props are the native attributes of the `<span>` (`React.HTMLAttributes<HTMLSpanElement>`), and `ref` leads to it. The badge's own `color` overrides the native legacy attribute: it doesn't reach the markup, because the component takes it apart.
+The other props are the native attributes of the `<span>` (`React.HTMLAttributes<HTMLSpanElement>`), and `ref` leads to it. The badge's own `color` overrides the native legacy attribute.
 
 ## Which tone
 
@@ -55,12 +55,9 @@ The other props are the native attributes of the `<span>` (`React.HTMLAttributes
 
 The product decides which status means what; the tones are the same as those of a message, `Alert`.
 
-## Decisions the code doesn't show
+## The tones and the color
 
-**A tone is named by its meaning, not by a status.** "Done" of an order and "paid" of a bill are both `success`.
-
-**A tone is a pair, a text on a ground of its own.** One color, half-transparent under itself, was read badly: a warning had a contrast of 3 to 1. The pairs have 4.5 or more, in both themes.
-
-**The tones don't follow the color of the product.** With a brick-red product, "new" would look like a trouble.
-
-**A color is a class, not a value**, and only for what isn't a status, such as the series of a chart. Its ground is the same color through transparency (`bg-current/12`), so its contrast is yours to check. A raw hex value is not passed here: the colors of the kit are semantic tokens.
+- **A tone is named by its meaning, not by a status:** "done" of an order and "paid" of a bill are both `success`.
+- **A tone is a pair,** a text on a ground of its own, with a contrast of 4.5 or more in both themes.
+- **The tones don't follow the color of the product:** with a brick-red one, "new" would look like a trouble.
+- **`color` is a class, not a value,** and only for what isn't a status, such as the series of a chart. Its ground is the same color through transparency (`bg-current/12`), so its contrast is yours to check. Don't pass a raw hex value.

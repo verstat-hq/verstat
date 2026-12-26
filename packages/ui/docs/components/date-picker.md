@@ -57,7 +57,7 @@ It takes the properties of `FormField` — `label`, `helperText`, `errorMessage`
 
 ## Behavior
 
-- The calendar opens on the month of the selected date, not on today's: the panel mounts anew on every opening, and without it a person who opened a field with a date of birth in 1993 landed thirty-three years away every time.
+- The calendar opens on the month of the selected date, not on today's.
 - "Reset" brings the draft back to the value the panel was opened with; closing the panel past the buttons — a click outside it, `Esc` — leaves the value as it was. Clearing is the cross, not "Reset".
 - `minDate` and `maxDate` go to the calendar twice: as disabled days, and as the edges of its range, which the overlay of months and years needs.
 - On a desktop the panel is drawn next to its field, not in a portal: inside a modal dialog it stays inside the dialog, and scrolls with the wheel. `Esc` closes only the panel, not the form around it.

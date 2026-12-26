@@ -7,7 +7,7 @@ description: ConfirmProvider and useConfirm — the confirmation of an action, t
 
 The confirmation of an action: the question "sure?" before something the person won't be able to undo. What can be undone is done at once instead, with an undo in a toast: `node_modules/@verstat/ui/docs/components/toast.md`.
 
-It consists of a provider, which holds the question and draws it, and a hook, which asks it. There is no component to put next to a button, on purpose: see "Why a hook, not a component".
+It consists of a provider, which holds the question and draws it, and a hook, which asks it. There is no component to put next to a button: a question is asked in the middle of a handler, and the handler goes on by the answer.
 
 ## Examples
 
@@ -65,18 +65,10 @@ It resolves `true` only on the agreement. A refusal, `Esc` and a click outside g
 
 `ui:` names a key of the kit's dictionary.
 
-## Why a hook, not a component
+## The surface
 
-A confirmation is needed **in the middle of a handler**: "delete?" → delete or not. A component lives in the markup, so every place would have to keep its own `pending` state, its own overlay, and remember that the action goes on after the answer.
-
-That is exactly how it was before this primitive: one shell alone could ask for a confirmation, `PreviewShell`, and lists deleted records without asking. The hook removes the choice between "ask" and "forget": asking takes one line.
-
-## Why the provider chooses the surface
-
-The caller doesn't know how it will be answered, and that is the main property: the look of the confirmation changes in one place for the whole application, without touching a single call. The point of `surface` is mobile, where the center of the screen is out of the thumb's reach, and a sheet comes to where the hand is.
-
-**There is no popover at the element.** It needs an anchor node, and the question is asked from a handler, where the DOM node of the button is no longer at hand. It comes as an optional anchor in `ConfirmOptions` — an extension, not a rework: calls without an anchor keep working.
+`surface` is set once, at the provider, for the whole application: a call doesn't say how its question is asked. With `"auto"` a phone gets a sheet, within reach of the thumb. There is no question in a popover at the element that was pressed.
 
 ## One question at a time
 
-While a question is open, the interface under it is blocked: a second question has nowhere to come from, and a queue would be a mechanism without a consumer. If a second one comes anyway, from code, the first one is closed with a refusal: two can't be shown at once, and losing the new one is worse than cancelling the old one, which hasn't been answered yet.
+While a question is open, the interface under it is blocked. If the code asks a second one meanwhile, the first is closed with a refusal, and the second is shown.
