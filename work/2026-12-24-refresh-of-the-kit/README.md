@@ -26,6 +26,7 @@ The maintainer's words of 2026-12-24, retold:
 - Of 2026-12-25, of what comes after the release: begin with the look. First an analysis of the decisions there are, what in them is outdated and what has to change; and everything it finds is shown, in a browser or in another way, not only told.
 - Of the same day, after the analysis: go through its sections one by one. They approve each, or ask for changes; a change is made in the sketch at once, and what is approved is marked.
 - Of the same day, with the look and the demo done: the branch goes to `origin`, and isn't merged yet, since other packages are on their way into the framework. **The look goes out before the UI by model moves here:** first the branch is merged and released, then the repository the framework came from updates to it, and only then the UI by model is moved, on top of the new kit.
+- Of 2026-12-26, after the toast and the menu: go on with the sketch of an empty state and a skeleton, for now without a selection of rows.
 
 Out of this task until the maintainer decides: any change of the code of the kit but the answer to a press, with the clickable card, and the defects named above.
 
@@ -121,7 +122,8 @@ As the audit found them; what is fixed since is in "Where it stands".
    - [x] A test project on every component of the kit, which compared the new look with that of 0.2.0 and then stayed as the demo of the kit, on the kit of the repository alone: `demo/README.md`, [0068](../../docs/decisions/0068-test-project-on-the-kit.md).
 4. **The missing components,** by what a screen needs first: a toast with an undo, a menu, an item of a list, a status with a name, an empty state, a skeleton, an avatar, a header of a page, a selection of rows. Begun on 2026-12-25 by the maintainer's word, in this order, each first as a sketch they approve in a browser, as the look was:
    - [x] A toast and a menu: [0069](../../docs/decisions/0069-toast-and-menu.md), in the kit since 2026-12-26.
-   - [ ] An empty state, a skeleton and a selection of rows.
+   - [ ] An empty state and a skeleton: the sketch is made, and waits for the maintainer.
+   - [ ] A selection of rows. Put off by the maintainer on 2026-12-26, until they come back to it.
 5. **The guidance for projects:** one document of the package on choosing and composing, for the questions of finding 8, and the few rules that every session has to know in the digest. It is written together with the parts above, as each settles its question.
 6. **The libraries under the kit.** `Select`, the menus and the segmented control are made by hand and lack a part of the keyboard; vaul has no maintainer. React Aria or Base UI is chosen by a prototype on an iPhone, a range of dates in a sheet with the keyboard open. It can wait until the parts above, unless a missing component needs it first.
 
@@ -154,9 +156,44 @@ Learned from the sketch, for the code:
 - A right click needs the row of `Table` under it: the sketch finds it through a cell, and the table should give it.
 - `aria-disabled`, not `disabled`: a disabled button can't be reached to read why.
 
+## The empty state and the skeleton: the sketch
+
+Made on 2026-12-26 as a page to try in a browser: a copy of the demo on a copy of the kit, where the records of each screen can be arriving, read again, absent or failed to load, on a desktop and on a phone. The maintainer hasn't answered yet, and none of it is in the kit.
+
+What there is now: `emptyText` of `Table` and `VirtualList`, a line of grey text; private placeholders in both, three bars in every row whatever its columns; a line of text in `PreviewShell` for loading, for an error and for a record that isn't found. [0054](../../docs/decisions/0054-table-and-virtual-list.md) says that the look of loading was never confirmed.
+
+Looked at for it: Cloudscape, Carbon, Primer and Atlassian on empty states; Carbon, Cloudscape, Fluent, Primer, Atlassian, Nielsen Norman Group and Vercel on loading. They agree on most of what follows. Where they don't: Carbon takes the table away when it is empty, Cloudscape keeps it, and the proposal takes each where it fits.
+
+Proposed for the empty state, `EmptyState`:
+
+- It says what isn't here, why, and what to do: a title, a line or two, one action, at most a quieter second one. An icon of what would be here, in a circle.
+- The cases aren't alike. **Nothing yet:** it stands in place of the whole list with its filters, and its button is that of the screen, by the same words. **Nothing found:** under the header of the table, with the search and the filters in place, and a button that clears them. **Failed to load:** in the tone of an error, with a button to try again; it never looks as if there were nothing. **No access:** says whom to ask. **All is done:** good news, without a button.
+- Its button is `tonal`: the filled one of the screen stays the only one.
+- Two sizes: for a list or a screen, and for a card, a panel or a popover. In a list of choices a line of text stays.
+- `Table` and `VirtualList` take it by a new property, `empty`; `emptyText` stays for a line. `PreviewShell` draws its error and its "not found" by it.
+
+Proposed for the skeleton, `Skeleton` in a `SkeletonGroup`:
+
+- It comes after 200 ms, so a quicker answer shows nothing. The records never wait for it: it fades in, instead of staying for a least time.
+- It has the shape of what comes: in a table each block stands in its column, at its edge, in a row of the same height; a line of it is as high as the line of the text it stands for, so nothing jumps. What is known stays real: the header of the table, the title of a preview, the names of the figures of a report.
+- As many rows as the area shows, paler downwards: how many records will come isn't known.
+- The whole of it breathes as one, by its opacity. A gleam that runs over it and a still one are there to compare. With reduced motion it is still.
+- `VirtualList` takes the skeleton of its row by `renderSkeleton`; a screen of its own layout builds one of the same cards.
+- When records are read again, they stay as they are, bright and pressed as before, and a thin line runs at the top. Now they fade to .55; that is there to compare. If the reading fails, a toast says so, and the records stay.
+
+Shown beside them, by the finding of the step before: **the edge of a pinned column** of `Table`. A hairline and a soft shade stand at it only while something lies under the column. Without it a number that is half covered reads as another one, "100" as "1". It changes the look of the table, which is approved, so it waits for the maintainer's word too.
+
+Learned from the sketch, for the code:
+
+- The shade can't be a plain shadow of each cell: it makes a spot in every row. It is the shadow of a taller box, cut at the edges of the row by `clip-path`.
+- After "Try again" or "Clear", the button is gone, and the focus falls to the page. The table and the list have to take it.
+- `EmptyState` lies in a `treegrid`, so there it needs a row and a cell around it.
+- A `role="status"` that comes together with its words may not be read out: the region has to be there before them.
+- The skeleton of a table with a pinned column on a phone, and the number of rows in a list that scrolls with the page, are to be checked on a real phone.
+
 ## Questions for the maintainer
 
-None is open.
+- The empty state and the skeleton as they are in the sketch: whether they go into the kit, and of the four choices, whether each stays as proposed: a skeleton that breathes, an icon in a circle, rows that stay bright while they are read again, a shade at the edge of a pinned column.
 
 Answered on 2026-12-26: the toast is dark, stands at the left and shows up to three, the menu is as it is in the sketch, and the toast may show the time it has left.
 
