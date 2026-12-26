@@ -1,4 +1,4 @@
-import { Slot } from "@radix-ui/react-slot";
+import { Slot, Slottable } from "@radix-ui/react-slot";
 import { forwardRef } from "react";
 import { pressable } from "../../../press/index.js";
 import type { ControlSize } from "../../../types/size.js";
@@ -118,7 +118,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 				{/* Icon (start) */}
 				{!loading && icon && iconPosition === "start" && <span className="shrink-0">{icon}</span>}
 
-				{children}
+				{/* With asChild, this is the child that takes the place of the button, with the rest inside it. */}
+				<Slottable>{children}</Slottable>
 
 				{/* Icon (end) */}
 				{!loading && icon && iconPosition === "end" && <span className="shrink-0">{icon}</span>}
