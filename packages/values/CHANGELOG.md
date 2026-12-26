@@ -1,5 +1,11 @@
 # @verstat/values
 
+## 0.4.0
+
+### Patch Changes
+
+- ea47ced: The document of the time zone of the device says when the gate holds its rule: only when the project's lint is in the gate.
+
 ## 0.3.0
 
 ### Minor Changes

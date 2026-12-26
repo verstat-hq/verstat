@@ -1,5 +1,24 @@
 # @verstat/ui
 
+## 0.4.0
+
+### Minor Changes
+
+- bf250c6: A choice gives a value of the type of its state and takes records of any type, a person's theme outlives a reload, and five components no longer get in the way of a whole screen.
+- de5e4ec: A toast that tells what is done and undoes it, and a menu for a button, a right click and a row of a table.
+- 3c082f3: An empty state that says what to do, a skeleton in the shape of what comes, and records that stay bright while they are read again.
+- 2d5b04d: A new look: a product gives one color and gets a palette in both themes, panels lie on a tinted page, controls are bigger under a finger than under a mouse, and the font is Onest.
+
+### Patch Changes
+
+- 403f369: `Button` with `asChild` is drawn: it threw "Slot failed to slot onto its children".
+- ae250e0: A document that says which component to take and how to put a screen together, and two rules of it for the agent of a project.
+- ea47ced: The documents of the components say how each behaves and where its limits are, and no longer how it is made.
+- 738fc61: A guide to moving people to a new version of an application without breaking what they do, with the code to copy.
+- Updated dependencies [ea47ced]
+  - @verstat/values@0.4.0
+  - @verstat/i18n@0.4.0
+
 ## 0.3.0
 
 ### Patch Changes
