@@ -5,7 +5,7 @@ description: Tabs — a strip of tab buttons that switches a value and renders n
 
 # Tabs
 
-A strip of tabs that switches between views, filters or categories on a page.
+A strip of tabs that switches between the views of a page. A choice of which records of one list are shown is a `SegmentedControl`: `node_modules/@verstat/ui/docs/choosing.md`.
 
 > **It is only the strip of buttons.** It doesn't show the content of the tabs and knows nothing about it. When the panels are sibling blocks of one tree, use `TabView`, `node_modules/@verstat/ui/docs/components/tab-view.md`: it ties each button to its panel for a screen reader and keeps all the panels mounted. A bare `Tabs` is for when something else renders the content: for example, the tabs are routes, and the router puts in the panel.
 

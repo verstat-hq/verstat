@@ -10,9 +10,9 @@ import {
 	Input,
 	LoadingBar,
 	type RowGroup,
+	SegmentedControl,
 	Skeleton,
 	SkeletonGroup,
-	Tabs,
 	useLayoutMode,
 	useScreenReachesBottom,
 	VirtualList,
@@ -75,10 +75,10 @@ export function ClientsScreen(): React.ReactElement {
 
 	const rows = records.hasRows ? found : [];
 
-	const tabs = (["all", "regular", "business"] as const).map((id) => ({
-		id,
+	const kinds = (["all", "regular", "business"] as const).map((id) => ({
+		value: id,
 		label: t(`kind.${id}`),
-		badge: records.hasRows ? all.filter((row) => isOf(row, id)).length : undefined,
+		count: records.hasRows ? all.filter((row) => isOf(row, id)).length : undefined,
 	}));
 
 	const nothing = records.isFailed ? (
@@ -132,11 +132,11 @@ export function ClientsScreen(): React.ReactElement {
 				<>
 					<div className="flex flex-wrap items-center gap-3">
 						<div className="w-full sm:w-auto">
-							<Tabs
-								variant="segmented"
-								items={tabs}
+							<SegmentedControl
+								items={kinds}
+								itemCount="count"
 								value={kind}
-								onChange={(id) => patchParams({ kind: id === "all" ? null : String(id) })}
+								onChange={(value) => patchParams({ kind: value === "all" ? null : value })}
 							/>
 						</div>
 						<div className="w-full sm:ml-auto sm:w-64">

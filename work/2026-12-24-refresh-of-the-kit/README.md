@@ -28,6 +28,7 @@ The maintainer's words of 2026-12-24, retold:
 - Of the same day, with the look and the demo done: the branch goes to `origin`, and isn't merged yet, since other packages are on their way into the framework. **The look goes out before the UI by model moves here:** first the branch is merged and released, then the repository the framework came from updates to it, and only then the UI by model is moved, on top of the new kit.
 - Of 2026-12-26, after the toast and the menu: go on with the sketch of an empty state and a skeleton, for now without a selection of rows.
 - Of the same day, of that sketch: it is fine as a whole, and can be made. How a skeleton moves has to be a parameter, with all three of the ways, and breathing by default. In an empty state the icon stands in a circle. They agree with the rest.
+- Of the same day, after that: do the fifth part, the document for projects on which component to choose when, with short rules in the digest, and then stop.
 
 Out of this task until the maintainer decides: any change of the code of the kit but the answer to a press, with the clickable card, and the defects named above.
 
@@ -125,7 +126,7 @@ As the audit found them; what is fixed since is in "Where it stands".
    - [x] A toast and a menu: [0069](../../docs/decisions/0069-toast-and-menu.md), in the kit since 2026-12-26.
    - [x] An empty state and a skeleton: approved by a sketch, and in the kit since 2026-12-26 ([0070](../../docs/decisions/0070-empty-state-and-skeleton.md)).
    - [ ] A selection of rows. Put off by the maintainer on 2026-12-26, until they come back to it.
-5. **The guidance for projects:** one document of the package on choosing and composing, for the questions of finding 8, and the few rules that every session has to know in the digest. It is written together with the parts above, as each settles its question.
+5. **The guidance for projects.** Done on 2026-12-26: `packages/ui/docs/choosing.md`, a section of the digest, and [0071](../../docs/decisions/0071-choosing-a-component.md). An agent tried it on an application of its own; `Button` with `asChild`, which threw, is mended on the way. As it was proposed: one document of the package on choosing and composing, for the questions of finding 8, and the few rules that every session has to know in the digest. It is written together with the parts above, as each settles its question.
 6. **The libraries under the kit.** `Select`, the menus and the segmented control are made by hand and lack a part of the keyboard; vaul has no maintainer. React Aria or Base UI is chosen by a prototype on an iPhone, a range of dates in a sheet with the keyboard open. It can wait until the parts above, unless a missing component needs it first.
 
 ## The toast and the menu: the sketch
@@ -194,7 +195,7 @@ Learned from the sketch, for the code:
 
 ## Questions for the maintainer
 
-None is open.
+- In the demo a client opens in a window in the middle of the screen, `DialogShell`. By the document on choosing, a record is looked at in `PreviewShell`, a panel at the side that leaves the list in sight. Whether to change it: it alters a screen they have seen and liked.
 
 Answered on 2026-12-26, of the empty state and the skeleton: they go into the kit as proposed, with the way a skeleton moves a parameter.
 
@@ -208,5 +209,5 @@ Answered on 2026-12-25, in the review of the look above: the sketch is the direc
 - [x] The mechanism of the answer to a press, and why its shape was chosen, are in a decision, and 0045 and 0048 agree with it.
 - [x] The direction of the look is in a decision, or its refusal is.
 - [ ] Every defect of the audit is fixed, or is refused with its reason.
-- [ ] The guidance for projects is in the documents of the package, and its short rules in the digest.
+- [x] The guidance for projects is in the documents of the package, and its short rules in the digest.
 - [ ] Every number of this task that is referred to from elsewhere has a new address, and the references are rewritten in the same change.

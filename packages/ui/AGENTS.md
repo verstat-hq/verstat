@@ -17,6 +17,22 @@ Full text: `node_modules/@verstat/ui/docs/ui.md`
 
 Full text: `node_modules/@verstat/ui/docs/press.md`
 
+## Which component to take
+
+- Before you build a screen, a form or a window, read the full text: it says which component answers which question.
+- Don't give a page or a window two `filled` buttons, the default of `Button`: the main action is one, the others are `tonal`, `outlined` or `text`, and "Cancel" is `text`.
+- Don't choose between a window and a sheet by the device yourself: `FormShell`, `DialogShell` and `PreviewShell` do it, and `useConfirm` by `surface` of its provider.
+
+Full text: `node_modules/@verstat/ui/docs/choosing.md`
+
+## What a person is told
+
+- Don't ask by `useConfirm` before what can be undone: do it, and give "Undo" in a toast. Don't say a success by an `Alert`: it stays when it is no longer news.
+- Don't disable the save of a form because something isn't filled in, nor say its errors by a toast: let it be pressed, and show the errors at the fields.
+- Don't show a list that is being read, or couldn't be read, as an empty one.
+
+Full text: `node_modules/@verstat/ui/docs/choosing.md`
+
 ## A way out of a form
 
 - Don't open a `FormShell` that can only be saved: it is `persistent` by default, so Esc, the backdrop and a swipe don't close it. Give it a way out without saving, such as `secondaryAction` with "Cancel", or `persistent={false}`.

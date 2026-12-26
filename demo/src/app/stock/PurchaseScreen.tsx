@@ -2,17 +2,17 @@ import { useTranslation } from "@verstat/i18n";
 import {
 	Alert,
 	AlertDescription,
-	AlertTitle,
 	Button,
 	Card,
 	Checkbox,
 	Count,
 	cn,
+	EmptyState,
 	NumberInput,
 	useConfirm,
 	useToast,
 } from "@verstat/ui";
-import { CircleCheck, Info, Send } from "@verstat/ui/icons";
+import { Info, PackageCheck, Send } from "@verstat/ui/icons";
 import { useMemo, useRef, useState } from "react";
 import { useWorkshop } from "../data/store";
 import { useTexts } from "../data/texts";
@@ -31,7 +31,7 @@ export function PurchaseScreen(): React.ReactElement {
 	);
 	const [left, setLeft] = useState<ReadonlySet<string>>(new Set());
 	const [counts, setCounts] = useState<Record<string, number>>({});
-	const [sent, setSent] = useState(0);
+	const [isSending, setIsSending] = useState(false);
 	const toast = useToast();
 	/** The supplier answers at the second time, to show what a failure looks like. */
 	const isSecondTime = useRef(false);
@@ -54,8 +54,10 @@ export function PurchaseScreen(): React.ReactElement {
 	}
 
 	function deliver(message = toast({ text: t("sending"), loading: true })): void {
+		setIsSending(true);
 		// The time a server would take.
 		setTimeout(() => {
+			setIsSending(false);
 			if (!isSecondTime.current) {
 				isSecondTime.current = true;
 				message.update({
@@ -65,29 +67,25 @@ export function PurchaseScreen(): React.ReactElement {
 				});
 				return;
 			}
-			message.close();
+			message.update({ text: t("sentTitle", { count: chosen.length }), tone: "success" });
 			for (const part of chosen)
 				changePart(part.id, { ordered: countOf(part.id, part.min, part.count) });
-			setSent(chosen.length);
 		}, 1200);
 	}
 
 	return (
 		<div className="flex max-w-3xl flex-col gap-4">
 			<PageHeader title={t("purchaseTitle")} summary={t("purchaseHint")} />
-			{sent > 0 ? (
-				<Alert variant="success" icon={<CircleCheck className="size-4" />}>
-					<AlertTitle>{t("sentTitle", { count: sent })}</AlertTitle>
-					<AlertDescription>{t("sentText")}</AlertDescription>
-				</Alert>
-			) : (
-				<Alert variant="info" icon={<Info className="size-4" />}>
-					<AlertDescription>{t("deliveryDay")}</AlertDescription>
-				</Alert>
-			)}
+			<Alert variant="info" icon={<Info className="size-4" />}>
+				<AlertDescription>{t("deliveryDay")}</AlertDescription>
+			</Alert>
 			<section className={cn(LOOK.panel, "overflow-hidden")}>
 				{needed.length === 0 ? (
-					<p className={cn("p-6 text-center", LOOK.body)}>{t("nothingToBuy")}</p>
+					<EmptyState
+						icon={PackageCheck}
+						title={t("nothingToBuy")}
+						description={t("nothingToBuyText")}
+					/>
 				) : (
 					<>
 						<div className="border-outline-variant border-b px-4 py-2">
@@ -154,7 +152,7 @@ export function PurchaseScreen(): React.ReactElement {
 					</div>
 					<Button
 						icon={<Send className="size-4" />}
-						disabled={chosen.length === 0}
+						disabled={isSending || chosen.length === 0}
 						tooltip={chosen.length === 0 ? t("chooseFirst") : undefined}
 						onClick={send}
 					>

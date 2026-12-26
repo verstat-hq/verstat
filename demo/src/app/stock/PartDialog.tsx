@@ -1,5 +1,5 @@
 import { useTranslation } from "@verstat/i18n";
-import { Alert, AlertDescription, cn, DialogShell, NumberInput, Slider } from "@verstat/ui";
+import { Alert, AlertDescription, cn, FormShell, NumberInput, Slider } from "@verstat/ui";
 import { CircleCheck, TriangleAlert } from "@verstat/ui/icons";
 import { useState } from "react";
 import { useWorkshop } from "../data/store";
@@ -41,7 +41,7 @@ function OpenDialog({ part, open, onClose, onExited }: OpenDialogProps): React.R
 	const isLow = (count ?? 0) < min;
 
 	return (
-		<DialogShell
+		<FormShell
 			open={open}
 			onClose={onClose}
 			onExited={onExited}
@@ -86,6 +86,6 @@ function OpenDialog({ part, open, onClose, onExited }: OpenDialogProps): React.R
 					</AlertDescription>
 				</Alert>
 			</div>
-		</DialogShell>
+		</FormShell>
 	);
 }

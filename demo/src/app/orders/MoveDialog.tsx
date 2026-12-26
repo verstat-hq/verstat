@@ -80,7 +80,7 @@ function OpenDialog({ order, open, onClose, onExited }: OpenDialogProps): React.
 			onExited={onExited}
 			title={t("moveTitle")}
 			modalSize="sm"
-			primaryAction={{ label: t("move"), onClick: save, disabled: !date || !time }}
+			primaryAction={{ label: t("move"), onClick: save }}
 			secondaryAction={{ label: t("cancel"), onClick: onClose }}
 		>
 			<div className="flex flex-col gap-4">

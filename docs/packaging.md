@@ -66,7 +66,7 @@ A package of code, such as `@verstat/values` or `@verstat/i18n`, is built by `ts
 - `globals.css` doesn't import Tailwind: the product's CSS imports it, then the kit's. It names the classes of the kit by `@source "."`, everything next to it, which in the package is the built code, and imports the CSS of its libraries itself: the font, the styles of the chart, and the animations of tw-animate-css, which its classes name. No module of the kit imports CSS, so that its root imports in Node and in the Vitest of a product without configuration.
 - Its peer dependencies: React and React DOM, Tailwind CSS, and those it passes on, i18next, react-i18next and zod.
 - Its `tsconfig.json` turns `exactOptionalPropertyTypes` off, as Radix does; `noUncheckedIndexedAccess` stays on, as in the base. Where an index is in range by construction, such as a row that a virtualizer counted, the kit writes `!`, and `biome.json` turns `style/noNonNullAssertion` off for it. Biome reads the directives of Tailwind in its CSS: `css.parser.tailwindDirectives`.
-- Its documents: `docs/ui.md`, the module, with how a product connects the kit; `docs/components/`, a document of each component; `docs/pickers.md`, `docs/icons.md` and `docs/environment.md`, the parts that several components share.
+- Its documents: `docs/ui.md`, the module, with how a product connects the kit; `docs/choosing.md`, which component to take and how a screen is put together; `docs/components/`, a document of each component; `docs/pickers.md`, `docs/icons.md` and `docs/environment.md`, the parts that several components share.
 
 ## Files the agent reads through node_modules
 

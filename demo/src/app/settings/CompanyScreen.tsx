@@ -1,7 +1,5 @@
 import { useTranslation } from "@verstat/i18n";
 import {
-	Alert,
-	AlertDescription,
 	Button,
 	Card,
 	CheckboxGroup,
@@ -14,11 +12,12 @@ import {
 	Switch,
 	Textarea,
 	TimePicker,
+	useToast,
 } from "@verstat/ui";
-import { CircleCheck } from "@verstat/ui/icons";
 import { type TimeString, toIsoDuration, toTimeString } from "@verstat/values";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { BRAND_NAME, nameBrand } from "../configure";
+import { focusFirstError } from "../focus-first-error";
 import { PageHeader } from "../shell/PageHeader";
 
 const DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as const;
@@ -38,16 +37,23 @@ export function CompanyScreen(): React.ReactElement {
 	const [reminders, setReminders] = useState<boolean | null>(true);
 	const [saturday, setSaturday] = useState<boolean | null>(null);
 	const [isSaving, setIsSaving] = useState(false);
-	const [isSaved, setIsSaved] = useState(false);
+	const [isChecked, setIsChecked] = useState(false);
+	const fieldsRef = useRef<HTMLDivElement>(null);
+	const toast = useToast();
 	const isTooEarly = opens !== null && closes !== null && closes <= opens;
 
 	function save(): void {
+		setIsChecked(true);
+		if (!name.trim() || isTooEarly) {
+			focusFirstError(fieldsRef.current);
+			return;
+		}
 		setIsSaving(true);
 		setTimeout(() => {
-			nameBrand(name.trim() || BRAND_NAME);
-			setShownName(name.trim() || BRAND_NAME);
+			nameBrand(name.trim());
+			setShownName(name.trim());
 			setIsSaving(false);
-			setIsSaved(true);
+			toast(t("saved"));
 		}, 700);
 	}
 
@@ -57,13 +63,8 @@ export function CompanyScreen(): React.ReactElement {
 				{/* The brand isn't a state of React: a new key draws the logo anew. */}
 				<Logo key={shownName} />
 			</PageHeader>
-			{isSaved && (
-				<Alert variant="success" icon={<CircleCheck className="size-4" />}>
-					<AlertDescription>{t("saved")}</AlertDescription>
-				</Alert>
-			)}
 			<Card padding="lg">
-				<div className="flex flex-col gap-6">
+				<div ref={fieldsRef} className="flex flex-col gap-6">
 					<FormSection title={t("contacts")} columns={2}>
 						<Input
 							label={t("companyName")}
@@ -71,7 +72,7 @@ export function CompanyScreen(): React.ReactElement {
 							maxLength={24}
 							value={name}
 							onChange={(event) => setName(event.target.value)}
-							errorMessage={name.trim() ? undefined : t("missingName")}
+							errorMessage={isChecked && !name.trim() ? t("missingName") : undefined}
 						/>
 						<PhoneInput label={t("phone")} value={phone} onChange={setPhone} />
 					</FormSection>
@@ -119,7 +120,7 @@ export function CompanyScreen(): React.ReactElement {
 					</FormSection>
 				</div>
 				<Card.Footer className="pt-6">
-					<Button onClick={save} loading={isSaving} disabled={isTooEarly || !name.trim()}>
+					<Button onClick={save} loading={isSaving}>
 						{t("save")}
 					</Button>
 				</Card.Footer>

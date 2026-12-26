@@ -36,6 +36,7 @@ export function OrdersTable({ view }: { view: OrdersView }): React.ReactElement 
 	const toast = useToast();
 	const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(new Set());
 	const [withTotals, setWithTotals] = useState(false);
+	const [isExporting, setIsExporting] = useState(false);
 
 	const columns = useMemo<TableColumn<Order>[]>(
 		() => [
@@ -108,9 +109,11 @@ export function OrdersTable({ view }: { view: OrdersView }): React.ReactElement 
 
 	const exportOrders = (): void => {
 		const { rows } = view;
+		setIsExporting(true);
 		const message = toast({ text: t("preparing"), loading: true });
 		// The time a server would take.
 		setTimeout(() => {
+			setIsExporting(false);
 			message.update({
 				text: t("prepared", { count: rows.length }),
 				tone: "success",
@@ -180,7 +183,7 @@ export function OrdersTable({ view }: { view: OrdersView }): React.ReactElement 
 						},
 					]}
 					hiddenActions={[
-						{ icon: Download, label: t("export"), onClick: exportOrders },
+						{ icon: Download, label: t("export"), onClick: exportOrders, disabled: isExporting },
 						{ icon: Printer, label: t("print"), onClick: () => window.print() },
 					]}
 				/>

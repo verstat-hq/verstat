@@ -1,7 +1,7 @@
 ---
 type: module
 description: What @verstat/ui gives and how a front end uses it — the components and the shell of an application, with what the frame of its navigation draws itself, a typical assembly of the four slots a product fills and the rule of five modules in a workspace; the themes and semantic tokens on Tailwind CSS 4, with the rules of styling a product by the roles, the one color a product gives and the reference of every role, size, shadow and motion, and the focus, the cursor and the disabled look, which come by themselves; the kit's dictionary, the formatters of dates and money, the providers the components need, and what the product declares for the kit, such as its brand, time zone, currency, countries and labels of languages. Read before you build a screen or the navigation of an application on the kit, or style one.
-related: [node_modules/@verstat/ui/docs/install.md, node_modules/@verstat/ui/docs/pickers.md, node_modules/@verstat/ui/docs/icons.md, node_modules/@verstat/ui/docs/environment.md]
+related: [node_modules/@verstat/ui/docs/install.md, node_modules/@verstat/ui/docs/choosing.md, node_modules/@verstat/ui/docs/pickers.md, node_modules/@verstat/ui/docs/icons.md, node_modules/@verstat/ui/docs/environment.md]
 ---
 
 # @verstat/ui
@@ -369,6 +369,7 @@ const drag = useDragOrder(rows, (ids) => save(ids));
 
 ## The parts of the kit
 
+- Which component to take by the question you have, and how a screen is put together of them: `node_modules/@verstat/ui/docs/choosing.md`. Read it before you build a screen, a form or a window.
 - Every component has its document: `node_modules/@verstat/ui/docs/components/`, such as `node_modules/@verstat/ui/docs/components/button.md`. The map of the package lists them: `node_modules/@verstat/ui/docs/MAP.md`.
 - The pickers of dates, times, durations and ranges, and what they share: `node_modules/@verstat/ui/docs/pickers.md`.
 - The icons, from `@verstat/ui/icons` only: `node_modules/@verstat/ui/docs/icons.md`.

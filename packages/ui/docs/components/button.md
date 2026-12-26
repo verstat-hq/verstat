@@ -50,7 +50,7 @@ import { Plus } from "@verstat/ui/icons";
 
 It also takes every standard attribute of `ButtonHTMLAttributes<HTMLButtonElement>`.
 
-With `asChild`, the attribute `disabled` isn't set, as it is invalid on an `<a>` and the like: `aria-disabled` is used instead, and the clicks are blocked by `pointer-events-none`.
+With `asChild`, the attribute `disabled` isn't set, as it is invalid on an `<a>` and the like: `aria-disabled` is used instead, and a click is held off before the handlers of the child. The child is one element; the icon and the spinner are drawn inside it.
 
 ## The hint
 
@@ -62,10 +62,12 @@ The main case is **a disabled button**: the hint explains why the action is unav
 
 | Variant | Accent | When to use |
 |---|---|---|
-| `filled` | High | The main action (Save, Create) |
-| `tonal` | Medium-high | Important, but not the main one (Add a record) |
-| `elevated` | Medium | On a flat background, where the button needs to stand out |
-| `outlined` | Medium-low | An alternative action (Cancel) |
-| `text` | Low | A tertiary action (More, Skip) |
+| `filled` | High | The main action of a page or a window, one of it: "Save", "Create" |
+| `tonal` | Medium-high | An action that matters but isn't the main one: "Add" in a card, "Try again" in an empty state |
+| `elevated` | Medium | A button over a picture or a map |
+| `outlined` | Medium-low | An ordinary action beside others: "Refresh", "Export" |
+| `text` | Low | What leads out without doing anything, "Cancel" above all, as the windows of the kit draw it; the quietest of a row |
+
+Which action is the main one, where the buttons stand and what a disabled one says: `node_modules/@verstat/ui/docs/choosing.md`.
 
 The five accents are shared with `IconButton`, `node_modules/@verstat/ui/docs/components/icon-button.md`, through `ACCENT_VARIANTS`, so that the two buttons stand in one row.
