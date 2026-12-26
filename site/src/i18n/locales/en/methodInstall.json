@@ -23,7 +23,8 @@
 			"i18n": "Installing `@verstat/i18n`",
 			"ui": "Installing `@verstat/ui`",
 			"contract": "Installing `@verstat/contract`",
-			"apiClient": "Installing `@verstat/api-client`"
+			"apiClient": "Installing `@verstat/api-client`",
+			"server": "Installing `@verstat/server`"
 		},
 		"update": {
 			"title": "Updating",

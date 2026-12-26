@@ -39,7 +39,7 @@ Out of this task until the maintainer decides: any change of the code of the kit
 
 The research and the audit are done, and the first part of the work, the answer to a press, is in the kit since 2026-12-24 ([0060](../../docs/decisions/0060-answer-to-a-press.md)). The second part, the defects of finding 3, is done the same day; the form that can only be saved became a rule for projects. The other parts wait for the maintainer. In force are [0045](../../docs/decisions/0045-design-system.md), a design system after Material Design 3, and [0048](../../docs/decisions/0048-input-and-gestures.md).
 
-Both parts are released in 0.2.0, on 2026-12-24. Since 2026-12-25 the work goes on in the branch `refresh-ui`, in a working copy of its own beside the repository, because other packages are moved into the framework in `main` at the same time. The maintainer decided so. The branch is pushed, and joins `main`, only on their word; proposed is to join it part by part, each once they have seen it.
+Both parts are released in 0.2.0, on 2026-12-24. From 2026-12-25 to 2026-12-26 the work went on in the branch `refresh-ui`, in a working copy of its own beside the repository, because other packages were moved into the framework in `main` at the same time. The maintainer decided so, and joined it to `main` on 2026-12-26.
 
 The third part, the look, was analysed on 2026-12-25: [the look of the kit](../../docs/research/look-of-the-kit.md) holds each decision against the code of that day, with what to keep, what was outdated and what was proposed. Each finding was shown to the maintainer as a pair, "now" and "proposed", on the kit's own components, with a working screen in both looks. They approved every section, and then asked for the whole of it at once: to carry out every change gradually, checking each again, to hold the kit against the approved page, and to build a test project that uses every component, if possible with a switch between the old kit and the new one. So the groups are no longer shown one by one, and the project shows them together.
 
@@ -87,7 +87,8 @@ The branch joined `main` on 2026-12-26; its decisions are 0072 to 0077. The vers
 - [x] The branch joined `main` by a rebase, without its merge commit, and with the same files.
 - [ ] `@verstat/contract` and `@verstat/api-client` have a trusted publisher, attached by the maintainer when the release is ready ([releasing](../../docs/releasing.md#the-release)).
 - [ ] The release pull request is read whole, and merged on the maintainer's word.
-- [ ] `@verstat/server` is installed from its archive in a clean project by its `install.md`, and made public with the changeset of its first release. It is published by hand before the pull request is merged ([the first publication](../../docs/releasing.md#the-first-publication-of-a-package)).
+- [x] `@verstat/server` is made public with the changeset of its first release. On 2026-12-26 it was installed from its archive in a clean project by its `install.md`, with the code of its documents as it stands there: the type check, the migrations, the tests on a real PostgreSQL, a running server, a sign-in and the records of two people, and the check of its digest all did what the documents say.
+- [ ] `@verstat/server` is published by hand, before the pull request is merged ([the first publication](../../docs/releasing.md#the-first-publication-of-a-package)).
 
 ## The review of the look, section by section
 

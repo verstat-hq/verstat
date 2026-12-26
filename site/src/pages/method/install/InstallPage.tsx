@@ -73,6 +73,7 @@ export default function InstallPage(): React.ReactElement {
 						{ path: "packages/ui/docs/install.md", label: t("install.code.ui") },
 						{ path: "packages/contract/docs/install.md", label: t("install.code.contract") },
 						{ path: "packages/api-client/docs/install.md", label: t("install.code.apiClient") },
+						{ path: "packages/server/docs/install.md", label: t("install.code.server") },
 					]}
 				/>
 			</ArticleSection>

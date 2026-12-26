@@ -1,7 +1,6 @@
 {
 	"name": "@verstat/server",
 	"version": "0.3.0",
-	"private": true,
 	"description": "The base of a server of Verstat: storing records in PostgreSQL and giving them through an API — the frame of an API on Hono, a repository and a service on Drizzle, errors in the form of the contract, columns, and a runner of migrations.",
 	"license": "MIT",
 	"homepage": "https://github.com/verstat-hq/verstat/tree/main/packages/server#readme",

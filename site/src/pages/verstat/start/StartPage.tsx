@@ -134,6 +134,9 @@ export default function StartPage(): React.ReactElement {
 				<Prose text={t("start.code.data")} />
 				<CodeBlock code={DATA_COMMANDS} />
 				<ProseList items={[t("start.code.contract"), t("start.code.apiClient")]} />
+				<Prose text={t("start.code.base")} />
+				<CodeBlock code={installCommand("server")} />
+				<ProseList items={[t("start.code.server")]} />
 			</ArticleSection>
 
 			<ArticleSection title={t("start.minimal.title")}>

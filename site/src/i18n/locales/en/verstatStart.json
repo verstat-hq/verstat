@@ -33,7 +33,9 @@
 			"ui": "`@verstat/ui` — into a React front end; React 19, Tailwind CSS 4.1 or a later 4, i18next 26, react-i18next 17 and zod 4 come from it.",
 			"data": "A front end that reads and saves its data through an API adds two more, with the kit or without it:",
 			"contract": "`@verstat/contract` — into every package that describes an entity or reads an answer: a domain package, a server or a front end; it needs `@verstat/values`, and zod 4 comes from the project.",
-			"apiClient": "`@verstat/api-client` — into a React front end, for a server of the project's own or for a foreign API; React 19 and zod 4 come from it."
+			"apiClient": "`@verstat/api-client` — into a React front end, for a server of the project's own or for a foreign API; React 19 and zod 4 come from it.",
+			"base": "A server that stores its records in PostgreSQL and gives them through an API takes one more:",
+			"server": "`@verstat/server` — into the package of the server; Node.js 24 and a PostgreSQL are needed, it needs `@verstat/contract` and `@verstat/values`, and Hono, Drizzle and zod 4 come from the project."
 		},
 		"minimal": {
 			"title": "The smallest front end",

@@ -20,8 +20,7 @@ A framework for agentic development: code and a method. A project on Verstat get
 - [`@verstat/ui`](packages/ui), from 0.1.2 — the React kit: the components, the shell of an application and its themes, on Tailwind CSS 4.
 - [`@verstat/contract`](packages/contract), from 0.3.0 — the contract of data: an entity described once for the server and the front end, and the form of the answers and the errors of an API.
 - [`@verstat/api-client`](packages/api-client), from 0.3.0 — the data of a front end: reading and saving records through an API, the project's own or a foreign one.
-
-In the repository, but not published yet: [`@verstat/server`](packages/server) — the base of a server: storing records in PostgreSQL and giving them through an API.
+- [`@verstat/server`](packages/server), from 0.4.0 — the base of a server: storing records in PostgreSQL and giving them through an API.
 
 A project takes those it needs, all at one version. Later, sign-in and tenants, each a package of its own: a project without tenants takes the others without them. Why the code comes in these layers: [docs/decisions/0031-code-in-layers.md](docs/decisions/0031-code-in-layers.md).
 

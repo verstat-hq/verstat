@@ -23,7 +23,8 @@
 			"i18n": "Встановлення `@verstat/i18n`",
 			"ui": "Встановлення `@verstat/ui`",
 			"contract": "Встановлення `@verstat/contract`",
-			"apiClient": "Встановлення `@verstat/api-client`"
+			"apiClient": "Встановлення `@verstat/api-client`",
+			"server": "Встановлення `@verstat/server`"
 		},
 		"update": {
 			"title": "Оновлення",

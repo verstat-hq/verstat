@@ -92,8 +92,6 @@ The test reads the table by its form: a row per package, its name in a code span
 
 ### `@verstat/server`
 
-Private until its first publication: [0067](decisions/0067-base-of-a-server.md).
-
 - **For:** the base of a server, which stores records in a database and gives them through an API.
 - **Holds:** the frame of an API with its guards in order, the repository and the service of an entity, the socket by which a project says whose the records are, the check of a request, one form of errors, a limit of requests, the question for a permission and the masks of fields; and, in entries of their own, the columns that tables share, the runner of migrations and the stand for tests.
 - **Never:** sign-in, a tenant, a role or an assistant, nor who has which permission: each is plugged in from the outside, or left out. Nor a table or an entity of its own, an address of a database, or anything of an interface.
