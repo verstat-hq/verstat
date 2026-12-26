@@ -1,7 +1,7 @@
 ---
 type: task
-description: The refresh of the kit, @verstat/ui, which the maintainer opened on 2026-12-24 — what they asked, what the audit and the measurements of the kit found, the parts of the work with a proposed order, what a project should be told about building on the kit, and when the finished look goes into `main`. The answer to a press is released, and the look is done and waits in the branch. Read before working on the look of the kit, its answer to a press, its missing components or its guidance for projects.
-branch: refresh-ui
+description: The refresh of the kit, @verstat/ui, which the maintainer opened on 2026-12-24 — what they asked, what the audit and the measurements of the kit found, the parts of the work with a proposed order, what a project should be told about building on the kit, and when the finished look goes into `main`. The answer to a press is released, and the look is in `main` since 2026-12-26, for the release of 0.4.0. Read before working on the look of the kit, its answer to a press, its missing components or its guidance for projects.
+branch: main
 snapshot: main@cdeb99e 2026-12-24
 related: [docs/research/design-systems/README.md, docs/research/press-feedback.md, docs/research/kit-audit.md, docs/research/look-of-the-kit.md, docs/decisions/0045-design-system.md, docs/decisions/0048-input-and-gestures.md, docs/kit/making-a-component.md]
 ---
@@ -31,6 +31,7 @@ The maintainer's words of 2026-12-24, retold:
 - Of the same day, after that: do the fifth part, the document for projects on which component to choose when, with short rules in the digest, and then stop.
 - Of the same day, after the fifth part: bring `main` into the branch, solve the conflicts, and check that the documentation of the packages keeps the boundary between what is internal and what a consumer reads.
 - Of the same day, after that: prepare the release of the new version. Of the preparation they agreed to begin with what is done in the branch, without a push to `main`: the notes, the rehearsal of the update, and a guide to updating an application.
+- Of the same day, after the preparation: the branch goes into `main`, and `@verstat/server` goes out in the same version, 0.4.0. Proposed with it, and not refused: if a trial installation shows a defect that isn't quickly mended, the server waits for the next version, and the kit doesn't.
 
 Out of this task until the maintainer decides: any change of the code of the kit but the answer to a press, with the clickable card, and the defects named above.
 
@@ -77,17 +78,16 @@ The test project, now the demo of the kit, `demo/`, showed what the stands could
 <a id="release"></a>
 ## Before it is released
 
-`main` with 0.3.0 is in the branch since 2026-12-26, by a merge commit; the decisions of the branch are 0072 to 0077. The version will be 0.4.0, since the notes name breaking changes.
+The branch joined `main` on 2026-12-26; its decisions are 0072 to 0077. The version will be 0.4.0, since the notes name breaking changes.
 
 - [x] The documents of the packages hold what a project uses: [0077](../../docs/decisions/0077-small-choices-in-components.md).
 - [x] The guide to updating an application, which stood only in [0050](../../docs/decisions/0050-update-of-an-application.md): `packages/ui/docs/updating-an-application.md`.
 - [x] The update from 0.3.0 is rehearsed by the notes alone, on 2026-12-26: an application on 0.3.0 from npm, with a palette, a translation of the kit, menus and messages of its own and tests, moved by an agent that knew nothing but the packages. Its gate passed, and the notes were mended by what it met: a script that parsed the hex of a role drew in black, a disabled button of its own no longer faded, a list of cards became a white block, and the steps came in an order in which some were done twice. The notes now go from the types to the look, and the preview no longer says "Record not found" of a record just deleted from it.
 - [ ] The maintainer has looked at the demo on a phone of their own.
-- [ ] The branch joins `main` by a rebase, without the merge commit. Tried in a clone: three files conflict, `pnpm-lock.yaml`, 0056 and `site/scripts/build-version.ts`; the tree comes out the same, and the check of the changesets passes.
+- [x] The branch joined `main` by a rebase, without its merge commit, and with the same files.
 - [ ] `@verstat/contract` and `@verstat/api-client` have a trusted publisher, attached by the maintainer when the release is ready ([releasing](../../docs/releasing.md#the-release)).
 - [ ] The release pull request is read whole, and merged on the maintainer's word.
-
-`@verstat/server` stays private in this release; proposed is to publish it by itself, with the next one.
+- [ ] `@verstat/server` is installed from its archive in a clean project by its `install.md`, and made public with the changeset of its first release. It is published by hand before the pull request is merged ([the first publication](../../docs/releasing.md#the-first-publication-of-a-package)).
 
 ## The review of the look, section by section
 
