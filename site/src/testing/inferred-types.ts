@@ -1,7 +1,12 @@
 import { useMutationRunner, useReadRunner } from "@verstat/api-client";
+import { useChangePassword, useSession } from "@verstat/auth/client";
+import { createAuth } from "@verstat/auth/server";
 import { createRateCounter } from "@verstat/server";
 import { type DateTimeRangeValue, useDateTimeRangeText } from "@verstat/ui";
 import { useServices } from "../pages/api-client/samples/services";
+import { createApp as createAppWithSignIn } from "../pages/auth/samples/app";
+import { notes } from "../pages/auth/samples/notes";
+import { useNotes } from "../pages/auth/samples/use-notes";
 import {
 	repairModel,
 	repairPartModel,
@@ -48,6 +53,15 @@ export const server = {
 	services,
 	attempts: createRateCounter({ limit: 10, windowMs: 60_000 }),
 };
+
+/** Sign-in put together apart from the application, the hooks over it, and an application with it. */
+export const signIn = createAuth({
+	getDb: () => {
+		throw new Error("the type check is the test: nothing is called");
+	},
+});
+export const useAccount = () => ({ ...useSession(), ...useChangePassword(), notes: useNotes() });
+export const serverWithSignIn = { createApp: createAppWithSignIn, notes };
 
 /**
  * The registry of the models of a product, of every kind: the type of a model has to be written

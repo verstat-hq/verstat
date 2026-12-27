@@ -1,8 +1,12 @@
+import { AUTH_NAMESPACE, authLocales } from "@verstat/auth/screens";
 import { AppLanguage, setupI18n } from "@verstat/i18n";
 import { brandStorageKey, uiLocales } from "@verstat/ui";
 import enApiClientFailures from "./locales/en/apiClientFailures.json";
 import enApiClientRecords from "./locales/en/apiClientRecords.json";
 import enApiClientServer from "./locales/en/apiClientServer.json";
+import enAuthScreens from "./locales/en/authScreens.json";
+import enAuthServer from "./locales/en/authServer.json";
+import enAuthSession from "./locales/en/authSession.json";
 import enCommon from "./locales/en/common.json";
 import enContractErrors from "./locales/en/contractErrors.json";
 import enContractModel from "./locales/en/contractModel.json";
@@ -36,6 +40,9 @@ import enVerstatWhatsNew from "./locales/en/verstatWhatsNew.json";
 import ukApiClientFailures from "./locales/uk/apiClientFailures.json";
 import ukApiClientRecords from "./locales/uk/apiClientRecords.json";
 import ukApiClientServer from "./locales/uk/apiClientServer.json";
+import ukAuthScreens from "./locales/uk/authScreens.json";
+import ukAuthServer from "./locales/uk/authServer.json";
+import ukAuthSession from "./locales/uk/authSession.json";
 import ukCommon from "./locales/uk/common.json";
 import ukContractErrors from "./locales/uk/contractErrors.json";
 import ukContractModel from "./locales/uk/contractModel.json";
@@ -79,11 +86,13 @@ export const DEFAULT_NAMESPACE = "common";
 
 /**
  * The dictionaries of the site, a namespace for each module, the keys of a page under its name:
- * `kitInput` → `button.lead`. And the kit's own dictionary, `ui`. An object, not an array: it serves
- * the setup below and the types of `i18next.d.ts`.
+ * `kitInput` → `button.lead`. And the dictionaries of the packages: the kit's own, `ui`, and that of
+ * the screens of sign-in. An object, not an array: it serves the setup below and the types of
+ * `i18next.d.ts`.
  */
 export const resources = {
 	ui: uiLocales,
+	[AUTH_NAMESPACE]: authLocales,
 	common: { en: enCommon, uk: ukCommon },
 	nav: { en: enNav, uk: ukNav },
 	shell: { en: enShell, uk: ukShell },
@@ -112,6 +121,9 @@ export const resources = {
 	serverLayers: { en: enServerLayers, uk: ukServerLayers },
 	serverRoutes: { en: enServerRoutes, uk: ukServerRoutes },
 	serverMigrations: { en: enServerMigrations, uk: ukServerMigrations },
+	authScreens: { en: enAuthScreens, uk: ukAuthScreens },
+	authSession: { en: enAuthSession, uk: ukAuthSession },
+	authServer: { en: enAuthServer, uk: ukAuthServer },
 	kitFoundations: { en: enKitFoundations, uk: ukKitFoundations },
 	kitInput: { en: enKitInput, uk: ukKitInput },
 	kitDates: { en: enKitDates, uk: ukKitDates },

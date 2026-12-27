@@ -7,6 +7,7 @@
 		"contract": "Contract",
 		"apiClient": "Data",
 		"server": "Server",
+		"auth": "Sign-in",
 		"kit": "Kit"
 	},
 	"module": {
@@ -47,6 +48,11 @@
 			"layers": "Layers",
 			"routes": "Routes",
 			"migrations": "Migrations"
+		},
+		"auth": {
+			"screens": "Screens",
+			"session": "Session",
+			"server": "On a server"
 		},
 		"kit": {
 			"foundations": "Foundations",

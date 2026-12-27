@@ -1,0 +1,40 @@
+{
+	"server": {
+		"title": "On a server",
+		"lead": "`@verstat/auth/server` lets people register and sign in on a server that stands on `@verstat/server`. A project doesn't write authentication: it reads who has come.",
+		"takes": {
+			"title": "What the package takes on",
+			"signIn": "Registering and signing in by an email and a password. There is no other way in.",
+			"session": "The session is kept on the server. The browser carries it in a cookie that scripts of the page can't read, so the front end has no token to keep.",
+			"signOut": "Signing out ends the session on the server at once.",
+			"password": "A change of the password ends every other session of the person. The one it was made from stays.",
+			"not": "It says who has come, and not what they may do: a company, a role or a permission is the project's own, and none of them is needed."
+		},
+		"application": {
+			"title": "The application",
+			"lead": "`createAuth` gives `createApi` both things it asks for: the routes of sign-in, and the guard on everything else.",
+			"closed": "A request without a session never reaches your code. The addresses that answer without it are named in `open`, and a line forgotten there closes an address, and doesn't open one.",
+			"changed": "`onPasswordChanged` is the place where the other parts of a project close what was opened under the old password, such as the keys of an API. If they fail, the change is a failure.",
+			"first": "The first person who registers becomes the administrator of the platform, so the owner of a project registers before it is open to anybody."
+		},
+		"own": {
+			"title": "The person's own records",
+			"lead": "The guard puts the user into the context of the request. `personalRows` keeps a repository to their records: nobody else's are found, even by their id.",
+			"shared": "Records that everybody signed in may see take `sharedRows` of `@verstat/server` instead."
+		},
+		"project": {
+			"title": "What the project does itself",
+			"migration": "It copies the migration of sign-in from the package among its own, and applies it: the database is the project's.",
+			"about": "What it knows of a person beside their name goes into a table of its own, with a reference to the user.",
+			"registration": "Registration is open to everybody who reaches the server. A project for certain people closes its route: the document shows how."
+		},
+		"next": {
+			"title": "Related pages",
+			"session": "The session — who has signed in, on a front end",
+			"screens": "Screens — signing in and the account, live",
+			"routes": "Routes — `createApi`, and what a request goes through",
+			"layers": "Layers — whose the records are",
+			"document": "The document on a server, with a proxy, the limits and what is known to be weak"
+		}
+	}
+}

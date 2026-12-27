@@ -68,6 +68,11 @@ export const STRUCTURE: readonly WorkspaceShape[] = [
 		modules: [{ id: "layers" }, { id: "routes" }, { id: "migrations" }],
 	},
 	{
+		id: "auth",
+		package: "auth",
+		modules: [{ id: "screens" }, { id: "session" }, { id: "server" }],
+	},
+	{
 		id: KIT_WORKSPACE,
 		package: "ui",
 		modules: [

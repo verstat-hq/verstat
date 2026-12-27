@@ -1,5 +1,5 @@
 import { useTranslation } from "@verstat/i18n";
-import { sourceUrl } from "../../../app/site";
+import { isShown, sourceUrl } from "../../../app/site";
 import { ArticleLinks } from "../../../article/ArticleLinks";
 import { ArticlePage } from "../../../article/ArticlePage";
 import { ArticleSection } from "../../../article/ArticleSection";
@@ -74,6 +74,8 @@ export default function RoutesArticle(): React.ReactElement {
 			<ArticleSection title={t("routes.next.title")}>
 				<ArticleLinks
 					links={[
+						// A build of a release has no pages of a package that waits for its publication.
+						...(isShown("auth") ? [{ to: "/auth/server", label: t("routes.next.signIn") }] : []),
 						{ to: "/server/layers", label: t("routes.next.layers") },
 						{ to: "/contract/errors", label: t("routes.next.errors") },
 						{ to: "/api-client/server", label: t("routes.next.client") },

@@ -39,6 +39,7 @@
 		},
 		"next": {
 			"title": "Related pages",
+			"signIn": "Sign-in — `@verstat/auth`, which is ready for this place",
 			"layers": "Layers — the service that the routes call",
 			"errors": "Errors and answers — the codes of the contract",
 			"client": "The server, from the side of a front end",

@@ -12,6 +12,7 @@
 	},
 	"dependencies": {
 		"@verstat/api-client": "workspace:*",
+		"@verstat/auth": "workspace:*",
 		"@verstat/contract": "workspace:*",
 		"@verstat/i18n": "workspace:*",
 		"@verstat/ui": "workspace:*",

@@ -1,6 +1,9 @@
 import { page as apiClientErrors } from "./api-client/errors";
 import { page as apiClientRecords } from "./api-client/records";
 import { page as apiClientServer } from "./api-client/server";
+import { page as authScreens } from "./auth/screens";
+import { page as authServer } from "./auth/server";
+import { page as authSession } from "./auth/session";
 import { page as contractErrors } from "./contract/errors";
 import { page as contractModel } from "./contract/model";
 import { page as contractSync } from "./contract/sync";
@@ -71,6 +74,11 @@ export const TEXT_PAGES: Readonly<Record<string, Readonly<Record<string, Page>>>
 		layers: serverLayers,
 		routes: serverRoutes,
 		migrations: serverMigrations,
+	},
+	auth: {
+		screens: authScreens,
+		session: authSession,
+		server: authServer,
 	},
 };
 

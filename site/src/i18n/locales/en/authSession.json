@@ -1,0 +1,41 @@
+{
+	"session": {
+		"title": "The session",
+		"lead": "`SessionProvider` of `@verstat/auth/client` knows who has signed in, and `useSession` tells it to any component. It stands above everything that reads data.",
+		"states": {
+			"title": "Four states",
+			"lead": "`status` of `useSession` is one of these:",
+			"loading": "`loading` — the server is being asked;",
+			"unavailable": "`unavailable` — it doesn't answer, and is asked again by itself. This isn't a guest: a server that is down signs nobody out;",
+			"guest": "`guest` — nobody has signed in;",
+			"authenticated": "`authenticated` — `user` has.",
+			"key": "What is read under the provider belongs to the user. When another person signs in, nothing of the former one is left on the screens."
+		},
+		"own": {
+			"title": "The person's own data",
+			"lead": "`personalPlace` says that a collection belongs to whoever has signed in. The address names nobody: the server knows the user by the session.",
+			"change": "Until somebody signs in such a hook sends nothing."
+		},
+		"end": {
+			"title": "When a session ends",
+			"lead": "It may end in the middle of work: the password was changed on another device, or nobody came for long. The client of the data learns of it from a refusal, and passes it on:",
+			"ask": "`checkSession` asks the server who has signed in, and doesn't sign out by itself: a wrong current password gets the same refusal, and it mustn't throw a person out;",
+			"fetch": "a request past the common client goes by `sessionFetch`, which does the same;",
+			"silent": "when the server doesn't answer, the session stays."
+		},
+		"foreign": {
+			"title": "A server of somebody else's",
+			"lead": "The session reaches its server through a port. For `@verstat/auth/server` it is ready, `httpSession`. For another one a project writes its own `SessionPort`, and takes nothing of the server side:",
+			"codes": "The refusals are translated in the port into the codes that the screens know;",
+			"missing": "what the port doesn't name isn't on the screens: here there is no registration, and the account can't be changed."
+		},
+		"next": {
+			"title": "Related pages",
+			"screens": "Screens — signing in and the account, live",
+			"server": "On a server — the routes, the guard and the person's own records",
+			"client": "The server — the client of the data that the session goes through",
+			"document": "The document on the session",
+			"port": "The document on a port of your own, with what each method has to do"
+		}
+	}
+}

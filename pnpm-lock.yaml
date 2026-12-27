@@ -659,6 +659,9 @@ importers:
       '@verstat/api-client':
         specifier: workspace:*
         version: link:../packages/api-client
+      '@verstat/auth':
+        specifier: workspace:*
+        version: link:../packages/auth
       '@verstat/contract':
         specifier: workspace:*
         version: link:../packages/contract

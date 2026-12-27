@@ -1,0 +1,45 @@
+{
+	"screens": {
+		"title": "Screens",
+		"lead": "`@verstat/auth/screens` has the screens of signing in and of the account, drawn by the kit in the colors of the product. This page shows them at work, and how a project puts them in.",
+		"see": {
+			"title": "What to look at",
+			"register": "Press the button with nothing filled in, or register with an email that is taken: each error stands at its field.",
+			"end": "Sign in and end the session: the screen of sign-in comes back, and says why.",
+			"silent": "Switch the server off and start anew: the screen says that the server doesn't answer, and comes back when you switch it on."
+		},
+		"live": {
+			"title": "Live",
+			"lead": "The server is made up, and lives in this page: nothing leaves it. The account is `{{email}}`, and its password is `{{password}}`.",
+			"application": "A made-up application",
+			"end": "End the session",
+			"reload": "Start anew",
+			"reachable": "The server answers"
+		},
+		"mount": {
+			"title": "How a project puts them in",
+			"lead": "`RequireSession` stands once, around everything that is closed:",
+			"place": "Signing in has no address of its own. It stands in place of the closed screen, so after it a person is where they were going. The account does have one, and the project gives it:",
+			"account": "`UserTile` is for the side panel: it shows who has signed in, leads to the account, and signs out."
+		},
+		"needs": {
+			"title": "What they need",
+			"styles": "One line in the product's CSS. Without it the screens lose a part of their look, and no error says so:",
+			"words": "the dictionary, `authLocales`, in the namespace `AUTH_NAMESPACE`: Ukrainian, English and Russian are ready;",
+			"toast": "`ToastProvider` of the kit above `AccountScreen`: it tells by a toast that something is saved."
+		},
+		"adds": {
+			"title": "What a project adds",
+			"login": "`LoginScreen` takes a line under the title, another way in under the form, and a line at the bottom of the page;",
+			"sections": "`AccountScreen` takes the sections of the other parts of the project as its children, and `AccountCardHeader` gives them the same header;",
+			"question": "`passwordQuestion` puts a question of another part under the fields of the password, and sends the answer to the server;",
+			"link": "`profileLink` of `UserTile` is a link of the project's own router."
+		},
+		"next": {
+			"title": "Related pages",
+			"session": "The session — what the screens stand on",
+			"server": "On a server — the other side of sign-in",
+			"document": "The document on the screens"
+		}
+	}
+}
