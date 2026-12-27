@@ -3,7 +3,7 @@ type: decision
 description: The code of the framework comes as packages by layer — values, contract, auth, tenancy — each relying only on those below, with no package of a kernel; tenants are a part a project can do without, so sign-in is a package apart from them, and every other package works without tenants; the core of a project is its own domain package, which doesn't re-export the layers; each package keeps its own error codes; and the order in which the layers move here. Read before adding a package of code, moving code between packages, or planning a release of code.
 status: accepted
 date: 2026-12-17
-related: [docs/decisions/0001-code-and-method.md, docs/decisions/0002-repository-of-its-own.md, docs/decisions/0032-open-markets-and-languages.md, docs/decisions/0035-kit-before-its-first-release.md, docs/decisions/0036-dates-and-times.md, docs/decisions/0037-money.md, docs/decisions/0040-moving-values-and-i18n.md, docs/decisions/0041-packages-built-by-tsc.md, docs/decisions/0043-package-boundaries.md, docs/decisions/0061-model-of-an-entity.md, docs/decisions/0065-moving-the-contract.md, docs/decisions/0066-data-of-a-front-end.md, docs/decisions/0067-base-of-a-server.md, docs/packaging.md]
+related: [docs/decisions/0001-code-and-method.md, docs/decisions/0002-repository-of-its-own.md, docs/decisions/0032-open-markets-and-languages.md, docs/decisions/0035-kit-before-its-first-release.md, docs/decisions/0036-dates-and-times.md, docs/decisions/0037-money.md, docs/decisions/0040-moving-values-and-i18n.md, docs/decisions/0041-packages-built-by-tsc.md, docs/decisions/0043-package-boundaries.md, docs/decisions/0061-model-of-an-entity.md, docs/decisions/0065-moving-the-contract.md, docs/decisions/0066-data-of-a-front-end.md, docs/decisions/0067-base-of-a-server.md, docs/decisions/0079-sign-in.md, docs/packaging.md]
 ---
 
 # 0031. The code comes in layers, there is no package of a kernel, and a project can do without tenants
@@ -55,7 +55,7 @@ There is no package `kernel` (the maintainer, 2026-12-17). The code comes in lay
 
 - **`values`** — the values of any application: dates, time zones, periods, money with its arithmetic, phones, colors, weight in kilograms, the codes of countries and currencies; and the codes of the errors of checking values, on which the schemas of money, duration and week stand. The kit depends on it, and it holds nothing of tenants or of a backend.
 - **`contract`** — the contract of data: the language of models, the answer of the API and its format, the common codes of errors, and the prefixes of the errors of a check. It knows neither tenants, nor sign-in, nor permissions.
-- **`auth`** — sign-in: a user and their session, with its codes of errors. The maintainer on the name: "it is the only option" (2026-12-25).
+- **`auth`** — sign-in: a user and their session, with its codes of errors. The maintainer on the name: "it is the only option" (2026-12-25). It holds both sides, the server and the front end with its screens, so it stands above the layers of both: [0079](0079-sign-in.md).
 - **`tenancy`** — tenants and their members, the roles and the permissions of a member, and the role of the account of an agent, with their codes of errors. The maintainer noted on 2026-12-18 that its details are to be discussed before it moves.
 
 The layer of data of a front end is **`api-client`** (the maintainer, 2026-12-25). It relies on `contract` alone, and works in a project without sign-in and tenants, and on top of a foreign API: [0066](0066-data-of-a-front-end.md).
@@ -90,12 +90,12 @@ Decided on 2026-12-18, unless said otherwise:
 - **A type of value without the meaning of a product** goes to the framework at once, even when one product is its only user so far: weight in kilograms goes to `values`, and the prefixes of the errors of a check to `contract`. The first consumer is no argument.
 - **The arithmetic of money** stays in `values`, though only the framework's site calls it so far: safe arithmetic is the point of a type of money.
 - **At the move,** the detectors of the device and of the environment go to `ui`; a function that nobody calls is not moved; and a function needed only inside a package is not in its public entry.
-- **The order of the move.** `values` came first, with `i18n` and `ui`: the kit takes only values from the old kernel. `contract` is next, and moves without waiting for the packages of the server and of the screens (the maintainer, 2026-12-25): [0065](0065-moving-the-contract.md). `api-client` follows it the same day, freed from the session and the tenant: [0066](0066-data-of-a-front-end.md). Both are first published in 0.3.0, on the maintainer's word of the same day. `server` moves after them, on that day too, freed from sign-in, the tenant and the assistants, and is first published in 0.4.0: [0067](0067-base-of-a-server.md). The others move later, each on the maintainer's word too.
+- **The order of the move.** `values` came first, with `i18n` and `ui`: the kit takes only values from the old kernel. `contract` is next, and moves without waiting for the packages of the server and of the screens (the maintainer, 2026-12-25): [0065](0065-moving-the-contract.md). `api-client` follows it the same day, freed from the session and the tenant: [0066](0066-data-of-a-front-end.md). Both are first published in 0.3.0, on the maintainer's word of the same day. `server` moves after them, on that day too, freed from sign-in, the tenant and the assistants, and is first published in 0.4.0: [0067](0067-base-of-a-server.md). `auth` moves on 2026-12-27, whole, with its screens, and waits for its first publication: [0079](0079-sign-in.md). The others move later, each on the maintainer's word too.
 
 ## Consequences
 
 - A project takes the layers it needs: a project without tenants takes no `tenancy`, and gets none of its rules.
-- A package has to be freed from the tenant before it moves, as `api-client` and `server` were.
+- A package has to be freed from the tenant before it moves, as `api-client`, `server` and `auth` were.
 - A project imports each function from the package that owns it; an upgrade note finds every place where a project calls what changed.
 - A project keeps its core in its own domain package, which nothing in the framework replaces.
 - The plan to move a package `kernel` before `i18n` and `ui` gives way to `values`, released together with them.
@@ -109,3 +109,4 @@ Decided on 2026-12-18, unless said otherwise:
 - 2026-12-25: the layer of data of a front end is named `api-client`, and moves here the same day ([0066](0066-data-of-a-front-end.md)).
 - 2026-12-25: the base of a server is named `server`, and moves here, apart from sign-in, tenants and assistants ([0067](0067-base-of-a-server.md)). Until then one package of the server held all of them.
 - 2026-12-25: the list of codes of `values` is named `ValueErrorCode` ([0065](0065-moving-the-contract.md)). Until then it was `ValidationErrorCode`, like the list of `contract`, as both came from one list of the old kernel.
+- 2026-12-27: `auth` moves here, both sides of it in one package ([0079](0079-sign-in.md)). Until then this record gave it a user and their session, and didn't say where the screens go.

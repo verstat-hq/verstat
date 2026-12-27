@@ -19,6 +19,13 @@
 			"dependsOn": ["^build", "build"],
 			"env": ["TEST_DATABASE_URL"]
 		},
+		"@verstat/auth#check": {
+			"dependsOn": ["^build", "build"]
+		},
+		"@verstat/auth#test": {
+			"dependsOn": ["^build", "build"],
+			"env": ["TEST_DATABASE_URL"]
+		},
 		"package-boundaries#test": {
 			"cache": false
 		},

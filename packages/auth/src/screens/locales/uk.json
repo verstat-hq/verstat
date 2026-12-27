@@ -1,0 +1,54 @@
+{
+	"login": {
+		"title": "Вхід",
+		"submit": "Увійти",
+		"toRegister": "Немає акаунта? Зареєструйтеся",
+		"expired": "Сеанс завершився. Увійдіть ще раз."
+	},
+	"register": {
+		"title": "Реєстрація",
+		"submit": "Зареєструватися",
+		"toLogin": "Вже є акаунт? Увійдіть"
+	},
+	"fields": {
+		"email": "Email",
+		"name": "Ім'я",
+		"password": "Пароль",
+		"passwordHint": "Щонайменше {{min}} символів",
+		"currentPassword": "Поточний пароль",
+		"newPassword": "Новий пароль",
+		"registeredAt": "Дата реєстрації"
+	},
+	"errors": {
+		"emailRequired": "Введіть email",
+		"emailInvalid": "Перевірте email: він має вигляд name@example.com",
+		"emailTaken": "Цей email вже зареєстровано. Увійдіть або вкажіть інший",
+		"nameRequired": "Введіть ваше ім'я",
+		"passwordRequired": "Введіть пароль",
+		"passwordTooShort": "Пароль має містити щонайменше {{min}} символів",
+		"currentPasswordRequired": "Введіть поточний пароль",
+		"currentPasswordInvalid": "Невірний поточний пароль",
+		"invalidCredentials": "Невірний email або пароль",
+		"rateLimited": "Забагато спроб. Зачекайте кілька хвилин і спробуйте ще раз",
+		"unavailable": "Сервер не відповідає. Перевірте з'єднання і спробуйте ще раз",
+		"unknown": "Щось пішло не так. Спробуйте ще раз"
+	},
+	"account": {
+		"title": "Профіль користувача",
+		"subtitle": "Особисті дані та безпека акаунта",
+		"personalData": "Особисті дані",
+		"save": "Зберегти",
+		"saved": "Ім'я збережено",
+		"security": "Безпека та пароль",
+		"passwordHint": "Після зміни пароля всі інші входи в акаунт буде завершено.",
+		"changePassword": "Змінити пароль",
+		"passwordChanged": "Пароль змінено, інші входи завершено"
+	},
+	"session": {
+		"loading": "Завантаження…",
+		"unavailableTitle": "Сервер не відповідає",
+		"unavailableText": "Ми пробуємо під'єднатися знову самі. Ваш вхід збережено.",
+		"retry": "Спробувати зараз",
+		"logout": "Вийти"
+	}
+}

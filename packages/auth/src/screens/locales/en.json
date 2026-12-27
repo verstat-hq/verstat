@@ -1,0 +1,54 @@
+{
+	"login": {
+		"title": "Sign in",
+		"submit": "Sign in",
+		"toRegister": "No account? Sign up",
+		"expired": "Your session has ended. Sign in again."
+	},
+	"register": {
+		"title": "Sign up",
+		"submit": "Sign up",
+		"toLogin": "Already have an account? Sign in"
+	},
+	"fields": {
+		"email": "Email",
+		"name": "Name",
+		"password": "Password",
+		"passwordHint": "At least {{min}} characters",
+		"currentPassword": "Current password",
+		"newPassword": "New password",
+		"registeredAt": "Registered on"
+	},
+	"errors": {
+		"emailRequired": "Enter your email",
+		"emailInvalid": "Check the email: it looks like name@example.com",
+		"emailTaken": "This email is already registered. Sign in or enter another one",
+		"nameRequired": "Enter your name",
+		"passwordRequired": "Enter your password",
+		"passwordTooShort": "The password must be at least {{min}} characters long",
+		"currentPasswordRequired": "Enter your current password",
+		"currentPasswordInvalid": "The current password is wrong",
+		"invalidCredentials": "Wrong email or password",
+		"rateLimited": "Too many attempts. Wait a few minutes and try again",
+		"unavailable": "The server is not responding. Check the connection and try again",
+		"unknown": "Something went wrong. Try again"
+	},
+	"account": {
+		"title": "User profile",
+		"subtitle": "Personal data and account security",
+		"personalData": "Personal data",
+		"save": "Save",
+		"saved": "Name saved",
+		"security": "Security and password",
+		"passwordHint": "Changing the password signs you out everywhere else.",
+		"changePassword": "Change password",
+		"passwordChanged": "Password changed, signed out everywhere else"
+	},
+	"session": {
+		"loading": "Loading…",
+		"unavailableTitle": "The server is not responding",
+		"unavailableText": "We keep trying to reconnect. You are still signed in.",
+		"retry": "Try now",
+		"logout": "Sign out"
+	}
+}

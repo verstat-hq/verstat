@@ -22,7 +22,7 @@ A framework for agentic development: code and a method. A project on Verstat get
 - [`@verstat/api-client`](packages/api-client), from 0.3.0 — the data of a front end: reading and saving records through an API, the project's own or a foreign one.
 - [`@verstat/server`](packages/server), from 0.4.0 — the base of a server: storing records in PostgreSQL and giving them through an API.
 
-A project takes those it needs, all at one version. Later, sign-in and tenants, each a package of its own: a project without tenants takes the others without them. Why the code comes in these layers: [docs/decisions/0031-code-in-layers.md](docs/decisions/0031-code-in-layers.md).
+A project takes those it needs, all at one version. Next comes [`@verstat/auth`](packages/auth), sign-in for both sides, which is here and isn't published yet. Later, tenants, a package of its own: a project without tenants takes the others without it. Why the code comes in these layers: [docs/decisions/0031-code-in-layers.md](docs/decisions/0031-code-in-layers.md).
 
 ## Using Verstat
 
@@ -37,7 +37,7 @@ pnpm install
 pnpm verify
 ```
 
-The tests of `@verstat/server` take the database `postgres` of a local PostgreSQL, or the one that `TEST_DATABASE_URL` names. They make schemas of their own in it, drop them, and touch nothing else. Without a database they fail.
+The tests of `@verstat/server` and `@verstat/auth` take the database `postgres` of a local PostgreSQL, or the one that `TEST_DATABASE_URL` names. They make schemas of their own in it, drop them, and touch nothing else. Without a database they fail.
 
 `pnpm install` also sets up the gate that git runs before every push, `.githooks/pre-push`; CI runs the same file. A change to a published package needs a changeset, `pnpm changeset`, with the upgrade note that a project follows to move to the version: [docs/releasing.md](docs/releasing.md). Releases are published from GitHub Actions. How this repository uses git — the branch, the commits, the tags: [docs/git.md](docs/git.md). Why the framework is built as it is: [docs/decisions/](docs/decisions/README.md).
 

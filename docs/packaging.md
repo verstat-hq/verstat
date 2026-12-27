@@ -28,7 +28,8 @@ A project gets what it follows or uses. Into a package go:
 - `docs/` — the rules, the procedures, the reference of the command, the upgrade notes and the map;
 - `templates/`;
 - the built tools: `bin/`, the entry of a command, and `dist/`, which `build` compiles from `src/` and `prepack` builds again before every pack. `dist/` is not committed;
-- the parts of a check that a project turns on, as `docs/decisions/0033-checks-as-parts.md` decided, such as the plugin of Biome in `biome/` of `@verstat/values`.
+- the parts of a check that a project turns on, as `docs/decisions/0033-checks-as-parts.md` decided, such as the plugin of Biome in `biome/` of `@verstat/values`;
+- the pattern of a migration, which a project copies among its own, in `migrations/` of `@verstat/auth`: a package never touches the database of a project ([0070](decisions/0070-migrations-by-hand.md)).
 
 These stay in the repository and are not published:
 
@@ -51,13 +52,22 @@ A package of code, such as `@verstat/values` or `@verstat/i18n`, is built by `ts
 - `package.json`:
   - `"type": "module"`;
   - one entry, or a few named ones, in `exports`, each with its `types`;
-  - `files`: `dist`, `docs`, `README.md`, `LICENSE`, `CHANGELOG.md`, and the directory of a check the package gives, such as `biome`;
+  - `files`: `dist`, `docs`, `README.md`, `LICENSE`, `CHANGELOG.md`, and the directory of what the package gives beside its code: a check, `biome` of `@verstat/values`, or the pattern of a migration and the styles, `migrations` and `styles` of `@verstat/auth`;
   - `"sideEffects": false` when importing a module changes nothing outside it.
 - A type that an entry gives is declared under the name it has there, not as a second name of a type of an inner file: `export type { DateTimeRangeValue }`, not `export type DateTimeRangeValue = RangeValue`. TypeScript writes a type inferred in an application by its first name, and with `declaration: true` the application doesn't compile: the name is in a file that `exports` doesn't give (TS2742, TS2883 in TypeScript 7). The site compiles with that option, and holds the types of the range picker, the ones that broke an application: `site/src/testing/inferred-types.ts`.
-- A public function whose type comes from a library's conditions has its type written, or named by the library, and not left to be inferred. TypeScript unrolls an inferred type into the `.d.ts`, and there it writes the true branch of a condition `[In] extends [X] ? In : …` as `X & In`: where `X` is `any`, the whole type is `any`. So `validate` of `@verstat/server` gave the client of a project any body, while the tests on the sources saw the right type. Hold such types by a test that takes the package by its own name, from `dist/`, as `packages/server/test/declarations.test.ts` does; its `check` and `test` then run after its own `build`, by `turbo.json`.
+- A public function whose type comes from a library's conditions has its type written, or named by the library, and not left to be inferred. TypeScript unrolls an inferred type into the `.d.ts`, and there it writes the true branch of a condition `[In] extends [X] ? In : …` as `X & In`: where `X` is `any`, the whole type is `any`. So `validate` of `@verstat/server` gave the client of a project any body, while the tests on the sources saw the right type. Hold such types by a test that takes the package by its own name, from `dist/`, as `packages/server/test/declarations.test.ts` and that of `packages/auth` do; its `check` and `test` then run after its own `build`, by `turbo.json`.
 - A schema of zod, or any other value built by a call at the top of a module, lives in a module of its own, apart from the functions that a front end imports. `sideEffects` lets a bundler drop a module nothing is taken from, but it keeps the calls at the top of a module it takes anything from. While the schemas of `@verstat/values` sat next to its functions of dates, a front end that only formatted a date bundled all of zod: a minified bundle of Vite 8 with `formatDurationHuman` alone weighed 96 KB, and 5.6 KB once they were apart (2026-12-21). `packages/values/test/schemas-apart.test.ts` holds the rule for that package.
 - A library that must be one copy in a project — one zod, one instance of i18next, one React — is a peer dependency, and a development dependency for the package's own tests. A copy of its own would split the project's schemas, contexts and registries in two.
 - A package that depends on another `@verstat` package declares that package's peer dependencies as its own too, as the kit does with i18next and react-i18next of `@verstat/i18n` and zod of `@verstat/values`. The project then sees in the package it installs everything it has to install with it.
+
+### Two sides in one package
+
+`@verstat/auth` holds a server and a front end together. Why: `docs/decisions/0079-sign-in.md`.
+
+- An entry for each side, and for what a side can do without: `./server`, `./schema`, `./client`, `./screens`. The root has what both share.
+- What a side takes, the packages of Verstat too, is an optional peer dependency: a project gets no library of the side it doesn't have. The packages both sides stand on, `@verstat/contract` and `@verstat/values`, are dependencies.
+- The compiler sees no import from the wrong side, as everything is installed here. A test goes through the sources from each entry, and holds what it reaches: `packages/auth/src/entries.test.ts`.
+- Its CSS, `./screens.css`, only names the built screens to Tailwind, by `@source`. It lies in `styles/` and not in `src/`, as nothing builds it.
 
 ### The kit
 

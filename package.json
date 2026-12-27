@@ -21,6 +21,7 @@
 		"@biomejs/biome": "2.6.11",
 		"@changesets/cli": "^3.2.0",
 		"@verstat/api-client": "workspace:*",
+		"@verstat/auth": "workspace:*",
 		"@verstat/contract": "workspace:*",
 		"@verstat/i18n": "workspace:*",
 		"@verstat/method": "workspace:*",

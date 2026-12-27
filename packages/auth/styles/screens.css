@@ -1,0 +1,15 @@
+/*
+ * The styles of the screens of sign-in, for Tailwind CSS 4.
+ *
+ * The product's own CSS imports it after Tailwind and the kit:
+ *
+ *   @import "tailwindcss";
+ *   @import "@verstat/ui/globals.css";
+ *   @import "@verstat/auth/screens.css";
+ *
+ * It holds no style of its own: the screens are written with the roles of the kit. It tells Tailwind
+ * where their classes are. The automatic detection starts from the product's own sources and doesn't
+ * look into `node_modules`, so without this line the classes that only the screens use would be
+ * missing from the product's CSS, with no error.
+ */
+@source "../dist/screens";

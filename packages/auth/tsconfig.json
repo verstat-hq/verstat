@@ -1,0 +1,9 @@
+{
+	"extends": "../../tsconfig.base.json",
+	"compilerOptions": {
+		"lib": ["es2024", "es2025.intl", "dom"],
+		"jsx": "react-jsx",
+		"exactOptionalPropertyTypes": false
+	},
+	"include": ["src", "test", "vitest.config.ts"]
+}

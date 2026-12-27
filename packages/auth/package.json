@@ -1,0 +1,130 @@
+{
+	"name": "@verstat/auth",
+	"version": "0.4.0",
+	"private": true,
+	"description": "Sign-in of Verstat, for both sides: registration, sessions and the account on a server of @verstat/server, with their tables; the session on a front end, with any server behind it; and the finished screens on @verstat/ui.",
+	"license": "MIT",
+	"homepage": "https://github.com/verstat-hq/verstat/tree/main/packages/auth#readme",
+	"bugs": "https://github.com/verstat-hq/verstat/issues",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/verstat-hq/verstat.git",
+		"directory": "packages/auth"
+	},
+	"type": "module",
+	"sideEffects": [
+		"**/*.css"
+	],
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./server": {
+			"types": "./dist/server/index.d.ts",
+			"default": "./dist/server/index.js"
+		},
+		"./schema": {
+			"types": "./dist/schema/index.d.ts",
+			"default": "./dist/schema/index.js"
+		},
+		"./client": {
+			"types": "./dist/client/index.d.ts",
+			"default": "./dist/client/index.js"
+		},
+		"./screens": {
+			"types": "./dist/screens/index.d.ts",
+			"default": "./dist/screens/index.js"
+		},
+		"./screens.css": {
+			"types": "./styles/screens.css.d.ts",
+			"style": "./styles/screens.css",
+			"default": "./styles/screens.css"
+		}
+	},
+	"files": [
+		"dist",
+		"docs",
+		"migrations",
+		"styles",
+		"README.md",
+		"LICENSE",
+		"CHANGELOG.md"
+	],
+	"engines": {
+		"node": ">=24"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "tsc -p tsconfig.build.json",
+		"check": "tsc",
+		"prepack": "tsc -p tsconfig.build.json",
+		"test": "vitest run"
+	},
+	"dependencies": {
+		"@verstat/contract": "workspace:*",
+		"@verstat/values": "workspace:*"
+	},
+	"peerDependencies": {
+		"@verstat/api-client": "workspace:*",
+		"@verstat/i18n": "workspace:*",
+		"@verstat/server": "workspace:*",
+		"@verstat/ui": "workspace:*",
+		"drizzle-orm": "^0.45.2",
+		"hono": "^4.11.2 || ^5.0.0",
+		"react": "^19.0.0",
+		"zod": "^4.4.3"
+	},
+	"peerDependenciesMeta": {
+		"@verstat/api-client": {
+			"optional": true
+		},
+		"@verstat/i18n": {
+			"optional": true
+		},
+		"@verstat/server": {
+			"optional": true
+		},
+		"@verstat/ui": {
+			"optional": true
+		},
+		"drizzle-orm": {
+			"optional": true
+		},
+		"hono": {
+			"optional": true
+		},
+		"react": {
+			"optional": true
+		}
+	},
+	"devDependencies": {
+		"@testing-library/dom": "^10.4.1",
+		"@testing-library/react": "^16.3.2",
+		"@testing-library/user-event": "^14.6.1",
+		"@types/node": "^24.19.5",
+		"@types/pg": "^8.23.1",
+		"@types/react": "^19.2.17",
+		"@types/react-dom": "^19.2.3",
+		"@verstat/api-client": "workspace:*",
+		"@verstat/i18n": "workspace:*",
+		"@verstat/server": "workspace:*",
+		"@verstat/ui": "workspace:*",
+		"drizzle-orm": "^0.45.4",
+		"happy-dom": "^21.0.4",
+		"hono": "^4.13.28",
+		"hono5": "npm:hono@^5.0.5",
+		"i18next": "^26.3.6",
+		"pg": "^8.23.1",
+		"react": "^19.2.7",
+		"react-dom": "^19.2.7",
+		"react-i18next": "^17.0.10",
+		"tailwindcss": "^4.3.5",
+		"typescript": "^7.0.2",
+		"vite": "^8.4.2",
+		"vitest": "^5.1.2",
+		"zod": "^4.4.3"
+	}
+}
