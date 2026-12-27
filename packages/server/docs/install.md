@@ -12,7 +12,7 @@ related: [node_modules/@verstat/server/docs/server.md, node_modules/@verstat/ser
 
 Ask the user, in one message and with your recommendations, what the project doesn't show:
 
-- **who may use the server:** people who sign in, and by what, or everybody who reaches it;
+- **who may use the server:** people who sign in, and by what, or everybody who reaches it. For an email and a password there is `@verstat/auth`;
 - **whose the records are:** each person's own, a company's, or shared by all;
 - **where the database is** in development, for the tests and in production. The project needs a PostgreSQL; don't install one, and don't make a database, before the user agrees.
 
@@ -30,7 +30,7 @@ Ask the user, in one message and with your recommendations, what the project doe
 
 1. **The database.** The address comes from the environment, such as `DATABASE_URL`, and never from the code. Give the tests an address of their own: `node_modules/@verstat/server/docs/testing.md`.
 2. **The migrations.** Make the directory and the command that applies them: `node_modules/@verstat/server/docs/migrations.md`.
-3. **The application,** by `createApi`: `node_modules/@verstat/server/docs/api.md`. With sign-in, write its guard first. Write `auth: "none"` only when the user has said that the server is open to everybody.
+3. **The application,** by `createApi`: `node_modules/@verstat/server/docs/api.md`. With sign-in, take that of `@verstat/auth`, or write its guard first. Write `auth: "none"` only when the user has said that the server is open to everybody.
 4. **The owner of the records,** a `RowsOf`, or `sharedRows`: `node_modules/@verstat/server/docs/owner.md`.
 5. **Behind a proxy,** call `configureServer({ trustProxy: true })` at the start, and only when the proxy sets `X-Forwarded-For` itself.
 

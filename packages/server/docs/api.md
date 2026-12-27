@@ -1,6 +1,6 @@
 ---
 type: guide
-description: The frame of an API by createApi — what it puts before the routes and in what order, auth and open, the place where a project plugs in a sign-in that the package doesn't have, a server open to everybody, the trusted origins of a front end, the address of a collection from its model, the check of a request by validate, the way a list is read, the type of the application for the client of Hono, a server behind a proxy, a limit of requests, and an API put together without createApi. Read before you make an application, plug a sign-in into it, or mount a route.
+description: The frame of an API by createApi — what it puts before the routes and in what order, auth and open, the place where a project plugs in a sign-in, that of @verstat/auth or its own, a server open to everybody, the trusted origins of a front end, the address of a collection from its model, the check of a request by validate, the way a list is read, the type of the application for the client of Hono, a server behind a proxy, a limit of requests, and an API put together without createApi. Read before you make an application, plug a sign-in into it, or mount a route.
 related: [node_modules/@verstat/server/docs/server.md, node_modules/@verstat/server/docs/access.md, node_modules/@verstat/server/docs/errors.md, node_modules/@verstat/contract/docs/models.md]
 ---
 
@@ -32,12 +32,15 @@ Whatever is thrown becomes an answer in the form of the contract, and an unknown
 
 ## The place for a sign-in
 
-The package has no sign-in: no people, no passwords, no sessions. `auth` is the place where a project plugs one in, written by itself or taken from another package, and `createApi` only puts it where it belongs. It has to be given, one way or the other: an open server is a decision, and not a setting forgotten.
+The package has no sign-in: no people, no passwords, no sessions. `auth` is the place where a project plugs one in, and `createApi` only puts it where it belongs. It has to be given, one way or the other: an open server is a decision, and not a setting forgotten.
+
+**By an email and a password,** take `@verstat/auth`, a package of its own: `createAuth` gives both parts below. Install it at the version of the project's other `@verstat` packages, by its `docs/install.md`; when npm doesn't have it at that version, it isn't published there yet. **In any other way** — by another service, by a token of a company, by a sign-in that the project already has — write the parts yourself:
+
 
 - **`guard`** — a middleware that lets in whoever is signed in, puts into the context who it is, and throws `UNAUTHORIZED` for the rest. What it checks — a cookie of a session, a token, an answer of another server — is its own matter.
 - **`routes`** — the routes of that sign-in, mounted at `/api/auth`. The guard doesn't stand on them, or nobody could sign in; a route there that needs a signed-in person checks it itself. Leave `routes` out where another server signs people in.
 
-Such a guard, over the sessions of the project:
+A guard of your own, over the sessions of the project:
 
 ```ts
 // src/guard.ts

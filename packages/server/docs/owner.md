@@ -33,7 +33,9 @@ Every repository names its owner, the third argument:
 new BaseRepository(db, notes, personalRows(notes.userId), notes.id);
 ```
 
-It can't be left out: a repository without it doesn't compile. The type of the owner goes through the repository and the service to every call, and an owner of another kind doesn't compile either. Give the owner a type with named fields, as above: two owners that are both a plain `string` look the same to the compiler.
+With the sign-in of `@verstat/auth` this owner is ready: `personalRows` of `@verstat/auth/server`.
+
+The owner can't be left out: a repository without it doesn't compile. The type of the owner goes through the repository and the service to every call, and an owner of another kind doesn't compile either. Give the owner a type with named fields, as above: two owners that are both a plain `string` look the same to the compiler.
 
 ## From a request to a service
 
