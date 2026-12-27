@@ -14,7 +14,7 @@ Take it in a project with a server of its own, and in one that is only a front e
 
 - It gives the way of a record between a screen and an API: the address, the request, the form of an answer, the errors, the cancelling, and the state of a hook.
 - It never knows who the owner of the data is: a company, the person who signed in, a workspace. The project says it by an object of the type `PlaceOf`: `node_modules/@verstat/api-client/docs/owner.md`.
-- It holds no session, no sign-in, no tenant and no permission. The requests of signing in have no model behind them, so the application writes them itself.
+- It holds no session, no sign-in, no tenant and no permission. The requests of signing in have no model behind them: the application writes them itself, or takes `@verstat/auth`.
 - It draws nothing. It says nothing to a person either: it gives codes, and the words are in the dictionaries of the product.
 - It keeps no copy of the data between the screens: every reading asks the server, and two hooks of one collection hold two lists.
 

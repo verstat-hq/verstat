@@ -53,6 +53,8 @@ export const personalPlace: PlaceOf<{ userId: string }> = {
 };
 ```
 
+With the sign-in of `@verstat/auth` this place is ready: `personalPlace` of `@verstat/auth/client`.
+
 **Nobody.** An API with one set of data for everybody has an owner with no identifiers. It is known at once:
 
 ```ts

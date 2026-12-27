@@ -14,7 +14,7 @@ import { configureApiClient, FetchApiClient } from "@verstat/api-client";
 configureApiClient({
 	client: new FetchApiClient({
 		baseUrl: import.meta.env.VITE_API_URL,
-		onUnauthorized: () => session.end(),
+		onUnauthorized: () => session.check(),
 	}),
 	onError: (report) => showFailure(report),
 });
@@ -39,7 +39,7 @@ The order in which files are loaded doesn't matter: a collection takes the clien
 - answer a refusal with `{ error: { code, message, details } }`: `node_modules/@verstat/contract/docs/errors.md`. A page of a proxy in its place is understood by its status;
 - on another address than the application, allow it by CORS: its exact address in `Access-Control-Allow-Origin`, `Access-Control-Allow-Credentials: true`, the header `Content-Type`, and the methods, `QUERY` among them.
 
-**`onUnauthorized`** is called on a 401, once for an answer. A screen often sends several requests at a time, and all of them are refused, so write it so that the second call does nothing.
+**`onUnauthorized`** is called on a 401, once for an answer. Ask the server there whether the session is still alive, and don't sign the person out at once: the same status may answer a wrong current password, when a person changes it. A screen often sends several requests at a time, and all of them are refused, so write it so that the second call does nothing. With `@verstat/auth` it is ready: `checkSession` of `@verstat/auth/client`.
 
 ## A foreign API
 
