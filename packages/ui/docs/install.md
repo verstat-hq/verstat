@@ -33,7 +33,7 @@ The product's own CSS is the root of the build of its styles, and Tailwind comes
 
 - The kit's CSS brings its tokens, its light and dark themes, the font Onest, the styles of its chart and its animations, and tells Tailwind where its classes are. Tailwind finds the classes of the product's own sources itself; a source outside the front end, such as a package of the product's monorepo, needs its own `@source` line here.
 - The dark theme follows the class `dark` on `<html>`, which `ThemeProvider` sets. A product that sets a role by hand writes its dark value on `html.dark, .dark`, the kit's own selector of the dark theme: on `.dark` alone they lose to the kit's, whatever the order of the imports.
-- The derived colors need Chrome or Edge 122, Safari 18 or Firefox 128: an older browser paints none of them.
+- The derived colors need Safari 16.4, Chrome or Edge 122, or Firefox 128: an older browser paints none of them, and a window can't be read there.
 - The color, the roles and the font: `node_modules/@verstat/ui/docs/ui.md`.
 
 The page itself, `index.html`, takes the whole screen of a phone, its safe areas included:

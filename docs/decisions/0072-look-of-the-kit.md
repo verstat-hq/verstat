@@ -112,7 +112,7 @@ A kit of its own on Radix UI and Tailwind CSS 4; colors, radii and shadows only 
 
 - A product gives one color and gets a whole palette in both themes. One that sets its greys and surfaces by hand keeps them, and sees the new look only where it stops setting them.
 - What a product draws on `bg-surface` as its page becomes a white panel: its page is `bg-ground` now.
-- The derived colors are relative colors of CSS. The kit registers them by `@property`, so that a script that reads a role, as the chart on its canvas does, gets a color and not a formula. By the data of MDN, whole support begins with Chrome 122, Safari 18 and Firefox 128. Tailwind CSS 4 itself asks for Chrome 111, Safari 16.4 and Firefox 128, so the kit now needs newer Chrome and Safari than Tailwind does.
+- The derived colors are relative colors of CSS. The kit registers them by `@property`, so that a script that reads a role, as the chart on its canvas does, gets a color and not a formula. By the data of MDN, whole support begins with Chrome 122, Safari 18 and Firefox 128. Tailwind CSS 4 itself asks for Chrome 111, Safari 16.4 and Firefox 128, so the kit now needs newer Chrome and Safari than Tailwind does. Of Safari this was wrong: measured on 2026-12-27, the kit needs 16.4, as Tailwind does ([0078](0078-oldest-safari.md)).
 - A nested scope can't change the palette by `--md-brand` alone: `--color-*` are resolved on the root of the document.
 - A product that relied on the default font and wants to keep it loads Nunito Sans itself, with its weights.
 - The old names of the shadows, `shadow-elevation-1` to `-5`, and of the curves keep working, and give the nearest new value, so that no product loses a shadow without a word.

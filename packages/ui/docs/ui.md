@@ -182,7 +182,9 @@ html.dark,
 
 The ground and the greys go by `primary`: a product that sets `--md-primary` by hand moves them with it, while `primary-container` and the color of the dark theme go by `--md-brand`, so set the brand first.
 
-**The browsers.** A role derived from another is written in relative colors of CSS, `oklch(from …)`, which Chrome and Edge know from version 122, Safari from 18 and Firefox from 128. An older browser paints no derived color. A script that reads a role by `getComputedStyle` gets a color, not a formula: the kit registers the derived roles with `@property`.
+**The browsers.** A role derived from another is written in relative colors of CSS, `oklch(from …)`, which the kit needs from Safari 16.4, as Tailwind CSS 4 does, Chrome and Edge 122 and Firefox 128. An older browser paints no derived color: panels, windows and the main button have no ground, and an open window can't be read over the page. A script that reads a role by `getComputedStyle` gets a color, not a formula: the kit registers the derived roles with `@property`.
+
+The engine of Safari before 18 can hang while it paints `primary` of the light theme, if a channel of the brand is 0 or 255, as in `#ffd400`. It was seen only in the build of that engine for Linux, and wasn't tried on an iPhone. If a page of the product hangs in such a Safari, set `--md-primary` by hand to a hex value, dark enough for a white text.
 
 **A font of its own is the product's to load,** such as `@import "@fontsource-variable/inter";`. The kit's weights go with it: `font-medium` is 400, `font-semibold` 500 and `font-bold` 600, lighter than those of Tailwind, as Onest looks heavier than most fonts at the same number. A product whose font looks too light with them sets its own, after the kit's CSS:
 

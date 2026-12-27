@@ -216,6 +216,8 @@ Learned from the sketch, for the code:
 
 None is open.
 
+Answered on 2026-12-27, of old browsers: no fallback colors and no guard against the hang of an old engine, only the knowledge written down: [0078](../../docs/decisions/0078-oldest-safari.md).
+
 Answered on 2026-12-26, of the client in the demo: it opens in `PreviewShell`, a panel at the side, and not in a window in the middle of the screen.
 
 Answered on 2026-12-26, of the empty state and the skeleton: they go into the kit as proposed, with the way a skeleton moves a parameter.
