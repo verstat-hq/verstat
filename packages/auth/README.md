@@ -45,6 +45,7 @@ Give your agent a link to the Verstat repository and ask it to add sign-in of Ve
 - `styles/` — the line for Tailwind CSS that finds the classes of the screens.
 - `docs/auth.md` — what the package gives, and every public name; `docs/server.md` — sign-in on a server; `docs/session.md` — the session on a front end; `docs/session-end.md` — a session that ends; `docs/session-port.md` — a foreign server; `docs/screens.md` — the screens; `docs/install.md` — how the agent installs it; `docs/upgrades/` — the upgrade note of every version.
 - `docs/MAP.md` — the map of the package's documents.
+- `AGENTS.md` — the digest of its rules, which a project imports into every session of its agent.
 
 ## License
 

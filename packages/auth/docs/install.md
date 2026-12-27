@@ -1,6 +1,6 @@
 ---
 type: guide
-description: How the agent adds @verstat/auth to a project — the questions to ask before, the package at the exact version of the project's other Verstat packages, the server side with the tables, the copy of the migration and createAuth, the front end with checkSession, SessionProvider, the dictionary, the styles and ToastProvider, a front end on top of a foreign server, the account of the owner to register first, and how to check that it works. Read when the user asks to add sign-in to a project.
+description: How the agent adds @verstat/auth to a project — the questions to ask before, the package at the exact version of the project's other Verstat packages, the import of the digest of its rules, the server side with the tables, the copy of the migration and createAuth, the front end with checkSession, SessionProvider, the dictionary, the styles and ToastProvider, a front end on top of a foreign server, the account of the owner to register first, and how to check that it works. Read when the user asks to add sign-in to a project.
 related: [node_modules/@verstat/auth/docs/auth.md, node_modules/@verstat/auth/docs/server.md, node_modules/@verstat/auth/docs/session.md, node_modules/@verstat/auth/docs/session-port.md, node_modules/@verstat/auth/docs/screens.md, node_modules/@verstat/server/docs/install.md, node_modules/@verstat/api-client/docs/install.md, node_modules/@verstat/ui/docs/install.md]
 ---
 
@@ -25,6 +25,7 @@ Ask the user, in one message and with your recommendations, what the project doe
    - a front end: `node_modules/@verstat/api-client/docs/install.md`, which adds React and zod too;
    - the screens: `node_modules/@verstat/ui/docs/install.md`, which adds `@verstat/i18n` and Tailwind CSS too.
 3. The package is ES modules with their types. TypeScript finds them with `"moduleResolution": "bundler"` or `"nodenext"` in the project's `tsconfig.json`.
+4. Import the digest of its rules into the project's `AGENTS.md`: the line `@node_modules/@verstat/auth/AGENTS.md`, on a line of its own, outside code spans and code blocks, next to the import of the digest of `@verstat/method`. Every session of the project then reads what to do with a 401, and what to close when a password is changed; where `@verstat/method` is installed, `verstat check` fails without the line.
 
 ## 3. The server
 

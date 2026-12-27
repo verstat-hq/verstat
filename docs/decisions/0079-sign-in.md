@@ -3,7 +3,7 @@ type: decision
 description: Sign-in is one package for both sides, @verstat/auth — the routes, the sessions and the tables of a server, the session on a front end and the finished screens — with an entry for each side; why it isn't two packages; that it knows nothing of tenants and assistants; a foreign server behind a port; a session kept in the database behind a cookie and not a token that describes itself; signing in in place of the closed screen; a 401 that makes the front end ask; the styles of the screens in one line of CSS; what was settled in it before it is published; and what is put off, a stronger hash and the check against leaked passwords, with the reasons. Read before changing what the package gives, how people sign in, or the hash of a password.
 status: accepted
 date: 2026-12-27
-related: [docs/decisions/0031-code-in-layers.md, docs/decisions/0040-moving-values-and-i18n.md, docs/decisions/0041-packages-built-by-tsc.md, docs/decisions/0043-package-boundaries.md, docs/decisions/0056-framework-site.md, docs/decisions/0066-data-of-a-front-end.md, docs/decisions/0067-base-of-a-server.md, docs/decisions/0068-owner-of-the-records.md, docs/decisions/0070-migrations-by-hand.md, docs/package-boundaries.md, packages/auth/docs/auth.md, packages/auth/docs/server.md, packages/auth/docs/session-port.md]
+related: [docs/decisions/0031-code-in-layers.md, docs/decisions/0040-moving-values-and-i18n.md, docs/decisions/0041-packages-built-by-tsc.md, docs/decisions/0043-package-boundaries.md, docs/decisions/0044-rules-a-package-brings.md, docs/decisions/0056-framework-site.md, docs/decisions/0066-data-of-a-front-end.md, docs/decisions/0067-base-of-a-server.md, docs/decisions/0068-owner-of-the-records.md, docs/decisions/0070-migrations-by-hand.md, docs/package-boundaries.md, packages/auth/docs/auth.md, packages/auth/docs/server.md, packages/auth/docs/session-port.md]
 ---
 
 # 0079. Sign-in is one package for both sides, and knows only who has come
@@ -61,7 +61,8 @@ How people sign in there was decided on 2026-07-20 and mended since: by an email
 - **The tables are the package's, and the migration is the project's.** The SQL is a pattern in the archive, `migrations/0001_identity.sql`, which a project copies into its own directory ([0070](0070-migrations-by-hand.md)); a test compares it with the tables of the code.
 - **The styles of the screens are one line of the project's CSS,** `@import "@verstat/auth/screens.css"`. The file only tells Tailwind where the built screens are. A line with a path into `node_modules`, written by the project, would have to know how the package lies on the disk.
 - **`zod` is a peer dependency, and the only one that isn't optional:** the schemas of a project and those of the package have to be of one copy, as in the other packages. Hono is taken in the majors 4 and 5, like `@verstat/server` takes it, and the server side is tested on both.
-- **It is private until the maintainer decides on its first publication.** Its digest, the rules for the agent of a project, waits for the maintainer too.
+- **Its digest has four rules,** which the maintainer accepted on 2026-12-27: the user is taken from the session, and a person's own records are kept by it; a 401 asks, and doesn't sign out; what else a password opened is closed with it; what a project knows of a person lies in a table of its own ([0044](0044-rules-a-package-brings.md)).
+- **It is private until the maintainer decides on its first publication.**
 
 ### What the move changed
 
@@ -106,4 +107,4 @@ The maintainer put both off on 2026-12-27, until every package has moved. It can
 - A project installs the libraries of its side by the procedures of the packages it stands on; the installation of `@verstat/auth` names them.
 - One cookie can't serve several subdomains: the prefix excludes it.
 - The first registration of a new project has to be its owner's, before the server is open to anybody.
-- The code of sign-in is public with the repository, its known weak points among them. The site of the framework still tells of the server in concepts alone ([0056](0056-framework-site.md)).
+- The code of sign-in is public with the repository, and so is the list of its known weak points, on the maintainer's word of 2026-12-27: a project has to know what it takes, and the code shows them anyway. The site of the framework still tells of the server in concepts alone ([0056](0056-framework-site.md)).
