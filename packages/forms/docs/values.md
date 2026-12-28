@@ -22,21 +22,25 @@ export function OrderPreview({ entityId, open, onClose, onExited }: OrderPreview
 	useEffect(() => void getItem(entityId), [getItem, entityId]);
 	useEffect(() => void getCustomers(), [getCustomers]);
 
+	// The hook may still hold the record that was open before this one.
+	const order = item?.id === entityId ? item : null;
+
 	return (
 		<PreviewShell
 			open={open}
 			onClose={onClose}
 			onExited={onExited}
-			title={item?.number ?? ""}
-			isLoading={isLoadingItem}
-			error={error}
+			title={order?.number ?? ""}
+			isLoading={isLoadingItem && !order}
+			isRefreshing={isLoadingItem}
+			error={order ? null : error}
 			notFound={isLoadedItem && !item}
 		>
-			<ValueProvider model={orderModel} attributes={attributes} entity={item}>
+			<ValueProvider model={orderModel} attributes={attributes} entity={order}>
 				<PreviewSection title={t("preview.main")}>
 					<ValueList>
 						<Value name="status" />
-						<Value name="customerId">{customers.get(item?.customerId ?? "")?.name}</Value>
+						<Value name="customerId">{customers.get(order?.customerId ?? "")?.name}</Value>
 						<Value name="weight" />
 						<Value name="comment" />
 					</ValueList>

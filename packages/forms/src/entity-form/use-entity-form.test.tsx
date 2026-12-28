@@ -4,7 +4,7 @@ import { ApiError } from "@verstat/api-client";
 import { ErrorCode, TransportErrorCode, type ValidationErrorDetail } from "@verstat/contract";
 import type { catalogFixture } from "@verstat/contract/testing";
 import { TimePicker } from "@verstat/ui";
-import { zIsoDuration, zPlainDate } from "@verstat/values";
+import { zIsoDuration, zPlainDate, zPrice } from "@verstat/values";
 import { useEffect } from "react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
@@ -106,6 +106,15 @@ function fill(text: string | RegExp, value: string): void {
 	fireEvent.blur(input(text));
 }
 
+/** Type a value letter by letter: between two of them the form gives its value back to the control. */
+function type(text: string | RegExp, value: string): void {
+	fireEvent.focus(input(text));
+	for (let length = 1; length <= value.length; length++) {
+		fireEvent.change(input(text), { target: { value: value.slice(0, length) } });
+	}
+	fireEvent.blur(input(text));
+}
+
 function refusal(details: ValidationErrorDetail[]): ApiError {
 	return new ApiError(ErrorCode.ValidationError, "refused", 409, details);
 }
@@ -149,6 +158,32 @@ describe("numbers", () => {
 
 		await save();
 		expect(sent()).toMatchObject({ weight: expected });
+	});
+
+	it("whole by the model are made whole when the field is left", async () => {
+		const { save, sent } = mount(order);
+		fill(/Title/, "Table");
+		fill(/Weight/, "1");
+		fill(/Count/, "10,4");
+
+		expect(input(/Count/).value).toBe("10");
+		await save();
+		expect(sent()).toMatchObject({ count: 10 });
+	});
+
+	it.each([
+		["10,374", "10.37"],
+		["10.375", "10.38"],
+	])("of money typed as %s show what is sent, %s", async (typed, expected) => {
+		const { save, sent } = mount({
+			model: { createSchema: z.object({ price: zPrice }) },
+			attributes: { price: label("Price") },
+		});
+		type(/Price/, typed);
+
+		expect(input(/Price/).value).toBe(expected);
+		await save();
+		expect(sent()).toEqual({ price: expected });
 	});
 
 	it("aren't changed by passing through their field: the answer of the server stays", async () => {

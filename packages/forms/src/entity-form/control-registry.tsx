@@ -97,22 +97,12 @@ function choose({ onChange, onBlur }: ControlRenderProps): (value: unknown) => v
 }
 
 /**
- * The precision of a number whose schema names no step: as many digits as were typed.
- *
- * `NumberInput` rounds to its step when the field is left, and its step is one by default: 10.4
- * became 10 in silence. The precision of the number itself leaves it as it is, and the buttons − and
- * + still change it by one.
+ * What a number is rounded to when its field is left: the step of the schema, one for a whole number,
+ * and nothing otherwise: 10.4 stays as it was typed.
  */
-export function precisionOf(value: unknown): number {
-	if (typeof value !== "number" || !Number.isFinite(value)) return 1;
-	const [mantissa = "", exponent = "0"] = String(value).split("e");
-	const digits = (mantissa.split(".")[1]?.length ?? 0) - Number(exponent);
-	return Number(`1e-${Math.max(0, digits)}`);
-}
-
-function numberPrecision({ field, value }: ControlRenderProps): number | undefined {
+function roundingOf({ field }: ControlRenderProps): number | undefined {
 	const { step, integer } = field.constraints;
-	return step ?? (integer ? undefined : precisionOf(value));
+	return step ?? (integer ? 1 : undefined);
 }
 
 /** A link is drawn by the select of its collection; which one that is, `FormsProvider` knows. */
@@ -190,7 +180,7 @@ const CONTROL_RENDERERS: Record<ControlKind, ControlRenderer> = {
 			min={props.field.constraints.min}
 			max={props.field.constraints.max}
 			step={props.field.constraints.step}
-			multipleOf={numberPrecision(props)}
+			multipleOf={roundingOf(props)}
 			suffixText={props.field.attribute.measure}
 			value={(props.value as number) ?? null}
 			onChange={(next) => props.onChange(next)}
@@ -226,6 +216,7 @@ const CONTROL_RENDERERS: Record<ControlKind, ControlRenderer> = {
 				{...emptyProps(props)}
 				min={props.field.constraints.min}
 				step={0.01}
+				multipleOf={0.01}
 				suffixText={props.field.attribute.measure}
 				value={minor === null ? null : minor / 100}
 				onChange={(next) =>

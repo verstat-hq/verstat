@@ -80,7 +80,7 @@ It is an error, and not a field of text:
 - a `z.uuid()` without `source`: the schema can't tell which collection it links to;
 - a list, an object or a union of types in a layout, without a `control` of your own. In the model alone it hurts nothing.
 
-What a control takes from the model by itself: `required`, the button that clears a field that may be `null`, the least and the greatest value, the step by `.multipleOf()`, the greatest length of a text. A number without a step in the model is sent as it was typed, with any fraction. Money has two digits after the point.
+What a control takes from the model by itself: `required`, the button that clears a field that may be `null`, the least and the greatest value, the step by `.multipleOf()`, the greatest length of a text. A number without a step in the model is sent as it was typed, with any fraction; when the field is left, one with a step is brought to it, a whole one, `.int()`, is made whole, and money gets two digits after the point.
 
 ## The settings of a control
 

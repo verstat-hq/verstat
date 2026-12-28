@@ -75,13 +75,14 @@ The names, the properties and the signatures are those the package had. Both sou
 - **A record created by a "+" was lost for the field when its list couldn't be read again,** and a choice of several made during that reading was undone.
 - **A status shown among the values lost its tone,** and was gray: the kit had got tones, and the badge of a value still took the color alone.
 - **The type of what `useQuickCreate` gives had no name outside,** so an application that exports a hook over it couldn't build its declarations.
+- **A number is rounded by the model alone.** The kit rounded a typed number to the step of its field, so the form gave it the precision of the number itself; the kit stopped, in the same release, and that went. A whole number and money name their precision now: without it 10.374 stayed in a field of money while 10.37 was sent.
 - **An exception that isn't an answer of a server is named in the console** in development, when `submit` of a port throws it: the common words on the screen don't tell a mistake in the port from a failure of the network.
 
 ### What it doesn't do
 
 - **A check of the whole object isn't run by a form.** The fields are checked one by one, and a check of a pair on `createSchema` answers from the server, at the field its `path` names. To run it in a form, its answer has to be told from those of the fields that nobody has filled in yet; that is work of its own.
 - **There are no paths into nested objects.** An object in one field has a control of the project's own.
-- **`NumberInput` of the kit rounds to its step when a field is left,** and the step is one where nobody names it. The form gives it the precision of the number itself. When the kit learns not to round, that goes.
+- **The "+" of a linked record and the main button of a creation have one name, "Create".** An eye tells them apart by the place, and a screen reader doesn't. A known defect: mending it takes a new text in the dictionary, such as "Create: Customer", and the button has no label of its field at hand.
 
 ## Consequences
 
