@@ -64,7 +64,7 @@ export function OrderPreview({ entityId, open, onClose, onExited }: OrderPreview
 | A duration | "1 hr, 30 min", in the language |
 | A yes or a no | a word: "No" is an answer |
 | One of a list of values | a badge, with the label, the icon, and the tone or the color of its option |
-| An email, a phone | a link. A phone is shown as it is stored, `+380501234567` |
+| An email, a phone | a link. A phone in E.164 is shown in groups, `+380 50 123 4567`, by `formatPhone` of the kit, and the link calls the number as it is stored |
 | A color | a dot and its code |
 | A link to a record | what you give inside |
 

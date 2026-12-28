@@ -74,6 +74,7 @@ The names, the properties and the signatures are those the package had. Both sou
 - **The hint inside an empty control reached some of the controls.** `placeholder` of an attribute was lost in a phone, a date, a duration and a color, with no word about it.
 - **A record created by a "+" was lost for the field when its list couldn't be read again,** and a choice of several made during that reading was undone.
 - **A status shown among the values lost its tone,** and was gray: the kit had got tones, and the badge of a value still took the color alone.
+- **A phone among the values was one row of digits,** `+380501234567`. It is shown in the groups of its field, by `formatPhone` of the kit, and the link still calls the number that is stored.
 - **The type of what `useQuickCreate` gives had no name outside,** so an application that exports a hook over it couldn't build its declarations.
 - **A number is rounded by the model alone.** The kit rounded a typed number to the step of its field, so the form gave it the precision of the number itself; the kit stopped, in the same release, and that went. A whole number and money name their precision now: without it 10.374 stayed in a field of money while 10.37 was sent.
 - **An exception that isn't an answer of a server is named in the console** in development, when `submit` of a port throws it: the common words on the screen don't tell a mistake in the port from a failure of the network.

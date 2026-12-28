@@ -26,6 +26,7 @@ const model = defineModel({
 		weight: z.number().nullish(),
 		customerId: z.uuid().nullish(),
 		slot: z.string().nullish(),
+		phone: values.zPhoneNumber.nullish(),
 		status: z.enum(["late", "marked"]).nullish(),
 	},
 	sync: { kind: SyncKind.Catalog },
@@ -37,6 +38,7 @@ const attributes = {
 	weight: { label: "Weight", measure: "kg" },
 	customerId: { label: "Customer", source: { kind: "entity" as const, collection: "customers" } },
 	slot: { label: "Time", control: () => null },
+	phone: { label: "Phone" },
 	status: {
 		label: "Status",
 		source: {
@@ -92,6 +94,15 @@ describe("Value", () => {
 
 	it("shows the value of a control of the project's own as a text, when it is one", () => {
 		expect(shown({ slot: "15:30" }, <Value name="slot" />)).toEqual(["Time", "15:30"]);
+	});
+
+	it.each([
+		["+380501234567", "+380 50 123 4567"],
+		// Not in E.164: nobody knows its country, so it stays as it is.
+		["050 123-45-67", "050 123-45-67"],
+	])("shows the phone %s as %s, and calls the one that is stored", (phone, text) => {
+		expect(shown({ phone }, <Value name="phone" />)).toEqual(["Phone", text]);
+		expect(document.querySelector("a")?.getAttribute("href")).toBe(`tel:${phone}`);
 	});
 
 	it("shows a status as a badge with the tone or the color of its option", () => {

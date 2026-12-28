@@ -1,5 +1,5 @@
 import { useTranslation } from "@verstat/i18n";
-import { Badge, useDateFormatter, useMoneyFormatter } from "@verstat/ui";
+import { Badge, formatPhone, useDateFormatter, useMoneyFormatter } from "@verstat/ui";
 import { EMPTY_MARK, formatDurationHuman, type Money, type PlainDate } from "@verstat/values";
 import { ControlKind } from "../entity-form/control-kind.js";
 import type { ResolvedField } from "../entity-form/types.js";
@@ -38,7 +38,7 @@ const VALUE_RENDERERS: Record<ControlKind, (props: ValueRenderProps) => React.Re
 	[ControlKind.Phone]: ({ value }) =>
 		typeof value === "string" && value ? (
 			<a href={`tel:${value}`} className="text-primary hover:underline">
-				{value}
+				{formatPhone(value)}
 			</a>
 		) : (
 			<Empty />
