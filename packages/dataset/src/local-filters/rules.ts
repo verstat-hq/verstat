@@ -91,13 +91,13 @@ interface FieldPass {
 /** Counts a record in all of its options of the field, or under the number of the empty ones. */
 function count(pass: FieldPass, index: number): void {
 	const { offsets, slots, counts } = pass;
-	const start = offsets[index];
+	const start = offsets[index]!;
 	const end = offsets[index + 1]!;
 	if (start === end) {
 		counts[pass.emptySlot]! += 1;
 		return;
 	}
-	for (let at = start; at! < end; at!++) counts[slots[at!]!]! += 1;
+	for (let at = start; at < end; at++) counts[slots[at]!]! += 1;
 }
 
 /**
@@ -237,13 +237,13 @@ export function narrowLocally<T>(
 			const pass = active[a]!;
 			const selected = pass.selected as Uint8Array;
 			const { offsets, slots } = pass;
-			const start = offsets[index];
+			const start = offsets[index]!;
 			const end = offsets[index + 1]!;
 			// A record with no value passes only when the option of the empty ones is chosen.
 			let matches = start === end && selected[pass.emptySlot] === 1;
 
-			for (let at = start; at! < end; at!++) {
-				if (selected[slots[at!]!] === 1) {
+			for (let at = start; at < end; at++) {
+				if (selected[slots[at]!] === 1) {
 					matches = true;
 					break;
 				}
