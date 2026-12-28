@@ -1,6 +1,6 @@
 ---
 type: guide
-description: How a form reads and saves when there is no hook of an entity for it — FormDataPort, two functions over a foreign server, an operation of several records or the memory of a page, what returning and throwing mean, how a refusal reaches a field through an ApiError with details, an error of a foreign server brought to that form, cancelled requests and a second try — and when to take entity instead. Read before you write a port for a form.
+description: How a form reads and saves when there is no hook of an entity for it — FormDataPort, two functions over a foreign server, an operation of several records or the memory of a page, what returning and throwing mean, why the hook of an entity isn't called in a port, how a refusal reaches a field through an ApiError with details, an error of a foreign server brought to that form, cancelled requests and a second try — and when to take entity instead. Read before you write a port for a form.
 related: [node_modules/@verstat/forms/docs/forms.md, node_modules/@verstat/forms/docs/form.md, node_modules/@verstat/forms/docs/errors.md, node_modules/@verstat/api-client/docs/server.md, node_modules/@verstat/api-client/docs/errors.md, node_modules/@verstat/contract/docs/errors.md]
 ---
 
@@ -42,6 +42,18 @@ The waiting, the second press, the errors under the fields and the second try ar
 ## Returned means saved, thrown means not
 
 **Throw, and don't return an error.** Whatever `submit` returns, nothing included, is a success: `return { error: "…" }` closes the form, and what was entered is gone.
+
+**Don't call the hook of an entity in a port: give it to the form by `entity`.** `create` and `update` of the hook throw nothing, and a refusal is `null`. In a port that `null` is a success too, and it compiles:
+
+```tsx
+// Wrong: the server has refused, and the form closes as if it had saved.
+port: { submit: (body) => orders.create(body as NewOrder) },
+
+// Right: the form knows what the hook says, and shows the refusal at the fields.
+entity: orders,
+```
+
+Where one operation can't do without the hook, look at what came back, and throw when it is `null`.
 
 A refusal of a field is an `ApiError` with `details`, where `field` is the name of the field in the model:
 

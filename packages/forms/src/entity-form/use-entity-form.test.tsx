@@ -314,6 +314,19 @@ describe("what isn't filled in", () => {
 		await save();
 		expect(sent()).toEqual({ note: null });
 	});
+
+	it("is checked by the model alone: a rule given as a prop marks the field, and stops nothing", async () => {
+		const { save, sent } = mount({
+			model,
+			attributes: { ...attributes, nick: { label: "Nick", controlProps: { required: true } } },
+			show: ["agreed", "rate", "nick"],
+			inside: <Field name="note" required />,
+		});
+		expect(input(/Nick/).getAttribute("aria-required")).toBe("true");
+		expect(input(/Note/).getAttribute("aria-required")).toBe("true");
+		await save();
+		expect(sent()).toEqual({ agreed: false, rate: 2 });
+	});
 });
 
 describe("a server of the project's own", () => {
@@ -325,8 +338,10 @@ describe("a server of the project's own", () => {
 		return view;
 	};
 
-	it("that has saved and returned nothing, has saved", async () => {
-		const { onSaved, form } = await filled({ submit: async () => undefined });
+	// `null` is what the hook of an entity gives for a refusal, and in a port nobody can tell: the
+	// documents send such a hook to `entity`.
+	it.each([undefined, null])("that has returned, has saved, with %s too", async (answer) => {
+		const { onSaved, form } = await filled({ submit: async () => answer });
 		expect(onSaved).toHaveBeenCalledTimes(1);
 		expect(form.isDirty).toBe(false);
 	});

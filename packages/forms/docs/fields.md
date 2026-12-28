@@ -93,7 +93,7 @@ what the form gives  →  controlProps of the attribute  →  the props of the <
 - `controlProps` — for every form of the entity: `controlProps: { minRows: 3 }`.
 - A prop of `<Field>` — for this place alone: `<Field name="comment" minRows={6} />`.
 
-Both take the properties of the control, `node_modules/@verstat/ui/docs/components/`. Settings go there, and never a rule of the field.
+Both take the properties of the control, `node_modules/@verstat/ui/docs/components/`. Settings go there, and never a rule of the field: no `required`, `min`, `max` or `maxLength`. The compiler doesn't stop them, since these props have no types, and they go over what the control has taken from the model. The form and the server check by the model all the same: where the model lets a phone be empty, `<Field name="phone" required />` has the mark of a required field, and is saved empty. Write the rule into the model.
 
 ## A list of values
 

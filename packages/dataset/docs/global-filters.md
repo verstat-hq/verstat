@@ -66,7 +66,7 @@ const { reload, isLoading, outcome } = useLoader({
 });
 ```
 
-**`loadData` is the only way of the component to the network.** It has to name everything the projection is joined with: after a change the lookups are read again too, or a new order stands there without its new customer. Which filter goes into which reading is written here, and the compiler checks it: `getList` takes only what the contract of its entity allows.
+**`loadData` is the only way of the component to the network.** It has to name everything the projection is joined with: after a change the lookups are read again too, or a new order stands there without its new customer. Don't read a lookup by an effect of your own, such as `useEffect(() => void customers.getList(), [customers.getList])`: it reads when the component appears, and neither a change of a filter nor a saving repeats it. A component without filters has a `loadData` too: leave `filters` out. Which filter goes into which reading is written here, and the compiler checks it: `getList` takes only what the contract of its entity allows.
 
 It reads by itself:
 
@@ -74,7 +74,7 @@ It reads by itself:
 - when the meaning of a filter changes. "Today" is a meaning, and its dates are counted at every reading, so a screen that was open at midnight reads the new day;
 - when the owner of the data changes, such as the company a person works with. It learns of that by the key of `DataKeyProvider` of `@verstat/api-client`, `node_modules/@verstat/api-client/docs/reading-and-saving.md`. Without the provider the hooks of the entities drop the former records, and nobody reads the new ones: the screen waits for ever.
 
-`reload()` reads again with the values of now: after a saving, or by a button.
+`reload()` reads again with the values of now: after a saving, or by a button. Call it, and not `getList` of one entity: that one knows neither the filters nor the lookups.
 
 **`isLoading`** goes out with the last of the readings, and not with the first answer. **`outcome`** says how the last one ended: `filterKey`, by which values it read, and `error`, a failure of `loadData` itself. An answer that an entity was refused is kept by the hook of that entity, and comes by `error` of the projection.
 

@@ -82,7 +82,7 @@ const { items, facets, groupIndex, isReady, error } = useProjection(
 );
 ```
 
-The hooks themselves are given, without taking them apart. The projection reads nothing by itself: whoever shows it calls `getList` of each, by `useLoader` or by its own means. The third argument is the description of the fields, `node_modules/@verstat/dataset/docs/fields.md`; without it there are items, but no options and nothing to search.
+The hooks themselves are given, without taking them apart. The projection reads nothing by itself: whoever shows it names `getList` of each in `loadData`, that of `useLoader`, `node_modules/@verstat/dataset/docs/global-filters.md`, or that of a collection. The third argument is the description of the fields, `node_modules/@verstat/dataset/docs/fields.md`; without it there are items, but no options and nothing to search.
 
 **Read `error` together with `isReady`:**
 
@@ -95,7 +95,7 @@ The hooks themselves are given, without taking them apart. The projection reads 
 
 Until every lookup has come `isReady` is `false`: a half-built list can't be told from one with no links. A refusal by a permission, a 403, takes the former records away too, `isForbidden(error)`: the person may not see them any more.
 
-**It is built anew when a reference changes:** the lists of the hooks, the projection or the description of the fields. So declare the projection and the description as constants of a module. Made inside a component, they are new at every render, and everything is built every time.
+**It is built anew when a reference changes:** the lists of the hooks, the projection or the description of the fields. So call `defineProjection` and `defineFields` outside of a component, and keep what they give as constants of a module. Called inside of one, they give something new at every render, and all the items are built every time. With the few records of a developer it isn't seen.
 
 `buildProjection(projection, { source, lookups }, fields)` does the same without React: for a test, or for a file on a server.
 
