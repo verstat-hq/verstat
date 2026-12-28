@@ -4,6 +4,7 @@ import type { LocalFilterCounts } from "./rules.js";
 import type {
 	LocalFilterControl,
 	LocalFilterOption,
+	LocalFilterOrder,
 	LocalFilterTexts,
 	LocalFilterType,
 } from "./types/define.js";
@@ -51,6 +52,11 @@ export interface LocalFilterItem {
 	control: LocalFilterControl;
 	/** The settings of the control from the declaration: for a range, its scale and quick buttons. */
 	settings?: Readonly<Record<string, unknown>>;
+	/**
+	 * The order the options start in, when a person may change it. Without it the options have one order,
+	 * that of the project or of the declaration.
+	 */
+	order?: LocalFilterOrder;
 }
 
 /**
@@ -78,12 +84,14 @@ export function localFilterItemsOf(
 			);
 		}
 
+		const order = filterTypeOf(field.filter.type).startOrderOf?.(field);
 		items.push({
 			field: name,
 			label,
 			type: field.filter.type,
 			control: controlOf(field.filter),
 			...(field.filter.settings ? { settings: field.filter.settings } : {}),
+			...(order ? { order } : {}),
 		});
 	}
 

@@ -43,6 +43,25 @@ export enum LocalFilterControl {
 }
 
 /**
+ * An order of the options that a person may choose: by the name, or by how many records an option has
+ * now, from the most to the least.
+ */
+export type LocalFilterOrder = "label" | "count";
+
+/** An option as a comparison of a project sees it: with the value itself, such as the linked object. */
+export interface LocalFilterVariant<TValue = unknown> {
+	readonly key: string;
+	readonly label: string;
+	readonly value: TValue;
+}
+
+/** An order of a project's own: as `Array.sort` takes it. */
+export type LocalFilterCompare<TValue = unknown> = (
+	a: LocalFilterVariant<TValue>,
+	b: LocalFilterVariant<TValue>,
+) => number;
+
+/**
  * The declaration of the filter of a field: what `filter` of a description turns into.
  *
  * A component usually writes `filter: true`: the type comes by default from the type of the
@@ -58,6 +77,11 @@ export interface LocalFilterDeclaration<TType extends LocalFilterType = LocalFil
 	 * The branch of the control in `LocalFilterField` reads them, and the mechanism doesn't.
 	 */
 	readonly settings?: Readonly<Record<string, unknown>>;
+	/**
+	 * The order of the options: the one to start with, which a person may change, or a comparison of the
+	 * project's own, which they may not.
+	 */
+	readonly order?: LocalFilterOrder | LocalFilterCompare;
 	/**
 	 * The value to start with, until the person takes it off.
 	 *
@@ -161,6 +185,11 @@ export interface LocalFilterTypeDefinition<TValue extends LocalFilterValueBase> 
 	 * are narrowed.
 	 */
 	optionsOf(field: ProjectionField, facet: Facet, texts: LocalFilterTexts): LocalFilterOption[];
+	/**
+	 * The order the options start in, when a person may change it. Without it, or with `null`, the order
+	 * of `optionsOf` is the only one.
+	 */
+	startOrderOf?(field: ProjectionField): LocalFilterOrder | null;
 	/**
 	 * What is chosen, by its labels in the order of the options. The frame of the filters puts the
 	 * text of a chip, "N selected" and the summary in the list together from them; it doesn't take

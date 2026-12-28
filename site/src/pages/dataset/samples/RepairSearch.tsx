@@ -18,7 +18,7 @@ const devices: ChoiceOption[] = DEVICES.map((device) => ({ value: device, label:
 
 export function RepairSearch() {
 	const { t } = useTranslation("datasetGlobal");
-	const { fields, values } = useRepairLabels();
+	const { fields, statuses } = useRepairLabels();
 	const repairs = useRepairs();
 
 	const filters = useGlobalFilters(repairSearchFilters, { scope: "repairSearch" });
@@ -46,7 +46,7 @@ export function RepairSearch() {
 	// what the controls of a choice are given
 	const data: Record<string, ChoiceOption[]> = {
 		device: devices,
-		statuses: Object.entries(values.status).map(([value, { label }]) => ({ value, label })),
+		statuses: statuses.options.map(({ value, title }) => ({ value, label: title })),
 	};
 	const items = Object.entries(repairSearchFilters).map(
 		([key, filter]): GlobalFilterItem => ({

@@ -1,9 +1,10 @@
 import { useTranslation } from "@verstat/i18n";
 import { SegmentedControl, useDragOrder } from "@verstat/ui";
-import { useId, useMemo } from "react";
+import { useId, useMemo, useRef } from "react";
+import { useKeptFocus } from "../use-kept-focus.js";
 import type { SortFieldItem } from "./items.js";
 import { OrderingAdd } from "./OrderingAdd.js";
-import { OrderingRow } from "./OrderingRow.js";
+import { OrderingRow, removeButtonOf } from "./OrderingRow.js";
 import { oppositeOf } from "./sort.js";
 import type { SortDirection, SortKey } from "./types.js";
 
@@ -35,8 +36,21 @@ export function OrderingSortSection({
 		onChange(ids.map((id) => rows.find((row) => row.id === id)?.key).filter(isKey)),
 	);
 
+	const addButton = useRef<HTMLButtonElement>(null);
+	const keptFocus = useKeptFocus({
+		keys: sorts.map((key) => key.field),
+		targetOf: removeButtonOf,
+		fallback: addButton,
+	});
+
 	const itemOf = (field: string): SortFieldItem | undefined =>
 		items.find((item) => item.field === field);
+
+	const left = items.filter((item) => !sorts.some((key) => key.field === item.field));
+	// With the last field added the button goes away: the focus goes to the new line.
+	const keepFocusOnAdd = (field: string): void => {
+		if (left.length === 1) keptFocus.focusWhenAdded(field);
+	};
 
 	return (
 		<section
@@ -54,6 +68,7 @@ export function OrderingSortSection({
 					{drag.items.map(({ key }, index) => {
 						const item = itemOf(key.field);
 						if (!item) return null;
+						const focusProps = keptFocus.itemProps(key.field);
 						const second = oppositeOf(item.first);
 
 						return (
@@ -63,7 +78,12 @@ export function OrderingSortSection({
 								label={item.label}
 								movable={drag.items.length > 1}
 								dragging={drag.draggingId === key.field}
-								rowRef={drag.rowRef(key.field)}
+								rowRef={(element) => {
+									drag.rowRef(key.field)(element);
+									focusProps.ref(element);
+								}}
+								onFocus={focusProps.onFocus}
+								onBlur={focusProps.onBlur}
 								handleProps={drag.handleProps(key.field)}
 								handleLabel={t("ordering.drag", { label: item.label })}
 								removeLabel={t("ordering.removeSort", { label: item.label })}
@@ -100,11 +120,13 @@ export function OrderingSortSection({
 			<OrderingAdd
 				label={t("ordering.addSortField")}
 				listLabel={t("ordering.sortFieldChoice")}
-				options={items.filter((item) => !sorts.some((key) => key.field === item.field))}
+				options={left}
 				onAdd={(field) => {
 					const item = itemOf(field);
 					if (item) onChange([...sorts, { field, direction: item.first }]);
+					keepFocusOnAdd(field);
 				}}
+				buttonRef={addButton}
 			/>
 		</section>
 	);

@@ -3,6 +3,7 @@ import { type AnyProjectionFields, isSearchable } from "../projection/fields.js"
 import type { Facets } from "../projection/types.js";
 import { initialLocalFilterValuesOf } from "./items.js";
 import { isActiveValue, type LocalFilterCounts, narrowLocally, searchWords } from "./rules.js";
+import type { LocalFilterOrder } from "./types/define.js";
 import type { LocalFilterValue, LocalFilterValues } from "./types/registry.js";
 
 export interface LocalFilters<TItem> {
@@ -32,6 +33,13 @@ export interface LocalFilters<TItem> {
 	values: LocalFilterValues;
 	/** Sets the value of a field. `null` and a value with nothing chosen take the filter off. */
 	setValue: (field: string, value: LocalFilterValue | null) => void;
+	/**
+	 * The orders of the options that the person has chosen, by the fields. A field that isn't here
+	 * stands in the order it starts with, `LocalFilterItem.order`. "Reset" doesn't touch them: they
+	 * narrow nothing.
+	 */
+	orders: Readonly<Record<string, LocalFilterOrder>>;
+	setOrder: (field: string, order: LocalFilterOrder) => void;
 	/** How many fields are filtered, the search not counted. */
 	activeCount: number;
 
@@ -42,6 +50,7 @@ export interface LocalFilters<TItem> {
 }
 
 const NO_VALUES: LocalFilterValues = {};
+const NO_ORDERS: LocalFilters<unknown>["orders"] = {};
 
 /**
  * Local filters and the search over the base of a projection.
@@ -78,6 +87,8 @@ export function useLocalFilters<TItem extends object>(
 		return Object.keys(initial).length > 0 ? initial : NO_VALUES;
 	});
 
+	const [orders, setOrders] = useState(NO_ORDERS);
+
 	// The words, and not the text: "anna " and "anna" are one search.
 	const needle = searchWords(search).join(" ");
 
@@ -97,6 +108,10 @@ export function useLocalFilters<TItem extends object>(
 		});
 	}, []);
 
+	const setOrder = useCallback((field: string, order: LocalFilterOrder) => {
+		setOrders((current) => ({ ...current, [field]: order }));
+	}, []);
+
 	const reset = useCallback(() => {
 		setSearch("");
 		setValues(NO_VALUES);
@@ -114,6 +129,8 @@ export function useLocalFilters<TItem extends object>(
 		canSearch,
 		values,
 		setValue,
+		orders,
+		setOrder,
 		activeCount,
 		isFiltered: needle !== "" || activeCount > 0,
 		reset,

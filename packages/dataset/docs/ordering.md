@@ -89,4 +89,7 @@ const words: SortWordsByKind = {
 />
 ```
 
+- `density` and `groupDisplay` add their sections for a table. `groupDisplay` asks where the name of a group stands, on a line of its own or in a column on the left, and is seen only while the records are grouped.
+- "Done" only closes the popover, and is a quiet button: everything above it is applied already.
+
 Without anything to sort, to group or to set there is no button.

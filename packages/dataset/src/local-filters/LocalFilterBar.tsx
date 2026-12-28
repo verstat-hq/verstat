@@ -1,6 +1,7 @@
 import { useTranslation } from "@verstat/i18n";
 import { Input } from "@verstat/ui";
 import { Search } from "@verstat/ui/icons";
+import { useRef } from "react";
 import type { LocalFilterItem, LocalFilterOptions } from "./items.js";
 import { LocalFilterAdd } from "./LocalFilterAdd.js";
 import { LocalFilterChips } from "./LocalFilterChips.js";
@@ -38,8 +39,9 @@ export interface LocalFilterBarProps<TItem> {
  * It stands over the contents, and not in the strip of the global filters: these don't read again
  * but narrow what is already here, and apply at once.
  *
- * **Nothing jumps by a choice.** The field of the search is first and always of one width; "Filter"
- * is right after it; the chips are further to the right, in one line that scrolls sideways. A new
+ * **Nothing jumps by a choice.** The field of the search is first and of one width, whatever is
+ * chosen, and gives way only in a narrow window, so that "Filter" never goes under what stands on
+ * the right; "Filter" is right after it; the chips are further to the right, in one line that scrolls sideways. A new
  * chip moves neither the field nor the button with its popover, and the line grows no taller.
  *
  * **The frame draws everything but the choice itself:** the list of the filters with a search in
@@ -57,6 +59,7 @@ export function LocalFilterBar<TItem>({
 	isLoading,
 }: LocalFilterBarProps<TItem>): React.ReactElement | null {
 	const { t } = useTranslation("dataset");
+	const addButton = useRef<HTMLButtonElement>(null);
 
 	if (!filters.canSearch && items.length === 0) return null;
 
@@ -66,11 +69,13 @@ export function LocalFilterBar<TItem>({
 			className="flex min-w-0 flex-1 items-center gap-2"
 		>
 			{filters.canSearch && (
-				<div className="w-75 max-w-full shrink-0">
+				<div className="w-75 min-w-32 shrink">
 					<Input
 						aria-label={t("localFilters.search")}
 						placeholder={searchPlaceholder ?? t("localFilters.search")}
 						leadingIcon={<Search className="h-4 w-4" />}
+						autoCorrect="off"
+						spellCheck={false}
 						clearable
 						value={filters.search}
 						onChange={(event) => filters.setSearch(event.target.value)}
@@ -79,12 +84,19 @@ export function LocalFilterBar<TItem>({
 			)}
 			{items.length > 0 && (
 				<>
-					<LocalFilterAdd filters={filters} items={items} options={options} isLoading={isLoading} />
+					<LocalFilterAdd
+						filters={filters}
+						items={items}
+						options={options}
+						isLoading={isLoading}
+						buttonRef={addButton}
+					/>
 					<LocalFilterChips
 						filters={filters}
 						items={items}
 						options={options}
 						isLoading={isLoading}
+						focusAfterLast={addButton}
 						className="min-w-0 flex-1"
 					/>
 				</>

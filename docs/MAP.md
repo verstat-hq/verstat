@@ -27,7 +27,7 @@ Built by `verstat map` from the headers of the documents. Don't edit it by hand:
 - `docs/kit/MAP.md` — The documents of the kit, @verstat/ui, for whoever develops it in this repository, which projects don't get — the checklists of manual testing of its components, the stands they run on, on the framework's site in site/, built for each release, and how a component of the kit is made. Read before changing or adding a component of the kit, or when checking one by hand.
 - `docs/research/MAP.md` — 12 documents
 - `site/MAP.md` — The framework's site, verstat-site — the stands of the kit and the pages of the packages of a release, built for each release at an address of its own — how to run it, how its pages and its navigation are laid out, how a page is added, how a build of a version is made and why it doesn't know its address, how the site is published on GitHub Pages and what lies at its root, and what its tests hold. Read before adding or changing a page of the site, building it, or changing how it is published.
-- `work/MAP.md` — 3 documents
+- `work/MAP.md` — 4 documents
 
 ## Verstat packages
 

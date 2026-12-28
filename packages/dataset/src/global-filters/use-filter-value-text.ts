@@ -4,17 +4,13 @@ import { useCallback } from "react";
 import { type ChoiceOption, GlobalFilterType } from "./define.js";
 import type { GlobalFilterItem } from "./view-types.js";
 
-/** The chosen value of a filter as a text: the main thing, and what makes it exact. */
+/** The chosen value of a filter as a text. */
 export interface FilterValueText {
 	/**
 	 * The main thing: the name of a period, the text of a search. For a pair of dates, the dates
 	 * themselves.
 	 */
 	text: string;
-	/**
-	 * What makes it exact: the dates of a period chosen by its meaning. With nothing to add, empty.
-	 */
-	detail: string;
 	/**
 	 * Whether the choice is named in words. If not, the options haven't come yet or the chosen one is
 	 * no longer among them, and the text says how many are chosen: without the name of the filter it
@@ -23,10 +19,10 @@ export interface FilterValueText {
 	isNamed: boolean;
 }
 
-const NOTHING: FilterValueText = { text: "", detail: "", isNamed: true };
+const NOTHING: FilterValueText = { text: "", isNamed: true };
 
-function named(text: string, detail = ""): FilterValueText {
-	return { text, detail, isNamed: true };
+function named(text: string): FilterValueText {
+	return { text, isNamed: true };
 }
 
 /**
@@ -48,14 +44,13 @@ export function useFilterValueText(): (item: GlobalFilterItem, value: unknown) =
 			if (value == null) return NOTHING;
 			const unnamed = (count: number): FilterValueText => ({
 				text: t("globalFilters.chosenCount", { count }),
-				detail: "",
 				isNamed: false,
 			});
 
 			switch (item.type) {
 				case GlobalFilterType.Period: {
 					const { name, dates } = rangeParts(value as DateTimeRangeValue);
-					return name ? named(name, dates) : named(dates);
+					return named(name || dates);
 				}
 				case GlobalFilterType.Text:
 					return named(String(value));

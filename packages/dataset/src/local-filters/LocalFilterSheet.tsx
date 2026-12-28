@@ -96,6 +96,8 @@ export function LocalFilterSheet<TItem>({
 					options={filterOptionsFor(options, current.field)}
 					value={value}
 					onChange={(next) => filters.setValue(current.field, next)}
+					order={filters.orders[current.field]}
+					onOrderChange={(order) => filters.setOrder(current.field, order)}
 					isLoading={isLoading}
 				/>
 			</BottomSheet>

@@ -20,17 +20,21 @@ export { LocalFilterField, type LocalFilterFieldProps } from "./LocalFilterField
 export { LocalFilterSheet, type LocalFilterSheetProps } from "./LocalFilterSheet.js";
 export type { LocalFilterCounts } from "./rules.js";
 export {
+	type AnyOfFilterOptions,
 	type AnyOfFilterValue,
 	anyOfFilter,
 	type BooleanFilterValue,
 	booleanFilter,
+	type LocalFilterCompare,
 	LocalFilterControl,
 	type LocalFilterDeclaration,
 	type LocalFilterOption,
+	type LocalFilterOrder,
 	type LocalFilterTexts,
 	LocalFilterType,
 	type LocalFilterValue,
 	type LocalFilterValues,
+	type LocalFilterVariant,
 	type RangeFilterSettings,
 	type RangeFilterValue,
 	rangeFilter,

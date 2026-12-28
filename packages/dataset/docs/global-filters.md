@@ -86,7 +86,7 @@ Several readings may have one state: the widgets of a dashboard under one panel 
 
 | | Where | What it is |
 |---|---|---|
-| `GlobalFilterPanel` | a wide screen | a strip with the controls in a row, "Apply" and "Cancel" once something is changed, and the state of the reading |
+| `GlobalFilterPanel` | a wide screen | a strip with the controls in a row, "Apply" and "Cancel" once something is changed, and the state of the reading. The room for the buttons is always kept, so a change moves nothing under the strip; where all of it doesn't fit into one row, the buttons stand by the title, over the controls |
 | `GlobalFilterSummary` | a phone, over the records | one line with what is applied; a press opens the sheet |
 | `GlobalFilterSheet` | a phone | the filters with the two buttons |
 

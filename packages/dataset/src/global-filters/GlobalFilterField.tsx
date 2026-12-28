@@ -90,6 +90,8 @@ export function GlobalFilterField({
 					placeholder={item.placeholder}
 					leadingIcon={<Search className="h-4 w-4" />}
 					enterKeyHint="search"
+					autoCorrect="off"
+					spellCheck={false}
 					value={typeof value === "string" ? value : ""}
 					onChange={(event) =>
 						onChange(event.target.value.trim() === "" ? null : event.target.value)

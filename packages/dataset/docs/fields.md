@@ -61,7 +61,7 @@ A dash means that there is no such option, and it doesn't compile. A number and 
 | Option | Where | What it does |
 |---|---|---|
 | `search` | a text; a link | `true`, or the names of the fields of the value. They go into the text that the search looks in |
-| `filter` | by the table above | `true`, the usual filter of such a value, or an explicit one: `anyOfFilter({ control: LocalFilterControl.Select })` |
+| `filter` | by the table above | `true`, the usual filter of such a value, or an explicit one: `anyOfFilter({ control: LocalFilterControl.Select })`, `anyOfFilter({ order: "count" })` |
 | `sort` | by the table above | `true`: the field can be sorted by |
 | `group` | by the table above | `true`: the field can be grouped by |
 | `hideWhenGrouped` | whatever is grouped | Hides the column while the records are grouped by it: `"always"`, `"never"`, the default, and for a list of links `"combined"`, only when it is grouped as a combination |
@@ -91,7 +91,21 @@ const valueLabels: EnumValueLabels<typeof orderListFields> = {
 };
 ```
 
-A forgotten field or value doesn't compile. A value that came in the data and isn't declared is an option too, called by its key, at the end of the order.
+A forgotten field or value doesn't compile.
+
+**One dictionary for the whole product.** Where the statuses are described for the forms and the badges already, by `buildEnumOptions` of the kit, give that in place of the labels:
+
+```tsx
+const statuses = buildEnumOptions<OrderStatus>([
+	{ value: OrderStatus.Accepted, title: t("status.accepted"), tone: "info" },
+	{ value: OrderStatus.Done, title: t("status.done"), caption: t("status.doneHint"), tone: "success" },
+]);
+const valueLabels: EnumValueLabels<typeof orderListFields> = { status: statuses };
+```
+
+`title` is the label and `caption` the description. A value with a `tone` is a badge in a table and in a card of `@verstat/collection`; in a component of your own `enumOptionOf(valueLabels.status, key)` gives the option with its tone and its icon. The compiler doesn't see a value that was left out of the list: it is called by its key.
+
+A value that came in the data and isn't declared is an option too, called by its key, at the end of the order.
 
 ## Totals
 
@@ -126,6 +140,6 @@ They are at the field so that everything about it is in one place. Whoever shows
 ## What the compiler checks
 
 - A key that the item doesn't have, a factory that doesn't suit the value, a name in `key`, `search` or `label` that the value of the link doesn't have.
-- `FieldLabels<typeof fields>` asks for a label of every field that is described, `EnumValueLabels` for one of every value of its enumerations, and `SortableField` lets through only the fields with `sort: true`.
+- `FieldLabels<typeof fields>` asks for a label of every field that is described, `EnumValueLabels` for one of every value of its enumerations, unless they come from `buildEnumOptions`, and `SortableField` lets through only the fields with `sort: true`.
 
 For that the description keeps its exact type: don't write `AnyProjectionFields` at its declaration. Give the result of `compute` a type, or there is nothing to check against.

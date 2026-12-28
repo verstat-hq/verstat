@@ -1,5 +1,6 @@
 import type { InferEntity } from "@verstat/api-client";
 import type { AnyModel } from "@verstat/contract";
+import type { EnumOptions } from "@verstat/ui";
 import type { IsoDateTime, PlainDate } from "@verstat/values";
 import type { LocalFilterDeclaration } from "../local-filters/types/define.js";
 import { type FilterOption, resolveFilter } from "../local-filters/types/registry.js";
@@ -283,8 +284,11 @@ export interface EnumValueText {
 	readonly description?: string;
 }
 
-/** The labels of the values of one enumeration, by the value. */
-export type EnumValueTexts = Readonly<Record<string, EnumValueText>>;
+/**
+ * The labels of the values of one enumeration: by the value, or as `buildEnumOptions` of the kit gives
+ * them, one dictionary for a form, a badge and a list of records.
+ */
+export type EnumValueTexts = Readonly<Record<string, EnumValueText>> | EnumOptions<string>;
 
 /** The labels of the values of every enumeration of a description, by the name of the field. */
 export type EnumTexts = Readonly<Record<string, EnumValueTexts>>;
@@ -623,8 +627,9 @@ export type FieldLabels<TFields> = string extends keyof TFields
 /**
  * The labels of the values of the enumerations: for every such field of a description, by its
  * values. To forget a field or a value is an error of the compiler: otherwise a cell, an option and
- * the header of a group would show the raw key. A description without its exact type takes any
- * labels.
+ * the header of a group would show the raw key. The list of `buildEnumOptions` isn't checked so: only
+ * its values are, and one that was left out of it is called by its key. A description without its
+ * exact type takes any labels.
  */
 export type EnumValueLabels<TFields> = string extends keyof TFields
 	? EnumTexts
@@ -632,7 +637,7 @@ export type EnumValueLabels<TFields> = string extends keyof TFields
 			readonly [K in keyof TFields as NonNullable<TFields[K]> extends EnumField
 				? K
 				: never]: NonNullable<TFields[K]> extends EnumField<infer V>
-				? { readonly [Value in V[number]]: EnumValueText }
+				? { readonly [Value in V[number]]: EnumValueText } | EnumOptions<V[number]>
 				: never;
 		};
 

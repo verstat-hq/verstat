@@ -33,7 +33,7 @@ import {
 } from "@verstat/dataset";
 import { useReactRouterAddress } from "@verstat/dataset/react-router";
 import { bookListFields, bookListProjection } from "@verstat/dataset/testing";
-import type { RowGroup } from "@verstat/ui";
+import type { EnumOptions, RowGroup } from "@verstat/ui";
 import { SemanticPeriod, zIsoDateTime, zPrice } from "@verstat/values";
 import { describe, expect, expectTypeOf, it } from "vitest";
 import { z } from "zod";
@@ -135,9 +135,24 @@ describe("the declarations of the built package: the fields", () => {
 			"number" | "customer" | "status" | "partsCount" | "acceptedAt"
 		>();
 		expectTypeOf<SortableField<typeof orderFields>>().toEqualTypeOf<"customer" | "acceptedAt">();
-		expectTypeOf<keyof EnumValueLabels<typeof orderFields>["status"]>().toEqualTypeOf<
-			"new" | "done"
-		>();
+	});
+
+	it("take the labels of an enumeration by the value, every one of them, or the options of the kit", () => {
+		type StatusLabels = EnumValueLabels<typeof orderFields>["status"];
+		expectTypeOf<{ new: { label: string }; done: { label: string } }>().toExtend<StatusLabels>();
+		expectTypeOf<{ new: { label: string } }>().not.toExtend<StatusLabels>();
+		expectTypeOf<EnumOptions<"new" | "done">>().toExtend<StatusLabels>();
+		// A dictionary of another enumeration.
+		expectTypeOf<EnumOptions<"red">>().not.toExtend<StatusLabels>();
+	});
+
+	it("give a comparison of the options the linked object, and the project its type", () => {
+		const byName = anyOfFilter<{ name: string }>({
+			order: (a, b) => a.value.name.localeCompare(b.value.name),
+		});
+		expect(referenceField({ key: "id", filter: byName }).filter?.order).toBeTypeOf("function");
+		// @ts-expect-error — there is no such order
+		expect(anyOfFilter({ order: "size" }).order).toBe("size");
 	});
 });
 

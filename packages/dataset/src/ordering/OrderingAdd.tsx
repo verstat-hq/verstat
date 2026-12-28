@@ -15,17 +15,21 @@ export interface OrderingAddProps {
 	/** The fields that aren't in the list yet. Empty, there is no button: there is nothing to add. */
 	options: readonly OrderingAddOption[];
 	onAdd: (field: string) => void;
+	/** The button itself, for whoever gives the focus back to it. */
+	buttonRef: React.RefObject<HTMLButtonElement | null>;
 }
 
 /**
  * "Add field" and "Add level": a button that opens a list of the fields that aren't chosen in the
- * section yet. A choice adds the field to the end, and folds the list.
+ * section yet. A choice adds the field to the end, folds the list, and gives the focus back to the
+ * button: the next field is one press away.
  */
 export function OrderingAdd({
 	label,
 	listLabel,
 	options,
 	onAdd,
+	buttonRef,
 }: OrderingAddProps): React.ReactElement | null {
 	const [open, setOpen] = useState(false);
 
@@ -34,6 +38,7 @@ export function OrderingAdd({
 	return (
 		<>
 			<Button
+				ref={buttonRef}
 				variant="text"
 				size="sm"
 				className="self-start"
@@ -55,6 +60,7 @@ export function OrderingAdd({
 								onClick={() => {
 									onAdd(option.field);
 									setOpen(false);
+									buttonRef.current?.focus();
 								}}
 								className={cn(
 									"flex min-h-control w-full items-center rounded-control px-2.5 py-1.5 text-left text-on-surface text-body",

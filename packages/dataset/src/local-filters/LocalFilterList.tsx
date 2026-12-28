@@ -53,6 +53,8 @@ export function LocalFilterList({
 				aria-label={t("localFilters.findFilter")}
 				placeholder={t("localFilters.findFilter")}
 				leadingIcon={<Search className="h-4 w-4" />}
+				autoCorrect="off"
+				spellCheck={false}
 				clearable
 				value={query}
 				onChange={(event) => setQuery(event.target.value)}

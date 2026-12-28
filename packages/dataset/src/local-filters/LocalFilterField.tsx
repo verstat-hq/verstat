@@ -1,5 +1,6 @@
 import { useTranslation } from "@verstat/i18n";
 import { CheckboxGroup, countInRange, RangeSlider, SegmentedControl, Select } from "@verstat/ui";
+import { ArrowDownAZ, ArrowDownWideNarrow } from "@verstat/ui/icons";
 import { useMemo } from "react";
 import { LinesSkeleton } from "../screen-state/LinesSkeleton.js";
 import {
@@ -12,7 +13,13 @@ import {
 	selectedRangeOf,
 } from "./choice-value.js";
 import type { LocalFilterItem } from "./items.js";
-import { LocalFilterControl, type LocalFilterOption, LocalFilterType } from "./types/define.js";
+import { orderedOptionsOf } from "./option-order.js";
+import {
+	LocalFilterControl,
+	type LocalFilterOption,
+	type LocalFilterOrder,
+	LocalFilterType,
+} from "./types/define.js";
 import type { RangeFilterSettings } from "./types/range.js";
 import type { LocalFilterValue } from "./types/registry.js";
 
@@ -35,6 +42,13 @@ export interface LocalFilterFieldProps {
 	value: LocalFilterValue | undefined;
 	/** The new value; `null` takes the filter off. */
 	onChange: (value: LocalFilterValue | null) => void;
+	/** The order of the options that the person has chosen, `orders` of `useLocalFilters`. */
+	order?: LocalFilterOrder;
+	/**
+	 * Another order was chosen. Without it there is no button, and the options stay in the order the
+	 * filter starts with.
+	 */
+	onOrderChange?: (order: LocalFilterOrder) => void;
 	/** The records are still read: there are no options since it is too early to gather them. */
 	isLoading?: boolean;
 }
@@ -59,12 +73,23 @@ export interface LocalFilterFieldProps {
  */
 export function LocalFilterField({
 	item,
-	options,
+	options: given,
 	value,
 	onChange,
+	order: chosenOrder,
+	onOrderChange,
 	isLoading = false,
 }: LocalFilterFieldProps): React.ReactElement {
 	const { t } = useTranslation("dataset");
+	const order = item.order && (chosenOrder ?? item.order);
+	const options = useMemo(() => orderedOptionsOf(given, order), [given, order]);
+	const orders = useMemo(
+		() => [
+			{ value: "label", label: t("localFilters.byLabel"), icon: ArrowDownAZ },
+			{ value: "count", label: t("localFilters.byCount"), icon: ArrowDownWideNarrow },
+		],
+		[t],
+	);
 	// The components of the kit take a list that may be changed, and the options come only to be
 	// read.
 	const items = options as LocalFilterOption[] & Record<string, unknown>[];
@@ -118,8 +143,8 @@ export function LocalFilterField({
 			);
 		}
 
-		// The checkboxes, "any of": every option is seen at once. The last mark taken off takes the
-		// filter off.
+		// The checkboxes, "any of": every option is seen at once, and past ten of them there is a search,
+		// with the choice of the order beside it. The last mark taken off takes the filter off.
 		case LocalFilterControl.CheckboxGroup:
 			return (
 				<CheckboxGroup
@@ -130,6 +155,10 @@ export function LocalFilterField({
 					itemCount="count"
 					value={selectedKeysOf(value)}
 					onChange={(keys) => onChange(anyOfValueOf(keys))}
+					searchable="auto"
+					orders={order && onOrderChange ? orders : undefined}
+					order={order}
+					onOrderChange={(next) => onOrderChange?.(next as LocalFilterOrder)}
 				/>
 			);
 

@@ -1,6 +1,7 @@
 import { useTranslation } from "@verstat/i18n";
 import { Chip, ChipRow, Popover } from "@verstat/ui";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useKeptFocus } from "../use-kept-focus.js";
 import { chipValueOf, chosenLabelsOf } from "./chosen.js";
 import { filterOptionsFor, type LocalFilterItem, type LocalFilterOptions } from "./items.js";
 import { LocalFilterPanel } from "./LocalFilterPanel.js";
@@ -22,8 +23,17 @@ export interface LocalFilterChipsProps<TItem> {
 	shape?: "compact" | "pill";
 	/** The records are read for the first time: the filters have no options yet, and say so. */
 	isLoading?: boolean;
+	/**
+	 * Where the keyboard goes when the last chip is taken off: usually to the button "Filter". When any
+	 * other is, it goes to the cross of the neighbour.
+	 */
+	focusAfterLast?: React.RefObject<HTMLElement | null>;
 	className?: string;
 }
+
+/** The cross of a chip: the second of its two buttons. */
+const crossOf = (chip: HTMLElement): HTMLElement | null =>
+	chip.querySelector("button:last-of-type");
 
 /**
  * The chips of the filters that are on, in one line: "Status: New, Paid" and a cross.
@@ -41,6 +51,7 @@ export function LocalFilterChips<TItem>({
 	onOpen,
 	shape = "compact",
 	isLoading,
+	focusAfterLast,
 	className,
 }: LocalFilterChipsProps<TItem>): React.ReactElement | null {
 	const { t } = useTranslation("dataset");
@@ -48,6 +59,12 @@ export function LocalFilterChips<TItem>({
 	const [openField, setOpenField] = useState<string | null>(null);
 
 	const chosen = items.filter((item) => filters.values[item.field] !== undefined);
+	const nowhere = useRef<HTMLElement>(null);
+	const keptFocus = useKeptFocus({
+		keys: chosen.map((item) => item.field),
+		targetOf: crossOf,
+		fallback: focusAfterLast ?? nowhere,
+	});
 	if (chosen.length === 0) return null;
 
 	return (
@@ -66,25 +83,30 @@ export function LocalFilterChips<TItem>({
 					removeLabel: t("localFilters.remove", { label: item.label }),
 				};
 
-				if (onOpen) return <Chip key={item.field} {...chip} onClick={() => onOpen(item.field)} />;
-
 				return (
-					<Popover
-						key={item.field}
-						open={openField === item.field}
-						onOpenChange={(next) => setOpenField(next ? item.field : null)}
-						label={item.label}
-						className="flex max-h-96 w-75 flex-col"
-						trigger={<Chip {...chip} />}
-					>
-						<LocalFilterPanel
-							item={item}
-							options={options}
-							filters={filters}
-							onDone={() => setOpenField(null)}
-							isLoading={isLoading}
-						/>
-					</Popover>
+					// `contents`: the chips stay in the line themselves, and the wrapper only hears the focus.
+					<span key={item.field} className="contents" {...keptFocus.itemProps(item.field)}>
+						{onOpen ? (
+							<Chip {...chip} onClick={() => onOpen(item.field)} />
+						) : (
+							<Popover
+								open={openField === item.field}
+								onOpenChange={(next) => setOpenField(next ? item.field : null)}
+								label={item.label}
+								maxHeight={384}
+								className="flex w-75 flex-col"
+								trigger={<Chip {...chip} />}
+							>
+								<LocalFilterPanel
+									item={item}
+									options={options}
+									filters={filters}
+									onDone={() => setOpenField(null)}
+									isLoading={isLoading}
+								/>
+							</Popover>
+						)}
+					</span>
 				);
 			})}
 		</ChipRow>

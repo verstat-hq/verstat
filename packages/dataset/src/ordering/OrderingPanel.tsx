@@ -26,7 +26,10 @@ export interface OrderingPanelProps<TItem> {
 	groupItems: readonly GroupFieldItem[];
 	/** The density of the table. Without it there is no section: it does nothing to a list. */
 	density?: OrderingDensity;
-	/** Where the label of a group stands in the table. Without it there is no section. */
+	/**
+	 * Where the label of a group stands in the table. Without it there is no section, and neither is
+	 * there one while nothing is grouped: there is nothing to choose the look of.
+	 */
 	groupDisplay?: OrderingGroupDisplay;
 }
 
@@ -60,7 +63,7 @@ export function OrderingPanel<TItem>({
 					items={groupItems}
 				/>
 			)}
-			{groupDisplay && (
+			{groupDisplay && ordering.levels.length > 0 && (
 				<OrderingGroupDisplaySection value={groupDisplay.value} onChange={groupDisplay.onChange} />
 			)}
 			{density && <OrderingDensitySection density={density.value} onChange={density.onChange} />}

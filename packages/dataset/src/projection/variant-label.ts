@@ -1,3 +1,4 @@
+import { enumTextOf } from "./enum-option.js";
 import type { EnumValueTexts, ProjectionField } from "./fields.js";
 import { FieldType } from "./types.js";
 
@@ -25,7 +26,7 @@ export function variantLabelOf(
 	if (field.type === FieldType.Text) return typeof value === "string" && value !== "" ? value : key;
 	// A value of an enumeration is called by its label from the component, and by its key without
 	// one.
-	if (field.type === FieldType.Enum) return values?.[key]?.label || key;
+	if (field.type === FieldType.Enum) return enumTextOf(values, key)?.label || key;
 
 	const labelField =
 		field.type === FieldType.Reference || field.type === FieldType.ReferenceList

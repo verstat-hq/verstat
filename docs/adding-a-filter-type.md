@@ -27,6 +27,7 @@ The frame of the filters, the button, the popover, the chips, the sheet, "Clear"
    - `facet`: what the engine has to gather, `FacetKind.Options` or `FacetKind.Boolean`.
    - `slotsOf(value, facet)`: what is chosen, by the numbers of options. **A type never reads a record,** and writes no check of one: which options a record has was written down by the engine, and the mechanism decides by that. This is why a number beside an option and the result of a choice can't part.
    - `optionsOf(field, facet, texts)`: the options with their labels and order, each with its `slot`, taken before sorting. The label comes from `variantLabelOf`, and the order from `collatorOf`: the groups and the cells take both from there too. It is called once for a reading, and the numbers are put in later by the mechanism.
+   - `startOrderOf(field)`, only where a person may change the order of the options: the order they start in, by the name or by the number. The declaration may say it, `order`, or give a comparison of the project's own; then there is `null` here, and `optionsOf` sorts by the comparison. By the number the options are put in order for the one open filter, `orderedOptionsOf`, and not here: the numbers change at every narrowing.
    - `chosenLabels(value, options)`: what is chosen, by labels, in the order of the options. What is no longer in the data is called by its key, and doesn't vanish.
 3. **The registry,** `local-filters/types/registry.ts`: a line in `LOCAL_FILTER_TYPES`, the value in the union `LocalFilterValue`, and a line in `DEFAULT_FILTER_TYPE` when the attribute has had no filter.
 4. **The option `filter`** of the factory of the field, `projection/fields.ts`, when the attribute has had none: `FilterableFieldOptions<FieldType.X>`, and `resolveFilter` in the field.
@@ -43,6 +44,8 @@ There is no file for it: it is a component of the kit as it stands.
 3. A branch in `LocalFilterField.tsx` that calls the component. Where it shows several types, it tells them apart there.
 4. A pair of functions in `choice-value.ts`, from the value of the filter to what the component takes and back. An empty choice gives `null`, which takes the filter off.
 
+A control of many options takes the search from the kit too, `searchable` of `CheckboxGroup` and of `Select`, and the choice of the order from `orders` of `CheckboxGroup`: a filter has no search and no menu of its own.
+
 No component of the kit fits: then the work begins in the kit, as a task of its own, by the user's word. A component made for one filter isn't written here.
 
 ## The example and the tests
@@ -51,6 +54,7 @@ No component of the kit fits: then the work begins in the kit, as a task of its 
 - `local-filters/rules.test.ts`: the test "each option finds exactly as many records as its number says" has to cover the type, and the type adds cases of its own: several options inside of a field, together with other filters, a record without a value.
 - `local-filters/types/registry.test.ts`: `@ts-expect-error` for an attribute it doesn't apply to and for a control that can't draw it, and cases of `slotsOf` and `chosenLabels`.
 - `local-filters/choice-value.test.ts`: the translation both ways.
+- `local-filters/option-order.test.ts`: the order the options start in, for a type that has one.
 - The documents: `packages/dataset/docs/local-filters.md` and `fields.md`, which `test/documented.test.ts` holds to the lists of types and controls. A page of the site beside those of the other types.
 - The task is finished by `docs/finishing-a-task.md`.
 

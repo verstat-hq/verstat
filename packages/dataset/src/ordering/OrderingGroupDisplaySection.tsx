@@ -8,8 +8,8 @@ export interface OrderingGroupDisplaySectionProps {
 }
 
 /**
- * Where the label of a group stands, a section of "Table settings": "Two rows", the label over the
- * whole width with the totals under it, or "Group column", a column of its own on the left.
+ * Where the name of a group stands, a section of "Table settings": on a line of its own, over the
+ * whole width with the totals under it, or in a column on the left.
  *
  * Both looks are regular, and the person chooses. The choice lives while the screen is open, as the
  * density does.

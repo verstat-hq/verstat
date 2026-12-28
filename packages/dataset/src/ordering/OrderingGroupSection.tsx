@@ -1,9 +1,10 @@
 import { useTranslation } from "@verstat/i18n";
 import { SegmentedControl, useDragOrder } from "@verstat/ui";
-import { useId, useMemo } from "react";
+import { useId, useMemo, useRef } from "react";
+import { useKeptFocus } from "../use-kept-focus.js";
 import type { GroupFieldItem } from "./items.js";
 import { OrderingAdd } from "./OrderingAdd.js";
-import { OrderingRow } from "./OrderingRow.js";
+import { OrderingRow, removeButtonOf } from "./OrderingRow.js";
 import { type GroupLevel, GroupMode } from "./types.js";
 
 export interface OrderingGroupSectionProps {
@@ -32,6 +33,13 @@ export function OrderingGroupSection({
 		onChange(ids.map((id) => rows.find((row) => row.id === id)?.level).filter(isLevel)),
 	);
 
+	const addButton = useRef<HTMLButtonElement>(null);
+	const keptFocus = useKeptFocus({
+		keys: levels.map((level) => level.field),
+		targetOf: removeButtonOf,
+		fallback: addButton,
+	});
+
 	const itemOf = (field: string): GroupFieldItem | undefined =>
 		items.find((item) => item.field === field);
 
@@ -39,6 +47,12 @@ export function OrderingGroupSection({
 		{ value: GroupMode.Each, label: t("ordering.modeEach") },
 		{ value: GroupMode.Combined, label: t("ordering.modeCombined") },
 	];
+
+	const left = items.filter((item) => !levels.some((level) => level.field === item.field));
+	// With the last field added the button goes away: the focus goes to the new line.
+	const keepFocusOnAdd = (field: string): void => {
+		if (left.length === 1) keptFocus.focusWhenAdded(field);
+	};
 
 	return (
 		<section
@@ -56,6 +70,7 @@ export function OrderingGroupSection({
 					{drag.items.map(({ level }, index) => {
 						const item = itemOf(level.field);
 						if (!item) return null;
+						const focusProps = keptFocus.itemProps(level.field);
 
 						return (
 							<OrderingRow
@@ -64,7 +79,12 @@ export function OrderingGroupSection({
 								label={item.label}
 								movable={drag.items.length > 1}
 								dragging={drag.draggingId === level.field}
-								rowRef={drag.rowRef(level.field)}
+								rowRef={(element) => {
+									drag.rowRef(level.field)(element);
+									focusProps.ref(element);
+								}}
+								onFocus={focusProps.onFocus}
+								onBlur={focusProps.onBlur}
 								handleProps={drag.handleProps(level.field)}
 								handleLabel={t("ordering.drag", { label: item.label })}
 								removeLabel={t("ordering.removeLevel", { label: item.label })}
@@ -100,8 +120,12 @@ export function OrderingGroupSection({
 			<OrderingAdd
 				label={t("ordering.addGroupLevel")}
 				listLabel={t("ordering.groupFieldChoice")}
-				options={items.filter((item) => !levels.some((level) => level.field === item.field))}
-				onAdd={(field) => onChange([...levels, { field, mode: GroupMode.Each }])}
+				options={left}
+				onAdd={(field) => {
+					onChange([...levels, { field, mode: GroupMode.Each }]);
+					keepFocusOnAdd(field);
+				}}
+				buttonRef={addButton}
 			/>
 		</section>
 	);

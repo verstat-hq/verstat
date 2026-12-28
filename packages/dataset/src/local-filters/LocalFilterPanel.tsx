@@ -27,10 +27,10 @@ export interface LocalFilterPanelProps<TItem> {
  *
  * The frame draws everything but the choice itself: that is a component of the kit put in the
  * middle, `LocalFilterField`. There may be hundreds of options, so the middle scrolls, and the
- * title and the buttons stay.
+ * title and the buttons stay, together with the search over the options.
  *
- * **There is no draft:** a choice applies at once, and "Done" only closes. "Clear" takes the whole
- * filter off.
+ * **There is no draft:** a choice applies at once, and "Done" only closes, so it is a quiet button:
+ * nothing waits for it. "Clear" takes the whole filter off.
  *
  * The arrow "back" is there when the panel was opened from the list of the filters; the panel of a
  * chip has nowhere to go back to.
@@ -50,15 +50,17 @@ export function LocalFilterPanel<TItem>({
 	// focus. The focus goes to the panel itself: the next Tab leads to its first button, and not to
 	// the top of the page. It doesn't go to the button at once, since the tooltip of the button would
 	// pop up by itself.
-	const panel = useRef<HTMLFieldSetElement>(null);
+	const panel = useRef<HTMLDivElement>(null);
 	const isFromList = onBack !== undefined;
 	useEffect(() => {
 		if (isFromList) panel.current?.focus();
 	}, [isFromList]);
 
 	return (
-		<fieldset
+		// biome-ignore lint/a11y/useSemanticElements: Chrome doesn't shrink the middle of a `<fieldset>` whose height comes from `max-height`, and the buttons go under the edge of the panel
+		<div
 			ref={panel}
+			role="group"
 			tabIndex={-1}
 			aria-label={item.label}
 			className="flex min-h-0 min-w-0 flex-1 flex-col outline-none"
@@ -77,12 +79,14 @@ export function LocalFilterPanel<TItem>({
 				</h2>
 			</div>
 
-			<div className="min-h-0 flex-1 overflow-y-auto px-2 py-1.5">
+			<div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-2 py-1.5">
 				<LocalFilterField
 					item={item}
 					options={filterOptionsFor(options, item.field)}
 					value={value}
 					onChange={(next) => filters.setValue(item.field, next)}
+					order={filters.orders[item.field]}
+					onOrderChange={(order) => filters.setOrder(item.field, order)}
 					isLoading={isLoading}
 				/>
 			</div>
@@ -96,10 +100,10 @@ export function LocalFilterPanel<TItem>({
 				>
 					{t("localFilters.clear")}
 				</Button>
-				<Button size="sm" onClick={onDone}>
+				<Button variant="text" size="sm" onClick={onDone}>
 					{t("localFilters.done")}
 				</Button>
 			</div>
-		</fieldset>
+		</div>
 	);
 }

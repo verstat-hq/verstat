@@ -96,11 +96,12 @@ describe("localFilterItemsOf: the list of the filters", () => {
 		);
 	});
 
-	it("the list doesn't depend on the data: a description has only the field, the label, the type and the control", () => {
+	it("the list doesn't depend on the data: a description has only the field, the label, the type, the control and the order to start with", () => {
 		// The function takes no data at all, so it has nothing to depend on. This holds that none got
 		// into the description either: the options come apart.
-		for (const item of items) {
+		for (const { order, ...item } of items) {
 			expect(Object.keys(item).sort()).toEqual(["control", "field", "label", "type"]);
+			expect(order).toBe(item.type === LocalFilterType.AnyOf ? "label" : undefined);
 		}
 	});
 });

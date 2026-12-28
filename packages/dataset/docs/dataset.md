@@ -77,7 +77,7 @@ export const orderListFields = defineFields(orderProjection, {
 | The factories | `textField`, `numberField`, `dateField`, `booleanField`, `enumField`, `referenceField`, `referenceListField` |
 | What they give | `TextField`, `NumberField`, `DateField`, `BooleanField`, `EnumField`, `ReferenceField`, `ReferenceListField` |
 | The settings of a field | `HideWhenGrouped`, `TotalKind`, `ElementSource`, `EnumOrder`, `FieldLayout`, `FieldAlign`, `FieldPin` |
-| The labels | `FieldLabels`, `SortableField`, `EnumValueLabels`, `EnumTexts`, `EnumValueTexts`, `EnumValueText` |
+| The labels | `FieldLabels`, `SortableField`, `EnumValueLabels`, `EnumTexts`, `EnumValueTexts`, `EnumValueText`, `enumOptionOf` |
 | **What is read** | `node_modules/@verstat/dataset/docs/global-filters.md` |
 | The declaration | `defineGlobalFilters`, `periodFilter`, `textFilter`, `entityFilter`, `oneOfFilter`, `manyOfFilter`, `GlobalFilter`, `GlobalFilters`, `GlobalFilterType`, `GlobalFilterControl`, `NoFilter`, `NoFilters` |
 | The values | `FilterValues`, `FilterValueOf`, `FilterInput`, `LoadValues`, `FilterLoadOf`, `PeriodValue`, `PeriodRange` |
@@ -85,8 +85,9 @@ export const orderListFields = defineFields(orderProjection, {
 | The state and the reading | `useGlobalFilters`, `UseGlobalFiltersOptions`, `GlobalFilterState`, `useLoader`, `UseLoaderOptions`, `Loader`, `LoadOutcome`, `encodeFilter` |
 | Drawing | `GlobalFilterPanel`, `GlobalFilterPanelProps`, `GlobalFilterSummary`, `GlobalFilterSummaryProps`, `GlobalFilterSheet`, `GlobalFilterSheetProps`, `GlobalFilterField`, `GlobalFilterFieldProps`, `GlobalFilterItem`, `GlobalFilterEditorProps`, `useFilterSummaryText` |
 | **Filters over what was read** | `node_modules/@verstat/dataset/docs/local-filters.md` |
-| The declaration | `anyOfFilter`, `booleanFilter`, `rangeFilter`, `RangeFilterSettings`, `LocalFilterType`, `LocalFilterControl`, `LocalFilterDeclaration` |
+| The declaration | `anyOfFilter`, `AnyOfFilterOptions`, `booleanFilter`, `rangeFilter`, `RangeFilterSettings`, `LocalFilterType`, `LocalFilterControl`, `LocalFilterDeclaration` |
 | The state | `useLocalFilters`, `LocalFilters`, `LocalFilterCounts`, `LocalFilterValues`, `LocalFilterValue`, `AnyOfFilterValue`, `BooleanFilterValue`, `RangeFilterValue` |
+| The order of the options | `LocalFilterOrder`, `LocalFilterCompare`, `LocalFilterVariant` |
 | The options | `localFilterItemsOf`, `LocalFilterItem`, `localFilterOptionsOf`, `LocalFilterOptions`, `LocalFilterOption`, `LocalFilterTexts`, `withLocalCounts`, `filterOptionsFor` |
 | Drawing | `LocalFilterBar`, `LocalFilterBarProps`, `LocalFilterChips`, `LocalFilterChipsProps`, `LocalFilterSheet`, `LocalFilterSheetProps`, `LocalFilterCount`, `LocalFilterCountProps`, `LocalFilterField`, `LocalFilterFieldProps` |
 | **The sorting and the groups** | `node_modules/@verstat/dataset/docs/ordering.md` |

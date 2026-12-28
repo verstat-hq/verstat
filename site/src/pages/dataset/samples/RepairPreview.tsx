@@ -43,7 +43,8 @@ export default function RepairPreview({ entityId, open, onClose, onExited }: Ent
 					<PreviewSection title={t("preview.about")}>
 						<p className="text-on-surface">{customer?.name ?? labels.empties.customer}</p>
 						<p className="text-on-surface-variant text-sm">
-							{labels.values.status[repair.status].label} · {formatDateTime(repair.receivedAt)}
+							{labels.statuses.optionsByValue.get(repair.status)?.title} ·{" "}
+							{formatDateTime(repair.receivedAt)}
 						</p>
 					</PreviewSection>
 					<PreviewSection title={t("preview.jobs")}>

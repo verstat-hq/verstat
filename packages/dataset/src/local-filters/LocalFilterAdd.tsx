@@ -16,6 +16,8 @@ export interface LocalFilterAddProps<TItem> {
 	options: LocalFilterOptions;
 	/** The records are read for the first time: the filters have no options yet, and say so. */
 	isLoading?: boolean;
+	/** The button itself, for whoever gives the focus back to it. */
+	buttonRef?: React.Ref<HTMLButtonElement>;
 }
 
 /** What the popover shows: the list of the filters, or the contents of one of them. */
@@ -38,6 +40,7 @@ export function LocalFilterAdd<TItem>({
 	items,
 	options,
 	isLoading,
+	buttonRef,
 }: LocalFilterAddProps<TItem>): React.ReactElement {
 	const { t } = useTranslation("dataset");
 	const [open, setOpen] = useState(false);
@@ -63,10 +66,10 @@ export function LocalFilterAdd<TItem>({
 			className="flex h-105 w-80 flex-col"
 			trigger={
 				<Button
+					ref={buttonRef}
 					variant="outlined"
-					size="sm"
 					className="border-dashed"
-					icon={<Plus aria-hidden className="h-3.5 w-3.5" />}
+					icon={<Plus aria-hidden className="h-4 w-4" />}
 				>
 					{t("localFilters.add")}
 				</Button>

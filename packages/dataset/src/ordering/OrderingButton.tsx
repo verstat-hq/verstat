@@ -52,7 +52,8 @@ export function OrderingButton<TItem>({
 			onOpenChange={setOpen}
 			label={t("ordering.tableSettings")}
 			align="end"
-			className="flex max-h-165 w-95 flex-col"
+			maxHeight={660}
+			className="flex w-95 flex-col"
 			trigger={trigger}
 		>
 			<div className="min-h-0 flex-1 overflow-y-auto p-3">
@@ -65,7 +66,8 @@ export function OrderingButton<TItem>({
 				/>
 			</div>
 			<div className="flex justify-end border-t px-3.5 py-2.5">
-				<Button size="sm" onClick={() => setOpen(false)}>
+				{/* Everything above is applied already: the button only closes, and says so by its look. */}
+				<Button variant="text" size="sm" onClick={() => setOpen(false)}>
 					{t("ordering.done")}
 				</Button>
 			</div>

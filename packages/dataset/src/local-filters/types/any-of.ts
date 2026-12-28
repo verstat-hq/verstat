@@ -1,16 +1,20 @@
 import { collatorOf } from "../../projection/collator.js";
+import { enumTextOf } from "../../projection/enum-option.js";
 import { enumRankOf } from "../../projection/enum-rank.js";
-import type { ProjectionField } from "../../projection/fields.js";
+import type { EnumField, ProjectionField } from "../../projection/fields.js";
 import { type Facet, FacetKind, FieldType } from "../../projection/types.js";
 import { variantLabelOf } from "../../projection/variant-label.js";
 import {
+	type LocalFilterCompare,
 	LocalFilterControl,
 	type LocalFilterDeclaration,
 	type LocalFilterDeclarationOptions,
 	type LocalFilterOption,
+	type LocalFilterOrder,
 	type LocalFilterTexts,
 	LocalFilterType,
 	type LocalFilterTypeDefinition,
+	type LocalFilterVariant,
 } from "./define.js";
 
 /** The value of "any of": the keys of the chosen options. */
@@ -39,11 +43,36 @@ function emptyCountOf(facet: Facet): number {
 	return empty;
 }
 
+/** What can be made exact for "any of". `TValue` is the linked object, for a comparison by its fields. */
+export interface AnyOfFilterOptions<TValue = unknown>
+	extends LocalFilterDeclarationOptions<AnyOfControl> {
+	/**
+	 * The order of the options.
+	 *
+	 * - `"label"`, the default, and `"count"`, by the number of records, are where the filter starts: a
+	 *   person changes between the two, by a button that a filter with more than ten options has;
+	 * - a comparison is the project's own order, and there is no button.
+	 *
+	 * An enumeration has an order of its own, `order: "declared"`, which is kept while nothing is said
+	 * here.
+	 */
+	order?: LocalFilterOrder | LocalFilterCompare<TValue>;
+}
+
 /** The explicit declaration: `filter: anyOfFilter({ control: … })`. */
-export function anyOfFilter(
-	options: LocalFilterDeclarationOptions<AnyOfControl> = {},
+export function anyOfFilter<TValue = unknown>(
+	options: AnyOfFilterOptions<TValue> = {},
 ): LocalFilterDeclaration<LocalFilterType.AnyOf> {
-	return { type: LocalFilterType.AnyOf, control: options.control ?? null };
+	return {
+		type: LocalFilterType.AnyOf,
+		control: options.control ?? null,
+		...(options.order ? { order: options.order as LocalFilterOrder | LocalFilterCompare } : {}),
+	};
+}
+
+/** The options stand as the enumeration declares its values: neither the filter nor the field asks for another order. */
+function isDeclaredOrder(field: ProjectionField): field is EnumField {
+	return field.type === FieldType.Enum && field.order === "declared" && !field.filter?.order;
 }
 
 /**
@@ -87,7 +116,9 @@ export const anyOfFilterType = {
 	/**
 	 * By the alphabet of the labels: the order they were met in the data says nothing to a person. An
 	 * enumeration stands in the order of its own options where the declaration says so, `order:
-	 * "declared"`; its values may have a description too.
+	 * "declared"`, and a comparison of the filter comes before both. The order by the number isn't made
+	 * here: the numbers change at every narrowing, and the open filter alone needs it,
+	 * `orderedOptionsOf`.
 	 */
 	optionsOf: (
 		field: ProjectionField,
@@ -98,7 +129,9 @@ export const anyOfFilterType = {
 
 		const options: LocalFilterOption[] = facet.options.map((option, slot) => {
 			const description =
-				field.type === FieldType.Enum ? texts.values?.[option.key]?.description : undefined;
+				field.type === FieldType.Enum
+					? enumTextOf(texts.values, option.key)?.description
+					: undefined;
 			return {
 				key: option.key,
 				// There is one rule of a label for the filter and the grouping, `variantLabelOf`.
@@ -109,7 +142,15 @@ export const anyOfFilterType = {
 			};
 		});
 
-		if (field.type === FieldType.Enum && field.order === "declared") {
+		const own = field.filter?.order;
+		if (typeof own === "function") {
+			const variantOf = ({ key, label, slot }: LocalFilterOption): LocalFilterVariant => ({
+				key,
+				label,
+				value: facet.options[slot]!.value,
+			});
+			options.sort((a, b) => own(variantOf(a), variantOf(b)));
+		} else if (isDeclaredOrder(field)) {
 			options.sort((a, b) => enumRankOf(field, a.key) - enumRankOf(field, b.key));
 		} else {
 			const collator = collatorOf(texts.language);
@@ -127,6 +168,12 @@ export const anyOfFilterType = {
 			});
 		}
 		return options;
+	},
+
+	startOrderOf: (field: ProjectionField): LocalFilterOrder | null => {
+		const order = field.filter?.order;
+		if (typeof order === "function" || isDeclaredOrder(field)) return null;
+		return order ?? "label";
 	},
 
 	/** A chosen key that the data no longer has is called by the key itself. */

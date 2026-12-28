@@ -20,8 +20,8 @@ export interface GlobalFilterSheetProps extends GlobalFilterEditorProps {
  * of the toolbar open it.
  *
  * - **It is a panel of filters, and not the control of one.** A section has a title with the name
- *   of the filter, the mark "changed" and the dates, and the control under it. A period is the same
- *   field as on a wide screen, and its sheet opens over this one.
+ *   of the filter and the mark "changed", and the control under it, which says the dates of a period
+ *   by itself. A period is the same field as on a wide screen, and its sheet opens over this one.
  * - **A filter fixed by the place** is a plate with a lock, without a control.
  * - **"Apply" can always be pressed.** With nothing changed there is no request, and the sheet just
  *   closes; with changes the button has their number.
@@ -89,9 +89,8 @@ export function GlobalFilterSheet({
 				<p className="text-caption text-on-surface-variant">{t("globalFilters.sheetHint")}</p>
 
 				{items.map((item) => {
-					const { text, detail } = valueText(item, values[item.key]);
-
 					if (item.fixed) {
+						const { text } = valueText(item, values[item.key]);
 						return (
 							<div
 								key={item.key}
@@ -115,7 +114,6 @@ export function GlobalFilterSheet({
 										{t("globalFilters.changed")}
 									</span>
 								)}
-								<span className="ml-auto text-caption text-on-surface-variant">{detail}</span>
 							</div>
 							<GlobalFilterField
 								item={item}

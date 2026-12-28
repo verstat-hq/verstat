@@ -11,6 +11,9 @@ export interface OrderingRowProps {
 	/** The line is being dragged now. */
 	dragging: boolean;
 	rowRef: (element: HTMLElement | null) => void;
+	/** For keeping the focus when a line is removed, `useKeptFocus`. */
+	onFocus: () => void;
+	onBlur: () => void;
 	handleProps: DragHandleProps;
 	/** The accessible name of the handle: what is dragged. */
 	handleLabel: string;
@@ -20,6 +23,10 @@ export interface OrderingRowProps {
 	/** What stands under the line: the choice of a direction or of a mode. */
 	children?: React.ReactNode;
 }
+
+/** The button that removes a line, for keeping the focus among the lines. */
+export const removeButtonOf = (row: HTMLElement): HTMLElement | null =>
+	row.querySelector("[data-remove]");
 
 /**
  * A line of the panel "Settings", a key of the sorting or a level of the grouping: a handle, a
@@ -38,6 +45,8 @@ export function OrderingRow({
 	movable,
 	dragging,
 	rowRef,
+	onFocus,
+	onBlur,
 	handleProps,
 	handleLabel,
 	removeLabel,
@@ -47,6 +56,8 @@ export function OrderingRow({
 	return (
 		<li
 			ref={rowRef}
+			onFocus={onFocus}
+			onBlur={onBlur}
 			className={cn(
 				"flex flex-col gap-1.5 rounded-control pb-2 transition-shadow",
 				dragging && "relative z-10 bg-surface shadow-menu",
@@ -67,7 +78,14 @@ export function OrderingRow({
 				<span className="min-w-0 flex-1 truncate font-semibold text-on-surface text-body">
 					{label}
 				</span>
-				<IconButton icon={X} size="sm" variant="text" label={removeLabel} onClick={onRemove} />
+				<IconButton
+					icon={X}
+					size="sm"
+					variant="text"
+					label={removeLabel}
+					data-remove=""
+					onClick={onRemove}
+				/>
 			</div>
 			{children ? <div className="pl-14">{children}</div> : null}
 		</li>

@@ -24,6 +24,7 @@ export {
 	SEARCH_FIELD,
 } from "./define.js";
 export { isEmptyValue } from "./empty.js";
+export { enumOptionOf } from "./enum-option.js";
 export {
 	type AnyProjectionFields,
 	type BooleanField,

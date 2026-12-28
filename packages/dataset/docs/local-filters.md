@@ -1,6 +1,6 @@
 ---
 type: guide
-description: The filters and the search over what was read, without a request — useLocalFilters, the three types of filter with their values, the attributes each applies to and the controls it is shown by, a filter that a screen starts with, records with no value, how the number beside an option is counted, the frame of the filters for a wide screen and for a phone, and what to do when no type of filter fits. Read before you add a filter to a field, set one from the code, or put the filters into a component of your own.
+description: The filters and the search over what was read, without a request — useLocalFilters, the three types of filter with their values, the attributes each applies to and the controls it is shown by, the search over many options and the order they stand in, a filter that a screen starts with, records with no value, how the number beside an option is counted, the frame of the filters for a wide screen and for a phone, and what to do when no type of filter fits. Read before you add a filter to a field, set one from the code, or put the filters into a component of your own.
 related: [node_modules/@verstat/dataset/docs/dataset.md, node_modules/@verstat/dataset/docs/fields.md, node_modules/@verstat/dataset/docs/global-filters.md, node_modules/@verstat/dataset/docs/own-view.md, node_modules/@verstat/ui/docs/components/range-slider.md, node_modules/@verstat/ui/docs/components/select.md]
 ---
 
@@ -49,6 +49,30 @@ isArchived: booleanField({ filter: booleanFilter({ initial: false }) }),
 
 **When no type fits,** there is no way to add one from a project: the list of types belongs to the package. A text and a date have none. Narrow by them on the server, by `textFilter` or `periodFilter` of the global filters; or derive a field that has a type in the projection, such as the month of a date as a link `{ id, label }`; or ask for the type in the repository of Verstat.
 
+## Many options, and their order
+
+A list of checkboxes with more than ten options has a search over them, by the label and the description, and a button of the order beside it: by the name or by the number of records. A person changes it, and `useLocalFilters` keeps it while the component is on the screen. By the number, equal ones stand by the name, and "Not specified" stays the last. Ten options or fewer are seen at a glance, and have neither.
+
+`order` of `anyOfFilter` says where the order comes from:
+
+| `order` | How the options stand | May a person change it |
+|---|---|---|
+| nothing | a link by the label; an enumeration by the `order` of its field, which is that of its values | yes; an enumeration in the order of its values, no |
+| `"label"` | by the name to start with | yes |
+| `"count"` | by the number of records to start with, the most first | yes |
+| a comparison | exactly so | no, there is no button |
+
+```ts
+customer: referenceField({ key: "id", label: "name", filter: anyOfFilter({ order: "count" }) }),
+floor: referenceField({
+	key: "id",
+	label: "name",
+	filter: anyOfFilter<Floor>({ order: (a, b) => a.value.level - b.value.level }),
+}),
+```
+
+A comparison gets two options, `LocalFilterVariant`: the `key`, the `label` and the `value`, which for a link is the linked object, named by the type at `anyOfFilter`. The order is that of the options alone: neither the sorting nor the groups change.
+
 ## How they work together
 
 - **Within one field the options add up, and between the fields they narrow:** "new or paid", and "the customer Anna".
@@ -75,6 +99,7 @@ local.reset();
 | `passed` | what passed as flags by the places of `items`, for `useOrdering`; `null` when nothing is narrowed |
 | `counts` | the numbers of the options now, for `withLocalCounts`; `null` when nothing is narrowed |
 | `values`, `setValue`, `activeCount` | the values by the fields, a change of one, and how many are on |
+| `orders`, `setOrder` | the orders of the options that the person has chosen, by the fields. `reset` leaves them: they narrow nothing |
 | `search`, `setSearch`, `canSearch` | the text of the search |
 | `isFiltered`, `reset` | whether anything is narrowed, and taking everything off |
 
@@ -110,10 +135,10 @@ const options = withLocalCounts(loaded, local.counts);
 |---|---|
 | `LocalFilterBar` | the search, the button "Filter" with its popover, and the chips of what is chosen: `filters`, `items`, `options`, `searchPlaceholder`, `isLoading` |
 | **A phone** | |
-| `LocalFilterChips` | the chips alone; with `onOpen` a chip only tells which one was pressed. `shape="pill"` is their form for a phone |
+| `LocalFilterChips` | the chips alone; with `onOpen` a chip only tells which one was pressed. `shape="pill"` is their form for a phone. When a chip is taken off, the keyboard goes on from its neighbour; `focusAfterLast` is the `ref` of what takes the focus after the last one |
 | `LocalFilterSheet` | the sheet: the list of the filters, or one of them, by `field` and `onFieldChange` |
 | **Both** | |
-| `LocalFilterCount` | "Showing 12 of 340" with "Reset filters" |
+| `LocalFilterCount` | "Showing 12 of 340" with "Reset filters", or with "Clear the search" when only a search narrows. `countRef` is the count itself: a button of yours beside it, which goes away with its press, leaves the focus there |
 
 ```tsx
 const [sheet, setSheet] = useState<{ open: boolean; field: string | null }>({ open: false, field: null });
@@ -136,4 +161,17 @@ const [sheet, setSheet] = useState<{ open: boolean; field: string | null }>({ op
 />
 ```
 
-A choice is applied at once: there is no "Apply" here, and "Done" only closes.
+A choice is applied at once: there is no "Apply" here, and "Done" only closes. So on a wide screen it is a quiet button: nothing waits for it.
+
+A control of one filter in a place of your own is `LocalFilterField`. Give it the order too, or the options have no button for it:
+
+```tsx
+<LocalFilterField
+	item={item}
+	options={filterOptionsFor(options, item.field)}
+	value={local.values[item.field]}
+	onChange={(value) => local.setValue(item.field, value)}
+	order={local.orders[item.field]}
+	onOrderChange={(order) => local.setOrder(item.field, order)}
+/>
+```
