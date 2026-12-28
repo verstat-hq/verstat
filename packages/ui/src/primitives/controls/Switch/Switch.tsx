@@ -101,6 +101,12 @@ const thumbVariants = cva(
 	},
 );
 
+/**
+ * The line of a switch begins and ends where the fields above and below it do: the room of the hover goes
+ * outside of that edge, by 6 px, and not the words inside of it.
+ */
+const SWITCH_LINE = cn(CHOICE_LINE, "-mx-1.5 w-[calc(100%+0.75rem)]");
+
 /* ================================
  * The inner component
  * ================================ */
@@ -185,7 +191,7 @@ export function SwitchInner({
 			onClick={handleClick}
 			className={cn(
 				"group/choice relative flex items-center justify-between gap-3 select-none transition-colors w-full",
-				isCard ? [CHOICE_CARD, effectiveChecked === true && CHOICE_CARD_CHOSEN] : CHOICE_LINE,
+				isCard ? [CHOICE_CARD, effectiveChecked === true && CHOICE_CARD_CHOSEN] : SWITCH_LINE,
 				containerClassName,
 			)}
 		>

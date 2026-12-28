@@ -62,6 +62,10 @@ import { Search, X } from "@verstat/ui/icons";
 | `disabled` | `boolean` | `false` | The disabled state |
 | `containerClassName` | `string` | — | Classes of the field's wrapper, and the place of its width, such as `w-80`. `className` goes to the field inside |
 
+A `placeholder` longer than the field ends with an ellipsis.
+
+**A search** over names, numbers and codes takes `autoCorrect="off"` and `spellCheck={false}`: an iPhone would replace "Kowal" with a word it knows, and the search would find nothing. The search fields of the kit have them.
+
 The button that clears the field gives the same `onChange`, with an empty string: there is no separate `onClear`. It is not shown on a disabled or read-only field.
 
 `inputVariants`, the classes of the field made by `cva`, is exported as well.

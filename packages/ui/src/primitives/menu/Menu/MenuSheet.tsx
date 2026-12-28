@@ -39,6 +39,7 @@ export function MenuSheet({
 			{/* The words of the rows stand on the line of the title. */}
 			<div className="-mx-2.5">
 				<MenuList
+					titled
 					label={label}
 					items={items}
 					focus="menu"

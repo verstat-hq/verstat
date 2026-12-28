@@ -146,4 +146,26 @@ describe("the activator of a Popover", () => {
 		const panel = screen.getByRole("dialog", { name: "Меню" });
 		expect(screen.getByRole("dialog", { name: "Вікно" }).contains(panel)).toBe(true);
 	});
+
+	it("is no higher than the room it has, and no higher than it is told", () => {
+		const popover = (maxHeight?: number) => (
+			<Popover
+				open
+				onOpenChange={() => {}}
+				label="Додати фільтр"
+				maxHeight={maxHeight}
+				className="flex flex-col"
+				trigger={<button type="button">Фільтр</button>}
+			>
+				вміст
+			</Popover>
+		);
+		const { rerender } = render(popover());
+		const panel = screen.getByRole("dialog");
+		expect(panel.className).toContain("max-h-(--radix-popover-content-available-height)");
+		expect(panel.className).toContain("overflow-y-auto");
+
+		rerender(popover(384));
+		expect(panel.style.maxHeight).toBe("min(384px, var(--radix-popover-content-available-height))");
+	});
 });

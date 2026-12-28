@@ -8,6 +8,8 @@ import {
 	pressable,
 	TabView,
 	useDateFormatter,
+	ValueList,
+	ValueRow,
 } from "@verstat/ui";
 import { MessageSquare, Phone, Plus, Wrench } from "@verstat/ui/icons";
 import { useRecords, useRecordsState } from "../data/records";
@@ -140,21 +142,13 @@ function Contacts({ client }: { client: Client }): React.ReactElement {
 	const spent = orders
 		.filter((order) => order.clientId === client.id && order.paid)
 		.reduce((sum, order) => sum + order.sum, 0);
-	const lines = [
-		[t("phone"), formatPhone(client.phone)],
-		[t("address"), texts.address(client)],
-		[t("since"), formatDate(client.since, "fullDate")],
-		[t("spent"), texts.sum(spent)],
-	];
 
 	return (
-		<dl className={cn("flex flex-col gap-3 pt-4", LOOK.body)}>
-			{lines.map(([name, value]) => (
-				<div key={name} className="flex justify-between gap-4">
-					<dt className="text-on-surface-variant">{name}</dt>
-					<dd className="min-w-0 text-right">{value}</dd>
-				</div>
-			))}
-		</dl>
+		<ValueList className="pt-4">
+			<ValueRow label={t("phone")}>{formatPhone(client.phone)}</ValueRow>
+			<ValueRow label={t("address")}>{texts.address(client)}</ValueRow>
+			<ValueRow label={t("since")}>{formatDate(client.since, "fullDate")}</ValueRow>
+			<ValueRow label={t("spent")}>{texts.sum(spent)}</ValueRow>
+		</ValueList>
 	);
 }

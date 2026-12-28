@@ -1,6 +1,6 @@
 ---
 type: component
-description: Checkbox and CheckboxGroup — a single checkbox, and a group of checkboxes for a multiple choice from a list of items, with FormField built in. Read before you show an option to turn on or off, or let a user pick several options at once.
+description: Checkbox and CheckboxGroup — a single checkbox, and a group of checkboxes for a multiple choice from a list of items, with FormField built in, and for a long list a search and a choice of its order. Read before you show an option to turn on or off, or let a user pick several options at once.
 ---
 
 # Checkbox and CheckboxGroup
@@ -36,6 +36,42 @@ export function ChannelsPicker() {
     />
   );
 }
+```
+
+### A long list
+
+With `searchable` a group has a line of search over it, by the label and the description; `"auto"` shows it when there are more than ten items. The search stays while the list scrolls.
+
+The search reads what is seen. Of a label drawn by `getItemLabel` as markup it reads the field that `itemLabel` names, so name that field too.
+
+Alone in a `BottomSheet`, such a group takes the height the sheet has, over the keyboard as well. In a panel of your own, make what holds the group a column, `flex min-h-0 flex-col`: otherwise the panel scrolls too, and the last items stay under its edge.
+
+Beside the search there may be a choice of the order, `orders`. The group only asks for it: whoever gives the items puts them in that order.
+
+```tsx
+import { ArrowDownAZ, ArrowDownWideNarrow } from "@verstat/ui/icons";
+
+const ORDERS = [
+  { value: "name", label: "By name", icon: ArrowDownAZ },
+  { value: "count", label: "By number of orders", icon: ArrowDownWideNarrow },
+];
+const [order, setOrder] = useState("name");
+const sorted = useMemo(
+  () => (order === "count" ? [...clients].sort((a, b) => b.count - a.count) : clients),
+  [clients, order],
+);
+
+<CheckboxGroup
+  aria-label="Clients"
+  items={sorted}
+  itemCount="count"
+  value={chosen}
+  onChange={setChosen}
+  searchable="auto"
+  orders={ORDERS}
+  order={order}
+  onOrderChange={setOrder}
+/>
 ```
 
 ### Cards
@@ -84,6 +120,11 @@ import { Checkbox } from "@verstat/ui";
 | `getItemDescription` | `(item: T) => ReactNode` | — | Renders an item's description, in place of the key |
 | `value` | `CheckboxGroupValue[]` | `[]` | The selected values; `CheckboxGroupValue` is `string \| number` |
 | `onChange` | `(value: CheckboxGroupValue[]) => void` | — | Called with the new selection: `[]` when every mark is cleared |
+| `searchable` | `boolean \| "auto"` | `false` | A line of search over the items, by the label and the description. `"auto"` shows it when there are more than ten. With it the group is no higher than 24 rem, or than `className` says, and the list scrolls under the search |
+| `searchPlaceholder` | `string` | `ui:select.searchPlaceholder` | The placeholder and the name of the search line |
+| `orders` | `CheckboxGroupOrder[]` | — | The orders to choose from, by a button beside the search: `value`, `label` and `icon`, a component of `@verstat/ui/icons`. Without a search there is no button |
+| `order` | `string` | the first one | The `value` of the order that is on: the button has its icon and its name |
+| `onOrderChange` | `(order: string) => void` | — | Another order was chosen. The items are shown as they come |
 | `orientation` | `"vertical" \| "horizontal"` | `"vertical"` | A column, or a row that wraps |
 | `variant` | `"default" \| "card"` | `"default"` | A list or cards |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | The size of the checkboxes |
@@ -128,3 +169,4 @@ The other properties are the native attributes of `<input type="checkbox">`.
 - `indeterminate` is not only a look: the same property is set on the `<input>` itself, so assistive technologies hear a partial state, not "checked" or "not checked".
 - A disabled checkbox fades its box alone: the words stay readable, and what is checked stays checked.
 - The group is an element with `role="group"`, described by the hint of its field.
+- What is chosen stays chosen while the search hides it, and Enter in the search doesn't send the form around the group.

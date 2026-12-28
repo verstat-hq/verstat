@@ -73,4 +73,13 @@ describe("Switch", () => {
 		);
 		expect(container.querySelectorAll(".probe")).toHaveLength(1);
 	});
+
+	it("its words begin where the fields around it do: the room of the hover is outside, except on a card", () => {
+		const { rerender } = render(<Switch label="Згода" checked={false} onChange={() => {}} />);
+		const line = () => screen.getByRole("switch").closest("label");
+		expect(line()?.className).toContain("-mx-1.5");
+
+		rerender(<Switch label="Згода" variant="card" checked={false} onChange={() => {}} />);
+		expect(line()?.className).not.toContain("-mx-1.5");
+	});
 });

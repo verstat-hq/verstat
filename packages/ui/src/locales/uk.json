@@ -15,18 +15,24 @@
 		"hiddenCount_other": "ще {{count}} поля"
 	},
 	"select": {
+		"placeholder": "Оберіть",
 		"loading": "Завантаження...",
 		"empty": "Немає елементів",
 		"noMatches": "Нічого не знайдено",
 		"searchPlaceholder": "Пошук",
 		"clear": "Очистити"
 	},
+	"checkboxGroup": {
+		"order": "Порядок",
+		"orderIs": "Порядок: {{order}}"
+	},
 	"records": {
 		"empty": "Немає записів",
 		"expandGroup": "Розгорнути групу",
 		"collapseGroup": "Згорнути групу",
 		"totals": "Разом",
-		"actions": "Дії"
+		"actions": "Дії",
+		"actionsOf": "Дії: {{label}}"
 	},
 	"calendar": {
 		"prevMonth": "Попередній місяць",

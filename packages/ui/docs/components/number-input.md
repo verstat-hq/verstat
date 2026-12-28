@@ -63,7 +63,7 @@ import { NumberInput } from "@verstat/ui";
 | `allowNegative` | `boolean` | `true`, unless `min` is 0 or more | Allows negative numbers |
 | `prefixText` | `string` | — | The text of a prefix (such as `₴` or `$`) |
 | `suffixText` | `string` | — | The text of a suffix (such as `UAH`, `kg` or `min`) |
-| `placeholder` | `string` | `"0"` | The text of an empty field |
+| `placeholder` | `string` | — | The text of an empty field. Without it the field is empty, with its `suffixText`: a zero there would read as an answer |
 | `label` | `string` | — | The label of the field |
 | `required` | `boolean` | `false` | A required field, `*` |
 | `errorMessage` | `string \| string[]` | — | The text of an error; its presence is the state of error |

@@ -39,6 +39,8 @@ The maintainer agreed to a document on choosing and to a few rules in the digest
   - In settings, what waits for a save and what takes effect at once stand in different panels.
   - A window for a form of one sitting, a page for one with tables or tabs, or that people come back to.
   - The save of a form is never disabled for a missing field; the errors show after it is pressed, and the focus goes to the first.
+  - The button of a panel says by its look whether it has to be pressed (the maintainer, 2026-12-28): where every choice takes effect at once, it only closes, and is `text`; where nothing takes effect before it, it is `filled`. A button that is needed and looks quiet is passed by.
+  - A preview answers the questions a person opens it with, and a card of a list what they look for in it; a list of names and values, `ValueList`, is for the attributes under that (the maintainer, 2026-12-28).
   - An undo rather than a question; a toast for what is done, and an `Alert` for what lasts.
 - **A component that is added gets its line there,** under its question ([making a component](../kit/making-a-component.md)).
 
@@ -47,7 +49,7 @@ The maintainer agreed to a document on choosing and to a few rules in the digest
 - The digest is read in every session of a project with the kit, and is longer by about 950 characters.
 - The demo is an example for whoever builds on the kit, so it follows the document: its settings and its purchase told of a success by an `Alert`, the clients were filtered by tabs, and a save was disabled until the form was right. A client opened in a `DialogShell` in the middle of the screen; the maintainer, asked, chose the `PreviewShell` the document gives to a record.
 - The kit has no part for the filters, a panel on a wide screen and a sheet on a phone: a product chooses between `SideDrawer` and `BottomSheet` itself.
-- The kit has none for the focus on the first error either: the document gives the lines, and a group of radio buttons, checkboxes or segments has no `aria-invalid` to be found by.
+- The focus goes to the first error by `useFocusFirstError`; a group of radio buttons, checkboxes or segments has no `aria-invalid` to be found by.
 - **Tried once before it was finished:** an agent that knew nothing of it built a small application of three sections by the documents alone. Where the document answers, it took what the document means. It had to decide by itself about an extra in an order, a button that destroys and has no record, and a few places of the layout; these are answered now. It also found that `Button` with `asChild`, which the document recommends, threw when it was drawn, in 0.2.0 too: it is mended, with its first test.
 - What it found in the kit and isn't mended: a `SegmentedControl` without a `label` has no name for a screen reader; `Select` doesn't take items typed by an `interface`; an action of `FloatingToolbar` or of a preview can't say why it is disabled.
 - Nothing holds the rules but reading. Whether agents follow them is seen only in projects.
@@ -56,3 +58,4 @@ The maintainer agreed to a document on choosing and to a few rules in the digest
 
 - 2026-12-26: made, as the part of [the refresh of the kit](../../work/2026-12-24-refresh-of-the-kit/README.md) that the maintainer told to do next.
 - 2026-12-26: a client of the demo opens in a `PreviewShell`, on the maintainer's word.
+- 2026-12-28: the button of a panel, and what a preview and a card are for, from the review of the forms and the collections with the maintainer ([0081](0081-forms-from-a-model.md), [0082](0082-parts-for-showing-records.md), [0083](0083-collection-of-records.md)).

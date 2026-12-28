@@ -7,6 +7,8 @@ import {
 	PreviewShell,
 	useOverlayState,
 	usePreviewContext,
+	ValueList,
+	ValueRow,
 } from "@verstat/ui";
 import { CircleCheck, Link2, Pencil, Trash2 } from "@verstat/ui/icons";
 import { useMemo, useState } from "react";
@@ -105,16 +107,12 @@ function PreviewShellPreview({ props }: { props: Record<string, unknown> }): Rea
 					actions={actions}
 				>
 					<PreviewSection title={t("previewShell.preview.general")}>
-						<dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2.5 items-baseline">
-							<dt className="text-xs text-on-surface-variant">
-								{t("previewShell.preview.position")}
-							</dt>
-							<dd className="text-sm text-on-surface text-right">
+						<ValueList>
+							<ValueRow label={t("previewShell.preview.position")}>
 								{t("previewShell.preview.positionValue")}
-							</dd>
-							<dt className="text-xs text-on-surface-variant">{t("previewShell.preview.phone")}</dt>
-							<dd className="text-sm text-on-surface text-right">+380 67 123 45 67</dd>
-						</dl>
+							</ValueRow>
+							<ValueRow label={t("previewShell.preview.phone")}>+380 67 123 45 67</ValueRow>
+						</ValueList>
 					</PreviewSection>
 
 					<PreviewSection title={t("previewShell.preview.context")}>

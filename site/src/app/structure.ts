@@ -154,6 +154,7 @@ export const STRUCTURE: readonly WorkspaceShape[] = [
 					"skeleton",
 					"time-series-chart",
 					"preview-section",
+					"value-list",
 					"logo",
 					"tabs",
 					"tab-view",

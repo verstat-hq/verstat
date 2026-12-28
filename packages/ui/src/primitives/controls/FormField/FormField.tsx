@@ -79,6 +79,14 @@ export function useFormField() {
 	return useContext(FormFieldContext);
 }
 
+/**
+ * A field that serves another one, such as the search inside a group of checkboxes: it isn't the field
+ * of the form around it, and takes neither its `id` nor its error. Inner, not exported from the package.
+ */
+export function OutsideFormField({ children }: { children: React.ReactNode }) {
+	return <FormFieldContext.Provider value={null}>{children}</FormFieldContext.Provider>;
+}
+
 /* ================================
  * The FormField component
  * ================================ */

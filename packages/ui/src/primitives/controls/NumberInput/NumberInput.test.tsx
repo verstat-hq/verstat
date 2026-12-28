@@ -184,3 +184,13 @@ describe("NumberInput — a precision in the exponential form", () => {
 		expect(onChange).toHaveBeenLastCalledWith(12);
 	});
 });
+
+describe("an empty field", () => {
+	it("has nothing in it that looks like an answer: a zero would read as one", () => {
+		render(<Field />);
+		expect(screen.getByLabelText("Маса")).toHaveProperty("placeholder", "");
+		cleanup();
+		render(<Field placeholder="не важили" />);
+		expect(screen.getByLabelText("Маса")).toHaveProperty("placeholder", "не важили");
+	});
+});

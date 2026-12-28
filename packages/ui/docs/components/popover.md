@@ -21,11 +21,16 @@ const [open, setOpen] = useState(false);
 	onOpenChange={setOpen}
 	label={t("addFilter")}
 	trigger={<Button variant="outlined">{t("filter")}</Button>}
-	className="flex h-105 w-80 flex-col p-2"
+	maxHeight={420}
+	className="flex w-80 flex-col"
 >
-	{content}
+	<h2 className="shrink-0 p-3 font-title text-card-title">{t("filter")}</h2>
+	<div className="min-h-0 flex-1 overflow-y-auto px-3">{options}</div>
+	<div className="shrink-0 p-3">{buttons}</div>
 </Popover>
 ```
+
+The title and the buttons stay, and the middle scrolls when there is little room.
 
 ## Properties
 
@@ -39,12 +44,14 @@ const [open, setOpen] = useState(false);
 | `align` | `"start" \| "center" \| "end"` | `"start"` | Which edge of the panel is aligned with the activator |
 | `side` | `"top" \| "right" \| "bottom" \| "left"` | `"bottom"` | On which side of the activator the panel opens |
 | `sideOffset` | `number` | `6` | The gap between the activator and the panel, px |
-| `className` | `string` | — | Classes of the panel: its size and its inner padding |
+| `maxHeight` | `number` | — | How high the panel may grow, px. Without it, as high as what is inside |
+| `className` | `string` | — | Classes of the panel: its width and its inner padding. No `max-h-*` here: it would take the place of the bound that keeps the panel in the window, and `maxHeight` keeps both |
 
 ## Behavior
 
 - **The panel isn't modal.** The page under it stays alive: the focus isn't trapped, the background isn't dimmed. For a choice that blocks everything else, there are `Modal` and `BottomSheet`.
 - **It has no size and no padding of its own:** give them by `className`.
+- **It fits into the window.** The panel is never higher than the room between its activator and the edge of the window, and scrolls when what is inside is higher. Where there are a title or buttons that have to stay in sight, make the panel a column, `flex flex-col`, and let the middle scroll, `min-h-0 flex-1 overflow-y-auto`, as in the example.
 - **Opened from a window or a sheet, it is drawn inside it,** so that it scrolls with the wheel there. A panel of your own on Radix, drawn in `body`, doesn't scroll over a window of the kit: take `Popover`.
 - **The caller holds the state,** so a panel with two views inside can close and switch by events from outside.
 

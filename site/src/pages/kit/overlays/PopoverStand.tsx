@@ -31,6 +31,36 @@ function Demo({ align, side }: { align: string; side: string }): React.ReactElem
 	);
 }
 
+/** A panel with more lines than fit: they scroll between the title and the button. */
+function LongPanel(): React.ReactElement {
+	const { t } = useTranslation("kitOverlays");
+	const [open, setOpen] = useState(false);
+
+	return (
+		<Popover
+			open={open}
+			onOpenChange={setOpen}
+			label={t("popover.long.title")}
+			maxHeight={320}
+			className="flex w-72 flex-col"
+			trigger={<Button variant="outlined">{t("popover.long.trigger")}</Button>}
+		>
+			<p className="shrink-0 px-4 py-3 font-semibold text-on-surface">{t("popover.long.title")}</p>
+			<ol className="min-h-0 flex-1 list-inside list-decimal space-y-2 overflow-y-auto border-outline-variant border-y px-4 py-3 text-sm">
+				{Array.from({ length: 24 }, (_, index) => (
+					// biome-ignore lint/suspicious/noArrayIndexKey: the lines never change their places
+					<li key={index}>{t("popover.long.line")}</li>
+				))}
+			</ol>
+			<div className="flex shrink-0 justify-end p-3">
+				<Button variant="text" onClick={() => setOpen(false)}>
+					{t("popover.demo.done")}
+				</Button>
+			</div>
+		</Popover>
+	);
+}
+
 export default function PopoverStand(): React.ReactElement {
 	const { t } = useTranslation("kitOverlays");
 	const [chipOpen, setChipOpen] = useState(false);
@@ -83,6 +113,10 @@ export default function PopoverStand(): React.ReactElement {
 				>
 					{t("popover.chip.body")}
 				</Popover>
+			</ShowcasePanel>
+
+			<ShowcasePanel title={t("popover.long.heading")} lead={t("popover.long.lead")}>
+				<LongPanel />
 			</ShowcasePanel>
 		</div>
 	);

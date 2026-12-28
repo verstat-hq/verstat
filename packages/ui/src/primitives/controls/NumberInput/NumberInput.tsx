@@ -107,7 +107,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 			onBlur,
 			onKeyDown,
 			className,
-			placeholder = "0",
+			placeholder,
 			style,
 			...props
 		},

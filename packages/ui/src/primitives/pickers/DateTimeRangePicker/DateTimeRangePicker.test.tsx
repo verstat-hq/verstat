@@ -82,14 +82,14 @@ describe("DateTimeRangePicker — the text of a pair in its own time zone", () =
  * layout, so the padding is read from the classes.
  */
 describe("DateTimeRangePicker — the fields of the head", () => {
-	/** The width of "00:00" at 16 px in the font of the kit, 42.1 px, and in that of a system, 44.1. */
-	const TIME_TEXT = 45;
+	/** The width of "00:00" at 16 px in the font of the kit, 47 px in Chrome; it is the widest time. */
+	const TIME_TEXT = 48;
 
 	/** The size a class of Tailwind sets: `pl-9` is 36 px. */
 	const step = (element: Element, prefix: string): number =>
 		Number(element.className.match(new RegExp(`(?:^|\\s)${prefix}-(\\d+)(?:\\s|$)`))?.[1]) * 4;
 
-	it("the time has room for its text beside its two icons, and the date has the same paddings", () => {
+	it("the time has room for its text beside its two icons", () => {
 		const { container } = render(<DateTimeRangePicker variant="inline" value={PAIR} />, {
 			wrapper: InKyiv,
 		});
@@ -101,13 +101,17 @@ describe("DateTimeRangePicker — the fields of the head", () => {
 			"18:30",
 		]);
 
-		for (const field of fields) {
-			expect([step(field, "pl"), step(field, "pr")]).toEqual([36, 36]);
-		}
+		const paddings = fields.map((field) => [step(field, "pl"), step(field, "pr")]);
+		expect(paddings).toEqual([
+			[36, 36],
+			[36, 32],
+			[36, 36],
+			[36, 32],
+		]);
 		// The width is on the box of the field; less the paddings and the borders, it is the room.
 		const box = fields[1]!.closest('[class*="rem]"]');
 		const width = 16 * Number(box?.className.match(/\bw-\[([\d.]+)rem\]/)?.[1]);
-		expect(width - 36 - 36 - 2).toBeGreaterThanOrEqual(TIME_TEXT);
+		expect(width - 36 - 32 - 2).toBeGreaterThanOrEqual(TIME_TEXT);
 	});
 });
 

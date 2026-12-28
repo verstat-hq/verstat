@@ -15,6 +15,7 @@
 		"skeleton": "The places of what hasn't come yet, in its shape, and a line over what is read again.",
 		"timeSeriesChart": "A chart of values over time, with several scales, bands, a tooltip, zoom and a shared cursor.",
 		"previewSection": "A section of a preview, a title and the content, which isn't drawn when it has no content.",
+		"valueList": "Names and their values in two columns: the attributes of a record in a preview, or its fields in a card.",
 		"logo": "The logo of the product, which it sets with `configureBrand`: its own drawing, or a mark and the name.",
 		"tabs": "A strip of tab buttons that switches a value and renders no content.",
 		"tabView": "Tabs together with their panels, all mounted at once or rendered lazily."
@@ -476,6 +477,28 @@
 			"workValue": "Battery replacement, keyboard cleaning",
 			"noteCall": "Call before any paid work",
 			"noteCharger": "Came without a charger"
+		}
+	},
+	"valueList": {
+		"lead": "A list of names and values: a set of attributes in a preview, or the fields of a record in a card.",
+		"description": "The names take the room they need, and the values stand at the right edge, digit under digit. `compact` is for a card in a list: every row has a known height, and a long name is cut off. Try a long name in both.",
+		"rows": {
+			"device": "Device",
+			"status": "Status",
+			"price": "Price",
+			"paid": "Paid",
+			"note": "Note"
+		},
+		"values": {
+			"device": "Lumen Book 14",
+			"status": "Ready",
+			"note": "Call before any paid work, came without a charger"
+		},
+		"examples": {
+			"title": "Where it stands",
+			"lead": "One list, two densities. A preview is drawn around what a person came to find out, and this list is one part of it.",
+			"preview": "Attributes in a preview, standard",
+			"card": "Fields in a card of a list, compact"
 		}
 	},
 	"logo": {

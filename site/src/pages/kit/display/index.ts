@@ -18,6 +18,7 @@ export const tabs: TabPages = {
 	skeleton: lazy(() => import("./SkeletonStand")),
 	"time-series-chart": lazy(() => import("./TimeSeriesChartStand")),
 	"preview-section": lazy(() => import("./PreviewSectionStand")),
+	"value-list": lazy(() => import("./ValueListStand")),
 	logo: lazy(() => import("./LogoStand")),
 	tabs: lazy(() => import("./TabsStand")),
 	"tab-view": lazy(() => import("./TabViewStand")),

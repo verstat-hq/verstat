@@ -9,5 +9,11 @@ const MENU_MOTION =
 
 export const MENU_PANEL = `rounded-menu bg-raised text-on-surface shadow-menu outline-none ${MENU_MOTION}`;
 
+/**
+ * No higher than the room between the button and the edge of the window: Radix measures it. Without this
+ * the bottom of a panel, with its buttons, goes past the edge of a low window, where nothing reaches it.
+ */
+export const PANEL_FITS = "max-h-(--radix-popover-content-available-height)";
+
 /** The room around the rows: with it, the corners of a row follow those of the panel. */
 export const MENU_ROWS = "p-1";

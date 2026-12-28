@@ -13,6 +13,8 @@ import { rowsOf, useMenuKeys } from "./use-menu-keys.js";
 interface MenuListProps extends MenuContent {
 	/** Where the focus goes when the menu appears. */
 	focus: MenuFocus;
+	/** `label` stands above the menu as a title: a group called the same isn't called twice. */
+	titled?: boolean;
 	/** An item was chosen. A mark of `many` leaves the menu open, and doesn't come here. */
 	onChoose: (item: MenuItem) => void;
 	onClose: () => void;
@@ -23,6 +25,7 @@ export function MenuList({
 	label,
 	items,
 	focus,
+	titled = false,
 	onChoose,
 	onClose,
 }: MenuListProps): React.ReactElement {
@@ -72,7 +75,11 @@ export function MenuList({
 							{group.label && (
 								<p
 									id={titleId}
-									className="select-none px-2.5 pt-2 pb-1 text-caption text-on-surface-variant"
+									className={
+										titled && group.label === label
+											? "sr-only"
+											: "select-none px-2.5 pt-2 pb-1 text-caption text-on-surface-variant"
+									}
 								>
 									{group.label}
 								</p>

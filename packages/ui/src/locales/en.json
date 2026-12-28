@@ -13,18 +13,24 @@
 		"hiddenCount_other": "{{count}} more fields"
 	},
 	"select": {
+		"placeholder": "Choose",
 		"loading": "Loading...",
 		"empty": "No items",
 		"noMatches": "Nothing found",
 		"searchPlaceholder": "Search",
 		"clear": "Clear"
 	},
+	"checkboxGroup": {
+		"order": "Order",
+		"orderIs": "Order: {{order}}"
+	},
 	"records": {
 		"empty": "No records",
 		"expandGroup": "Expand group",
 		"collapseGroup": "Collapse group",
 		"totals": "Total",
-		"actions": "Actions"
+		"actions": "Actions",
+		"actionsOf": "Actions: {{label}}"
 	},
 	"calendar": {
 		"prevMonth": "Previous month",

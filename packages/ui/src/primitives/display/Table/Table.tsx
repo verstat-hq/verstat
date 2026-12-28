@@ -107,6 +107,17 @@ export function Table<TRow, THeader = unknown>({
 	const inColumn = groupDisplay === "column" && groups !== undefined && groups.length > 0;
 	const hasMenu = rowMenu !== undefined;
 	const menuHeader = t("records.actions");
+	// Whose menu a row has is said by the menu itself, its `label`. The function stays the same while
+	// the language does: the caller gives a new `rowMenu` at every render, and the rows would be drawn anew.
+	const latestRowMenu = useRef(rowMenu);
+	latestRowMenu.current = rowMenu;
+	const menuNameOf = useCallback(
+		(row: TRow): string => {
+			const label = latestRowMenu.current?.(row).label;
+			return label ? t("records.actionsOf", { label }) : menuHeader;
+		},
+		[t, menuHeader],
+	);
 	const allColumns = useMemo(
 		() => [
 			...(inColumn ? [groupColumnOf<TRow>(groupColumnHeader, groupColumnWidth)] : []),
@@ -540,6 +551,7 @@ export function Table<TRow, THeader = unknown>({
 									onHighlightDone={rowHighlight.done}
 									level={levelOf(sequence.leafGroups[item.index]!)}
 									focusable={item.index === keyboard.focusIndex}
+									menuNameOf={menuNameOf}
 								/>
 							);
 						})}

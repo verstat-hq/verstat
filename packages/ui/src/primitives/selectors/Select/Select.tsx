@@ -49,7 +49,7 @@ export interface SelectAction {
 	/** On which side of the trigger (on the right by default) */
 	position?: "append" | "prepend";
 
-	/** Disable the button whatever the state of the field */
+	/** Disable the button while the field works. A disabled field disables it by itself. */
 	disabled?: boolean;
 }
 
@@ -73,7 +73,7 @@ export interface SelectBaseProps<
 	/** Called on a selection, with a value of the type that `value` has: `Chosen` */
 	onChange?: (value: Chosen<TState, TMultiple, TClearable>) => void;
 
-	/** The placeholder when nothing is selected */
+	/** The placeholder when nothing is selected (by default, the kit's "Choose") */
 	placeholder?: string;
 
 	/** The look */
@@ -244,7 +244,7 @@ function Select<
 	value,
 	multiple,
 	onChange,
-	placeholder = "",
+	placeholder: placeholderProp,
 	label,
 	required,
 	helperText,
@@ -267,6 +267,7 @@ function Select<
 	// The caller knows the type of its state; in here a value is a string or a number.
 	const emit = onChange as EmitChoice | undefined;
 	const { t } = useTranslation("ui");
+	const placeholder = placeholderProp ?? t("select.placeholder");
 	const [isOpen, setIsOpen] = useState(false);
 	const isMobile = useLayoutMode() === "mobile";
 	const formFieldContext = useFormField();
@@ -278,7 +279,11 @@ function Select<
 
 	const errorText = formatErrorMessage(errorMessage);
 	const hasError = Boolean(errorText) || (formFieldContext?.hasError ?? false);
-	const effectiveDisabled = disabled || loading || (formFieldContext?.disabled ?? false);
+	const isOff = disabled || (formFieldContext?.disabled ?? false);
+	const effectiveDisabled = isOff || loading;
+	// Not by `loading`: what the action has made is often read again at once, and the focus that came
+	// back to the button would be lost with it.
+	const effectiveAction = action && { ...action, disabled: isOff || action.disabled };
 
 	const helperTextContent = errorText || helperText;
 	const effectiveHelperId = helperTextContent ? `${triggerId}-helper` : formFieldContext?.helperId;
@@ -701,11 +706,11 @@ function Select<
 	/* --------------------------------
 	 * The action by the trigger
 	 * -------------------------------- */
-	const controlNode = action ? (
+	const controlNode = effectiveAction ? (
 		<div className="flex items-center gap-2 w-full">
-			{action.position === "prepend" && renderActionButton(action, size)}
+			{effectiveAction.position === "prepend" && renderActionButton(effectiveAction, size)}
 			<div className="flex-1 min-w-0">{selectControlNode}</div>
-			{action.position !== "prepend" && renderActionButton(action, size)}
+			{effectiveAction.position !== "prepend" && renderActionButton(effectiveAction, size)}
 		</div>
 	) : (
 		selectControlNode

@@ -51,6 +51,8 @@ export function ToolbarSearchField({
 					inputMode="search"
 					enterKeyHint="search"
 					autoComplete="off"
+					autoCorrect="off"
+					spellCheck={false}
 					aria-label={t("toolbar.search")}
 					placeholder={placeholder ?? t("searchPlaceholder")}
 					value={value}

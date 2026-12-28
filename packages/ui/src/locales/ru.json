@@ -15,18 +15,24 @@
 		"hiddenCount_other": "ещё {{count}} поля"
 	},
 	"select": {
+		"placeholder": "Выберите",
 		"loading": "Загрузка...",
 		"empty": "Нет элементов",
 		"noMatches": "Ничего не найдено",
 		"searchPlaceholder": "Поиск",
 		"clear": "Очистить"
 	},
+	"checkboxGroup": {
+		"order": "Порядок",
+		"orderIs": "Порядок: {{order}}"
+	},
 	"records": {
 		"empty": "Нет записей",
 		"expandGroup": "Развернуть группу",
 		"collapseGroup": "Свернуть группу",
 		"totals": "Итого",
-		"actions": "Действия"
+		"actions": "Действия",
+		"actionsOf": "Действия: {{label}}"
 	},
 	"calendar": {
 		"prevMonth": "Предыдущий месяц",

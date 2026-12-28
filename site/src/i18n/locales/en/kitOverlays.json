@@ -46,6 +46,13 @@
 			"value": "New, Paid",
 			"remove": "Remove “Status”",
 			"body": "The content of a single filter goes here."
+		},
+		"long": {
+			"heading": "Longer than the window",
+			"lead": "`maxHeight` bounds the panel, and it is never higher than the room beside its button. In a column of flex the middle scrolls, and the button stays in sight: try it in a low window.",
+			"trigger": "Open a long panel",
+			"title": "Steps of a check",
+			"line": "Check the connection"
 		}
 	},
 	"menu": {

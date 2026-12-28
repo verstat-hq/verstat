@@ -29,6 +29,8 @@ export interface TableRowProps<TRow> {
 	level: number;
 	/** The row gets the table's tab stop: it is the current one for the keyboard. */
 	focusable: boolean;
+	/** What the button of the row's menu is called: whose menu it is. The function has to stay the same. */
+	menuNameOf: (row: TRow) => string;
 }
 
 /**
@@ -59,6 +61,7 @@ function TableRowInner<TRow>({
 	onHighlightDone,
 	level,
 	focusable,
+	menuNameOf,
 }: TableRowProps<TRow>): React.ReactElement {
 	const cells: React.ReactNode[] = positions.map((position) => {
 		const column = columns[position]!;
@@ -86,7 +89,7 @@ function TableRowInner<TRow>({
 				}}
 			>
 				{isMenu ? (
-					<RowMenuButton label={column.header} focusable={focusable} />
+					<RowMenuButton label={menuNameOf(row)} focusable={focusable} />
 				) : (
 					cellContent(column, row)
 				)}

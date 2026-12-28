@@ -48,6 +48,28 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe("PickerWrapper — the popover", () => {
+	it("in a low window the middle scrolls, and the title and the buttons stay", () => {
+		render(
+			<PickerWrapper
+				open
+				onOpenChange={() => {}}
+				title="Period"
+				onApply={() => {}}
+				applyLabel="Apply"
+				trigger={<button type="button">Date</button>}
+			>
+				<p>Panel</p>
+			</PickerWrapper>,
+		);
+		const panel = screen.getByRole("dialog");
+		expect(panel.className).toContain("max-h-(--radix-popover-content-available-height)");
+
+		const scrolls = screen.getByText("Panel").closest(".overflow-y-auto");
+		expect(panel.contains(scrolls)).toBe(true);
+		expect(scrolls?.contains(screen.getByText("Period"))).toBe(false);
+		expect(scrolls?.contains(screen.getByRole("button", { name: "Apply" }))).toBe(false);
+	});
+
 	it("an enabled wrapper opens the panel on a press on the trigger", () => {
 		const onOpenChange = vi.fn();
 		render(

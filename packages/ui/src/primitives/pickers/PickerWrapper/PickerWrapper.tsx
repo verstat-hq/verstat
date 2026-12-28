@@ -7,7 +7,7 @@ import { isOwnControl } from "../../../press/controls.js";
 import { cn } from "../../../utils/cn.js";
 import { BottomSheet } from "../../feedback/BottomSheet/index.js";
 import { OverlayActions } from "../../feedback/OverlayActions.js";
-import { MENU_PANEL } from "../../menu/menu-variants.js";
+import { MENU_PANEL, PANEL_FITS } from "../../menu/menu-variants.js";
 
 /** The keys that open the panel from a read-only field, as they open a list of choices. */
 const OPENING_KEYS = ["Enter", " ", "ArrowDown"];
@@ -191,14 +191,18 @@ export function PickerWrapper({
 					event.stopPropagation();
 					onOpenChange(false);
 				}}
-				className={cn("z-50 w-auto p-4", MENU_PANEL, className)}
+				className={cn("z-50 flex w-auto flex-col p-4", PANEL_FITS, MENU_PANEL, className)}
 			>
 				{title && (
-					<h3 className="font-title text-card-title text-on-surface mb-3 select-none">{title}</h3>
+					<h3 className="font-title text-card-title text-on-surface mb-3 shrink-0 select-none">
+						{title}
+					</h3>
 				)}
-				<div>{children}</div>
+				{/* The middle scrolls when the window is low: the title and "Apply" stay in sight. The room
+				    around it is for the outline of the focus, which the scrolling would cut off. */}
+				<div className="-m-1 min-h-0 overflow-y-auto overscroll-contain p-1">{children}</div>
 				{(onApply || onRevert) && (
-					<div className="mt-4 border-t pt-3">
+					<div className="mt-4 shrink-0 border-t pt-3">
 						<OverlayActions
 							primary={
 								onApply

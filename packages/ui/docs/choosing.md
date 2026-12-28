@@ -31,6 +31,8 @@ By the question you have, the component to take. How each of them works is in it
 | A quick look at one of them | `PreviewShell`: the list stays in sight |
 | Everything about one of them, with tabs, tables or a history | A page of its own, to which the preview leads by `passportHref` |
 
+- **A preview answers the questions a person opens it with,** and isn't the list of the fields of a record. What they came for stands first and large: what is owed, what is being done, whom to call. The attributes go under it, a `ValueList` in a `PreviewSection`.
+- **A card of a list** shows what the record is found by in this list, two or three things, each in its own place and size. A `ValueList` with `density="compact"` is a card to start with.
 - **The first press on a record opens it.** What else can be done with it is in its menu, `rowMenu` of `Table` or `Menu` at `⋯`, not in a row of buttons in every line.
 - **The search** stands at the right of the header, or in the row of the filters: an `Input` with the icon of a search, a `placeholder` that says what is looked for, and `aria-label` in place of a `label`.
 - **Leave `density` of `Table` out:** it goes by the hand, 36 px under a mouse and 48 under a finger.
@@ -66,6 +68,7 @@ By the question you have, the component to take. How each of them works is in it
 - **In a window the main button is the last,** and "Cancel" before it, as `primaryAction` and `secondaryAction` put them.
 - **What destroys isn't a red button on the page.** It is the last in the menu of the record: `kind: "destructive"` of a `PreviewAction`, `danger` of an item of `Menu`. What destroys and belongs to no record, such as clearing an archive, is an `outlined` button in the last panel of the settings, and asks by `useConfirm`.
 - **What can't be done now stays in its place, disabled, and says why:** by `tooltip` of `Button`, or by a string in `disabled` of an item of `Menu`, an action of `FloatingToolbar` and an action of a preview. The save of a form isn't such a button: see "Forms".
+- **A panel says by its button whether it has to be pressed.** Where every choice takes effect at once, as in a filter, the button only closes the panel: "Done", `variant="text"`. Where nothing takes effect until it is pressed, as in the picker of a period, it is the main one of the panel, `filled`: "Apply". One that looks quiet and is needed is passed by, and what was chosen is lost.
 - **An icon alone,** `IconButton`, is for what everybody knows by its sign: close, search, more. Anything else has a word.
 - **Leave `size` out.** `sm` is for a row, a card and a dense toolbar; `lg` for a screen with one action, such as a sign-in.
 
@@ -79,6 +82,7 @@ By the question you have, the component to take. How each of them works is in it
 | One of two to six, with long names or a line of explanation | `RadioGroup`, with `variant="card"` when the choice matters |
 | One of more, or of a list that grows | `Select`: from the seventh item it has a search |
 | Several of a few | `CheckboxGroup`; `SegmentedControl` with `multiple` for short ones, such as the days of a week |
+| Several of a list that is seen whole, as in a filter | `CheckboxGroup` with `searchable="auto"`: past ten it has a search |
 | Several of many | `Select` with `multiple` |
 | A number that is known | `NumberInput`; a whole one, such as a number of pieces, with `multipleOf={1}` |
 | A number by eye, within bounds | `Slider`; a range of them, as in a filter, `RangeSlider` |
@@ -98,7 +102,7 @@ By the question you have, the component to take. How each of them works is in it
 
 - **Every field has a `label`;** a `placeholder` is an example, not a name. The fields that must be filled in have `required`, and the others say nothing.
 - **What is rarely filled in** goes under a `FormSection` with `collapsible`.
-- **Don't disable the save because something isn't filled in:** a person can't find out what. Let it be pressed, show every error at its field by `errorMessage`, and move the focus to the first one, by `useFocusFirstError`. It waits until the errors are drawn, so it is called right after they are set, after an answer of a server too:
+- **Don't disable the save because something isn't filled in:** a person can't find out what. Let it be pressed, show every error at its field by `errorMessage`, and move the focus to the first one, by `useFocusFirstError`. It waits until the errors are drawn, so it is called right after they are set, after an answer of a server too. It opens a collapsed `FormSection` with the error in it, and passes over what is `hidden`, such as a closed tab: open that first. Where the errors are on the screen already, `focusFirstErrorIn(element)` does the same at once:
 
 ```tsx
 const [isChecked, setIsChecked] = useState(false);
@@ -122,7 +126,7 @@ The fields, the selects and the pickers of the kit have `aria-invalid` while the
 - **When an error shows.** An empty field: after a press on the save, not before. A wrong one, such as a phone without a digit: when the person leaves it. Once shown, it goes as soon as the field is right.
 - **An error says what to do:** "Enter the name of the client", not "Invalid value".
 - **While it is being sent,** the save has `loading`, and the window stays. If the sending fails, the window stays too, with everything entered, and `error` of `FormShell` says why; on a page, an `Alert` over the save.
-- **A form is left without saving** by "Cancel": `node_modules/@verstat/ui/docs/components/form-shell.md`. When something has been entered, ask by `useConfirm` first. A page can be left by the navigation too, and the kit doesn't hold a person there: keep what was entered as a draft, or stop them by the router.
+- **A form is left without saving** by "Cancel", and by Esc, a press outside and a swipe where the application lets them do the same: `node_modules/@verstat/ui/docs/components/form-shell.md`. When something has been entered, ask by `useConfirm` first. A page can be left by the navigation too, and the kit doesn't hold a person there: keep what was entered as a draft, or stop them by the router.
 
 ## What to say after an action
 
@@ -144,7 +148,7 @@ The fields, the selects and the pickers of the kit have `aria-invalid` while the
 
 A list has four states besides its records, and each looks different: read for the first time, read again, empty, failed. Don't let a failure or a reading look like an empty list.
 
-- Reading: `loading` of `Table` and `VirtualList`, `isLoading` of `PreviewShell`, and for a layout of your own `node_modules/@verstat/ui/docs/components/skeleton.md`.
+- Reading: `loading` of `Table` and `VirtualList`, `isLoading` of `PreviewShell`, in a form a skeleton in place of each field, under its label, and for a layout of your own `node_modules/@verstat/ui/docs/components/skeleton.md`.
 - Nothing, nothing found, a failure, no access: `node_modules/@verstat/ui/docs/components/empty-state.md`.
 - A button that was pressed shows its own `loading`. No spinner covers a page.
 
@@ -157,6 +161,6 @@ A list has four states besides its records, and each looks different: read for t
 | How many | `Count`, or `itemCount` of a control |
 | Who it is: a person, a company | `Avatar`, beside the name |
 | Anything else about a record, such as a date or a city | Text, in `text-caption text-on-surface-variant` |
-| A name and its value, in a list of them | The kit has no component for it: a `<dl>`, with the names in `text-on-surface-variant` |
+| A name and its value, in a list of them | `ValueList`: `node_modules/@verstat/ui/docs/components/value-list.md` |
 
 A badge on every field makes none of them seen: a row has one or two.

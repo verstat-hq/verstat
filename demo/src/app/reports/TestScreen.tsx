@@ -12,6 +12,8 @@ import {
 	TimeSeriesChart,
 	useDateFormatter,
 	useOverlayState,
+	ValueList,
+	ValueRow,
 } from "@verstat/ui";
 import { CircleCheck, FileCheck, Refrigerator } from "@verstat/ui/icons";
 import { startOfDayUtc, toIsoDateTime } from "@verstat/values";
@@ -47,7 +49,7 @@ export function TestScreen(): React.ReactElement {
 		formatDateTime(toIsoDateTime(new Date(value * 1000).toISOString()));
 	const digits = new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 1 });
 
-	const facts = [
+	const facts: [string, string][] = [
 		[t("model"), "Nord 548-020"],
 		[t("order"), "№ 1021"],
 		[t("replaced"), t("replacedPart")],
@@ -75,14 +77,13 @@ export function TestScreen(): React.ReactElement {
 						action={<Badge label={t("passed")} icon={CircleCheck} tone="success" />}
 					/>
 					<Card.Content className="pt-3">
-						<dl className={cn("flex flex-col gap-2", LOOK.body)}>
+						<ValueList>
 							{facts.map(([name, value]) => (
-								<div key={name} className="flex justify-between gap-4">
-									<dt className="text-on-surface-variant">{name}</dt>
-									<dd className="text-right">{value}</dd>
-								</div>
+								<ValueRow key={name} label={name}>
+									{value}
+								</ValueRow>
 							))}
-						</dl>
+						</ValueList>
 					</Card.Content>
 					<Card.Footer className="pt-4">
 						<Button

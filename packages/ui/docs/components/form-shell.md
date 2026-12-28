@@ -75,6 +75,7 @@ const editForm = useOverlayState<string>();
 **Give a form an action that leaves it without saving.** `FormShell` is `persistent` by default, so Esc, a click on the backdrop and a swipe don't close it, and the ✕ isn't there: only its actions lead out. With `primaryAction` alone a person who opened the form by mistake can only save it. The kit doesn't stop such a form: the choice is the application's.
 
 - The usual way: `secondaryAction` with "Cancel", as in the examples above. If leaving would lose what was entered, ask first, with `useConfirm`: `node_modules/@verstat/ui/docs/components/confirm.md`.
+- To let a person leave as they leave any window: `persistent={false}`, with the same question in `onClose`. Close at once when nothing was entered, and ask when something was: a sheet that was swiped goes back to its place while the question stands. Ask once: Esc pressed twice calls `onClose` twice.
 - For a form with nothing to lose, such as a filter: `persistent={false}`. Then it closes by Esc, by the backdrop and by a swipe, and has a ✕ with a mouse.
 - With `actions` of your own, the way out is yours to put there.
 

@@ -99,7 +99,7 @@ A new property of the look added to `SelectBaseProps` reaches every wrapper by i
 | `onChange` | `(value) => void` | — | Called with the new value, of the type of the state in `value`: with a `Status \| null` there, a `Status`, and `null` only with `clearable`; an array of them in a multiple choice |
 | `multiple` | `boolean` | `false` | Turns the multiple choice on; an array in `value` turns it on too |
 | `clearable` | `boolean` | `false` | Allows a reset: a button next to the trigger clears the value, to `null` or to `[]`, and in a single choice a second click on the selected item clears it too |
-| `placeholder` | `string` | `""` | The text when nothing is selected |
+| `placeholder` | `string` | `ui:select.placeholder` | The text when nothing is selected: "Choose". Where an empty select means something, say it: "Any client", "Without a category" |
 | `loading` | `boolean` | `false` | The items are loading: the trigger is disabled, and the panel says so |
 | `loadingText` | `string` | `ui:select.loading` | Overrides the text of loading |
 | `emptyText` | `string` | `ui:select.empty` | Overrides the text of an empty list |
@@ -128,7 +128,7 @@ A new property of the look added to `SelectBaseProps` reaches every wrapper by i
 | `onClick` | `() => void` | required | The click handler |
 | `label` | `string` | required | The label for a screen reader and for the tooltip |
 | `position` | `"append" \| "prepend"` | `"append"` | On which side of the trigger: after it or before it |
-| `disabled` | `boolean` | `false` | Disables the button, whatever the state of the field |
+| `disabled` | `boolean` | `false` | Disables the button while the field works. A disabled field, or a disabled `FormField` around it, disables it by itself; `loading` doesn't |
 
 The action is **nameless in its meaning**: the component doesn't know whether it creates an item, opens a directory or does something else. The caller gives it its meaning.
 

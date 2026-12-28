@@ -30,6 +30,9 @@ const InsideBottomSheetContext = createContext(false);
 /** How long the sheet moves out, ms: `duration-near`, by the block "The way of a sheet" of the kit's CSS. */
 const EXIT_DURATION = 160;
 
+/** How a sheet that was swiped and left open goes back to its place: as vaul brings back a short swipe. */
+const SWIPE_BACK = "0.5s cubic-bezier(0.32, 0.72, 0, 1)";
+
 /* ================================
  * Types
  * ================================ */
@@ -137,10 +140,32 @@ const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
 			if (sheet && !sheet.contains(document.activeElement)) sheet.focus({ preventScroll: true });
 		};
 
+		const overlayRef = useRef<HTMLDivElement>(null);
+		const isOpen = useRef(open);
+		isOpen.current = open;
+
+		/**
+		 * The caller may leave the sheet open after a swipe: a form with something entered asks first.
+		 * vaul leaves such a sheet where the finger did, half out of the screen, so it is brought back.
+		 */
+		const returnIfOpen = () => {
+			requestAnimationFrame(() => {
+				const sheet = sheetRef.current;
+				if (!isOpen.current || !sheet?.style.transform) return;
+				sheet.style.transition = `transform ${SWIPE_BACK}`;
+				sheet.style.transform = "translate3d(0, 0, 0)";
+				if (overlayRef.current) {
+					overlayRef.current.style.transition = `opacity ${SWIPE_BACK}`;
+					overlayRef.current.style.opacity = "1";
+				}
+			});
+		};
+
 		const handleOpenChange = (newOpen: boolean) => {
 			if (!newOpen) {
 				if (persistent) return;
 				onClose();
+				returnIfOpen();
 			}
 		};
 
@@ -170,7 +195,7 @@ const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
 				repositionInputs={false}
 			>
 				<Drawer.Portal>
-					<Drawer.Overlay className="fixed inset-0 z-50 bg-scrim" />
+					<Drawer.Overlay ref={overlayRef} className="fixed inset-0 z-50 bg-scrim" />
 					<Drawer.Content
 						ref={sheetRef}
 						className={cn(
@@ -219,11 +244,13 @@ const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
 						    actions and without. Where there is no content, as in a question without a
 						    description, there is no padding of it either. Without actions, the content is the
 						    last part of the sheet, at the edge of the screen: its padding is no less than the
-						    safe area. */}
+						    safe area. A content that scrolls by itself and is alone here, `data-fills`, takes the
+						    height there is, also over the keyboard: otherwise one scroll would be in another. */}
 						<div
 							ref={contentRef}
 							className={cn(
 								"flex-1 overflow-y-auto overscroll-contain px-4",
+								"has-[>[data-fills]:only-child]:flex has-[>[data-fills]:only-child]:flex-col",
 								hasActions ? "not-empty:pb-4" : "pb-[max(1rem,env(safe-area-inset-bottom))]",
 							)}
 						>

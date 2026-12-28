@@ -102,6 +102,7 @@ Where the windows depart from Vuetify:
       | What is needed | The part |
       |---|---|
       | A panel that floats, with rows to press: a menu, a list of options | `MENU_PANEL` and `MENU_ROWS` of `menu/menu-variants.ts`, with `MenuRow` and `MenuSearch` beside it. A menu of actions is `Menu` whole; at a place of its own, such as a row, `MenuAt` of `menu/Menu/` |
+      | The height of a panel that floats: no more than the room beside its button | `PANEL_FITS` of `menu/menu-variants.ts` |
       | A bar at the bottom edge, which a toast mustn't cover | `useToastLandmark("bar")` of `feedback/Toast/toast-place.ts`, as the `ref` of the bar |
       | A track with segments | `SEGMENT_TRACK` and `segmentVariants` of `selectors/segment-variants.ts` |
       | A number by a name, and one on an icon | `COUNT_TEXT`, the look of `Count`, and `IconCount`, in `display/Count/` |
@@ -121,7 +122,7 @@ packages/ui/src/
 │   ├── controls/        # Input, NumberInput, PhoneInput, Switch, Textarea, FormField
 │   ├── selectors/       # Checkbox, Radio, SegmentedControl, Select
 │   ├── pickers/         # DatePicker, TimePicker, DurationPicker and the others
-│   ├── display/         # Card, Alert, Logo, Table, VirtualList, TimeSeriesChart
+│   ├── display/         # Card, Alert, Logo, ValueList, Table, VirtualList, TimeSeriesChart
 │   ├── feedback/        # BottomSheet, Modal, ErrorBoundary, UpdatePromptModal
 │   └── navigation/      # Tabs, TabView
 ├── components/          # what joins primitives with the settings of the kit: LanguageToggle, ThemeToggle

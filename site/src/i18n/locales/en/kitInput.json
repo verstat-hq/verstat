@@ -646,6 +646,14 @@
 			"horizontal": "Horizontal layout",
 			"withError": "With a validation error",
 			"required": "Choose at least one service"
+		},
+		"long": {
+			"title": "Many options",
+			"lead": "With more than ten options, `searchable=\"auto\"` brings a search, and `orders` a button beside it that chooses the order. What is ticked stays ticked while the search hides it.",
+			"label": "Country of the customer",
+			"search": "Find a country",
+			"byName": "By name",
+			"byCount": "By number of repairs"
 		}
 	},
 	"checkbox": {

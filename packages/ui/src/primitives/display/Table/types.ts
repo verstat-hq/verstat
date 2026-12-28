@@ -115,8 +115,9 @@ export interface TableProps<TRow, THeader = unknown>
 	onRowClick?: (row: TRow) => void;
 	/**
 	 * What can be done with a row. It opens by a right click on the row, and by `⋯`, which the table
-	 * draws in a column of its own at the right edge; on a phone, as a sheet. It is asked for the row
-	 * whose menu is open, and again when the row changes.
+	 * draws in a column of its own at the right edge; on a phone, as a sheet. It is asked for every row
+	 * that is drawn, since its `label` names the button `⋯`: "Actions: R-1024". So it only puts the items
+	 * together, and counts nothing long.
 	 */
 	rowMenu?: (row: TRow) => MenuContent;
 	/**

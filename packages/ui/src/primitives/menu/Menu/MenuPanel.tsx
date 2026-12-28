@@ -1,7 +1,7 @@
 import * as RadixPopover from "@radix-ui/react-popover";
 import { cn } from "../../../utils/cn.js";
 import { usePortalContainer } from "../../../utils/use-portal-container.js";
-import { MENU_PANEL, MENU_ROWS } from "../menu-variants.js";
+import { MENU_PANEL, MENU_ROWS, PANEL_FITS } from "../menu-variants.js";
 import { MenuList } from "./MenuList.js";
 import type { MenuContent, MenuFocus } from "./menu-types.js";
 
@@ -49,7 +49,7 @@ export function MenuPanel({
 				}}
 				className={cn(
 					"z-[60] min-w-48 max-w-80 overflow-y-auto overscroll-contain",
-					"max-h-(--radix-popover-content-available-height)",
+					PANEL_FITS,
 					MENU_PANEL,
 					MENU_ROWS,
 				)}

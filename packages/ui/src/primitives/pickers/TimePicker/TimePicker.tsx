@@ -28,7 +28,7 @@ export interface TimePickerProps extends FormFieldProps {
 	minuteStep?: 1 | 5 | 10 | 15 | 30;
 	/** A clearable field (the cross button while there is a value) */
 	clearable?: boolean;
-	/** The placeholder while the value is null */
+	/** The placeholder while the value is null (by default, the kit's "Choose time") */
 	placeholder?: string;
 	/** The variant: "input" (a field with a panel) or "inline" (the bare grid) */
 	variant?: "input" | "inline";
@@ -48,7 +48,7 @@ export function TimePicker({
 	onChange,
 	minuteStep = 5,
 	clearable = false,
-	placeholder = "00:00",
+	placeholder,
 	variant = "input",
 	className,
 	// FormFieldProps
@@ -269,7 +269,7 @@ export function TimePicker({
 			size={size}
 			fullWidth={fullWidth}
 			value={formattedText}
-			placeholder={placeholder}
+			placeholder={placeholder ?? t("timePicker.placeholder")}
 			onClick={() => !disabled && handleOpenChange(true)}
 			leadingIcon={<Clock className="size-4 text-on-surface-variant" />}
 			trailingIcon={

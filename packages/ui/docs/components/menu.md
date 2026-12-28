@@ -78,7 +78,7 @@ items={[
 
 | Property | Type | Default | Meaning |
 |---|---|---|---|
-| `label` | `string` | required | Whose menu it is: the name for a screen reader, and the title of the sheet on a phone. The name of the record, not "Actions" |
+| `label` | `string` | required | Whose menu it is: the name for a screen reader, and the title of the sheet on a phone. The name of the record, not "Actions". Where the whole menu is one choice, such as an order, give the group the same `label`: the sheet says it once |
 | `items` | `readonly (MenuItem \| MenuGroup)[]` | required | What is in it, in the order to show |
 | `trigger` | `React.ReactElement` | required | The button. It must take a `ref` and the props of a button. Nothing is put around it |
 | `align` | `"start" \| "center" \| "end"` | `"end"` | Which edge of the panel is aligned with the button |

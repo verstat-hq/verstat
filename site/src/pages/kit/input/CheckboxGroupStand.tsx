@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { ComponentShowcase, type ShowcaseControl } from "../../../showcase/ComponentShowcase";
 import { ShowcasePanel } from "../../../showcase/ShowcasePanel";
 import { StandHeader } from "../../../showcase/StandHeader";
+import { LongListExample } from "./checkbox/LongListExample";
 
 /**
  * A service in the list of the showcase.
@@ -255,6 +256,12 @@ export default function CheckboxGroupStand(): React.ReactElement {
 						required
 					/>
 					<ValueDisplay value={errorVal} />
+				</div>
+			</ShowcasePanel>
+
+			<ShowcasePanel title={t("checkboxGroup.long.title")} lead={t("checkboxGroup.long.lead")}>
+				<div className="max-w-sm">
+					<LongListExample />
 				</div>
 			</ShowcasePanel>
 		</div>

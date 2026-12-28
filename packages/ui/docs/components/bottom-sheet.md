@@ -86,6 +86,7 @@ On closing, the focus returns to the element that had it when the sheet opened.
 ## The swipe and the scrolling
 
 - A swipe down closes the sheet by its velocity.
+- **`onClose` may leave the sheet open,** such as to ask first whether to lose what was entered. After a swipe the sheet then goes back to its place by itself.
 - The page under the sheet doesn't scroll, on iOS Safari too.
 - If the content is scrolled, the content scrolls, and the gesture that closes the sheet acts at `scrollTop === 0`.
 

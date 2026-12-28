@@ -29,6 +29,7 @@ export const FIELD_SIZES = {
 
 /**
  * A hint in an empty field is read, so it is as strong as a caption: by a transparency it fell to
- * 2.8:1. A value is told from it by its color, twice as dark.
+ * 2.8:1. A value is told from it by its color, twice as dark. One longer than the field ends with an
+ * ellipsis, and not in the middle of a letter.
  */
-export const FIELD_PLACEHOLDER = "placeholder:text-on-surface-variant";
+export const FIELD_PLACEHOLDER = "placeholder:text-on-surface-variant text-ellipsis";

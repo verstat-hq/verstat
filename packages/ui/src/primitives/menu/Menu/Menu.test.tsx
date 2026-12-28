@@ -246,6 +246,26 @@ describe("Menu — on a phone", () => {
 		expect(onDelete).toHaveBeenCalledOnce();
 		expect(screen.queryByRole("dialog")).toBeNull();
 	});
+
+	it("says the name of a choice once when the whole menu is that choice", () => {
+		const items: MenuItems = [
+			{
+				label: "Order 1042",
+				choice: "one",
+				items: [{ label: "By name", checked: true, onSelect: () => {} }],
+			},
+		];
+		renderMenu({ items }, "mobile");
+		fireEvent.click(screen.getByRole("button", { name: "Actions" }));
+		pass(50);
+
+		const seen = screen
+			.getAllByText("Order 1042")
+			.filter((element) => !element.className.includes("sr-only"));
+		expect(seen).toHaveLength(1);
+		// A screen reader still hears which group the items are of.
+		expect(screen.getByRole("group", { name: "Order 1042" })).toBeTruthy();
+	});
 });
 
 /** A right click, as the mouse of a desktop gives it. */
@@ -365,13 +385,21 @@ describe("Table — the menu of a row", () => {
 	it("stands in a column of its own, and is reached by Tab from the current row alone", () => {
 		renderTable();
 		expect(screen.getByRole("columnheader", { name: "Actions" })).toBeTruthy();
-		const buttons = screen.getAllByRole("button", { name: "Actions" });
+		const buttons = screen.getAllByRole("button", { name: /^Actions: / });
 		expect(buttons.map((button) => button.tabIndex)).toEqual([0, -1]);
+	});
+
+	it("is called by its row: among forty buttons named alike nobody would find the one", () => {
+		renderTable();
+		const names = screen
+			.getAllByRole("button", { name: /^Actions/ })
+			.map((button) => button.getAttribute("aria-label"));
+		expect(names).toEqual(["Actions: Pump", "Actions: Kettle"]);
 	});
 
 	it("opens at the button for its row, lights it, and closes by a second press", () => {
 		const [, kettle] = renderTable();
-		const button = screen.getAllByRole("button", { name: "Actions" })[1]!;
+		const button = screen.getByRole("button", { name: "Actions: Kettle" });
 		fireEvent.click(button, { detail: 1 });
 		expect(screen.getByRole("menu", { name: "Kettle" })).toBeTruthy();
 		expect(kettle?.dataset.active).toBe("true");
@@ -386,7 +414,7 @@ describe("Table — the menu of a row", () => {
 		renderTable();
 		rightClick(screen.getByText("Pump"));
 		pass(50);
-		const button = screen.getAllByRole("button", { name: "Actions" })[1]!;
+		const button = screen.getByRole("button", { name: "Actions: Kettle" });
 		fireEvent.pointerDown(button);
 		fireEvent.click(button, { detail: 1 });
 		pass(50);

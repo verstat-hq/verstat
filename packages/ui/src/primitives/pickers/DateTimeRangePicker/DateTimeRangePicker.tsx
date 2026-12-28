@@ -130,6 +130,9 @@ export type DateTimeRangePickerProps =
  */
 const HEAD_FIELD_PADDING = "pl-9 pr-9";
 
+/** "00:00" is the widest of the times, and with the padding of the date it lacked one pixel. */
+const HEAD_TIME_PADDING = "pl-9 pr-8";
+
 /**
  * The first month of the grid on opening.
  *
@@ -376,7 +379,7 @@ export function DateTimeRangePicker(props: DateTimeRangePickerProps): React.Reac
 							value={edgeTime}
 							onChange={(time) => time && pickTime(target, time)}
 							minuteStep={minuteStep}
-							className={HEAD_FIELD_PADDING}
+							className={HEAD_TIME_PADDING}
 						/>
 					</div>
 				</div>

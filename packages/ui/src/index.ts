@@ -175,6 +175,14 @@ export {
 } from "./primitives/display/TimeSeriesChart/index.js";
 export { Tooltip, type TooltipProps } from "./primitives/display/Tooltip/index.js";
 export {
+	COMPACT_VALUE_LIST,
+	ValueList,
+	type ValueListDensity,
+	type ValueListProps,
+	ValueRow,
+	type ValueRowProps,
+} from "./primitives/display/ValueList/index.js";
+export {
 	VirtualList,
 	type VirtualListHandle,
 	type VirtualListProps,
@@ -287,6 +295,7 @@ export {
 export {
 	Checkbox,
 	CheckboxGroup,
+	type CheckboxGroupOrder,
 	type CheckboxGroupProps,
 	type CheckboxGroupValue,
 	type CheckboxProps,
@@ -326,6 +335,7 @@ export {
 	type EnumOption,
 	type EnumOptions,
 } from "./utils/enum-options.js";
+export { focusFirstErrorIn } from "./utils/focus-first-error.js";
 export {
 	DateFormatterProvider,
 	type DateFormatterProviderProps,

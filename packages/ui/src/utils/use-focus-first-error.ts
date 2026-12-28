@@ -1,11 +1,13 @@
 import { type RefObject, useCallback, useEffect, useRef, useState } from "react";
+import { focusFirstErrorIn } from "./focus-first-error.js";
 
 /**
  * Puts the focus into the first field with an error: whoever has pressed "Save" sees not only what is
  * wrong, but where.
  *
  * Call it in the handler that shows the errors: the focus moves after they are drawn, as a field has no
- * `aria-invalid` before that. It goes for the answer of a server too.
+ * `aria-invalid` before that. It goes for the answer of a server too. A collapsed section with the error
+ * in it is opened.
  *
  * @example
  * const { formRef, focusFirstError } = useFocusFirstError();
@@ -30,7 +32,7 @@ export function useFocusFirstError<TElement extends HTMLElement = HTMLFormElemen
 	// drawn the error.
 	useEffect(() => {
 		if (request === 0) return;
-		formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+		if (formRef.current) focusFirstErrorIn(formRef.current);
 	}, [request]);
 
 	const focusFirstError = useCallback(() => setRequest((current) => current + 1), []);
