@@ -1,6 +1,6 @@
 ---
 type: guide
-description: How the agent adds @verstat/dataset to a React application — what the project needs before it, the kit and the data of a front end, the package at the exact version of the project's other Verstat packages, the line of its styles, its dictionary, DatasetProvider with the previews, the selects and the address of the page, an application without React Router, and how to check that it works. Read when the user asks to show records with filters, sorting and groups, or before you install @verstat/collection.
+description: How the agent adds @verstat/dataset to a React application — what the project needs before it, the kit and the data of a front end, the package at the exact version of the project's other Verstat packages, the line of its styles, its dictionary, DatasetProvider with the previews, the selects and the address of the page, an application without React Router, how to check that it works, and the line of Vitest that tests under React Router need, or they fail with "useLocation() may be used only in the context of a Router component". Read when the user asks to show records with filters, sorting and groups, or before you install @verstat/collection.
 related: [node_modules/@verstat/dataset/docs/dataset.md, node_modules/@verstat/dataset/docs/address.md, node_modules/@verstat/dataset/docs/previews.md, node_modules/@verstat/ui/docs/install.md, node_modules/@verstat/api-client/docs/install.md, node_modules/@verstat/contract/docs/install.md]
 ---
 
@@ -58,3 +58,17 @@ related: [node_modules/@verstat/dataset/docs/dataset.md, node_modules/@verstat/d
 5. Turn the network off and read again: the former records stay, and something says that they weren't read.
 6. Look at the light and the dark theme, and at the width of a phone.
 7. Run the project's type check, its lint and its tests. A test of a component needs a DOM, such as `happy-dom`, the providers of step 2.3 and the dictionaries `ui` and `dataset`.
+
+   **With React Router and Vitest,** the packages of Verstat go through Vite, by a line in the project's configuration of the tests. Add it together with `useReactRouterAddress`:
+
+   ```ts
+   import { defineConfig } from "vitest/config";
+
+   export default defineConfig({
+   	test: {
+   		server: { deps: { inline: [/@verstat\//] } },
+   	},
+   });
+   ```
+
+   Without it every test that draws a collection, or a screen of your own with global filters or previews, fails, although the router is there: `useLocation() may be used only in the context of a <Router> component`. Vitest leaves the packages in `node_modules` to Node, and Node and Vite choose different builds of `react-router`, each with a context of its own. The browser and the build of the application have one. Name the whole scope, and not this package alone: otherwise `@verstat/collection` gets a second copy of it, and finds neither the previews nor the selects of `DatasetProvider`.

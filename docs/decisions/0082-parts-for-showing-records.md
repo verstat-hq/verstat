@@ -90,4 +90,5 @@ The names, the properties and the signatures are those the package had. Both sou
 - A new way to show records takes the parts as they are, and what it lacks is added to them and not copied.
 - A set that can't be narrowed to some tens of thousands of records isn't shown by this package. A project with one needs a screen of its own over its server.
 - A field is described twice when it is both entered and shown, once for the form and once for the list. The labels are the project's, one text of a dictionary for both.
+- The tests of a project with React Router take one line in the configuration of Vitest: Node and Vite choose different builds of the router for the package and for the project, and its context doesn't meet. `install.md` of the package gives the line, and a test runs it in a project of its own, with it and without it, so the document loses the line when it is no longer needed.
 - A type of filter that a project lacks waits for the framework. Meanwhile the projection can derive a field that an existing type fits.
