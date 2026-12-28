@@ -1,5 +1,5 @@
 ---
-"@verstat/ui": patch
+"@verstat/ui": minor
 ---
 
 An empty `NumberInput`, `TimePicker` and `Select` no longer look filled in or silent: a number shows nothing, a time says "Choose time", a select says "Choose".
