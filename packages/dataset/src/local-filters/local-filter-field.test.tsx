@@ -6,12 +6,14 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { setupTestI18n } from "../test/i18n.js";
 import type { LocalFilterItem } from "./items.js";
 import { LocalFilterField } from "./LocalFilterField.js";
+import { LocalFilterPanel } from "./LocalFilterPanel.js";
 import {
 	LocalFilterControl,
 	type LocalFilterOption,
 	type LocalFilterOrder,
 	LocalFilterType,
 } from "./types/define.js";
+import type { LocalFilters } from "./use-local-filters.js";
 
 /** "Any of" on a long list: a search over the options, and an order beside it. */
 
@@ -116,5 +118,35 @@ describe("a filter with many options", () => {
 		render(<Filter options={people.slice(0, 10)} />);
 		expect(screen.queryByRole("textbox")).toBeNull();
 		expect(orderButton()).toBeNull();
+	});
+});
+
+describe("a filter opened from the list of the filters", () => {
+	const filters = {
+		values: {},
+		orders: {},
+		setValue: () => {},
+		setOrder: () => {},
+	} as unknown as LocalFilters<unknown>;
+	const open = (options: LocalFilterOption[]) =>
+		render(
+			<EnvironmentProvider>
+				<LocalFilterPanel
+					item={item}
+					options={{ customer: options }}
+					filters={filters}
+					onBack={() => {}}
+					onDone={() => {}}
+				/>
+			</EnvironmentProvider>,
+		);
+
+	it("takes the focus into its search, and without one to itself", () => {
+		open(people);
+		expect(document.activeElement).toBe(screen.getByRole("textbox", { name: "Search" }));
+		cleanup();
+
+		open(people.slice(0, 3));
+		expect(document.activeElement).toBe(screen.getByRole("group", { name: "Customer" }));
 	});
 });

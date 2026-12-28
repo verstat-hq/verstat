@@ -47,13 +47,16 @@ export function LocalFilterPanel<TItem>({
 	const value = filters.values[item.field];
 
 	// The panel takes the place of the list, and the line pressed in it vanishes together with the
-	// focus. The focus goes to the panel itself: the next Tab leads to its first button, and not to
-	// the top of the page. It doesn't go to the button at once, since the tooltip of the button would
-	// pop up by itself.
+	// focus. Where there is a search, the focus goes into it, as in the list before: a person goes on
+	// typing. Otherwise to the panel itself: the next Tab leads to its first button, and not to the top
+	// of the page. It doesn't go to the button at once, since the tooltip of the button would pop up by
+	// itself.
 	const panel = useRef<HTMLDivElement>(null);
 	const isFromList = onBack !== undefined;
 	useEffect(() => {
-		if (isFromList) panel.current?.focus();
+		if (!isFromList) return;
+		const search = panel.current?.querySelector<HTMLElement>('input[inputmode="search"]');
+		(search ?? panel.current)?.focus();
 	}, [isFromList]);
 
 	return (

@@ -163,6 +163,8 @@ const [sheet, setSheet] = useState<{ open: boolean; field: string | null }>({ op
 
 A choice is applied at once: there is no "Apply" here, and "Done" only closes. So on a wide screen it is a quiet button: nothing waits for it.
 
+A filter opened from the list takes the focus into its search, where it has one, so a person goes on typing as in the list. On a phone it doesn't: the keyboard would cover the options.
+
 A control of one filter in a place of your own is `LocalFilterField`. Give it the order too, or the options have no button for it:
 
 ```tsx
