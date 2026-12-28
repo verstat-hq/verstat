@@ -66,6 +66,7 @@ export {
 	zPlainMonth,
 	zTimeString,
 } from "./utils/date-schemas.js";
+export { EMPTY_MARK } from "./utils/empty-mark.js";
 export {
 	type SupportedCountry,
 	type SupportedCurrency,

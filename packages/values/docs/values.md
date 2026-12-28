@@ -107,6 +107,10 @@ import { z } from "zod";
 const zProductCurrency = zCurrencyCode.pipe(z.enum(["UAH", "KZT"]));
 ```
 
+### No value
+
+`EMPTY_MARK` is the dash, `"—"`, that stands where a value isn't there: a field that isn't filled in, a link to nothing. Show it, and don't leave the line out: a line that is gone may also mean that it is hidden from the reader. "No" and zero are values, and are written as they are.
+
 ### Tags and codes
 
 - Each schema of a value that is a plain string or number to JSON Schema carries `DomainTag` in `.meta({ domain })`: `money`, `duration`, `phone`, `weightKg`, `color`. An interface that draws its controls from a JSON Schema tells them apart by it.
