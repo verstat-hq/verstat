@@ -4,7 +4,7 @@
 
 The documents say to ask about the session on a 401, and not to end it.
 
-**What changes.** Only the documents: the code of the package is the same. The example of `configureApiClient` ended the session in `onUnauthorized`. A server may answer 401 to a wrong current password too, when a person changes it, so an application written by that example signs a person out for a slip of the finger. The example now asks the server whether the session is still alive. The documents also name `@verstat/auth`, sign-in by an email and a password, a package of its own: its `checkSession` does that, and its `personalPlace` is the place of a person's own data.
+**What changes.** Only the documents: the code of the package is the same. The example of `configureApiClient` ended the session in `onUnauthorized`. A server may answer 401 to a wrong current password too, when a person changes it, so an application written by that example signs a person out for a slip of the finger. The example now asks the server whether the session is still alive. The documents also name `@verstat/auth`, sign-in by an email and a password, a package of its own, published from this version: its `checkSession` does that, and its `personalPlace` is the place of a person's own data.
 
 **Where to find it.** `onUnauthorized` in the call of `configureApiClient`, and in the clients that the project has written for a foreign API.
 

@@ -35,7 +35,13 @@
 			"contract": "`@verstat/contract` — into every package that describes an entity or reads an answer: a domain package, a server or a front end; it needs `@verstat/values`, and zod 4 comes from the project.",
 			"apiClient": "`@verstat/api-client` — into a React front end, for a server of the project's own or for a foreign API; React 19 and zod 4 come from it.",
 			"base": "A server that stores its records in PostgreSQL and gives them through an API takes one more:",
-			"server": "`@verstat/server` — into the package of the server; Node.js 24 and a PostgreSQL are needed, it needs `@verstat/contract` and `@verstat/values`, and Hono, Drizzle and zod 4 come from the project."
+			"server": "`@verstat/server` — into the package of the server; Node.js 24 and a PostgreSQL are needed, it needs `@verstat/contract` and `@verstat/values`, and Hono, Drizzle and zod 4 come from the project.",
+			"screens": "A front end on the kit that edits its records in forms, and shows them in tables and lists, takes three more, in any part:",
+			"forms": "`@verstat/forms` — for the forms; it needs the kit and the data of a front end.",
+			"dataset": "`@verstat/dataset` — for joining, filtering, sorting and grouping records; it needs the same.",
+			"collection": "`@verstat/collection` — for a table and a list of records; it stands on `@verstat/dataset`.",
+			"signIn": "A project whose people sign in by an email and a password takes sign-in:",
+			"auth": "`@verstat/auth` — into the package of the server, into the front end, or into both; each side needs the packages of its own."
 		},
 		"minimal": {
 			"title": "The smallest front end",

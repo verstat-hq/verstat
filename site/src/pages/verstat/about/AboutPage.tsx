@@ -36,6 +36,10 @@ export default function AboutPage(): React.ReactElement {
 						t("about.release.contract"),
 						t("about.release.apiClient"),
 						t("about.release.server"),
+						t("about.release.auth"),
+						t("about.release.forms"),
+						t("about.release.dataset"),
+						t("about.release.collection"),
 					]}
 				/>
 				<p className="text-on-surface leading-relaxed">

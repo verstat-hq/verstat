@@ -70,7 +70,7 @@ Two halves on a computer, with a picture that the product gives.
 
 - The kit gets components that any application needs, whether it takes `@verstat/auth` or not.
 - `AccountCardHeader`, a basic component in `@verstat/auth`, has no place in the new account.
-- `@verstat/auth` isn't published yet, so its properties can change with no upgrade note. The kit is published, and what it gets is described in a changeset as always.
+- Until 0.5.0 `@verstat/auth` wasn't published, so its properties changed with no upgrade note. The kit is published, and what it gets is described in a changeset as always.
 - `SessionProvider` remembers whose session has ended, `expiredEmail`, while the page is open. It isn't written into the browser: on a shared computer the email of one person would be shown to another.
 - `UserTile` takes `onOpenAccount` in place of a link: an item of a menu does something, and isn't a link. So the account can't be opened from it in a new tab.
 - A window of the password is a `<form>` of its own, and doesn't take Enter from `FormShell`: a manager of passwords looks for a form.

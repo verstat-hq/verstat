@@ -1,7 +1,6 @@
 {
 	"name": "@verstat/collection",
 	"version": "0.4.0",
-	"private": true,
 	"description": "The records of an entity as a table on a wide screen and a list of cards on a phone, in a React application: with the filters, the search, the sorting, the groups and the totals of @verstat/dataset, and the preview of a record in the address of the page.",
 	"license": "MIT",
 	"homepage": "https://github.com/verstat-hq/verstat/tree/main/packages/collection#readme",

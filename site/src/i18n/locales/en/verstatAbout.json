@@ -10,7 +10,7 @@
 		},
 		"release": {
 			"title": "What this release holds",
-			"lead": "Verstat {{version}} is seven packages, all of one version:",
+			"lead": "Verstat {{version}} is eleven packages, all of one version:",
 			"method": "`@verstat/method` — the agent's rules, the rules of documentation, the gate before a push, the templates, the procedures to install and update Verstat, and the command `verstat`.",
 			"values": "`@verstat/values` — the value types: dates, moments and times of day in a time zone, weeks, months and periods, durations, money, phone numbers, colors and weights, each with its zod schema, and the codes of countries, currencies and time zones.",
 			"i18n": "`@verstat/i18n` — the languages of a React application: i18next set up with the languages the product declares, the dictionaries of its namespaces, and the hooks of react-i18next.",
@@ -18,6 +18,10 @@
 			"contract": "`@verstat/contract` — the contract of data: an entity described once for the server and the front end, the form of the answers and the errors of an API, and the common codes of errors.",
 			"apiClient": "`@verstat/api-client` — the data of a front end: reading and saving records through an API, the project's own or a foreign one, with one hook for a collection.",
 			"server": "`@verstat/server` — the base of a server: storing records in PostgreSQL and giving them through an API, with the frame of an API, a repository, a service and migrations.",
+			"auth": "`@verstat/auth` — sign-in by an email and a password, for both sides: the routes and the sessions of a server, the session on a front end, and the finished screens.",
+			"forms": "`@verstat/forms` — the form of a record, put together from the model that the server checks by, with its window, its errors and the selects of linked records.",
+			"dataset": "`@verstat/dataset` — records made ready to be shown: joined with those they link to, filtered, sorted, grouped and totalled, with the panels for it.",
+			"collection": "`@verstat/collection` — the records of an entity as a table on a wide screen and a list of cards on a phone, out of the parts of `@verstat/dataset`.",
 			"more": "What each package gives, and how it is installed"
 		},
 		"choices": {

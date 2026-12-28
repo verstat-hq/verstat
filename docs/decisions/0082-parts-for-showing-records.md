@@ -73,7 +73,7 @@ The approach was decided on 2026-10-09 in the repository the framework came from
 - **It stands on the fourth level,** beside sign-in and the forms.
 - **The name is `@verstat/dataset`** (the maintainer, 2026-12-28). A projection, `defineProjection` and `useProjection`, is one part of the package, and the package is wider: the global filters with the reading, the local filters with the search, the sorting and the groups, the address of a screen. Nobody would look for these under the name `projection`.
 - **Its digest has two rules,** which the maintainer accepted on 2026-12-28: everything a projection is joined with is read in `loadData`; a projection and the description of its fields are made outside of a component ([0044](0044-rules-a-package-brings.md)).
-- **The package is private until its first publication,** which waits for the maintainer's word.
+- **It is first published in 0.5.0,** on the maintainer's word; until then it was private: [the first publication of a package](../releasing.md#the-first-publication-of-a-package).
 
 ### What the move changed
 

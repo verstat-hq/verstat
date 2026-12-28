@@ -21,8 +21,12 @@ A framework for agentic development: code and a method. A project on Verstat get
 - [`@verstat/contract`](packages/contract), from 0.3.0 — the contract of data: an entity described once for the server and the front end, and the form of the answers and the errors of an API.
 - [`@verstat/api-client`](packages/api-client), from 0.3.0 — the data of a front end: reading and saving records through an API, the project's own or a foreign one.
 - [`@verstat/server`](packages/server), from 0.4.0 — the base of a server: storing records in PostgreSQL and giving them through an API.
+- [`@verstat/auth`](packages/auth), from 0.5.0 — sign-in by an email and a password, for both sides: the sessions of a server, the session on a front end and the finished screens.
+- [`@verstat/forms`](packages/forms), from 0.5.0 — the form of a record, put together from the model that the server checks by.
+- [`@verstat/dataset`](packages/dataset), from 0.5.0 — records made ready to be shown: joined with others, filtered, sorted, grouped and totalled.
+- [`@verstat/collection`](packages/collection), from 0.5.0 — a table and a list of records, out of the parts of `@verstat/dataset`.
 
-A project takes those it needs, all at one version. Next come [`@verstat/auth`](packages/auth), sign-in for both sides; [`@verstat/forms`](packages/forms), forms made from a model; [`@verstat/dataset`](packages/dataset), records joined, filtered, sorted and grouped; and [`@verstat/collection`](packages/collection), a table and a list out of it. They are here and aren't published yet. Later, tenants, a package of its own: a project without tenants takes the others without it. Why the code comes in these layers: [docs/decisions/0031-code-in-layers.md](docs/decisions/0031-code-in-layers.md).
+A project takes those it needs, all at one version. Later, tenants, a package of its own: a project without tenants takes the others without it. Why the code comes in these layers: [docs/decisions/0031-code-in-layers.md](docs/decisions/0031-code-in-layers.md).
 
 ## Using Verstat
 

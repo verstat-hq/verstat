@@ -84,6 +84,11 @@ const KIT_COMMANDS = ["values", "i18n", "ui"].map((name) => installCommand(name)
 /** What a front end adds to read and to save its data. */
 const DATA_COMMANDS = ["contract", "api-client"].map((name) => installCommand(name)).join("\n");
 
+/** What a front end on the kit adds to edit its records and to show them. */
+const SCREEN_COMMANDS = ["forms", "dataset", "collection"]
+	.map((name) => installCommand(name))
+	.join("\n");
+
 /**
  * Starting a project: the method first, by the conversation with the user and the procedure of
  * installation, then the packages of code by their own procedures, and the smallest front end.
@@ -137,6 +142,14 @@ export default function StartPage(): React.ReactElement {
 				<Prose text={t("start.code.base")} />
 				<CodeBlock code={installCommand("server")} />
 				<ProseList items={[t("start.code.server")]} />
+				<Prose text={t("start.code.screens")} />
+				<CodeBlock code={SCREEN_COMMANDS} />
+				<ProseList
+					items={[t("start.code.forms"), t("start.code.dataset"), t("start.code.collection")]}
+				/>
+				<Prose text={t("start.code.signIn")} />
+				<CodeBlock code={installCommand("auth")} />
+				<ProseList items={[t("start.code.auth")]} />
 			</ArticleSection>
 
 			<ArticleSection title={t("start.minimal.title")}>

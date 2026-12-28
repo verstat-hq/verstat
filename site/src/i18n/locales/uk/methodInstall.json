@@ -24,7 +24,11 @@
 			"ui": "Встановлення `@verstat/ui`",
 			"contract": "Встановлення `@verstat/contract`",
 			"apiClient": "Встановлення `@verstat/api-client`",
-			"server": "Встановлення `@verstat/server`"
+			"server": "Встановлення `@verstat/server`",
+			"auth": "Встановлення `@verstat/auth`",
+			"forms": "Встановлення `@verstat/forms`",
+			"dataset": "Встановлення `@verstat/dataset`",
+			"collection": "Встановлення `@verstat/collection`"
 		},
 		"update": {
 			"title": "Оновлення",

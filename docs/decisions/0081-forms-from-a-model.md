@@ -68,7 +68,7 @@ The approach was decided on 2026-08-05 in the repository the framework came from
 - **`zod` is a peer dependency,** as in the other packages: a form reads the schemas of the project, and they have to be of one copy.
 - **`EMPTY_MARK`, the dash of an empty value, is in `@verstat/values`,** since a table and a list need the same one. The forms give it too.
 - **Its digest has three rules,** which the maintainer accepted on 2026-12-28: the window of a form is `EntityFormShell`; a rule of a field is in the model, and not in a prop; a refusal is thrown out of a port, and the hook of an entity isn't called in one ([0044](0044-rules-a-package-brings.md)).
-- **It is private until the maintainer decides on its first publication.**
+- **It is first published in 0.5.0,** on the maintainer's word; until then it was private: [the first publication of a package](../releasing.md#the-first-publication-of-a-package).
 
 ### What the move changed
 

@@ -24,7 +24,11 @@
 			"ui": "Installing `@verstat/ui`",
 			"contract": "Installing `@verstat/contract`",
 			"apiClient": "Installing `@verstat/api-client`",
-			"server": "Installing `@verstat/server`"
+			"server": "Installing `@verstat/server`",
+			"auth": "Installing `@verstat/auth`",
+			"forms": "Installing `@verstat/forms`",
+			"dataset": "Installing `@verstat/dataset`",
+			"collection": "Installing `@verstat/collection`"
 		},
 		"update": {
 			"title": "Updating",

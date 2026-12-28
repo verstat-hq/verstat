@@ -62,7 +62,7 @@ How people sign in there was decided on 2026-07-20 and mended since: by an email
 - **The styles of the screens are one line of the project's CSS,** `@import "@verstat/auth/screens.css"`. The file only tells Tailwind where the built screens are. A line with a path into `node_modules`, written by the project, would have to know how the package lies on the disk.
 - **`zod` is a peer dependency, and the only one that isn't optional:** the schemas of a project and those of the package have to be of one copy, as in the other packages. Hono is taken in the majors 4 and 5, like `@verstat/server` takes it, and the server side is tested on both.
 - **Its digest has four rules,** which the maintainer accepted on 2026-12-27: the user is taken from the session, and a person's own records are kept by it; a 401 asks, and doesn't sign out; what else a password opened is closed with it; what a project knows of a person lies in a table of its own ([0044](0044-rules-a-package-brings.md)).
-- **It is private until the maintainer decides on its first publication.**
+- **It is first published in 0.5.0,** on the maintainer's word; until then it was private: [the first publication of a package](../releasing.md#the-first-publication-of-a-package).
 
 ### What the move changed
 

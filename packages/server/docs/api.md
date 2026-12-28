@@ -34,8 +34,7 @@ Whatever is thrown becomes an answer in the form of the contract, and an unknown
 
 The package has no sign-in: no people, no passwords, no sessions. `auth` is the place where a project plugs one in, and `createApi` only puts it where it belongs. It has to be given, one way or the other: an open server is a decision, and not a setting forgotten.
 
-**By an email and a password,** take `@verstat/auth`, a package of its own: `createAuth` gives both parts below. Install it at the version of the project's other `@verstat` packages, by its `docs/install.md`; when npm doesn't have it at that version, it isn't published there yet. **In any other way** — by another service, by a token of a company, by a sign-in that the project already has — write the parts yourself:
-
+**By an email and a password,** take `@verstat/auth`, a package of its own: `createAuth` gives both parts below. Install it at the version of the project's other `@verstat` packages, by its `docs/install.md`. **In any other way** — by another service, by a token of a company, by a sign-in that the project already has — write the parts yourself:
 
 - **`guard`** — a middleware that lets in whoever is signed in, puts into the context who it is, and throws `UNAUTHORIZED` for the rest. What it checks — a cookie of a session, a token, an answer of another server — is its own matter.
 - **`routes`** — the routes of that sign-in, mounted at `/api/auth`. The guard doesn't stand on them, or nobody could sign in; a route there that needs a signed-in person checks it itself. Leave `routes` out where another server signs people in.

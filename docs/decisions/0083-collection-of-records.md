@@ -54,7 +54,7 @@ Most screens of an application are the records of one entity. Written by hand, e
 - **A record opened by a link is found in the list and highlighted,** and one opened by a press isn't moved to: it is before one's eyes.
 - **It stands on the fifth level,** above the parts. It knows neither the forms nor tenants.
 - **Its digest has one rule,** which the maintainer accepted on 2026-12-28: an element around `CollectionShell` passes the height on ([0044](0044-rules-a-package-brings.md)).
-- **It is private until the maintainer decides on its first publication.**
+- **It is first published in 0.5.0,** on the maintainer's word; until then it was private: [the first publication of a package](../releasing.md#the-first-publication-of-a-package).
 
 ### What the move changed
 
