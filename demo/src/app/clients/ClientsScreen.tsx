@@ -7,6 +7,7 @@ import {
 	Count,
 	cn,
 	EmptyState,
+	formatPhone,
 	Input,
 	LoadingBar,
 	type RowGroup,
@@ -70,7 +71,10 @@ export function ClientsScreen(): React.ReactElement {
 	const found = all.filter(
 		(row) =>
 			isOf(row, kind) &&
-			`${row.title} ${row.phone} ${texts.address(row)}`.toLocaleLowerCase().includes(words),
+			// The phone in both forms: as it is shown, and in digits alone.
+			`${row.title} ${row.phone} ${formatPhone(row.phone)} ${texts.address(row)}`
+				.toLocaleLowerCase()
+				.includes(words),
 	);
 
 	const rows = records.hasRows ? found : [];

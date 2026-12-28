@@ -126,7 +126,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
 		const isNestedInFormField = Boolean(formFieldContext);
 		const shouldWrapWithFormField =
 			!isNestedInFormField &&
-			(Boolean(label) || Boolean(helperText) || Boolean(errorMessage) || Boolean(required));
+			Boolean(label || helperText || errorMessage || required || containerClassName);
 
 		// There is always an identifier: when the field wraps itself in `FormField`, it has no
 		// context of the wrapper yet, and without an `id` of its own the label would point to an

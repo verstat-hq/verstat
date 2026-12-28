@@ -1,5 +1,5 @@
 import { useTranslation } from "@verstat/i18n";
-import { IconButton, Menu, type MenuContent, useToast } from "@verstat/ui";
+import { formatPhone, IconButton, Menu, type MenuContent, useToast } from "@verstat/ui";
 import { ClipboardList, Copy, Ellipsis, Phone, Plus } from "@verstat/ui/icons";
 import { useTexts } from "../data/texts";
 import type { Client } from "../data/types";
@@ -19,7 +19,7 @@ export function useClientMenu(): (client: Client) => MenuContent {
 				{
 					label: t("call"),
 					icon: Phone,
-					caption: client.phone,
+					caption: formatPhone(client.phone),
 					onSelect: () => window.open(`tel:${client.phone}`, "_self"),
 				},
 				{

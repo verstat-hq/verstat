@@ -38,7 +38,7 @@ export function DateOfBirthField() {
 
 ## Properties
 
-It takes the properties of `FormField` — `label`, `helperText`, `errorMessage`, `required`, `disabled`, `fullWidth`, `containerClassName` and `id` — and wraps itself in `FormField` when it has a `label`, a `helperText`, an `errorMessage` or a `containerClassName`. `id` is the id of its field, so that a label of the form, `<label htmlFor>`, points at it; `fullWidth`, `true` by default, stretches the field and its container to the width around them; `containerClassName` goes to the container. In the variant `"inline"` there is no field, and the three don't act.
+It takes the properties of `FormField` — `label`, `helperText`, `errorMessage`, `required`, `disabled`, `fullWidth`, `containerClassName` and `id` — and wraps itself in `FormField` when it has a `label`, a `helperText`, an `errorMessage` or a `containerClassName`. `id` is the id of its field, so that a label of the form, `<label htmlFor>`, points at it; `fullWidth`, `true` by default, stretches the field and its container to the width around them; `containerClassName` goes to the container, and the width with it, such as `w-80`. In the variant `"inline"` there is no field, and the three don't act.
 
 | Property | Type | Default | Meaning |
 |---|---|---|---|
@@ -51,7 +51,7 @@ It takes the properties of `FormField` — `label`, `helperText`, `errorMessage`
 | `placeholder` | `string` | `ui:datePicker.placeholder` | The text of the empty field |
 | `variant` | `"input" \| "inline"` | `"input"` | `"input"` is a field that opens the calendar; `"inline"` is the bare calendar, which gives out each choice at once |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | The size of the field |
-| `className` | `string` | — | More classes of the field |
+| `className` | `string` | — | More classes of the field inside. Not its width: that is for `containerClassName`, or the icon stays at the old edge |
 
 `ui:` names a key of the kit's dictionary. The title of the panel is `ui:datePicker.placeholder` too.
 

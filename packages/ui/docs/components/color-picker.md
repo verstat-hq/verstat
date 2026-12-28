@@ -60,7 +60,7 @@ const MY_PALETTE = ["#1E88E5", "#43A047", "#FDD835", "#E53935"];
 | `required` | `boolean` | `false` | Marks the field as required, with `*` |
 | `helperText` | `string` | — | A hint under the field |
 | `errorMessage` | `string \| string[]` | — | The text of an error; its presence is the error state |
-| `containerClassName` | `string` | — | Classes of the field's wrapper |
+| `containerClassName` | `string` | — | Classes of the field's wrapper, and the place of its width, such as `w-80` |
 
 The ref goes to the trigger, a `<button>`. `ui:` names a key of the kit's dictionary.
 

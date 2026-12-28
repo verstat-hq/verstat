@@ -3,6 +3,7 @@ import { useId, useMemo } from "react";
 import { cn } from "../../../utils/cn.js";
 import { SegmentedControl } from "../../selectors/SegmentedControl/index.js";
 import { NumberInput } from "../NumberInput/index.js";
+import { precisionOfStep } from "../NumberInput/number-precision.js";
 import {
 	histogramOf,
 	isInRange,
@@ -270,6 +271,7 @@ export function RangeSlider({
 						min={min}
 						max={max}
 						step={step}
+						multipleOf={precisionOfStep(step)}
 						placeholder={noLimit}
 						showSteppers={false}
 						disabled={disabled}
@@ -290,6 +292,7 @@ export function RangeSlider({
 						min={min}
 						max={max}
 						step={step}
+						multipleOf={precisionOfStep(step)}
 						placeholder={noLimit}
 						showSteppers={false}
 						disabled={disabled}

@@ -63,6 +63,7 @@ export {
 } from "./primitives/controls/NumberInput/index.js";
 export {
 	configurePhoneInput,
+	formatPhone,
 	PhoneInput,
 	type PhoneInputConfig,
 	type PhoneInputMeta,

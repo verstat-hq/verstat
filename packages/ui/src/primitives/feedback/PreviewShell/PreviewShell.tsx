@@ -2,7 +2,9 @@ import { useTranslation } from "@verstat/i18n";
 import { SearchX } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useLayoutMode } from "../../../environment/useLayoutMode.js";
+import { cn } from "../../../utils/cn.js";
 import { EmptyState } from "../../display/EmptyState/index.js";
+import { LoadingBar } from "../../display/Skeleton/index.js";
 import { BottomSheet } from "../BottomSheet/index.js";
 import { useConfirm } from "../Confirm/index.js";
 import { PreviewActionBar } from "../PreviewActionBar/index.js";
@@ -41,7 +43,18 @@ export interface PreviewShellProps {
 	 */
 	passportHref?: string;
 
+	/**
+	 * This record isn't here yet: the skeleton stands in place of the content and of the actions. Not
+	 * for a record that is here and is read again, as its content would be unmounted with what was
+	 * typed in it: that is `isRefreshing`.
+	 */
 	isLoading?: boolean;
+	/**
+	 * The record that is shown is being read again: it stays as it is, with a line running at the
+	 * top. While `isLoading`, `error` or `notFound` is set, it does nothing, so the flag of a reading
+	 * may be passed as it is.
+	 */
+	isRefreshing?: boolean;
 	error?: { message: string } | null;
 	onRetry?: () => void;
 	/** The record isn't found — a state of its own, not an error. */
@@ -74,6 +87,7 @@ export function PreviewShell({
 	leading,
 	passportHref,
 	isLoading = false,
+	isRefreshing = false,
 	error = null,
 	onRetry,
 	notFound = false,
@@ -124,6 +138,15 @@ export function PreviewShell({
 	if (open && saysMissing !== notFound) setSaysMissing(notFound);
 
 	const ready = !isLoading && !notFound && !error;
+	const readAgain = ready && isRefreshing;
+
+	// At the top of what scrolls, over it and as wide as the shell: past the padding of a drawer and
+	// of a sheet. It takes no room, so that nothing moves when it comes and goes.
+	const line = readAgain && (
+		<div className={cn("pointer-events-none sticky top-0 z-30 h-0", isMobile ? "-mx-4" : "-mx-6")}>
+			<LoadingBar />
+		</div>
+	);
 
 	const header = (
 		<>
@@ -167,7 +190,9 @@ export function PreviewShell({
 
 			{ready && (
 				<PreviewContext.Provider value={context}>
-					<div className="space-y-6">{children}</div>
+					<div className="space-y-6" aria-busy={readAgain || undefined}>
+						{children}
+					</div>
 				</PreviewContext.Provider>
 			)}
 		</>
@@ -193,6 +218,7 @@ export function PreviewShell({
 					persistent={false}
 					actions={passport}
 				>
+					{line}
 					{/* A sheet has no slot for a header, so the meta and the actions go as the first
 					    block of the content — but still at the top, not under the thumb. */}
 					<div className="pb-4">{header}</div>
@@ -207,6 +233,7 @@ export function PreviewShell({
 					header={header}
 					footer={passport}
 				>
+					{line}
 					{body}
 				</SideDrawer>
 			)}

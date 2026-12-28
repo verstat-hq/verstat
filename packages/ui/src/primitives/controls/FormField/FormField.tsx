@@ -29,7 +29,10 @@ export interface FormFieldProps {
 	/** Stretch to the full width of the container (true by default) */
 	fullWidth?: boolean;
 
-	/** Custom CSS classes of the wrapper */
+	/**
+	 * Classes of the wrapper, and the place of the width, such as `w-80`: it holds the field with its
+	 * icons, its label and its hint. `className` of a control goes to the field inside.
+	 */
 	containerClassName?: string;
 
 	/** The identifier of the element of input */

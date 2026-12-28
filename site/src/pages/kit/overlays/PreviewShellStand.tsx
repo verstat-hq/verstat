@@ -16,9 +16,9 @@ import { StandHeader } from "../../../showcase/StandHeader";
 
 /**
  * The states of the shell on the showcase. Named by the props that turn them on (`isLoading`,
- * `notFound`, `error`); `ready` is none of them.
+ * `isRefreshing`, `notFound`, `error`); `ready` is none of them.
  */
-const PREVIEW_STATES = ["ready", "isLoading", "notFound", "error"];
+const PREVIEW_STATES = ["ready", "isLoading", "isRefreshing", "notFound", "error"];
 
 /** What the content of a preview sees: `changed()` and `close()` from the context of the shell. */
 function ContextDemo(): React.ReactElement {
@@ -97,6 +97,7 @@ function PreviewShellPreview({ props }: { props: Record<string, unknown> }): Rea
 						/>
 					}
 					isLoading={state === "isLoading"}
+					isRefreshing={state === "isRefreshing"}
 					notFound={state === "notFound"}
 					error={state === "error" ? { message: t("previewShell.preview.loadError") } : null}
 					onRetry={() => undefined}
@@ -174,6 +175,7 @@ export default function PreviewShellStand(): React.ReactElement {
 				<ul className="space-y-2 text-sm text-on-surface-variant list-disc list-inside">
 					<li>{t("previewShell.checklist.overflow")}</li>
 					<li>{t("previewShell.checklist.destructive")}</li>
+					<li>{t("previewShell.checklist.refreshing")}</li>
 					<li>{t("previewShell.checklist.notFound")}</li>
 					<li>{t("previewShell.checklist.changed")}</li>
 				</ul>

@@ -116,7 +116,7 @@ A new property of the look added to `SelectBaseProps` reaches every wrapper by i
 | `required` | `boolean` | `false` | Marks the field as required, with a red `*` |
 | `helperText` | `string` | — | A hint under the field |
 | `errorMessage` | `string \| string[]` | — | The text of an error; its presence is the error state |
-| `containerClassName` | `string` | — | Classes of the field's wrapper |
+| `containerClassName` | `string` | — | Classes of the field's wrapper, and the place of its width, such as `w-80` |
 
 `ui:` names a key of the kit's dictionary. Outside a parent `FormField`, the select wraps itself in one when it has a `label`, a `helperText`, an `errorMessage`, `required` or a `containerClassName`. Inside a `FormField`, it takes the id, the hint, the error and the disabled state from it.
 
@@ -164,7 +164,7 @@ The label of an option takes up to two lines, and its caption, `itemCaption`, on
 
 The search line filters **the loaded list**: there is no search on the server, and the component searches the items it is given.
 
-It matches the label and the second line at once: people search by a phone as often as by a name, and both lines are on the screen anyway.
+It matches the label and the second line at once: people search by a phone as often as by a name, and both lines are on the screen anyway. A number is found however it is grouped, in the line or in the query: `0671234567` finds `+380 67 123 4567`, and `1250` finds `1 250 ₴`.
 
 **It appears by the length of the list,** from the seventh item. `searchable` turns it on or off by force.
 

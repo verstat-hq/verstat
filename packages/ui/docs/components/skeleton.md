@@ -12,7 +12,7 @@ The places of what hasn't come yet, in its shape. A person sees what will be the
 |---|---|
 | The first reading of a table, a list or a preview | Nothing to make: `loading` of `Table` and `VirtualList`, `isLoading` of `PreviewShell` |
 | The first reading of a screen with a layout of its own | `Skeleton` in a `SkeletonGroup` |
-| Records that are read again | The records, and a line over them: `loading` of `Table` and `VirtualList`, `LoadingBar` elsewhere |
+| Records that are read again | The records, and a line over them: `loading` of `Table` and `VirtualList`, `isRefreshing` of `PreviewShell`, `LoadingBar` elsewhere |
 | A button that was pressed | `loading` of the button |
 | A long work, such as an export | A toast with `loading`: `node_modules/@verstat/ui/docs/components/toast.md` |
 

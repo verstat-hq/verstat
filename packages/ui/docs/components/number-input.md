@@ -1,6 +1,6 @@
 ---
 type: component
-description: NumberInput — a field of a whole or decimal number with the stepper buttons, the bounds min and max, the precision multipleOf, a prefix and a suffix, and the numeric keyboard of a phone; how it rounds and clamps the value. Read before you put a number, an amount or a quantity into a form.
+description: NumberInput — a field of a whole or decimal number with the stepper buttons, the bounds min and max, a prefix and a suffix, and the numeric keyboard of a phone; when it rounds a number, by multipleOf alone, and when it keeps what was typed. Read before you put a number, an amount or a quantity into a form.
 ---
 
 # NumberInput
@@ -10,7 +10,7 @@ A control for whole and decimal numbers, with the stepper buttons (`-` and `+`),
 - It takes every property of `FormFieldProps` — `label`, `required`, `helperText`, `errorMessage`, `fullWidth` and the others — and the other properties of `Input`, except `type`, `leadingIcon` and `trailingIcon`: the steppers, the prefix and the suffix take their places.
 - It sets `inputmode="decimal"`, which brings up the numeric keyboard of a phone.
 - The stepper buttons are disabled at `min` and `max`.
-- The precision, the multiple of the value: `multipleOf`, such as `0.01` for money or `0.00001` for an exact factor.
+- It rounds to `multipleOf`, such as `1` for whole numbers, `0.01` for money or `0.00001` for an exact factor, and without it keeps what was typed.
 - The keys `ArrowUp` and `ArrowDown` make a step.
 
 ## Examples
@@ -28,10 +28,11 @@ import { NumberInput } from "@verstat/ui";
   onChange={setAmount}
 />
 
-// 2. A quantity with the steppers (-/+)
+// 2. A quantity in whole numbers, with the steppers (-/+)
 <NumberInput
   label="Quantity"
   showSteppers
+  multipleOf={1}
   min={1}
   max={10}
   value={count}
@@ -56,8 +57,8 @@ import { NumberInput } from "@verstat/ui";
 | `onChange` | `(value: number \| null) => void` | — | Called when the value changes |
 | `min` | `number` | — | The smallest allowed value |
 | `max` | `number` | — | The largest allowed value |
-| `step` | `number` | `1` | The step of the stepper buttons and of the keys Arrow Up and Arrow Down |
-| `multipleOf` | `number` | — | The multiple, the precision of rounding (such as `0.01` or `0.00001`) |
+| `step` | `number` | `1` | The step of the stepper buttons and of the keys Arrow Up and Arrow Down. It rounds nothing |
+| `multipleOf` | `number` | — | What the value is rounded to: `1` for whole numbers, `0.01` for money. Without it, a number stays as typed |
 | `showSteppers` | `boolean` | `true` | Shows the stepper buttons (`-`/`+`) |
 | `allowNegative` | `boolean` | `true`, unless `min` is 0 or more | Allows negative numbers |
 | `prefixText` | `string` | — | The text of a prefix (such as `₴` or `$`) |
@@ -68,9 +69,12 @@ import { NumberInput } from "@verstat/ui";
 | `errorMessage` | `string \| string[]` | — | The text of an error; its presence is the state of error |
 | `disabled` | `boolean` | `false` | The disabled state |
 | `fullWidth` | `boolean` | `true` | Stretches to the full width |
+| `containerClassName` | `string` | — | Classes of the field's wrapper, and the place of its width, such as `w-80`. `className` goes to the field inside |
 
 ## The value
 
 - **While a number is typed**, `onChange` gets it as typed: a comma counts as a decimal point, an empty field and a lone minus give `null`, and a character that makes no number is not taken.
-- **When the field loses focus, and at a step**, the value is brought within `min` and `max` and rounded: to a multiple of `multipleOf`, or, without it, to the digits of `step` after the point. With the default step, 1, a decimal number becomes a whole one: a field of decimals sets `multipleOf` or a decimal `step`.
-- **The digits of a precision are counted by its value,** also when JavaScript writes it in the exponential form: `multipleOf={1.5e-7}` rounds to 8 digits after the point, as `0.00000015` has.
+- **When the field loses focus, and at a step**, the value is brought within `min` and `max`, and rounded to a multiple of `multipleOf`, if there is one.
+- **Without `multipleOf` nothing is rounded:** what a person typed stays, and `step` says only how far a button or an arrow goes. So **a field of whole numbers sets `multipleOf={1}`**, such as a number of pieces, and a field of money `multipleOf={0.01}`. Where a wrong number has to be refused rather than corrected, leave it out, and let the check of the form say so.
+- **A step adds no noise of binary fractions:** `0.1` and a step of `0.2` give `0.3`.
+- **The digits of a precision are counted by its value,** also when JavaScript writes it in the exponential form: `multipleOf={1.5e-7}` rounds to 8 digits after the point, as `0.00000015` has. The field shows such a number by its digits too.

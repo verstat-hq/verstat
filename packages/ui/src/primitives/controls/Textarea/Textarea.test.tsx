@@ -32,6 +32,15 @@ function describedByResolves(field: HTMLElement): boolean {
 	return ids.length > 0 && ids.every((id) => document.getElementById(id) !== null);
 }
 
+// It was dropped without a label, a hint or an error, so such a field couldn't be given a width.
+it("puts containerClassName around the field, without a label too", () => {
+	render(<Textarea containerClassName="w-80" aria-label="Нотатки" value="" onChange={() => {}} />);
+
+	const container = screen.getByLabelText("Нотатки").closest(".w-80");
+	expect(container).not.toBeNull();
+	expect(container?.classList.contains("w-full")).toBe(false);
+});
+
 describe("Textarea — the label and the description", () => {
 	it("without an explicit id, the field is found by its label", () => {
 		render(<Textarea label="Нотатки" value="" onChange={() => {}} />);

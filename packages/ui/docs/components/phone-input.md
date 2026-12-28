@@ -1,6 +1,6 @@
 ---
 type: component
-description: PhoneInput — a field of a phone number that holds only the national number, gives out E.164, formats the number as it is typed, and picks the country from every country of libphonenumber-js, named in the language of the interface, the product's countries first; with configurePhoneInput, where a product declares its countries, and the rules by which the field recognizes a country. Read before you put a phone number into a form, or set up the countries of a product.
+description: PhoneInput — a field of a phone number that holds only the national number, gives out E.164, formats the number as it is typed, and picks the country from every country of libphonenumber-js, named in the language of the interface, the product's countries first; with configurePhoneInput, where a product declares its countries, the rules by which the field recognizes a country, and formatPhone, which shows a number outside of the field. Read before you put a phone number into a form or show one, or set up the countries of a product.
 ---
 
 # PhoneInput
@@ -88,6 +88,20 @@ import { PhoneInput } from "@verstat/ui";
 
 A form that keeps the phone in E.164, as `zPhoneNumber` checks it, needs no conversion: the value of the model comes in as it is, and goes back the same.
 
+## Showing a number
+
+Outside of the field, in a preview, a card or a list, a number is shown by `formatPhone`, in the same groups as in the field:
+
+```tsx
+import { formatPhone } from "@verstat/ui";
+
+<a href={`tel:${client.phone}`}>{formatPhone(client.phone)}</a>  // +380 50 123 4567
+```
+
+- **It takes E.164,** the form the field gives out and `zPhoneNumber` checks. Anything else comes back as it is: a number without its calling code doesn't say its country, and a guess would show somebody else's number.
+- **It is a text for the eye.** A link `tel:`, a request and a comparison take the value itself.
+- **A search by a phone** has to find a number however it is grouped. `Select` does. In a search of your own look through both forms, the value and `formatPhone(value)`.
+
 ## Properties
 
 | Property | Type | Default | Meaning |
@@ -102,6 +116,7 @@ A form that keeps the phone in E.164, as `zPhoneNumber` checks it, needs no conv
 | `helperText` | `string` | — | A hint under the field |
 | `disabled` | `boolean` | `false` | The disabled state |
 | `fullWidth` | `boolean` | `true` | Stretches to the full width |
+| `containerClassName` | `string` | — | Classes of the field's wrapper, and the place of its width, such as `w-80`. `className` goes to the field inside |
 
 It takes the other properties of `Input`, except `type` and `leadingIcon`: the selector takes the place of the icon on the left. `CountryCode` is the type of the codes of `libphonenumber-js`, ISO 3166-1 alpha-2 in capitals, such as `"UA"`.
 

@@ -78,10 +78,10 @@ By the question you have, the component to take. How each of them works is in it
 | One of more, or of a list that grows | `Select`: from the seventh item it has a search |
 | Several of a few | `CheckboxGroup`; `SegmentedControl` with `multiple` for short ones, such as the days of a week |
 | Several of many | `Select` with `multiple` |
-| A number that is known | `NumberInput` |
+| A number that is known | `NumberInput`; a whole one, such as a number of pieces, with `multipleOf={1}` |
 | A number by eye, within bounds | `Slider`; a range of them, as in a filter, `RangeSlider` |
 | A date, a time, a period, a duration in hours and minutes | A picker: `node_modules/@verstat/ui/docs/pickers.md` |
-| A duration in days | `NumberInput`, or `DatePicker` for the day it ends |
+| A duration in days | `NumberInput` with `multipleOf={1}`, or `DatePicker` for the day it ends |
 
 **Tabs or segments.** Tabs change what is shown, segments choose a value.
 

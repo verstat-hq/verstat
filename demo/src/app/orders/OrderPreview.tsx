@@ -6,6 +6,7 @@ import {
 	Button,
 	Card,
 	cn,
+	formatPhone,
 	type PreviewAction,
 	PreviewSection,
 	PreviewShell,
@@ -115,6 +116,7 @@ export function OrderPreview(): React.ReactElement | null {
 				)
 			}
 			isLoading={records.isFirst}
+			isRefreshing={records.isAgain}
 			error={records.isFailed ? { message: t("failedOne") } : null}
 			onRetry={records.retry}
 			notFound={!order}
@@ -175,7 +177,7 @@ function Visit({ order }: { order: Order }): React.ReactElement {
 					</Line>
 					<Line icon={Phone}>
 						<a className="text-primary hover:underline" href={`tel:${person?.phone}`}>
-							{person?.phone}
+							{formatPhone(person?.phone ?? "")}
 						</a>
 					</Line>
 					<Line icon={Wrench}>{texts.master(master(order.masterId))}</Line>

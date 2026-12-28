@@ -348,6 +348,10 @@ const { formatPrice } = useMoneyFormatter();
 <span>{formatPrice(service.price)}</span>; // "800,00 ₴" in Ukrainian, with UAH
 ```
 
+## Phones
+
+`formatPhone` shows a number kept in E.164, in the same groups as `PhoneInput`: `+380501234567` as `+380 50 123 4567`. The document: `node_modules/@verstat/ui/docs/components/phone-input.md`.
+
 ## Reordering by a handle
 
 `useDragOrder` changes the order of rows by dragging a handle, without buttons of arrows: Pointer Events without a library, the same for a mouse and a finger. The order changes live, the caller learns it once, when the row is dropped; near the edge of a scrolled list the list scrolls itself, and from the keyboard the arrows move the row of a focused handle. The props of the handle carry `data-vaul-no-drag`, the mark that vaul, the library of `BottomSheet`, leaves alone: in a sheet, a drag by the handle moves the row and doesn't pull the sheet down, and the caller marks nothing itself.

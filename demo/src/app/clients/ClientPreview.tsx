@@ -2,6 +2,7 @@ import { useTranslation } from "@verstat/i18n";
 import {
 	cn,
 	EmptyState,
+	formatPhone,
 	type PreviewAction,
 	PreviewShell,
 	pressable,
@@ -59,6 +60,7 @@ export function ClientPreview(): React.ReactElement | null {
 			onExited={preview.onExited}
 			title={client ? texts.client(client) : ""}
 			isLoading={records.isFirst}
+			isRefreshing={records.isAgain}
 			error={records.isFailed ? { message: t("failedOne") } : null}
 			onRetry={records.retry}
 			notFound={!client}
@@ -139,7 +141,7 @@ function Contacts({ client }: { client: Client }): React.ReactElement {
 		.filter((order) => order.clientId === client.id && order.paid)
 		.reduce((sum, order) => sum + order.sum, 0);
 	const lines = [
-		[t("phone"), client.phone],
+		[t("phone"), formatPhone(client.phone)],
 		[t("address"), texts.address(client)],
 		[t("since"), formatDate(client.since, "fullDate")],
 		[t("spent"), texts.sum(spent)],

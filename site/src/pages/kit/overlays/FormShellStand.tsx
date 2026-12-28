@@ -278,7 +278,7 @@ export default function FormShellStand(): React.ReactElement {
 								<Input placeholder={t("formShell.create.namePlaceholder")} />
 							</FormField>
 							<FormField label={t("formShell.fields.price")} required>
-								<NumberInput placeholder="850" min={0} />
+								<NumberInput placeholder="850" multipleOf={0.01} min={0} />
 							</FormField>
 							<FormSection.FullWidth>
 								<FormField
@@ -292,7 +292,7 @@ export default function FormShellStand(): React.ReactElement {
 
 						<FormSection title={t("formShell.create.settings")} columns={2}>
 							<FormField label={t("formShell.create.duration")}>
-								<NumberInput placeholder="60" min={5} />
+								<NumberInput placeholder="60" multipleOf={1} min={5} />
 							</FormField>
 							<FormField label={t("formShell.create.visible")}>
 								<Switch />
@@ -329,7 +329,7 @@ export default function FormShellStand(): React.ReactElement {
 								<Input defaultValue={editForm.data?.name} />
 							</FormField>
 							<FormField label={t("formShell.fields.price")} required>
-								<NumberInput defaultValue={editForm.data?.price} min={0} />
+								<NumberInput defaultValue={editForm.data?.price} multipleOf={0.01} min={0} />
 							</FormField>
 							<FormSection.FullWidth>
 								<FormField label={t("formShell.fields.description")}>

@@ -60,7 +60,7 @@ import { Search, X } from "@verstat/ui/icons";
 | `clearable` | `boolean` | `false` | Shows the button that clears the field (a cross) when `value` isn't empty |
 | `fullWidth` | `boolean` | `true` | Stretches to the full width |
 | `disabled` | `boolean` | `false` | The disabled state |
-| `containerClassName` | `string` | — | The classes of the wrapper |
+| `containerClassName` | `string` | — | Classes of the field's wrapper, and the place of its width, such as `w-80`. `className` goes to the field inside |
 
 The button that clears the field gives the same `onChange`, with an empty string: there is no separate `onClear`. It is not shown on a disabled or read-only field.
 

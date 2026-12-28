@@ -500,6 +500,7 @@
 			"title": "What to check",
 			"overflow": "Raise the number of actions to 4 or more — the extra ones move into the “…” menu together with the destructive one.",
 			"destructive": "“Delete” is always in the menu, even when there is room in the row.",
+			"refreshing": "Switch the state to isRefreshing and open: a line runs at the top, and the content and the actions stay. With isLoading a skeleton takes their place.",
 			"notFound": "Switch the state: notFound is a separate view with no retry button.",
 			"changed": "changed() called from the content reaches whoever opened the preview — see the counter under the button."
 		}

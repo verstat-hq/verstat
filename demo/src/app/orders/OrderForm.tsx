@@ -6,6 +6,7 @@ import {
 	FormField,
 	FormSection,
 	FormShell,
+	formatPhone,
 	Input,
 	NumberInput,
 	PhoneInput,
@@ -138,7 +139,7 @@ function OpenForm({ open, onClose, onExited }: OpenFormProps): React.ReactElemen
 	const people = clients.map((client) => ({
 		value: client.id,
 		label: texts.client(client),
-		caption: `${client.phone} · ${texts.address(client)}`,
+		caption: `${formatPhone(client.phone)} · ${texts.address(client)}`,
 	}));
 	const crew = masters.map((master) => ({
 		value: master.id,
@@ -363,6 +364,7 @@ function OpenForm({ open, onClose, onExited }: OpenFormProps): React.ReactElemen
 				<FormSection title={t("section.money")} collapsible defaultOpen={false} columns={2}>
 					<NumberInput
 						label={t("deposit")}
+						multipleOf={1}
 						min={0}
 						step={100}
 						suffixText="₴"

@@ -122,6 +122,21 @@ export function formatNational(national: string, country: CountryCode, dialCode:
 		: national;
 }
 
+/**
+ * A number to be read, not entered: `"+380501234567"` → `"+380 50 123 4567"`. It is grouped as
+ * `PhoneInput` groups it, by the same formatter, so a number looks the same in the field and beside
+ * it.
+ *
+ * Only E.164 is formatted, the form `PhoneInput` gives out. Anything else comes back as it is: a
+ * number without its calling code doesn't tell the country, and a guess would show somebody else's
+ * number.
+ *
+ * For a link, `tel:`, and for a comparison take the value itself.
+ */
+export function formatPhone(value: string): string {
+	return /^\+\d+$/.test(value) ? new AsYouType().input(value) : value;
+}
+
 /** National digits → E.164. An empty number stays an empty string, not `"+380"` */
 export function toE164(national: string, dialCode: string): string {
 	return national ? `+${dialDigits(dialCode)}${national}` : "";

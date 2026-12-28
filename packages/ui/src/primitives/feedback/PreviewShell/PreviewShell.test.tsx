@@ -137,6 +137,58 @@ describe("PreviewShell — while there is no record to show", () => {
 	});
 });
 
+describe("PreviewShell — while the record is read again", () => {
+	const RECORD: Partial<React.ComponentProps<typeof PreviewShell>> = {
+		actions: [{ id: "edit", label: "Edit", onSelect: () => {} }],
+		children: <input aria-label="Comment" />,
+	};
+	const preview = (
+		props: Partial<React.ComponentProps<typeof PreviewShell>>,
+		layoutMode: LayoutMode,
+	) => (
+		<EnvironmentContext.Provider value={{ ...detectEnvironmentState(), layoutMode }}>
+			<ConfirmProvider>
+				<PreviewShell open onClose={() => {}} title="Record" {...RECORD} {...props}>
+					{RECORD.children}
+				</PreviewShell>
+			</ConfirmProvider>
+		</EnvironmentContext.Provider>
+	);
+	const line = () => screen.getByRole("dialog").querySelector("[data-loading-bar]");
+
+	it.each(["desktop", "mobile"] as const)(
+		"keeps what was typed in it, and its actions, under a line, on a %s",
+		(layoutMode) => {
+			const { rerender } = render(preview({}, layoutMode));
+			const field = screen.getByLabelText<HTMLInputElement>("Comment");
+			field.value = "Typed by a person";
+			expect(line()).toBeNull();
+
+			rerender(preview({ isRefreshing: true }, layoutMode));
+			expect(screen.getByLabelText("Comment")).toBe(field);
+			expect(screen.getByRole("button", { name: "Edit" })).toBeTruthy();
+			expect(line()).not.toBeNull();
+			expect(field.closest("[aria-busy=true]")).not.toBeNull();
+
+			rerender(preview({}, layoutMode));
+			expect(screen.getByLabelText<HTMLInputElement>("Comment").value).toBe("Typed by a person");
+			expect(line()).toBeNull();
+			expect(field.closest("[aria-busy]")).toBeNull();
+		},
+	);
+
+	// So that a preview passes the flag of its reading as it is, at the first reading too.
+	it.each([
+		["the skeleton", { isLoading: true }],
+		["an error", { error: { message: "The server doesn't answer" } }],
+		["a record that isn't found", { notFound: true }],
+	])("draws no line over %s", (_name, state) => {
+		render(preview({ ...state, isRefreshing: true }, "desktop"));
+
+		expect(line()).toBeNull();
+	});
+});
+
 describe("PreviewShell — the actions of the record", () => {
 	const REASON = "The work isn't finished";
 	const show = (actions: PreviewAction[], layoutMode: LayoutMode = "desktop") =>

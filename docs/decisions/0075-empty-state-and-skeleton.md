@@ -57,6 +57,8 @@ What others do was read first: Cloudscape, Carbon, Primer and Atlassian on empty
 
 They stay as they are, bright and pressed as before, and a line runs at the top, `LoadingBar`, after the same 200 ms. If the reading fails, a toast says so, and the records stay.
 
+`PreviewShell` does it by a property of its own, `isRefreshing`, and not by `isLoading`, as `Table` does by `loading`. A table has its rows, and by them knows whether there is something to keep. The shell of a preview knows neither the record nor its identifier: if it kept the content by itself, the next record, opened in the same shell, would stand under the former one's content. A key of the record in place of the two flags would tell them apart too, but the preview has to compare the identifiers anyway, for its title.
+
 ### The edge of a pinned column
 
 A hairline and a soft shade stand at the edge of a pinned column only while something lies under it. It adds to the look of the table that [0072](0072-look-of-the-kit.md) describes.
@@ -73,3 +75,4 @@ A hairline and a soft shade stand at the edge of a pinned column only while some
 ## History
 
 - 2026-12-26: made, by the sketch the maintainer approved, with the way a skeleton moves made a parameter, as they asked.
+- 2026-12-28: `isRefreshing` of `PreviewShell`. Until then a preview that read its record again, as the example of its document did after every change, put the skeleton in place of the content, and a form open in it vanished with what was typed.

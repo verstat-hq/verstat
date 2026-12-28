@@ -62,6 +62,7 @@ function OpenDialog({ part, open, onClose, onExited }: OpenDialogProps): React.R
 				</p>
 				<NumberInput
 					label={t("onShelf")}
+					multipleOf={1}
 					min={0}
 					max={99}
 					suffixText={t("piecesShort")}

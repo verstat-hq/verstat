@@ -9,6 +9,7 @@ import {
 	useFormField,
 } from "../FormField/index.js";
 import { NumberInput } from "../NumberInput/index.js";
+import { precisionOfStep } from "../NumberInput/number-precision.js";
 
 /* ================================
  * Types
@@ -199,6 +200,7 @@ const Slider = forwardRef<HTMLInputElement, SliderProps>(
 							min={min}
 							max={max}
 							step={step}
+							multipleOf={precisionOfStep(step)}
 							size={size}
 							disabled={effectiveDisabled}
 						/>

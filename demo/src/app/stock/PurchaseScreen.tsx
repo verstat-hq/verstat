@@ -127,6 +127,7 @@ export function PurchaseScreen(): React.ReactElement {
 										<div className="w-32">
 											<NumberInput
 												size="sm"
+												multipleOf={1}
 												min={1}
 												max={99}
 												aria-label={t("howMany", { name: texts.part(part) })}

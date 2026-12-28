@@ -26,7 +26,7 @@ const EMAIL_PLACEHOLDER = "name@example.com";
 function PriceField({ initial }: { initial: number | undefined }): React.ReactElement {
 	const [price, setPrice] = useState<number | null>(initial ?? null);
 
-	return <NumberInput value={price} onChange={setPrice} min={0} />;
+	return <NumberInput value={price} onChange={setPrice} multipleOf={0.01} min={0} />;
 }
 
 function FormSectionPreview({ props }: { props: Record<string, unknown> }): React.ReactElement {

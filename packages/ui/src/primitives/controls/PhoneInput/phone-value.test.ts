@@ -12,12 +12,46 @@ import {
 	caretAfterDigits,
 	digitsBeforeCaret,
 	formatNational,
+	formatPhone,
 	isCompleteNumber,
 	parsePhoneInput,
 	toE164,
 } from "./phone-value.js";
 
 const UA = "+380";
+
+describe("formatPhone — a number to be read", () => {
+	it.each([
+		["+380501234567", "+380 50 123 4567"],
+		["+77012345678", "+7 701 234 5678"],
+		["+12025550123", "+1 202 555 0123"],
+	])("%s → %s", (value, text) => {
+		expect(formatPhone(value)).toBe(text);
+	});
+
+	it.each([
+		["a number without its calling code", "0501234567"],
+		["one that is formatted already", "+380 (50) 123-45-67"],
+		["one with an extension", "+380501234567 ext. 12"],
+		["what is no number", "no phone"],
+		["an empty string", ""],
+	])("gives %s back as it is", (_name, value) => {
+		expect(formatPhone(value)).toBe(value);
+	});
+
+	// The field shows the calling code in its selector, and the rest in the input.
+	it("groups the number of every country as the field does", () => {
+		const different = getCountries().flatMap((country) => {
+			const number = getExampleNumber(country, examples);
+			if (!number) return [];
+			const dialCode = `+${getCountryCallingCode(country)}`;
+			const field = `${dialCode} ${formatNational(number.nationalNumber, country, dialCode)}`;
+			const text = formatPhone(number.number);
+			return text === field ? [] : [`${country}: ${text}, and in the field ${field}`];
+		});
+		expect(different).toEqual([]);
+	});
+});
 
 describe("parsePhoneInput — normalizing arbitrary input", () => {
 	// Every way of writing one number must collapse into one state.

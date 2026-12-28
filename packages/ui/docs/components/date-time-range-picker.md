@@ -64,7 +64,7 @@ A product turns the key into the dates of a query at the moment of the query, fr
 
 ## Properties
 
-It takes the properties of `FormField` — `label`, `helperText`, `errorMessage`, `required`, `disabled`, `fullWidth`, `containerClassName` and `id` — and wraps itself in `FormField` when it has a `label`, a `helperText`, an `errorMessage` or a `containerClassName`. `id` is the id of its field, so that a label of the form, `<label htmlFor>`, points at it; `fullWidth`, `true` by default, stretches the field and its container to the width around them; `containerClassName` goes to the container. In the variant `"inline"` there is no field, and the three don't act. A disabled picker doesn't open its panel and shows no cross.
+It takes the properties of `FormField` — `label`, `helperText`, `errorMessage`, `required`, `disabled`, `fullWidth`, `containerClassName` and `id` — and wraps itself in `FormField` when it has a `label`, a `helperText`, an `errorMessage` or a `containerClassName`. `id` is the id of its field, so that a label of the form, `<label htmlFor>`, points at it; `fullWidth`, `true` by default, stretches the field and its container to the width around them; `containerClassName` goes to the container, and the width with it, such as `w-80`. In the variant `"inline"` there is no field, and the three don't act. A disabled picker doesn't open its panel and shows no cross.
 
 | Property | Type | Default | Meaning |
 |---|---|---|---|
@@ -88,7 +88,7 @@ It takes the properties of `FormField` — `label`, `helperText`, `errorMessage`
 | `numberOfMonths` | `1 \| 2 \| "auto"` | `"auto"` | Months in the grid; `"auto"` gives two in the layout of a desktop and one in that of a phone |
 | `variant` | `"input" \| "inline"` | `"input"` | `"input"` is a field that opens the panel; `"inline"` is the bare panel, which gives out the value as soon as it is whole |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | The size of the field |
-| `className` | `string` | — | More classes of the field |
+| `className` | `string` | — | More classes of the field inside. Not its width: that is for `containerClassName`, or the icon stays at the old edge |
 
 `ui:` names a key of the kit's dictionary. The types: `DateTimeRange` is `[IsoDateTime, IsoDateTime]`; `DateTimeRangeValue` is `DateTimeRange | SemanticPeriod`; the properties are `DateTimeRangePickerDatesProps` without `periods` and `DateTimeRangePickerPeriodsProps` with them, `DateTimeRangePickerProps` either.
 

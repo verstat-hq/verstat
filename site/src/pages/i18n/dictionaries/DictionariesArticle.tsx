@@ -116,6 +116,7 @@ export default function DictionariesArticle(): React.ReactElement {
 				>
 					<NumberInput
 						label={t("dictionaries.plural.count")}
+						multipleOf={1}
 						min={0}
 						value={count}
 						onChange={(next) => setCount(next ?? 0)}

@@ -1,5 +1,5 @@
 import { useTranslation } from "@verstat/i18n";
-import { PhoneInput, type PhoneInputMeta } from "@verstat/ui";
+import { formatPhone, PhoneInput, type PhoneInputMeta } from "@verstat/ui";
 import { useMemo, useState } from "react";
 import { ComponentShowcase, type ShowcaseControl } from "../../../showcase/ComponentShowcase";
 import { StandHeader } from "../../../showcase/StandHeader";
@@ -117,6 +117,7 @@ export default function PhoneInputStand(): React.ReactElement {
 				renderPreview={(props) => <PhoneInputPreview props={props} onMetaChange={setPhoneState} />}
 				renderValue={() => ({
 					value: phoneState.val,
+					"formatPhone(value)": formatPhone(phoneState.val),
 					isValid: phoneState.meta.isValid,
 					country: phoneState.meta.country,
 				})}

@@ -12,38 +12,7 @@ import { pressable } from "../../../press/index.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
 import { Input, type InputProps } from "../Input/index.js";
-
-/* ================================
- * Helpers of precision
- * ================================ */
-
-/**
- * Counts the digits of a number after the decimal point. JavaScript writes a very small or a very
- * large number in the exponential form, and its digits are those of the mantissa moved by the
- * exponent: `1.5e-7` has 8, and `1.5e+21` none.
- */
-function getDecimalsCount(num: number): number {
-	if (!Number.isFinite(num)) return 0;
-	const [mantissa = "", exponent = "0"] = num.toString().split("e");
-	const [, fraction = ""] = mantissa.split(".");
-	return Math.max(0, fraction.length - Number.parseInt(exponent, 10));
-}
-
-/**
- * Rounds a number to a multiple of `multipleOf` and to the given number of digits.
- */
-function roundToMultiple(val: number, step: number, multipleOf?: number): number {
-	const precisionFactor = multipleOf ?? step;
-	const decimals = getDecimalsCount(precisionFactor);
-
-	if (multipleOf && multipleOf > 0) {
-		const stepsCount = Math.round(val / multipleOf);
-		const rounded = stepsCount * multipleOf;
-		return Number.parseFloat(rounded.toFixed(decimals));
-	}
-
-	return Number.parseFloat(val.toFixed(decimals));
-}
+import { addStep, roundToMultiple, toText } from "./number-precision.js";
 
 /* ================================
  * Types
@@ -63,10 +32,16 @@ export interface NumberInputProps
 	/** The largest allowed value */
 	max?: number;
 
-	/** The step of the stepper buttons and of the Arrow Up and Arrow Down keys (1 by default) */
+	/**
+	 * The step of the stepper buttons and of the Arrow Up and Arrow Down keys (1 by default). It
+	 * rounds nothing: a typed number is rounded by `multipleOf` alone.
+	 */
 	step?: number;
 
-	/** The precision, the multiple of the value (such as 0.01 or 0.00001) */
+	/**
+	 * What the value is rounded to when the field loses focus and at a step: `1` for whole numbers,
+	 * `0.01` for money. Without it, a number stays as it was typed.
+	 */
 	multipleOf?: number;
 
 	/** Show the stepper buttons (-) and (+) on the sides of the field (true by default) */
@@ -108,12 +83,12 @@ const AFFIX_TEXT: Record<ControlSize, string> = {
 
 /**
  * NumberInput — a control for entering whole and decimal numbers.
- * Supports the stepper buttons (-/+), the bounds min/max, the precision multipleOf,
+ * Supports the stepper buttons (-/+), the bounds min/max, rounding to multipleOf,
  * the numeric keyboard of phones (inputmode="decimal") and a prefix and a suffix.
  *
  * @example
  * <NumberInput label="Price" prefixText="₴" step={50} multipleOf={0.01} value={price} onChange={setPrice} />
- * <NumberInput label="Quantity" min={1} max={10} value={count} onChange={setCount} />
+ * <NumberInput label="Quantity" multipleOf={1} min={1} max={10} value={count} onChange={setCount} />
  */
 export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 	(
@@ -141,7 +116,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 		const { t } = useTranslation("ui");
 		// A local state of the string, for the intermediate input of the user (such as "-" or "1.")
 		const [inputValue, setInputValue] = useState<string>(() =>
-			value !== undefined && value !== null ? String(value) : "",
+			value !== undefined && value !== null ? toText(value) : "",
 		);
 
 		// Follow the prop value when it changes from outside
@@ -150,7 +125,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 				setInputValue((prev) => {
 					const numValue = Number.parseFloat(prev.replace(",", "."));
 					if (Number.isNaN(numValue) || numValue !== value) {
-						return String(value);
+						return toText(value);
 					}
 					return prev;
 				});
@@ -160,13 +135,14 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 		}, [value]);
 
 		/* --------------------------------
-		 * Keeping within min/max
+		 * Keeping within min/max, and rounding to multipleOf
 		 * -------------------------------- */
-		const clampValue = (val: number): number => {
-			let clamped = val;
-			if (min !== undefined && clamped < min) clamped = min;
-			if (max !== undefined && clamped > max) clamped = max;
-			return roundToMultiple(clamped, step, multipleOf);
+		const settle = (val: number): number => {
+			let settled = val;
+			if (min !== undefined && settled < min) settled = min;
+			if (max !== undefined && settled > max) settled = max;
+			// Not by `step`: 10.4 typed by a person into a field with the default step was silently 10.
+			return multipleOf && multipleOf > 0 ? roundToMultiple(settled, multipleOf) : settled;
 		};
 
 		/* --------------------------------
@@ -180,10 +156,9 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 					? value
 					: Number.parseFloat(inputValue.replace(",", ".")) || 0;
 
-			const delta = step * deltaMultiplier;
-			const nextNum = clampValue(currentNum + delta);
+			const nextNum = settle(addStep(currentNum, step * deltaMultiplier));
 
-			setInputValue(String(nextNum));
+			setInputValue(toText(nextNum));
 			onChange?.(nextNum);
 		};
 
@@ -233,9 +208,9 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 				setInputValue("");
 				onChange?.(null);
 			} else {
-				const clamped = clampValue(parsed);
-				setInputValue(String(clamped));
-				onChange?.(clamped);
+				const settled = settle(parsed);
+				setInputValue(toText(settled));
+				onChange?.(settled);
 			}
 		};
 

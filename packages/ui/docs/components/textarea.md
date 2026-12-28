@@ -15,7 +15,7 @@ description: Textarea, also AutoResizeTextarea — a field of text of many lines
   - `maxRows`, 6 by default, is its largest height in rows; past it, the field scrolls.
 - **The keyboard of a phone:** `enterKeyHint="enter"` keeps the key of a new line (Enter, Return) on a virtual keyboard instead of a button of sending.
 - **The counter of characters:** shown when `maxLength` is set, or with `showCharacterCount`. In a controlled field it counts the length of `value`, in an uncontrolled one the typed text.
-- **FormField:** it takes `label`, `required`, `helperText` and `errorMessage`, and wraps itself in `FormField` when one of them is set and it doesn't stand inside a parent `FormField`.
+- **FormField:** it takes `label`, `required`, `helperText`, `errorMessage` and `containerClassName`, and wraps itself in `FormField` when one of them is set and it doesn't stand inside a parent `FormField`.
 - **The button that clears it, `clearable`:** in the top right corner, as the text has many lines and a cross on the first one would go out of sight. It is shown when `value` isn't empty, and gives the ordinary `onChange` with an empty string.
 
 ## Examples
@@ -72,5 +72,6 @@ import { Textarea } from "@verstat/ui";
 | `helperText` | `string` | — | A hint under the field |
 | `disabled` | `boolean` | `false` | The disabled state |
 | `fullWidth` | `boolean` | `true` | Takes the full width |
+| `containerClassName` | `string` | — | Classes of the field's wrapper, and the place of its width, such as `w-80`. `className` goes to the field inside |
 
 It takes the other standard attributes of `<textarea>`. `textareaVariants`, the classes of the field made by `cva`, is exported as well.

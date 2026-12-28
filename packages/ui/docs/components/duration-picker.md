@@ -39,7 +39,7 @@ export function DurationField() {
 
 ## Properties
 
-It takes the properties of `FormField` — `label`, `helperText`, `errorMessage`, `required`, `disabled`, `fullWidth`, `containerClassName` and `id` — and wraps itself in `FormField` when it has a `label`, a `helperText`, an `errorMessage` or a `containerClassName`. `id` is the id of its field, so that a label of the form, `<label htmlFor>`, points at it; `fullWidth`, `true` by default, stretches the field and its container to the width around them; `containerClassName` goes to the container.
+It takes the properties of `FormField` — `label`, `helperText`, `errorMessage`, `required`, `disabled`, `fullWidth`, `containerClassName` and `id` — and wraps itself in `FormField` when it has a `label`, a `helperText`, an `errorMessage` or a `containerClassName`. `id` is the id of its field, so that a label of the form, `<label htmlFor>`, points at it; `fullWidth`, `true` by default, stretches the field and its container to the width around them; `containerClassName` goes to the container, and the width with it, such as `w-80`.
 
 | Property | Type | Default | Meaning |
 |---|---|---|---|
@@ -52,7 +52,7 @@ It takes the properties of `FormField` — `label`, `helperText`, `errorMessage`
 | `clearable` | `boolean` | `false` | A cross in the field, while there is a value and the field isn't disabled, that clears it to `null` |
 | `placeholder` | `string` | `ui:durationPicker.placeholder` | The text of the empty field |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | The size of the field |
-| `className` | `string` | — | More classes of the field |
+| `className` | `string` | — | More classes of the field inside. Not its width: that is for `containerClassName`, or the icon stays at the old edge |
 
 `ui:` names a key of the kit's dictionary. The title of the panel is `ui:durationPicker.placeholder` too.
 

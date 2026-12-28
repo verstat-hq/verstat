@@ -23,6 +23,7 @@ import { BottomSheet } from "../../feedback/BottomSheet/index.js";
 import { MenuRow } from "../../menu/MenuRow.js";
 import { MenuSearch } from "../../menu/MenuSearch.js";
 import { MENU_PANEL, MENU_ROWS } from "../../menu/menu-variants.js";
+import { matchesQuery } from "./matches-query.js";
 
 /* ================================
  * Types
@@ -317,19 +318,15 @@ function Select<
 	/**
 	 * The filtered list. It matches the label and the second line: people search by a phone
 	 * as often as by a name, and both lines are on the screen already.
-	 *
-	 * Case is folded with `toLocaleLowerCase`: in some languages, such as Turkish, it folds
-	 * differently from English, and `toLowerCase` silently misses.
 	 */
 	const visibleItems = useMemo(() => {
-		const query = search.trim().toLocaleLowerCase();
-		if (!query || !showSearch) return items;
+		if (!search.trim() || !showSearch) return items;
 
-		return items.filter((item) => {
-			const label = String(item[itemLabel] ?? "").toLocaleLowerCase();
-			const caption = itemCaption ? String(item[itemCaption] ?? "").toLocaleLowerCase() : "";
-			return label.includes(query) || caption.includes(query);
-		});
+		return items.filter(
+			(item) =>
+				matchesQuery(String(item[itemLabel] ?? ""), search) ||
+				(itemCaption !== undefined && matchesQuery(String(item[itemCaption] ?? ""), search)),
+		);
 	}, [items, search, showSearch, itemLabel, itemCaption]);
 
 	const virtualizer = useVirtualizer({
