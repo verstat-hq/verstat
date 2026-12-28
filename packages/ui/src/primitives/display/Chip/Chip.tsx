@@ -37,6 +37,9 @@ export type ChipProps = ChipRemovableProps | ChipPlainProps;
  * caller opens what edits the value. The second is the cross: remove the value
  * entirely. What comes of either, the chip doesn't know.
  *
+ * **The value never goes away.** A chip is no wider than its row; when it doesn't fit, the label and
+ * the value are cut together, and the shorter of the two stays whole.
+ *
  * **`ref` and the native props go to the first button,** not to the root: so the
  * chip can be given as the trigger of a popup panel — a press on the value opens
  * it, and the cross doesn't touch the panel.
@@ -59,13 +62,16 @@ export const Chip = forwardRef<HTMLButtonElement, ChipProps>(
 					type="button"
 					{...pressable("item")}
 					className={cn(
-						"inline-flex h-full min-w-0 items-center gap-1.5 pl-2.5 text-caption",
+						"inline-grid h-full min-w-0 items-center gap-1.5 pl-2.5 text-caption",
+						// The label and the value divide a room that is short: each takes what it needs up to a half,
+						// and what one leaves goes to the other. In a flex line a short value would shrink to nothing.
+						"grid-cols-[minmax(0,max-content)_minmax(0,max-content)]",
 						onRemove ? "pr-0.5" : "pr-2.5",
 						radius,
 					)}
 					{...props}
 				>
-					<span className="shrink-0 text-on-surface-variant">{label}:</span>
+					<span className="truncate text-on-surface-variant">{label}:</span>
 					<span className="truncate font-semibold">{value}</span>
 				</button>
 

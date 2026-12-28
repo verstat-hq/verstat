@@ -79,6 +79,10 @@ The third. The reasons of `Table` and `VirtualList` are in [0054](0054-table-and
 
 - **`⋯` of a row is called by its row** (2026-12-28), "Actions: R-1024", by the `label` that `rowMenu` gives for the menu anyway. So the table asks for the menu of every row it draws, and not only of the one that is open; the alternative was one more prop with the same words.
 
+### A chip
+
+- **The label and the value of a `Chip` divide a room that is short** (2026-12-28), by two columns of a grid, `minmax(0, max-content)`. In a line of flex the label kept its width, and the whole shortage fell on the value: a filter "Archived: No" was shown as "Archived:", on a page of 1024 px. The other way round a long value would push the label out. The grid gives each a half, and what one leaves goes to the other, with no numbers to choose.
+
 ### The calendar and the shell
 
 - **The caption of `CalendarGrid` opens the years too,** since a date of birth in 1990 took 36 presses of an arrow. **The edges are properties,** as a matcher of disabled days can't tell where the range ends.
@@ -101,3 +105,4 @@ The third. The reasons of `Table` and `VirtualList` are in [0054](0054-table-and
 - 2026-12-28: the height of a panel, the sheet that goes back, the empty fields, the button beside a select, the long group, `ValueList` and the name of `⋯`, from the review of the forms and the collections with the maintainer.
 - 2026-12-28: `formatPhone`, the search of a number, the rounding of `NumberInput` and the width of a field, at the requests of a project on the kit, on the maintainer's word.
 - 2026-12-28: a panel open in a window, after the kit was tried on projects with a lock file of an earlier version.
+- 2026-12-28: the label and the value of a chip, after a value was lost on a page of a project.

@@ -70,6 +70,15 @@ describe("Chip", () => {
 		expect(probe).toBeTypeOf("function");
 	});
 
+	it("the label gives way too: a short value isn't squeezed out of a narrow chip", () => {
+		render(<Chip label="В архіві" value="Ні" />);
+
+		const [label, value] = Array.from(screen.getByRole("button").children);
+		expect(label?.className).toContain("truncate");
+		expect(value?.className).toContain("truncate");
+		expect(screen.getByRole("button").className).toContain("inline-grid");
+	});
+
 	it("the shape: a plate by default, a pill on request", () => {
 		const { rerender } = render(<Chip label="Статус" value="Новий" />);
 		expect(screen.getByRole("button").parentElement?.className).toContain("rounded-compact");

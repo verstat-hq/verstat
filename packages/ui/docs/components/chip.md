@@ -47,8 +47,8 @@ import { Chip, Popover } from "@verstat/ui";
 
 | Property | Type | Default | Meaning |
 |---|---|---|---|
-| `label` | `string` | — | What it is: the name of a filter, a field, a property. Shown muted, with a colon |
-| `value` | `string` | — | The value. Shown in bold; when it doesn't fit, it is cut with an ellipsis |
+| `label` | `string` | — | What it is: the name of a filter, a field, a property. Shown muted, with a colon; cut with an ellipsis together with a long value |
+| `value` | `string` | — | The value. Shown in bold; when it doesn't fit, it is cut with an ellipsis, but never goes away |
 | `shape` | `"compact" \| "pill"` | `"compact"` | A plate with the rounding of a small element, or a pill |
 | `onRemove` | `() => void` | — | The cross was pressed. When it is given, the chip has a cross |
 | `removeLabel` | `string` | — | The accessible name of the cross. **Required together with `onRemove`**: the type checks it |
@@ -68,6 +68,7 @@ The other props are the native attributes of the `<div>`, and `ref` leads to it.
 
 - **A chip has two buttons, for two actions:** a press on the value opens what edits it, and the cross removes the value entirely. What comes of either is the caller's.
 - **`ref` and the native props go to the button with the value, not to the root,** so that a chip can be the trigger of a panel.
+- **A chip is no wider than its row, and its value is always seen.** In a narrow row the label and the value divide the room: each has up to a half, and what one doesn't need goes to the other, so a short value such as "No" stays whole beside a long label.
 - **The row doesn't wrap, it scrolls sideways,** by the wheel of a mouse too. It has one height whatever the number of chips, and the chips fade at an edge beyond which something is hidden.
 - **The cross is pressed in an area of 44 px,** though it looks small.
 
