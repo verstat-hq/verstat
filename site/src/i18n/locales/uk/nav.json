@@ -9,6 +9,8 @@
 		"server": "Сервер",
 		"auth": "Вхід",
 		"forms": "Форми",
+		"dataset": "Записи",
+		"collection": "Колекція",
 		"kit": "Компоненти"
 	},
 	"module": {
@@ -60,6 +62,17 @@
 			"fields": "Поля",
 			"selects": "Пов'язані записи",
 			"values": "Показ значень"
+		},
+		"dataset": {
+			"projection": "Проєкція",
+			"globalFilters": "Що читається",
+			"localFilters": "Фільтри",
+			"ordering": "Порядок і підсумки"
+		},
+		"collection": {
+			"live": "Наживо",
+			"component": "Компонент",
+			"states": "Без записів"
 		},
 		"kit": {
 			"foundations": "Основа",

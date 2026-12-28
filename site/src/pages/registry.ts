@@ -4,9 +4,16 @@ import { page as apiClientServer } from "./api-client/server";
 import { page as authScreens } from "./auth/screens";
 import { page as authServer } from "./auth/server";
 import { page as authSession } from "./auth/session";
+import { page as collectionComponent } from "./collection/component";
+import { page as collectionLive } from "./collection/live";
+import { page as collectionStates } from "./collection/states";
 import { page as contractErrors } from "./contract/errors";
 import { page as contractModel } from "./contract/model";
 import { page as contractSync } from "./contract/sync";
+import { page as datasetGlobalFilters } from "./dataset/global-filters";
+import { page as datasetLocalFilters } from "./dataset/local-filters";
+import { page as datasetOrdering } from "./dataset/ordering";
+import { page as datasetProjection } from "./dataset/projection";
 import { page as formsFields } from "./forms/fields";
 import { page as formsForm } from "./forms/form";
 import { page as formsSelects } from "./forms/selects";
@@ -89,6 +96,17 @@ export const TEXT_PAGES: Readonly<Record<string, Readonly<Record<string, Page>>>
 		fields: formsFields,
 		selects: formsSelects,
 		values: formsValues,
+	},
+	dataset: {
+		projection: datasetProjection,
+		"global-filters": datasetGlobalFilters,
+		"local-filters": datasetLocalFilters,
+		ordering: datasetOrdering,
+	},
+	collection: {
+		live: collectionLive,
+		component: collectionComponent,
+		states: collectionStates,
 	},
 };
 

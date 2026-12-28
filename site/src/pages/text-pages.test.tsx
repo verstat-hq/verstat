@@ -38,8 +38,8 @@ describe("the pages of text open", () => {
 			await openPage(path, language);
 
 			expectClean();
-			// A page of text is an article of sections, not a lone title.
-			if (!document.querySelector("[data-pending]")) {
+			// A page of text is an article of sections, not a lone title; a live screen is no article.
+			if (!document.querySelector("[data-pending], [data-live]")) {
 				expect(document.querySelectorAll("main article section").length).toBeGreaterThanOrEqual(2);
 			}
 		});

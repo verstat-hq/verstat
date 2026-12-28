@@ -1,0 +1,40 @@
+{
+	"fields": {
+		"number": "Number",
+		"device": "Device",
+		"customer": "Customer",
+		"workers": "Workers",
+		"status": "Status",
+		"isWarranty": "Warranty",
+		"receivedAt": "Received",
+		"price": "Price"
+	},
+	"statuses": {
+		"new": "New",
+		"inProgress": "In progress",
+		"ready": "Ready",
+		"returned": "Returned"
+	},
+	"empties": {
+		"customer": "No customer",
+		"workers": "Nobody yet"
+	},
+	"preview": {
+		"about": "The repair",
+		"jobs": "What was done"
+	},
+	"sort": {
+		"newest": "Newest first",
+		"oldest": "Oldest first",
+		"largest": "Largest first",
+		"smallest": "Smallest first",
+		"az": "A → Z",
+		"za": "Z → A"
+	},
+	"yes": "Yes",
+	"no": "No",
+	"notSpecified": "Not specified",
+	"search": "Search by a number, a device or a customer",
+	"total_one": "{{count}} repair for {{sum}}",
+	"total_other": "{{count}} repairs for {{sum}}"
+}

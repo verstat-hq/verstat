@@ -32,7 +32,8 @@ An application of its own, on the shell of the kit, with no backend: the stands 
 2. Give it its label in `src/i18n/locales/<language>/nav.json`, in every language.
 3. Write the page in the directory of its module, and point its `index.ts` to it.
 4. Write its texts in the namespace of its module, in every language: the keys in camelCase, a name from code in backticks, which the page shows in a monospace font. The rules and the reasons stay in the documents of the framework; a page says how a part is used, next to a live example.
-5. Run the tests of the site: every page opens in both languages with no raw key of a dictionary and no error.
+5. A page that is a whole screen and not an article, as the live collection is, has `data-live` at its root: the tests ask no sections of it.
+6. Run the tests of the site: every page opens in both languages with no raw key of a dictionary and no error.
 
 ## A build of a version
 

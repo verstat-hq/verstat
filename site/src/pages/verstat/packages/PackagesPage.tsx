@@ -25,6 +25,8 @@ const PACKAGES = (
 		{ name: "server", key: "server", dev: false, page: "/server/layers" },
 		{ name: "auth", key: "auth", dev: false, page: "/auth/screens" },
 		{ name: "forms", key: "forms", dev: false, page: "/forms/form" },
+		{ name: "dataset", key: "dataset", dev: false, page: "/dataset/projection" },
+		{ name: "collection", key: "collection", dev: false, page: "/collection/live" },
 	] as const
 ).filter((pkg) => isShown(pkg.name));
 

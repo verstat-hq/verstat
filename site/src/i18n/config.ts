@@ -1,4 +1,6 @@
 import { AUTH_NAMESPACE, authLocales } from "@verstat/auth/screens";
+import { COLLECTION_NAMESPACE, collectionLocales } from "@verstat/collection";
+import { DATASET_NAMESPACE, datasetLocales } from "@verstat/dataset";
 import { FORMS_NAMESPACE, formsLocales } from "@verstat/forms";
 import { AppLanguage, setupI18n } from "@verstat/i18n";
 import { brandStorageKey, uiLocales } from "@verstat/ui";
@@ -8,10 +10,18 @@ import enApiClientServer from "./locales/en/apiClientServer.json";
 import enAuthScreens from "./locales/en/authScreens.json";
 import enAuthServer from "./locales/en/authServer.json";
 import enAuthSession from "./locales/en/authSession.json";
+import enCollectionComponent from "./locales/en/collectionComponent.json";
+import enCollectionLive from "./locales/en/collectionLive.json";
+import enCollectionStates from "./locales/en/collectionStates.json";
 import enCommon from "./locales/en/common.json";
 import enContractErrors from "./locales/en/contractErrors.json";
 import enContractModel from "./locales/en/contractModel.json";
 import enContractSync from "./locales/en/contractSync.json";
+import enDatasetGlobal from "./locales/en/datasetGlobal.json";
+import enDatasetLocal from "./locales/en/datasetLocal.json";
+import enDatasetOrdering from "./locales/en/datasetOrdering.json";
+import enDatasetProjection from "./locales/en/datasetProjection.json";
+import enDatasetRepairs from "./locales/en/datasetRepairs.json";
 import enFormsFields from "./locales/en/formsFields.json";
 import enFormsForm from "./locales/en/formsForm.json";
 import enFormsSelects from "./locales/en/formsSelects.json";
@@ -48,10 +58,18 @@ import ukApiClientServer from "./locales/uk/apiClientServer.json";
 import ukAuthScreens from "./locales/uk/authScreens.json";
 import ukAuthServer from "./locales/uk/authServer.json";
 import ukAuthSession from "./locales/uk/authSession.json";
+import ukCollectionComponent from "./locales/uk/collectionComponent.json";
+import ukCollectionLive from "./locales/uk/collectionLive.json";
+import ukCollectionStates from "./locales/uk/collectionStates.json";
 import ukCommon from "./locales/uk/common.json";
 import ukContractErrors from "./locales/uk/contractErrors.json";
 import ukContractModel from "./locales/uk/contractModel.json";
 import ukContractSync from "./locales/uk/contractSync.json";
+import ukDatasetGlobal from "./locales/uk/datasetGlobal.json";
+import ukDatasetLocal from "./locales/uk/datasetLocal.json";
+import ukDatasetOrdering from "./locales/uk/datasetOrdering.json";
+import ukDatasetProjection from "./locales/uk/datasetProjection.json";
+import ukDatasetRepairs from "./locales/uk/datasetRepairs.json";
 import ukFormsFields from "./locales/uk/formsFields.json";
 import ukFormsForm from "./locales/uk/formsForm.json";
 import ukFormsSelects from "./locales/uk/formsSelects.json";
@@ -103,6 +121,8 @@ export const resources = {
 	ui: uiLocales,
 	[AUTH_NAMESPACE]: authLocales,
 	[FORMS_NAMESPACE]: formsLocales,
+	[DATASET_NAMESPACE]: datasetLocales,
+	[COLLECTION_NAMESPACE]: collectionLocales,
 	common: { en: enCommon, uk: ukCommon },
 	nav: { en: enNav, uk: ukNav },
 	shell: { en: enShell, uk: ukShell },
@@ -138,6 +158,14 @@ export const resources = {
 	formsFields: { en: enFormsFields, uk: ukFormsFields },
 	formsSelects: { en: enFormsSelects, uk: ukFormsSelects },
 	formsValues: { en: enFormsValues, uk: ukFormsValues },
+	datasetRepairs: { en: enDatasetRepairs, uk: ukDatasetRepairs },
+	datasetProjection: { en: enDatasetProjection, uk: ukDatasetProjection },
+	datasetGlobal: { en: enDatasetGlobal, uk: ukDatasetGlobal },
+	datasetLocal: { en: enDatasetLocal, uk: ukDatasetLocal },
+	datasetOrdering: { en: enDatasetOrdering, uk: ukDatasetOrdering },
+	collectionLive: { en: enCollectionLive, uk: ukCollectionLive },
+	collectionComponent: { en: enCollectionComponent, uk: ukCollectionComponent },
+	collectionStates: { en: enCollectionStates, uk: ukCollectionStates },
 	kitFoundations: { en: enKitFoundations, uk: ukKitFoundations },
 	kitInput: { en: enKitInput, uk: ukKitInput },
 	kitDates: { en: enKitDates, uk: ukKitDates },

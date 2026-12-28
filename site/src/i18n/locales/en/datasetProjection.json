@@ -1,0 +1,44 @@
+{
+	"projection": {
+		"title": "The projection",
+		"lead": "`@verstat/dataset` prepares records to be shown: joins them, filters, sorts, groups and totals. It begins with a projection, which says once what an item of the screen is made of. A table, a board and a file take the same one.",
+		"see": {
+			"title": "What to look at",
+			"customer": "The record holds `customerId`, and the item has `customer` with a name and a phone: only what the screen needs, and not the whole record.",
+			"workers": "The workers are gathered from the jobs, each of them once.",
+			"price": "The prices in the record are texts, as money always is. In the item `price` is a number, so it can be sorted and totalled.",
+			"empty": "A repair that came without a name has `null` for a customer, and a repair that nobody has taken an empty list of workers. Both are values too: a filter offers them."
+		},
+		"live": {
+			"title": "Live",
+			"lead": "The last four repairs of a made-up workshop. Its server lives in this page.",
+			"record": "What came from the server",
+			"item": "What the projection made of it"
+		},
+		"write": {
+			"title": "What a project writes",
+			"projection": "The projection names the collections it joins with, the fields it takes from the model, and those it derives:",
+			"after": "`useProjection` builds the items out of the hooks of the entities, and waits until every collection has come: a list half joined can't be told from one with no links. A failure inside of `compute` is shown as a failure, with the name of the field and the record."
+		},
+		"fields": {
+			"title": "What a field can do",
+			"lead": "The description of the fields says it, one line for each. The search, the filters, the sorting, the groups and the columns of a table all read it:",
+			"owner": "It belongs to whoever shows the records: the search of a table need not be the search of a board.",
+			"labels": "It holds no labels, since it is a constant and knows no translations. The component gives them, and one left out doesn't compile.",
+			"checked": "A field that the item doesn't have, or a factory that doesn't suit the value, doesn't compile either."
+		},
+		"memory": {
+			"title": "Everything read is in the browser",
+			"lead": "The filters, the sorting and the groups work over what was read, without a request. That is why the number beside an option is exact, and a choice is answered at once.",
+			"size": "A server that pages, sorts or filters by itself isn't supported, and that is a decision: a page of 50 records knows neither the numbers nor the totals. What holds a set back is a global filter, such as a period. A set that can't be narrowed to some tens of thousands of records needs a screen of its own."
+		},
+		"next": {
+			"title": "Next",
+			"global": "Filters of what is read",
+			"local": "Filters over what was read",
+			"collection": "A whole collection at work",
+			"document": "The document of the projection",
+			"fields": "The document of the fields: every factory and every option"
+		}
+	}
+}

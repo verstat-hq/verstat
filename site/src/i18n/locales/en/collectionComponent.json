@@ -1,0 +1,35 @@
+{
+	"component": {
+		"title": "A component of a collection",
+		"lead": "`@verstat/collection` shows the records of an entity as a table on a wide screen and a list of cards on a phone. A component says only what is its own: what an item is made of, what its fields can do, and what to read.",
+		"write": {
+			"title": "What a project writes",
+			"projection": "The projection of the entity: it is on the page “Projection” of “Records”.",
+			"fields": "The description of the fields, there too. Every described field is a column of the table and a line of a card, in the order of the description.",
+			"filters": "What is read, a period first of all:",
+			"component": "And the component, the one at work on the page “Live”:",
+			"loadData": "`loadData` is every reading of the screen. Name the lookups there too, or a customer added on the way is shown without a name."
+		},
+		"values": {
+			"title": "How a value is shown",
+			"lead": "By the type of the field: a number with the separators of the language, a moment in the zone of the application, a link by its label. What the type doesn't tell, such as a currency or a badge, is said by `cells`. A text made by `format` goes into the totals too:",
+			"card": "On a phone a record is a card of labels and values. When it reads better otherwise, the collection has a card of its own, with its height known beforehand:"
+		},
+		"needs": {
+			"title": "What it needs",
+			"root": "One provider at the root of the application, with the previews, the selects and the address:",
+			"styles": "Two lines in the CSS of the product, after the kit:",
+			"words": "The dictionaries `dataset` and `collection` in `setupI18n`, beside `ui`.",
+			"shell": "The height: inside of `AppShell` a collection takes it by itself, and a wrapper around it has to pass it on.",
+			"owner": "The key of the owner, `DataKeyProvider` of `@verstat/api-client`, in an application where a person goes from one company to another. Without it the records of the new one are never read."
+		},
+		"next": {
+			"title": "Next",
+			"live": "The collection at work",
+			"states": "When there are no records",
+			"projection": "The projection and the fields",
+			"manager": "The document of the manager: every option",
+			"values": "The document of the values and the cards"
+		}
+	}
+}

@@ -1,6 +1,14 @@
 import { useMutationRunner, useReadRunner } from "@verstat/api-client";
 import { useChangePassword, useSession } from "@verstat/auth/client";
 import { createAuth } from "@verstat/auth/server";
+import { useCollectionManager } from "@verstat/collection";
+import {
+	type FieldLabels,
+	useEntityOverlays,
+	useEntityPreview,
+	useLocalFilters,
+	useOrdering,
+} from "@verstat/dataset";
 import {
 	type EntityAttributes,
 	useEntityForm,
@@ -20,6 +28,15 @@ import {
 	repairPhotoModel,
 } from "../pages/contract/samples/repair-models";
 import { serviceModel } from "../pages/contract/samples/service-model";
+import {
+	useRepairs,
+	useWorkers,
+	useCustomers as useWorkshopCustomers,
+} from "../pages/dataset/samples/entities";
+import { repairProjection } from "../pages/dataset/samples/repair.projection";
+import { repairListFields } from "../pages/dataset/samples/repair-list.fields";
+import { repairListFilters } from "../pages/dataset/samples/repair-list.filters";
+import { useRepairItems } from "../pages/dataset/samples/use-repair-items";
 import { bookingSource } from "../pages/forms/samples/booking-source";
 import CustomerForm from "../pages/forms/samples/CustomerForm";
 import { CustomerSelect } from "../pages/forms/samples/CustomerSelect";
@@ -95,6 +112,39 @@ export const useNewCustomer = () =>
 		value: null,
 		onChange: () => {},
 	});
+
+/** The showing of records: what is declared, what a component of its own puts together, and a collection. */
+export const records = { repairProjection, repairListFields, repairListFilters };
+export const useRepairBoard = () => {
+	const repairs = useRepairItems("board");
+	const local = useLocalFilters(repairs.items, repairListFields, repairs.facets);
+	const ordering = useOrdering(
+		{ items: repairs.items, passed: local.passed, groupIndex: repairs.groupIndex },
+		repairListFields,
+		"en",
+		{ yes: "Yes", no: "No" },
+	);
+	const overlays = useEntityOverlays({
+		scope: "board",
+		collection: "repairs",
+		onChanged: repairs.reload,
+	});
+	return { ...repairs, local, ordering, overlays, customer: useEntityPreview("customers") };
+};
+export const useRepairManager = (labels: FieldLabels<typeof repairListFields>) => {
+	const source = useRepairs();
+	const lookups = { customers: useWorkshopCustomers(), workers: useWorkers() };
+	return useCollectionManager({
+		projection: repairProjection,
+		fields: repairListFields,
+		fieldLabels: labels,
+		filters: repairListFilters,
+		filterTexts: { period: { label: "Period" }, customer: { label: "Customer" } },
+		source,
+		lookups,
+		loadData: ({ period }) => [source.getList({ dateFrom: period.from, dateTo: period.to })],
+	});
+};
 
 /**
  * The registry of the models of a product, of every kind: the type of a model has to be written

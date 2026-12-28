@@ -1,0 +1,22 @@
+{
+	"live": {
+		"title": "Repairs",
+		"search": "Search by a number, a device or a customer",
+		"filters": {
+			"period": "Period",
+			"customer": "Customer",
+			"anyCustomer": "Any"
+		},
+		"copy": "Copy the number",
+		"copied": "The number {{number}} is copied",
+		"server": {
+			"title": "The server of this page",
+			"hide": "Hide",
+			"show": "Show",
+			"size": "Repairs in 400 days",
+			"slow": "Slow",
+			"down": "No answer",
+			"read": "Readings: {{reads}}. The last one: {{returned}} repairs in {{ms}} ms."
+		}
+	}
+}

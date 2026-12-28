@@ -47,6 +47,16 @@
 			"gives": "`@verstat/forms` — creating and changing one record in a form, and showing its fields, by the model of its entity: the engine of a form and its window, the control of each field by its type, the errors at the fields, the tabs, a socket for the selects of linked records, and a way to any server. It knows no entity, and describes no layout: where a field stands is JSX of the project.",
 			"level": "Level 4: it depends on `@verstat/contract` and `@verstat/values`, and works on `@verstat/ui`, `@verstat/i18n` and `@verstat/api-client`, which a front end installs first, by their own procedures. React 19 and zod 4 come from the front end."
 		},
+		"dataset": {
+			"title": "Records",
+			"gives": "`@verstat/dataset` — getting records ready to be shown, by whatever shows them: joining them with those of other collections, the filters of what is read and of what was read, the sorting, the groups and the totals, with their panels, the address of a screen and a socket for previews. It knows no entity, and everything read is in the memory of the browser: a server that pages or sorts by itself isn't supported.",
+			"level": "Level 4: it depends on `@verstat/contract` and `@verstat/values`, and works on `@verstat/ui`, `@verstat/i18n` and `@verstat/api-client`, which a front end installs first, by their own procedures. React 19 and zod 4 come from the front end, and React Router only where its adapter is taken."
+		},
+		"collection": {
+			"title": "Collection",
+			"gives": "`@verstat/collection` — the records of an entity as a table on a wide screen and a list of cards on a phone, out of the parts of `@verstat/dataset`: one hook reads and keeps, one component draws. A board, a map or a chart of time isn't a view of it, but a component beside it.",
+			"level": "Level 5: it stands on `@verstat/dataset` and all that it stands on, which a front end installs first."
+		},
 		"documents": "The documents of `@verstat/{{name}}` at the tag of this release",
 		"pages": "Its pages on this site",
 		"levels": {
@@ -60,6 +70,8 @@
 			"server": "the base of a server, with the contract and the values below it, and with nothing of a front end;",
 			"auth": "sign-in, with the base of a server, or with the data of a front end and the kit, or with all of them;",
 			"forms": "the forms, with the kit, the languages, the contract, the values and the data of a front end, and without sign-in;",
+			"dataset": "getting records ready to be shown, with the same packages as the forms, and without the forms;",
+			"collection": "the table and the list of records, with the package of records under it, and without the forms and sign-in;",
 			"method": "the method, with any of them or with none."
 		},
 		"version": {

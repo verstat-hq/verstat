@@ -1,0 +1,34 @@
+{
+	"ordering": {
+		"title": "Sorting, groups and totals",
+		"lead": "`useOrdering` puts what is left after the filters in order, breaks it into groups and counts the totals. The table and the list of the kit take its lines as they are.",
+		"see": {
+			"title": "What to look at",
+			"header": "Press a header: one direction, the other, none. With Shift the column is added to the others.",
+			"group": "Open “Table settings” and group by the status: the groups are collapsed, each with its number and its sum.",
+			"workers": "Group by the workers: a repair of two stands under both, and the sum under a name is what that worker did, not the price of the whole repairs.",
+			"total": "The sum over the table doesn't change with the grouping: each repair is counted in it once."
+		},
+		"live": {
+			"title": "Live",
+			"lead": "A table of the kit over the repairs of the last 30 days. It isn't a collection: it is a component of its own, out of the parts."
+		},
+		"totals": {
+			"title": "What a total counts",
+			"lead": "A field with `total` has a total, over everything that is seen and in the header of every group. Where the value lies in the elements of a list, the fields say so:",
+			"after": "Without `from` a group by the workers would add up whole repairs, and the groups together would make more than there is."
+		},
+		"own": {
+			"title": "A way of your own to show records",
+			"lead": "A board, a map or a chart of time isn't a view of a collection. It takes the parts it needs, and draws the rest by itself. This table does so:"
+		},
+		"next": {
+			"title": "Next",
+			"collection": "A table and a list that are ready",
+			"projection": "The projection and the fields",
+			"table": "The table of the kit",
+			"document": "The document of the ordering",
+			"ownView": "The document of an own way to show records"
+		}
+	}
+}

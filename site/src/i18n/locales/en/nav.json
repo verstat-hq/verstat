@@ -9,6 +9,8 @@
 		"server": "Server",
 		"auth": "Sign-in",
 		"forms": "Forms",
+		"dataset": "Records",
+		"collection": "Collection",
 		"kit": "Kit"
 	},
 	"module": {
@@ -60,6 +62,17 @@
 			"fields": "Fields",
 			"selects": "Linked records",
 			"values": "Showing values"
+		},
+		"dataset": {
+			"projection": "Projection",
+			"globalFilters": "What is read",
+			"localFilters": "Filters",
+			"ordering": "Order and totals"
+		},
+		"collection": {
+			"live": "Live",
+			"component": "The component",
+			"states": "No records"
 		},
 		"kit": {
 			"foundations": "Foundations",

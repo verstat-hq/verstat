@@ -1,0 +1,46 @@
+{
+	"global": {
+		"title": "Filters of what is read",
+		"lead": "Somebody has to say how much to read: the repairs of this month, and not of ten years. That is a global filter. It goes into the request, and the choice made in it lives in the address of the page.",
+		"filters": {
+			"period": "Period",
+			"search": "Search on the server",
+			"any": "Any"
+		},
+		"see": {
+			"title": "What to look at",
+			"draft": "Change several filters: nothing is read until “Apply”, and then there is one request for all of them.",
+			"period": "The period is kept as “the last 30 days”, and the request has two moments: they are counted at every reading.",
+			"optional": "Clear a filter: it is gone from the request altogether. The period is required, and goes back to its start.",
+			"address": "Apply something and refresh the page: the choice is still there. A link to this page carries it too."
+		},
+		"live": {
+			"title": "Live",
+			"lead": "All five kinds of filters in one panel.",
+			"query": "What the server was asked for",
+			"nothing": "Nothing yet",
+			"returned_one": "{{count}} repair came",
+			"returned_other": "{{count}} repairs came"
+		},
+		"write": {
+			"title": "What a project writes",
+			"declaration": "The declaration stands beside the component that shows the records:",
+			"component": "`@verstat/collection` draws the filters by itself. A component of your own puts the panel together and keeps the draft:"
+		},
+		"rules": {
+			"title": "How it works",
+			"owner": "A component declares the filters, and not a model: one period may go into the readings of several entities.",
+			"loadData": "`loadData` is the only way to the network. It names every reading of the screen, the lookups too, and runs at the start, on a change of a filter, by `reload()`, and when the owner of the data changes.",
+			"order": "What the place has fixed comes first, then the address, then the start of the place, then the declaration.",
+			"zone": "A period turns into moments in the zone of the application, and not in that of the device."
+		},
+		"next": {
+			"title": "Next",
+			"local": "Filters over what was read",
+			"component": "The same in a collection, by a few lines",
+			"dates": "Periods and time zones",
+			"document": "The document of the global filters",
+			"address": "The document of the address, for another router too"
+		}
+	}
+}

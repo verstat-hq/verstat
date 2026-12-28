@@ -1,0 +1,42 @@
+{
+	"fields": {
+		"number": "Номер",
+		"device": "Пристрій",
+		"customer": "Клієнт",
+		"workers": "Майстри",
+		"status": "Статус",
+		"isWarranty": "Гарантія",
+		"receivedAt": "Прийнято",
+		"price": "Вартість"
+	},
+	"statuses": {
+		"new": "Нова",
+		"inProgress": "У роботі",
+		"ready": "Готова",
+		"returned": "Видана"
+	},
+	"empties": {
+		"customer": "Без клієнта",
+		"workers": "Ще нікого"
+	},
+	"preview": {
+		"about": "Заявка",
+		"jobs": "Що зроблено"
+	},
+	"sort": {
+		"newest": "Спочатку нові",
+		"oldest": "Спочатку старі",
+		"largest": "Спочатку більші",
+		"smallest": "Спочатку менші",
+		"az": "А → Я",
+		"za": "Я → А"
+	},
+	"yes": "Так",
+	"no": "Ні",
+	"notSpecified": "Не вказано",
+	"search": "Пошук за номером, пристроєм чи клієнтом",
+	"total_one": "{{count}} заявка на {{sum}}",
+	"total_few": "{{count}} заявки на {{sum}}",
+	"total_many": "{{count}} заявок на {{sum}}",
+	"total_other": "{{count}} заявки на {{sum}}"
+}

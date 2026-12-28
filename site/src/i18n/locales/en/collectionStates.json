@@ -1,0 +1,31 @@
+{
+	"states": {
+		"title": "When there are no records",
+		"lead": "An empty table can mean several things, and a person has to be told which. A collection tells them apart by itself; most of it can be seen on the page “Live”.",
+		"empty": {
+			"title": "It is empty",
+			"narrowed": "The search and the filters left nothing: “Nothing found”, with “Reset filters”.",
+			"asked": "There is nothing by what was asked for, such as a period: “No records”, with the conditions in words. To see it, choose the workshop with 0 repairs.",
+			"none": "Nothing was asked for by a filter, and there is nothing: your own words of `empty`, and the main action. A collection with a required period never comes to it, since the period always has a value."
+		},
+		"failed": {
+			"title": "It couldn't be read",
+			"first": "There is nothing to show yet: the failure stands in the place of the records, with “Try again”. The filters stay.",
+			"again": "There are records: they stay, and a message says that they weren't read again. Turn “No answer” on and change the period: it says that these are the records by the former filter.",
+			"forbidden": "It isn't allowed: the former records go, and there is no button, since there is no use in it.",
+			"once": "The hooks of the data tell the application of every failure too, one for each lookup. Ask the collection which of them it tells of by itself, and a person gets one message:"
+		},
+		"kept": {
+			"title": "What is remembered",
+			"address": "The global filters and an open record are in the address: a refresh, a link and “Back” keep them.",
+			"screen": "The search, the local filters, the sorting and the groups live until the screen is left. A turn of a tablet doesn't lose them."
+		},
+		"next": {
+			"title": "Next",
+			"live": "The collection at work",
+			"component": "What a project writes",
+			"errors": "The failures of the data",
+			"document": "The document of the screen: every property, and where it scrolls"
+		}
+	}
+}

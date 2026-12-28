@@ -78,6 +78,21 @@ export const STRUCTURE: readonly WorkspaceShape[] = [
 		modules: [{ id: "form" }, { id: "fields" }, { id: "selects" }, { id: "values" }],
 	},
 	{
+		id: "dataset",
+		package: "dataset",
+		modules: [
+			{ id: "projection" },
+			{ id: "global-filters" },
+			{ id: "local-filters" },
+			{ id: "ordering" },
+		],
+	},
+	{
+		id: "collection",
+		package: "collection",
+		modules: [{ id: "live" }, { id: "component" }, { id: "states" }],
+	},
+	{
 		id: KIT_WORKSPACE,
 		package: "ui",
 		modules: [

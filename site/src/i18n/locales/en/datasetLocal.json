@@ -1,0 +1,39 @@
+{
+	"local": {
+		"title": "Filters over what was read",
+		"lead": "A local filter asks the server for nothing: it narrows the records that are in the browser already. In the description of a field it is one word, `filter: true`.",
+		"see": {
+			"title": "What to look at",
+			"counts": "Open “Filter” and choose a worker: as many repairs are left as the number beside the name said.",
+			"together": "Choose a second worker, and there are more repairs; choose a status, and there are fewer. Within one filter the options add up, and different filters narrow each other.",
+			"empty": "The repairs that nobody has taken have an option of their own, the last one.",
+			"search": "The search takes words in any order: a part of a number and a name together find one repair.",
+			"range": "The price is narrowed by a range, over the picture of how the prices are spread."
+		},
+		"live": {
+			"title": "Live",
+			"lead": "The repairs of the last 30 days, the first eight of what is left."
+		},
+		"types": {
+			"title": "The types of filters",
+			"lead": "There are three. The type of the value says which one a field gets by `filter: true`.",
+			"anyOf": "Any of the options: a link, a list of links, an enumeration. By checkboxes, or by a select.",
+			"boolean": "One of two answers: yes or no. By a segmented control, or by a select.",
+			"range": "From and to: a number. By a slider with two handles, two fields and quick buttons.",
+			"explicit": "What the usual filter doesn't suit is said explicitly, and a control that can't draw the type doesn't compile:",
+			"missing": "A text and a date have no filter of their own: narrow by them on the server, or derive a field that has one, such as the month of a date. A project can't add a type."
+		},
+		"write": {
+			"title": "In a component of your own",
+			"lead": "`@verstat/collection` has all of this ready. Whatever shows records in its own way takes the state from `useLocalFilters`, and the panel from the package:",
+			"phone": "For a phone there are `LocalFilterChips` and `LocalFilterSheet` over the same state."
+		},
+		"next": {
+			"title": "Next",
+			"fields": "The description of the fields",
+			"ordering": "Sorting, groups and totals",
+			"collection": "A whole collection at work",
+			"document": "The document of the local filters"
+		}
+	}
+}
