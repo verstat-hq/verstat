@@ -732,6 +732,9 @@ importers:
       '@verstat/contract':
         specifier: workspace:*
         version: link:../packages/contract
+      '@verstat/forms':
+        specifier: workspace:*
+        version: link:../packages/forms
       '@verstat/i18n':
         specifier: workspace:*
         version: link:../packages/i18n

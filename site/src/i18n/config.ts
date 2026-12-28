@@ -1,4 +1,5 @@
 import { AUTH_NAMESPACE, authLocales } from "@verstat/auth/screens";
+import { FORMS_NAMESPACE, formsLocales } from "@verstat/forms";
 import { AppLanguage, setupI18n } from "@verstat/i18n";
 import { brandStorageKey, uiLocales } from "@verstat/ui";
 import enApiClientFailures from "./locales/en/apiClientFailures.json";
@@ -11,6 +12,10 @@ import enCommon from "./locales/en/common.json";
 import enContractErrors from "./locales/en/contractErrors.json";
 import enContractModel from "./locales/en/contractModel.json";
 import enContractSync from "./locales/en/contractSync.json";
+import enFormsFields from "./locales/en/formsFields.json";
+import enFormsForm from "./locales/en/formsForm.json";
+import enFormsSelects from "./locales/en/formsSelects.json";
+import enFormsValues from "./locales/en/formsValues.json";
 import enI18nDictionaries from "./locales/en/i18nDictionaries.json";
 import enI18nLanguages from "./locales/en/i18nLanguages.json";
 import enI18nRules from "./locales/en/i18nRules.json";
@@ -47,6 +52,10 @@ import ukCommon from "./locales/uk/common.json";
 import ukContractErrors from "./locales/uk/contractErrors.json";
 import ukContractModel from "./locales/uk/contractModel.json";
 import ukContractSync from "./locales/uk/contractSync.json";
+import ukFormsFields from "./locales/uk/formsFields.json";
+import ukFormsForm from "./locales/uk/formsForm.json";
+import ukFormsSelects from "./locales/uk/formsSelects.json";
+import ukFormsValues from "./locales/uk/formsValues.json";
 import ukI18nDictionaries from "./locales/uk/i18nDictionaries.json";
 import ukI18nLanguages from "./locales/uk/i18nLanguages.json";
 import ukI18nRules from "./locales/uk/i18nRules.json";
@@ -86,13 +95,14 @@ export const DEFAULT_NAMESPACE = "common";
 
 /**
  * The dictionaries of the site, a namespace for each module, the keys of a page under its name:
- * `kitInput` → `button.lead`. And the dictionaries of the packages: the kit's own, `ui`, and that of
- * the screens of sign-in. An object, not an array: it serves the setup below and the types of
- * `i18next.d.ts`.
+ * `kitInput` → `button.lead`. And the dictionaries of the packages: the kit's own, `ui`, that of
+ * the screens of sign-in and that of the forms. An object, not an array: it serves the setup below
+ * and the types of `i18next.d.ts`.
  */
 export const resources = {
 	ui: uiLocales,
 	[AUTH_NAMESPACE]: authLocales,
+	[FORMS_NAMESPACE]: formsLocales,
 	common: { en: enCommon, uk: ukCommon },
 	nav: { en: enNav, uk: ukNav },
 	shell: { en: enShell, uk: ukShell },
@@ -124,6 +134,10 @@ export const resources = {
 	authScreens: { en: enAuthScreens, uk: ukAuthScreens },
 	authSession: { en: enAuthSession, uk: ukAuthSession },
 	authServer: { en: enAuthServer, uk: ukAuthServer },
+	formsForm: { en: enFormsForm, uk: ukFormsForm },
+	formsFields: { en: enFormsFields, uk: ukFormsFields },
+	formsSelects: { en: enFormsSelects, uk: ukFormsSelects },
+	formsValues: { en: enFormsValues, uk: ukFormsValues },
 	kitFoundations: { en: enKitFoundations, uk: ukKitFoundations },
 	kitInput: { en: enKitInput, uk: ukKitInput },
 	kitDates: { en: enKitDates, uk: ukKitDates },

@@ -1,6 +1,13 @@
 import { useMutationRunner, useReadRunner } from "@verstat/api-client";
 import { useChangePassword, useSession } from "@verstat/auth/client";
 import { createAuth } from "@verstat/auth/server";
+import {
+	type EntityAttributes,
+	useEntityForm,
+	useFieldErrorText,
+	useLeaveForm,
+	useQuickCreate,
+} from "@verstat/forms";
 import { createRateCounter } from "@verstat/server";
 import { type DateTimeRangeValue, useDateTimeRangeText } from "@verstat/ui";
 import { useServices } from "../pages/api-client/samples/services";
@@ -13,6 +20,14 @@ import {
 	repairPhotoModel,
 } from "../pages/contract/samples/repair-models";
 import { serviceModel } from "../pages/contract/samples/service-model";
+import { bookingSource } from "../pages/forms/samples/booking-source";
+import CustomerForm from "../pages/forms/samples/CustomerForm";
+import { CustomerSelect } from "../pages/forms/samples/CustomerSelect";
+import { customerModel } from "../pages/forms/samples/customer-model";
+import { useCustomers } from "../pages/forms/samples/customers";
+import { useRepairAttributes } from "../pages/forms/samples/repair-attributes";
+import { repairModel as formRepairModel } from "../pages/forms/samples/repair-model";
+import { repairsPort } from "../pages/forms/samples/repairs-port";
 import { createApp } from "../pages/server/samples/app";
 import { services } from "../pages/server/samples/schema";
 
@@ -62,6 +77,24 @@ export const signIn = createAuth({
 });
 export const useAccount = () => ({ ...useSession(), ...useChangePassword(), notes: useNotes() });
 export const serverWithSignIn = { createApp: createAppWithSignIn, notes };
+
+/** The forms of an application: over a port, over the hook of an entity, and what stands around them. */
+export const useRepairForm = () => {
+	const attributes = useRepairAttributes();
+	const form = useEntityForm({ model: formRepairModel, attributes, port: repairsPort });
+	return { attributes, form, leave: useLeaveForm(form), textOf: useFieldErrorText() };
+};
+export const useCustomerForm = (attributes: EntityAttributes<typeof customerModel>) =>
+	useEntityForm({ model: customerModel, attributes, entity: useCustomers() });
+export const forms = { bookingSource, selects: { customers: CustomerSelect }, repairsPort };
+export const useNewCustomer = () =>
+	useQuickCreate({
+		enabled: true,
+		Form: CustomerForm,
+		reload: useCustomers().getList,
+		value: null,
+		onChange: () => {},
+	});
 
 /**
  * The registry of the models of a product, of every kind: the type of a model has to be written

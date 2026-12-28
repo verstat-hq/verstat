@@ -8,6 +8,7 @@
 		"apiClient": "Data",
 		"server": "Server",
 		"auth": "Sign-in",
+		"forms": "Forms",
 		"kit": "Kit"
 	},
 	"module": {
@@ -53,6 +54,12 @@
 			"screens": "Screens",
 			"session": "Session",
 			"server": "On a server"
+		},
+		"forms": {
+			"form": "A form",
+			"fields": "Fields",
+			"selects": "Linked records",
+			"values": "Showing values"
 		},
 		"kit": {
 			"foundations": "Foundations",

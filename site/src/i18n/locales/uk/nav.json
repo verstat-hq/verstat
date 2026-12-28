@@ -8,6 +8,7 @@
 		"apiClient": "Дані",
 		"server": "Сервер",
 		"auth": "Вхід",
+		"forms": "Форми",
 		"kit": "Компоненти"
 	},
 	"module": {
@@ -53,6 +54,12 @@
 			"screens": "Екрани",
 			"session": "Сесія",
 			"server": "На сервері"
+		},
+		"forms": {
+			"form": "Форма",
+			"fields": "Поля",
+			"selects": "Пов'язані записи",
+			"values": "Показ значень"
 		},
 		"kit": {
 			"foundations": "Основа",

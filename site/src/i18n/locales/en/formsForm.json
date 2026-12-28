@@ -1,0 +1,78 @@
+{
+	"form": {
+		"title": "A form",
+		"lead": "`@verstat/forms` puts the form of one record together from its model: what is required, the bounds, the defaults and the controls come from there, and the layout says only where each field stands. This page shows such a form at work.",
+		"see": {
+			"title": "What to look at",
+			"required": "Create a repair with nothing filled in: the errors stand under the required fields, and the focus goes to the first of them. Nothing in the layout says that they are required.",
+			"ownCheck": "Enter the number `1044` and leave the field: the model has a check of its own, `NUMBER_PREFIX`, and its words are in the attributes.",
+			"change": "Edit a repair and change one field: only that field is sent.",
+			"unchanged": "Save it with nothing changed: no request is made, and the form closes as saved.",
+			"taken": "Give a new repair the number `R-1042`: the server refuses that field, and the words stand under it.",
+			"refused": "Let the server refuse everything and save: the message stands above the buttons, and what you entered stays.",
+			"customer": "Press “+” by the customer: another form opens over this one, and the new customer is chosen in the field.",
+			"leave": "Enter something and press “Cancel”: the form asks before it is lost. With nothing entered it closes at once."
+		},
+		"live": {
+			"title": "Live",
+			"lead": "The server is made up, and lives in this page: nothing leaves it.",
+			"create": "New repair",
+			"edit": "Edit",
+			"reset": "Start anew",
+			"refuse": "The server refuses",
+			"sent": "What the form sent",
+			"saved": "What the server saved",
+			"nothing": "Nothing yet"
+		},
+		"write": {
+			"title": "What a project writes",
+			"model": "The model, the one that its server checks by:",
+			"layout": "And the form, which names the fields where they have to stand. The labels are in the attributes of the entity, on the next page:",
+			"window": "`EntityFormShell` is the whole window: “Save” and “Cancel”, the waiting, the refusal of the server, the question before leaving, and “Try again” for a record that couldn't be read. A form on a page takes `FormProvider` in its place, and has buttons of its own."
+		},
+		"data": {
+			"title": "Where the data go",
+			"entity": "An entity with a hook of `@verstat/api-client` gives it to the form as it is: `entity: useRepairs()`.",
+			"port": "Over a foreign server, or an operation without a collection, a form takes `port`, two functions. This page has no server, and does so too:",
+			"refusal": "Returned means saved, thrown means not. A refusal of a field is an `ApiError` with `details`, and anything else that is thrown stands above the buttons:"
+		},
+		"needs": {
+			"title": "What it needs",
+			"styles": "One line in the product's CSS. Without it the forms lose a part of their look, and no error says so:",
+			"words": "the dictionary, `formsLocales`, in the namespace `FORMS_NAMESPACE`: Ukrainian, English and Russian are ready;",
+			"providers": "`EnvironmentProvider` and `ConfirmProvider` of the kit above it, and `FormsProvider` where a field links to another record."
+		},
+		"next": {
+			"title": "Related pages",
+			"fields": "Fields — which control each gets, and what the attributes hold",
+			"selects": "Linked records — a select of an entity, and creating one on the way",
+			"model": "Models — where the rules of the fields are declared",
+			"shell": "FormShell — the window of a form in the kit",
+			"document": "The document on a form and its window",
+			"server": "The document on a server of your own"
+		},
+		"window": {
+			"create": "New repair",
+			"edit": "Edit the repair"
+		},
+		"labels": {
+			"number": "Number",
+			"device": "Device",
+			"customer": "Customer",
+			"problem": "Problem",
+			"status": "Status",
+			"dueDate": "Due date",
+			"hours": "Work",
+			"hoursMeasure": "h",
+			"warranty": "Under warranty"
+		},
+		"statuses": {
+			"new": "New",
+			"inProgress": "In progress",
+			"ready": "Ready"
+		},
+		"errors": {
+			"numberPrefix": "Start the number with R-, such as R-1044"
+		}
+	}
+}

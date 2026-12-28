@@ -1,0 +1,58 @@
+{
+	"fields": {
+		"title": "Fields",
+		"lead": "A field is described in two places, and neither repeats the other: the model has its rules, and the attributes have what a rule can't tell, the label above all.",
+		"control": {
+			"title": "Which control a field gets",
+			"lead": "It follows from the type in the schema. This form has no model, only the schema of what it sends:",
+			"derived": "A number, a yes or a no, a date and an email get their controls from zod; money, a duration, a phone and a color from the types of `@verstat/values`. The bounds of a number, the length of a text and the button that clears a field come along.",
+			"own": "`control` in the attribute names another one: a kind, such as `ControlKind.Textarea`, or a component with `value` and `onChange(value)`, such as `TimePicker` here, or your own.",
+			"refused": "What the schema leaves unclear is an error, and not a field of text: a list of values without its labels, a link without its collection, a list or an object without a control of your own."
+		},
+		"live": {
+			"title": "Live",
+			"lead": "The layout names nine fields, and the attributes hold their labels. The form stands on the page, so its button is the page's.",
+			"save": "Send",
+			"sent": "What the form sent",
+			"nothing": "Nothing yet"
+		},
+		"labels": {
+			"title": "Name",
+			"seats": "Seats",
+			"price": "Price",
+			"duration": "Duration",
+			"day": "Day",
+			"startsAt": "Starts at",
+			"phone": "Phone",
+			"color": "Color",
+			"isUrgent": "Urgent"
+		},
+		"attributes": {
+			"title": "What the attributes hold",
+			"lead": "One attribute for each field of the model, in one hook of the entity. The compiler asks for a field that was forgotten:",
+			"rules": "There is no `required`, `min` or `max` here. A rule that is missing goes into the model, or the form lets through what the server refuses.",
+			"source": "`source` says where the options come from: a list of values with its labels, or a collection with its select.",
+			"words": "`errorMessages` has the words of this field for a code of an error. The other codes are in the dictionary of the package.",
+			"waiting": "`disabledWhen` closes a field until another one is filled in, and `inCreate: false` leaves it out of a creation."
+		},
+		"layout": {
+			"title": "The layout",
+			"lead": "It is JSX: the sections of the kit, a condition where one is needed, and tabs, which show how many errors are on each:",
+			"mounted": "A field that isn't in the layout is neither checked nor sent. A closed tab stays mounted, and its fields count.",
+			"focus": "After a saving that didn't pass, the tab with the first error opens, a collapsed section too, and the focus goes into the field."
+		},
+		"tabs": {
+			"main": "Repair",
+			"work": "Work"
+		},
+		"next": {
+			"title": "Related pages",
+			"form": "A form — the window, the saving and the data",
+			"selects": "Linked records — a select of an entity",
+			"errors": "Errors — their codes, and where the texts come from",
+			"section": "FormSection — a group of fields and its columns",
+			"document": "The document on the fields",
+			"layout": "The document on the layout"
+		}
+	}
+}

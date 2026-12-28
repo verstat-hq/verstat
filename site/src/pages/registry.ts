@@ -7,6 +7,10 @@ import { page as authSession } from "./auth/session";
 import { page as contractErrors } from "./contract/errors";
 import { page as contractModel } from "./contract/model";
 import { page as contractSync } from "./contract/sync";
+import { page as formsFields } from "./forms/fields";
+import { page as formsForm } from "./forms/form";
+import { page as formsSelects } from "./forms/selects";
+import { page as formsValues } from "./forms/values";
 import { page as i18nDictionaries } from "./i18n/dictionaries";
 import { page as i18nLanguages } from "./i18n/languages";
 import { page as i18nRules } from "./i18n/rules";
@@ -79,6 +83,12 @@ export const TEXT_PAGES: Readonly<Record<string, Readonly<Record<string, Page>>>
 		screens: authScreens,
 		session: authSession,
 		server: authServer,
+	},
+	forms: {
+		form: formsForm,
+		fields: formsFields,
+		selects: formsSelects,
+		values: formsValues,
 	},
 };
 

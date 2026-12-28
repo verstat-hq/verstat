@@ -1,0 +1,30 @@
+{
+	"values": {
+		"title": "Showing values",
+		"lead": "A preview and a page of a record show the same fields as its form, with the same labels, units and options: they come from the same model and the same attributes.",
+		"live": {
+			"title": "Live",
+			"lead": "The values of a repair, and the form that changes it. Erase a field and save: its line stays, with a dash.",
+			"edit": "Edit the repair"
+		},
+		"updatedAt": "Changed",
+		"show": {
+			"title": "The fields of a record",
+			"kinds": "Each value is shown by its type: money with the currency, a moment in the time zone of the application, a duration in words, a status as a badge, an email and a phone as links.",
+			"empty": "An empty value is a dash, `EMPTY_MARK`, and “No” is a word: it is an answer.",
+			"linked": "A record holds the identifier of a linked one, and its title is known by the screen: give it inside. A link with nothing inside is an error, so that no raw identifier gets onto a screen.",
+			"row": "`ValueRow` is a line that the model doesn't have, with the look of the others."
+		},
+		"beside": {
+			"title": "The form stands beside the preview",
+			"lead": "Open a form of a change next to `PreviewShell`, and not among its children. Inside, it would go with everything entered as soon as the preview is closed or shows another record:"
+		},
+		"next": {
+			"title": "Related pages",
+			"form": "A form — changing the same record",
+			"shell": "PreviewShell — the window of a preview in the kit",
+			"badge": "Badge — the tones of a status",
+			"document": "The document on showing values"
+		}
+	}
+}

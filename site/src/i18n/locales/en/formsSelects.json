@@ -1,0 +1,41 @@
+{
+	"selects": {
+		"title": "Linked records",
+		"lead": "A field that links to a record of another collection is drawn by the select of that collection. The project writes it once, and every form and every filter takes it.",
+		"write": {
+			"title": "The select of an entity",
+			"lead": "It reads its list by the hook of the entity, and leaves the look to `Select` of the kit. It works outside a form too:",
+			"query": "`query` narrows the list, and comes from a screen, such as a panel of filters. Keep its reference by `useMemo`: the list is read again when it changes.",
+			"search": "`Select` searches in what was read, by the label and the caption. A record that isn't in the list leaves the field looking empty, and its value stays."
+		},
+		"live": {
+			"title": "Live",
+			"lead": "Press “+”, create a customer, and look at the requests: the list is read again, and the new record is chosen.",
+			"label": "Customer",
+			"value": "The value",
+			"requests": "What the server was asked"
+		},
+		"root": {
+			"title": "How a form finds it",
+			"lead": "The attribute of a field names a collection, and `FormsProvider`, at the root of the application, says which select that is:",
+			"missing": "A collection without a select is an error at the first form that links to it. The compiler doesn't see it: keep a test that every link has its select."
+		},
+		"creating": {
+			"title": "Creating a record on the way",
+			"lead": "`creatable: true` puts “+” by the field, and `useQuickCreate` does the rest. The form it opens is the ordinary form of the entity:",
+			"closed": "The form below knows that something was changed inside. Closed without saving, it calls `onClose(true)`: the customer is there, and the screen has a reason to read its lists again."
+		},
+		"customer": {
+			"name": "Name",
+			"city": "City",
+			"create": "New customer"
+		},
+		"next": {
+			"title": "Related pages",
+			"form": "A form — the field of a customer in its place",
+			"records": "Records — the hook that a select reads by",
+			"kit": "Select — the component of the kit, with its settings",
+			"document": "The document on linked records"
+		}
+	}
+}

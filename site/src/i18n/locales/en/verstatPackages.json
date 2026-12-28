@@ -42,6 +42,11 @@
 			"gives": "`@verstat/auth` — registering, signing in by an email and a password, and the account, for both sides: the routes, the guard and the sessions of a server; the session on a front end, with any server behind it; and the finished screens on the kit. It says who has come, and not what they may do: it knows no tenant, no role and no permission.",
 			"level": "Level 4: it depends on `@verstat/contract` and `@verstat/values`, and each of its sides on the packages of its own: a server on `@verstat/server`, a front end on `@verstat/api-client`, and the screens on `@verstat/ui` and `@verstat/i18n`. A project installs only those of the side it takes."
 		},
+		"forms": {
+			"title": "Forms",
+			"gives": "`@verstat/forms` — creating and changing one record in a form, and showing its fields, by the model of its entity: the engine of a form and its window, the control of each field by its type, the errors at the fields, the tabs, a socket for the selects of linked records, and a way to any server. It knows no entity, and describes no layout: where a field stands is JSX of the project.",
+			"level": "Level 4: it depends on `@verstat/contract` and `@verstat/values`, and works on `@verstat/ui`, `@verstat/i18n` and `@verstat/api-client`, which a front end installs first, by their own procedures. React 19 and zod 4 come from the front end."
+		},
 		"documents": "The documents of `@verstat/{{name}}` at the tag of this release",
 		"pages": "Its pages on this site",
 		"levels": {
@@ -54,6 +59,7 @@
 			"apiClient": "the data of a front end, with the contract and the values below it, and without the kit;",
 			"server": "the base of a server, with the contract and the values below it, and with nothing of a front end;",
 			"auth": "sign-in, with the base of a server, or with the data of a front end and the kit, or with all of them;",
+			"forms": "the forms, with the kit, the languages, the contract, the values and the data of a front end, and without sign-in;",
 			"method": "the method, with any of them or with none."
 		},
 		"version": {
