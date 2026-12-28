@@ -13,7 +13,7 @@ import { formatPeriodDays, SEMANTIC_PERIOD_LABEL_KEYS } from "./semantic-period-
 
 export interface DateTimeRangeTextOptions {
 	/**
-	 * The time zone of the tenant (by default, the one of DateFormatterProvider): the bounds of a
+	 * The time zone of the text (by default, the one of DateFormatterProvider): the bounds of a
 	 * pair are written in it, and a key unfolds from today in it.
 	 */
 	timeZone?: string;

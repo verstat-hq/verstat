@@ -305,12 +305,12 @@ All of it is in the layer `base` of Tailwind, so a utility on an element wins, s
 
 ## Dates
 
-`DateFormatterProvider` gives the time zone of whoever the dates belong to, the tenant, and the language of the interface to every component under it; `useDateFormatter` formats with them, so a screen passes neither:
+`DateFormatterProvider` gives the time zone of whoever the dates belong to, and the language of the interface to every component under it; `useDateFormatter` formats with them, so a screen passes neither:
 
 ```tsx
 import { DateFormatterProvider, useDateFormatter } from "@verstat/ui";
 
-<DateFormatterProvider timeZone={tenant.timeZone}>
+<DateFormatterProvider timeZone={company.timeZone}>
   <App />
 </DateFormatterProvider>;
 
@@ -332,7 +332,7 @@ function RecordCard({ record }: { record: { startsAt: IsoDateTime; createdAt: Is
 2. the `timeZone` of the nearest `DateFormatterProvider` that has one: a provider inside another, put there for its `locale` alone, keeps the zone of the outer one;
 3. the time zone of the device, where nothing sets another, with a provider or without one.
 
-- **A product whose dates belong to somebody — a tenant, a business, a place — sets their zone.** Nothing reminds it to: without `timeZone` everything works, and each person sees the hours of their own device.
+- **A product whose dates belong to somebody — a company, a tenant, a place — sets their zone.** Nothing reminds it to: without `timeZone` everything works, and each person sees the hours of their own device.
 - **A zone that loads with the data** is `undefined` until it comes, and the screen shows the hours of the device in the meantime. Don't draw dates before the zone is there.
 - **On a server that draws the pages**, the device is the server: without `timeZone`, the server writes the hours of its own zone, and the browser those of another.
 
@@ -342,7 +342,7 @@ The types of dates and the functions behind the formatter: `node_modules/@versta
 
 ## Money
 
-`MoneyFormatterProvider` gives the currency, which belongs to the tenant, not to an amount; `useMoneyFormatter` formats an amount with it and with the language of the interface:
+`MoneyFormatterProvider` gives the currency, which belongs to whoever the amounts do, such as a company, and not to an amount; `useMoneyFormatter` formats an amount with it and with the language of the interface:
 
 ```tsx
 const { formatPrice } = useMoneyFormatter();

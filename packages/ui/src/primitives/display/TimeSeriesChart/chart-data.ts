@@ -83,7 +83,7 @@ export function chartData(
 }
 
 /**
- * The label of a tick of the time axis, a moment in Unix seconds, in the zone of the tenant:
+ * The label of a tick of the time axis, a moment in Unix seconds, in the zone it is given:
  * midnight is "14.11", any other time "13:05". The 24-hour format, and the day before the month,
  * as in the whole interface.
  *

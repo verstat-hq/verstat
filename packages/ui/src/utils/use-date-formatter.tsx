@@ -18,7 +18,7 @@ const DateFormatterContext = createContext<DateFormatterContextValue | undefined
 
 export interface DateFormatterProviderProps {
 	/**
-	 * The IANA time zone the dates are in, such as "Europe/Kyiv", the zone of the active tenant. By
+	 * The IANA time zone the dates are in, such as "Europe/Kyiv": of whoever they belong to. By
 	 * default, the one of the provider above, and without one, the zone of the device
 	 */
 	timeZone?: string;
@@ -39,8 +39,8 @@ function useInterfaceLanguage(): string {
 }
 
 /**
- * The context of formatting dates for the kit: gives every component under it the time zone of the
- * tenant and the language of the interface.
+ * The context of formatting dates for the kit: gives every component under it the time zone the
+ * dates belong to and the language of the interface.
  *
  * A zone set here is the one every date under it is shown, chosen and counted in, whatever the
  * device is. An application that sets none works in the zone of the device. The language is the one
@@ -61,7 +61,7 @@ export function DateFormatterProvider({ timeZone, locale, children }: DateFormat
 }
 
 /**
- * The hook of formatting dates in the interface: the time zone of the tenant and the language of
+ * The hook of formatting dates in the interface: the time zone of the dates and the language of
  * the interface come from `DateFormatterProvider`. Without the provider, the zone is the device's
  * and the language is the one of i18n.
  */

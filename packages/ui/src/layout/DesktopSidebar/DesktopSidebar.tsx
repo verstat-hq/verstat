@@ -63,8 +63,8 @@ export interface DesktopSidebarProps {
 	 */
 	onSelectModule?: (workspaceId: string, moduleId: string, tabId?: string) => void;
 	/**
-	 * Hides the navigation of the tenant's workspaces entirely: when there is no tenant yet, or while
-	 * one is being created.
+	 * Hides the workspaces entirely: when the user has nowhere to go yet, such as before their first
+	 * company is created.
 	 */
 	hideNavigation?: boolean;
 	/** The collapsed state, given from outside: the navigation rail. */
@@ -75,7 +75,7 @@ export interface DesktopSidebarProps {
 	top?: SidebarSlot;
 	/**
 	 * The bottom of the panel, above the button that collapses it: a slot of the application, such
-	 * as the tile of the user.
+	 * as `UserMenu`.
 	 */
 	bottom?: SidebarSlot;
 }
@@ -95,7 +95,7 @@ const storageKey = () => brandStorageKey("sidebar_collapsed");
  * 3. The slot `bottom`, then the button that collapses the panel into a rail of icons, with the
  *    state kept.
  *
- * The frame draws no switch of the theme or of the language, no tile of the user and no version:
+ * The frame draws no switch of the theme or of the language, no `UserMenu` and no version:
  * what an application has of them goes into its slots, which get the collapsed state when they are
  * functions.
  */

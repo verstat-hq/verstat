@@ -44,7 +44,7 @@ configurePhoneInput({ countries: ["UA", "PL"] });
 - A code that `libphonenumber-js` doesn't know throws an error that names the code, in the setting and in `defaultCountry` alike.
 - **With neither `defaultCountry` nor the product's countries, the field throws** an error that names both. The kit knows no market, and doesn't start a number with somebody else's country.
 
-It is a setting, not a prop: a product's countries are fixed for the product, like its languages. A field that needs another country, such as the country of a tenant, takes it as `defaultCountry`.
+It is a setting, not a prop: a product's countries are fixed for the product, like its languages. A field that needs another country, such as the country of a branch, takes it as `defaultCountry`.
 
 The search of the list goes by the name in the language of the interface, by the calling code and by the ISO code.
 

@@ -14,7 +14,7 @@ import {
  *
  * Dates freeze: "the last 7 days" saved as dates will show the week before a week later. The key
  * stays what it was named, and turns into dates at the moment of the call, from "today" in the
- * tenant's zone. The server knows nothing of the period: it gets dates.
+ * zone the dates belong to. The server knows nothing of the period: it gets dates.
  *
  * The values are keys that whoever uses the period stores, so they are stable: renaming one breaks
  * what was saved.
@@ -110,7 +110,7 @@ function lastDays(today: PlainDate, count: number): PlainDateRange {
 }
 
 /**
- * The calendar days of a period, counted from `today`: today's date in the tenant's zone.
+ * The calendar days of a period, counted from `today`: today's date in the zone the dates belong to.
  *
  * The rules:
  *
@@ -121,7 +121,7 @@ function lastDays(today: PlainDate, count: number): PlainDateRange {
  * - quarters are calendar quarters: January–March, April–June, July–September, October–December.
  *
  * Days, not moments: `dayRangeToUtc` turns the pair into moments, from the start of the first day
- * to 23:59:59.999 of the last, in the tenant's zone. So a change of the clocks doesn't shift the
+ * to 23:59:59.999 of the last, in the zone it is given. So a change of the clocks doesn't shift the
  * bounds.
  */
 export function semanticPeriodDays(
@@ -171,7 +171,7 @@ export function semanticPeriodDays(
 
 /**
  * A period in moments for a query: `dateFrom` is the start of the first day, `dateTo` is
- * 23:59:59.999 of the last, both in the tenant's zone.
+ * 23:59:59.999 of the last, both in the zone `timeZone`.
  *
  * "Today" is taken at the moment of the call, from `now` in the zone `timeZone`. So call the
  * function where the request goes out, not in advance: otherwise a screen left open past midnight

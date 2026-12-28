@@ -1,13 +1,13 @@
 ---
 type: component
-description: DateTimePicker — the field of an exact moment, an IsoDateTime, chosen as a date and a time of day on the wall clock of the tenant's time zone and given out in UTC, with a calendar and the columns of the time in one panel, the step of the minutes down to one, a draft that changes the value only on "Apply", and FormField built in. Read before you put a moment into a form, such as the moment of an event.
+description: DateTimePicker — the field of an exact moment, an IsoDateTime, chosen as a date and a time of day on the wall clock of the time zone the dates belong to and given out in UTC, with a calendar and the columns of the time in one panel, the step of the minutes down to one, a draft that changes the value only on "Apply", and FormField built in. Read before you put a moment into a form, such as the moment of an event.
 ---
 
 # DateTimePicker
 
-The field of an exact moment: an `IsoDateTime`. A person chooses a date and a time of day on the wall clock of the tenant's time zone; the field gives out the moment in UTC.
+The field of an exact moment: an `IsoDateTime`. A person chooses a date and a time of day on the wall clock of the time zone the dates belong to; the field gives out the moment in UTC.
 
-- **It takes any form of the record of a moment** — UTC or with an offset, which are one moment — and gives out the canonical UTC form, such as `"2026-07-23T11:30:00.000Z"`. The time zone takes part in computing the moment from the wall clock chosen, not in the way it is written; showing the moment in the tenant's hours is the formatter's work.
+- **It takes any form of the record of a moment** — UTC or with an offset, which are one moment — and gives out the canonical UTC form, such as `"2026-07-23T11:30:00.000Z"`. The time zone takes part in computing the moment from the wall clock chosen, not in the way it is written; showing the moment in the hours of a zone is the formatter's work.
 - **The time zone** is the property `timeZone`, such as `"Europe/Kyiv"`, or the one of `DateFormatterProvider`; where neither is set, the device's. The whole field is in it: its text, the hours of its panel, the day its calendar marks as today and the month it opens on.
 - In the layout of a desktop the panel opens in a Radix `Popover`, in that of a phone in a `BottomSheet`, by the layout mode of the environment, so the field needs an `EnvironmentProvider` above it: `node_modules/@verstat/ui/docs/components/picker-wrapper.md`.
 - The choice of the date and the time lives in a draft until "Apply".

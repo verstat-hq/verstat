@@ -19,7 +19,7 @@ The pickers choose values of time: a calendar date, an exact moment, a period be
 
 ## Use
 
-- **The time zone.** Every picker but `PickerWrapper` takes the time zone of the tenant and the language of the interface from `DateFormatterProvider`; where none is set, the zone is the device's, and the language is that of i18n. `DateTimePicker` and `DateTimeRangePicker` take a zone of their own too, `timeZone`. Everything in a picker is in the one zone that holds for it: the text of its field, the hours in its panel, the day its calendar marks as today and the month it opens on. The provider, and which zone counts: "Dates" in `node_modules/@verstat/ui/docs/ui.md`.
+- **The time zone.** Every picker but `PickerWrapper` takes the time zone the dates belong to and the language of the interface from `DateFormatterProvider`; where none is set, the zone is the device's, and the language is that of i18n. `DateTimePicker` and `DateTimeRangePicker` take a zone of their own too, `timeZone`. Everything in a picker is in the one zone that holds for it: the text of its field, the hours in its panel, the day its calendar marks as today and the month it opens on. The provider, and which zone counts: "Dates" in `node_modules/@verstat/ui/docs/ui.md`.
 - **Under `EnvironmentProvider`.** `PickerWrapper`, and every picker in the variant `"input"`, which opens its panel through it, takes its form by the layout mode of the environment, `useLayoutMode()` — a popover in the layout of a desktop, a bottom sheet in that of a phone — and throws without the provider, as `AppShell` does; so does `DateTimeRangePicker` in either variant, which counts the months of its grid by the same mode. The provider: `node_modules/@verstat/ui/docs/environment.md`.
 - **The language.** The names of the months and the weekdays, the dates in the fields and the units of a duration are written by `Intl` in the language of the provider, which is the language of i18n when the provider is given no `locale`; any language code works. The words of the kit — the placeholders, the buttons, the labels for screen readers — come from its dictionary `ui`. The week starts on Monday in every language.
 - **A draft, then "Apply".** In the variant `"input"` a picker shows a read-only field, and its panel works on a draft: the value changes only on "Apply", "Reset" brings the draft back to the value the panel was opened with, and closing the panel past the buttons leaves the value as it was. The cross of `clearable` clears the value at once. The variant `"inline"` of `DatePicker`, `DateTimePicker`, `DateTimeRangePicker` and `TimePicker` is the bare panel without buttons: each choice is given out at once.
@@ -35,9 +35,9 @@ Don't widen it to `string` in a type of your own around a picker: the compiler t
 
 A value comes from a source without types, such as a plain field of text, `localStorage` or a URL? Brand it explicitly with its constructor of `@verstat/values`: `toPlainDate`, `toIsoDateTime`, `toTimeString`, `toIsoDuration`.
 
-### A moment is computed in the tenant's zone, and given out in UTC
+### A moment is computed in the zone of the picker, and given out in UTC
 
-`DateTimePicker` and `DateTimeRangePicker` show a moment on the wall clock of the tenant's time zone, or of the zone that holds in its place, and build the moment back from the wall clock chosen, in the same zone. The zone takes part in the computation, not in the record: they give out the canonical form `...Z`, because `...Z` and `...+03:00` are one moment, and one form of the record makes equal values compare equal. The formatter shows the moment in the tenant's hours.
+`DateTimePicker` and `DateTimeRangePicker` show a moment on the wall clock of the zone that holds for them, and build the moment back from the wall clock chosen, in the same zone. The zone takes part in the computation, not in the record: they give out the canonical form `...Z`, because `...Z` and `...+03:00` are one moment, and one form of the record makes equal values compare equal. The formatter shows the moment in the hours of that zone.
 
 ### One container for every panel
 

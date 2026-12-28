@@ -464,7 +464,7 @@
 			"hint": "The list behind stays visible — the panel does not interrupt the work, it shows a record.",
 			"edit": "Edit",
 			"link": "Link",
-			"passport": "Passport",
+			"passport": "Open the page",
 			"row": "Content row {{number}}"
 		}
 	},
@@ -477,7 +477,7 @@
 		"controls": {
 			"state": "State",
 			"actionCount": "Number of actions (excluding the destructive one)",
-			"withPassport": "Passport button"
+			"withPassport": "passportHref (a link to the page)"
 		},
 		"preview": {
 			"open": "Open preview",

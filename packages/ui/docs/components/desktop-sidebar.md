@@ -12,8 +12,8 @@ The side panel of navigation on a wide screen, `layoutMode === "desktop"`. `AppS
 The side panel is one of the six parts of the frame of `AppShell`, and the only one of a wide screen.
 
 - **The frame keeps here:** the logo of the brand, which `configureBrand` sets; the tree of the navigation, every workspace as an accordion of its modules, with the tabs of the active module under it; and the collapse into a rail of icons, with its state kept.
-- **Two slots of the application:** `top`, under the logo, and `bottom`, above the button that collapses the panel; through `AppShell`, `sidebarTop` and `sidebarBottom`. What goes there is the product's, such as a switcher of a tenant at the top, and the tile of the user with `ThemeToggle` and `LanguageToggle` at the bottom: the panel draws no switch, no tile and no version of its own.
-- **A slot is a `SidebarSlot`:** a node, drawn as it is in both states, or a function of the panel's state, which gets `{ collapsed }` and draws what fits a rail about 72 px wide — an icon in place of a name, an avatar in place of a tile — or `null`, to draw nothing there. A node knows nothing of the rail: in the rail it is as wide as it is.
+- **Two slots of the application:** `top`, under the logo, and `bottom`, above the button that collapses the panel; through `AppShell`, `sidebarTop` and `sidebarBottom`. What goes there is the product's, such as a switcher of a branch at the top, and `UserMenu` with `ThemeToggle` and `LanguageToggle` at the bottom: the panel draws none of them, and no version, by itself.
+- **A slot is a `SidebarSlot`:** a node, drawn as it is in both states, or a function of the panel's state, which gets `{ collapsed }` and draws what fits a rail about 72 px wide — an icon in place of a name, an avatar in place of a name with it — or `null`, to draw nothing there. A node knows nothing of the rail: in the rail it is as wide as it is.
 
 ```ts
 interface SidebarSlotState {
@@ -26,7 +26,7 @@ type SidebarSlot = ReactNode | ((state: SidebarSlotState) => ReactNode);
 ## Examples
 
 ```tsx
-import { DesktopSidebar, type NavWorkspaceItem } from "@verstat/ui";
+import { DesktopSidebar, type NavWorkspaceItem, UserMenu } from "@verstat/ui";
 import { CalendarDays, Users } from "@verstat/ui/icons";
 
 const workspaces: NavWorkspaceItem[] = [
@@ -45,12 +45,14 @@ const workspaces: NavWorkspaceItem[] = [
   activeWorkspaceId="work"
   activeModuleId="calendar"
   onSelectModule={(workspaceId, moduleId, tabId) => navigate(workspaceId, moduleId, tabId)}
-  top={({ collapsed }) => (collapsed ? null : <TenantSwitcher />)}
-  bottom={({ collapsed }) => <UserTile compact={collapsed} />}
+  top={({ collapsed }) => (collapsed ? null : <BranchSwitcher />)}
+  bottom={({ collapsed }) => (
+    <UserMenu name={user.name} items={userItems} collapsed={collapsed} />
+  )}
 />
 ```
 
-`TenantSwitcher` and `UserTile` are the product's own components.
+`BranchSwitcher` is the product's own component.
 
 ## Properties
 
@@ -61,7 +63,7 @@ const workspaces: NavWorkspaceItem[] = [
 | `activeModuleId` | `string` | required | The active module of the active workspace |
 | `activeTabId` | `string` | — | The active tab of the active module |
 | `onSelectModule` | `(workspaceId: string, moduleId: string, tabId?: string) => void` | — | Called when the user chooses a module, with its first tab, or a tab of the active module. A workspace is chosen only so, together with a module of it |
-| `hideNavigation` | `boolean` | — | Hides the workspaces entirely: for a user with no tenant yet, or while one is being created. The logo, the slots and the collapse stay |
+| `hideNavigation` | `boolean` | — | Hides the workspaces entirely: for a user who has nowhere to go yet, such as before their first company is created. The logo, the slots and the collapse stay |
 | `collapsed` | `boolean` | — | The collapsed state, given from outside. Without it, the panel keeps the state itself, in `localStorage` |
 | `onCollapseChange` | `(collapsed: boolean) => void` | — | Called with the new state when the button at the bottom is pressed |
 | `top` | `SidebarSlot` | — | The top of the panel, under the logo: a slot of the application |

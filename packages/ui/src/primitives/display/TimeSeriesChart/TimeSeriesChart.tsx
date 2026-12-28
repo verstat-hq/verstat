@@ -52,7 +52,7 @@ export interface TimeSeriesChartProps {
 	formatValue?: (value: number) => string;
 	/** The label of a moment in the tooltip. */
 	formatTime: (seconds: number) => string;
-	/** The time zone of the labels of the time axis: the zone of the tenant. */
+	/** The time zone of the labels of the time axis: the one the data belong to. */
 	timeZone: string;
 	/** Zero is always on the scale: for a chart with one scale, without `scales`. */
 	includeZero?: boolean;

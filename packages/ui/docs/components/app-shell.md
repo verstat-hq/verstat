@@ -25,16 +25,16 @@ The kit keeps the frame of the navigation, its behavior and its tree; everything
 | `SystemMenuSheet`, a phone | the bottom sheet and how it opens, by ☰, the handle and the swipe; the buttons of the workspaces, at two or more | `systemMenuContent`, above the buttons of the workspaces |
 | `main`, both | the working area, clear of the panels; on a wide screen, the area that scrolls | the screen, `children` |
 
-- **The frame draws no switch of the theme or of the language, no search, no tile of the user and no version.** What a product has of them goes into the slots: a switcher of a tenant, the tile of the user with its exit, `ThemeToggle` and `LanguageToggle`, which the kit gives as components of their own, the button of a search. Not every product has a light and a dark theme, or more than one language, so the frame draws no switch of its own. A typical assembly of the four slots: "The navigation of an application" in `node_modules/@verstat/ui/docs/ui.md`.
+- **The frame draws no switch of the theme or of the language, no search, no button of whoever has signed in and no version.** What a product has of them goes into the slots: a switcher of a branch, `UserMenu`, `ThemeToggle` and `LanguageToggle`, which the kit gives as components of their own, the button of a search. Not every product has a light and a dark theme, or more than one language, so the frame draws no switch of its own. A typical assembly of the four slots: "The navigation of an application" in `node_modules/@verstat/ui/docs/ui.md`.
 - **A slot of the side panel** is a node, drawn as it is whether the panel is expanded or collapsed, or a function of the panel's state, `({ collapsed }) => …`, for content that takes another form in the rail of icons, or none: `SidebarSlot`, `node_modules/@verstat/ui/docs/components/desktop-sidebar.md`.
-- **The content of the system menu** is a node, or a function that gets the way to close the menu, `({ close }) => …`, for an item of the content that leads elsewhere, such as the tile of the user to the profile: `SystemMenuSlot`, `node_modules/@verstat/ui/docs/components/system-menu-sheet.md`.
+- **The content of the system menu** is a node, or a function that gets the way to close the menu, `({ close }) => …`, for an item of the content that leads elsewhere, such as the account in `UserMenu`: `SystemMenuSlot`, `node_modules/@verstat/ui/docs/components/system-menu-sheet.md`.
 - **The right part of the header** is a node, in the height of the header.
 - **An empty slot takes no room:** the frame draws no wrapper and no margin for it, and in the header a spacer as wide as ☰ keeps the label of the section in the middle.
 
 ## Examples
 
 ```tsx
-import { AppShell, EnvironmentProvider, type NavWorkspaceItem } from "@verstat/ui";
+import { AppShell, EnvironmentProvider, type NavWorkspaceItem, UserMenu } from "@verstat/ui";
 import { CalendarDays, ListTodo } from "@verstat/ui/icons";
 
 const workspaces: NavWorkspaceItem[] = [
@@ -65,8 +65,10 @@ export function App() {
         activeModuleId="tasks"
         activeTabId="open"
         onSelectModule={(workspaceId, moduleId, tabId) => navigate(workspaceId, moduleId, tabId)}
-        sidebarBottom={({ collapsed }) => <UserTile compact={collapsed} />}
-        systemMenuContent={<UserTile />}
+        sidebarBottom={({ collapsed }) => (
+          <UserMenu name={user.name} items={userItems} collapsed={collapsed} />
+        )}
+        systemMenuContent={<UserMenu name={user.name} items={userItems} />}
       >
         <div>The screen of the active module</div>
       </AppShell>
@@ -75,20 +77,20 @@ export function App() {
 }
 ```
 
-`UserTile` is the product's own component. The items of the navigation, `NavWorkspaceItem`, `NavModuleItem` and `NavTabItem`, are described with the side panel: `node_modules/@verstat/ui/docs/components/desktop-sidebar.md`.
+Who has signed in, and what is in their menu, the product says: `node_modules/@verstat/ui/docs/components/user-menu.md`. The items of the navigation, `NavWorkspaceItem`, `NavModuleItem` and `NavTabItem`, are described with the side panel: `node_modules/@verstat/ui/docs/components/desktop-sidebar.md`.
 
 ## Properties
 
 | Property | Type | Default | Meaning |
 |---|---|---|---|
 | `workspaces` | `NavWorkspaceItem[]` | required | The whole navigation: the workspaces, their modules and tabs. A workspace has at most five modules, below |
-| `activeWorkspaceId` | `string` | required | The active workspace. An empty string: none is active, as on a screen outside the workspaces, such as the settings of a tenant or the profile. The side panel and the system menu stay; a phone has no bottom navigation and no tabs then |
+| `activeWorkspaceId` | `string` | required | The active workspace. An empty string: none is active, as on a screen outside the workspaces, such as the settings of a company or the account. The side panel and the system menu stay; a phone has no bottom navigation and no tabs then |
 | `activeModuleId` | `string` | required | The active module; its label is the title of the header on a phone |
 | `activeTabId` | `string` | — | The active tab of the module |
 | `mobileTabVariant` | `"segmented" \| "underline"` | `"segmented"` | How the tabs look on a phone: `node_modules/@verstat/ui/docs/components/mobile-sub-tab-bar.md` |
 | `onSelectWorkspace` | `(workspaceId: string) => void` | — | Called when the user chooses a workspace in the system menu of a phone. The side panel of a wide screen doesn't call it: it shows every workspace, and a module is chosen with its workspace through `onSelectModule` |
 | `onSelectModule` | `(workspaceId: string, moduleId: string, tabId?: string) => void` | — | Called when the user chooses a module, with its first tab, or a tab |
-| `hideNavigation` | `boolean` | — | Hides the workspaces, the modules and the tabs: for a user with no tenant yet, or while one is being created. The slots stay |
+| `hideNavigation` | `boolean` | — | Hides the workspaces, the modules and the tabs: for a user who has nowhere to go yet, such as before their first company is created. The slots stay |
 | `sidebarTop` | `SidebarSlot` | — | The top of the side panel of a wide screen, under the logo: a node, or a function of `{ collapsed }` |
 | `sidebarBottom` | `SidebarSlot` | — | The bottom of the side panel of a wide screen, above the button that collapses it: a node, or a function of `{ collapsed }` |
 | `systemMenuContent` | `SystemMenuSlot` | — | The content of the system menu of a phone, above the buttons of the workspaces: a node, or a function of `{ close }` |
@@ -96,7 +98,7 @@ export function App() {
 | `children` | `ReactNode` | required | The screen of the active module |
 | `className` | `string` | — | Classes of the root |
 
-The shell has no prop of a search, of a version or of a tenant: they are the product's, and go into the slots.
+The shell has no prop of a search, of a version or of a person: they are the product's, and go into the slots.
 
 ## Five modules in a workspace
 

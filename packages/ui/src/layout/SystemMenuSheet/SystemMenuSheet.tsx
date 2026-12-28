@@ -30,11 +30,11 @@ export interface SystemMenuSheetProps {
 	activeWorkspaceId: string;
 	/** Called when the workspace changes. */
 	onSelectWorkspace?: (workspaceId: string) => void;
-	/** Hides the tenant's workspaces. */
+	/** Hides the workspaces. */
 	hideNavigation?: boolean;
 	/**
 	 * The content of the menu, above the buttons of the workspaces: a slot of the application, such
-	 * as the tile of the user, a switcher of a tenant, the switches of the theme and the language.
+	 * as `UserMenu`, a switcher of a branch, the switches of the theme and the language.
 	 */
 	children?: SystemMenuSlot;
 }
@@ -43,7 +43,8 @@ export interface SystemMenuSheetProps {
  * SystemMenuSheet — the one system menu of an application on a phone, on the kit's own
  * `BottomSheet`. The frame is the kit's — the sheet, its heading and the buttons of the workspaces
  * at the very bottom, within reach of the thumb — and the content above them is the application's.
- * The frame draws no switch of the theme or of the language, no search, no tile and no version.
+ * The frame draws no switch of the theme or of the language, no search, no `UserMenu` and no
+ * version.
  */
 export function SystemMenuSheet({
 	open,

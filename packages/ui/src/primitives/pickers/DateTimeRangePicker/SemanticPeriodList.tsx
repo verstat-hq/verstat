@@ -16,7 +16,7 @@ export interface SemanticPeriodListProps {
 	periods: readonly SemanticPeriod[];
 	/** The period chosen in the draft */
 	selected?: SemanticPeriod;
-	/** Today in the tenant's zone: the dates next to a name are counted from it */
+	/** Today in the zone of the picker: the dates next to a name are counted from it */
 	today: PlainDate;
 	/**
 	 * `"column"` — a column left of the calendar, groups by units and dates next to the names

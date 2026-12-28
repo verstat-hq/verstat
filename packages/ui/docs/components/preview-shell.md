@@ -62,7 +62,7 @@ Sections of a longer record go into cards, `<Card><PreviewSection>…</PreviewSe
 | `title` | `string` | required | The title of the record, in one line |
 | `subtitle` | `ReactNode` | — | A detail: a state, a time, a role |
 | `leading` | `ReactNode` | — | The leading element of the meta line: a dot of color, an avatar |
-| `passportHref` | `string` | — | The address of the passport, the record's own page; without the prop, there is no link to it |
+| `passportHref` | `string` | — | The address of the record's own page, its passport; without the prop, there is no link to it. The link says "Open the page", from the kit's dictionary, `ui:preview.passport` |
 | `isLoading` | `boolean` | `false` | This record isn't here yet: the title stands, and the skeleton of a record is in place of the content and the actions |
 | `isRefreshing` | `boolean` | `false` | The record that is shown is read again: it stays as it is, with a line at the top. With `isLoading`, `error` or `notFound` it does nothing |
 | `error` | `{ message: string } \| null` | `null` | An error of reading; with `onRetry`, it gives a button to try again |

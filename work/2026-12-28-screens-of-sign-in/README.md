@@ -1,6 +1,6 @@
 ---
 type: task
-description: The screens of sign-in and of the account, brought to the look of the kit — what the maintainer asked for and approved, where each part of the screens goes by the boundaries of the packages, with a proposed list of what the kit gets, the review of the boundaries of all packages of 2026-12-28 and what it found, and the order of the work. Read before changing the screens of @verstat/auth, adding to the kit what they need, or mending a boundary that the review names.
+description: The screens of sign-in and of the account, brought to the look of the kit — what the maintainer asked for and approved, where each part of the screens goes by the boundaries of the packages, with what the kit got, the review of the boundaries of all packages of 2026-12-28 and what it found, and the order of the work. Read before changing the screens of @verstat/auth, adding to the kit what they need, or mending a boundary that the review names.
 branch: main
 snapshot: main@6ded446 2026-12-28
 related: [docs/decisions/0080-screens-of-sign-in.md, docs/decisions/0079-sign-in.md, docs/package-boundaries.md, docs/kit/making-a-component.md]
@@ -16,11 +16,11 @@ What they approved on 2026-12-28, and in which words, is in [0080](../../docs/de
 
 ## Where it stands
 
-The sketch is approved. Nothing is in the code. The review of the boundaries is done, and the list of what goes into the kit waits for the maintainer.
+The sketch is approved, and so is the list of what goes into the kit. The parts of the kit are done, with findings 3 and 4 of the review. `@verstat/auth` still has the screens it came with: they are next.
 
 ## Where each part goes
 
-By the four questions of [the boundaries](../../docs/package-boundaries.md). Decided are the first three of the kit; the others are the agent's proposal.
+By the four questions of [the boundaries](../../docs/package-boundaries.md). In the kit they are, in the order of the table: `StartScreen`, `Avatar`, `UserMenu`, `StandaloneShell`, `SettingsSection` with `SettingsRow`, `useFocusFirstError`, and `FormShell`.
 
 | Part | Package | Why |
 |---|---|---|
@@ -55,16 +55,16 @@ Looked through on 2026-12-28, at `6ded446`: what each package gives out, what it
 
 ## The order of the work
 
-1. The kit: the parts of the table above, each with its document, tests, a stand on the site and a place in the demo.
+1. Done. The kit: the parts of the table above, each with its document, tests, a stand on the site and a place in the demo. Not seen on a real phone: [the checklist](../../docs/kit/manual-tests/standalone-shell.md).
 2. `@verstat/auth`: the screens on top of them, with their document, words and tests, and its page on the site.
 3. A check on a phone and on a computer, in both themes and three languages, and with a full logo as well as with a mark.
-4. Findings 3 and 4, in the kit. Findings 2, 5 and 6 belong to the packages of the server side, which are led elsewhere.
+4. Done. Findings 3 and 4, in the kit. Findings 2, 5 and 6 belong to the packages of the server side, which are led elsewhere.
 
 <a id="before-deletion"></a>
 
 ## Before deleting this directory
 
 - [x] The look, what can be set and whose it is: [0080](../../docs/decisions/0080-screens-of-sign-in.md).
-- [ ] What went into the kit beyond the first three parts, with the reason: into 0080, and into the card of the kit in `docs/package-boundaries.md`.
+- [x] What went into the kit beyond the first three parts, with the reason: into 0080, and into the card of the kit in `docs/package-boundaries.md`.
 - [ ] The exception for the administrator of the platform: into the card of `@verstat/auth`, or a decision that there is none.
 - [ ] Findings nobody has mended: to whoever leads those packages.

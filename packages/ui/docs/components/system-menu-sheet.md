@@ -12,8 +12,8 @@ The one system menu of an application on a phone, on the kit's own `BottomSheet`
 The menu is one of the six parts of the frame of `AppShell`: what concerns the whole application rather than one screen goes here on a phone.
 
 - **The frame keeps here:** the sheet and its heading; how it opens, through `AppShell`, by `☰`, the handle and the swipe; and the buttons of the workspaces, at its very bottom, within reach of the thumb, when there are two workspaces or more.
-- **One slot of the application:** the content of the menu, above the buttons of the workspaces, `children`; through `AppShell`, `systemMenuContent`. What goes there is the product's, such as the tile of the user with its exit, a switcher of a tenant, `ThemeToggle` and `LanguageToggle`, a line of a search: the menu draws no switch, no search, no tile and no version of its own.
-- **The content is a `SystemMenuSlot`:** a node, or a function that gets `{ close }`, the way to close the menu, for an item of the content that leads elsewhere, such as a tile that opens the profile. The menu doesn't close by itself when its content is pressed: a switch of the theme leaves it open.
+- **One slot of the application:** the content of the menu, above the buttons of the workspaces, `children`; through `AppShell`, `systemMenuContent`. What goes there is the product's, such as `UserMenu`, a switcher of a branch, `ThemeToggle` and `LanguageToggle`, a line of a search: the menu draws none of them, and no version, by itself.
+- **The content is a `SystemMenuSlot`:** a node, or a function that gets `{ close }`, the way to close the menu, for an item of the content that leads elsewhere, such as the account in `UserMenu`. The menu doesn't close by itself when its content is pressed: a switch of the theme leaves it open.
 
 ```ts
 interface SystemMenuSlotState {
@@ -26,7 +26,7 @@ type SystemMenuSlot = ReactNode | ((state: SystemMenuSlotState) => ReactNode);
 ## Examples
 
 ```tsx
-import { SystemMenuSheet } from "@verstat/ui";
+import { SystemMenuSheet, UserMenu } from "@verstat/ui";
 
 <SystemMenuSheet
   open={isMenuOpen}
@@ -35,11 +35,14 @@ import { SystemMenuSheet } from "@verstat/ui";
   activeWorkspaceId="work"
   onSelectWorkspace={(workspaceId) => setActiveWorkspace(workspaceId)}
 >
-  {({ close }) => <UserTile onOpenProfile={() => { close(); openProfile(); }} />}
+  {({ close }) => (
+    <UserMenu
+      name={user.name}
+      items={[{ label: "Account", onSelect: () => { close(); openAccount(); } }]}
+    />
+  )}
 </SystemMenuSheet>
 ```
-
-`UserTile` is the product's own component.
 
 ## Properties
 

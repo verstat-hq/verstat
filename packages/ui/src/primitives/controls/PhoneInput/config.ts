@@ -28,7 +28,7 @@ let setting: PhoneInputConfig = { countries: [] };
  * A setting rather than a prop: the field is drawn deep inside the forms of other packages, where
  * a prop would have to be passed through each of them, and a provider would be one more wrapper to
  * forget. A product's countries are fixed for the product, like its languages. A field that needs
- * another country, such as the country of a tenant, still takes it as `defaultCountry`.
+ * another country, such as the country of a branch, still takes it as `defaultCountry`.
  *
  * @example
  * configurePhoneInput({ countries: ["UA", "PL"] });

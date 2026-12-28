@@ -64,7 +64,7 @@ export interface DateTimePickerProps extends FormFieldProps {
 
 /**
  * DateTimePicker — the control of an exact date and time (IsoDateTime, UTC).
- * It unpacks the moment into the wall clock of the tenant's time zone (timeZone) for the person,
+ * It unpacks the moment into the wall clock of its time zone (timeZone) for the person,
  * and gives back the moment as a UTC ISO 8601 string.
  */
 export function DateTimePicker({
@@ -104,7 +104,7 @@ export function DateTimePicker({
 	const activeTimeZone = customTimeZone ?? formatter.timeZone;
 	const [isOpen, setIsOpen] = useState(false);
 
-	// The UTC value unpacked into the wall date and time of the tenant
+	// The UTC value unpacked into the wall date and time of the zone
 	const zonedParts = useMemo(() => utcToZonedParts(value, activeTimeZone), [value, activeTimeZone]);
 
 	// The current value as a JS Date for the calendar grid
@@ -168,7 +168,7 @@ export function DateTimePicker({
 		const d = String(draftDate.getDate()).padStart(2, "0");
 		const plainDate = toPlainDate(`${y}-${m}-${d}`);
 
-		// The tenant's zone takes part in COMPUTING the moment from the chosen wall clock; the form of
+		// The zone takes part in COMPUTING the moment from the chosen wall clock; the form of
 		// the record doesn't change: "...Z" and "...+03:00" are one moment.
 		onChange?.(zonedWallTimeToUtc(plainDate, draftTime, activeTimeZone));
 	};

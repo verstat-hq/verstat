@@ -48,9 +48,9 @@ interface DateTimeRangePickerBaseProps extends FormFieldProps {
 	 * default, the one of DateFormatterProvider, and where none is set, the device's
 	 */
 	timeZone?: string;
-	/** The lower bound of the choice (brought to the start of its day in the tenant's zone) */
+	/** The lower bound of the choice (brought to the start of its day in the zone of the picker) */
 	minDate?: IsoDateTime | null;
-	/** The upper bound of the choice (brought to the end of its day in the tenant's zone) */
+	/** The upper bound of the choice (brought to the end of its day in the zone of the picker) */
 	maxDate?: IsoDateTime | null;
 	/** Days disabled by a function of its own; the Date is a cell of the calendar, not a moment */
 	disabledDates?: (date: Date) => boolean;
@@ -152,7 +152,7 @@ function firstVisibleMonth(draft: RangeDraft, today: PlainDate, months: number):
 
 /**
  * DateTimeRangePicker — the control of a period with an exact time of both bounds.
- * It takes and gives a pair of `IsoDateTime`, and works with the wall clock of the tenant inside.
+ * It takes and gives a pair of `IsoDateTime`, and works with the wall clock of its time zone inside.
  *
  * The panel is a composition of ready controls: in its head, a `DatePicker` and a `TimePicker` for
  * each bound (each with its own popup panel and its own value), and under them the calendar of the
@@ -215,7 +215,7 @@ export function DateTimeRangePicker(props: DateTimeRangePickerProps): React.Reac
 	const endLabel = endLabelProp ?? t("dateTimeRangePicker.end");
 	const isMobile = useLayoutMode() === "mobile";
 	const activeTimeZone = customTimeZone ?? formatter.timeZone;
-	// The tenant's today for this render: the keys in the field and in the list unfold from it.
+	// Today in that zone for this render: the keys in the field and in the list unfold from it.
 	const today = todayInZone(activeTimeZone);
 
 	const [isOpen, setIsOpen] = useState(false);
@@ -238,7 +238,7 @@ export function DateTimeRangePicker(props: DateTimeRangePickerProps): React.Reac
 		firstVisibleMonth(valueToDraft(value, activeTimeZone, defaultTimes), today, monthsInGrid),
 	);
 
-	// The bounds of the choice are calendar cells in the tenant's zone, not moments: otherwise a
+	// The bounds of the choice are calendar cells in the zone of the picker, not moments: otherwise a
 	// minDate at 14:30 would disable its whole day.
 	const minCell = useMemo(() => {
 		const parts = utcToZonedParts(minDate, activeTimeZone);

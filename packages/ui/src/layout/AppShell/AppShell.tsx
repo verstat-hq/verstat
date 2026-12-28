@@ -42,7 +42,7 @@ export interface AppShellProps {
 	onSelectWorkspace?: (workspaceId: string) => void;
 	/** Called when a module or a tab is chosen. */
 	onSelectModule?: (workspaceId: string, moduleId: string, tabId?: string) => void;
-	/** Hides the tenant's workspaces and modules. */
+	/** Hides the workspaces and the modules. */
 	hideNavigation?: boolean;
 
 	/**
@@ -80,7 +80,7 @@ export interface AppShellProps {
  *
  * **The frame is the kit's, the rest is the application's.** The shell draws the navigation of the
  * tree it is given, the panels and how they open and collapse; what else stands in them — a
- * switcher of a tenant, the tile of the user, the switches of the theme and the language, a search —
+ * switcher of a branch, `UserMenu`, the switches of the theme and the language, a search —
  * the application puts into four slots, named by their places: `sidebarTop`, `sidebarBottom`,
  * `systemMenuContent` and `mobileHeaderTrailing`.
  *
@@ -147,7 +147,7 @@ export function AppShell({
 	const bottomToEdge = bottomEdgeClaims > 0;
 
 	// An empty string means "no active workspace": that is how the screens outside the workspaces
-	// look (the settings of a tenant, the profile). The navigation stays in place: `hideNavigation`
+	// look (the settings of a company, the account). The navigation stays in place: `hideNavigation`
 	// hides it, not the absence of an active workspace.
 	const activeWorkspace = activeWorkspaceId
 		? (workspaces.find((w) => w.id === activeWorkspaceId) ?? workspaces[0])
@@ -274,7 +274,7 @@ export function AppShell({
 				</ScreenScrollContext.Provider>
 			</main>
 
-			{/* The bottom navigation of a phone: hidden when the user has no tenants, or with
+			{/* The bottom navigation of a phone: hidden with no active workspace, or with
 			    hideNavigation */}
 			{isPhone && !hideNavigation && activeWorkspace && (
 				<div

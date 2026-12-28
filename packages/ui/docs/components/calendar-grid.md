@@ -1,6 +1,6 @@
 ---
 type: component
-description: CalendarGrid — the grid of a calendar on react-day-picker 9, styled by the kit's tokens, with its own caption, the "Today" button, whose day is the one in the tenant's time zone, a quick choice of the month and the year, the edges of a range and swipes; its words written by Intl in any language, and the week from Monday. Read before you show a calendar, or limit the days of one.
+description: CalendarGrid — the grid of a calendar on react-day-picker 9, styled by the kit's tokens, with its own caption, the "Today" button, whose day is the one in the time zone the dates belong to, a quick choice of the month and the year, the edges of a range and swipes; its words written by Intl in any language, and the week from Monday. Read before you show a calendar, or limit the days of one.
 ---
 
 # CalendarGrid
@@ -66,9 +66,9 @@ The label of today and of a selected day wraps its full date in the words of the
 
 ## Today, and the time zone
 
-**Today is the day in the zone of `DateFormatterProvider`,** not on the device: near midnight, where the two are on different days, the device's day hasn't come yet for the tenant, or is over. By that day the grid marks today, chooses the month it opens on when neither `month` nor `defaultMonth` is given, and works its "Today" button. Inside `DateTimePicker` and `DateTimeRangePicker`, it is the day in the zone of the picker. Where no zone is set, it is the day of the device. The property `today` of `react-day-picker` sets another day for all three.
+**Today is the day in the zone of `DateFormatterProvider`,** not on the device: near midnight, where the two are on different days, the device's day hasn't come yet in that zone, or is over. By that day the grid marks today, chooses the month it opens on when neither `month` nor `defaultMonth` is given, and works its "Today" button. Inside `DateTimePicker` and `DateTimeRangePicker`, it is the day in the zone of the picker. Where no zone is set, it is the day of the device. The property `today` of `react-day-picker` sets another day for all three.
 
-**A cell of the grid is a calendar day, not a moment:** a `Date` at midnight in the time zone of the device, as `react-day-picker` counts, whose year, month and day are the ones on the cell. So a day goes to the grid and comes from it by its numbers, not as a moment, and the zone of the tenant doesn't move it. For the same reason, don't compare a cell with `new Date()` in `disabled`: compare the days, with today from `todayInZone(timeZone)` of `@verstat/values`.
+**A cell of the grid is a calendar day, not a moment:** a `Date` at midnight in the time zone of the device, as `react-day-picker` counts, whose year, month and day are the ones on the cell. So a day goes to the grid and comes from it by its numbers, not as a moment, and a time zone doesn't move it. For the same reason, don't compare a cell with `new Date()` in `disabled`: compare the days, with today from `todayInZone(timeZone)` of `@verstat/values`.
 
 **The property `timeZone` is `react-day-picker`'s,** for a consumer that keeps the days of the grid as moments of a zone: the cells are then midnights of that zone, and today, the edges, the arrows and the button are counted in it. The pickers of the kit don't use it, and a grid needs it for neither its today nor its words: the provider is enough. The grid writes the name of a day in the zone of its cells.
 

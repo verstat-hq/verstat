@@ -64,9 +64,9 @@ export function endOfDayUtc(plainDate: PlainDate | string, timeZone: string): Is
 /**
  * Today's calendar date in the given time zone.
  *
- * `new Date().toISOString().slice(0, 10)` gives the date in UTC, not in the tenant's zone: for a
- * business in Kyiv at 01:00 that is still yesterday. Screens must ask for "today" here, not the
- * user's device.
+ * `new Date().toISOString().slice(0, 10)` gives the date in UTC, not in the zone it is asked
+ * for: for a business in Kyiv at 01:00 that is still yesterday. Screens must ask for "today" here,
+ * not the user's device.
  */
 export function todayInZone(timeZone: string, now: Date = new Date()): PlainDate {
 	const tzDate = new TZDate(now.getTime(), timeZone);

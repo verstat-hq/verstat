@@ -34,9 +34,10 @@ export type DateTimeRange = [IsoDateTime, IsoDateTime];
 export type DateTimeRangeValue = DateTimeRange | SemanticPeriod;
 
 /**
- * The draft of a period: calendar cells (JS Dates without a zone) plus times of day of the
- * tenant. The dates and the times are kept apart, so that the calendar and the TimePickers edit
- * their parts independently, and a moment is built only on the way out (zonedWallTimeToUtc).
+ * The draft of a period: calendar cells (JS Dates without a zone) plus times of day on the
+ * wall clock of the picker. The dates and the times are kept apart, so that the calendar and the
+ * TimePickers edit their parts independently, and a moment is built only on the way out
+ * (zonedWallTimeToUtc).
  */
 export interface RangeDraft {
 	startDate?: Date;
@@ -173,10 +174,10 @@ export function valueToDraft(
  * (`...Z`). `null` while not the whole pair is chosen.
  *
  * The time zone takes part in the computation here, not in the record: "May 10, 13:00" is a
- * different moment in different zones, and `zonedWallTimeToUtc` takes the tenant's zone. The
- * moment obtained is not rewritten into the tenant's offset afterwards: `...Z` and `...+03:00` are
- * one and the same moment, and the formatter shows it in the tenant's hours. One form of the
- * record is needed so that equal periods give equal keys of queries.
+ * different moment in different zones, and `zonedWallTimeToUtc` takes the zone of the picker. The
+ * moment obtained is not rewritten into the offset of the zone afterwards: `...Z` and
+ * `...+03:00` are one and the same moment, and the formatter shows it in the hours of the zone. One
+ * form of the record is needed so that equal periods give equal keys of queries.
  */
 export function draftToValue(
 	draft: RangeDraft,
@@ -220,7 +221,7 @@ export interface UseRangeDraftOptions {
 
 export interface UseRangeDraftResult {
 	draft: RangeDraft;
-	/** The choice of a semantic period: its days from today in the tenant's zone */
+	/** The choice of a semantic period: its days from today in the zone of the picker */
 	pickPeriod: (period: SemanticPeriod) => void;
 	/** A click on a day in the calendar of the range: the first sets the start, the second the end */
 	pickRangeDay: (day: Date) => void;
