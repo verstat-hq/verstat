@@ -314,7 +314,8 @@ function release(press: Press, atOnce = false): void {
 	const { hold, fade } = TIMING[shown.effect];
 	const stay = atOnce ? 0 : Math.max(0, shown.at + hold - performance.now());
 	const duration = atOnce ? CANCEL_FADE : fade;
-	window.setTimeout(() => {
+	// Not by `window`: the answer outlives the last test of a product, whose window is gone by then.
+	setTimeout(() => {
 		shown.release();
 		// The fading is the browser's animation; the end comes by a timer: it works where animations don't.
 		shown.layer.animate?.([{ opacity: 1 }, { opacity: 0 }], {
@@ -322,6 +323,6 @@ function release(press: Press, atOnce = false): void {
 			easing: "ease-out",
 			fill: "forwards",
 		});
-		window.setTimeout(() => shown.layer.remove(), duration);
+		setTimeout(() => shown.layer.remove(), duration);
 	}, stay);
 }

@@ -83,6 +83,25 @@ describe("a button", () => {
 		expect(layerOf(button)).toBeNull();
 	});
 
+	it("goes in peace when the window is gone before it, as after the last test of a product", () => {
+		render(
+			<button type="button" {...pressable("button")}>
+				Save
+			</button>,
+		);
+		const button = screen.getByRole("button");
+
+		fireEvent.pointerDown(button, mouse);
+		fireEvent.pointerUp(button, mouse);
+		vi.stubGlobal("window", undefined);
+		try {
+			expect(() => vi.runAllTimers()).not.toThrow();
+		} finally {
+			vi.unstubAllGlobals();
+		}
+		expect(layerOf(button)).toBeNull();
+	});
+
 	it("adds nothing to its accessible name", () => {
 		render(
 			<button type="button" {...pressable("button")}>
