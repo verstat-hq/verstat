@@ -26,6 +26,12 @@
 			"dependsOn": ["^build", "build"],
 			"env": ["TEST_DATABASE_URL"]
 		},
+		"@verstat/forms#check": {
+			"dependsOn": ["^build", "build"]
+		},
+		"@verstat/forms#test": {
+			"dependsOn": ["^build", "build"]
+		},
 		"package-boundaries#test": {
 			"cache": false
 		},

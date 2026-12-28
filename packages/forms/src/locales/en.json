@@ -1,0 +1,49 @@
+{
+	"validation": {
+		"required": "Fill in this field",
+		"invalidValue": "Check the value: it doesn't fit",
+		"invalidFormat": "Check the format of the value",
+		"invalidOption": "Choose a value from the list",
+		"minLength_one": "At least {{count}} character",
+		"minLength_other": "At least {{count}} characters",
+		"maxLength_one": "At most {{count}} character",
+		"maxLength_other": "At most {{count}} characters",
+		"min": "Not less than {{min}}",
+		"max": "Not more than {{max}}",
+		"tooSmall": "Enter a larger value",
+		"tooBig": "Enter a smaller value",
+		"notFound": "This record is gone — choose another one",
+		"inUse": "This value is already taken — enter another one",
+		"requiredChoice": "Choose a value",
+		"invalidEmail": "Enter an address such as name@example.com",
+		"invalidPhone": "Enter the whole number",
+		"invalidDate": "Choose a date from the calendar",
+		"invalidDatetime": "Choose a date and a time",
+		"invalidMoney": "Enter an amount such as 120.50",
+		"invalidDuration": "Choose a duration",
+		"invalidWeek": "Choose a week",
+		"integer": "Enter a whole number",
+		"multipleOf": "Enter a multiple of {{step}}",
+		"moreThan": "Enter more than {{min}}",
+		"lessThan": "Enter less than {{max}}"
+	},
+	"quickCreate": {
+		"action": "Create"
+	},
+	"shell": {
+		"save": "Save",
+		"create": "Create",
+		"loadFailed": "The record couldn't be loaded",
+		"retry": "Try again"
+	},
+	"leave": {
+		"title": "Close without saving?",
+		"text": "What you have entered won't be saved.",
+		"confirm": "Close",
+		"stay": "Back to the form"
+	},
+	"value": {
+		"yes": "Yes",
+		"no": "No"
+	}
+}

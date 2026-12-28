@@ -1,7 +1,7 @@
 ---
 type: guide
 description: The boundaries of the framework's packages — the four questions that decide where a part of code goes, the levels by which a package depends only on the packages below it, and a card of each package in the repository, with what it is for, what goes into it, what never goes into it, what it depends on and which question leads to it. Read before adding a package, a component or a dependency between packages, or moving code between them.
-related: [docs/decisions/0043-package-boundaries.md, docs/decisions/0031-code-in-layers.md, docs/decisions/0066-data-of-a-front-end.md, docs/decisions/0067-base-of-a-server.md, docs/decisions/0079-sign-in.md, docs/packaging.md]
+related: [docs/decisions/0043-package-boundaries.md, docs/decisions/0031-code-in-layers.md, docs/decisions/0066-data-of-a-front-end.md, docs/decisions/0067-base-of-a-server.md, docs/decisions/0079-sign-in.md, docs/decisions/0081-forms-from-a-model.md, docs/packaging.md]
 ---
 
 # The boundaries of the packages
@@ -14,12 +14,12 @@ Ask the four questions in order; the first "yes" decides.
 
 1. **Does it carry the meaning of a product** — its statuses, its services, its countries? Then into the project: its domain package or an application.
 2. **Does it go to a server, or hold the session or the tenant?** Then into the layer of data, `@verstat/api-client`, sign-in, `@verstat/auth`, or tenancy: each is a package of its own, and only tenancy knows of tenants.
-3. **Does it work from the description of a model** — its fields, types and constraints? Then into the UI by model.
+3. **Does it work from the description of a model** — its fields, types and constraints? Then into the UI by model: what edits one record, or shows its fields, into `@verstat/forms`.
 4. **Otherwise it takes values and gives events through its props:** then into the kit, `@verstat/ui`. It may be complex, such as a picker of dates or a table; it may not know of data.
 
 Beside them stand `@verstat/values`, the values without the meaning of a product, such as a duration or an amount of money; `@verstat/contract`, what a server and a front end have to agree on, such as the language of models and the form of an error; and `@verstat/i18n`, the languages. The questions are asked of a front end; what runs on a server, and is the same for any entity and any owner, goes into `@verstat/server`, and what a server has to know of the person who has come, into `@verstat/auth`, which holds both sides. The method, `@verstat/method`, holds no code of an application: its question is whether something is a rule of the agent's work or a check of the documentation and the gate.
 
-Tenancy and the UI by model are places, not packages of the framework yet: their code is still in the repository the framework came from. Each gets its card here when it moves. The decision on the layers of code names the first, `tenancy` ([0031](decisions/0031-code-in-layers.md)), and the package of the UI by model gets its name then, by what it knows.
+Tenancy and the rest of the UI by model, the showing of collections, are places, not packages of the framework yet: their code is still in the repository the framework came from. Each gets its card here when it moves. The decision on the layers of code names the first, `tenancy` ([0031](decisions/0031-code-in-layers.md)), and the second gets its name then, by what it knows.
 
 Tenants are a part that a project can leave out. So no package but `tenancy` demands a tenant or names one as something every project has, and a project without tenants needs no workaround to use the others.
 
@@ -36,6 +36,7 @@ A package depends only on the packages below it, and the packages of one level k
 | `@verstat/api-client` | 3 |
 | `@verstat/server` | 3 |
 | `@verstat/auth` | 4 |
+| `@verstat/forms` | 4 |
 | `@verstat/method` | apart |
 
 A level says what a package may take, and not what it takes. Where a package has to take less than its level allows, its card says so, and a test of the package holds it: `@verstat/api-client` and `@verstat/server` stand above the kit, and may not know of it.
@@ -106,6 +107,14 @@ The test reads the table by its form: a row per package, its name in a code span
 - **Never:** a tenant, a role, a permission or an assistant, nor anything a person may do; another entity of a project, its fields of a user among them; a basic component, which goes into the kit.
 - **Depends on:** `@verstat/contract` and `@verstat/values`; and, each side by its own entries, `@verstat/server`, `@verstat/api-client`, `@verstat/i18n` and `@verstat/ui`, which a project installs only for the side it takes. Hono, Drizzle, React and zod come from the project. A test of its own holds what each entry reaches.
 - **The question:** the second, where the session is held, and the same question asked of a server.
+
+### `@verstat/forms`
+
+- **For:** creating and changing one record in a form, and showing its fields, by its model.
+- **Holds:** the engine of a form, its window and its tabs; the resolving of a field from the schema and its attribute, and the maps from a field to a control and to a way of showing it; the port to any server; the texts of the errors of fields; the socket for the selects of linked records, and creating one on the way.
+- **Never:** an entity of a product, or a select of one; a list, a table or a filter of records; the saving of several records together; a control of its own, which goes into the kit; a tenant, a session or a permission.
+- **Depends on:** `@verstat/contract` and `@verstat/values`; and `@verstat/api-client`, `@verstat/i18n` and `@verstat/ui`, which come from the project, as React and zod do.
+- **The question:** the third — it works from the description of a model.
 
 ### `@verstat/method`
 

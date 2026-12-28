@@ -1,0 +1,53 @@
+{
+	"validation": {
+		"required": "Заполните это поле",
+		"invalidValue": "Проверьте значение: оно не подходит",
+		"invalidFormat": "Проверьте формат значения",
+		"invalidOption": "Выберите значение из списка",
+		"minLength_one": "Минимум {{count}} символ",
+		"minLength_few": "Минимум {{count}} символа",
+		"minLength_many": "Минимум {{count}} символов",
+		"minLength_other": "Минимум {{count}} символа",
+		"maxLength_one": "Максимум {{count}} символ",
+		"maxLength_few": "Максимум {{count}} символа",
+		"maxLength_many": "Максимум {{count}} символов",
+		"maxLength_other": "Максимум {{count}} символа",
+		"min": "Не меньше {{min}}",
+		"max": "Не больше {{max}}",
+		"tooSmall": "Введите значение больше",
+		"tooBig": "Введите значение меньше",
+		"notFound": "Этой записи уже нет — выберите другую",
+		"inUse": "Это значение уже занято — введите другое",
+		"requiredChoice": "Выберите значение",
+		"invalidEmail": "Введите адрес вида name@example.com",
+		"invalidPhone": "Введите номер полностью",
+		"invalidDate": "Выберите дату в календаре",
+		"invalidDatetime": "Выберите дату и время",
+		"invalidMoney": "Введите сумму вида 120,50",
+		"invalidDuration": "Выберите длительность",
+		"invalidWeek": "Выберите неделю",
+		"integer": "Введите целое число",
+		"multipleOf": "Введите число, кратное {{step}}",
+		"moreThan": "Введите больше {{min}}",
+		"lessThan": "Введите меньше {{max}}"
+	},
+	"quickCreate": {
+		"action": "Создать"
+	},
+	"shell": {
+		"save": "Сохранить",
+		"create": "Создать",
+		"loadFailed": "Не удалось загрузить запись",
+		"retry": "Повторить"
+	},
+	"leave": {
+		"title": "Закрыть без сохранения?",
+		"text": "То, что вы ввели, не сохранится.",
+		"confirm": "Закрыть",
+		"stay": "Вернуться к форме"
+	},
+	"value": {
+		"yes": "Да",
+		"no": "Нет"
+	}
+}

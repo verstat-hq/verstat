@@ -23,6 +23,7 @@
 		"@verstat/api-client": "workspace:*",
 		"@verstat/auth": "workspace:*",
 		"@verstat/contract": "workspace:*",
+		"@verstat/forms": "workspace:*",
 		"@verstat/i18n": "workspace:*",
 		"@verstat/method": "workspace:*",
 		"@verstat/server": "workspace:*",

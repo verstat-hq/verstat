@@ -1,0 +1,53 @@
+{
+	"validation": {
+		"required": "Заповніть це поле",
+		"invalidValue": "Перевірте значення: воно не підходить",
+		"invalidFormat": "Перевірте формат значення",
+		"invalidOption": "Оберіть значення зі списку",
+		"minLength_one": "Мінімум {{count}} символ",
+		"minLength_few": "Мінімум {{count}} символи",
+		"minLength_many": "Мінімум {{count}} символів",
+		"minLength_other": "Мінімум {{count}} символу",
+		"maxLength_one": "Максимум {{count}} символ",
+		"maxLength_few": "Максимум {{count}} символи",
+		"maxLength_many": "Максимум {{count}} символів",
+		"maxLength_other": "Максимум {{count}} символу",
+		"min": "Не менше {{min}}",
+		"max": "Не більше {{max}}",
+		"tooSmall": "Введіть більше значення",
+		"tooBig": "Введіть менше значення",
+		"notFound": "Цього запису вже немає — оберіть інший",
+		"inUse": "Це значення вже зайняте — введіть інше",
+		"requiredChoice": "Оберіть значення",
+		"invalidEmail": "Введіть адресу на зразок name@example.com",
+		"invalidPhone": "Введіть номер повністю",
+		"invalidDate": "Оберіть дату з календаря",
+		"invalidDatetime": "Оберіть дату й час",
+		"invalidMoney": "Введіть суму на зразок 120,50",
+		"invalidDuration": "Оберіть тривалість",
+		"invalidWeek": "Оберіть тиждень",
+		"integer": "Введіть ціле число",
+		"multipleOf": "Введіть число, кратне {{step}}",
+		"moreThan": "Введіть більше за {{min}}",
+		"lessThan": "Введіть менше за {{max}}"
+	},
+	"quickCreate": {
+		"action": "Створити"
+	},
+	"shell": {
+		"save": "Зберегти",
+		"create": "Створити",
+		"loadFailed": "Не вдалося завантажити запис",
+		"retry": "Повторити"
+	},
+	"leave": {
+		"title": "Закрити без збереження?",
+		"text": "Те, що ви ввели, не збережеться.",
+		"confirm": "Закрити",
+		"stay": "Повернутися до форми"
+	},
+	"value": {
+		"yes": "Так",
+		"no": "Ні"
+	}
+}
