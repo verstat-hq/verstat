@@ -1,0 +1,17 @@
+/*
+ * The styles of a collection, for Tailwind CSS 4.
+ *
+ * The product's own CSS imports it after Tailwind, the kit and the parts for showing data:
+ *
+ *   @import "tailwindcss";
+ *   @import "@verstat/ui/globals.css";
+ *   @import "@verstat/dataset/styles.css";
+ *   @import "@verstat/collection/styles.css";
+ *
+ * It holds no style of its own: the table, the list and the toolbar are drawn by the kit, and what a
+ * collection adds is written with its roles. It tells Tailwind where their classes are. The automatic
+ * detection starts from the product's own sources and doesn't look into `node_modules`, so without this
+ * line the classes that only a collection uses, such as the frame of its table, would be missing from
+ * the product's CSS, with no error.
+ */
+@source "../dist";

@@ -32,6 +32,18 @@
 		"@verstat/forms#test": {
 			"dependsOn": ["^build", "build"]
 		},
+		"@verstat/dataset#check": {
+			"dependsOn": ["^build", "build"]
+		},
+		"@verstat/dataset#test": {
+			"dependsOn": ["^build", "build"]
+		},
+		"@verstat/collection#check": {
+			"dependsOn": ["^build", "build"]
+		},
+		"@verstat/collection#test": {
+			"dependsOn": ["^build", "build"]
+		},
 		"package-boundaries#test": {
 			"cache": false
 		},

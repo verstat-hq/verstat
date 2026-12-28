@@ -1,0 +1,95 @@
+{
+	"name": "@verstat/dataset",
+	"version": "0.4.0",
+	"private": true,
+	"description": "The data of a list, a board, a map or a chart in a React application: records joined with those they link to, narrowed on the server and in the browser, sorted, grouped and totalled, with the filters, the sorting panel and the previews that go with them. Everything read stays in the memory of the browser.",
+	"license": "MIT",
+	"homepage": "https://github.com/verstat-hq/verstat/tree/main/packages/dataset#readme",
+	"bugs": "https://github.com/verstat-hq/verstat/issues",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/verstat-hq/verstat.git",
+		"directory": "packages/dataset"
+	},
+	"type": "module",
+	"sideEffects": [
+		"**/*.css"
+	],
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./react-router": {
+			"types": "./dist/react-router/index.d.ts",
+			"default": "./dist/react-router/index.js"
+		},
+		"./testing": {
+			"types": "./dist/testing/index.d.ts",
+			"default": "./dist/testing/index.js"
+		},
+		"./styles.css": {
+			"types": "./styles/styles.css.d.ts",
+			"style": "./styles/styles.css",
+			"default": "./styles/styles.css"
+		}
+	},
+	"files": [
+		"dist",
+		"docs",
+		"styles",
+		"README.md",
+		"LICENSE",
+		"CHANGELOG.md"
+	],
+	"engines": {
+		"node": ">=24"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "tsc -p tsconfig.build.json",
+		"check": "tsc",
+		"prepack": "tsc -p tsconfig.build.json",
+		"test": "vitest run"
+	},
+	"dependencies": {
+		"@verstat/contract": "workspace:*",
+		"@verstat/values": "workspace:*"
+	},
+	"peerDependencies": {
+		"@verstat/api-client": "workspace:*",
+		"@verstat/i18n": "workspace:*",
+		"@verstat/ui": "workspace:*",
+		"react": "^19.0.0",
+		"react-router": "^7.0.0",
+		"zod": "^4.4.3"
+	},
+	"peerDependenciesMeta": {
+		"react-router": {
+			"optional": true
+		}
+	},
+	"devDependencies": {
+		"@testing-library/dom": "^10.4.1",
+		"@testing-library/react": "^16.3.2",
+		"@types/node": "^24.19.5",
+		"@types/react": "^19.2.17",
+		"@types/react-dom": "^19.2.3",
+		"@verstat/api-client": "workspace:*",
+		"@verstat/i18n": "workspace:*",
+		"@verstat/ui": "workspace:*",
+		"happy-dom": "^21.0.4",
+		"i18next": "^26.3.6",
+		"react": "^19.2.7",
+		"react-dom": "^19.2.7",
+		"react-i18next": "^17.0.10",
+		"react-router": "^7.18.8",
+		"tailwindcss": "^4.3.5",
+		"typescript": "^7.0.2",
+		"vite": "^8.4.2",
+		"vitest": "^5.1.2",
+		"zod": "^4.4.3"
+	}
+}

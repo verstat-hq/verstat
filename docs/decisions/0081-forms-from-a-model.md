@@ -3,7 +3,7 @@ type: decision
 description: Forms are a package, @verstat/forms, that puts one record's form together from its model — the rules of a field from the schema, the labels from the attributes, the layout in JSX; why not a library of forms and not a layout described by data; the window of a form in the package; the way to the data as a hook of an entity or two functions; a control by its kind or as a component; one way from an error to its words, and when it is shown; selects of linked records given by a provider; one saving for one record, with nothing for several; what moved with it and what was mended at the move, a type that takes null in the JSON Schema of a newer zod among it; and what the package doesn't do. Read before changing what the forms give, how a control is derived, or how a form reaches its data.
 status: accepted
 date: 2026-12-28
-related: [docs/decisions/0031-code-in-layers.md, docs/decisions/0042-the-kit-in-a-product.md, docs/decisions/0043-package-boundaries.md, docs/decisions/0044-rules-a-package-brings.md, docs/decisions/0061-model-of-an-entity.md, docs/decisions/0065-moving-the-contract.md, docs/decisions/0066-data-of-a-front-end.md, docs/decisions/0079-sign-in.md, docs/package-boundaries.md, packages/forms/docs/forms.md, packages/forms/docs/fields.md, packages/forms/docs/server.md]
+related: [docs/decisions/0031-code-in-layers.md, docs/decisions/0042-the-kit-in-a-product.md, docs/decisions/0043-package-boundaries.md, docs/decisions/0044-rules-a-package-brings.md, docs/decisions/0061-model-of-an-entity.md, docs/decisions/0065-moving-the-contract.md, docs/decisions/0066-data-of-a-front-end.md, docs/decisions/0079-sign-in.md, docs/decisions/0082-parts-for-showing-records.md, docs/package-boundaries.md, packages/forms/docs/forms.md, packages/forms/docs/fields.md, packages/forms/docs/server.md]
 ---
 
 # 0081. A form is put together from the model of its record, and the layout stays in JSX
@@ -60,7 +60,7 @@ The approach was decided on 2026-08-05 in the repository the framework came from
 - **A form is one record and one saving.** Several records on one screen are several forms. What puts their bodies into one request isn't here: the maintainer left it out on 2026-12-27, as one product alone has it.
 - **A creation that goes on as a change is an option of the form,** `editAfterCreate`, and not an intention that the place that opens a form has to read.
 - **What the package gives is what a form is written with.** The registry of fields, the putting together of a body, the maps of controls and of values stay inside.
-- **It stands on the fourth level,** beside sign-in: it takes the kit and the data of a front end. The name says what it does; the showing of collections, the rest of the UI by model, stays a place.
+- **It stands on the fourth level,** beside sign-in: it takes the kit and the data of a front end. The name says what it does; the showing of records is packages of its own, [0082](0082-parts-for-showing-records.md).
 - **The styles are one line of the project's CSS,** `@import "@verstat/forms/styles.css"`, as with the screens of sign-in ([0079](0079-sign-in.md)).
 - **`zod` is a peer dependency,** as in the other packages: a form reads the schemas of the project, and they have to be of one copy.
 - **`EMPTY_MARK`, the dash of an empty value, is in `@verstat/values`,** since a table and a list need the same one. The forms give it too.
@@ -92,4 +92,8 @@ The names, the properties and the signatures are those the package had. Both sou
 - The engine is the framework's own code, with its tests, and not a library's.
 - A front end on top of a foreign server writes two functions for a form, and no state.
 - The JSON Schema that zod writes is an interface the package stands on, and it changes between minor versions. The forms are tested with the version in the lock file, and a test holds both ways of writing `null`.
-- The second package of the UI by model, the showing of collections, will take the same attributes: their types live here.
+- The attributes are those of a form, and no other package takes them. What shows records in a table or a list describes the fields by its own means, `defineFields` of `@verstat/dataset`, which knows nothing of the forms ([0082](0082-parts-for-showing-records.md)).
+
+## History
+
+- 2026-12-28: the showing of records moved with a description of the fields of its own ([0082](0082-parts-for-showing-records.md)). Until then this record said that it would take the attributes of the forms.

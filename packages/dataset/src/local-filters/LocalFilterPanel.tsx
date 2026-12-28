@@ -1,0 +1,105 @@
+import { useTranslation } from "@verstat/i18n";
+import { Button, IconButton } from "@verstat/ui";
+import { ArrowLeft } from "@verstat/ui/icons";
+import { useEffect, useRef } from "react";
+import { filterOptionsFor, type LocalFilterItem, type LocalFilterOptions } from "./items.js";
+import { LocalFilterField } from "./LocalFilterField.js";
+import type { LocalFilters } from "./use-local-filters.js";
+
+export interface LocalFilterPanelProps<TItem> {
+	/** The filter whose contents are shown. */
+	item: LocalFilterItem;
+	/** The options of the filters, by the names of the fields. */
+	options: LocalFilterOptions;
+	/** The state: the value is taken from here, and the choice goes back here. */
+	filters: LocalFilters<TItem>;
+	/** Go back to the list of the filters. Without it there is no arrow "back". */
+	onBack?: () => void;
+	/** "Done" was pressed: close the panel. */
+	onDone: () => void;
+	/** The records are read for the first time: the filters have no options yet, and say so. */
+	isLoading?: boolean;
+}
+
+/**
+ * The contents of one filter in a popover of a wide screen: a title, the place for the component,
+ * "Clear" and "Done".
+ *
+ * The frame draws everything but the choice itself: that is a component of the kit put in the
+ * middle, `LocalFilterField`. There may be hundreds of options, so the middle scrolls, and the
+ * title and the buttons stay.
+ *
+ * **There is no draft:** a choice applies at once, and "Done" only closes. "Clear" takes the whole
+ * filter off.
+ *
+ * The arrow "back" is there when the panel was opened from the list of the filters; the panel of a
+ * chip has nowhere to go back to.
+ */
+export function LocalFilterPanel<TItem>({
+	item,
+	options,
+	filters,
+	onBack,
+	onDone,
+	isLoading,
+}: LocalFilterPanelProps<TItem>): React.ReactElement {
+	const { t } = useTranslation("dataset");
+	const value = filters.values[item.field];
+
+	// The panel takes the place of the list, and the line pressed in it vanishes together with the
+	// focus. The focus goes to the panel itself: the next Tab leads to its first button, and not to
+	// the top of the page. It doesn't go to the button at once, since the tooltip of the button would
+	// pop up by itself.
+	const panel = useRef<HTMLFieldSetElement>(null);
+	const isFromList = onBack !== undefined;
+	useEffect(() => {
+		if (isFromList) panel.current?.focus();
+	}, [isFromList]);
+
+	return (
+		<fieldset
+			ref={panel}
+			tabIndex={-1}
+			aria-label={item.label}
+			className="flex min-h-0 min-w-0 flex-1 flex-col outline-none"
+		>
+			<div className="flex min-h-10 items-center gap-1 px-1.5 pt-1.5">
+				{onBack && (
+					<IconButton
+						size="sm"
+						label={t("localFilters.backToList")}
+						icon={ArrowLeft}
+						onClick={onBack}
+					/>
+				)}
+				<h2 className={onBack ? "font-bold text-body" : "px-2 font-bold text-body"}>
+					{item.label}
+				</h2>
+			</div>
+
+			<div className="min-h-0 flex-1 overflow-y-auto px-2 py-1.5">
+				<LocalFilterField
+					item={item}
+					options={filterOptionsFor(options, item.field)}
+					value={value}
+					onChange={(next) => filters.setValue(item.field, next)}
+					isLoading={isLoading}
+				/>
+			</div>
+
+			<div className="flex justify-between gap-2 border-outline-variant border-t px-2 py-2">
+				<Button
+					variant="text"
+					size="sm"
+					disabled={value === undefined}
+					onClick={() => filters.setValue(item.field, null)}
+				>
+					{t("localFilters.clear")}
+				</Button>
+				<Button size="sm" onClick={onDone}>
+					{t("localFilters.done")}
+				</Button>
+			</div>
+		</fieldset>
+	);
+}

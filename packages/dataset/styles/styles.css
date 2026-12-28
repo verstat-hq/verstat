@@ -1,0 +1,16 @@
+/*
+ * The styles of the parts for showing data, for Tailwind CSS 4.
+ *
+ * The product's own CSS imports it after Tailwind and the kit:
+ *
+ *   @import "tailwindcss";
+ *   @import "@verstat/ui/globals.css";
+ *   @import "@verstat/dataset/styles.css";
+ *
+ * It holds no style of its own: the filters and the panel of the sorting are drawn by the kit, and what
+ * they add is written with its roles. It tells Tailwind where their classes are. The automatic detection
+ * starts from the product's own sources and doesn't look into `node_modules`, so without this line the
+ * classes that only these parts use, such as the width of the field of the search, would be missing from
+ * the product's CSS, with no error.
+ */
+@source "../dist";

@@ -10,6 +10,7 @@ Built by `verstat map` from the headers of the documents. Don't edit it by hand:
 ## Documents
 
 - `README.md` — What Verstat is, how a project starts using it, and how to work on the framework itself. Read it first in this repository.
+- `docs/adding-a-filter-type.md` — How a type of a local filter, such as "one of", a range of dates or a text, is added to @verstat/dataset, and how a type that exists gets another control of the kit — when a type is made at all, the file of a type and what each part of its definition has to hold, the registry and the default of an attribute, what the engine gathers and when a type needs a change of the engine, the control and its translation, the example, the tests, and the traps. Read before changing packages/dataset/src/local-filters/types/ or LocalFilterField.
 - `docs/developing-the-command.md` — How the command verstat is built — the entry, the commands, a file for each check, the context they share, the problems they report — and how to add or change a check, with its tests, its documents and the limits every check keeps. Read before changing packages/method/src/.
 - `docs/finishing-a-task.md` — When a task that changes what a @verstat package publishes is finished — seven points, from its own defects fixed and a changeset that tells the outcome, through what it breaks and a rehearsed update, to the report — what falls away for a small change, and how the gate asks every commit for its changeset. Read before changing anything in packages/, when the gate asks for a changeset, and before reporting such a task as done.
 - `docs/git.md` — How this repository uses git — one long branch of code with a linear history and one branch of the built site, commits in Conventional Commits, one tag and one GitHub release for a version, which only the release makes, what never changes once released, and the settings of GitHub, which change only on the user's word. Read before you commit, branch, tag, or touch the history.
@@ -32,7 +33,9 @@ Built by `verstat map` from the headers of the documents. Don't edit it by hand:
 
 - `node_modules/@verstat/api-client/docs/MAP.md` — Every document of @verstat/api-client, with what it is about and when to read it. Read it to find the document you need.
 - `node_modules/@verstat/auth/docs/MAP.md` — Every document of @verstat/auth, with what it is about and when to read it. Read it to find the document you need.
+- `node_modules/@verstat/collection/docs/MAP.md` — Every document of @verstat/collection, with what it is about and when to read it. Read it to find the document you need.
 - `node_modules/@verstat/contract/docs/MAP.md` — Every document of @verstat/contract, with what it is about and when to read it. Read it to find the document you need.
+- `node_modules/@verstat/dataset/docs/MAP.md` — Every document of @verstat/dataset, with what it is about and when to read it. Read it to find the document you need.
 - `node_modules/@verstat/forms/docs/MAP.md` — Every document of @verstat/forms, with what it is about and when to read it. Read it to find the document you need.
 - `node_modules/@verstat/i18n/docs/MAP.md` — Every document of @verstat/i18n, with what it is about and when to read it. Read it to find the document you need.
 - `node_modules/@verstat/method/docs/MAP.md` — Every document of @verstat/method, with what it is about and when to read it. Read it to find the document you need.

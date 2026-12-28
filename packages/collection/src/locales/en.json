@@ -1,0 +1,13 @@
+{
+	"nothingFound": "Nothing found",
+	"nothingFoundHint": "No records match this search and these filters.",
+	"nothingLoaded": "No records",
+	"nothingLoadedHint": "By the conditions: {{summary}}. Change them to load other records.",
+	"noneYet": "No records yet",
+	"rowMenu": "Actions with the record",
+	"forbidden": "You are not allowed to see this data",
+	"forbiddenHint": "Permissions come with roles. Ask whoever grants them.",
+	"refreshFailed": "Couldn't refresh the list. You are looking at the previous records.",
+	"filterFailed": "Couldn't load by the new filters. You are looking at the records by the previous ones.",
+	"moreLines": "+{{count}} more"
+}

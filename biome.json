@@ -49,7 +49,7 @@
 			}
 		},
 		{
-			"includes": ["packages/ui/**"],
+			"includes": ["packages/ui/**", "packages/dataset/**", "packages/collection/**"],
 			"linter": {
 				"rules": {
 					"style": {

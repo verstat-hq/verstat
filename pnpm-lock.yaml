@@ -197,9 +197,15 @@ importers:
       '@verstat/auth':
         specifier: workspace:*
         version: link:packages/auth
+      '@verstat/collection':
+        specifier: workspace:*
+        version: link:packages/collection
       '@verstat/contract':
         specifier: workspace:*
         version: link:packages/contract
+      '@verstat/dataset':
+        specifier: workspace:*
+        version: link:packages/dataset
       '@verstat/forms':
         specifier: workspace:*
         version: link:packages/forms
@@ -411,6 +417,73 @@ importers:
         specifier: ^4.4.3
         version: 4.6.7
 
+  packages/collection:
+    dependencies:
+      '@verstat/contract':
+        specifier: workspace:*
+        version: link:../contract
+      '@verstat/values':
+        specifier: workspace:*
+        version: link:../values
+    devDependencies:
+      '@testing-library/dom':
+        specifier: ^10.4.1
+        version: 10.4.2
+      '@testing-library/react':
+        specifier: ^16.3.2
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@types/node':
+        specifier: ^24.19.5
+        version: 24.19.5
+      '@types/react':
+        specifier: ^19.2.17
+        version: 19.3.4
+      '@types/react-dom':
+        specifier: ^19.2.3
+        version: 19.3.0(@types/react@19.3.4)
+      '@verstat/api-client':
+        specifier: workspace:*
+        version: link:../api-client
+      '@verstat/dataset':
+        specifier: workspace:*
+        version: link:../dataset
+      '@verstat/i18n':
+        specifier: workspace:*
+        version: link:../i18n
+      '@verstat/ui':
+        specifier: workspace:*
+        version: link:../ui
+      happy-dom:
+        specifier: ^21.0.4
+        version: 21.0.4
+      i18next:
+        specifier: ^26.3.6
+        version: 26.7.2(typescript@7.0.2)
+      react:
+        specifier: ^19.2.7
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.2.7
+        version: 19.3.1(react@19.3.1)
+      react-i18next:
+        specifier: ^17.0.10
+        version: 17.1.13(i18next@26.7.2(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.0.2)
+      tailwindcss:
+        specifier: ^4.3.5
+        version: 4.3.5
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+      vite:
+        specifier: ^8.4.2
+        version: 8.4.2(@types/node@24.19.5)(jiti@2.7.0)(yaml@2.9.1)
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@24.19.5)(happy-dom@21.0.4)(vite@8.4.2(@types/node@24.19.5)(jiti@2.7.0)(yaml@2.9.1))
+      zod:
+        specifier: ^4.4.3
+        version: 4.6.7
+
   packages/contract:
     dependencies:
       '@verstat/values':
@@ -420,6 +493,73 @@ importers:
       '@types/node':
         specifier: ^24.19.5
         version: 24.19.5
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+      vite:
+        specifier: ^8.4.2
+        version: 8.4.2(@types/node@24.19.5)(jiti@2.7.0)(yaml@2.9.1)
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@24.19.5)(happy-dom@21.0.4)(vite@8.4.2(@types/node@24.19.5)(jiti@2.7.0)(yaml@2.9.1))
+      zod:
+        specifier: ^4.4.3
+        version: 4.6.7
+
+  packages/dataset:
+    dependencies:
+      '@verstat/contract':
+        specifier: workspace:*
+        version: link:../contract
+      '@verstat/values':
+        specifier: workspace:*
+        version: link:../values
+    devDependencies:
+      '@testing-library/dom':
+        specifier: ^10.4.1
+        version: 10.4.2
+      '@testing-library/react':
+        specifier: ^16.3.2
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@types/node':
+        specifier: ^24.19.5
+        version: 24.19.5
+      '@types/react':
+        specifier: ^19.2.17
+        version: 19.3.4
+      '@types/react-dom':
+        specifier: ^19.2.3
+        version: 19.3.0(@types/react@19.3.4)
+      '@verstat/api-client':
+        specifier: workspace:*
+        version: link:../api-client
+      '@verstat/i18n':
+        specifier: workspace:*
+        version: link:../i18n
+      '@verstat/ui':
+        specifier: workspace:*
+        version: link:../ui
+      happy-dom:
+        specifier: ^21.0.4
+        version: 21.0.4
+      i18next:
+        specifier: ^26.3.6
+        version: 26.7.2(typescript@7.0.2)
+      react:
+        specifier: ^19.2.7
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.2.7
+        version: 19.3.1(react@19.3.1)
+      react-i18next:
+        specifier: ^17.0.10
+        version: 17.1.13(i18next@26.7.2(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.0.2)
+      react-router:
+        specifier: ^7.18.8
+        version: 7.18.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      tailwindcss:
+        specifier: ^4.3.5
+        version: 4.3.5
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
@@ -729,9 +869,15 @@ importers:
       '@verstat/auth':
         specifier: workspace:*
         version: link:../packages/auth
+      '@verstat/collection':
+        specifier: workspace:*
+        version: link:../packages/collection
       '@verstat/contract':
         specifier: workspace:*
         version: link:../packages/contract
+      '@verstat/dataset':
+        specifier: workspace:*
+        version: link:../packages/dataset
       '@verstat/forms':
         specifier: workspace:*
         version: link:../packages/forms
