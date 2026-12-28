@@ -133,7 +133,7 @@ const options = withLocalCounts(loaded, local.counts);
 
 | A wide screen | |
 |---|---|
-| `LocalFilterBar` | the search, the button "Filter" with its popover, and the chips of what is chosen: `filters`, `items`, `options`, `searchPlaceholder`, `isLoading` |
+| `LocalFilterBar` | the search, the button "Filter" with its popover, and the chips of what is chosen: `filters`, `items`, `options`, `searchPlaceholder`, `isLoading`. It takes the width it is given and fits it: with less room the search gets narrower, and in less than 480 px the chips stand in a line of their own under it. So align what stands beside the bar by the top, `items-start` |
 | **A phone** | |
 | `LocalFilterChips` | the chips alone; with `onOpen` a chip only tells which one was pressed. `shape="pill"` is their form for a phone. When a chip is taken off, the keyboard goes on from its neighbour; `focusAfterLast` is the `ref` of what takes the focus after the last one |
 | `LocalFilterSheet` | the sheet: the list of the filters, or one of them, by `field` and `onFieldChange` |

@@ -44,7 +44,7 @@ export function CollectionDesktopFrame<TItem>({
 					{primaryAction && <PrimaryActionButton action={primaryAction} />}
 				</div>
 				{global && <GlobalFilterPanel {...global.editor} isLoading={isLoading} />}
-				<div className="flex min-w-0 items-end gap-2">
+				<div className="flex min-w-0 items-start gap-2">
 					<LocalFilterBar
 						filters={local}
 						items={filterItems}
