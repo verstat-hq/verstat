@@ -37,7 +37,8 @@ beforeAll(async () => {
 	// The modules are read anew: these panels have a layer that the windows above know nothing of.
 	vi.resetModules();
 	copies["two copies"] = await loadPanels();
-});
+	// As long as a test may take: CI loads the panels twice beside every other package.
+}, 30_000);
 
 beforeEach(() => {
 	setupI18n({
@@ -127,7 +128,7 @@ function OwnPopover({ Popover }: Pick<Panels, "Popover">) {
 }
 
 /** Time for Radix to begin to listen: it takes the press that has opened a layer for none of its own. */
-const settle = () => act(() => new Promise((done) => setTimeout(done, 20)));
+const settle = () => act(() => new Promise((done) => setTimeout(done, 5)));
 
 /** The panels that stand open. */
 const openPanels = () =>
