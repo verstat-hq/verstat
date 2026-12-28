@@ -20,5 +20,8 @@ export default defineConfig({
 	},
 	test: {
 		include: ["src/**/*.test.ts", "src/**/*.test.tsx"],
+		// A test opens the whole application, which takes up to four seconds in CI, where every package is
+		// tested at once. The limit is there to catch what hangs, and not what is slow.
+		testTimeout: 30_000,
 	},
 });

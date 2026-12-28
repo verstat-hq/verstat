@@ -10,6 +10,9 @@ export default defineConfig({
 		// catch what hangs, and not what is slow.
 		hookTimeout: 60_000,
 		testTimeout: 30_000,
+		// PostgreSQL counts a closed connection for a moment more, and on a busy machine for longer than
+		// the default second.
+		expect: { poll: { timeout: 10_000 } },
 		projects: [
 			{
 				extends: true,

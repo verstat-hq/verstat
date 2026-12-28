@@ -37,8 +37,7 @@ beforeAll(async () => {
 	// The modules are read anew: these panels have a layer that the windows above know nothing of.
 	vi.resetModules();
 	copies["two copies"] = await loadPanels();
-	// As long as a test may take: CI loads the panels twice beside every other package.
-}, 30_000);
+});
 
 beforeEach(() => {
 	setupI18n({
