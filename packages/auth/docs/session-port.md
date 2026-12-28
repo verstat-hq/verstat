@@ -81,7 +81,7 @@ The screens choose their words by the code of an `ApiError`, and a foreign serve
 
 ## What the server can't do
 
-Leave the method out. Without `register` the screen of sign-in has no registration, without `updateProfile` the name in the account is a text and not a field, and without `changePassword` there is no section of the password. Don't write a method that only throws: the button would be there.
+Leave the method out. Without `register` the screen of sign-in has no registration, without `updateProfile` the name in the account can't be changed, and without `changePassword` there is no row of the password. Don't write a method that only throws: the button would be there.
 
 So a server of your own on `@verstat/auth/server` with registration closed gives the front end a port without it:
 

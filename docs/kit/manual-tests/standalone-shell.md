@@ -23,4 +23,4 @@ The components: [StandaloneShell](../../../packages/ui/docs/components/standalon
 - **Cases 1 to 4:** the emulation of a phone in a browser has neither a keyboard nor safe areas.
 - **Case 5:** a test in code holds the flag `isComposing`; whether a real keyboard sets it before our handler isn't seen there.
 
-None of them has been passed on a device yet. In Chrome on a Mac, in the emulation of a phone, the order of cases 3 and 4 was seen on 2026-12-28 by the events of a real keyboard.
+None of them has been passed on a device yet. In Safari of the simulator of an iPhone case 2 was seen on 2026-12-28, on the sign-in page of `@verstat/auth`. In Chrome on a Mac, in the emulation of a phone, the order of cases 3 and 4 was seen on 2026-12-28 by the events of a real keyboard.

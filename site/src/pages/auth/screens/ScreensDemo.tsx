@@ -53,11 +53,24 @@ export function ScreensDemo(): React.ReactElement {
 			{/* The screens fill the window of an application; here they fill the frame of the demo. */}
 			<div className="overflow-hidden rounded-container border border-outline-variant bg-ground [&_main]:min-h-140">
 				<SessionProvider key={start} port={server} storagePrefix={STORAGE_PREFIX}>
-					<RequireSession login={<LoginScreen subtitle={t("screens.live.application")} />}>
-						<div className="max-w-60 pt-4">
-							<UserTile />
+					<RequireSession
+						actions={null}
+						login={
+							<LoginScreen
+								subtitle={t("screens.live.application")}
+								forgotten={t("screens.live.forgotten")}
+								// The page has a corner of its own, and is about more than this screen.
+								actions={null}
+								autoFocus={false}
+							/>
+						}
+					>
+						<div className="space-y-4 p-4">
+							<div className="max-w-60">
+								<UserTile />
+							</div>
+							<AccountScreen />
 						</div>
-						<AccountScreen />
 					</RequireSession>
 				</SessionProvider>
 			</div>

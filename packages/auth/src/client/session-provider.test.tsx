@@ -175,10 +175,11 @@ describe("SessionProvider: the session has ended", () => {
 		act(() => checkSession());
 		await waitFor(() => expect(result.current.status).toBe("guest"));
 		expect(result.current.isExpired).toBe(true);
+		expect(result.current.expiredEmail).toBe("someone@example.com");
 		expect(localStorage.getItem(LOGGED_IN_KEY)).toBeNull();
 
 		await act(() => result.current.login("someone@example.com", "secret-password"));
-		expect(result.current.isExpired).toBe(false);
+		expect(result.current).toMatchObject({ isExpired: false, expiredEmail: null });
 	});
 
 	it("a 401 to a wrong current password throws nobody out: the session is alive", async () => {
@@ -225,7 +226,11 @@ describe("SessionProvider: the session has ended", () => {
 	it("a signing out isn't 'the session has ended'", async () => {
 		const result = await signedIn();
 		await act(() => result.current.logout());
-		expect(result.current).toMatchObject({ status: "guest", isExpired: false });
+		expect(result.current).toMatchObject({
+			status: "guest",
+			isExpired: false,
+			expiredEmail: null,
+		});
 	});
 });
 

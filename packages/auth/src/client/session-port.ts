@@ -20,8 +20,8 @@ export interface SessionUser {
  * port knows.
  *
  * **What the server can't do, the port doesn't name:** without `register` the screen of sign-in has
- * no registration, without `updateProfile` the name in the account can't be changed, without
- * `changePassword` there is no section of the password.
+ * no registration, without `updateProfile` the name in the account can't be changed, and without
+ * `changePassword` the password can't.
  *
  * A refusal is thrown as an `ApiError` of `@verstat/api-client`, with the code by which the screens
  * choose their words. Anything else, such as a broken network, may be thrown as it is:

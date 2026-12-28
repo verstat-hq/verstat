@@ -28,7 +28,12 @@ export default function ScreensArticle(): React.ReactElement {
 
 			<ArticleSection title={t("screens.see.title")}>
 				<ProseList
-					items={[t("screens.see.register"), t("screens.see.end"), t("screens.see.silent")]}
+					items={[
+						t("screens.see.register"),
+						t("screens.see.password"),
+						t("screens.see.end"),
+						t("screens.see.silent"),
+					]}
 				/>
 				<ScreensDemo />
 			</ArticleSection>

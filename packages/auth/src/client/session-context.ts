@@ -15,6 +15,12 @@ export interface SessionContextValue<TUser extends SessionUser = AuthUser> {
 	user: TUser | null;
 	/** The session ended by itself, and not by a signing out: the screen of sign-in says so. */
 	isExpired: boolean;
+	/**
+	 * Whose session ended by itself, for the screen of sign-in to fill the email in. It isn't kept in
+	 * the browser, so after a reload of the page it is `null`; after a signing out too, as the next
+	 * person may be another one.
+	 */
+	expiredEmail: string | null;
 	/** To ask the server now, and not to wait for the next try. */
 	retry: () => Promise<void>;
 	login: (email: string, password: string) => Promise<void>;

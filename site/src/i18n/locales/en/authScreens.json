@@ -5,13 +5,15 @@
 		"see": {
 			"title": "What to look at",
 			"register": "Press the button with nothing filled in, or register with an email that is taken: each error stands at its field.",
-			"end": "Sign in and end the session: the screen of sign-in comes back, and says why.",
+			"password": "Sign in with a wrong password: it is selected, and the next one is typed over it.",
+			"end": "Sign in and end the session: the screen of sign-in comes back, says why, and has the email filled in.",
 			"silent": "Switch the server off and start anew: the screen says that the server doesn't answer, and comes back when you switch it on."
 		},
 		"live": {
 			"title": "Live",
 			"lead": "The server is made up, and lives in this page: nothing leaves it. The account is `{{email}}`, and its password is `{{password}}`.",
 			"application": "A made-up application",
+			"forgotten": "Forgot the password? It is written above.",
 			"end": "End the session",
 			"reload": "Start anew",
 			"reachable": "The server answers"
@@ -20,7 +22,7 @@
 			"title": "How a project puts them in",
 			"lead": "`RequireSession` stands once, around everything that is closed:",
 			"place": "Signing in has no address of its own. It stands in place of the closed screen, so after it a person is where they were going. The account does have one, and the project gives it:",
-			"account": "`UserTile` is for the side panel: it shows who has signed in, leads to the account, and signs out."
+			"account": "`UserTile` is for the side panel and for the system menu of a phone: the name of whoever has signed in opens a menu with the account and the signing out."
 		},
 		"needs": {
 			"title": "What they need",
@@ -30,10 +32,10 @@
 		},
 		"adds": {
 			"title": "What a project adds",
-			"login": "`LoginScreen` takes a line under the title, another way in under the form, and a line at the bottom of the page;",
-			"sections": "`AccountScreen` takes the sections of the other parts of the project as its children, and `AccountCardHeader` gives them the same header;",
-			"question": "`passwordQuestion` puts a question of another part under the fields of the password, and sends the answer to the server;",
-			"link": "`profileLink` of `UserTile` is a link of the project's own router."
+			"login": "`LoginScreen` takes the product's logo, a line under the title, a word about a forgotten password, another way in under the form, and a line at the bottom of the page. What isn't given leaves no empty place;",
+			"sections": "`AccountScreen` takes the sections of the other parts of the project as its children: `SettingsSection` and `SettingsRow` of the kit make them look alike;",
+			"question": "`passwordQuestion` puts a question of another part into the window of the password, and sends the answer to the server;",
+			"link": "`onOpenAccount` of `UserTile` leads to the account by the project's own router."
 		},
 		"next": {
 			"title": "Related pages",

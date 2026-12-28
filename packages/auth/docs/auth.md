@@ -114,8 +114,8 @@ The rest â€” the migration, the client of the data, the dictionary, the styles â
 | The account, for a screen of your own | `useUpdateProfile`, `UseUpdateProfileResult`, `useChangePassword`, `UseChangePasswordResult` |
 | **`@verstat/auth/screens`** | `node_modules/@verstat/auth/docs/screens.md` |
 | Signing in | `RequireSession`, `RequireSessionProps`, `LoginScreen`, `LoginScreenProps` |
-| The account | `AccountScreen`, `AccountScreenProps`, `PasswordQuestion`, `AccountCardHeader`, `AccountCardHeaderProps` |
-| Who has signed in, for a side panel | `UserTile`, `UserTileProps`, `UserTileLinkProps` |
+| The account | `AccountScreen`, `AccountScreenProps`, `PasswordQuestion` |
+| Who has signed in, for a side panel | `UserTile`, `UserTileProps` |
 | The words | `AUTH_NAMESPACE`, `authLocales` |
 
 `SessionContext` is for a test that gives a component a session by hand. An application reads it by `useSession`.

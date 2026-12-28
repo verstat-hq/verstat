@@ -35,9 +35,9 @@ Give it to the client, and not to the places that handle a failure: there are ma
 
 ## What the person sees
 
-`RequireSession` puts the screen of sign-in in place of the content, at the same address, and `LoginScreen` says that the session has ended. After signing in the person is on the same page. **What they had typed and not saved is lost:** the page was taken away. An application with long forms keeps a draft itself.
+`RequireSession` puts the screen of sign-in in place of the content, at the same address, and `LoginScreen` says that the session has ended, with the email filled in. After signing in the person is on the same page. **What they had typed and not saved is lost:** the page was taken away. An application with long forms keeps a draft itself.
 
-`isExpired` of `useSession` tells such an end from a signing out, for a screen of sign-in of your own.
+`isExpired` of `useSession` tells such an end from a signing out, for a screen of sign-in of your own, and `expiredEmail` is the email to fill in. It is `null` after a signing out, since the next person may be another one, and after a reload of the page, since nothing about the person is kept in the browser.
 
 ## A server that doesn't answer
 

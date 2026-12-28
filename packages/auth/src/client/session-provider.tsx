@@ -73,12 +73,17 @@ export function SessionProvider({
 	const [status, setStatus] = useState<SessionStatus>("loading");
 	const [user, setUser] = useState<SessionUser | null>(null);
 	const [isExpired, setIsExpired] = useState(false);
+	const [expiredEmail, setExpiredEmail] = useState<string | null>(null);
+	/** Whose session it is, for `end`: were the user in its dependencies, the session would start anew. */
+	const emailRef = useRef<string | null>(null);
 
 	const begin = useCallback(
 		(next: SessionUser) => {
 			localStorage.setItem(storageKey, "true");
+			emailRef.current = next.email ?? null;
 			setUser(next);
 			setIsExpired(false);
+			setExpiredEmail(null);
 			setStatus("authenticated");
 		},
 		[storageKey],
@@ -89,6 +94,8 @@ export function SessionProvider({
 			localStorage.removeItem(storageKey);
 			setUser(null);
 			setIsExpired(reason === "expired");
+			setExpiredEmail(reason === "expired" ? emailRef.current : null);
+			emailRef.current = null;
 			setStatus("guest");
 		},
 		[storageKey],
@@ -159,6 +166,7 @@ export function SessionProvider({
 			status,
 			user,
 			isExpired,
+			expiredEmail,
 			retry: () => retryRef.current(),
 			login: async (email, password) => begin(await asApiError(() => port.login(email, password))),
 			logout: async () => {
@@ -180,7 +188,7 @@ export function SessionProvider({
 			changePassword:
 				changePassword && ((...args) => asApiError(() => changePassword.apply(port, args))),
 		};
-	}, [status, user, isExpired, port, begin, end]);
+	}, [status, user, isExpired, expiredEmail, port, begin, end]);
 
 	return (
 		<SessionContext.Provider value={value}>

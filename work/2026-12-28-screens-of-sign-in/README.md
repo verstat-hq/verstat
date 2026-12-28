@@ -16,7 +16,7 @@ What they approved on 2026-12-28, and in which words, is in [0080](../../docs/de
 
 ## Where it stands
 
-The sketch is approved, and so is the list of what goes into the kit. The parts of the kit are done, with findings 3 and 4 of the review. `@verstat/auth` still has the screens it came with: they are next.
+The sketch is approved, and so is the list of what goes into the kit. The parts of the kit are done, with findings 3 and 4 of the review, and so are the screens of `@verstat/auth` on top of them. They were looked at in a browser and in the simulator of an iPhone, by the list below; a real phone hasn't seen them.
 
 ## Where each part goes
 
@@ -56,8 +56,8 @@ Looked through on 2026-12-28, at `6ded446`: what each package gives out, what it
 ## The order of the work
 
 1. Done. The kit: the parts of the table above, each with its document, tests, a stand on the site and a place in the demo. Not seen on a real phone: [the checklist](../../docs/kit/manual-tests/standalone-shell.md).
-2. `@verstat/auth`: the screens on top of them, with their document, words and tests, and its page on the site.
-3. A check on a phone and on a computer, in both themes and three languages, and with a full logo as well as with a mark.
+2. Done. `@verstat/auth`: the screens on top of them, with their document, words and tests, and its page on the site.
+3. Done. A check on a phone and on a computer, in both themes and three languages, and with a full logo as well as with a mark: in a browser at 320, 375, 768 and 1280 px, and in Safari of the simulator of an iPhone, with its keyboard. The keyboard showed two defects, both mended: the reason of a refusal stood under it, on the sign-in page after an ended session and in the window of the password.
 4. Done. Findings 3 and 4, in the kit. Findings 2, 5 and 6 belong to the packages of the server side, which are led elsewhere.
 
 <a id="before-deletion"></a>

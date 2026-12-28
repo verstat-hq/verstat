@@ -15,6 +15,7 @@ Ask the user, in one message and with your recommendations, what the project doe
 - **which server signs people in:** the project's own, or a foreign one that the project only calls. With a foreign one do parts 2 and 4 only;
 - **who may register:** everybody, or nobody but those the project lets in: `node_modules/@verstat/auth/docs/server.md`;
 - **which screens of the package to take:** all of them, or only the session, with screens of the project's own;
+- whom a person writes to about a forgotten password, for the screen of sign-in to say: the package doesn't restore one. There may be nobody, and then nothing is said;
 - whether they agree to what the package doesn't have: a forgotten password can't be restored, and addresses aren't confirmed.
 
 ## 2. The package
@@ -79,7 +80,7 @@ Ask the user, in one message and with your recommendations, what the project doe
    </ToastProvider>
    ```
 
-   `ToastProvider` of the kit is needed by `AccountScreen` alone, which tells by a toast that something is saved.
+   `ToastProvider` of the kit is needed by `AccountScreen` alone, which tells by a toast that something is saved. `EnvironmentProvider` and `ThemeProvider` of the kit stand above all of this: the screens go by the layout, and have a switch of the theme.
 3. **The words.** Register the dictionary of the screens in `setupI18n`: `{ ns: AUTH_NAMESPACE, resources: authLocales }`, both from `@verstat/auth/screens`. It comes in Ukrainian, English and Russian; for another language of the product, bring a dictionary translated from `authLocales.en`.
 4. **The styles.** One line in the product's own CSS, after Tailwind and the kit:
 
@@ -90,7 +91,7 @@ Ask the user, in one message and with your recommendations, what the project doe
    ```
 
    Without it the screens lose the classes that nothing else in the product uses, and no error says so.
-5. **The account.** Give `AccountScreen` an address of the project's own, and lead to it from `UserTile` in the side panel: `node_modules/@verstat/auth/docs/screens.md`.
+5. **The account.** Give `AccountScreen` an address of the project's own, and lead to it from `UserTile` in the side panel and in the system menu of a phone: `node_modules/@verstat/auth/docs/screens.md`.
 
 A project that takes only the session, with screens of its own, skips the words, the styles and `ToastProvider`.
 
@@ -99,7 +100,7 @@ A project that takes only the session, with screens of its own, skips the words,
 1. Apply the migration, start the server, and ask for any closed address without sign-in: the answer is 401.
 2. **Register the owner of the project first, before the server is open to anybody.** The first person in an empty table becomes the administrator of the platform.
 3. Sign out and in again. Reload the page: the person is still signed in. Look at the cookie in the browser: over HTTPS its name begins with `__Host-`, and it is `Secure`.
-4. Look at the screen of sign-in in the light and the dark theme, and at the width of a phone.
+4. Look at the screen of sign-in and at the account in the light and the dark theme, at the width of a phone, and in every language of the product: the logo is the product's, and the line about a forgotten password names whom to write to.
 5. End the session under the open application — delete its record from `sessions`, or change the password in another browser — and do something that asks the server: the screen of sign-in comes, and says that the session has ended.
 6. Stop the server, and reload the page: the application says that the server doesn't answer, and comes back by itself when it is up.
 7. Run the project's type check and its tests.

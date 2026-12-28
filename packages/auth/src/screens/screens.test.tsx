@@ -1,11 +1,19 @@
 // @vitest-environment happy-dom
 
-import { cleanup, render as renderBare, screen, waitFor } from "@testing-library/react";
+import { cleanup, render as renderBare, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { ApiError } from "@verstat/api-client";
 import { ErrorCode, TransportErrorCode } from "@verstat/contract";
 import { AppLanguage, setupI18n } from "@verstat/i18n";
-import { EnvironmentProvider, ToastProvider } from "@verstat/ui";
+import {
+	EnvironmentContext,
+	EnvironmentProvider,
+	type LayoutMode,
+	ThemeProvider,
+	ToastProvider,
+	uiLocales,
+	useEnvironment,
+} from "@verstat/ui";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { SessionContext, type SessionContextValue } from "../client/session-context.js";
 import type { SessionUser } from "../client/session-port.js";
@@ -26,7 +34,10 @@ beforeAll(() => {
 		defaultLng: AppLanguage.En,
 		fallbackLng: AppLanguage.En,
 		useLanguageDetector: false,
-		namespaces: [{ ns: AUTH_NAMESPACE, resources: authLocales }],
+		namespaces: [
+			{ ns: AUTH_NAMESPACE, resources: authLocales },
+			{ ns: "ui", resources: uiLocales },
+		],
 		defaultNS: AUTH_NAMESPACE,
 	});
 });
@@ -42,11 +53,26 @@ const user: SessionUser = {
 	createdAt: "2026-09-01T10:00:00.000Z" as SessionUser["createdAt"],
 };
 
-function render(ui: React.ReactNode, session: Partial<Session> = {}) {
+/** The environment of the tests with the layout of a phone, or of a wide screen. */
+function InLayout({ mode, children }: { mode: LayoutMode; children: React.ReactNode }) {
+	const environment = useEnvironment();
+	return (
+		<EnvironmentContext.Provider value={{ ...environment, layoutMode: mode }}>
+			{children}
+		</EnvironmentContext.Provider>
+	);
+}
+
+function render(
+	ui: React.ReactNode,
+	session: Partial<Session> = {},
+	layout: LayoutMode = "desktop",
+) {
 	const value: Session = {
 		status: "guest",
 		user: null,
 		isExpired: false,
+		expiredEmail: null,
 		retry: async () => {},
 		login: async () => {},
 		logout: async () => {},
@@ -57,23 +83,32 @@ function render(ui: React.ReactNode, session: Partial<Session> = {}) {
 	};
 	return renderBare(
 		<EnvironmentProvider>
-			<ToastProvider>
-				<SessionContext.Provider value={value}>{ui}</SessionContext.Provider>
-			</ToastProvider>
+			<InLayout mode={layout}>
+				<ThemeProvider>
+					<ToastProvider>
+						<SessionContext.Provider value={value}>{ui}</SessionContext.Provider>
+					</ToastProvider>
+				</ThemeProvider>
+			</InLayout>
 		</EnvironmentProvider>,
 	);
 }
 
 const field = (label: RegExp) => screen.getByLabelText(label) as HTMLInputElement;
 const press = (name: string) => userEvent.click(screen.getByRole("button", { name }));
+const selected = (input: HTMLInputElement) =>
+	input.value.slice(input.selectionStart ?? 0, input.selectionEnd ?? 0);
 const refuse = (code: string, status?: number) =>
 	vi.fn(async () => {
 		throw new ApiError(code, "whatever the server says", status);
 	});
 
 describe("LoginScreen", () => {
-	const renderLogin = (session: Partial<Session> = {}, props: LoginScreenProps = {}) =>
-		render(<LoginScreen {...props} />, session);
+	const renderLogin = (
+		session: Partial<Session> = {},
+		props: LoginScreenProps = {},
+		layout?: LayoutMode,
+	) => render(<LoginScreen {...props} />, session, layout);
 
 	it("an empty form: errors at the fields, the focus in the first one, no request", async () => {
 		const login = vi.fn(async () => {});
@@ -100,7 +135,7 @@ describe("LoginScreen", () => {
 		expect(screen.queryByText(/^Check the email/)).toBeNull();
 	});
 
-	it("signing in: a wrong pair is told above the button, and not at a field", async () => {
+	it("signing in: a wrong pair is told above the button, and the next password is typed over this one", async () => {
 		const login = refuse(AuthErrorCode.InvalidCredentials, 401);
 		renderLogin({ login });
 		await userEvent.type(field(/^Email/), "olena@example.com");
@@ -111,6 +146,8 @@ describe("LoginScreen", () => {
 		expect(login).toHaveBeenCalledWith("olena@example.com", "short");
 		expect((await screen.findByRole("alert")).textContent).toBe("Wrong email or password");
 		expect(screen.queryByText("whatever the server says")).toBeNull();
+		expect(document.activeElement).toBe(field(/^Password/));
+		expect(selected(field(/^Password/))).toBe("short");
 	});
 
 	it.each([
@@ -122,12 +159,14 @@ describe("LoginScreen", () => {
 		await userEvent.type(field(/^Password/), "secret-password");
 		await press("Sign in");
 		expect((await screen.findByRole("alert")).textContent).toMatch(text);
+		// The password isn't to blame, and stays as it was typed.
+		expect(document.activeElement).not.toBe(field(/^Password/));
 	});
 
 	it("registering: a short password before a request, a taken email at its field", async () => {
 		const register = refuse(AuthErrorCode.EmailTaken, 409);
 		renderLogin({ register });
-		await press("No account? Sign up");
+		await press("Sign up");
 		expect(screen.getByRole("heading", { name: "Sign up" })).toBeTruthy();
 
 		await userEvent.type(field(/^Email/), "olena@example.com");
@@ -150,15 +189,71 @@ describe("LoginScreen", () => {
 		expect(screen.queryByText(/Sign up/)).toBeNull();
 	});
 
-	it("the session has ended: it is said why; the places of the application are filled", () => {
-		renderLogin(
-			{ isExpired: true },
-			{ subtitle: "Notes", extra: <button type="button">Another way</button>, footer: "v1.2.3" },
-		);
+	it("the first empty field has the focus on a wide screen, and none has it on a phone", () => {
+		renderLogin();
+		expect(document.activeElement).toBe(field(/^Email/));
+		cleanup();
+
+		renderLogin({}, {}, "mobile");
+		expect(document.activeElement).toBe(document.body);
+		cleanup();
+
+		renderLogin({}, { autoFocus: false });
+		expect(document.activeElement).toBe(document.body);
+	});
+
+	it("the session has ended: it is said why, the email is filled in, and the password is awaited", () => {
+		renderLogin({ isExpired: true, expiredEmail: "olena@example.com" });
 		expect(screen.getByText("Your session has ended. Sign in again.")).toBeTruthy();
-		for (const text of ["Notes", "Another way", "v1.2.3"]) {
+		expect(field(/^Email/).value).toBe("olena@example.com");
+		expect(document.activeElement).toBe(field(/^Password/));
+	});
+
+	it("after the first try the answer stands alone, and not under the reason of the end", async () => {
+		renderLogin({
+			isExpired: true,
+			expiredEmail: "olena@example.com",
+			login: refuse(AuthErrorCode.InvalidCredentials, 401),
+		});
+		await userEvent.type(field(/^Password/), "wrong{Enter}");
+		expect((await screen.findByRole("alert")).textContent).toBe("Wrong email or password");
+		expect(screen.queryByText(/^Your session has ended/)).toBeNull();
+	});
+
+	it("the places of the application are filled, and a forgotten password isn't for whoever registers", async () => {
+		renderLogin(
+			{},
+			{
+				logo: <b>Acme</b>,
+				actions: <a href="/help">Help</a>,
+				subtitle: "Notes",
+				forgotten: "Write to the administrator",
+				extra: <button type="button">Another way</button>,
+				footer: "v1.2.3",
+			},
+		);
+		for (const text of [
+			"Acme",
+			"Help",
+			"Notes",
+			"Write to the administrator",
+			"Another way",
+			"v1.2.3",
+		]) {
 			expect(screen.getByText(text)).toBeTruthy();
 		}
+
+		await press("Sign up");
+		expect(screen.queryByText("Write to the administrator")).toBeNull();
+		await press("Sign in");
+		expect(screen.getByText("Write to the administrator")).toBeTruthy();
+	});
+
+	it("what isn't given leaves no place: the form ends with its button", () => {
+		renderLogin({ register: undefined });
+		const form = document.querySelector("form");
+		expect(form?.lastElementChild?.textContent).toBe("Sign in");
+		expect(screen.queryByRole("contentinfo")).toBeNull();
 	});
 });
 
@@ -186,29 +281,29 @@ describe("RequireSession", () => {
 });
 
 describe("UserTile", () => {
-	const link = <a href="/profile">_</a>;
+	it.each([false, true])(
+		"the name opens a menu with the account and the signing out; in the rail: %s",
+		async (collapsed) => {
+			const logout = vi.fn(async () => {});
+			const onOpenAccount = vi.fn();
+			render(<UserTile collapsed={collapsed} onOpenAccount={onOpenAccount} />, { user, logout });
 
-	it("the name leads to the profile, and the signing out stands beside it", async () => {
-		const logout = vi.fn(async () => {});
-		render(<UserTile profileLink={link} />, { user, logout });
+			const name = () => screen.getByRole("button", { name: /Olena/ });
+			await userEvent.click(name());
+			await userEvent.click(await screen.findByRole("menuitem", { name: "Profile" }));
+			expect(onOpenAccount).toHaveBeenCalledOnce();
 
-		const profile = screen.getByRole("link", { name: "User profile: Olena" });
-		expect(profile.getAttribute("href")).toBe("/profile");
-		expect(profile.textContent).toBe("Olena");
-		await press("Sign out");
-		expect(logout).toHaveBeenCalledOnce();
-	});
+			await userEvent.click(name());
+			await userEvent.click(await screen.findByRole("menuitem", { name: "Sign out" }));
+			expect(logout).toHaveBeenCalledOnce();
+		},
+	);
 
-	it("without a name it shows the email; without a link it is just a tile", () => {
+	it("without a name it shows the email; with no way to the account there is only the signing out", async () => {
 		render(<UserTile />, { user: { ...user, name: null } });
-		expect(screen.getByText("olena@example.com")).toBeTruthy();
-		expect(screen.queryByRole("link")).toBeNull();
-	});
-
-	it("in the rail there is only the way to the profile", () => {
-		render(<UserTile collapsed profileLink={link} />, { user });
-		expect(screen.getByRole("link", { name: "User profile: Olena" }).textContent).toBe("");
-		expect(screen.queryByRole("button", { name: "Sign out" })).toBeNull();
+		await press("olena@example.com");
+		await screen.findByRole("menu");
+		expect(screen.getAllByRole("menuitem").map((item) => item.textContent)).toEqual(["Sign out"]);
 	});
 });
 
@@ -216,40 +311,69 @@ describe("AccountScreen", () => {
 	const renderAccount = (session: Partial<Session> = {}, props: AccountScreenProps = {}) =>
 		render(<AccountScreen {...props} />, { status: "authenticated", user, ...session });
 
-	async function fillPasswords(current: string, next: string): Promise<void> {
-		await userEvent.type(field(/^Current password/), current);
-		await userEvent.type(field(/^New password/), next);
+	/** The window of the password, opened and filled in. */
+	async function fillPasswords(current: string, next: string): Promise<HTMLElement> {
+		await press("Change");
+		const form = await screen.findByRole("dialog", { name: "Change the password" });
+		await userEvent.type(within(form).getByLabelText(/^Current password/), current);
+		await userEvent.type(within(form).getByLabelText(/^New password/), next);
+		return form;
+	}
+
+	async function changePasswords(current: string, next: string): Promise<void> {
+		await fillPasswords(current, next);
 		await press("Change password");
 	}
+
+	const isClosed = () => waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 
 	it("without a user there is no screen", () => {
 		renderAccount({ user: null });
 		expect(screen.queryByRole("heading")).toBeNull();
 	});
 
-	it("the email and the date are a text, and not disabled fields", () => {
+	it("shows who it is, and no field until a window is opened", () => {
 		renderAccount();
-		expect(screen.getByText("olena@example.com").tagName).toBe("DD");
-		expect(screen.queryByLabelText(/^Email/)).toBeNull();
+		expect(screen.getByRole("heading", { name: "Olena" })).toBeTruthy();
+		expect(screen.getByText("olena@example.com")).toBeTruthy();
+		expect(screen.getByText(/^Here since .*2026/)).toBeTruthy();
+		expect(document.querySelector("input")).toBeNull();
 	});
 
-	it("an empty name isn't saved, and a filled one is, trimmed and with a message", async () => {
+	it("without a name the email stands in its place, once", () => {
+		renderAccount({ user: { ...user, name: null } });
+		expect(screen.getAllByText("olena@example.com")).toHaveLength(1);
+	});
+
+	it("an empty name isn't saved, and a filled one is, trimmed, by Enter and with a message", async () => {
 		const updateProfile = vi.fn(async () => {});
 		renderAccount({ updateProfile });
 
+		await press("Edit");
+		await screen.findByRole("dialog", { name: "Personal data" });
+		expect(field(/^Name/).value).toBe("Olena");
 		await userEvent.clear(field(/^Name/));
 		await press("Save");
 		expect(screen.getByText("Enter your name")).toBeTruthy();
 		await waitFor(() => expect(document.activeElement).toBe(field(/^Name/)));
 		expect(updateProfile).not.toHaveBeenCalled();
 
-		await userEvent.type(field(/^Name/), "  Olena Koval  ");
-		await press("Save");
-		expect(updateProfile).toHaveBeenCalledWith("Olena Koval");
+		await userEvent.type(field(/^Name/), "  Olena Koval  {Enter}");
+		await waitFor(() => expect(updateProfile).toHaveBeenCalledWith("Olena Koval"));
 		expect(await screen.findByText("Name saved")).toBeTruthy();
+		await isClosed();
 	});
 
-	it("the change of the password: the fields are cleared, a message, and the other part's answer went with the request", async () => {
+	it("a name that couldn't be saved stays in the window, with the reason", async () => {
+		renderAccount({ updateProfile: refuse(ErrorCode.RateLimited, 429) });
+		await press("Edit");
+		await userEvent.type(field(/^Name/), " Koval");
+		await press("Save");
+		expect((await screen.findByRole("alert")).textContent).toMatch(/^Too many attempts/);
+		expect(field(/^Name/).value).toBe("Olena Koval");
+	});
+
+	it("the change of the password: the window goes, a message comes, and the other part's answer went with the request", async () => {
 		const changePassword = vi.fn(async () => {});
 		const onPasswordChanged = vi.fn();
 		renderAccount(
@@ -259,25 +383,44 @@ describe("AccountScreen", () => {
 				onPasswordChanged,
 			},
 		);
-		expect(screen.getByText("And the assistants?")).toBeTruthy();
+		expect(screen.queryByText("And the assistants?")).toBeNull();
 
-		await fillPasswords("secret-password", "new-secret-123");
+		const form = await fillPasswords("secret-password", "new-secret-123");
+		expect(within(form).getByText("And the assistants?")).toBeTruthy();
+		await userEvent.keyboard("{Enter}");
 
+		await waitFor(() => expect(changePassword).toHaveBeenCalledOnce());
 		expect(changePassword).toHaveBeenCalledWith("secret-password", "new-secret-123", {
 			keep: true,
 		});
 		expect(await screen.findByText("Password changed, signed out everywhere else")).toBeTruthy();
-		expect(field(/^Current password/).value).toBe("");
-		expect(field(/^New password/).value).toBe("");
-		expect(screen.queryByText("Enter your current password")).toBeNull();
 		expect(onPasswordChanged).toHaveBeenCalledOnce();
+		await isClosed();
 	});
 
-	it("a wrong current password is told at its field, and goes with the correction", async () => {
+	it("Enter while the password is being sent doesn't send it twice", async () => {
+		const changePassword = vi.fn(() => new Promise<void>(() => {}));
+		renderAccount({ changePassword });
+		await fillPasswords("secret-password", "new-secret-123");
+		await userEvent.keyboard("{Enter}{Enter}");
+		expect(changePassword).toHaveBeenCalledOnce();
+	});
+
+	it("a manager of passwords is told whose password it is", async () => {
+		renderAccount();
+		const form = await fillPasswords("secret-password", "new-secret-123");
+		const name = form.querySelector<HTMLInputElement>('input[autocomplete="username"]');
+		expect(name?.value).toBe("olena@example.com");
+		expect(name?.hidden).toBe(true);
+	});
+
+	it("a wrong current password is told at its field and selected, and goes with the correction", async () => {
 		renderAccount({ changePassword: refuse(AuthErrorCode.InvalidCredentials, 401) });
-		await fillPasswords("wrong-password", "new-secret-123");
+		await changePasswords("wrong-password", "new-secret-123");
 
 		expect(await screen.findByText("The current password is wrong")).toBeTruthy();
+		expect(document.activeElement).toBe(field(/^Current password/));
+		expect(selected(field(/^Current password/))).toBe("wrong-password");
 		await userEvent.type(field(/^Current password/), "!");
 		expect(screen.queryByText("The current password is wrong")).toBeNull();
 	});
@@ -285,24 +428,40 @@ describe("AccountScreen", () => {
 	it("a new password that is too short is refused before a request", async () => {
 		const changePassword = vi.fn(async () => {});
 		renderAccount({ changePassword });
-		await fillPasswords("secret-password", "short");
+		await changePasswords("secret-password", "short");
 		expect(screen.getByText("The password must be at least 8 characters long")).toBeTruthy();
 		expect(changePassword).not.toHaveBeenCalled();
 	});
 
 	it("any other refusal is above the button and in words, and not in the text of the server", async () => {
 		renderAccount({ changePassword: refuse(ErrorCode.Internal, 500) });
-		await fillPasswords("secret-password", "new-secret-123");
+		await changePasswords("secret-password", "new-secret-123");
 		expect((await screen.findByRole("alert")).textContent).not.toContain("whatever");
 	});
 
-	it("a server that changes nothing: the name is a text, no section of the password, the other section is there", () => {
+	it("the reason of a refusal comes into sight: the keyboard of a phone covers the end of a window", async () => {
+		const scroll = vi.spyOn(Element.prototype, "scrollIntoView");
+		renderAccount({ changePassword: refuse(ErrorCode.Internal, 500) });
+		await changePasswords("secret-password", "new-secret-123");
+		const alert = await screen.findByRole("alert");
+		expect(scroll.mock.contexts).toContain(alert);
+		scroll.mockRestore();
+	});
+
+	it("the signing out is here too", async () => {
+		const logout = vi.fn(async () => {});
+		renderAccount({ logout });
+		await press("Sign out");
+		expect(logout).toHaveBeenCalledOnce();
+	});
+
+	it("a server that changes nothing: the signing out alone, and the other section is there", () => {
 		renderAccount(
 			{ updateProfile: undefined, changePassword: undefined },
 			{ children: <p>Assistants</p> },
 		);
-		expect(screen.getByText("Olena").tagName).toBe("DD");
-		expect(screen.queryByRole("button")).toBeNull();
+		expect(screen.getAllByRole("button").map((button) => button.textContent)).toEqual(["Sign out"]);
+		expect(screen.queryByText("Password")).toBeNull();
 		expect(screen.getByText("Assistants")).toBeTruthy();
 	});
 });

@@ -1,22 +1,41 @@
 import { ApiError } from "@verstat/api-client";
 import { useTranslation } from "@verstat/i18n";
-import { Alert, AlertDescription, Button, Card, Input } from "@verstat/ui";
-import { useState } from "react";
+import {
+	Alert,
+	AlertDescription,
+	Button,
+	Input,
+	StandaloneShell,
+	type StandaloneShellProps,
+	useFocusFirstError,
+	useLayoutMode,
+} from "@verstat/ui";
+import { useEffect, useRef, useState } from "react";
 import { useSession } from "../client/use-session.js";
 import { AuthErrorCode } from "../shared/error-code.js";
 import { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from "../shared/limits.js";
 import { authCredentialsSchema } from "../shared/schemas.js";
-import { useFocusFirstError } from "./hooks/use-focus-first-error.js";
 import { AUTH_NAMESPACE } from "./locales/index.js";
+import { RequestFailure } from "./RequestFailure.js";
 import { type RequestErrorKey, requestErrorKey } from "./request-error-key.js";
 
-export interface LoginScreenProps {
+/** `logo`, `actions` and `footer` are those of `StandaloneShell` of the kit, on which the screen stands. */
+export interface LoginScreenProps
+	extends Pick<StandaloneShellProps, "logo" | "actions" | "footer"> {
 	/** The line under the title: what this application is. */
 	subtitle?: string;
-	/** Under the form, inside the card: another way to sign in, or a quick one for a developer. */
+	/**
+	 * What to do about a forgotten password, in the words of the product: whom to write to. The package
+	 * doesn't restore a password, so without it nothing is said.
+	 */
+	forgotten?: React.ReactNode;
+	/** Under the form: another way to sign in, or a quick one for a developer. */
 	extra?: React.ReactNode;
-	/** At the bottom of the page: the name and the version of the application. */
-	footer?: React.ReactNode;
+	/**
+	 * The first empty field takes the focus on a wide screen; on a phone it never does, or the keyboard
+	 * would cover the page at once. `false` is for a screen that stands inside a page of something else.
+	 */
+	autoFocus?: boolean;
 }
 
 const isEmail = (value: string): boolean =>
@@ -32,13 +51,22 @@ const isEmail = (value: string): boolean =>
  *
  * With a server that can't register anybody, or has closed it, there is no way to the registration.
  */
-export function LoginScreen({ subtitle, extra, footer }: LoginScreenProps): React.ReactElement {
+export function LoginScreen({
+	subtitle,
+	forgotten,
+	extra,
+	autoFocus = true,
+	...shell
+}: LoginScreenProps): React.ReactElement {
 	const { t } = useTranslation(AUTH_NAMESPACE);
-	const { login, register, isExpired } = useSession();
+	const { login, register, isExpired, expiredEmail } = useSession();
 	const { formRef, focusFirstError } = useFocusFirstError();
+	const isPhone = useLayoutMode() === "mobile";
+	const emailRef = useRef<HTMLInputElement>(null);
+	const passwordRef = useRef<HTMLInputElement>(null);
 
 	const [isRegistering, setIsRegistering] = useState(false);
-	const [email, setEmail] = useState("");
+	const [email, setEmail] = useState(expiredEmail ?? "");
 	const [password, setPassword] = useState("");
 	/** The button has been pressed: it is time to show the empty fields. */
 	const [isChecked, setIsChecked] = useState(false);
@@ -52,6 +80,15 @@ export function LoginScreen({ subtitle, extra, footer }: LoginScreenProps): Reac
 	const canRegister = register !== undefined;
 	const mode = isRegistering && canRegister ? "register" : "login";
 	const minLength = { min: PASSWORD_MIN_LENGTH };
+
+	// Once, when the screen comes: a tablet that is turned doesn't call the focus back.
+	const isFocusedAtStart = useRef(autoFocus && !isPhone);
+	useEffect(() => {
+		if (!isFocusedAtStart.current) return;
+		isFocusedAtStart.current = false;
+		const first = emailRef.current?.value ? passwordRef : emailRef;
+		first.current?.focus();
+	}, []);
 
 	function emailError(): string | undefined {
 		if (!email.trim()) return isChecked ? t("errors.emailRequired") : undefined;
@@ -86,8 +123,13 @@ export function LoginScreen({ subtitle, extra, footer }: LoginScreenProps): Reac
 			if (cause.code === AuthErrorCode.EmailTaken) {
 				setTakenEmail(email);
 				focusFirstError();
-			} else {
-				setFailure(requestErrorKey(cause));
+				return;
+			}
+			setFailure(requestErrorKey(cause));
+			if (cause.code === AuthErrorCode.InvalidCredentials) {
+				// The mistake is most likely here: the next password is typed over this one.
+				passwordRef.current?.focus();
+				passwordRef.current?.select();
 			}
 		}
 	}
@@ -101,73 +143,75 @@ export function LoginScreen({ subtitle, extra, footer }: LoginScreenProps): Reac
 	}
 
 	return (
-		<main className="grid min-h-dvh grid-rows-[1fr_auto_1fr] justify-items-center gap-6 bg-ground p-4">
-			<Card padding="lg" className="row-start-2 w-full max-w-sm">
-				<form ref={formRef} noValidate onSubmit={handleSubmit} className="flex flex-col gap-5">
-					<header>
-						<h1 className="font-title text-page-title text-on-surface">{t(`${mode}.title`)}</h1>
-						{subtitle && <p className="mt-1 text-body text-on-surface-variant">{subtitle}</p>}
-					</header>
+		<StandaloneShell {...shell}>
+			<form ref={formRef} noValidate onSubmit={handleSubmit} className="flex flex-col gap-5">
+				<header>
+					<h1 className="font-title text-page-title text-on-surface">{t(`${mode}.title`)}</h1>
+					{subtitle && <p className="mt-1 text-body text-on-surface-variant">{subtitle}</p>}
+				</header>
 
-					{isExpired && (
-						<Alert variant="info">
-							<AlertDescription>{t("login.expired")}</AlertDescription>
-						</Alert>
-					)}
+				{/* Until the first try: after it the answer matters, and on a phone there is no room for both
+				    above the keyboard. */}
+				{isExpired && !isChecked && mode === "login" && (
+					<Alert variant="info">
+						<AlertDescription>{t("login.expired")}</AlertDescription>
+					</Alert>
+				)}
 
-					<div className="flex flex-col gap-4">
-						<Input
-							type="email"
-							label={t("fields.email")}
-							autoComplete="email"
-							required
-							value={email}
-							onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
-								setEmail(event.target.value)
-							}
-							onBlur={() => setIsEmailLeft(true)}
-							errorMessage={emailError()}
-						/>
-						<Input
-							type="password"
-							label={t("fields.password")}
-							autoComplete={mode === "login" ? "current-password" : "new-password"}
-							required
-							maxLength={PASSWORD_MAX_LENGTH}
-							value={password}
-							onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
-								setPassword(event.target.value)
-							}
-							onBlur={() => setIsPasswordLeft(true)}
-							helperText={mode === "register" ? t("fields.passwordHint", minLength) : undefined}
-							errorMessage={passwordError()}
-						/>
-					</div>
+				{/* Both fields are needed, so neither has an asterisk: a screen reader hears it by itself. */}
+				<div className="flex flex-col gap-4">
+					<Input
+						ref={emailRef}
+						type="email"
+						name="email"
+						label={t("fields.email")}
+						// Not "email": a manager of passwords keeps the pair by the name of the user.
+						autoComplete="username"
+						aria-required
+						value={email}
+						onChange={(event: React.ChangeEvent<HTMLInputElement>) => setEmail(event.target.value)}
+						onBlur={() => setIsEmailLeft(true)}
+						errorMessage={emailError()}
+					/>
+					<Input
+						ref={passwordRef}
+						type="password"
+						name="password"
+						label={t("fields.password")}
+						autoComplete={mode === "login" ? "current-password" : "new-password"}
+						aria-required
+						maxLength={PASSWORD_MAX_LENGTH}
+						value={password}
+						onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
+							setPassword(event.target.value)
+						}
+						onBlur={() => setIsPasswordLeft(true)}
+						helperText={mode === "register" ? t("fields.passwordHint", minLength) : undefined}
+						errorMessage={passwordError()}
+					/>
+				</div>
 
-					{failure && (
-						<Alert variant="error">
-							<AlertDescription>{t(failure)}</AlertDescription>
-						</Alert>
-					)}
+				<RequestFailure reason={failure} />
 
-					<div className="flex flex-col gap-2">
-						<Button type="submit" size="lg" loading={isSending} className="w-full">
-							{t(`${mode}.submit`)}
-						</Button>
+				<Button type="submit" size="lg" loading={isSending} className="w-full">
+					{t(`${mode}.submit`)}
+				</Button>
+
+				{(canRegister || (forgotten && mode === "login")) && (
+					<div className="flex flex-col items-center gap-1 text-center text-on-surface-variant">
 						{canRegister && (
-							<Button type="button" variant="text" onClick={switchMode}>
-								{t(mode === "login" ? "login.toRegister" : "register.toLogin")}
-							</Button>
+							<p className="flex flex-wrap items-center justify-center text-body">
+								{t(mode === "login" ? "login.noAccount" : "register.haveAccount")}
+								<Button type="button" variant="text" size="sm" onClick={switchMode}>
+									{t(mode === "login" ? "login.toRegister" : "register.toLogin")}
+								</Button>
+							</p>
 						)}
-						{extra}
+						{forgotten && mode === "login" && <div className="text-caption">{forgotten}</div>}
 					</div>
-				</form>
-			</Card>
-			{footer && (
-				<footer className="row-start-3 self-end text-caption text-on-surface-variant">
-					{footer}
-				</footer>
-			)}
-		</main>
+				)}
+				{extra}
+			</form>
+		</StandaloneShell>
 	);
 }

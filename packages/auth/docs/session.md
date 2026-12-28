@@ -34,7 +34,7 @@ const { status, user, logout } = useSession();
 
 **`unavailable` isn't `guest`.** A server that is down says nothing of the session, and a person thrown out to the screen of sign-in would think that they have lost it. `RequireSession` tells the four apart, so an application rarely reads `status` itself: `node_modules/@verstat/auth/docs/screens.md`.
 
-`isExpired` says that the session ended by itself: `node_modules/@verstat/auth/docs/session-end.md`.
+`isExpired` says that the session ended by itself, and `expiredEmail` whose it was: `node_modules/@verstat/auth/docs/session-end.md`.
 
 `login`, `register` and `logout` are for a screen of your own. `login` and `register` throw an `ApiError` when the server refuses: choose the words by its `code`, one of `AuthErrorCode` or of the contract, and never show the text of the server. `logout` doesn't throw: when the server couldn't be reached, the person sees the screen of sign-in all the same.
 

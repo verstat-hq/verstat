@@ -39,7 +39,7 @@ They also asked for the boundaries of all packages to be looked through, so that
 2. **On a phone there is no card:** the form begins at the top and takes the whole width, clear of the safe areas.
 3. **On a computer it is a card** in the middle, with the logo above it.
 4. **No asterisk** on the fields of signing in and registering, since both are needed. On a computer the first empty field takes the focus; on a phone it doesn't, or the keyboard would cover the page at once.
-5. **A wrong password is selected,** so that the next one is typed over it. When a session has ended by itself, the email is filled in, and only the password is left. After a signing out it isn't: the next person may be another one.
+5. **A wrong password is selected,** so that the next one is typed over it. When a session has ended by itself, the email is filled in, and only the password is left. After a signing out it isn't: the next person may be another one. That the session has ended is said until the first try: above the keyboard of a phone there is no room for it and for the answer.
 6. **A forgotten password** has a line of the product's own words. Without the words there is no line.
 7. **While the application opens** there is the logo, and after a moment a line under it. A server that doesn't answer is told of under the logo too, with the language and the theme.
 8. **The account shows the person first:** the initials, the name, the email; under them rows with a button each. It has no padding of its own, as the shell gives it.
@@ -71,4 +71,6 @@ Two halves on a computer, with a picture that the product gives.
 - The kit gets components that any application needs, whether it takes `@verstat/auth` or not.
 - `AccountCardHeader`, a basic component in `@verstat/auth`, has no place in the new account.
 - `@verstat/auth` isn't published yet, so its properties can change with no upgrade note. The kit is published, and what it gets is described in a changeset as always.
-- It isn't in the code yet: the task says where the work stands.
+- `SessionProvider` remembers whose session has ended, `expiredEmail`, while the page is open. It isn't written into the browser: on a shared computer the email of one person would be shown to another.
+- `UserTile` takes `onOpenAccount` in place of a link: an item of a menu does something, and isn't a link. So the account can't be opened from it in a new tab.
+- A window of the password is a `<form>` of its own, and doesn't take Enter from `FormShell`: a manager of passwords looks for a form.

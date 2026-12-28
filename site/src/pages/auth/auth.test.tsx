@@ -40,7 +40,7 @@ describe("the screens at work", () => {
 		fill(/^Email/, DEMO_EMAIL);
 		fill(/^Password/, DEMO_PASSWORD);
 		await press("Sign in");
-		await waitFor(() => screen.getByRole("heading", { name: "User profile" }), WAIT);
+		await waitFor(() => screen.getByRole("heading", { name: "Profile" }), WAIT);
 	}
 
 	it("lets in by the password that the page tells, and refuses another one", async () => {
@@ -53,7 +53,7 @@ describe("the screens at work", () => {
 
 		fill(/^Password/, DEMO_PASSWORD);
 		await press("Sign in");
-		await waitFor(() => screen.getByRole("heading", { name: "User profile" }), WAIT);
+		await waitFor(() => screen.getByRole("heading", { name: "Profile" }), WAIT);
 		await press("Sign out");
 		await waitFor(() => screen.getByRole("heading", { name: "Sign in" }), WAIT);
 		expectClean();
@@ -75,7 +75,7 @@ describe("the screens at work", () => {
 
 		await act(async () => fireEvent.click(reachable));
 		await press("Try now");
-		await waitFor(() => screen.getByRole("heading", { name: "User profile" }), WAIT);
+		await waitFor(() => screen.getByRole("heading", { name: "Profile" }), WAIT);
 		await press("Sign out");
 		expectClean();
 	});
