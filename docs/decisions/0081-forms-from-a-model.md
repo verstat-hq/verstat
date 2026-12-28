@@ -67,7 +67,8 @@ The approach was decided on 2026-08-05 in the repository the framework came from
 - **The styles are one line of the project's CSS,** `@import "@verstat/forms/styles.css"`, as with the screens of sign-in ([0079](0079-sign-in.md)).
 - **`zod` is a peer dependency,** as in the other packages: a form reads the schemas of the project, and they have to be of one copy.
 - **`EMPTY_MARK`, the dash of an empty value, is in `@verstat/values`,** since a table and a list need the same one. The forms give it too.
-- **It is private until the maintainer decides on its first publication.** The rules it would bring to a project ([0044](0044-rules-a-package-brings.md)) wait for the maintainer too.
+- **Its digest has three rules,** which the maintainer accepted on 2026-12-28: the window of a form is `EntityFormShell`; a rule of a field is in the model, and not in a prop; a refusal is thrown out of a port, and the hook of an entity isn't called in one ([0044](0044-rules-a-package-brings.md)).
+- **It is private until the maintainer decides on its first publication.**
 
 ### What the move changed
 

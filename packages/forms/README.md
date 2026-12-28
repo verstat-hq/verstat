@@ -49,6 +49,7 @@ Give your agent a link to the Verstat repository and ask it to add the forms of 
 - `styles/` — the line for Tailwind CSS that finds the classes of the forms.
 - `docs/forms.md` — what the package gives, and every public name; `docs/form.md` — a form from opening to closing; `docs/fields.md` — the fields and their controls; `docs/layout.md` — sections, tabs, several records; `docs/server.md` — a server of your own; `docs/errors.md` — the errors; `docs/selects.md` — linked records; `docs/values.md` — showing the values of a record; `docs/install.md` — how the agent installs it; `docs/upgrades/` — the upgrade note of every version.
 - `docs/MAP.md` — the map of the package's documents.
+- `AGENTS.md` — the digest of its rules, which a project imports into every session of its agent.
 
 ## License
 

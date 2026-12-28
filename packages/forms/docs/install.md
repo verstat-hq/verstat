@@ -1,6 +1,6 @@
 ---
 type: guide
-description: How the agent adds @verstat/forms to a React application — what the project needs before it, the kit, the contract and the data of a front end, the package at the exact version of the project's other Verstat packages, the line of its styles, its dictionary, the providers of the kit and FormsProvider with the selects of linked records, the first form, forms that the project already has, and how to check that it works. Read when the user asks to add the forms of Verstat to an application.
+description: How the agent adds @verstat/forms to a React application — what the project needs before it, the kit, the contract and the data of a front end, the package at the exact version of the project's other Verstat packages, the import of the digest of its rules, the line of its styles, its dictionary, the providers of the kit and FormsProvider with the selects of linked records, the first form, forms that the project already has, and how to check that it works. Read when the user asks to add the forms of Verstat to an application.
 related: [node_modules/@verstat/forms/docs/forms.md, node_modules/@verstat/forms/docs/form.md, node_modules/@verstat/forms/docs/selects.md, node_modules/@verstat/ui/docs/install.md, node_modules/@verstat/api-client/docs/install.md, node_modules/@verstat/contract/docs/install.md]
 ---
 
@@ -14,6 +14,7 @@ related: [node_modules/@verstat/forms/docs/forms.md, node_modules/@verstat/forms
 2. Add it to the application as a dependency, not a development dependency, at the exact version of the project's other `@verstat` packages, without `^` or `~`: `pnpm add --save-exact @verstat/forms@<version>`, or the same with the project's package manager. All `@verstat` packages of a project stay at one exact version, so that the framework changes only through a deliberate update; where `@verstat/method` is installed, `verstat check` fails otherwise. When the project's version of Verstat is older than the first release of this package, update the project first, by `node_modules/@verstat/method/docs/update.md`.
 3. `react` 19 and zod 4, at least 4.4.3, come from the application: they are peer dependencies, because an application must have one copy of each. The models and the package have to have the same zod: from a second copy a form can't read a model.
 4. The package is ES modules with their types. TypeScript finds them with `"moduleResolution": "bundler"` or `"nodenext"` in the project's `tsconfig.json`, and `"strict": true` is needed for the types of the models.
+5. Import the digest of its rules into the project's `AGENTS.md`: the line `@node_modules/@verstat/forms/AGENTS.md`, on a line of its own, outside code spans and code blocks, next to the import of the digest of `@verstat/method`. Every session of the project then reads which window a form takes, where a rule of a field goes, and how a refusal of a server is told to the form; where `@verstat/method` is installed, `verstat check` fails without the line.
 
 ## 2. The application
 

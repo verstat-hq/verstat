@@ -43,6 +43,7 @@ Give your agent a link to the Verstat repository and ask it to add the collectio
 - `styles/` — the line for Tailwind CSS that finds the classes of a collection.
 - `docs/collection.md` — what the package gives, and every public name; `docs/manager.md` — the hook that reads and keeps a collection; `docs/screen.md` — what stands where, and what is said when there is nothing; `docs/values.md` — how a value, a column and a card look; `docs/install.md` — how the agent installs it; `docs/upgrades/` — the upgrade note of every version.
 - `docs/MAP.md` — the map of the package's documents.
+- `AGENTS.md` — the digest of its rules, which a project imports into every session of its agent.
 
 ## License
 

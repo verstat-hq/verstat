@@ -82,6 +82,65 @@ const manifest = readManifest(join(packageDir, "package.json"));
 const documents = filesOf(join(packageDir, "docs"), /\.md$/).map((path) =>
 	relative(packageDir, path),
 );
+const agentFacing = ["AGENTS.md", ...documents];
+
+interface Section {
+	title: string;
+	lines: string[];
+}
+
+function sections(markdown: string): Section[] {
+	const result: Section[] = [];
+	for (const line of markdown.split("\n")) {
+		if (line.startsWith("## ")) result.push({ title: line.slice(3), lines: [] });
+		else result.at(-1)?.lines.push(line);
+	}
+	return result;
+}
+
+const FULL_TEXT = /^Full text: `([^`]+)`$/;
+// The digest is read in every session of every project: a rule takes one to three lines there,
+// and its reasons and examples stay in its full text.
+const MAX_SHORT_LINES = 3;
+const DIGEST_IMPORT = "@node_modules/@verstat/forms/AGENTS.md";
+const digest = read(join(packageDir, "AGENTS.md"));
+const rules = sections(digest);
+
+describe("AGENTS.md, the digest of its rules", () => {
+	it("has rules", () => {
+		expect(rules.length).toBeGreaterThan(0);
+	});
+
+	it.each(rules)(
+		"gives the rule '$title' in one to three lines, then the path of its full text",
+		({ lines }) => {
+			const end = lines.findIndex((line) => FULL_TEXT.test(line));
+			const short = lines.slice(0, end).filter((line) => line.trim() !== "");
+			expect(end).toBeGreaterThan(0);
+			expect(short.length).toBeGreaterThan(0);
+			expect(short.length).toBeLessThanOrEqual(MAX_SHORT_LINES);
+		},
+	);
+
+	it("names what the package has: the names in its rules are in the full text they lead to", () => {
+		for (const { title, lines } of rules) {
+			const path = lines.map((line) => FULL_TEXT.exec(line)?.[1]).find(Boolean) ?? "";
+			const fullText = read(join(packageDir, path.slice(PROJECT_PREFIX.length)));
+			const short = lines.filter((line) => !FULL_TEXT.test(line)).join("\n");
+			for (const [, name = ""] of short.matchAll(/`([^`]+)`/g)) {
+				expect(fullText, `${title}: ${name}`).toContain(name);
+			}
+		}
+	});
+
+	it("is imported by the root AGENTS.md of this repository, as a project imports it", () => {
+		expect(read(join(repoRoot, "AGENTS.md")).split("\n")).toContain(DIGEST_IMPORT);
+	});
+
+	it("is imported by the step of install.md", () => {
+		expect(read(join(packageDir, "docs", "install.md"))).toContain(`\`${DIGEST_IMPORT}\``);
+	});
+});
 
 describe("package.json", () => {
 	it("is publishable as an MIT package of this repository", () => {
@@ -96,8 +155,9 @@ describe("package.json", () => {
 		});
 	});
 
-	it("publishes the code, the docs and the styles", () => {
+	it("publishes the digest, the code, the docs and the styles", () => {
 		expect(manifest.files).toEqual([
+			"AGENTS.md",
 			"dist",
 			"docs",
 			"styles",
@@ -190,7 +250,7 @@ describe("documents", () => {
 		expect(documents).toContain(join("docs", "install.md"));
 	});
 
-	it.each(documents)("%s mentions only package files that exist and are published", (file) => {
+	it.each(agentFacing)("%s mentions only package files that exist and are published", (file) => {
 		for (const path of projectPaths(read(join(packageDir, file)))) {
 			const inPackage = path.slice(PROJECT_PREFIX.length);
 			expect(existsSync(join(packageDir, inPackage)), path).toBe(true);
@@ -198,7 +258,7 @@ describe("documents", () => {
 		}
 	});
 
-	it.each(documents)(
+	it.each(agentFacing)(
 		"%s has no relative links: they break when read through node_modules",
 		(file) => {
 			const relativeLinks = withoutCode(read(join(packageDir, file))).match(

@@ -1,6 +1,6 @@
 ---
 type: guide
-description: How the agent adds @verstat/collection to a React application — what the project needs before it, @verstat/dataset by its own procedure, the package at the exact version of the project's other Verstat packages, the line of its styles, its dictionary, the providers of the kit it stands under with the one for messages, one message for a failed reading in configureApiClient, the first collection, tables that the project already has, and how to check that it works. Read when the user asks to add tables, lists or collections of records to an application.
+description: How the agent adds @verstat/collection to a React application — what the project needs before it, @verstat/dataset by its own procedure, the package at the exact version of the project's other Verstat packages, the import of the digest of its rules, the line of its styles, its dictionary, the providers of the kit it stands under with the one for messages, one message for a failed reading in configureApiClient, the first collection, tables that the project already has, and how to check that it works. Read when the user asks to add tables, lists or collections of records to an application.
 related: [node_modules/@verstat/collection/docs/collection.md, node_modules/@verstat/collection/docs/manager.md, node_modules/@verstat/collection/docs/screen.md, node_modules/@verstat/dataset/docs/install.md, node_modules/@verstat/ui/docs/install.md, node_modules/@verstat/ui/docs/components/app-shell.md, node_modules/@verstat/api-client/docs/install.md]
 ---
 
@@ -12,6 +12,7 @@ related: [node_modules/@verstat/collection/docs/collection.md, node_modules/@ver
 
 1. Go through `node_modules/@verstat/dataset/docs/install.md` first, when the application doesn't have `@verstat/dataset`: the packages under it, its styles, its words, `DatasetProvider`, the address and the time zone are set up there.
 2. Add the package to the application as a dependency, not a development dependency, at the exact version of the project's other `@verstat` packages, without `^` or `~`: `pnpm add --save-exact @verstat/collection@<version>`, or the same with the project's package manager. All `@verstat` packages of a project stay at one exact version; where `@verstat/method` is installed, `verstat check` fails otherwise. When the project's version of Verstat is older than the first release of this package, update the project first, by `node_modules/@verstat/method/docs/update.md`.
+3. Import the digest of its rules into the project's `AGENTS.md`: the line `@node_modules/@verstat/collection/AGENTS.md`, on a line of its own, outside code spans and code blocks, next to the import of the digest of `@verstat/method`. Every session of the project then reads what an element around a collection has to pass on; where `@verstat/method` is installed, `verstat check` fails without the line.
 
 ## 2. The application
 

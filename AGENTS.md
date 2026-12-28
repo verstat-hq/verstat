@@ -25,7 +25,10 @@ Where a rule of this repository contradicts a rule of Verstat, the rule of this 
 @node_modules/@verstat/method/AGENTS.md
 @node_modules/@verstat/api-client/AGENTS.md
 @node_modules/@verstat/auth/AGENTS.md
+@node_modules/@verstat/collection/AGENTS.md
 @node_modules/@verstat/contract/AGENTS.md
+@node_modules/@verstat/dataset/AGENTS.md
+@node_modules/@verstat/forms/AGENTS.md
 @node_modules/@verstat/i18n/AGENTS.md
 @node_modules/@verstat/server/AGENTS.md
 @node_modules/@verstat/ui/AGENTS.md

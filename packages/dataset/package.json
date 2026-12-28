@@ -35,6 +35,7 @@
 		}
 	},
 	"files": [
+		"AGENTS.md",
 		"dist",
 		"docs",
 		"styles",

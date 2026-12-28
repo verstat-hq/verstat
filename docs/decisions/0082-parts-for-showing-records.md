@@ -72,7 +72,8 @@ The approach was decided on 2026-10-09 in the repository the framework came from
 - **`./testing` is a public entry,** an invented library with its projection, fields and records. `@verstat/collection` tests by it, and so may a project that writes a way of its own to show records, as with `./testing` of the contract ([0065](0065-moving-the-contract.md)).
 - **It stands on the fourth level,** beside sign-in and the forms.
 - **The name is `@verstat/dataset`** (the maintainer, 2026-12-28). A projection, `defineProjection` and `useProjection`, is one part of the package, and the package is wider: the global filters with the reading, the local filters with the search, the sorting and the groups, the address of a screen. Nobody would look for these under the name `projection`.
-- **The package is private until its first publication,** which waits for the maintainer's word, and so do the rules it would bring to a project ([0044](0044-rules-a-package-brings.md)).
+- **Its digest has two rules,** which the maintainer accepted on 2026-12-28: everything a projection is joined with is read in `loadData`; a projection and the description of its fields are made outside of a component ([0044](0044-rules-a-package-brings.md)).
+- **The package is private until its first publication,** which waits for the maintainer's word.
 
 ### What the move changed
 

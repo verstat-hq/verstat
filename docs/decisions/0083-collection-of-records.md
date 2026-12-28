@@ -53,7 +53,8 @@ Most screens of an application are the records of one entity. Written by hand, e
 - **One failure is told once.** The hooks of the data tell the application of each, one for every lookup. The collection remembers which readings are its own, and the application asks it, `isCollectionRead`.
 - **A record opened by a link is found in the list and highlighted,** and one opened by a press isn't moved to: it is before one's eyes.
 - **It stands on the fifth level,** above the parts. It knows neither the forms nor tenants.
-- **It is private until the maintainer decides on its first publication.** The rules it would bring to a project ([0044](0044-rules-a-package-brings.md)) wait too.
+- **Its digest has one rule,** which the maintainer accepted on 2026-12-28: an element around `CollectionShell` passes the height on ([0044](0044-rules-a-package-brings.md)).
+- **It is private until the maintainer decides on its first publication.**
 
 ### What the move changed
 

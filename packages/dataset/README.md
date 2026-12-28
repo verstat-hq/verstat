@@ -41,6 +41,7 @@ Give your agent a link to the Verstat repository and ask it to add the collectio
 - `styles/` — the line for Tailwind CSS that finds the classes of the filters and the panels.
 - `docs/dataset.md` — what the package gives, and every public name; `docs/projection.md` — records joined with others; `docs/fields.md` — what a field can do; `docs/global-filters.md` — what is read; `docs/local-filters.md` — filters over what was read; `docs/ordering.md` — sorting, groups and totals; `docs/previews.md` — opening a record; `docs/address.md` — the address of a screen; `docs/own-view.md` — a way of your own to show records; `docs/install.md` — how the agent installs it; `docs/upgrades/` — the upgrade note of every version.
 - `docs/MAP.md` — the map of the package's documents.
+- `AGENTS.md` — the digest of its rules, which a project imports into every session of its agent.
 
 ## License
 
