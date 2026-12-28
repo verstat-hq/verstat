@@ -73,7 +73,9 @@ throw new ApiError(ErrorCode.ValidationError, "number is taken", 409, [
 
 ## An error of a foreign server
 
-It has its own form, and one function of the project translates it:
+A port translates it only for a single form over a server that the project reads nowhere else. Where the project reads that server by collections, its `ApiClient` translates everything, the errors too, and the form takes `entity`: `node_modules/@verstat/api-client/docs/server.md`.
+
+Such an error has its own form, and one function beside the port brings it to that of the contract:
 
 ```ts
 interface BookingRefusal {
