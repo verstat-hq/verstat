@@ -1,5 +1,12 @@
 # @verstat/values
 
+## 0.5.0
+
+### Patch Changes
+
+- 3b357a1: `EMPTY_MARK`, the dash that stands where there is no value.
+- 2920e82: The rule of dates and the comments of their functions speak of the zone the dates belong to, not of a tenant's.
+
 ## 0.4.0
 
 ### Patch Changes

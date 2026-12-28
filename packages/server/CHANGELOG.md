@@ -1,5 +1,15 @@
 # @verstat/server
 
+## 0.5.0
+
+### Patch Changes
+
+- 5731037: The documents name `@verstat/auth`, sign-in by an email and a password, as what a project may plug into `auth`.
+- Updated dependencies [3b357a1]
+- Updated dependencies [2920e82]
+  - @verstat/values@0.5.0
+  - @verstat/contract@0.5.0
+
 ## 0.4.0
 
 ### Patch Changes

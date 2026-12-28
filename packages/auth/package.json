@@ -1,6 +1,6 @@
 {
 	"name": "@verstat/auth",
-	"version": "0.4.0",
+	"version": "0.5.0",
 	"description": "Sign-in of Verstat, for both sides: registration, sessions and the account on a server of @verstat/server, with their tables; the session on a front end, with any server behind it; and the finished screens on @verstat/ui.",
 	"license": "MIT",
 	"homepage": "https://github.com/verstat-hq/verstat/tree/main/packages/auth#readme",

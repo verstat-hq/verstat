@@ -1,5 +1,11 @@
 # @verstat/api-client
 
+## 0.5.0
+
+### Patch Changes
+
+- 872f920: The documents say to ask about the session on a 401, and not to end it.
+
 ## 0.4.0
 
 No changes in this release.

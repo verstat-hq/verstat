@@ -1,6 +1,6 @@
 {
 	"name": "@verstat/dataset",
-	"version": "0.4.0",
+	"version": "0.5.0",
 	"description": "The data of a list, a board, a map or a chart in a React application: records joined with those they link to, narrowed on the server and in the browser, sorted, grouped and totalled, with the filters, the sorting panel and the previews that go with them. Everything read stays in the memory of the browser.",
 	"license": "MIT",
 	"homepage": "https://github.com/verstat-hq/verstat/tree/main/packages/dataset#readme",

@@ -1,5 +1,13 @@
 # @verstat/contract
 
+## 0.5.0
+
+### Patch Changes
+
+- Updated dependencies [3b357a1]
+- Updated dependencies [2920e82]
+  - @verstat/values@0.5.0
+
 ## 0.4.0
 
 ### Patch Changes
