@@ -16,6 +16,8 @@ export interface RecordsEmptyProps {
 	empty?: CollectionEmpty;
 	/** The main action of the collection: it makes the first record too. */
 	action?: CollectionPrimaryAction;
+	/** Nothing narrows but the search, and the button speaks of it alone. */
+	isOnlySearch: boolean;
 	/** Takes off the search and the local filters. */
 	onReset: () => void;
 }
@@ -36,6 +38,7 @@ export function RecordsEmpty({
 	global,
 	empty,
 	action,
+	isOnlySearch,
 	onReset,
 }: RecordsEmptyProps): React.ReactElement {
 	const { t } = useTranslation("collection");
@@ -47,7 +50,12 @@ export function RecordsEmpty({
 				icon={SearchX}
 				title={t("nothingFound")}
 				description={t("nothingFoundHint")}
-				action={{ label: t("dataset:localFilters.reset"), onClick: onReset }}
+				action={{
+					label: isOnlySearch
+						? t("dataset:localFilters.resetSearch")
+						: t("dataset:localFilters.reset"),
+					onClick: onReset,
+				}}
 			/>
 		);
 	}

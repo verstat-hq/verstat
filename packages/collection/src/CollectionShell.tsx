@@ -1,5 +1,6 @@
 import {
 	type AnyProjectionFields,
+	type GlobalFilterItem,
 	type GlobalFilters,
 	type GroupRange,
 	groupFieldItemsOf,
@@ -10,6 +11,8 @@ import {
 	type SortableField,
 	type SortWords,
 	sortFieldItemsOf,
+	stableKey,
+	useFilterSummaryText,
 	useLocalFilters,
 	useOrdering,
 	useStableValue,
@@ -50,7 +53,7 @@ import {
 import { type CollectionEmpty, RecordsEmpty } from "./RecordsEmpty.js";
 import { columnsWhileGrouped } from "./table-columns.js";
 import type { CollectionManager } from "./use-collection-manager.js";
-import { useRefreshNotice } from "./use-refresh-notice.js";
+import { type FormerFilters, useRefreshNotice } from "./use-refresh-notice.js";
 import { useShowOpenRecord } from "./use-show-open-record.js";
 import { type CollectionShown, useShownRecords } from "./use-shown-records.js";
 
@@ -105,6 +108,12 @@ export interface CollectionShellProps<
 	 * says "Nothing found" by itself.
 	 */
 	empty?: CollectionEmpty;
+	/**
+	 * What a record is called in one short line, such as its number: `(order) => order.number`. A screen
+	 * reader calls the card of a phone by it, and not by everything that is written there. Without it a
+	 * card is called as its menu is, `label` of `rowMenu`, if there is one.
+	 */
+	itemName?: (item: TItem) => string;
 	/**
 	 * What can be done with a record without opening it, as the items of a menu of the kit. In the
 	 * table it is by `⋯` at the end of a row and by the right button, in the card of a phone by `⋯`.
@@ -186,6 +195,7 @@ export function CollectionShell<
 	groupDisplay: initialGroupDisplay = "rows",
 	card,
 	empty,
+	itemName,
 	rowMenu,
 	onShownChange,
 }: CollectionShellProps<TItem, TFilters, TFields>): React.ReactElement {
@@ -394,6 +404,18 @@ export function CollectionShell<
 	// would wait for data that nobody will ask for.
 	const error = collection.error ?? filters.error;
 
+	const { reload } = collection;
+	const retry = useCallback(() => void reload(), [reload]);
+	const applied = filters.applied as Readonly<Record<string, unknown>>;
+	const former = useRefreshNotice({
+		outcome: collection.outcome,
+		isReady,
+		error,
+		applied,
+		onRetry: retry,
+	});
+	const formerText = useFormerText(filters.items);
+
 	const frame = {
 		title,
 		primaryAction,
@@ -407,13 +429,14 @@ export function CollectionShell<
 		density: { value: density, onChange: setDensity },
 		groupDisplay: { value: groupDisplay, onChange: setGroupDisplay },
 		global,
+		former: former && {
+			text: formerText(former),
+			onRetry: retry,
+			isRetrying: collection.isLoading,
+		},
 		isReady,
 		isLoading: collection.isLoading,
 	};
-
-	const { reload } = collection;
-	const retry = useCallback(() => void reload(), [reload]);
-	useRefreshNotice({ outcome: collection.outcome, isReady, error, onRetry: retry });
 	// With nothing to show, the failure stands in the place of the records. It isn't read as an empty
 	// list: it has a look and a button of its own.
 	const isFailed = Boolean(error) && !isReady;
@@ -430,6 +453,7 @@ export function CollectionShell<
 			global={global}
 			empty={empty}
 			action={primaryAction}
+			isOnlySearch={local.activeCount === 0}
 			onReset={local.reset}
 		/>
 	);
@@ -459,15 +483,18 @@ export function CollectionShell<
 	// A card of the collection's own draws only the contents: the frame of the card sets the edge and
 	// the press, as of the common one.
 	const renderCard = useCallback(
-		(row: TItem) =>
-			card ? (
-				<ItemCardFrame id={row.id} onOpen={openPreview} menu={rowMenu?.(row)}>
+		(row: TItem) => {
+			const menu = rowMenu?.(row);
+			const frameProps = { onOpen: openPreview, menu, name: itemName?.(row) ?? menu?.label };
+			return card ? (
+				<ItemCardFrame id={row.id} {...frameProps}>
 					{card.render(row)}
 				</ItemCardFrame>
 			) : (
-				<ItemCard item={row} fields={cardFields} onOpen={openPreview} menu={rowMenu?.(row)} />
-			),
-		[card, cardFields, openPreview, rowMenu],
+				<ItemCard item={row} fields={cardFields} {...frameProps} />
+			);
+		},
+		[card, cardFields, openPreview, rowMenu, itemName],
 	);
 	// By a reference that stays: a new function of the height is a new count of the places of the
 	// whole list.
@@ -549,6 +576,30 @@ export function CollectionShell<
 			{collection.preview.node}
 		</>
 	);
+}
+
+/**
+ * Whose records are on the screen, by the filters that were changed and couldn't be read by: "“Last
+ * month” didn't load, this is “Last 30 days”". Where one of them can't be named, such as a filter that
+ * was cleared, or both are called alike, it is said without the names.
+ */
+function useFormerText(items: readonly GlobalFilterItem[]): (former: FormerFilters) => string {
+	const { t } = useTranslation("collection");
+	const summaryText = useFilterSummaryText();
+
+	return ({ wanted, shown }) => {
+		const changed = items.filter(
+			({ key }) => stableKey(wanted[key] ?? null) !== stableKey(shown[key] ?? null),
+		);
+		const isNamed = changed.every(({ key }) => wanted[key] != null && shown[key] != null);
+		const names = {
+			wanted: summaryText(changed, wanted),
+			shown: summaryText(changed, shown),
+		};
+		return changed.length === 0 || !isNamed || names.wanted === names.shown
+			? t("formerRecords")
+			: t("formerRecordsOf", names);
+	};
 }
 
 /**

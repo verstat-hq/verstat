@@ -6,7 +6,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { cardFieldsOf } from "./card-fields.js";
 import { ItemCard, ItemCardFrame, itemCardFrameHeight, itemCardHeight } from "./ItemCard.js";
 import { cellFormatsOf } from "./table-columns.js";
+import { setupTestI18n } from "./test/i18n.js";
 
+setupTestI18n();
 afterEach(cleanup);
 
 const formats = cellFormatsOf("uk", "Europe/Kyiv", { yes: "Yes", no: "No" });
@@ -111,6 +113,30 @@ describe("ItemCard", () => {
 
 		expect(onSelect).toHaveBeenCalledOnce();
 		expect(onOpen).not.toHaveBeenCalled();
+	});
+
+	it("is called by the name of the record, and so is its menu; without a name, by all its text", () => {
+		render(
+			<ItemCard
+				item={book("b-2")}
+				fields={fields}
+				onOpen={() => {}}
+				name="Solaris"
+				menu={{ label: "Solaris", items: [{ label: "Duplicate", onSelect: () => {} }] }}
+			/>,
+			{ wrapper: EnvironmentProvider },
+		);
+		expect(screen.getByRole("button", { name: "Solaris" })).toBeTruthy();
+		expect(screen.getByRole("button", { name: "Actions: Solaris" })).toBeTruthy();
+		cleanup();
+
+		render(<ItemCard item={book("b-2")} fields={fields} onOpen={() => {}} />);
+		expect(screen.getByRole("button").getAttribute("aria-label")).toBeNull();
+	});
+
+	it("isn't called by anything when it can't be pressed: it is no control", () => {
+		render(<ItemCard item={book("b-2")} fields={fields} name="Solaris" />);
+		expect(document.querySelector("[aria-label]")).toBeNull();
 	});
 
 	it("opens the preview of the record by a press", () => {

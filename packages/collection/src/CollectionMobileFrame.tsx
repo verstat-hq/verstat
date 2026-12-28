@@ -75,6 +75,7 @@ export function CollectionMobileFrame<TItem>({
 	sortItems,
 	groupItems,
 	global,
+	former,
 	isReady,
 	isLoading,
 	content,
@@ -186,7 +187,7 @@ export function CollectionMobileFrame<TItem>({
 						shape="pill"
 						onOpen={(field) => setFilterSheet({ open: true, field })}
 					/>
-					<CollectionCount local={local} ordering={ordering} isReady={isReady} />
+					<CollectionCount local={local} ordering={ordering} isReady={isReady} former={former} />
 				</div>
 			</div>
 

@@ -21,6 +21,18 @@ export interface CollectionFrameGlobal {
 }
 
 /**
+ * The records on the screen are by other filters than those that are applied, since these couldn't be
+ * read by.
+ */
+export interface CollectionFormerRecords {
+	/** Whose records these are, as a ready text. */
+	text: string;
+	onRetry: () => void;
+	/** The second try is on its way. */
+	isRetrying: boolean;
+}
+
+/**
  * The area of the records as a frame sees it: what lies over it, and how that answers a scroll. The
  * table and the list take it as it is.
  */
@@ -121,6 +133,8 @@ export interface CollectionFrameProps<TItem> {
 	groupDisplay: OrderingGroupDisplay;
 	/** The global filters. `null`, the collection has none. */
 	global: CollectionFrameGlobal | null;
+	/** Whose records are on the screen, when the applied filters couldn't be read by; `null` otherwise. */
+	former: CollectionFormerRecords | null;
 	/** The base is built: there is something to show. */
 	isReady: boolean;
 	/** The records are being read. */

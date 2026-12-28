@@ -457,6 +457,87 @@ describe.each([
 		expect(screen.queryByText(failedFilter)).toBeNull();
 	});
 
+	it("says over the records whose they are after the message is closed, and until a reading succeeds", async () => {
+		const reload = vi.fn(async () => {});
+		const read = (filterKey: string, period: SemanticPeriod) => ({
+			outcome: outcomeOf(filterKey),
+			reload,
+			globalFilters: periodFilters({
+				applied: { period } as CollectionGlobalFilters<NoFilters>["applied"],
+			}),
+		});
+		const lastMonth = () => read("lastMonth", SemanticPeriod.PreviousMonth);
+		const line = "“Last month” didn't load, this is “Last 30 days”";
+
+		const view = shell(read("last30", SemanticPeriod.Last30Days));
+		view.next({ ...lastMonth(), error: new Error("the network") });
+		expect(screen.getByText(line)).toBeTruthy();
+
+		fireEvent.click(screen.getByRole("button", { name: "Close" }));
+		await waitFor(() => expect(screen.queryByText(failedFilter)).toBeNull());
+		expect(screen.getByText(line)).toBeTruthy();
+
+		fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+		expect(reload).toHaveBeenCalledOnce();
+
+		view.next(lastMonth());
+		expect(screen.queryByText(line)).toBeNull();
+	});
+
+	it("keeps the focus of the keyboard in that line while it is read again, whatever comes of it", async () => {
+		const reload = vi.fn(async () => {});
+		const failure = { outcome: outcomeOf("december"), error: new Error("the network"), reload };
+		const again = { ...failure, outcome: outcomeOf("december") };
+		const view = shell({ outcome: outcomeOf("november"), reload });
+		view.next(failure);
+		fireEvent.click(screen.getByRole("button", { name: "Close" }));
+		await waitFor(() => expect(screen.queryByText(failedFilter)).toBeNull());
+
+		// While it is read, the outcome is the last one: the line goes away only after the answer.
+		const press = (last: typeof failure) => {
+			const button = screen.getByRole("button", { name: "Try again" });
+			button.focus();
+			fireEvent.click(button);
+			// A browser takes the focus from a button that is off.
+			button.blur();
+			view.next({ ...last, error: null, isLoading: true });
+		};
+
+		press(failure);
+		view.next(again);
+		fireEvent.click(screen.getByRole("button", { name: "Close" }));
+		await waitFor(() => expect(screen.queryByText(failedFilter)).toBeNull());
+		expect(document.activeElement).toBe(screen.getByRole("button", { name: "Try again" }));
+
+		press(again);
+		view.next({ outcome: outcomeOf("december"), reload });
+		expect(document.activeElement).toBe(screen.getByText("Total: 7"));
+	});
+
+	it("says it without the names when a filter was cleared: there is nothing to call it by", () => {
+		const view = shell({
+			outcome: outcomeOf("last30"),
+			globalFilters: periodFilters(),
+		});
+		view.next({
+			outcome: outcomeOf("all"),
+			error: new Error("the network"),
+			globalFilters: periodFilters({ applied: {} }),
+		});
+		expect(screen.getByText("These records are by the previous filters")).toBeTruthy();
+	});
+
+	it("has no such line when the same filters couldn't be read again: the records are by them", () => {
+		const view = shell({ outcome: outcomeOf(), globalFilters: periodFilters() });
+		view.next({
+			outcome: outcomeOf(),
+			error: new Error("the network"),
+			globalFilters: periodFilters(),
+		});
+		expect(screen.getByText(failed)).toBeTruthy();
+		expect(screen.queryByText(/didn't load, this is|by the previous filters/)).toBeNull();
+	});
+
 	it("takes the message along when the screen is left", async () => {
 		const collection = managerOf({ outcome: outcomeOf(), error: new Error("the network") });
 		const view = render(
@@ -466,6 +547,63 @@ describe.each([
 
 		view.rerender(inLayout(layout, <p>Another screen</p>));
 		await waitFor(() => expect(screen.queryByText(failed)).toBeNull());
+	});
+});
+
+/* ================================
+ * What a record is called
+ * ================================ */
+
+describe("CollectionShell: the name of a record", () => {
+	const collection = () =>
+		managerOf({ preview: { canOpen: true, open: vi.fn(), openId: null, node: null } });
+	const items = [{ label: "Duplicate", onSelect: () => {} }];
+
+	it("calls a card on a phone by `itemName`, and not by everything written on the card", () => {
+		renderPhone(
+			<CollectionShell
+				collection={collection()}
+				title="Books"
+				itemName={(book) => String(book.title)}
+			/>,
+		);
+		expect(screen.getByRole("button", { name: "Solaris" })).toBeTruthy();
+	});
+
+	it("calls a card as its menu is called when there is no `itemName`", () => {
+		renderPhone(
+			<CollectionShell
+				collection={collection()}
+				title="Books"
+				rowMenu={(book) => ({ label: `Book ${book.id}`, items })}
+			/>,
+		);
+		expect(screen.getByRole("button", { name: "Book b-2" })).toBeTruthy();
+	});
+
+	it("calls the menu of a record by the name the menu has, whatever the card is called", () => {
+		renderPhone(
+			<CollectionShell
+				collection={collection()}
+				title="Books"
+				itemName={(book) => String(book.title)}
+				rowMenu={(book) => ({ label: `Book ${book.id}`, items })}
+			/>,
+		);
+		expect(screen.getByRole("button", { name: "Solaris" })).toBeTruthy();
+		expect(screen.getByRole("button", { name: "Actions: Book b-2" })).toBeTruthy();
+	});
+
+	it("calls a card of the project's own too", () => {
+		renderPhone(
+			<CollectionShell
+				collection={collection()}
+				title="Books"
+				itemName={(book) => String(book.title)}
+				card={{ height: 40, render: (book) => <span>{`${book.title}, ${book.pages} pages`}</span> }}
+			/>,
+		);
+		expect(screen.getByRole("button", { name: "Solaris" })).toBeTruthy();
 	});
 });
 
@@ -565,11 +703,11 @@ describe("CollectionShell: the table on a wide screen", () => {
 		expect(within(table()).getByText("Nothing found")).toBeTruthy();
 	});
 
-	it('takes off the search and the filters by the button in "Nothing found", and the records come back', () => {
+	it('takes off the search by the button in "Nothing found", and the records come back', () => {
 		renderWide(<CollectionShell collection={managerOf()} title="Books" />);
 		fireEvent.change(search(), { target: { value: "no such book" } });
 
-		fireEvent.click(within(table()).getByRole("button", { name: "Reset filters" }));
+		fireEvent.click(within(table()).getByRole("button", { name: "Clear the search" }));
 
 		expect(search()).toHaveProperty("value", "");
 		expect(table().getAttribute("aria-rowcount")).toBe("8");
@@ -816,9 +954,12 @@ describe("CollectionShell: a wide screen", () => {
 		fireEvent.change(search(), { target: { value: "lem" } });
 		expect(screen.getByRole("status")).toHaveProperty("textContent", "Showing 2 of 7");
 
-		fireEvent.click(screen.getByRole("button", { name: "Reset filters" }));
+		// Only a search narrows, and the button speaks of it, and not of filters that nobody chose.
+		fireEvent.click(screen.getByRole("button", { name: "Clear the search" }));
 		expect(screen.getByRole("status")).toHaveProperty("textContent", "Total: 7");
 		expect(search()).toHaveProperty("value", "");
+		// The button has gone, and the keyboard goes on from the count, and not from the top of the page.
+		expect(document.activeElement).toBe(screen.getByRole("status"));
 	});
 
 	it("has the main action as a button with a label to the right of the title", () => {
@@ -1548,7 +1689,7 @@ describe("CollectionShell: a phone", () => {
 			fireEvent.change(field, { target: { value: "lem" } });
 			expect(screen.getByRole("status")).toHaveProperty("textContent", "Showing 2 of 7");
 
-			fireEvent.click(screen.getByRole("button", { name: "Reset filters" }));
+			fireEvent.click(screen.getByRole("button", { name: "Clear the search" }));
 			expect(screen.getByRole("status")).toHaveProperty("textContent", "Total: 7");
 		});
 

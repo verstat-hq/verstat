@@ -137,6 +137,15 @@ describe("tableColumnsOf", () => {
 		expect(textOf(at, { at: "not a date" })).toBe("");
 	});
 
+	it("writes the time by twenty-four hours in every language, as the fields of a form do", () => {
+		const fields = { at: dateField() } as AnyProjectionFields;
+		const english = cellFormatsOf("en", "Europe/Kyiv", { yes: "Yes", no: "No" });
+		const [at] = tableColumnsOf<object>(fields, { at: "When" }, english);
+
+		expect(textOf(at, { at: "2026-09-16T12:30:00.000Z" })).toMatch(/15:30$/);
+		expect(textOf(at, { at: "2026-09-15T21:05:00.000Z" })).toMatch(/00:05$/);
+	});
+
 	it("refuses a described field without a label, and doesn't put the name of the field into the header", () => {
 		expect(() => tableColumnsOf<object>(bookOrderFields, { title: "Title" }, formats)).toThrow(
 			/no label for the column "pages"/,

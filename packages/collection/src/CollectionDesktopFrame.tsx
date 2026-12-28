@@ -28,6 +28,7 @@ export function CollectionDesktopFrame<TItem>({
 	density,
 	groupDisplay,
 	global,
+	former,
 	isReady,
 	isLoading,
 	content,
@@ -63,7 +64,7 @@ export function CollectionDesktopFrame<TItem>({
 						className="ml-auto shrink-0"
 					/>
 				</div>
-				<CollectionCount local={local} ordering={ordering} isReady={isReady} />
+				<CollectionCount local={local} ordering={ordering} isReady={isReady} former={former} />
 			</div>
 
 			{content(OPEN_AREA)}

@@ -1,8 +1,16 @@
 import { useTranslation } from "@verstat/i18n";
-import { Card, IconButton, Menu, type MenuContent, Skeleton } from "@verstat/ui";
+import {
+	Card,
+	COMPACT_VALUE_LIST,
+	IconButton,
+	Menu,
+	type MenuContent,
+	Skeleton,
+	ValueList,
+	ValueRow,
+} from "@verstat/ui";
 import { Ellipsis } from "@verstat/ui/icons";
 import { EMPTY_MARK } from "@verstat/values";
-import { Fragment } from "react";
 import type { CardField } from "./card-fields.js";
 
 export interface ItemCardProps<TItem extends { id: string }> {
@@ -19,6 +27,8 @@ export interface ItemCardProps<TItem extends { id: string }> {
 	onOpen?: (id: string) => void;
 	/** The menu of the record, `⋯` in the upper right corner. Without it there is no button. */
 	menu?: MenuContent;
+	/** What the record is called: the name of the card for a screen reader. Without it, all its text. */
+	name?: string;
 }
 
 /**
@@ -28,10 +38,10 @@ export interface ItemCardProps<TItem extends { id: string }> {
  * of somebody else's component.
  */
 const METRICS = {
-	/** The height of a line of text, for a label and for a value. */
-	line: 20,
+	/** The height of a line of text, for a label and for a value: that of the kit's compact list. */
+	line: COMPACT_VALUE_LIST.line,
 	/** The gap between the fields. */
-	fieldGap: 4,
+	fieldGap: COMPACT_VALUE_LIST.gap,
 	/** The padding inside the card. */
 	padding: 12,
 	/**
@@ -40,8 +50,6 @@ const METRICS = {
 	 */
 	edge: 1,
 } as const;
-
-const LINE_HEIGHT_STYLE = { lineHeight: `${METRICS.line}px` } as const;
 
 /**
  * The height of a card, in px, before it is drawn: the lines of all the fields, the gaps between
@@ -79,7 +87,7 @@ function WithMenu({
 	menu: MenuContent;
 	children: React.ReactNode;
 }): React.ReactElement {
-	const { t } = useTranslation("collection");
+	const { t } = useTranslation("ui");
 	return (
 		<div className="flex items-start gap-1">
 			<div className="min-w-0 flex-1">{children}</div>
@@ -89,7 +97,7 @@ function WithMenu({
 					<IconButton
 						size="sm"
 						icon={Ellipsis}
-						label={t("rowMenu")}
+						label={t("records.actionsOf", { label: menu.label })}
 						className="-my-2 -mr-2 shrink-0"
 					/>
 				}
@@ -105,6 +113,8 @@ export interface ItemCardFrameProps {
 	onOpen?: (id: string) => void;
 	/** The menu of the record, `⋯` in the upper right corner. Without it there is no button. */
 	menu?: MenuContent;
+	/** What the record is called: the name of the card for a screen reader. Without it, all its text. */
+	name?: string;
 	children: React.ReactNode;
 }
 
@@ -117,6 +127,7 @@ export function ItemCardFrame({
 	id,
 	onOpen,
 	menu,
+	name,
 	children,
 }: ItemCardFrameProps): React.ReactElement {
 	return (
@@ -124,6 +135,8 @@ export function ItemCardFrame({
 			<Card
 				padding="none"
 				interactive={onOpen !== undefined}
+				// A card that can't be pressed is no control, and has nothing to be called by.
+				aria-label={onOpen && name}
 				onClick={onOpen && (() => onOpen(id))}
 				style={{ padding: METRICS.padding }}
 			>
@@ -157,10 +170,9 @@ export function ItemCardSkeleton(): React.ReactElement {
  * order of the description. It is a row of the table set on its side: the same fields, the same
  * labels and the same text of a value, so a card has no description of its own.
  *
- * It looks as the list of values in a preview does, `ValueList` of `@verstat/forms`: small quiet
- * labels on the left, the values on the right, an empty one as a quiet dash. A press on the card
- * opens the preview of the same record, and the pairs look alike in both. Which fields a preview
- * has is its own matter: those of the model, and not of the description of a collection.
+ * It is what a card is by default. A card that answers what a person looks for in this very list is
+ * drawn by the project, `card` of the shell; the attributes in a preview are the same list of the kit,
+ * `ValueList`, with more room between the lines.
  *
  * - **A list of links has each element on a line of its own,** as in a cell of the table.
  * - **The column of the labels is as wide as the longest one, and no wider than 40 %:** a long
@@ -173,51 +185,37 @@ export function ItemCard<TItem extends { id: string }>({
 	fields,
 	onOpen,
 	menu,
+	name,
 }: ItemCardProps<TItem>): React.ReactElement {
 	return (
-		<ItemCardFrame id={item.id} onOpen={onOpen} menu={menu}>
-			<dl
-				className="grid grid-cols-[fit-content(40%)_1fr] items-start gap-x-4"
-				style={{ rowGap: METRICS.fieldGap }}
-			>
+		<ItemCardFrame id={item.id} onOpen={onOpen} menu={menu} name={name}>
+			<ValueList density="compact">
 				{fields.map((field) => {
 					const text = field.text(item);
 					return (
-						<Fragment key={field.key}>
-							<dt
-								className="truncate text-on-surface-variant text-caption"
-								style={LINE_HEIGHT_STYLE}
-							>
-								{field.label}
-							</dt>
-							<dd
-								className="min-w-0 text-right text-on-surface text-body tabular-nums"
-								style={LINE_HEIGHT_STYLE}
-							>
-								{text.length === 0 ? (
-									// The dash is quiet, as in a preview: it is a mark, and doesn't argue with the
-									// values.
-									<span className="block truncate text-on-surface-variant/70">{EMPTY_MARK}</span>
-								) : field.render ? (
-									<span
-										className="flex min-w-0 items-center justify-end"
-										style={{ height: METRICS.line }}
-									>
-										{field.render(item)}
+						<ValueRow key={field.key} label={field.label}>
+							{text.length === 0 ? (
+								// The dash is as quiet as a label: it is a mark, and doesn't argue with the values.
+								<span className="block truncate text-on-surface-variant">{EMPTY_MARK}</span>
+							) : field.render ? (
+								<span
+									className="flex min-w-0 items-center justify-end"
+									style={{ height: METRICS.line }}
+								>
+									{field.render(item)}
+								</span>
+							) : (
+								text.map((line, index) => (
+									// biome-ignore lint/suspicious/noArrayIndexKey: the lines of one value never change places, so the place is what tells them apart
+									<span key={index} className="block truncate">
+										{line}
 									</span>
-								) : (
-									text.map((line, index) => (
-										// biome-ignore lint/suspicious/noArrayIndexKey: the lines of one value never change places, so the place is what tells them apart
-										<span key={index} className="block truncate">
-											{line}
-										</span>
-									))
-								)}
-							</dd>
-						</Fragment>
+								))
+							)}
+						</ValueRow>
 					);
 				})}
-			</dl>
+			</ValueList>
 		</ItemCardFrame>
 	);
 }

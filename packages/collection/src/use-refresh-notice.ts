@@ -1,7 +1,17 @@
 import type { LoadOutcome } from "@verstat/dataset";
 import { useTranslation } from "@verstat/i18n";
 import { type ToastHandle, type ToastOptions, useToast } from "@verstat/ui";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+
+type FilterValuesByKey = Readonly<Record<string, unknown>>;
+
+/** The records on the screen are by other filters than the person has applied: those didn't load. */
+export interface FormerFilters {
+	/** The values that couldn't be read by. */
+	wanted: FilterValuesByKey;
+	/** The values that the records on the screen were read by. */
+	shown: FilterValuesByKey;
+}
 
 export interface RefreshNoticeInput {
 	/** How the last reading ended: by it one sees that it did. */
@@ -13,6 +23,8 @@ export interface RefreshNoticeInput {
 	isReady: boolean;
 	/** The failure of this reading; empty without one. */
 	error: unknown;
+	/** The values of the global filters that are applied now. */
+	applied: FilterValuesByKey;
 	onRetry: () => void;
 }
 
@@ -25,13 +37,17 @@ export interface RefreshNoticeInput {
  * - **A filter was changed and the records are the former ones: it says exactly that.** Otherwise
  *   November under the words "December" would be read as December.
  * - Leaving the screen takes the message along: there is nothing to try again.
+ *
+ * **It gives back whose records are on the screen,** while they are by other filters than those that
+ * are applied: a message can be closed, and the wrong period would stay under the right name.
  */
-export function useRefreshNotice(input: RefreshNoticeInput): void {
+export function useRefreshNotice(input: RefreshNoticeInput): FormerFilters | null {
 	const { t } = useTranslation("collection");
 	const toast = useToast();
 	const notice = useRef<ToastHandle | null>(null);
 	// By which filters the records on the screen were read.
-	const shownFilter = useRef<string | null>(null);
+	const shownFilter = useRef<{ key: string; values: FilterValuesByKey } | null>(null);
+	const [former, setFormer] = useState<FormerFilters | null>(null);
 	const texts = {
 		refreshFailed: t("refreshFailed"),
 		filterFailed: t("filterFailed"),
@@ -43,14 +59,17 @@ export function useRefreshNotice(input: RefreshNoticeInput): void {
 	const { outcome } = input;
 	useEffect(() => {
 		if (!outcome) return;
-		const { isReady, error, texts: say } = latest.current;
+		const { isReady, error, applied, texts: say } = latest.current;
 		if (!isReady || !error) {
 			notice.current?.close();
 			notice.current = null;
-			if (isReady) shownFilter.current = outcome.filterKey;
+			if (isReady) shownFilter.current = { key: outcome.filterKey, values: applied };
+			setFormer(null);
 			return;
 		}
-		const isOtherFilter = shownFilter.current !== null && shownFilter.current !== outcome.filterKey;
+		const shown = shownFilter.current;
+		const isOtherFilter = shown !== null && shown.key !== outcome.filterKey;
+		setFormer(isOtherFilter ? { wanted: applied, shown: shown.values } : null);
 		const content: ToastOptions = {
 			text: isOtherFilter ? say.filterFailed : say.refreshFailed,
 			tone: "error",
@@ -63,4 +82,6 @@ export function useRefreshNotice(input: RefreshNoticeInput): void {
 	}, [outcome, toast]);
 
 	useEffect(() => () => notice.current?.close(), []);
+
+	return former;
 }

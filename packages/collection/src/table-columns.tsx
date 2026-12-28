@@ -1,6 +1,7 @@
 import {
 	type AnyProjectionFields,
 	type EnumTexts,
+	enumOptionOf,
 	FieldType,
 	type GroupLevel,
 	GroupMode,
@@ -10,7 +11,7 @@ import {
 	type ReferenceListField,
 	variantLabelOf,
 } from "@verstat/dataset";
-import type { TableColumn } from "@verstat/ui";
+import { Badge, type TableColumn } from "@verstat/ui";
 import { CellLines } from "./CellLines.js";
 import type { AnyCellDisplays } from "./cell-display.js";
 
@@ -67,6 +68,8 @@ export function cellFormatsOf(
 			year: "numeric",
 			hour: "2-digit",
 			minute: "2-digit",
+			// Twenty-four hours in every language, as `@verstat/values` writes a time.
+			hourCycle: "h23",
 			timeZone,
 		}),
 		yes: texts.yes,
@@ -88,6 +91,35 @@ export function ownRenderOf<TItem extends object>(
 	const render = formats.cells?.[name]?.render;
 	if (!render) return undefined;
 	return (item) => (isEmptyValue((item as Record<string, unknown>)[name]) ? null : render(item));
+}
+
+/**
+ * The markup of a value in a cell and in a card: the field's own, `CellDisplay.render`, or a badge for a
+ * value of an enumeration whose option has a tone, `buildEnumOptions` of the kit. A field with a way of
+ * its own in `cells`, even if only a text, has no badge. Without markup, the text.
+ */
+export function valueRenderOf<TItem extends object>(
+	name: string,
+	field: ProjectionField,
+	formats: CellFormats,
+	/** The badge of a card is as high as its line, 20 px: the height of a card is counted by lines. */
+	badgeClassName?: string,
+): ((item: TItem) => React.ReactNode) | undefined {
+	if (formats.cells?.[name]) return ownRenderOf<TItem>(name, formats);
+
+	const values = formats.enums?.[name];
+	// The plain labels have no tones, and need no markup of every cell.
+	if (field.type !== FieldType.Enum || !(values?.optionsByValue instanceof Map)) return undefined;
+
+	return (item) => {
+		const value = (item as Record<string, unknown>)[name];
+		if (isEmptyValue(value)) return null;
+		const label = variantLabelOf(field, String(value), value, values);
+		const option = enumOptionOf(values, String(value));
+		// The table and the card cut off a text of their own only: this one is markup to them.
+		if (!option?.tone) return <span className="min-w-0 truncate">{label}</span>;
+		return <Badge label={label} icon={option.icon} tone={option.tone} className={badgeClassName} />;
+	};
 }
 
 /** "+N" without a translation, when no text was given for the line past the most. */
@@ -239,6 +271,7 @@ export function cellTextOf(
  * - **The header can be pressed when the field sorts;** the consumer sorts.
  * - **The text of a cell goes by the type of the field:** a link is its label, yes or no a word, a
  *   date a day, a moment a day and a time in the zone of the screen, a number with its separators.
+ * - **A value of an enumeration is a badge when its option has a tone,** `valueRenderOf`.
  * - **A list of links has each element on a line of its own:** a record has as many lines as
  *   elements, and the hint of a cell that is cut off has all the labels, separated by commas.
  */
@@ -285,7 +318,7 @@ export function tableColumnsOf<TItem extends object>(
 			continue;
 		}
 
-		const render = ownRenderOf<TItem>(name, formats);
+		const render = valueRenderOf<TItem>(name, field, formats);
 		columns.push(render ? { ...base, render } : base);
 	}
 

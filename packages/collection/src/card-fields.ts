@@ -3,8 +3,8 @@ import {
 	type CellFormats,
 	cellTextOf,
 	listLabelsOf,
-	ownRenderOf,
 	shownLinesOf,
+	valueRenderOf,
 } from "./table-columns.js";
 
 /**
@@ -89,7 +89,7 @@ export function cardFieldsOf<TItem extends object>(
 				return text === "" ? NO_TEXT : [text];
 			},
 			lines: ONE_LINE,
-			render: ownRenderOf<TItem>(name, formats),
+			render: valueRenderOf<TItem>(name, field, formats, "h-5"),
 		});
 	}
 

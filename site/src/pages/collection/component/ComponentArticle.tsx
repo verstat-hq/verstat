@@ -22,17 +22,25 @@ const STYLES_SAMPLE = `@import "tailwindcss";
 const CARD_SAMPLE = `const card = useMemo<CollectionCard<RepairItem>>(
 	() => ({
 		height: 44,
-		render: (repair) => (
-			<div className="flex h-11 items-center justify-between gap-3">
-				<span className="truncate font-semibold">{repair.device}</span>
-				<Badge label={labels[repair.status]} tone={STATUS_TONES[repair.status]} />
-			</div>
-		),
+		render: (repair) => {
+			const status = statuses.optionsByValue.get(repair.status);
+			return (
+				<div className="flex h-11 items-center justify-between gap-3">
+					<span className="truncate font-semibold">{repair.device}</span>
+					{status && <Badge label={status.title} tone={status.tone} />}
+				</div>
+			);
+		},
 	}),
-	[labels],
+	[statuses],
 );
 
-<CollectionShell collection={collection} title={t("repairs")} card={card} />`;
+<CollectionShell
+	collection={collection}
+	title={t("repairs")}
+	card={card}
+	itemName={(repair) => repair.number}
+/>`;
 
 export default function ComponentArticle(): React.ReactElement {
 	const { t } = useTranslation("collectionComponent");

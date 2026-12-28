@@ -12,8 +12,8 @@
 		},
 		"values": {
 			"title": "How a value is shown",
-			"lead": "By the type of the field: a number with the separators of the language, a moment in the zone of the application, a link by its label. What the type doesn't tell, such as a currency or a badge, is said by `cells`. A text made by `format` goes into the totals too:",
-			"card": "On a phone a record is a card of labels and values. When it reads better otherwise, the collection has a card of its own, with its height known beforehand:"
+			"lead": "By the type of the field: a number with the separators of the language, a moment in the zone of the application, a link by its label. A status is a badge when its option in `valueLabels` has a tone. What the type doesn't tell, such as a currency, is said by `cells`. A text made by `format` goes into the totals too:",
+			"card": "On a phone a record is a card of labels and values to begin with. Mostly a project draws its own, with what a person looks for in this very list, and with its height known beforehand:"
 		},
 		"needs": {
 			"title": "What it needs",

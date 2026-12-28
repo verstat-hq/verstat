@@ -14,6 +14,7 @@ related: [node_modules/@verstat/collection/docs/collection.md, node_modules/@ver
 	title={t("orders")}
 	searchPlaceholder={t("orderSearch")}
 	primaryAction={{ label: t("newOrder"), onClick: collection.create.open }}
+	itemName={(order) => order.number}
 	empty={{ icon: ClipboardList, title: t("noOrdersYet"), description: t("noOrdersHint") }}
 	rowMenu={(order) => ({
 		label: order.number,
@@ -47,11 +48,12 @@ What a collection doesn't have takes no room: no fields with a filter, and there
 | `title` | what records these are |
 | `searchPlaceholder` | what is searched here: "Search by a number or a customer". Without it, common words |
 | `primaryAction` | `{ label, onClick, icon, disabled }`, usually to create |
-| `rowMenu` | what can be done with a record without opening it: `(item) => ({ label, items })`, by `⋯` and by the right button of a mouse. A press on it doesn't open the record |
+| `itemName` | what a record is called in one short line, `(item) => item.number`: a screen reader calls the card of a phone by it, and not by everything written there. Without it a card is called as its menu is, by the `label` of `rowMenu` |
+| `rowMenu` | what can be done with a record without opening it: `(item) => ({ label, items })`, by `⋯` and by the right button of a mouse. `label` is the name of the record, and `⋯` is called by it too: "Actions: R-1024". It is asked for every record on the screen, so it only puts the items together. A press on it doesn't open the record |
 | `empty` | `{ icon, title, description }` for a collection that has no records yet |
 | `card` | a card of your own on a phone: `node_modules/@verstat/collection/docs/values.md` |
 | `sortWords` | the words of the directions of a field: `{ price: { desc: t("expensiveFirst"), asc: t("cheapFirst") } }`. Without them, words by the kind of a value |
-| `groupDisplay` | how the groups of the table look at the start: `"rows"`, a header of two floors, or `"column"`, a column of their own |
+| `groupDisplay` | where the name of a group stands in the table at the start: `"rows"`, on a line of its own over the totals, or `"column"`, in a column on the left. A person changes it in "Table settings" while the table is grouped |
 | `onShownChange` | what is shown now has changed |
 
 **A main action that can't be used now says why:** `disabled: !canAdd && t("limitReached")`. The button stays, turned off, with that as its hint. `disabled: true` doesn't compile. When a person mustn't create at all, leave `primaryAction` out.
@@ -80,7 +82,7 @@ It says why, and the three reasons aren't mixed up:
 
 | What has happened | What is said | The button |
 |---|---|---|
-| The search and the local filters left none | "Nothing found" | "Reset filters" |
+| The search and the local filters left none | "Nothing found" | "Reset filters", or "Clear the search" when there is only a search |
 | There are none by the global filters, any that has a value, the one it starts with too | "No records", with the conditions in words | — |
 | There are none, and no global filter has a value | `empty`, or "No records yet" | the main action, when it can be used |
 
@@ -89,7 +91,7 @@ Give `empty` to every collection that a new user sees first: it says what will b
 ## When it couldn't be read
 
 - **There is nothing to show:** the failure stands in the place of the records, with "Try again". The filters stay.
-- **There are records:** they stay, and a message with "Try again" says that they weren't read again. After a change of a filter it says that these are the records by the former one.
+- **There are records:** they stay, and a message with "Try again" says that they weren't read again. After a change of a global filter it says that these are the records by the former one, and so does the line of the count, "“Last month” didn't load, this is “Last 30 days”", with "Try again": the message can be closed, and the line stays until a reading succeeds.
 - **It isn't allowed:** the former records go, and there is no button, since there is no use in it. Check the permission before you show the page: this is what is left when the check was forgotten.
 
 The words of a server are never shown: they are for the developer.
