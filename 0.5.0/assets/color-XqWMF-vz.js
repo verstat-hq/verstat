@@ -1,0 +1,1 @@
+import{t as e}from"./domain-tag-DqYVerY8.js";import{u as t}from"./schemas-BQp2RqpH.js";var n=t().regex(/^#[0-9a-f]{6}$/i).meta({domain:e.Color});export{n as t};

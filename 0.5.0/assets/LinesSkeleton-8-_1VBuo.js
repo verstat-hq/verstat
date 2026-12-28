@@ -1,0 +1,1 @@
+import{Cr as e,Yt as t}from"./index-3IeczGmI.js";import{n,t as r}from"./SkeletonGroup-NwPpDEPP.js";var i=e(),a=[`w-3/5`,`w-2/5`,`w-1/2`,`w-1/3`];function o({count:e=5,className:o}){return(0,i.jsx)(r,{fade:!0,className:t(`flex flex-col gap-3 text-body`,o),children:Array.from({length:e},(e,t)=>(0,i.jsx)(n,{className:a[t%a.length]},t))})}export{o as t};

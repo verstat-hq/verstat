@@ -1,0 +1,1 @@
+import{Cr as e,Er as t,xr as n}from"./index-3IeczGmI.js";var r=e(),i=t(n(),1),a=(0,i.createContext)(``);function o({value:e,children:t}){let n=(0,i.useContext)(a);return(0,r.jsx)(a.Provider,{value:`${n}/${e??``}`,children:t})}function s(){return(0,i.useContext)(a)}export{s as n,o as t};

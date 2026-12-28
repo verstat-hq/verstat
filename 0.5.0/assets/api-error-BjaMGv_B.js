@@ -1,0 +1,1 @@
+import{n as e,t}from"./codes-BgwYZDde.js";var n=class extends Error{code;status;details;constructor(e,t,n,r,i){super(t,i),this.code=e,this.status=n,this.details=r,this.name=`ApiError`}get isSilent(){return this.code===e.Aborted}get isValidation(){return this.code===t.ValidationError}get isRetryable(){return this.code===e.NetworkError||this.code===e.Timeout}};export{n as t};

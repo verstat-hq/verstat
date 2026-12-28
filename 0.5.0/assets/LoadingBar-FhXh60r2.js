@@ -1,0 +1,1 @@
+import{Cr as e,Er as t,Yt as n,xr as r}from"./index-3IeczGmI.js";var i=e(),a=(0,t(r(),1).forwardRef)(({className:e,...t},r)=>(0,i.jsx)(`div`,{ref:r,"aria-hidden":`true`,"data-loading-bar":``,className:n(`h-0.5 w-full overflow-hidden bg-primary/18`,e),...t,children:(0,i.jsx)(`div`,{className:`h-full w-1/3 rounded-pill bg-primary`})}));a.displayName=`LoadingBar`;export{a as t};

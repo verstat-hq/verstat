@@ -1,0 +1,1 @@
+import{Cr as e,c as t,t as n,ur as r}from"./index-3IeczGmI.js";import{n as i,t as a}from"./Alert-B9m1gwmW.js";var o=e();function s({packageName:e}){let{t:s}=r(`common`);return t(e)?null:(0,o.jsx)(a,{role:`note`,children:(0,o.jsx)(i,{children:(0,o.jsx)(n,{text:s(`notPublished`,{name:e})})})})}export{s as t};

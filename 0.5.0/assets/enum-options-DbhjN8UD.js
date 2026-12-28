@@ -1,0 +1,1 @@
+function e(e){return{options:e,optionsByValue:new Map(e.map(e=>[e.value,e]))}}export{e as t};

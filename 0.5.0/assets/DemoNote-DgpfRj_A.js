@@ -1,0 +1,1 @@
+import{Cr as e,ur as t}from"./index-3IeczGmI.js";import{i as n,t as r}from"./ExternalLink-B3RJ9Dcn.js";var i=e();function a(){let{t:e}=t(`showcase`);return(0,i.jsxs)(`p`,{className:`mt-2 text-on-surface-variant`,children:[e(`demo`),` `,(0,i.jsx)(r,{href:n(),children:e(`openDemo`)})]})}export{a as t};

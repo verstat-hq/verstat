@@ -1,0 +1,1 @@
+import{Cr as e,Yt as t,t as n}from"./index-3IeczGmI.js";var r=e();function i({items:e,ordered:i=!1}){return(0,r.jsx)(i?`ol`:`ul`,{className:t(`space-y-1.5 pl-5 text-on-surface leading-relaxed`,i?`list-decimal`:`list-disc`),children:e.map((e,t)=>(0,r.jsx)(`li`,{children:(0,r.jsx)(n,{text:e})},t))})}export{i as t};

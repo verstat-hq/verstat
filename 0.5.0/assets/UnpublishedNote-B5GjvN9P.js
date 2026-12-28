@@ -1,0 +1,1 @@
+import{t as e}from"./UnpublishedNote-DuWssJjR.js";import{Cr as t}from"./index-3IeczGmI.js";var n=t();function r(){return(0,n.jsx)(e,{packageName:`contract`})}export{r as t};

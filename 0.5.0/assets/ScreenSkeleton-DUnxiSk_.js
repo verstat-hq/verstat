@@ -1,0 +1,1 @@
+import{Cr as e,Yt as t}from"./index-3IeczGmI.js";var n=e(),r=[`w-11/12`,`w-3/4`,`w-5/6`,`w-2/3`];function i({rows:e=4,className:i}){return(0,n.jsx)(`div`,{"aria-hidden":`true`,className:t(`space-y-3`,i),children:Array.from({length:e},(e,t)=>t).map(e=>(0,n.jsx)(`div`,{className:t(`h-10 rounded-control bg-surface-container`,r[e%r.length])},e))})}export{i as t};

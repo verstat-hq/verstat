@@ -1,0 +1,1 @@
+var e;(function(e){e.Money=`money`,e.Duration=`duration`,e.Phone=`phone`,e.WeightKg=`weightKg`,e.Color=`color`})(e||={});export{e as t};

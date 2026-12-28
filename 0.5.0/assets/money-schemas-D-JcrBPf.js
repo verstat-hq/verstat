@@ -1,0 +1,1 @@
+import{t as e}from"./domain-tag-DqYVerY8.js";import{t}from"./errors-WoSFDLZd.js";import{N as n,P as r}from"./index-3IeczGmI.js";import{u as i}from"./schemas-BQp2RqpH.js";var a=i().refine(e=>r(e)!==null&&!e.trimStart().startsWith(`-`),t.InvalidMoney).transform(e=>n(r(e))).meta({domain:e.Money});export{a as t};

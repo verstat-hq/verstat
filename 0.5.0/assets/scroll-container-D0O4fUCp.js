@@ -1,0 +1,1 @@
+function e(e){let t=e.parentElement;for(;t&&t!==document.body;){if(/auto|scroll|hidden/.test(getComputedStyle(t).overflowY))return t;t=t.parentElement}return null}function t(t){return e(t)!==null}export{e as n,t};

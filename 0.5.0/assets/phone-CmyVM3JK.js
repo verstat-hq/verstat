@@ -1,0 +1,1 @@
+import{t as e}from"./domain-tag-DqYVerY8.js";import{u as t}from"./schemas-BQp2RqpH.js";var n=t().trim().regex(/^\+?[0-9]{7,15}$/).meta({domain:e.Phone});export{n as t};
