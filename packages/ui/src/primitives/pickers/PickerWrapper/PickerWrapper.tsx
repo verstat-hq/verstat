@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { useLayoutMode } from "../../../environment/useLayoutMode.js";
 import { isOwnControl } from "../../../press/controls.js";
 import { cn } from "../../../utils/cn.js";
+import { panelInWindow } from "../../../utils/panel-in-window.js";
 import { BottomSheet } from "../../feedback/BottomSheet/index.js";
 import { OverlayActions } from "../../feedback/OverlayActions.js";
 import { MENU_PANEL, PANEL_FITS } from "../../menu/menu-variants.js";
@@ -167,6 +168,12 @@ export function PickerWrapper({
 				</PopoverTrigger>
 			</div>
 			<PopoverContent
+				// `Esc` is for the panel alone: what stands around it, such as a row of the application that is
+				// left by `Esc` too, doesn't hear the key.
+				{...panelInWindow((event) => {
+					event.stopPropagation();
+					onOpenChange(false);
+				})}
 				align="start"
 				sideOffset={6}
 				collisionPadding={8}
@@ -174,22 +181,6 @@ export function PickerWrapper({
 				// outside as well, it would close the panel first, and the click would open it again.
 				onInteractOutside={(event) => {
 					if (fieldRef.current?.contains(event.target as Node)) event.preventDefault();
-				}}
-				/**
-				 * `Esc` closes the panel, and only the panel.
-				 *
-				 * The handler is needed explicitly, because the picker lives inside a form, and
-				 * `FormShell` is `persistent` on purpose: the form swallows `Esc` so as not to close
-				 * by accident with what was entered. Without this line the key did nothing at all,
-				 * neither to the panel nor to the form, and the calendar could be left only with the
-				 * mouse.
-				 *
-				 * `stopPropagation`, so that the event doesn't reach the form: otherwise it would
-				 * answer with its shake animation an attempt to close a **nested** layer.
-				 */
-				onEscapeKeyDown={(event) => {
-					event.stopPropagation();
-					onOpenChange(false);
 				}}
 				className={cn("z-50 flex w-auto flex-col p-4", PANEL_FITS, MENU_PANEL, className)}
 			>

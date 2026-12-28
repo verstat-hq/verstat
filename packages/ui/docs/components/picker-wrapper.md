@@ -62,5 +62,5 @@ export function CustomPicker() {
 
 - **The popover fits into the window.** Where the room beside the trigger is less than the content needs, the content scrolls, and the title and the bar of the buttons stay in sight.
 - `disabled` acts in both branches, the sheet and the popover: neither a press on the trigger nor a key opens the panel. A panel opened before the wrapper was disabled can still be closed. How a disabled trigger looks is the trigger's own business: give `disabled` to it as well.
-- **`Esc` closes the panel, and only the panel,** not the form around it.
+- **`Esc` and a press outside close the panel, and only the panel,** not the form around it.
 - On a desktop the popover is drawn next to its trigger, not in a portal: inside a modal dialog the panel stays inside the dialog, and scrolls with the wheel.

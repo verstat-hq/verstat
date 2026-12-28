@@ -20,7 +20,7 @@ The component: [DatePicker](../../../packages/ui/docs/components/date-picker.md)
 | 5 | With the field filled, press the cross that clears it | The value is removed, the next opening is on the current month |
 | 6 | Open the field with `maxDate` today and click a date in the future | The day is muted and can't be chosen, the value is as before |
 | 7 | Open the picker inside the modal of a form and turn the list with the wheel | The panel scrolls, the page under the modal doesn't |
-| 8 | Open the picker **inside a form** and press `Esc` | **Only the panel** closes; the form stays open, and what was entered isn't lost |
+| 8 | Open the picker **inside a form** and press `Esc`; open it again and press beside the window | **Only the panel** closes; the form stays open, and what was entered isn't lost |
 
 ## Where the cases came from
 

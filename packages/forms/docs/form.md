@@ -117,7 +117,7 @@ A record that couldn't be read is told about in place of the fields, with "Try a
 
 ## Leaving
 
-"Cancel" of the window asks before what was entered is lost, and closes at once when there is nothing to lose. Esc, a press outside of the window and a swipe down on a phone do the same, and "Back to the form" leaves everything as it was. While the form is being sent none of them does anything: what is sent can't be called back.
+"Cancel" of the window asks before what was entered is lost, and closes at once when there is nothing to lose. Esc, a press outside of the window and a swipe down on a phone do the same, and "Back to the form" leaves everything as it was. With a list or a calendar open in the form, Esc and a press outside close only that, and the form stays. While the form is being sent none of them does anything: what is sent can't be called back.
 
 A form that has a "Cancel" of its own takes the same from `useLeaveForm(form)`. `form.close()` closes without a question.
 

@@ -14,6 +14,7 @@ import {
 import { useLayoutMode } from "../../../environment/useLayoutMode.js";
 import { pressable } from "../../../press/index.js";
 import { cn } from "../../../utils/cn.js";
+import { panelInWindow } from "../../../utils/panel-in-window.js";
 import { usePortalContainer } from "../../../utils/use-portal-container.js";
 import { BottomSheet } from "../../feedback/BottomSheet/index.js";
 import { MenuRow } from "../../menu/MenuRow.js";
@@ -424,6 +425,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
 				<Popover.Trigger asChild>{countryTriggerBtn}</Popover.Trigger>
 				<Popover.Portal container={countryPortalContainer}>
 					<Popover.Content
+						{...panelInWindow(() => setIsCountryOpen(false))}
 						side="bottom"
 						align="start"
 						sideOffset={6}

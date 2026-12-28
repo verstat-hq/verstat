@@ -3,6 +3,8 @@ import { useTranslation } from "@verstat/i18n";
 import { X } from "lucide-react";
 import { forwardRef, useCallback, useEffect, useId, useRef, useState } from "react";
 import { cn } from "../../../utils/cn.js";
+import { useUnderPanel } from "../../../utils/panel-in-window.js";
+import { useBothRefs } from "../../../utils/use-both-refs.js";
 import { useHasPointerFine } from "../../../utils/use-has-pointer-fine.js";
 import { IconButton } from "../../actions/IconButton/index.js";
 import { OverlayActions } from "../OverlayActions.js";
@@ -88,7 +90,8 @@ export interface ModalProps {
  * Built on `@radix-ui/react-dialog`:
  * - a focus trap, and the focus returns to the activator on closing
  * - the scrolling of the background is blocked
- * - Esc and a click on the backdrop close it only with `persistent: false`
+ * - Esc and a click on the backdrop close it only with `persistent: false`, and with a panel open in
+ *   it, such as a list of choices, only the panel
  * - `role="dialog"`, `aria-modal`, the title linked through `aria-labelledby`
  * - animations of the entry and the exit
  * - stacking (nested modals work out of the box)
@@ -152,6 +155,8 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(
 
 		useExited(open, onExited, 160); // the shade under the window goes the last, `duration-near`
 		const returnFocus = useReturnFocus(open);
+		const { windowRef, unlessUnderPanel } = useUnderPanel(open);
+		const contentRef = useBothRefs(windowRef, ref);
 
 		/* --------------------------------
 		 * Handlers of closing
@@ -213,10 +218,10 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(
 
 					{/* The container: the title, the content and the actions, one under another */}
 					<Dialog.Content
-						ref={ref}
-						onPointerDownOutside={handleInteractOutside}
-						onInteractOutside={handleInteractOutside}
-						onEscapeKeyDown={handleEscapeKeyDown}
+						ref={contentRef}
+						onPointerDownOutside={unlessUnderPanel(handleInteractOutside)}
+						onInteractOutside={unlessUnderPanel(handleInteractOutside)}
+						onEscapeKeyDown={unlessUnderPanel(handleEscapeKeyDown)}
 						onCloseAutoFocus={returnFocus}
 						aria-describedby={undefined}
 						className={cn(

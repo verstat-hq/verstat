@@ -52,7 +52,7 @@ The title and the buttons stay, and the middle scrolls when there is little room
 - **The panel isn't modal.** The page under it stays alive: the focus isn't trapped, the background isn't dimmed. For a choice that blocks everything else, there are `Modal` and `BottomSheet`.
 - **It has no size and no padding of its own:** give them by `className`.
 - **It fits into the window.** The panel is never higher than the room between its activator and the edge of the window, and scrolls when what is inside is higher. Where there are a title or buttons that have to stay in sight, make the panel a column, `flex flex-col`, and let the middle scroll, `min-h-0 flex-1 overflow-y-auto`, as in the example.
-- **Opened from a window or a sheet, it is drawn inside it,** so that it scrolls with the wheel there. A panel of your own on Radix, drawn in `body`, doesn't scroll over a window of the kit: take `Popover`.
+- **Opened from a window or a sheet, it is drawn inside it,** so that it scrolls with the wheel there. A panel of your own on Radix, drawn in `body`, doesn't scroll over a window of the kit: take `Popover`. The window leaves Esc and a press outside to a panel of the kit that is open in it.
 - **The caller holds the state,** so a panel with two views inside can close and switch by events from outside.
 
 ## What the component doesn't do

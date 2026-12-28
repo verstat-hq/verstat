@@ -58,5 +58,5 @@ The ✕ is shown with `pointer: fine`, with a mouse or a trackpad.
 ## When to take it
 
 - **A panel shows, a modal interrupts.** The list behind the panel stays visible, and the person goes through the records without losing the context. A form with unsaved data goes into a window that interrupts, `Modal`.
-- **It always closes** on a click on the backdrop and on Esc: there is no `persistent`.
+- **It always closes** on a click on the backdrop and on Esc: there is no `persistent`. With a panel of the kit open in it, such as a menu, only the panel closes first.
 - **It has no form of a phone.** `PreviewShell` takes a sheet there in its place, `node_modules/@verstat/ui/docs/components/preview-shell.md`.

@@ -3,6 +3,7 @@ import { useTranslation } from "@verstat/i18n";
 import { X } from "lucide-react";
 import { useId } from "react";
 import { cn } from "../../../utils/cn.js";
+import { useUnderPanel } from "../../../utils/panel-in-window.js";
 import { useHasPointerFine } from "../../../utils/use-has-pointer-fine.js";
 import { IconButton } from "../../actions/IconButton/index.js";
 import { useToastLandmark } from "../Toast/toast-place.js";
@@ -32,7 +33,7 @@ export interface SideDrawerProps {
  * person goes through the records without losing the context.
  *
  * So there is no `persistent` here: the panel always closes on a click on the backdrop and
- * on Esc. There is nothing to lose.
+ * on Esc. There is nothing to lose. With a panel open in it, such as a menu, only the panel does.
  *
  * The panel has no mobile variant — there it is a Bottom Sheet; `PreviewShell` makes the
  * choice.
@@ -52,6 +53,7 @@ export function SideDrawer({
 
 	useExited(open, onExited, 160); // it goes by `duration-near`
 	const returnFocus = useReturnFocus(open);
+	const { windowRef, unlessUnderPanel } = useUnderPanel(open);
 	const footerRef = useToastLandmark("bar");
 
 	return (
@@ -67,7 +69,10 @@ export function SideDrawer({
 				/>
 
 				<Dialog.Content
+					ref={windowRef}
 					aria-describedby={undefined}
+					onPointerDownOutside={unlessUnderPanel()}
+					onEscapeKeyDown={unlessUnderPanel()}
 					onCloseAutoFocus={returnFocus}
 					className={cn(
 						"fixed inset-y-0 right-0 z-50 w-[min(30rem,100vw)]",

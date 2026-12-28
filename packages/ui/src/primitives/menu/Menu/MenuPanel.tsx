@@ -1,5 +1,6 @@
 import * as RadixPopover from "@radix-ui/react-popover";
 import { cn } from "../../../utils/cn.js";
+import { panelInWindow } from "../../../utils/panel-in-window.js";
 import { usePortalContainer } from "../../../utils/use-portal-container.js";
 import { MENU_PANEL, MENU_ROWS, PANEL_FITS } from "../menu-variants.js";
 import { MenuList } from "./MenuList.js";
@@ -35,6 +36,11 @@ export function MenuPanel({
 	return (
 		<RadixPopover.Portal container={portalContainer}>
 			<RadixPopover.Content
+				{...panelInWindow(() => {
+					onClose();
+					// At once: a window around takes the focus to itself as soon as the menu is gone.
+					returnFocus();
+				})}
 				// The panel has no meaning of its own: the menu in it has.
 				role="presentation"
 				collisionPadding={8}

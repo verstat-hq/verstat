@@ -136,6 +136,23 @@ describe("the ways out of a form", () => {
 		},
 	);
 
+	it.each([
+		["Esc", pressEscape],
+		["a press outside", pressOutside],
+	])("%s closes an open list first, and leaves the form as it is", async (_name, leave) => {
+		const onClose = open();
+		const select = screen.getByRole("combobox", { name: /Customer/ });
+		await act(async () => fireEvent.click(select));
+		expect(select.getAttribute("aria-expanded")).toBe("true");
+
+		await leave();
+		expect(select.getAttribute("aria-expanded")).toBe("false");
+		expect(onClose).not.toHaveBeenCalled();
+
+		await leave();
+		expect(onClose).toHaveBeenCalledOnce();
+	});
+
 	it("asks once, however often a person tries to leave", async () => {
 		open();
 		fireEvent.change(number(), { target: { value: "R-1" } });

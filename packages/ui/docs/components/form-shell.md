@@ -94,6 +94,7 @@ Enter in a field of one line does what `primaryAction` does, as in any form of a
 - **The layout of a desktop:** a `Modal`, at the center of the screen.
 - **The layout of a phone:** a `BottomSheet`, at the bottom of the screen.
 - **`persistent={true}`**: Esc, a click on the backdrop and a swipe don't close it. On a desktop the modal shakes.
+- **With a list or a calendar open in the form**, Esc and a click on the backdrop close only that panel, `persistent` or not. The next ones are for the form.
 - **`error`**: the alert stays until the caller takes the error away. A toast doesn't suit here: it goes away after a few seconds, while the person is looking at the fields. Its text is common, from the kit's dictionary, `ui:formShell.submitFailed`: what was entered is intact, and the attempt can be repeated.
 
 ## With `useOverlayState`

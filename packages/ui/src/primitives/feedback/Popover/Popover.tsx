@@ -1,6 +1,7 @@
 import * as RadixPopover from "@radix-ui/react-popover";
 import { useState } from "react";
 import { cn } from "../../../utils/cn.js";
+import { panelInWindow } from "../../../utils/panel-in-window.js";
 import { usePortalContainer } from "../../../utils/use-portal-container.js";
 import { MENU_PANEL, PANEL_FITS } from "../../menu/menu-variants.js";
 
@@ -73,6 +74,7 @@ export function Popover({
 
 			<RadixPopover.Portal container={portalContainer}>
 				<RadixPopover.Content
+					{...panelInWindow(() => onOpenChange(false))}
 					role="dialog"
 					aria-label={label}
 					side={side}

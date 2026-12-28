@@ -7,6 +7,7 @@ import { pressable } from "../../../press/index.js";
 import type { ChoiceState, ChoiceValue, Chosen, EmitChoice } from "../../../types/choice.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
+import { panelInWindow } from "../../../utils/panel-in-window.js";
 import { renderIcon } from "../../../utils/render-icon.js";
 import { usePortalContainer } from "../../../utils/use-portal-container.js";
 import { cva } from "../../../utils/variants.js";
@@ -687,6 +688,7 @@ function Select<
 
 			<Popover.Portal container={portalContainer}>
 				<Popover.Content
+					{...panelInWindow(() => handleOpenChange(false))}
 					side="bottom"
 					align="start"
 					sideOffset={4}

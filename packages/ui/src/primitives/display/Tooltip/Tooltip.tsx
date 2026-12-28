@@ -1,6 +1,7 @@
 import * as RadixTooltip from "@radix-ui/react-tooltip";
 import { forwardRef, useState } from "react";
 import { cn } from "../../../utils/cn.js";
+import { panelInWindow } from "../../../utils/panel-in-window.js";
 import { usePortalContainer } from "../../../utils/use-portal-container.js";
 
 export interface TooltipProps
@@ -110,6 +111,7 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
 					</RadixTooltip.Trigger>
 					<RadixTooltip.Portal container={portalContainer}>
 						<RadixTooltip.Content
+							{...panelInWindow(() => setOpen(false))}
 							ref={ref}
 							side={side}
 							sideOffset={6}

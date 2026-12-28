@@ -6,6 +6,8 @@ import { useLayoutMode } from "../../../environment/useLayoutMode.js";
 import { pressable } from "../../../press/index.js";
 import type { ControlSize } from "../../../types/size.js";
 import { cn } from "../../../utils/cn.js";
+import { panelInWindow } from "../../../utils/panel-in-window.js";
+import { usePortalContainer } from "../../../utils/use-portal-container.js";
 import { cva } from "../../../utils/variants.js";
 import { ClearButton } from "../../controls/ClearButton.js";
 import {
@@ -131,6 +133,9 @@ const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(
 		const { t } = useTranslation("ui");
 		const [isOpen, setIsOpen] = useState(false);
 		const isMobile = useLayoutMode() === "mobile";
+		// In state, not in a ref: the portal mounts in a commit of its own.
+		const [anchor, setAnchor] = useState<HTMLElement | null>(null);
+		const portalContainer = usePortalContainer(anchor);
 		const formFieldContext = useFormField();
 
 		const generatedId = useId();
@@ -307,7 +312,7 @@ const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(
 		) : (
 			/* ---- Desktop: Radix Popover ---- */
 			<Popover.Root open={isOpen} onOpenChange={setIsOpen}>
-				<div className={cn("relative", fullWidth ? "w-full" : "w-fit")}>
+				<div ref={setAnchor} className={cn("relative", fullWidth ? "w-full" : "w-fit")}>
 					<Popover.Trigger asChild>
 						<button ref={ref} {...triggerProps}>
 							{triggerContent}
@@ -325,8 +330,9 @@ const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(
 					{clearButton}
 				</div>
 
-				<Popover.Portal>
+				<Popover.Portal container={portalContainer}>
 					<Popover.Content
+						{...panelInWindow(() => setIsOpen(false))}
 						side="bottom"
 						align="start"
 						sideOffset={4}

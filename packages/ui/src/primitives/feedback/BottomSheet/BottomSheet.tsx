@@ -3,6 +3,7 @@ import { X } from "lucide-react";
 import { createContext, forwardRef, useContext, useId, useImperativeHandle, useRef } from "react";
 import { Drawer } from "vaul";
 import { cn } from "../../../utils/cn.js";
+import { useUnderPanel } from "../../../utils/panel-in-window.js";
 import { useHasPointerFine } from "../../../utils/use-has-pointer-fine.js";
 import { IconButton } from "../../actions/IconButton/index.js";
 import { OverlayActions } from "../OverlayActions.js";
@@ -114,7 +115,7 @@ const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
 		const titleId = useId();
 		const hasPointerFine = useHasPointerFine();
 
-		const sheetRef = useRef<HTMLDivElement>(null);
+		const { windowRef: sheetRef, unlessUnderPanel } = useUnderPanel(open);
 		const contentRef = useRef<HTMLDivElement>(null);
 		useImperativeHandle(ref, () => sheetRef.current as HTMLDivElement);
 		useKeyboardAvoidance(sheetRef, contentRef, open);
@@ -205,6 +206,8 @@ const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
 							"max-h-[80vh]",
 						)}
 						aria-describedby={undefined}
+						onPointerDownOutside={unlessUnderPanel()}
+						onEscapeKeyDown={unlessUnderPanel()}
 						onOpenAutoFocus={takeFocus}
 						onCloseAutoFocus={returnFocus}
 					>

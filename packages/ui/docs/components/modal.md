@@ -95,3 +95,4 @@ interface OverlayAction {
 - The focus returns, on closing, to the element that had it when the modal opened, such as the button that was pressed. If the application has moved the focus on by then, it stays there
 - The scrolling of the background is blocked
 - Closing on Esc, except in `persistent`
+- While a panel of the kit is open in the modal, such as the list of a `Select` or a calendar, Esc and a click on the backdrop close only the panel, and the next ones the modal
