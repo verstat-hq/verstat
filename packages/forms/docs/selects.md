@@ -71,6 +71,7 @@ export function CustomerSelect({
 ```
 
 - `EntitySelectProps<Query>` is all that `Select` takes but its data, with `query` and `creatable`.
+- **Pass the rest of the props on to `Select`,** as `{...props}` does here. By them come the label, the error, and `containerClassName`, by which a form hides the select under a skeleton while its record is read.
 - `query` is given by a screen, such as a panel of filters. Keep its reference by `useMemo`: the list is read again when it changes.
 - **Outside a form** a screen holds the value itself, and names its type: `onChange={(value) => setCustomerId(value as string | null)}`. A select of an entity doesn't infer it, as one component serves a choice of one and of several.
 - A list of a few fixed values, such as a status, is no entity: it is a `source` of the kind `enum`, `node_modules/@verstat/forms/docs/fields.md`.

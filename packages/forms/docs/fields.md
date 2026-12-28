@@ -153,6 +153,7 @@ export function PhotosInput({ value, onChange, onBlur, label, required, errorMes
 - **Call `onBlur` when the person is done with the field:** when they leave it, or right after a choice. Before it the form is silent about a wrong value.
 - `value` is `null` when the field isn't filled in.
 - For the form to put the focus into it after a saving that failed, the control has to have `aria-invalid="true"` on what takes the focus. The controls of the kit have it by themselves.
+- While the record of a change is read, a skeleton stands in its place, as high as a field of one line, and the control itself isn't drawn yet.
 - A component goes there, and not a function that makes one at every render: it would lose the focus at every letter.
 
 ## A form without a model

@@ -1,12 +1,14 @@
 ---
 type: guide
-description: The fields of a record shown to be read — ValueProvider with the model, the attributes and the record, ValueList and Value, how each kind of a field is shown, what stands for an empty value and for "no", the title of a linked record, a value of a control of the project's own, and ValueRow for a line the model doesn't have. Read before you show the fields of a record in a preview or on its page.
-related: [node_modules/@verstat/forms/docs/forms.md, node_modules/@verstat/forms/docs/fields.md, node_modules/@verstat/ui/docs/components/preview-shell.md, node_modules/@verstat/ui/docs/components/preview-section.md, node_modules/@verstat/values/docs/values.md]
+description: The fields of a record shown to be read — what a preview is for and what of it these values are, ValueProvider with the model, the attributes and the record, ValueList and Value, how each kind of a field is shown, what stands for an empty value and for "no", the title of a linked record, a value of a control of the project's own, and ValueRow for a line the model doesn't have. Read before you show the fields of a record in a preview or on its page.
+related: [node_modules/@verstat/forms/docs/forms.md, node_modules/@verstat/forms/docs/fields.md, node_modules/@verstat/ui/docs/components/preview-shell.md, node_modules/@verstat/ui/docs/components/preview-section.md, node_modules/@verstat/ui/docs/components/value-list.md, node_modules/@verstat/values/docs/values.md]
 ---
 
 # Showing the values of a record
 
-A preview and a page of a record show the same fields as its form, with the same labels, units and options: they come from the same model and the same attributes.
+**Begin a preview with the question a person opens it with,** and not with the list of its fields. Of an order: is it ready, how much is owed, whom to call. Of a machine: does it work, and when was it looked at last. What answers it is drawn by the project, first and large, and for each entity in its own way: a sum, a line of what has happened, a button that calls.
+
+The attributes go under that, in a section of theirs: this document is about them. They have the same labels, units and options as the form, since they come from the same model and the same attributes.
 
 ```tsx
 import { Value, ValueList, ValueProvider } from "@verstat/forms";
@@ -36,8 +38,10 @@ export function OrderPreview({ entityId, open, onClose, onExited }: OrderPreview
 			error={order ? null : error}
 			notFound={isLoadedItem && !item}
 		>
+			{/* what the person came for, drawn for an order */}
+			{order && <OrderDebt order={order} />}
 			<ValueProvider model={orderModel} attributes={attributes} entity={order}>
-				<PreviewSection title={t("preview.main")}>
+				<PreviewSection title={t("preview.details")}>
 					<ValueList>
 						<Value name="status" />
 						<Value name="customerId">{customers.get(order?.customerId ?? "")?.name}</Value>
@@ -51,7 +55,7 @@ export function OrderPreview({ entityId, open, onClose, onExited }: OrderPreview
 }
 ```
 
-`ValueList` is the grid: the labels at the left, the values pressed to the right edge. A `Value` gives two cells of it, so it stands right in the list, and not in a wrapper of its own.
+`ValueList` is the list of names and values of the kit, `node_modules/@verstat/ui/docs/components/value-list.md`, given from here too: the labels at the left, the values pressed to the right edge. A `Value` gives two cells of it, so it stands right in the list, and not in a wrapper of its own.
 
 ## How a value is shown
 
@@ -80,7 +84,7 @@ What is given inside replaces the value of any field, and the label stays.
 
 ## A line of your own
 
-`ValueRow` is a line that the model doesn't have: a managed field, a sum that was counted, something from another record. It has the look of the others:
+`ValueRow`, of the kit too, is a line that the model doesn't have: a managed field, a sum that was counted, something from another record. It has the look of the others:
 
 ```tsx
 <ValueList>

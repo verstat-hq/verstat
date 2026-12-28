@@ -1,6 +1,6 @@
 ---
 type: guide
-description: A form of a record from opening to closing — useEntityForm with its options and what it gives, EntityFormShell with its buttons, how a screen opens a form and reads its list again, a creation that goes on as a change, what is sent, leaving without saving and the question before it, a form next to a preview, a form on a page without the window, and the values of a form from the code. Read before you write or open a form of a record.
+description: A form of a record from opening to closing — useEntityForm with its options and what it gives, EntityFormShell with its buttons, what stands in it while the record is read, how a screen opens a form and reads its list again, a creation that goes on as a change, what is sent, leaving without saving, by a button, Esc, a press outside or a swipe, and the question before it, a form next to a preview, a form on a page without the window, and the values of a form from the code. Read before you write or open a form of a record.
 related: [node_modules/@verstat/forms/docs/forms.md, node_modules/@verstat/forms/docs/fields.md, node_modules/@verstat/forms/docs/layout.md, node_modules/@verstat/forms/docs/server.md, node_modules/@verstat/forms/docs/errors.md, node_modules/@verstat/ui/docs/components/form-shell.md, node_modules/@verstat/ui/docs/components/preview-shell.md, node_modules/@verstat/api-client/docs/reading-and-saving.md]
 ---
 
@@ -102,6 +102,8 @@ export function ServicesScreen() {
 
 It is a window in the middle on a wide screen and a sheet on a phone, as `FormShell` is. It needs `EnvironmentProvider` and `ConfirmProvider` of the kit above it, and throws without them.
 
+**While the record is read** every field has a skeleton in place of its control, under its own label and as high as it is, so nothing moves when the values come, and nobody takes the form for one of an empty record. A select of records reads its list meanwhile. Then the focus goes into the first field; on a phone it doesn't, since the keyboard would cover the form before it has been looked at. The skeletons are drawn by `Field`, so a form on a page has them too, and the focus there is the page's.
+
 A record that couldn't be read is told about in place of the fields, with "Try again", and there is no "Save": there is nothing to save. An empty answer is the same failure, and not an empty record.
 
 ## What is sent
@@ -115,7 +117,7 @@ A record that couldn't be read is told about in place of the fields, with "Try a
 
 ## Leaving
 
-"Cancel" of the window asks before what was entered is lost, and closes at once when there is nothing to lose.
+"Cancel" of the window asks before what was entered is lost, and closes at once when there is nothing to lose. Esc, a press outside of the window and a swipe down on a phone do the same, and "Back to the form" leaves everything as it was. While the form is being sent none of them does anything: what is sent can't be called back.
 
 A form that has a "Cancel" of its own takes the same from `useLeaveForm(form)`. `form.close()` closes without a question.
 

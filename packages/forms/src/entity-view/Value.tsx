@@ -1,3 +1,4 @@
+import { ValueRow } from "@verstat/ui";
 import { ControlKind } from "../entity-form/control-kind.js";
 import { useValueContext } from "./value-context.js";
 import { Empty, renderValue } from "./value-registry.js";
@@ -61,14 +62,7 @@ export function Value(props: ValueProps): React.ReactElement {
 		);
 	}
 
-	// The value is pressed to the right: the column is wider than any value, and at the left there would
-	// be a hole across the panel.
-	return (
-		<>
-			<dt className="text-caption text-on-surface-variant">{field.attribute.label}</dt>
-			<dd className="min-w-0 text-body text-on-surface text-right">{rendered}</dd>
-		</>
-	);
+	return <ValueRow label={field.attribute.label}>{rendered}</ValueRow>;
 }
 
 function isEmptyNode(node: React.ReactNode): boolean {

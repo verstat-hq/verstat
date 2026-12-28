@@ -1,6 +1,6 @@
 import { useTranslation } from "@verstat/i18n";
 import { useConfirm } from "@verstat/ui";
-import { useCallback } from "react";
+import { useCallback, useRef } from "react";
 import type { EntityFormApi } from "./use-entity-form.js";
 
 /**
@@ -16,14 +16,20 @@ export function useLeaveForm(form: EntityFormApi): () => Promise<void> {
 	const { t } = useTranslation("forms");
 	const confirm = useConfirm();
 	const { isDirty, close } = form;
+	const isAsking = useRef(false);
 
 	return useCallback(async () => {
+		// Esc pressed twice is one wish to leave, and one question.
+		if (isAsking.current) return;
 		if (isDirty) {
+			isAsking.current = true;
 			const agreed = await confirm({
 				title: t("leave.title"),
 				description: t("leave.text"),
 				confirmLabel: t("leave.confirm"),
 				cancelLabel: t("leave.stay"),
+			}).finally(() => {
+				isAsking.current = false;
 			});
 			if (!agreed) return;
 		}

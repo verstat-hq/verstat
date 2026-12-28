@@ -62,7 +62,7 @@ In an application that has forms already, don't rewrite them in the installation
 1. Open the form of a new record and press "Create" with nothing filled in: the required fields say "Fill in this field", in the language of the interface, and the focus stands in the first of them.
 2. Fill it in and save: look at the request in the browser, and at the list that was read again.
 3. Open the record, change one field and save: the body has that field alone. Save once more with nothing changed: there is no request.
-4. Enter something and press "Cancel": the form asks before it closes.
+4. Enter something and press "Cancel", then Esc: each time the form asks before it closes. With nothing entered it closes at once.
 5. Let the server refuse a field, such as a name that is taken: the words stand under that field.
 6. Look at the form in the light and the dark theme, and at the width of a phone, where it is a sheet.
 7. Run the project's type check, its lint and its tests. A test of a form needs a DOM, such as `happy-dom`, the providers of step 2.3 and the dictionaries `ui` and `forms`.

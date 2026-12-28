@@ -5,9 +5,9 @@ import { ControlKind } from "../entity-form/control-kind.js";
 import type { ResolvedField } from "../entity-form/types.js";
 import { formatNumber } from "../format-number.js";
 
-/** The dash is quieter than a value: it is a mark, and mustn't argue with what is filled in. */
+/** The dash is as quiet as a label: it is a mark, and mustn't argue with what is filled in. */
 export const Empty = (): React.ReactElement => (
-	<span className="text-on-surface-variant/70">{EMPTY_MARK}</span>
+	<span className="text-on-surface-variant">{EMPTY_MARK}</span>
 );
 
 export interface ValueRenderProps {

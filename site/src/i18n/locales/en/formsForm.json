@@ -6,12 +6,12 @@
 			"title": "What to look at",
 			"required": "Create a repair with nothing filled in: the errors stand under the required fields, and the focus goes to the first of them. Nothing in the layout says that they are required.",
 			"ownCheck": "Enter the number `1044` and leave the field: the model has a check of its own, `NUMBER_PREFIX`, and its words are in the attributes.",
-			"change": "Edit a repair and change one field: only that field is sent.",
+			"change": "Edit a repair: while it is read, each field has a skeleton as high as itself. Change one field: only that field is sent.",
 			"unchanged": "Save it with nothing changed: no request is made, and the form closes as saved.",
 			"taken": "Give a new repair the number `R-1042`: the server refuses that field, and the words stand under it.",
 			"refused": "Let the server refuse everything and save: the message stands above the buttons, and what you entered stays.",
 			"customer": "Press “+” by the customer: another form opens over this one, and the new customer is chosen in the field.",
-			"leave": "Enter something and press “Cancel”: the form asks before it is lost. With nothing entered it closes at once."
+			"leave": "Enter something and press “Cancel” or Esc, press outside the window, or swipe the sheet down on a phone: the form asks before it is lost. With nothing entered it closes at once."
 		},
 		"live": {
 			"title": "Live",
