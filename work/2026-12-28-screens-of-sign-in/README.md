@@ -41,7 +41,7 @@ Looked through on 2026-12-28, at `6ded446`: what each package gives out, what it
 
 ### Not in its place
 
-1. **`@verstat/auth` holds basic components:** `AccountCardHeader`, the frame of the page of a guest, the line of the start, the circle of a person, and `useFocusFirstError`. Its card forbids them. This task mends it.
+1. **`@verstat/auth` holds basic components:** `AccountCardHeader`, the frame of the page of a guest, the line of the start, the circle of a person, and `useFocusFirstError`. Its card forbids them. Mended by this task: they are in the kit now, and the files of the package's own are deleted.
 2. **`@verstat/auth` says what a person may do, once:** `isPlatformAdmin` and `requirePlatformAdmin`. Its card says "never … anything a person may do", while [0079](../../docs/decisions/0079-sign-in.md) keeps the flag on purpose. The code follows the decision, and the card is silent on the exception. Proposed: name it in the card, and look at it again when tenancy moves.
 3. **The kit and the values speak of a tenant as if every project had one:** 33 lines of comments in `packages/ui/src`, 5 in `packages/values/src`, and the documents of the pickers, the shell and the formatters, such as "the currency of the active tenant". The code needs none, and comments reach a project in the `.d.ts`. Proposed: "the zone the dates belong to", with a tenant as one of the examples.
 4. **The kit shows a person its own term:** the link of `PreviewShell` to the page of a record says "Passport". For a client or an employee it reads as their document. Proposed: "Open the page" in the dictionary; the property `passportHref` stays.
