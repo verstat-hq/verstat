@@ -1,5 +1,18 @@
 # @verstat/auth
 
+## 0.5.1
+
+### Patch Changes
+
+- Updated dependencies [95d1a06]
+- Updated dependencies [0e6b64e]
+  - @verstat/ui@0.5.1
+  - @verstat/api-client@0.5.1
+  - @verstat/contract@0.5.1
+  - @verstat/i18n@0.5.1
+  - @verstat/server@0.5.1
+  - @verstat/values@0.5.1
+
 ## 0.5.0
 
 ### Patch Changes

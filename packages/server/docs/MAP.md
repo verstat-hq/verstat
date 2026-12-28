@@ -20,3 +20,4 @@ Built by `verstat map` from the headers of the documents. Don't edit it by hand:
 - `node_modules/@verstat/server/docs/upgrades/0.3.0.md` — Why @verstat/server has the version 0.3.0 — the version it starts at, not published; its first release is a later version, installed by install.md. Read when you install or update @verstat/server.
 - `node_modules/@verstat/server/docs/upgrades/0.4.0.md` — How a project moves to @verstat/server 0.4.0 — what changes, where to find it, what to do and how to check it. Read when you update Verstat to 0.4.0 or past it.
 - `node_modules/@verstat/server/docs/upgrades/0.5.0.md` — How a project moves to @verstat/server 0.5.0 — what changes, where to find it, what to do and how to check it. Read when you update Verstat to 0.5.0 or past it.
+- `node_modules/@verstat/server/docs/upgrades/0.5.1.md` — How a project moves to @verstat/server 0.5.1 — nothing changed in this package in this version. Read when you update Verstat to 0.5.1 or past it.

@@ -1,5 +1,12 @@
 # @verstat/ui
 
+## 0.5.1
+
+### Patch Changes
+
+- 95d1a06: The value of a `Chip` no longer goes away in a narrow row: the label and the value share the room.
+- 0e6b64e: The answer to a press no longer fails a run of tests that ends right after it with "window is not defined".
+
 ## 0.5.0
 
 ### Minor Changes

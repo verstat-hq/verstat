@@ -1,6 +1,6 @@
 {
 	"name": "@verstat/forms",
-	"version": "0.5.0",
+	"version": "0.5.1",
 	"description": "Forms of Verstat: a person edits one record in a form and sees its fields, on @verstat/ui. The fields, their checks and their bounds come from the model of @verstat/contract, the layout is ordinary JSX, and any server may stand behind.",
 	"license": "MIT",
 	"homepage": "https://github.com/verstat-hq/verstat/tree/main/packages/forms#readme",
