@@ -1,5 +1,34 @@
 # @verstat/ui
 
+## 0.5.0
+
+### Minor Changes
+
+- b29810e: The `⋯` of a row of `Table` is called by its row, "Actions: R-1024", and not "Actions" in every row.
+- 6ded446: `NumberInput` rounds by `multipleOf` alone: without it, a typed number stays, and a field of whole numbers sets `multipleOf={1}`.
+- b29810e: An empty `NumberInput`, `TimePicker` and `Select` no longer look filled in or silent: a number shows nothing, a time says "Choose time", a select says "Choose".
+- 64cad2a: Enter in a field of `FormShell` saves the form, as in any form of a browser; a field that answers Enter itself calls `preventDefault()`.
+
+### Patch Changes
+
+- b29810e: `ValueList` with `ValueRow` shows names and their values in two columns: the attributes in a preview, or the fields of a record in a card.
+- b29810e: `CheckboxGroup` takes a search over its options, `searchable`, and a button that chooses their order, `orders`.
+- 6ded446: `formatPhone` shows a phone kept in E.164, `+380 50 123 4567`, and the search of `Select` finds a number however it is grouped.
+- 6ded446: `PreviewShell` takes `isRefreshing`: a record that is read again stays, with a line at the top.
+- b29810e: A `BottomSheet` that was swiped down and that its caller has left open comes back to its place.
+- 164aa19: The actions of a preview stay in one line: what doesn't fit goes into the `…` menu.
+- afc943b: While a list, a calendar or a menu is open in a window, Esc and a press outside close only it, and the window stays.
+- 164aa19: `Select` takes `aria-label`, its name where no label is seen.
+- 6597b31: The documents name Safari 16.4 as the oldest one, not 18.
+- 1ddcfb5: The link of `PreviewShell` to the page of a record says "Open the page" in place of "Passport", and the documents of the kit speak of the zone the dates belong to, not of a tenant's.
+- b29810e: `Popover`, `Menu` and the panels of the pickers are never higher than the room beside their button; `Popover` takes `maxHeight`.
+- 64cad2a: New in the kit: `Avatar`, `UserMenu`, `StartScreen`, `StandaloneShell`, `SettingsSection` with `SettingsRow`, and the hook `useFocusFirstError` with `focusFirstErrorIn`.
+- 6ded446: The documents say where the width of a field goes, into `containerClassName`, and `Textarea` takes it without a label too.
+- Updated dependencies [3b357a1]
+- Updated dependencies [2920e82]
+  - @verstat/values@0.5.0
+  - @verstat/i18n@0.5.0
+
 ## 0.4.0
 
 ### Minor Changes
