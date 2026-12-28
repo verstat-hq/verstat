@@ -58,5 +58,6 @@ The rest, and the `ref`, go to the `<main>`.
 
 - **It goes by the layout mode,** so it needs an `EnvironmentProvider` above it, and a `ThemeProvider` for the switch of the theme: `node_modules/@verstat/ui/docs/environment.md`.
 - **On a phone it keeps clear of the safe areas,** the camera and the line of the system gesture.
+- **What is typed stays when a tablet is turned:** the layout changes around the content, and the content isn't mounted anew.
 - **What is higher than the screen scrolls,** with the logo.
 - **It is a `<main>`,** so it stands in place of `AppShell`, not inside it. A page that isn't found inside the application, with the navigation around it, is an `EmptyState` alone: `node_modules/@verstat/ui/docs/components/empty-state.md`.

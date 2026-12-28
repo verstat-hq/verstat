@@ -70,6 +70,31 @@ describe.each<LayoutMode>(["desktop", "mobile"])("StandaloneShell in the layout 
 	});
 });
 
+describe("StandaloneShell — a tablet is turned", () => {
+	const inLayout = (layoutMode: LayoutMode) => (
+		<EnvironmentContext.Provider value={{ ...detectEnvironmentState(), layoutMode }}>
+			<ThemeProvider>
+				<StandaloneShell>
+					<input aria-label="Name" />
+				</StandaloneShell>
+			</ThemeProvider>
+		</EnvironmentContext.Provider>
+	);
+
+	it("keeps what is typed, and the focus", () => {
+		const { rerender } = render(inLayout("mobile"));
+		const field = screen.getByLabelText("Name") as HTMLInputElement;
+		field.value = "Olena";
+		field.focus();
+
+		rerender(inLayout("desktop"));
+
+		expect(screen.getByLabelText("Name")).toBe(field);
+		expect(field.value).toBe("Olena");
+		expect(document.activeElement).toBe(field);
+	});
+});
+
 describe("StandaloneShell — the card", () => {
 	const isInCard = () => screen.getByRole("heading").closest(".shadow-panel") !== null;
 

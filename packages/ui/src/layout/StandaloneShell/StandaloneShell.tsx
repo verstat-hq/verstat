@@ -31,15 +31,22 @@ export interface StandaloneShellProps extends React.HTMLAttributes<HTMLElement> 
 const SAFE_AREA =
 	"pt-[max(0.75rem,env(safe-area-inset-top))] pr-[max(1rem,env(safe-area-inset-right))] pb-[max(1rem,env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))]";
 
+/** The card with nothing of a card: no ground, no shadow, and the rings of the fields aren't cut. */
+const NO_CARD = "overflow-visible rounded-none bg-transparent shadow-none";
+
 /**
  * StandaloneShell — a page that stands by itself, outside `AppShell`: signing in, an invitation, a page
  * that isn't found, a server that doesn't answer. The logo, the switches of the language and the
  * theme, and one thing in the middle.
+ *
+ * The content keeps its place in the tree in both layouts, and so does the card around it: when a tablet
+ * is turned, the layout changes, and what a person has typed stays.
  */
 export const StandaloneShell = forwardRef<HTMLElement, StandaloneShellProps>(
 	({ logo, actions, footer, variant = "form", className, children, ...props }, ref) => {
 		const isPhone = useLayoutMode() === "mobile";
 		const isForm = variant === "form";
+		const isInCard = isForm && !isPhone;
 
 		const logoNode = logo === undefined ? <Logo size={isPhone ? "md" : "lg"} /> : logo;
 		const actionsNode =
@@ -51,53 +58,50 @@ export const StandaloneShell = forwardRef<HTMLElement, StandaloneShellProps>(
 			) : (
 				actions
 			);
-		const corner = isFilled(actionsNode) && (
-			<div className="ml-auto flex shrink-0 items-center gap-1">{actionsNode}</div>
-		);
-		const bottom = isFilled(footer) && (
-			<footer className="text-center text-caption text-on-surface-variant">{footer}</footer>
-		);
-
-		if (isPhone) {
-			return (
-				<main
-					ref={ref}
-					className={cn("flex min-h-dvh flex-col bg-surface", SAFE_AREA, className)}
-					{...props}
-				>
-					{(isFilled(logoNode) || corner) && (
-						<div className="flex min-h-control-lg items-center gap-3">
-							<div className="min-w-0">{logoNode}</div>
-							{corner}
-						</div>
-					)}
-					<div className={isForm ? "pt-8" : "my-auto py-8"}>{children}</div>
-					{bottom && <div className="mt-auto pt-8">{bottom}</div>}
-				</main>
-			);
-		}
+		const hasLogo = isFilled(logoNode);
+		const hasActions = isFilled(actionsNode);
+		const hasFooter = isFilled(footer);
 
 		return (
 			<main
 				ref={ref}
 				className={cn(
-					"grid min-h-dvh grid-rows-[minmax(var(--md-control),auto)_1fr_minmax(var(--md-control),auto)] bg-ground p-4",
+					"min-h-dvh",
+					isPhone
+						? ["flex flex-col bg-surface", SAFE_AREA]
+						: "grid grid-rows-[minmax(var(--md-control),auto)_1fr_minmax(var(--md-control),auto)] bg-ground p-4",
 					className,
 				)}
 				{...props}
 			>
-				<div className="flex">{corner}</div>
-				<div className="mx-auto flex w-full max-w-sm flex-col items-center justify-center gap-6 py-6">
-					{isFilled(logoNode) && <div className="flex max-w-full justify-center">{logoNode}</div>}
-					{isForm ? (
-						<Card padding="lg" className="w-full">
-							{children}
-						</Card>
-					) : (
-						children
+				{/* The rows of a wide screen stay when they are empty: they hold the content in the middle. */}
+				{(!isPhone || hasLogo || hasActions) && (
+					<div className={cn("flex", isPhone && "min-h-control-lg items-center gap-3")}>
+						{isPhone && hasLogo && <div className="min-w-0">{logoNode}</div>}
+						{hasActions && (
+							<div className="ml-auto flex shrink-0 items-center gap-1">{actionsNode}</div>
+						)}
+					</div>
+				)}
+				<div
+					className={cn(
+						!isPhone &&
+							"mx-auto flex w-full max-w-sm flex-col items-center justify-center gap-6 py-6",
+						isPhone && (isForm ? "pt-8" : "my-auto py-8"),
 					)}
+				>
+					{!isPhone && hasLogo && <div className="flex max-w-full justify-center">{logoNode}</div>}
+					<Card padding={isInCard ? "lg" : "none"} className={cn("w-full", !isInCard && NO_CARD)}>
+						{children}
+					</Card>
 				</div>
-				<div className="self-end">{bottom}</div>
+				{(!isPhone || hasFooter) && (
+					<div className={isPhone ? "mt-auto pt-8" : "self-end"}>
+						{hasFooter && (
+							<footer className="text-center text-caption text-on-surface-variant">{footer}</footer>
+						)}
+					</div>
+				)}
 			</main>
 		);
 	},
