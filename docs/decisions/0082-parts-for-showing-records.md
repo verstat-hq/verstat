@@ -1,6 +1,6 @@
 ---
 type: decision
-description: Whatever shows records is put together from shared parts that know nothing of it, @verstat/dataset — a table, a board, a map and a chart are components of their own and not views of one; a projection apart from the component; one description of what a field can do, with its own types and not the attributes of forms; two floors of filters, on the server and over what was read; everything read in the memory of the browser, with a server that pages by itself left out; numbers of options and results of a choice from one index; the types of filters as a closed list, and in what form their instruction came along; the address, the previews and the selects given by a provider, with React Router as an entry apart; the entry of data for tests; and what was mended at the move. Read before changing what the parts give, adding a type of filter, or building another way to show records.
+description: Whatever shows records is put together from shared parts that know nothing of it, @verstat/dataset — a table, a board, a map and a chart are components of their own and not views of one; a projection apart from the component; one description of what a field can do, with its own types and not the attributes of forms; two floors of filters, on the server and over what was read; everything read in the memory of the browser, with a server that pages by itself left out; numbers of options and results of a choice from one index; the types of filters as a closed list, and in what form their instruction came along; the address, the previews and the selects given by a provider, with React Router as an entry apart; the entry of data for tests; why the package is named so; and what was mended at the move. Read before changing what the parts give, adding a type of filter, or building another way to show records.
 status: accepted
 date: 2026-12-28
 related: [docs/decisions/0031-code-in-layers.md, docs/decisions/0043-package-boundaries.md, docs/decisions/0044-rules-a-package-brings.md, docs/decisions/0066-data-of-a-front-end.md, docs/decisions/0081-forms-from-a-model.md, docs/decisions/0083-collection-of-records.md, docs/package-boundaries.md, docs/adding-a-filter-type.md, packages/dataset/docs/dataset.md, packages/dataset/docs/own-view.md]
@@ -38,6 +38,11 @@ The approach was decided on 2026-10-09 in the repository the framework came from
 - **The model.** One entity is shown by several components, and the search of a table isn't that of a board.
 - **A description of the component's own,** by factories named by the type of a value.
 
+### The name
+
+- **`projection`,** by the part that joins the records.
+- **`dataset`,** by what a component gets: a set of records with all that is done to it before it is drawn.
+
 ### The types of filters
 
 - **A project adds its own** by a definition given to the package. A type touches what the engine gathers from the data, how the numbers are counted and which component of the kit draws it: that would make the insides of the engine a public contract.
@@ -60,7 +65,8 @@ The approach was decided on 2026-10-09 in the repository the framework came from
 - **React Router is one of the ways to the address,** an entry apart, `./react-router`, with the router as an optional peer dependency. Another router is one hook of the project, and without a router the state lives in memory.
 - **`./testing` is a public entry,** an invented library with its projection, fields and records. `@verstat/collection` tests by it, and so may a project that writes a way of its own to show records, as with `./testing` of the contract ([0065](0065-moving-the-contract.md)).
 - **It stands on the fourth level,** beside sign-in and the forms.
-- **The name is a working one.** The maintainer confirms it before the first publication, and until then the package is private. The rules it would bring to a project ([0044](0044-rules-a-package-brings.md)) wait too.
+- **The name is `@verstat/dataset`** (the maintainer, 2026-12-28). A projection, `defineProjection` and `useProjection`, is one part of the package, and the package is wider: the global filters with the reading, the local filters with the search, the sorting and the groups, the address of a screen. Nobody would look for these under the name `projection`.
+- **The package is private until its first publication,** which waits for the maintainer's word, and so do the rules it would bring to a project ([0044](0044-rules-a-package-brings.md)).
 
 ### What the move changed
 

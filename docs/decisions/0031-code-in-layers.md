@@ -64,7 +64,7 @@ The base of a server is **`server`** (the maintainer, 2026-12-25). It relies on 
 
 The forms of records are **`forms`** (the maintainer, 2026-12-28). It relies on `contract`, `api-client` and the kit, and works on top of any server: [0081](0081-forms-from-a-model.md).
 
-The parts for showing records are **`dataset`**, and the table with the list put together from them **`collection`** (the maintainer, 2026-12-28). Both work on top of any server, and know neither tenants nor the forms: [0082](0082-parts-for-showing-records.md), [0083](0083-collection-of-records.md). The name `dataset` is a working one, which the maintainer confirms before its first publication.
+The parts for showing records are **`dataset`**, and the table with the list put together from them **`collection`** (the maintainer, 2026-12-28). Both work on top of any server, and know neither tenants nor the forms: [0082](0082-parts-for-showing-records.md), [0083](0083-collection-of-records.md). Why the name is `dataset` and not `projection` is said in 0082.
 
 ### Tenants are a part that can be left out
 
