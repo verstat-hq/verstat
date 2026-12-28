@@ -1,5 +1,20 @@
 # @verstat/collection
 
+## 0.5.1
+
+### Patch Changes
+
+- 52f1dcd: The chips of the chosen local filters are seen in a line of any width: the search gives way for them, and in a narrow line they stand under it.
+- Updated dependencies [95d1a06]
+- Updated dependencies [52f1dcd]
+- Updated dependencies [0e6b64e]
+  - @verstat/ui@0.5.1
+  - @verstat/dataset@0.5.1
+  - @verstat/api-client@0.5.1
+  - @verstat/contract@0.5.1
+  - @verstat/i18n@0.5.1
+  - @verstat/values@0.5.1
+
 ## 0.5.0
 
 ### Patch Changes
