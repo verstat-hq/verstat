@@ -8,9 +8,9 @@ import {
 import { CURRENCY, TIME_ZONE } from "./data/generate";
 import { RecordsProvider } from "./data/records";
 import { WorkshopProvider } from "./data/store";
+import { Entry } from "./shell/Entry";
 import { FrameLink } from "./shell/FrameLink";
 import { Messages } from "./shell/Messages";
-import { Shell } from "./shell/Shell";
 
 export function App(): React.ReactElement {
 	return (
@@ -23,7 +23,7 @@ export function App(): React.ReactElement {
 								<ConfirmProvider>
 									<FrameLink />
 									<Messages>
-										<Shell />
+										<Entry />
 									</Messages>
 								</ConfirmProvider>
 							</RecordsProvider>

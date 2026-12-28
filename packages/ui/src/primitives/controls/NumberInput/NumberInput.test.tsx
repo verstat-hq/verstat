@@ -169,4 +169,18 @@ describe("NumberInput — a precision in the exponential form", () => {
 
 		expect(onChange).toHaveBeenLastCalledWith(1.5e-7);
 	});
+
+	it("Enter settles the number, as leaving the field does: it may save the form", () => {
+		const onChange = vi.fn();
+		render(<NumberInput label="Деталі" multipleOf={1} max={12} value={null} onChange={onChange} />);
+		const field = screen.getByLabelText("Деталі");
+
+		fireEvent.change(field, { target: { value: "10.4" } });
+		fireEvent.keyDown(field, { key: "Enter" });
+		expect(onChange).toHaveBeenLastCalledWith(10);
+
+		fireEvent.change(field, { target: { value: "40" } });
+		fireEvent.keyDown(field, { key: "Enter" });
+		expect(onChange).toHaveBeenLastCalledWith(12);
+	});
 });

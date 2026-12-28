@@ -12,12 +12,12 @@ import {
 	Switch,
 	Textarea,
 	TimePicker,
+	useFocusFirstError,
 	useToast,
 } from "@verstat/ui";
 import { type TimeString, toIsoDuration, toTimeString } from "@verstat/values";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { BRAND_NAME, nameBrand } from "../configure";
-import { focusFirstError } from "../focus-first-error";
 import { PageHeader } from "../shell/PageHeader";
 
 const DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as const;
@@ -38,14 +38,14 @@ export function CompanyScreen(): React.ReactElement {
 	const [saturday, setSaturday] = useState<boolean | null>(null);
 	const [isSaving, setIsSaving] = useState(false);
 	const [isChecked, setIsChecked] = useState(false);
-	const fieldsRef = useRef<HTMLDivElement>(null);
+	const { formRef, focusFirstError } = useFocusFirstError<HTMLDivElement>();
 	const toast = useToast();
 	const isTooEarly = opens !== null && closes !== null && closes <= opens;
 
 	function save(): void {
 		setIsChecked(true);
 		if (!name.trim() || isTooEarly) {
-			focusFirstError(fieldsRef.current);
+			focusFirstError();
 			return;
 		}
 		setIsSaving(true);
@@ -64,7 +64,7 @@ export function CompanyScreen(): React.ReactElement {
 				<Logo key={shownName} />
 			</PageHeader>
 			<Card padding="lg">
-				<div ref={fieldsRef} className="flex flex-col gap-6">
+				<div ref={formRef} className="flex flex-col gap-6">
 					<FormSection title={t("contacts")} columns={2}>
 						<Input
 							label={t("companyName")}

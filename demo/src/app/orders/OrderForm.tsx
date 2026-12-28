@@ -16,6 +16,7 @@ import {
 	Switch,
 	Textarea,
 	useConfirm,
+	useFocusFirstError,
 } from "@verstat/ui";
 import {
 	Coffee,
@@ -40,12 +41,11 @@ import {
 	toIsoDuration,
 	utcToZonedParts,
 } from "@verstat/values";
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { TIME_ZONE } from "../data/generate";
 import { useWorkshop } from "../data/store";
 import { useTexts } from "../data/texts";
 import type { Device, Payment } from "../data/types";
-import { focusFirstError } from "../focus-first-error";
 import { go, useRouteWindow } from "../route";
 import { ColorDot } from "../shell/ColorDot";
 import { type Urgency, UrgencyPicker } from "./UrgencyPicker";
@@ -128,7 +128,7 @@ function OpenForm({ open, onClose, onExited }: OpenFormProps): React.ReactElemen
 	const [draft, setDraft] = useState(EMPTY);
 	const [isChecked, setIsChecked] = useState(false);
 	const [isSaving, setIsSaving] = useState(false);
-	const fieldsRef = useRef<HTMLDivElement>(null);
+	const { formRef, focusFirstError } = useFocusFirstError<HTMLDivElement>();
 	const change = (next: Partial<Draft>) => setDraft((now) => ({ ...now, ...next }));
 
 	const devices = useMemo(
@@ -180,7 +180,7 @@ function OpenForm({ open, onClose, onExited }: OpenFormProps): React.ReactElemen
 			!draft.device ||
 			!draft.masterId
 		) {
-			focusFirstError(fieldsRef.current);
+			focusFirstError();
 			return;
 		}
 		const { start, device, masterId } = draft;
@@ -235,7 +235,7 @@ function OpenForm({ open, onClose, onExited }: OpenFormProps): React.ReactElemen
 			primaryAction={{ label: t("save"), onClick: save, loading: isSaving }}
 			secondaryAction={{ label: t("cancel"), onClick: leave, disabled: isSaving }}
 		>
-			<div ref={fieldsRef} className="flex flex-col gap-6">
+			<div ref={formRef} className="flex flex-col gap-6">
 				<FormSection title={t("section.trouble")}>
 					<Textarea
 						label={t("whatHappened")}

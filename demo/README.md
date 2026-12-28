@@ -38,7 +38,7 @@ They talk only by messages, `src/app/bridge.ts`, because the page may be shown i
 
 - `src/app/data/` — the sample data. They are the same at each start, but count from the real today, because the periods of the kit, such as "this week", do too.
 - `src/app/data/records.tsx` — reading them, as from a server. "Data" of the page holds the records of every screen at a state: being read, read again, absent or failed. A screen with records takes its state from `useRecords`, and shows each of them.
-- `src/app/shell/` — the shell, the navigation and the header of a screen. `src/app/route.ts` — the address, and windows that open by it.
+- `src/app/shell/` — the shell, the navigation and the header of a screen, and `Entry.tsx`, the page before the application, `#/entry`, where a person says who they are: there is no password. `src/app/route.ts` — the address, and windows that open by it.
 - `src/app/orders/`, `calendar/`, `clients/`, `stock/`, `reports/`, `settings/` — the screens.
 - `src/app/look.ts` — the classes of what the kit has no component for: a panel, a title of a page, the list of a phone. A screen takes them from `LOOK`.
 - `src/i18n/` — the dictionaries, a file for each module. `records.json` holds the texts of the sample data, as lists.

@@ -1,6 +1,6 @@
 ---
 type: decision
-description: How the screens of sign-in and of the account look, and whose their parts are — a card with the logo above it on a computer and no card on a phone, the language and the theme before signing in, the password selected after a mistake and the email kept when a session ends, the account as rows with windows for the name and the password, a menu at the name of whoever has signed in; every part that a product may not have can be set or left out; the opening of an application, the initials and the look of the menu belong to the kit, and the session to @verstat/auth. Read before changing LoginScreen, AccountScreen, RequireSession or UserTile, or what an application shows before anybody has signed in.
+description: How the screens of sign-in and of the account look, and whose their parts are — a card with the logo above it on a computer and no card on a phone, the language and the theme before signing in, the password selected after a mistake and the email kept when a session ends, the account as rows with windows for the name and the password, a menu at the name of whoever has signed in; every part that a product may not have can be set or left out; the opening of an application, the page outside the shell, the initials, the look of the menu, the rows of settings and Enter that saves a window belong to the kit, and the session to @verstat/auth. Read before changing LoginScreen, AccountScreen, RequireSession or UserTile, the kit's StartScreen, StandaloneShell, UserMenu, Avatar or SettingsSection, or what an application shows before anybody has signed in.
 status: accepted
 date: 2026-12-28
 related: [docs/decisions/0079-sign-in.md, docs/decisions/0043-package-boundaries.md, docs/decisions/0072-look-of-the-kit.md, docs/package-boundaries.md, work/2026-12-28-screens-of-sign-in/README.md]
@@ -52,7 +52,14 @@ A part that a product may not have is left out when it isn't given, and leaves n
 
 ### Whose it is
 
-- **The kit's:** the screen of an application that opens, the initials of a person, and the look of the button with a menu: they take values and give events, and know of no session.
+- **The kit's,** since they take values and give events, and know of no session:
+  - `StartScreen`, the screen of an application that opens;
+  - `Avatar`, the initials of a person or a photo;
+  - `UserMenu`, the look of the button with a menu;
+  - `StandaloneShell`, the page outside the shell, with the logo, the switches and a line at the bottom: an invitation, a page that isn't found and a server that doesn't answer need the same one;
+  - `SettingsSection` and `SettingsRow`, the rows of the account: the other parts of a project put their sections on the same page;
+  - `useFocusFirstError`, which was written in `@verstat/auth`, in the demo and as a recipe in a document;
+  - Enter in a field of `FormShell`, which presses `primaryAction`: each form had to hide a button of its own for it. A form that is saved by a handler of its own is saved twice now, so the change is breaking; a setting to turn it off was left out, as `preventDefault()` in the field does it where it is needed.
 - **Of `@verstat/auth`:** who has signed in, what is asked of the server and what its refusals mean, the checks and the words of sign-in, and which of the screens is shown.
 
 ### Put off

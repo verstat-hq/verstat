@@ -74,7 +74,7 @@ import { NumberInput } from "@verstat/ui";
 ## The value
 
 - **While a number is typed**, `onChange` gets it as typed: a comma counts as a decimal point, an empty field and a lone minus give `null`, and a character that makes no number is not taken.
-- **When the field loses focus, and at a step**, the value is brought within `min` and `max`, and rounded to a multiple of `multipleOf`, if there is one.
+- **When the field loses focus, on Enter, and at a step**, the value is brought within `min` and `max`, and rounded to a multiple of `multipleOf`, if there is one.
 - **Without `multipleOf` nothing is rounded:** what a person typed stays, and `step` says only how far a button or an arrow goes. So **a field of whole numbers sets `multipleOf={1}`**, such as a number of pieces, and a field of money `multipleOf={0.01}`. Where a wrong number has to be refused rather than corrected, leave it out, and let the check of the form say so.
 - **A step adds no noise of binary fractions:** `0.1` and a step of `0.2` give `0.3`.
 - **The digits of a precision are counted by its value,** also when JavaScript writes it in the exponential form: `multipleOf={1.5e-7}` rounds to 8 digits after the point, as `0.00000015` has. The field shows such a number by its digits too.

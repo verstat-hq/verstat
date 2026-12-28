@@ -102,10 +102,12 @@
 		"calendarGrid": "CalendarGrid",
 		"pickerWrapper": "PickerWrapper",
 		"card": "Card",
+		"settingsSection": "SettingsSection",
 		"alert": "Alert",
 		"badge": "Badge",
 		"chip": "Chip",
 		"count": "Count",
+		"avatar": "Avatar",
 		"tooltip": "Tooltip",
 		"table": "Table",
 		"virtualList": "VirtualList",
@@ -135,6 +137,9 @@
 		"mobileSubTabBar": "MobileSubTabBar",
 		"mobileBottomNav": "MobileBottomNav",
 		"systemMenuSheet": "SystemMenuSheet",
+		"userMenu": "UserMenu",
+		"startScreen": "StartScreen",
+		"standaloneShell": "StandaloneShell",
 		"themeToggle": "ThemeToggle",
 		"languageToggle": "LanguageToggle"
 	}

@@ -1,9 +1,8 @@
 import { useTranslation } from "@verstat/i18n";
-import { FormShell, Input, PhoneInput, SegmentedControl } from "@verstat/ui";
-import { useRef, useState } from "react";
+import { FormShell, Input, PhoneInput, SegmentedControl, useFocusFirstError } from "@verstat/ui";
+import { useState } from "react";
 import { useWorkshop } from "../data/store";
 import type { Client } from "../data/types";
-import { focusFirstError } from "../focus-first-error";
 import { patchParams, useRouteWindow } from "../route";
 
 /** A new client, by `add=1` in the address. */
@@ -29,14 +28,14 @@ function OpenForm({ open, onClose, onExited }: OpenFormProps): React.ReactElemen
 	const [isChecked, setIsChecked] = useState(false);
 	const [isPhoneLeft, setIsPhoneLeft] = useState(false);
 	const [error, setError] = useState<Error | null>(null);
-	const fieldsRef = useRef<HTMLDivElement>(null);
+	const { formRef, focusFirstError } = useFocusFirstError<HTMLDivElement>();
 	/** An empty phone is an error at the save; a wrong one, as soon as the person has left it. */
 	const isPhoneWrong = !phone.isValid && (isChecked || (isPhoneLeft && phone.value !== ""));
 
 	function save(): void {
 		setIsChecked(true);
 		if (!name.trim() || !phone.isValid) {
-			focusFirstError(fieldsRef.current);
+			focusFirstError();
 			return;
 		}
 		// What a server would say, and the form alone can't know.
@@ -67,7 +66,7 @@ function OpenForm({ open, onClose, onExited }: OpenFormProps): React.ReactElemen
 			primaryAction={{ label: t("save"), onClick: save }}
 			secondaryAction={{ label: t("cancel"), onClick: onClose }}
 		>
-			<div ref={fieldsRef} className="flex flex-col gap-4">
+			<div ref={formRef} className="flex flex-col gap-4">
 				<SegmentedControl
 					label={t("who")}
 					fullWidthItems

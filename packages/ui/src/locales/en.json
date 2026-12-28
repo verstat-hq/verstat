@@ -81,6 +81,9 @@
 		"collapse": "Collapse",
 		"expand": "Expand"
 	},
+	"startScreen": {
+		"loading": "Loading…"
+	},
 	"errorBoundary": {
 		"title": "Something went wrong",
 		"description": "An unexpected error occurred in the application. Try reloading the page or clearing the cache.",

@@ -1,5 +1,6 @@
 import { useTranslation } from "@verstat/i18n";
 import {
+	Avatar,
 	Badge,
 	Button,
 	Card,
@@ -172,21 +173,9 @@ export function ClientsScreen(): React.ReactElement {
 	);
 }
 
-function Avatar({ row }: { row: Row }): React.ReactElement {
-	const letters = row.title
-		.replace(/[«»№\d]/g, "")
-		.split(/\s+/)
-		.slice(0, 2)
-		.map((word) => word.charAt(0).toLocaleUpperCase())
-		.join("");
-	return (
-		<span
-			aria-hidden="true"
-			className="flex size-10 shrink-0 items-center justify-center rounded-pill bg-secondary-container font-semibold text-on-secondary-container text-sm"
-		>
-			{row.kind === "business" ? <Building2 className="size-5" /> : letters}
-		</span>
-	);
+/** A person by their initials, a company by its icon. */
+function ClientAvatar({ row }: { row: Row }): React.ReactElement {
+	return <Avatar name={row.title} icon={row.kind === "business" ? Building2 : undefined} />;
 }
 
 function Marks({ row }: { row: Row }): React.ReactElement | null {
@@ -216,7 +205,7 @@ function ClientCards({ rows, records }: { rows: Row[]; records: Records }): Reac
 							<Card.Header
 								title={row.title}
 								subtitle={texts.address(row)}
-								avatar={<Avatar row={row} />}
+								avatar={<ClientAvatar row={row} />}
 								action={<ClientMenu client={row} />}
 							/>
 							<Card.Footer align="between">
@@ -271,7 +260,7 @@ function PhoneClients({ rows, records }: { rows: Row[]; records: Records }): Rea
 						onClick={() => patchParams({ client: row.id })}
 					>
 						<div className="flex items-center gap-3">
-							<Avatar row={row} />
+							<ClientAvatar row={row} />
 							<div className="min-w-0 flex-1">
 								<div className={cn("truncate font-semibold", LOOK.body)}>{row.title}</div>
 								<div className={cn("truncate", LOOK.caption)}>{texts.address(row)}</div>

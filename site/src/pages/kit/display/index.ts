@@ -5,10 +5,12 @@ import type { TabPages } from "../../types";
 export const tabs: TabPages = {
 	overview: lazy(() => import("./OverviewPage")),
 	card: lazy(() => import("./CardStand")),
+	"settings-section": lazy(() => import("./SettingsSectionStand")),
 	alert: lazy(() => import("./AlertStand")),
 	badge: lazy(() => import("./BadgeStand")),
 	chip: lazy(() => import("./ChipStand")),
 	count: lazy(() => import("./CountStand")),
+	avatar: lazy(() => import("./AvatarStand")),
 	tooltip: lazy(() => import("./TooltipStand")),
 	table: lazy(() => import("./TableStand")),
 	"virtual-list": lazy(() => import("./VirtualListStand")),

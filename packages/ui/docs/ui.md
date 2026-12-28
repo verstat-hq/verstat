@@ -51,16 +51,16 @@ Other providers, for the components that need them:
 - the collapse of the side panel into a rail of icons, with its state kept;
 - the header of a phone, with ☰ and the label of the section, and its system menu, which ☰, the handle and the swipe up open, with the buttons of the workspaces at its bottom when there are two or more.
 
-Everything else is the product's, in four slots, named by their places: `sidebarTop`, under the logo; `sidebarBottom`, above the button that collapses the side panel; `systemMenuContent`, the content of the system menu, above the buttons of the workspaces; and `mobileHeaderTrailing`, the right part of the header of a phone. The frame draws no switch of the theme or of the language, no search, no tile of the user and no version.
+Everything else is the product's, in four slots, named by their places: `sidebarTop`, under the logo; `sidebarBottom`, above the button that collapses the side panel; `systemMenuContent`, the content of the system menu, above the buttons of the workspaces; and `mobileHeaderTrailing`, the right part of the header of a phone. The frame draws no switch of the theme or of the language, no search, no button of whoever has signed in and no version. The kit has the parts for the most common of them: `UserMenu`, `LanguageToggle` and `ThemeToggle`.
 
 ### A typical assembly
 
-A switcher of a tenant at the top of the side panel and in the menu; the tile of the user, with its exit, and the switches of the language and the theme at the bottom of the side panel and in the menu, in their compact forms when the panel is collapsed; the button of a search in the right part of the header of a phone:
+A switcher of the branches of a company at the top of the side panel and in the menu; whoever has signed in, with the account and the signing out, and the switches of the language and the theme at the bottom of the side panel and in the menu, in their compact forms when the panel is collapsed; the button of a search in the right part of the header of a phone:
 
 ```tsx
-import { AppShell, cn, LanguageToggle, ThemeToggle } from "@verstat/ui";
-// The product's own: a switcher of a tenant, the tile of the user with its exit, a search.
-import { SearchButton, TenantSwitcher, UserTile } from "./navigation";
+import { AppShell, cn, LanguageToggle, ThemeToggle, UserMenu } from "@verstat/ui";
+// The product's own: a switcher of a branch, a search, and what stands in the menu of a person.
+import { BranchSwitcher, SearchButton, userItems } from "./navigation";
 
 function InterfaceSwitches({ column = false }: { column?: boolean }) {
   return (
@@ -81,17 +81,18 @@ function InterfaceSwitches({ column = false }: { column?: boolean }) {
   activeTabId={tabId}
   onSelectWorkspace={openWorkspace}
   onSelectModule={openModule}
-  sidebarTop={({ collapsed }) => <TenantSwitcher compact={collapsed} />}
+  sidebarTop={({ collapsed }) => <BranchSwitcher compact={collapsed} />}
   sidebarBottom={({ collapsed }) => (
     <div className="flex flex-col gap-2">
-      <UserTile compact={collapsed} />
+      <UserMenu name={user.name} caption={user.email} items={userItems()} collapsed={collapsed} />
       <InterfaceSwitches column={collapsed} />
     </div>
   )}
   systemMenuContent={({ close }) => (
     <div className="flex flex-col gap-3">
-      <UserTile onOpenProfile={() => { close(); openProfile(); }} />
-      <TenantSwitcher />
+      {/* An item that opens the account closes the system menu first */}
+      <UserMenu name={user.name} caption={user.email} items={userItems(close)} />
+      <BranchSwitcher />
       <InterfaceSwitches />
     </div>
   )}
@@ -102,7 +103,7 @@ function InterfaceSwitches({ column = false }: { column?: boolean }) {
 ```
 
 - **A slot of the side panel that is a function** gets `{ collapsed }`: in the rail, about 72 px wide, it draws a compact form, an icon in place of a name, or `null`. A node is drawn as it is in both states, the rail too.
-- **The content of the menu that is a function** gets `{ close }`: an item that leads elsewhere, such as the tile to the profile, closes the menu by it. The menu doesn't close by itself when its content is pressed.
+- **The content of the menu that is a function** gets `{ close }`: an item that leads elsewhere, such as the one that opens the account, closes the menu by it. The menu doesn't close by itself when its content is pressed.
 - **The language by its name, the theme by its icon.** In a row, `LanguageToggle` shows the name of the current language and takes the free width, and `ThemeToggle` stands after it as an icon: a globe alone doesn't say which language is on, while a sun or a moon says which theme is. In the rail, both are icons, one under the other.
 - **Only what the product has.** A product with one theme puts no `ThemeToggle`, and `LanguageToggle` draws nothing with one language; a product that searches nothing puts no button of a search.
 - **The frame isn't built twice:** no logo, no list of modules, no button of a collapse and no switcher of workspaces in a slot — the frame draws them.

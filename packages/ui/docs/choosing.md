@@ -1,6 +1,6 @@
 ---
 type: layer
-description: Which component of the kit to take and how to put them together into a screen — a page and its panels, a table or a list, which window opens, which button, which control for a choice, tabs or segments, how a form shows its errors, saves and is left, what to say after an action and where, when to ask and when to give an undo, and what stands in place of records that aren't there. Read before you build a screen, a form or a window on the kit, or choose between two of its components.
+description: Which component of the kit to take and how to put them together into a screen — a page and its panels, a page outside the navigation, settings, a table or a list, which window opens, which button, which control for a choice, tabs or segments, how a form shows its errors, saves and is left, what to say after an action and where, when to ask and when to give an undo, and what stands in place of records that aren't there. Read before you build a screen, a form or a window on the kit, or choose between two of its components.
 related: [node_modules/@verstat/ui/docs/ui.md, node_modules/@verstat/ui/docs/press.md, node_modules/@verstat/ui/docs/pickers.md, node_modules/@verstat/ui/docs/environment.md]
 ---
 
@@ -17,6 +17,8 @@ By the question you have, the component to take. How each of them works is in it
 - **The spaces:** `gap-4` between panels, `gap-6` between the sections of a form. A page of a form or of settings is no wider than `max-w-3xl`, and its buttons stand at its end, on a phone too; a table takes the whole width.
 - **The address holds what a person comes back to or sends to somebody:** the open record, the tab, the filters. Then "Back" of the phone closes the window that is open, and not the page.
 - **What leads to an address is a link,** so that it opens in a new tab: `<Button asChild><a href={url}>…</a></Button>`, or `Card` with `interactive` and `asChild`. The actions of `FloatingToolbar` and of a preview, which take a function, go by the router.
+- **A page outside the navigation,** such as signing in, an invitation or a server that doesn't answer, is `StandaloneShell`, and an application that is opening `StartScreen`.
+- **Settings that are looked at often and changed seldom,** such as an account, are `SettingsSection` with a `SettingsRow` for each: the button of a row opens a window. Settings that are filled in together are a form: `FormSection` in a `Card`.
 - **In settings,** a panel either waits for its save, the switches in it too, or takes effect at once. Don't mix the two in one panel: a person can't tell which of them is saved.
 
 ## Records
@@ -96,21 +98,15 @@ By the question you have, the component to take. How each of them works is in it
 
 - **Every field has a `label`;** a `placeholder` is an example, not a name. The fields that must be filled in have `required`, and the others say nothing.
 - **What is rarely filled in** goes under a `FormSection` with `collapsible`.
-- **Don't disable the save because something isn't filled in:** a person can't find out what. Let it be pressed, show every error at its field by `errorMessage`, and move the focus to the first one:
+- **Don't disable the save because something isn't filled in:** a person can't find out what. Let it be pressed, show every error at its field by `errorMessage`, and move the focus to the first one, by `useFocusFirstError`. It waits until the errors are drawn, so it is called right after they are set, after an answer of a server too:
 
 ```tsx
 const [isChecked, setIsChecked] = useState(false);
-const formRef = useRef<HTMLDivElement>(null);
+const { formRef, focusFirstError } = useFocusFirstError<HTMLDivElement>();
 
 function save() {
   setIsChecked(true);
-  if (!name.trim()) {
-    // Once the errors are drawn.
-    requestAnimationFrame(() => {
-      formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
-    });
-    return;
-  }
+  if (!name.trim()) return focusFirstError();
   // …send it
 }
 
@@ -122,6 +118,7 @@ function save() {
 
 The fields, the selects and the pickers of the kit have `aria-invalid` while they have an `errorMessage`; a group of radio buttons, checkboxes or segments hasn't, so start it with a value.
 
+- **Enter saves.** In a window, `FormShell` does it by itself. A form on a page is a `<form>` with `onSubmit`, and its save is `type="submit"`.
 - **When an error shows.** An empty field: after a press on the save, not before. A wrong one, such as a phone without a digit: when the person leaves it. Once shown, it goes as soon as the field is right.
 - **An error says what to do:** "Enter the name of the client", not "Invalid value".
 - **While it is being sent,** the save has `loading`, and the window stays. If the sending fails, the window stays too, with everything entered, and `error` of `FormShell` says why; on a page, an `Alert` over the save.
@@ -158,6 +155,7 @@ A list has four states besides its records, and each looks different: read for t
 | A status or a kind | `Badge` |
 | A filter that is on, and can be taken off | `Chip` |
 | How many | `Count`, or `itemCount` of a control |
+| Who it is: a person, a company | `Avatar`, beside the name |
 | Anything else about a record, such as a date or a city | Text, in `text-caption text-on-surface-variant` |
 | A name and its value, in a list of them | The kit has no component for it: a `<dl>`, with the names in `text-on-surface-variant` |
 

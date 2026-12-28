@@ -23,6 +23,9 @@ export const tabs: TabPages = {
 	"mobile-sub-tab-bar": lazy(() => import("./MobileSubTabBarStand")),
 	"mobile-bottom-nav": lazy(() => import("./MobileBottomNavStand")),
 	"system-menu-sheet": lazy(() => import("./SystemMenuSheetStand")),
+	"user-menu": lazy(() => import("./UserMenuStand")),
+	"start-screen": lazy(() => import("./StartScreenStand")),
+	"standalone-shell": lazy(() => import("./StandaloneShellStand")),
 	"theme-toggle": lazy(() => import("./ThemeToggleStand")),
 	"language-toggle": lazy(() => import("./LanguageToggleStand")),
 };

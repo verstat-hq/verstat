@@ -5,10 +5,11 @@ import {
 	AlertTitle,
 	Button,
 	Card,
-	cn,
 	DefaultErrorFallback,
 	ErrorBoundary,
 	Logo,
+	SettingsRow,
+	SettingsSection,
 	UpdatePromptModal,
 	useEnvironment,
 	useLayoutMode,
@@ -16,7 +17,6 @@ import {
 import { Bomb, Download, RotateCcw } from "@verstat/ui/icons";
 import { useState } from "react";
 import { BUILD_NAME } from "../../build";
-import { LOOK } from "../look";
 import { patchParams, useRoute } from "../route";
 import { PageHeader } from "../shell/PageHeader";
 
@@ -29,7 +29,6 @@ export function ServiceScreen(): React.ReactElement {
 	const [isWhole, setIsWhole] = useState(false);
 
 	const facts = [
-		[t("kit"), BUILD_NAME],
 		[t("window"), `${environment.viewport.width} × ${environment.viewport.height}`],
 		[t("deviceName"), t(`deviceType.${environment.device.type}`)],
 		[t("layout"), t(`layoutMode.${layout}`)],
@@ -41,12 +40,13 @@ export function ServiceScreen(): React.ReactElement {
 			<PageHeader title={t("serviceTitle")} summary={t("serviceHint")}>
 				<Logo collapsed size="sm" />
 			</PageHeader>
-			<Card padding="lg">
-				<Card.Header
-					title={t("version")}
+			<SettingsSection title={t("version")}>
+				<SettingsRow
+					title={t("kit")}
+					description={BUILD_NAME}
 					action={
 						<Button
-							variant="tonal"
+							variant="outlined"
 							icon={<Download className="size-4" />}
 							onClick={() => patchParams({ update: "1" })}
 						>
@@ -54,17 +54,10 @@ export function ServiceScreen(): React.ReactElement {
 						</Button>
 					}
 				/>
-				<Card.Content className="pt-4">
-					<dl className={cn("flex flex-col gap-2", LOOK.body)}>
-						{facts.map(([name, value]) => (
-							<div key={name} className="flex justify-between gap-4">
-								<dt className="text-on-surface-variant">{name}</dt>
-								<dd>{value}</dd>
-							</div>
-						))}
-					</dl>
-				</Card.Content>
-			</Card>
+				{facts.map(([name, value]) => (
+					<SettingsRow key={name} title={String(name)} description={value} />
+				))}
+			</SettingsSection>
 			<ErrorBoundary
 				fallback={(error, reset) => (
 					<Alert variant="error" icon={<Bomb className="size-4" />}>

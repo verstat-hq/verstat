@@ -39,6 +39,7 @@ const ADDRESSES = [
 	"settings/access",
 	"settings/service",
 	"settings/service?update=1",
+	"entry",
 ];
 
 let root: Root;

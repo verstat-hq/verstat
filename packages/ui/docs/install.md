@@ -42,7 +42,7 @@ The page itself, `index.html`, takes the whole screen of a phone, its safe areas
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 ```
 
-Without `viewport-fit=cover` the browser gives `env(safe-area-inset-*)` as zero, and no error says so: in an application on the home screen of an iPhone, the bottom navigation of `AppShell` stands on the line of the system gesture, and the swipe up that opens its menu minimizes the application. `AppShell` keeps clear of these areas; a screen the front end draws outside it, such as a sign-in, keeps clear itself.
+Without `viewport-fit=cover` the browser gives `env(safe-area-inset-*)` as zero, and no error says so: in an application on the home screen of an iPhone, the bottom navigation of `AppShell` stands on the line of the system gesture, and the swipe up that opens its menu minimizes the application. `AppShell` keeps clear of these areas; so does `StandaloneShell`, for a page outside it, such as a sign-in. A page of the front end's own that takes neither keeps clear itself.
 
 ## 3. The words of the kit
 

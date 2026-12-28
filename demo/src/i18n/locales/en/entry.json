@@ -1,0 +1,18 @@
+{
+	"title": "Who is at the desk?",
+	"hint": "The workshop has one computer for everybody",
+	"name": {
+		"owner": "Olena Kravets",
+		"dispatcher": "Iryna Bondar",
+		"master": "Petro Hnatiuk"
+	},
+	"role": {
+		"owner": "Owner",
+		"dispatcher": "Dispatcher",
+		"master": "Technician"
+	},
+	"enter": "Come in",
+	"footer": "A demo: it asks no password",
+	"look": "Look and answer",
+	"leave": "Sign out"
+}

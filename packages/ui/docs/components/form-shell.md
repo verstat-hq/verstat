@@ -1,13 +1,13 @@
 ---
 type: component
-description: FormShell — the adaptive container of a form, a DialogShell that doesn't close by accident by default and shows an alert about a failed submission, a Modal on a desktop and a BottomSheet on a phone; with useOverlayState, which lets its exit animation play. Read before you open a form in an overlay.
+description: FormShell — the adaptive container of a form, a DialogShell that doesn't close by accident by default, shows an alert about a failed submission and saves by Enter in a field, a Modal on a desktop and a BottomSheet on a phone; with useOverlayState, which lets its exit animation play. Read before you open a form in an overlay.
 ---
 
 # FormShell
 
 The adaptive container of a form: `Modal` on a desktop, `BottomSheet` on a phone.
 
-The choice between `Modal` and `BottomSheet` is made by `DialogShell`, `node_modules/@verstat/ui/docs/components/dialog-shell.md`, and `FormShell` is its special case: `persistent` is `true` by default, and there is an alert about a failed submission, `error`. The other properties are the same, `showCloseButton` and `modalSize` included. `DialogShell` chooses by the layout mode of the environment, `useLayoutMode()`, the same rule that `AppShell` and `Select` follow, so the behavior is consistent, and a `FormShell` needs an `EnvironmentProvider` above it, and throws without one: `node_modules/@verstat/ui/docs/environment.md`.
+The choice between `Modal` and `BottomSheet` is made by `DialogShell`, `node_modules/@verstat/ui/docs/components/dialog-shell.md`, and `FormShell` is its special case: `persistent` is `true` by default, there is an alert about a failed submission, `error`, and Enter in a field saves. The other properties are the same, `showCloseButton` and `modalSize` included. `DialogShell` chooses by the layout mode of the environment, `useLayoutMode()`, the same rule that `AppShell` and `Select` follow, so the behavior is consistent, and a `FormShell` needs an `EnvironmentProvider` above it, and throws without one: `node_modules/@verstat/ui/docs/environment.md`.
 
 ## Examples
 
@@ -49,7 +49,7 @@ const editForm = useOverlayState<string>();
   primaryAction={{ label: "Save", onClick: handleSave }}
   secondaryAction={{ label: "Cancel", onClick: () => setIsOpen(false) }}
 >
-  <form>...</form>
+  <Input label="Name" value={name} onChange={(event) => setName(event.target.value)} />
 </FormShell>
 ```
 
@@ -64,7 +64,7 @@ const editForm = useOverlayState<string>();
 | `error` | `Error \| null` | — | The submission failed for a reason not tied to a field: the network, the permissions, a failure of the server. An alert at the bottom of the content, above the buttons |
 | `showCloseButton` | `boolean \| "auto"` | `"auto"` | The ✕: with `"auto"` it is there with a mouse, and hidden on touch and in `persistent` |
 | `modalSize` | `ModalSize` | `"md"` | The width of the modal on a desktop: `sm` · `md` · `lg` · `xl` · `xxl` |
-| `primaryAction` | `OverlayAction` | — | The primary button (filled) |
+| `primaryAction` | `OverlayAction` | — | The primary button (filled), which Enter in a field presses too |
 | `secondaryAction` | `OverlayAction` | — | The secondary button (text) |
 | `actions` | `ReactNode` | — | The actions, whole, of your own; they override the shortcuts |
 | `onExited` | `() => void` | — | Called after the exit animation, for `useOverlayState` |
@@ -77,6 +77,16 @@ const editForm = useOverlayState<string>();
 - The usual way: `secondaryAction` with "Cancel", as in the examples above. If leaving would lose what was entered, ask first, with `useConfirm`: `node_modules/@verstat/ui/docs/components/confirm.md`.
 - For a form with nothing to lose, such as a filter: `persistent={false}`. Then it closes by Esc, by the backdrop and by a swipe, and has a ✕ with a mouse.
 - With `actions` of your own, the way out is yours to put there.
+
+## Enter saves
+
+Enter in a field of one line does what `primaryAction` does, as in any form of a browser: a person who has typed the last field needs no mouse, and on a phone it is the key of the keyboard that says "Done". The content needs no `<form>` for it and no hidden button.
+
+- **Not while the button can't be pressed:** `disabled` or `loading`. So give it `loading` while the form is being sent, or a second Enter sends it twice.
+- **Only in a field of one line:** `Input`, `NumberInput`, `PhoneInput`. In a `Textarea` Enter is a new line; a select, a picker and a switch answer it in their own way.
+- **A field that needs Enter for itself,** such as one that adds a tag, calls `preventDefault()` in its `onKeyDown`, and the form stays. So does a field that saves the form by a handler of its own: without it, the form is saved twice.
+- **A `<form>` of your own** in the content keeps its own answer: its `onSubmit` works, and `primaryAction` isn't called.
+- **With `actions` of your own** in place of `primaryAction` the kit doesn't know which of them saves, and does nothing.
 
 ## Behavior
 

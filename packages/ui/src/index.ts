@@ -20,7 +20,10 @@ export * from "./layout/DesktopSidebar/index.js";
 export * from "./layout/MobileBottomNav/index.js";
 export * from "./layout/MobileSubTabBar/index.js";
 export * from "./layout/MobileTopHeader/index.js";
+export * from "./layout/StandaloneShell/index.js";
+export * from "./layout/StartScreen/index.js";
 export * from "./layout/SystemMenuSheet/index.js";
+export * from "./layout/UserMenu/index.js";
 export { uiLocales } from "./locales/index.js";
 export {
 	configurePress,
@@ -101,6 +104,7 @@ export {
 	AlertTitle,
 	alertVariants,
 } from "./primitives/display/Alert/index.js";
+export { Avatar, type AvatarProps } from "./primitives/display/Avatar/index.js";
 export { Badge, type BadgeProps } from "./primitives/display/Badge/index.js";
 export {
 	Card,
@@ -128,6 +132,12 @@ export {
 	PreviewSection,
 	type PreviewSectionProps,
 } from "./primitives/display/PreviewSection/index.js";
+export {
+	SettingsRow,
+	type SettingsRowProps,
+	SettingsSection,
+	type SettingsSectionProps,
+} from "./primitives/display/SettingsSection/index.js";
 export {
 	configureSkeleton,
 	LoadingBar,
@@ -322,6 +332,7 @@ export {
 	useDateFormatter,
 } from "./utils/use-date-formatter.js";
 export { type DragHandleProps, type DragOrder, useDragOrder } from "./utils/use-drag-order.js";
+export { useFocusFirstError } from "./utils/use-focus-first-error.js";
 export { useHasPointerFine } from "./utils/use-has-pointer-fine.js";
 export {
 	MoneyFormatterProvider,

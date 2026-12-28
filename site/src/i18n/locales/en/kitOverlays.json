@@ -20,6 +20,9 @@
 		"mobileSubTabBar": "The tabs of the active module on a phone, in a strip under the header.",
 		"mobileBottomNav": "The bottom navigation of a phone: the modules of the workspace and the handle of the system menu.",
 		"systemMenuSheet": "The system menu of a phone: the content of the application, and the workspaces under it.",
+		"userMenu": "Whoever has signed in: the initials, the name and a menu, for the side panel and the menu of a phone.",
+		"startScreen": "An application that is opening: the logo, and a line under it.",
+		"standaloneShell": "A page outside the navigation: signing in, an invitation, a server that doesn't answer.",
 		"themeToggle": "The switch of the theme between light and dark.",
 		"languageToggle": "The choice of the language of the interface, from the set the product declared."
 	},
@@ -338,7 +341,7 @@
 	},
 	"formShell": {
 		"lead": "An adaptive container for forms with a correct overlay lifecycle.",
-		"description": "A proxy component: Modal on desktop, BottomSheet on mobile. persistent=true by default.",
+		"description": "A proxy component: Modal on desktop, BottomSheet on mobile. persistent=true by default. Enter in a field of one line presses the primary button.",
 		"sample": {
 			"title": "New client"
 		},
@@ -612,6 +615,8 @@
 			"tenantName": "Workshop on Main Street",
 			"userName": "Ivan Ivanenko",
 			"userRole": "Administrator",
+			"account": "Account",
+			"signOut": "Sign out",
 			"search": "Search",
 			"searchPlaceholder": "Search the workshop",
 			"version": "v{{version}}"
@@ -771,6 +776,52 @@
 			"workspaces": "The workspaces are shown when there are at least two of them and `hideNavigation` is off. A click calls `onSelectWorkspace` and then `onClose`.",
 			"version": "The sheet doesn't know the version of the application: an application that shows one puts it into `children`, as the setting of the version does here.",
 			"toggles": "The theme and language toggles are the real ones, put into `children` as this site puts them into its menu: on this page they switch the theme and language of the whole site."
+		}
+	},
+	"userMenu": {
+		"lead": "Whoever has signed in, for the slots of the shell: one button with a menu.",
+		"description": "In the rail of a collapsed side panel only the circle is left, with the same menu. On a phone the menu is a sheet.",
+		"notes": {
+			"title": "What to know",
+			"session": "It knows no session: who the person is and what the items do, the application says.",
+			"slot": "In the side panel its slot is a function, `({ collapsed }) => …`: a node knows nothing of the rail.",
+			"phone": "In the system menu of a phone an item that leads elsewhere closes that menu too, by `close` of the slot."
+		}
+	},
+	"startScreen": {
+		"lead": "An application that is opening and can't show anything yet: it asks who has signed in, or loads its code. The logo is the one given to `configureBrand`.",
+		"sample": {
+			"title": "The opening",
+			"lead": "The logo is there at once, and the line comes after 200 ms: an application that opens quickly doesn't blink.",
+			"again": "Open again"
+		},
+		"notes": {
+			"title": "What it isn't for",
+			"start": "Records that are read inside the application have a skeleton of their own shape.",
+			"silence": "A server that doesn't answer is told of by `StandaloneShell` with `variant=\"message\"`, not by a line that runs forever."
+		}
+	},
+	"standaloneShell": {
+		"lead": "A page that stands by itself, outside `AppShell`. Whoever opens it may see the application for the first time, so it says whose it is, and lets them choose the language and the theme.",
+		"description": "A form stands in a card on a wide screen, and takes the whole width of a phone. A message has no card. What isn't given leaves no empty place.",
+		"footer": "Version 2.4",
+		"form": {
+			"title": "You are invited",
+			"text": "Olena Kravets asks you to join the workshop on Main Street.",
+			"name": "Your name",
+			"phone": "Phone",
+			"accept": "Accept"
+		},
+		"message": {
+			"title": "The server doesn't answer",
+			"text": "Check the connection. Nothing you entered is lost.",
+			"again": "Try again"
+		},
+		"notes": {
+			"title": "What to know",
+			"instead": "It stands in place of `AppShell`, not inside it.",
+			"logo": "By default the logo is that of `configureBrand`, a full one or a mark with the name.",
+			"empty": "A product with one language gets no switch of it. One with a single theme gives its own corner: `actions={<LanguageToggle />}`."
 		}
 	},
 	"themeToggle": {

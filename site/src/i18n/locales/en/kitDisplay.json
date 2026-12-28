@@ -2,10 +2,12 @@
 	"overview": {
 		"lead": "What the kit shows data with: containers and messages, states and numbers, a table, a list and a chart, the logo of the product, and tabs.",
 		"card": "A container that groups related information: a header, the content, a footer and media.",
+		"settingsSection": "A panel of settings: rows with a name, a line about it and what can be done.",
 		"alert": "A block with an important message or a warning for the user.",
 		"badge": "A value that reads as a state rather than as text: a status, a kind, a state of payment.",
 		"chip": "A chosen value as one plate with a cross, and a row of such plates in one line.",
 		"count": "The quiet number by a label: how many records an option has.",
+		"avatar": "A person or a company in a circle: a photo, the initials of the name or an icon.",
 		"tooltip": "A short hint on hover and on focus from the keyboard, for a disabled button too.",
 		"table": "A table on the virtualization of rows and columns: tens of thousands of rows in one scroll area.",
 		"virtualList": "A virtual list of cards the consumer draws, with groups, sticky headers and going to a record.",
@@ -45,6 +47,28 @@
 			"lead": "`Card` with `interactive` as a row of `VirtualList`. Go over the cards by `Tab`: the ring of the focus is seen whole, though the list cuts what goes past the edges of a row.",
 			"label": "Tickets",
 			"last": "Pressed last"
+		}
+	},
+	"settingsSection": {
+		"lead": "What is looked at often and changed seldom, one thing at a time, such as an account.",
+		"description": "A row has a name, a line about it and what can be done, at the right. Without an action it only tells.",
+		"sample": {
+			"title": "Signing in",
+			"password": "Password",
+			"passwordHint": "A change ends the other sign-ins",
+			"change": "Change",
+			"email": "Email"
+		},
+		"rows": {
+			"title": "Rows of every kind",
+			"lead": "A long word breaks and isn't cut, a switch stands where a button does, and on a narrow screen a button goes under the words when both don't fit.",
+			"section": "Contacts",
+			"sendAgain": "Send again",
+			"phone": "Phone",
+			"confirmed": "Confirmed",
+			"letters": "Letters about orders",
+			"lettersHint": "When one is ready, and a day before a visit",
+			"since": "Works here since spring 2024"
 		}
 	},
 	"alert": {
@@ -160,6 +184,20 @@
 		"answers": {
 			"yes": "Yes",
 			"no": "No"
+		}
+	},
+	"avatar": {
+		"lead": "A person or a company in a circle: a photo, or the initials of the name, or an icon.",
+		"description": "The initials are the first letters of the first two words. One color for everybody: a color in a list means a state.",
+		"names": {
+			"title": "Names of every kind",
+			"lead": "Quotes, digits and signs aren't letters. An email gives one letter, and a name with no letters the icon of a person."
+		},
+		"photo": {
+			"title": "A photo",
+			"lead": "The initials stand until it is loaded, and stay if it can't be: there is no empty circle and no broken picture.",
+			"loaded": "A photo",
+			"failed": "One that can't be loaded"
 		}
 	},
 	"tooltip": {

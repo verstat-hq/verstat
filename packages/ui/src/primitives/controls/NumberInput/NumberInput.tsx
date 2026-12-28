@@ -192,11 +192,9 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 		};
 
 		/* --------------------------------
-		 * Losing focus (blur) — normalization
+		 * Normalization: on losing the focus, and on Enter
 		 * -------------------------------- */
-		const handleBlur = (e: FocusEvent<HTMLInputElement>) => {
-			onBlur?.(e);
-
+		const settleInput = () => {
 			if (inputValue === "" || inputValue === "-") {
 				setInputValue("");
 				onChange?.(null);
@@ -214,8 +212,13 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 			}
 		};
 
+		const handleBlur = (e: FocusEvent<HTMLInputElement>) => {
+			onBlur?.(e);
+			settleInput();
+		};
+
 		/* --------------------------------
-		 * The Arrow Up and Arrow Down keys
+		 * The keys: the arrows step, Enter settles, as it may save the form
 		 * -------------------------------- */
 		const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
 			onKeyDown?.(e);
@@ -226,6 +229,8 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 			} else if (e.key === "ArrowDown") {
 				e.preventDefault();
 				handleStepChange(-1);
+			} else if (e.key === "Enter") {
+				settleInput();
 			}
 		};
 
