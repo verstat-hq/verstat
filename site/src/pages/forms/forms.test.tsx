@@ -161,7 +161,11 @@ describe("the select of a linked record", () => {
 		await pressInForm("Create");
 
 		await closed();
-		expect(screen.getAllByText("Petro Bondar").length).toBeGreaterThan(0);
+		// The window goes away while the list is still being read again.
+		await waitFor(
+			() => expect(screen.getAllByText("Petro Bondar").length).toBeGreaterThan(0),
+			WAIT,
+		);
 		expect(customersServer.log.read()).toEqual([
 			"GET /api/customers → 200",
 			"POST /api/customers → 200",
